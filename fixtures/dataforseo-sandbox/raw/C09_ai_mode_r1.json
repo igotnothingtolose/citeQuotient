@@ -1,0 +1,136 @@
+{
+  "id": "12041746-3391-0066-2000-427dcd9af261",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-427dcd9af261"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-01 08:58:29 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[2]/div[1]/div[3]",
+          "markdown": "**Albert Einstein** (14 March 1879 – 18 April 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely recognized as one of the most influential scientists of all time.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Key Contributions & Achievements\n\n- **Theory of Relativity:** Developed the special and general theories of relativity, fundamentally transforming modern physics' understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** Formulated **E = mc²** , the world's most famous equation demonstrating the relationship between mass and energy.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** Awarded the **1921 Nobel Prize in Physics** for his discovery of the law of the photoelectric effect, which played a foundational role in the development of quantum theory.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Other Breakthroughs:** Made major contributions to Brownian motion, Bose–Einstein statistics, and the cosmological constant.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Life and Background\n\n- **Born:** March 14, 1879, in **Ulm, Kingdom of Württemberg, German Empire**.\n- **Education & Career:** Graduated from ETH Zürich; worked at the Swiss Patent Office before holding academic and research positions at the University of Zurich, ETH Zürich, the Kaiser Wilhelm Institute in Berlin, and—after emigrating to the U.S. in 1933 to escape the Nazi regime—the Institute for Advanced Study in Princeton, New Jersey.\n- **Death:** April 18, 1955, in **Princeton, New Jersey** , due to an abdominal aortic aneurysm.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\nWould you like to explore a specific aspect of **Albert Einstein's life** , his **scientific theories** , or his **political and humanitarian work**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely recognized as one of the most influential scientists of all time.",
+              "markdown": "**Albert Einstein** (14 March 1879 – 18 April 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely recognized as one of the most influential scientists of all time.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of re..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Contributions & Achievements",
+              "text": "Theory of Relativity: Developed the special and general theories of relativity, fundamentally transforming modern physics' understanding of space, time, gravity, and the universe. Mass–Energy Equivalence: Formulated E = mc², the world's most famous equation demonstrating the relationship between mass and energy. Photoelectric Effect: Awarded the 1921 Nobel Prize in Physics for his discovery of the law of the photoelectric effect, which played a foundational role in the development of quantum theory. Other Breakthroughs: Made major contributions to Brownian motion, Bose–Einstein statistics, and the cosmological constant.",
+              "markdown": "- **Theory of Relativity:** Developed the special and general theories of relativity, fundamentally transforming modern physics' understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** Formulated **E = mc²** , the world's most famous equation demonstrating the relationship between mass and energy.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** Awarded the **1921 Nobel Prize in Physics** for his discovery of the law of the photoelectric effect, which played a foundational role in the development of quantum theory.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Other Breakthroughs:** Made major contributions to Brownian motion, Bose–Einstein statistics, and the cosmological constant.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Life and Background",
+              "text": "Born: March 14, 1879, in Ulm, Kingdom of Württemberg, German Empire. Education & Career: Graduated from ETH Zürich; worked at the Swiss Patent Office before holding academic and research positions at the University of Zurich, ETH Zürich, the Kaiser Wilhelm Institute in Berlin, and—after emigrating to the U.S. in 1933 to escape the Nazi regime—the Institute for Advanced Study in Princeton, New Jersey. Death: April 18, 1955, in Princeton, New Jersey, due to an abdominal aortic aneurysm.",
+              "markdown": "- **Born:** March 14, 1879, in **Ulm, Kingdom of Württemberg, German Empire**.\n- **Education & Career:** Graduated from ETH Zürich; worked at the Swiss Patent Office before holding academic and research positions at the University of Zurich, ETH Zürich, the Kaiser Wilhelm Institute in Berlin, and—after emigrating to the U.S. in 1933 to escape the Nazi regime—the Institute for Advanced Study in Princeton, New Jersey.\n- **Death:** April 18, 1955, in **Princeton, New Jersey** , due to an abdominal aortic aneurysm.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore a specific aspect of Albert Einstein's life, his scientific theories, or his political and humanitarian work ?",
+              "markdown": "Would you like to explore a specific aspect of **Albert Einstein's life** , his **scientific theories** , or his **political and humanitarian work**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

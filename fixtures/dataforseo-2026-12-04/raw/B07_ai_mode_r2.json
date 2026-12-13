@@ -1,0 +1,273 @@
+{
+  "id": "12041753-3391-0066-0000-a1adfef778f6",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0292 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-a1adfef778f6"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "chhote business ke liye best crm software kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B07|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "chhote business ke liye best crm software kaunsa hai",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=chhote%20business%20ke%20liye%20best%20crm%20software%20kaunsa%20hai&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:10 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "` [Highlight start] छोटे और बढ़ते बिजनेस (Small Businesses) के लिए अलग-अलग जरूरतों और बजट के हिसाब से कुछ बेहतरीन CRM सॉफ्टवेयर उपलब्ध हैं [Highlight end] ` । आपके काम के तरीके के आधार पर सबसे अच्छे विकल्प ये हैं:[[1]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n\n#### 1. Zoho CRM / Zoho Bigin (भारतीय व्यवसायों के लिए बेस्ट)\n\n- **खासियत:** यह भारत और दुनिया भर में छोटे व्यवसायों के बीच बहुत लोकप्रिय है। इसका लाइट वर्जन **Bigin by Zoho** खास तौर पर छोटे स्टार्टअप और फ्रीलांसर्स के लिए बनाया गया है।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n- **फायदे:** किफायती कीमत, हिंदी/लोकल सपोर्ट, और इसका फ्री प्लान भी छोटी टीमों के लिए काफी बढ़िया है।[[1]](https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese)\n- **शुरुआती कीमत:** काफी किफायती (फ्री प्लान भी उपलब्ध है)।[[1]](https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese)\n- [Zoho CRM](https://www.zoho.com/in/crm/) पर जाकर अधिक जानकारी देख सकते हैं।\n\n#### 2. Freshsales (Freshworks)\n\n- **खासियत:** चेन्नई में जन्मी कंपनी Freshworks का यह टूल सेल्स और मल्टीचैनल कस्टमर एंगेजमेंट के लिए शानदार है।\n- **फायदे:** इसमें इनबिल्ट ईमेल, फोन कॉल, और **WhatsApp इंटीग्रेशन** की सुविधा मिलती है, जो भारतीय मार्केट के लिए बहुत जरूरी है।\n- **शुरुआती कीमत:** लगभग $9 प्रति यूजर/महीना से शुरू।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n\n#### 3. HubSpot CRM\n\n- **खासियत:** फ्री और आसान यूजर इंटरफेस (User Interface) के लिए नंबर-1 माना जाता है।\n- **फायदे:** इसका फ्री वर्जन लंबे समय तक बिना पैसे खर्च किए कॉन्टैक्ट्स और डील्स मैनेज करने के लिए बेस्ट है। मार्केटिंग और ईमेल कैंपेन भी इसमें आसानी से जुड़ जाते हैं।\n- **शुरुआती कीमत:** फ्री बेसिक टियर उपलब्ध; पेड प्लान अलग से।\n\n#### 4. Pipedrive\n\n- **खासियत:** पूरी तरह से सेल्स और **डेल ट्रैकिंग (Deal Tracking)** पर केंद्रित है।\n- **फायदे:** अगर आपका मुख्य काम लीड्स को क्लोज करना और सेल्स पाइपलाइन को विजुअल तरीके से देखना है, तो यह सबसे आसान टूल है।\n- **शुरुआती कीमत:** लगभग $14 प्रति यूजर/महीना से शुरू।\n- [Pipedrive](https://www.pipedrive.com/) पर जाकर इसे देख सकते हैं।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n\n#### आपके लिए कौन सा सही रहेगा? कैसे चुनें?\n\n- अगर बजट बिल्कुल जीरो है और छोटी टीम है: **HubSpot** या **Zoho CRM Free** चुनें।\n- अगर WhatsApp और कॉलिंग के जरिए सेल्स ज्यादा होती है: **Freshsales** चुनें।\n- अगर सिर्फ सेल्स की डील आसानी से ट्रैक करनी है: **Pipedrive** चुनें।\n- अगर कम बजट में ऑल-इन-वन लोकल सपोर्ट चाहिए: **Zoho Bigin** चुनें।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)[[2]](https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese)\n\nसही CRM चुनने के लिए, कृपया बताएं:\n\n- आपका **बिजनेस किस तरह का है** (जैसे- रिटेल, सर्विस, बी2बी, या ई-कॉमर्स)?\n- आपकी टीम में **कितने लोग** हैं जो इसे इस्तेमाल करेंगे?\n- आपकी प्राथमिकता क्या है (सिर्फ लीड मैनेज करना या वॉट्सऐप/मार्केटिंग ऑटोमेशन)?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "[Highlight start] छोटे और बढ़ते बिजनेस (Small Businesses) के लिए अलग-अलग जरूरतों और बजट के हिसाब से कुछ बेहतरीन CRM सॉफ्टवेयर उपलब्ध हैं [Highlight end] । आपके काम के तरीके के आधार पर सबसे अच्छे विकल्प ये हैं:",
+              "markdown": "` [Highlight start] छोटे और बढ़ते बिजनेस (Small Businesses) के लिए अलग-अलग जरूरतों और बजट के हिसाब से कुछ बेहतरीन CRM सॉफ्टवेयर उपलब्ध हैं [Highlight end] ` । आपके काम के तरीके के आधार पर सबसे अच्छे विकल्प ये हैं:[[1]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.thechatquotient.com",
+                  "domain": "www.thechatquotient.com",
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+                  "text": "HubSpot, Zoho CRM और Salesforce यहां हैं। कई छोटे व्यवसाय लगभग पूरी तरह से WhatsApp पर ग्राहकों को बेचते और"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "1. Zoho CRM / Zoho Bigin (भारतीय व्यवसायों के लिए बेस्ट)",
+              "text": "खासियत: यह भारत और दुनिया भर में छोटे व्यवसायों के बीच बहुत लोकप्रिय है। इसका लाइट वर्जन Bigin by Zoho खास तौर पर छोटे स्टार्टअप और फ्रीलांसर्स के लिए बनाया गया है। फायदे: किफायती कीमत, हिंदी/लोकल सपोर्ट, और इसका फ्री प्लान भी छोटी टीमों के लिए काफी बढ़िया है। शुरुआती कीमत: काफी किफायती (फ्री प्लान भी उपलब्ध है)। Zoho CRM पर जाकर अधिक जानकारी देख सकते हैं।",
+              "markdown": "- **खासियत:** यह भारत और दुनिया भर में छोटे व्यवसायों के बीच बहुत लोकप्रिय है। इसका लाइट वर्जन **Bigin by Zoho** खास तौर पर छोटे स्टार्टअप और फ्रीलांसर्स के लिए बनाया गया है।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n- **फायदे:** किफायती कीमत, हिंदी/लोकल सपोर्ट, और इसका फ्री प्लान भी छोटी टीमों के लिए काफी बढ़िया है।[[1]](https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese)\n- **शुरुआती कीमत:** काफी किफायती (फ्री प्लान भी उपलब्ध है)।[[1]](https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese)\n- [Zoho CRM](https://www.zoho.com/in/crm/) पर जाकर अधिक जानकारी देख सकते हैं।",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Zoho CRM",
+                  "description": null,
+                  "url": "https://www.zoho.com/in/crm/",
+                  "domain": "www.zoho.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "Zoho Bigin Pipeline visualization $7/user/month Monday CRM Task management $12/user/month * Compare CRMs side by side Get the data..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.thechatquotient.com",
+                  "domain": "www.thechatquotient.com",
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+                  "text": "HubSpot, Zoho CRM और Salesforce …"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.airanklab.com",
+                  "domain": "www.airanklab.com",
+                  "url": "https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese",
+                  "title": "छोटे व्यवसायों के लिए 2026 का सर्वश्रेष्ठ CRM सॉफ्टवेयर: 3 और 10 ...",
+                  "text": "छोटी टीम के लिए किस CRM का मुफ्त प्लान सबसे अच्छा है? अधिकतम तीन लोगों की टीम के लिए जो ऑटोमेशन चाहती है, Zoho CRM का मुफ्त संस्कर..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "2. Freshsales (Freshworks)",
+              "text": "खासियत: चेन्नई में जन्मी कंपनी Freshworks का यह टूल सेल्स और मल्टीचैनल कस्टमर एंगेजमेंट के लिए शानदार है। फायदे: इसमें इनबिल्ट ईमेल, फोन कॉल, और WhatsApp इंटीग्रेशन की सुविधा मिलती है, जो भारतीय मार्केट के लिए बहुत जरूरी है। शुरुआती कीमत: लगभग $9 प्रति यूजर/महीना से शुरू।",
+              "markdown": "- **खासियत:** चेन्नई में जन्मी कंपनी Freshworks का यह टूल सेल्स और मल्टीचैनल कस्टमर एंगेजमेंट के लिए शानदार है।\n- **फायदे:** इसमें इनबिल्ट ईमेल, फोन कॉल, और **WhatsApp इंटीग्रेशन** की सुविधा मिलती है, जो भारतीय मार्केट के लिए बहुत जरूरी है।\n- **शुरुआती कीमत:** लगभग $9 प्रति यूजर/महीना से शुरू।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "Zoho Bigin Pipeline visualization $7/user/month Monday CRM Task management $12/user/month * Compare CRMs side by side"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "3. HubSpot CRM",
+              "text": "खासियत: फ्री और आसान यूजर इंटरफेस (User Interface) के लिए नंबर-1 माना जाता है। फायदे: इसका फ्री वर्जन लंबे समय तक बिना पैसे खर्च किए कॉन्टैक्ट्स और डील्स मैनेज करने के लिए बेस्ट है। मार्केटिंग और ईमेल कैंपेन भी इसमें आसानी से जुड़ जाते हैं। शुरुआती कीमत: फ्री बेसिक टियर उपलब्ध; पेड प्लान अलग से।",
+              "markdown": "- **खासियत:** फ्री और आसान यूजर इंटरफेस (User Interface) के लिए नंबर-1 माना जाता है।\n- **फायदे:** इसका फ्री वर्जन लंबे समय तक बिना पैसे खर्च किए कॉन्टैक्ट्स और डील्स मैनेज करने के लिए बेस्ट है। मार्केटिंग और ईमेल कैंपेन भी इसमें आसानी से जुड़ जाते हैं।\n- **शुरुआती कीमत:** फ्री बेसिक टियर उपलब्ध; पेड प्लान अलग से।",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "4. Pipedrive",
+              "text": "खासियत: पूरी तरह से सेल्स और डेल ट्रैकिंग (Deal Tracking) पर केंद्रित है। फायदे: अगर आपका मुख्य काम लीड्स को क्लोज करना और सेल्स पाइपलाइन को विजुअल तरीके से देखना है, तो यह सबसे आसान टूल है। शुरुआती कीमत: लगभग $14 प्रति यूजर/महीना से शुरू। Pipedrive पर जाकर इसे देख सकते हैं।",
+              "markdown": "- **खासियत:** पूरी तरह से सेल्स और **डेल ट्रैकिंग (Deal Tracking)** पर केंद्रित है।\n- **फायदे:** अगर आपका मुख्य काम लीड्स को क्लोज करना और सेल्स पाइपलाइन को विजुअल तरीके से देखना है, तो यह सबसे आसान टूल है।\n- **शुरुआती कीमत:** लगभग $14 प्रति यूजर/महीना से शुरू।\n- [Pipedrive](https://www.pipedrive.com/) पर जाकर इसे देख सकते हैं।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Pipedrive",
+                  "description": null,
+                  "url": "https://www.pipedrive.com/",
+                  "domain": "www.pipedrive.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "Zoho Bigin Pipeline visualization $7/user/month Monday CRM Task management $12/user/month * Compare CRMs side by side"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.thechatquotient.com",
+                  "domain": "www.thechatquotient.com",
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+                  "text": "HubSpot, Zoho CRM और Salesforce …"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "आपके लिए कौन सा सही रहेगा? कैसे चुनें?",
+              "text": "अगर बजट बिल्कुल जीरो है और छोटी टीम है: HubSpot या Zoho CRM Free चुनें। अगर WhatsApp और कॉलिंग के जरिए सेल्स ज्यादा होती है: Freshsales चुनें। अगर सिर्फ सेल्स की डील आसानी से ट्रैक करनी है: Pipedrive चुनें। अगर कम बजट में ऑल-इन-वन लोकल सपोर्ट चाहिए: Zoho Bigin चुनें।",
+              "markdown": "- अगर बजट बिल्कुल जीरो है और छोटी टीम है: **HubSpot** या **Zoho CRM Free** चुनें।\n- अगर WhatsApp और कॉलिंग के जरिए सेल्स ज्यादा होती है: **Freshsales** चुनें।\n- अगर सिर्फ सेल्स की डील आसानी से ट्रैक करनी है: **Pipedrive** चुनें।\n- अगर कम बजट में ऑल-इन-वन लोकल सपोर्ट चाहिए: **Zoho Bigin** चुनें।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)[[2]](https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "Zoho Bigin Pipeline visualization $7/user/month Monday CRM Task management $12/user/month * Compare CRMs side by side"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.airanklab.com",
+                  "domain": "www.airanklab.com",
+                  "url": "https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese",
+                  "title": "छोटे व्यवसायों के लिए 2026 का सर्वश्रेष्ठ CRM सॉफ्टवेयर: 3 और 10 ...",
+                  "text": "Zoho CRM Free: 3 उपयोगकर्ता, 5,000 रिकॉर्ड, प्रति मॉड्यूल 5 सक्रिय के साथ 10 तक सीमित"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "सही CRM चुनने के लिए, कृपया बताएं:",
+              "markdown": "सही CRM चुनने के लिए, कृपया बताएं:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "आपका बिजनेस किस तरह का है (जैसे- रिटेल, सर्विस, बी2बी, या ई-कॉमर्स)? आपकी टीम में कितने लोग हैं जो इसे इस्तेमाल करेंगे? आपकी प्राथमिकता क्या है (सिर्फ लीड मैनेज करना या वॉट्सऐप/मार्केटिंग ऑटोमेशन)?",
+              "markdown": "- आपका **बिजनेस किस तरह का है** (जैसे- रिटेल, सर्विस, बी2बी, या ई-कॉमर्स)?\n- आपकी टीम में **कितने लोग** हैं जो इसे इस्तेमाल करेंगे?\n- आपकी प्राथमिकता क्या है (सिर्फ लीड मैनेज करना या वॉट्सऐप/मार्केटिंग ऑटोमेशन)?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Salesforce",
+              "domain": "www.salesforce.com",
+              "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+              "title": "Best CRM for Small Business in India | Salesforce IN",
+              "text": "Zoho Bigin Pipeline visualization $7/user/month Monday CRM Task management $12/user/month * Compare CRMs side by side"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.thechatquotient.com",
+              "domain": "www.thechatquotient.com",
+              "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+              "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+              "text": "HubSpot, Zoho CRM और Salesforce …"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.airanklab.com",
+              "domain": "www.airanklab.com",
+              "url": "https://www.airanklab.com/hi/blog/miglior-software-crm-piccole-imprese",
+              "title": "छोटे व्यवसायों के लिए 2026 का सर्वश्रेष्ठ CRM सॉफ्टवेयर: 3 और 10 ...",
+              "text": "Zoho CRM Free: 3 उपयोगकर्ता, 5,000 रिकॉर्ड, प्रति मॉड्यूल 5 सक्रिय के साथ 10 तक सीमित"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

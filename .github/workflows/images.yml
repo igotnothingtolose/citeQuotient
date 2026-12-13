@@ -1,0 +1,53 @@
+# Builds and smoke-tests the Railway images whenever code that goes into them changes, so a broken
+# Dockerfile shows up in the pull request rather than at deploy time. Nothing is pushed anywhere.
+name: Service images
+
+on:
+  pull_request:
+    paths:
+      - apps/worker/**
+      - apps/pingback/**
+      - packages/**
+      - tools/build/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .dockerignore
+      - .github/workflows/images.yml
+  push:
+    branches: [main]
+    paths:
+      - apps/worker/**
+      - apps/pingback/**
+      - packages/**
+      - tools/build/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .dockerignore
+      - .github/workflows/images.yml
+
+concurrency:
+  group: images-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Build and smoke-test ${{ matrix.service }} image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [worker, pingback]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: docker build -f apps/${{ matrix.service }}/Dockerfile -t cq-${{ matrix.service }} .
+
+      - name: Smoke test
+        run: tools/build/smoke-test-image.sh ${{ matrix.service }}

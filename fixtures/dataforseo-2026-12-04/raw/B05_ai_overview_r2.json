@@ -1,0 +1,786 @@
+{
+  "id": "12041753-3391-0066-0000-d157a9fb286e",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0488 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-d157a9fb286e"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best crm for education institutes in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B05|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for education institutes in india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20for%20education%20institutes%20in%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:44 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask"
+      ],
+      "se_results_count": 86,
+      "pages_count": 1,
+      "items_count": 11,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "The best CRM for an educational institute in India depends on your setup—whether you run a coaching center, a multi-branch school, a university, or an EdTech business . Top options fall into ` [Highlight start] education-specific CRMs and customizable general CRMs/ERPs [Highlight end] `.[[1]](https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc)[[2]](https://www.spotsaas.com/category/crm-software/for-education)[[3]](https://www.skleup.com/blog/ai-crm-for-education)[[4]](https://thecfoclub.com/tools/best-education-erp/)\n\n### Education-Focused CRMs\n\n- **Meritto:** Built specifically for education admissions and enrollment workflows, helping institutes manage student recruitment through conversion.[[1]](https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/)\n- **Ezyo Education CRM:** Connects enquiries, student records, fee follow-ups, and communication workflows for schools, coaching centers, and institutes.[[1]](https://ezyo.in/education-crm/)\n- **ECCRM:** Cloud-based CRM designed for multi-branch institutes and consultancies to capture inquiries from websites, ads, calls, WhatsApp, and social media, with lead scoring and branch analytics.[[1]](https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc)\n- **SkleUp CRM:** Focuses on admissions boards, counsellor follow-ups, fee receipts/pending fees, and staff attendance/payroll for schools, colleges, and coaching institutes in India.[[1]](https://www.skleup.com/blog/ai-crm-for-education)\n\n### General CRMs & Custom Platforms\n\n- **Zoho CRM / Zoho Creator:** Widely used in India for customizable pipelines, omnichannel communication, and low-code apps/ERPs when you want tailored workflows.\n- **HubSpot CRM:** Strong for marketing automation and nurturing prospective student inquiries at scale.\n- **Salesforce:** Common for large universities or complex multi-campus institutions that need heavy customization and enterprise integrations.[[1]](https://thecfoclub.com/tools/best-education-erp/)[[2]](https://www.spotsaas.com/category/crm-software/for-education)[[3]](https://www.techimply.com/software/recruitment-crm-software/education)\n\n### What to Check Before Buying\n\n- **Enquiry & follow-up channels:** Make sure it captures leads from WhatsApp, web forms, ad campaigns, walk-ins, and phone calls, and assigns them to counsellors automatically.\n- **Fees & ERP overlap:** Decide if you only need admissions/lead tracking or also fee receipts, pending fee reminders, and student/staff records.\n- **Indian compliance & data needs:** Check support for local billing/GST and data privacy requirements if handling student and parent records.[[1]](https://theeazy.io/blog/best-crm-for-education-8-platforms-compared-on-20-features)[[2]](https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc)[[3]](https://www.skleup.com/blog/ai-crm-for-education)[[4]](https://ezyo.in/education-crm/)\n\nIf you share your **institute type** (school, coaching center, college, or EdTech), **number of branches/counsellors** , and **must-have features** (like WhatsApp follow-ups or fee tracking), I can help narrow this down to the best fit.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The best CRM for an educational institute in India depends on your setup—whether you run a coaching center, a multi-branch school, a university, or an EdTech business. Top options fall into  [Highlight start] education-specific CRMs and customizable general CRMs/ERPs [Highlight end] .",
+              "markdown": "The best CRM for an educational institute in India depends on your setup—whether you run a coaching center, a multi-branch school, a university, or an EdTech business . Top options fall into ` [Highlight start] education-specific CRMs and customizable general CRMs/ERPs [Highlight end] `.[[1]](https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc)[[2]](https://www.spotsaas.com/category/crm-software/for-education)[[3]](https://www.skleup.com/blog/ai-crm-for-education)[[4]](https://thecfoclub.com/tools/best-education-erp/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LinkedIn",
+                  "domain": "www.linkedin.com",
+                  "url": "https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc",
+                  "title": "Top 10 Educational CRM Development Companies in ...",
+                  "text": "# 2. ECCRM (Education-Centric CRM Solutions) ECCRM is well known for its cloud-based CRM solutions built specifically for consulta..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Spotsaas",
+                  "domain": "www.spotsaas.com",
+                  "url": "https://www.spotsaas.com/category/crm-software/for-education",
+                  "title": "Best CRM Software for Schools & Universities (2026) - Spotsaas",
+                  "text": "Best CRM Software for Schools and Universities (2026). The best CRM software for schools and universities includes Salesforce, Hub..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.skleup.com",
+                  "domain": "www.skleup.com",
+                  "url": "https://www.skleup.com/blog/ai-crm-for-education",
+                  "title": "AI CRM for Education in India (2026 Guide) - SkleUp",
+                  "text": "AI CRM for Education in India (2026 Guide) | SkleUp CRM AI CRM for education: admissions, counsellor follow-ups and fees in one pl..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "The CFO Club",
+                  "domain": "thecfoclub.com",
+                  "url": "https://thecfoclub.com/tools/best-education-erp/",
+                  "title": "10 Best Education ERP Reviewed in 2026 - The CFO Club",
+                  "text": "Table_title: Education ERP Comparison Table Table_content: | Tool | Customer Rating | | --- | --- | | Zoho Creator Best for low-co..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Education-Focused CRMs",
+              "text": "Meritto: Built specifically for education admissions and enrollment workflows, helping institutes manage student recruitment through conversion. Ezyo Education CRM: Connects enquiries, student records, fee follow-ups, and communication workflows for schools, coaching centers, and institutes. ECCRM: Cloud-based CRM designed for multi-branch institutes and consultancies to capture inquiries from websites, ads, calls, WhatsApp, and social media, with lead scoring and branch analytics. SkleUp CRM: Focuses on admissions boards, counsellor follow-ups, fee receipts/pending fees, and staff attendance/payroll for schools, colleges, and coaching institutes in India.",
+              "markdown": "- **Meritto:** Built specifically for education admissions and enrollment workflows, helping institutes manage student recruitment through conversion.[[1]](https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/)\n- **Ezyo Education CRM:** Connects enquiries, student records, fee follow-ups, and communication workflows for schools, coaching centers, and institutes.[[1]](https://ezyo.in/education-crm/)\n- **ECCRM:** Cloud-based CRM designed for multi-branch institutes and consultancies to capture inquiries from websites, ads, calls, WhatsApp, and social media, with lead scoring and branch analytics.[[1]](https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc)\n- **SkleUp CRM:** Focuses on admissions boards, counsellor follow-ups, fee receipts/pending fees, and staff attendance/payroll for schools, colleges, and coaching institutes in India.[[1]](https://www.skleup.com/blog/ai-crm-for-education)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Meritto",
+                  "domain": "www.meritto.com",
+                  "url": "https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/",
+                  "title": "How CRM software helps educational organizations grow ...",
+                  "text": "Why Meritto's CRM is the best fit for you. While there are several options out there, Meritto's platform is built from the ground ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "ezyo.in",
+                  "domain": "ezyo.in",
+                  "url": "https://ezyo.in/education-crm/",
+                  "title": "Education CRM for Schools & Institutes | Ezyo",
+                  "text": "Ezyo education CRM connects enquiries, student records, fee follow-up and communication workflows for schools, coaching centres an..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LinkedIn",
+                  "domain": "www.linkedin.com",
+                  "url": "https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc",
+                  "title": "Top 10 Educational CRM Development Companies in ...",
+                  "text": "# 2. ECCRM (Education-Centric CRM Solutions) ECCRM is well known for its cloud-based CRM solutions built specifically for consultancies, institutes, and multi-bran..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.skleup.com",
+                  "domain": "www.skleup.com",
+                  "url": "https://www.skleup.com/blog/ai-crm-for-education",
+                  "title": "AI CRM for Education in India (2026 Guide) - SkleUp",
+                  "text": "AI CRM for Education in India (2026 Guide) | SkleUp CRM AI CRM for education: admissions, counsellor follow-ups and fees in one place An AI CRM for education puts ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "General CRMs & Custom Platforms",
+              "text": "Zoho CRM / Zoho Creator: Widely used in India for customizable pipelines, omnichannel communication, and low-code apps/ERPs when you want tailored workflows. HubSpot CRM: Strong for marketing automation and nurturing prospective student inquiries at scale. Salesforce: Common for large universities or complex multi-campus institutions that need heavy customization and enterprise integrations.",
+              "markdown": "- **Zoho CRM / Zoho Creator:** Widely used in India for customizable pipelines, omnichannel communication, and low-code apps/ERPs when you want tailored workflows.\n- **HubSpot CRM:** Strong for marketing automation and nurturing prospective student inquiries at scale.\n- **Salesforce:** Common for large universities or complex multi-campus institutions that need heavy customization and enterprise integrations.[[1]](https://thecfoclub.com/tools/best-education-erp/)[[2]](https://www.spotsaas.com/category/crm-software/for-education)[[3]](https://www.techimply.com/software/recruitment-crm-software/education)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "The CFO Club",
+                  "domain": "thecfoclub.com",
+                  "url": "https://thecfoclub.com/tools/best-education-erp/",
+                  "title": "10 Best Education ERP Reviewed in 2026 - The CFO Club",
+                  "text": "Table_title: Education ERP Comparison Table Table_content: | Tool | Customer Rating | | --- | --- | | Zoho Creator Best for low-co..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Spotsaas",
+                  "domain": "www.spotsaas.com",
+                  "url": "https://www.spotsaas.com/category/crm-software/for-education",
+                  "title": "Best CRM Software for Schools & Universities (2026) - Spotsaas",
+                  "text": "Best CRM Software for Schools and Universities (2026). The best CRM software for schools and universities includes Salesforce, Hub..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Techimply",
+                  "domain": "www.techimply.com",
+                  "url": "https://www.techimply.com/software/recruitment-crm-software/education",
+                  "title": "Best Recruitment CRM Software for Education business in India",
+                  "text": "# List of Top Recruitment CRM Software for Education Industry * Monday CRM The CRM software that's simple to set up and easy to us..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "What to Check Before Buying",
+              "text": "Enquiry & follow-up channels: Make sure it captures leads from WhatsApp, web forms, ad campaigns, walk-ins, and phone calls, and assigns them to counsellors automatically. Fees & ERP overlap: Decide if you only need admissions/lead tracking or also fee receipts, pending fee reminders, and student/staff records. Indian compliance & data needs: Check support for local billing/GST and data privacy requirements if handling student and parent records.",
+              "markdown": "- **Enquiry & follow-up channels:** Make sure it captures leads from WhatsApp, web forms, ad campaigns, walk-ins, and phone calls, and assigns them to counsellors automatically.\n- **Fees & ERP overlap:** Decide if you only need admissions/lead tracking or also fee receipts, pending fee reminders, and student/staff records.\n- **Indian compliance & data needs:** Check support for local billing/GST and data privacy requirements if handling student and parent records.[[1]](https://theeazy.io/blog/best-crm-for-education-8-platforms-compared-on-20-features)[[2]](https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc)[[3]](https://www.skleup.com/blog/ai-crm-for-education)[[4]](https://ezyo.in/education-crm/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "TheEazy",
+                  "domain": "theeazy.io",
+                  "url": "https://theeazy.io/blog/best-crm-for-education-8-platforms-compared-on-20-features",
+                  "title": "Best CRM for Education: 8 Platforms Compared on 20 Features",
+                  "text": "# Deep Product Architecture and Feature Analysis How to Use This Comparison for Your Decision Identify your top 10 must-have featu..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LinkedIn",
+                  "domain": "www.linkedin.com",
+                  "url": "https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc",
+                  "title": "Top 10 Educational CRM Development Companies in ...",
+                  "text": "# 2. ECCRM (Education-Centric CRM Solutions) ECCRM is well known for its cloud-based CRM solutions built specifically for consultancies, institutes, and multi-bran..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.skleup.com",
+                  "domain": "www.skleup.com",
+                  "url": "https://www.skleup.com/blog/ai-crm-for-education",
+                  "title": "AI CRM for Education in India (2026 Guide) - SkleUp",
+                  "text": "AI CRM for Education in India (2026 Guide) | SkleUp CRM AI CRM for education: admissions, counsellor follow-ups and fees in one place An AI CRM for education puts ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "ezyo.in",
+                  "domain": "ezyo.in",
+                  "url": "https://ezyo.in/education-crm/",
+                  "title": "Education CRM for Schools & Institutes | Ezyo",
+                  "text": "Ezyo education CRM connects enquiries, student records, fee follow-up and communication workflows for schools, coaching centres and institutes."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you share your institute type (school, coaching center, college, or EdTech), number of branches/counsellors, and must-have features (like WhatsApp follow-ups or fee tracking), I can help narrow this down to the best fit.",
+              "markdown": "If you share your **institute type** (school, coaching center, college, or EdTech), **number of branches/counsellors** , and **must-have features** (like WhatsApp follow-ups or fee tracking), I can help narrow this down to the best fit.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "LinkedIn",
+              "domain": "www.linkedin.com",
+              "url": "https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc",
+              "title": "Top 10 Educational CRM Development Companies in ...",
+              "text": "# 2. ECCRM (Education-Centric CRM Solutions) ECCRM is well known for its cloud-based CRM solutions built specifically for consultancies, institutes, and multi-bran..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.skleup.com",
+              "domain": "www.skleup.com",
+              "url": "https://www.skleup.com/blog/ai-crm-for-education",
+              "title": "AI CRM for Education in India (2026 Guide) - SkleUp",
+              "text": "AI CRM for Education in India (2026 Guide) | SkleUp CRM AI CRM for education: admissions, counsellor follow-ups and fees in one place An AI CRM for education puts ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "ezyo.in",
+              "domain": "ezyo.in",
+              "url": "https://ezyo.in/education-crm/",
+              "title": "Education CRM for Schools & Institutes | Ezyo",
+              "text": "Ezyo education CRM connects enquiries, student records, fee follow-up and communication workflows for schools, coaching centres and institutes."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Techimply",
+              "domain": "www.techimply.com",
+              "url": "https://www.techimply.com/software/institute-management-software/india",
+              "title": "20 Best Institute management software in India 2026 - Techimply",
+              "text": "Software BY Winceron Software Technologies Pvt. Ltd. 0.0. Rating out of 5 Based on 0 reviews. Compare. WINER is one of the best school management software availabl..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Spotsaas",
+              "domain": "www.spotsaas.com",
+              "url": "https://www.spotsaas.com/category/crm-software/for-education",
+              "title": "Best CRM Software for Schools & Universities (2026) - Spotsaas",
+              "text": "Best CRM Software for Schools and Universities (2026). The best CRM software for schools and universities includes Salesforce, Hub..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "The CFO Club",
+              "domain": "thecfoclub.com",
+              "url": "https://thecfoclub.com/tools/best-education-erp/",
+              "title": "10 Best Education ERP Reviewed in 2026 - The CFO Club",
+              "text": "Table_title: Education ERP Comparison Table Table_content: | Tool | Customer Rating | | --- | --- | | Zoho Creator Best for low-co..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Meritto",
+              "domain": "www.meritto.com",
+              "url": "https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/",
+              "title": "How CRM software helps educational organizations grow ...",
+              "text": "Why Meritto's CRM is the best fit for you. While there are several options out there, Meritto's platform is built from the ground ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Techimply",
+              "domain": "www.techimply.com",
+              "url": "https://www.techimply.com/software/recruitment-crm-software/education",
+              "title": "Best Recruitment CRM Software for Education business in India",
+              "text": "# List of Top Recruitment CRM Software for Education Industry * Monday CRM The CRM software that's simple to set up and easy to us..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "TheEazy",
+              "domain": "theeazy.io",
+              "url": "https://theeazy.io/blog/best-crm-for-education-8-platforms-compared-on-20-features",
+              "title": "Best CRM for Education: 8 Platforms Compared on 20 Features",
+              "text": "# Deep Product Architecture and Feature Analysis How to Use This Comparison for Your Decision Identify your top 10 must-have featu..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.techimply.com",
+          "title": "20 Best Institute management software in India 2026",
+          "url": "https://www.techimply.com/software/institute-management-software/india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.techimply.com › software › india",
+          "website_name": "Techimply",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "WINER is one of the best school management software available in India. School software is crafted based on Indian school requirements and is used by different ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WINER is one of the best school management software"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.techimply.com/software/institute-management-software/india#:~:text=WINER%20is%20one%20of%20the,different%20CBSE%2FICSE%2FState%20and%20matriculation%20schools...",
+              "domain": "www.techimply.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "ezyo.in",
+          "title": "Education CRM for Schools & Institutes",
+          "url": "https://ezyo.in/education-crm/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://ezyo.in › education-crm",
+          "website_name": "ezyo.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Ezyo education CRM connects enquiries, student records, fee follow-up and communication workflows for schools, coaching centres and institutes. Call 90767 ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Ezyo education CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Which CRM is most used in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What CRMs do universities use?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which ERP system is best for educational institutions?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is CRM in EdTech?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "www.theceo.in",
+          "title": "BEST CRM FOR THE EDUCATION SECTOR, THE MARKET ...",
+          "url": "https://www.theceo.in/industry/it-services/best-software-for-your-business/best-crm-for-the-education-sector-the-market-experts",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.theceo.in › ... › Software Solutions",
+          "website_name": "theceo.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Salesforce is singlehandedly one of the best CRM application. Hubspot This is one of the best CRM software for schools and educational institutes who are ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Salesforce"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "theeazy.io",
+          "title": "Best CRM for Education: 8 Platforms Compared on 20 ...",
+          "url": "https://theeazy.io/blog/best-crm-for-education-8-platforms-compared-on-20-features",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://theeazy.io › blog › best-crm-for-education-8-platf...",
+          "website_name": "TheEazy",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "29 Jan 2026 — Discover crm for education. Best CRM for Education — complete guide with strategies, features, and expert recommendations for your business.",
+          "pre_snippet": "01/29/2026 00:00:00",
+          "extended_snippet": "4.8(2,400)  · Free · ‎Business/Productivity",
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 2400,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Best CRM for Education"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-01-29 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.meritto.com",
+          "title": "How CRM software helps educational organizations grow ...",
+          "url": "https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.meritto.com › blog › how-crm-software-hel...",
+          "website_name": "Meritto",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "11 Apr 2025 — The platform is intuitive, flexible, and designed for real-world education workflows. Over 1000+ educational institutions already trust Meritto ... Read more",
+          "pre_snippet": "04/11/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Meritto"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/#:~:text=The%20platform%20is%20intuitive%2C%20flexible%2C,their%20admissions%20and%20enrollment%20operations.",
+              "domain": "www.meritto.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-04-11 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.techimply.com",
+          "title": "20 Best Recruitment CRM Software for Education",
+          "url": "https://www.techimply.com/software/recruitment-crm-software/education",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.techimply.com › software › education",
+          "website_name": "Techimply",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Best Recruitment CRM Software for Education business in India ; Pipedrive. The easy and effective CRM for closing deals. 5.0 ; Salesforce. Salesforce for SMBs Now ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Pipedrive"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.techimply.com/software/recruitment-crm-software/education#:~:text=Best%20Recruitment%20CRM%20Software%20for,Education%20business%20in%20India&text=Pipedrive,5.0&text=Salesforce,SMBs%20Now%20at%20Special%20Pricing",
+              "domain": "www.techimply.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "neodove.com",
+          "title": "Discover the Best CRM Software for Education Institutes",
+          "url": "https://neodove.com/blog/best-crm-software-for-education-institutes/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://neodove.com › blog",
+          "website_name": "NeoDove",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "19 Aug 2025 — Boost admissions with the best CRM software for education institutes. Manage leads, automate follow-ups, and improve student engagement ...",
+          "pre_snippet": "08/19/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "best CRM software for education institutes"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-08-19 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "www.spotsaas.com",
+          "title": "Best CRM Software for Schools & Universities (2026)",
+          "url": "https://www.spotsaas.com/category/crm-software/for-education",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.spotsaas.com › CRM Software",
+          "website_name": "Spotsaas",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "The best CRM software for schools and universities includes Salesforce, HubSpot, and Zoho. These platforms offer features tailored to student engagement,",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Salesforce, HubSpot, and Zoho"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "www.linkedin.com",
+          "title": "Top 10 Educational CRM Development Companies in ...",
+          "url": "https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.linkedin.com › pulse › top-10-educational-c...",
+          "website_name": "LinkedIn",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "10 Nov 2025 — ECSOFT is an experienced ERP and CRM provider with more than two decades of expertise in industrial and institutional technology solutions. Read more",
+          "pre_snippet": "11/10/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "ECSOFT"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.linkedin.com/pulse/top-10-educational-crm-development-companies-chennai-qummc#:~:text=ECSOFT%20is%20an%20experienced%20ERP,industrial%20and%20institutional%20technology%20solutions.",
+              "domain": "www.linkedin.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-11-10 00:00:00 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

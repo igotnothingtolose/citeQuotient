@@ -1,0 +1,119 @@
+{
+  "id": "12041753-3391-0626-0000-387463be61f1",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0152 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-387463be61f1"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best marketing agency in noida",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A01|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best marketing agency in noida",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "3.5 Flash-Lite",
+      "datetime": "2026-12-04 17:55:01 +00:00",
+      "markdown": "Noida is a major hub for digital and performance marketing agencies, catering to everything from local startups to global enterprises. Because \"the best\" agency depends heavily on your specific goals (e.g., SEO, paid ads, branding, or e-commerce), top-rated agencies in Noida are categorized below by their core strengths:\n\n### 1. Established & Full-Service Agencies\n\n* **Techmagnate:** One of the most prominent names in the Delhi-NCR region. They specialize in enterprise SEO, large-scale paid campaigns, and comprehensive digital marketing strategies. Best for large brands and established businesses looking for high-volume growth.\n* **DigitalOye:** Operating with over two decades of experience, they are a well-established player focusing on AI-powered SEO, PPC, social media, and e-commerce marketing.\n* **SARC Technology:** Known for offering 360-degree digital solutions (SEO, SMM, PPC, and web design) with a strong track record across education, real estate, and e-commerceWhen looking for the best marketing agency in Noida, several top-rated firms stand out for their expertise in digital marketing, SEO, social media management, and performance marketing. Depending on whether you are looking for a startup-friendly agency or a large-scale enterprise partner, here are some of the most prominent marketing agencies located in Noida:\n\n### Top Marketing Agencies in Noida\n\n* **echologyx**\n  *   * **Specialties:** Digital marketing, SEO, brand strategy, web development, and performance marketing.\n  * **Overview:** Known for data-driven strategies and a strong focus on ROI, they work with both emerging brands and established enterprises.\n* **Techmagnate**\n  *   * **Specialties:** Enterprise SEO, PPC, app store optimization (ASO), and comprehensive digital marketing.\n  * **Overview:** One of India's leading digital marketing agencies with a robust presence in Noida, known for handling large-scale SEO and lead generation campaigns.\n* **ValueFirst (or local performance agencies like PageTraffic / Brandhype)**\n  *   * **Brandhype Digital:** Highly regarded for social media management, lead generation, and local SEO, especially for small to medium-sized businesses (SMBs).\n  * **PageTraffic:** A well-established SEO and digital marketing agency offering customized search engine optimization and web design services.\n* **imark Infotech**\n  *   * **Specialties:** Web design, SEO, social media marketing, and pay-per-click (PPC) advertising.\n  * **Overview:** Popular among growing businesses looking for affordable, end-to-end digital marketing solutions.\n\n### How to Choose the Right Agency for Your Needs\n\n1.  **Define Your Goals:** Are you looking to build brand awareness (social media, PR) or drive direct sales (performance marketing, PPC, e-commerce SEO)?\n2.  **Check Case Studies:** Ask prospective agencies for proven results or case studies within your specific industry.\n3.  **Transparency & Reporting:** Ensure they provide regular, easy-to-understand performance reports detailing key metrics like traffic, conversion rates, and ROI.\n\nWant help outlining a brief or questionnaire to send to these agencies?\n\nHelp me write a professional agency brief and questionnaire to send to digital marketing agencies in Noida.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Noida is a major hub for digital and performance marketing agencies, catering to everything from local startups to global enterprises. Because \"the best\" agency depends heavily on your specific goals (e.g., SEO, paid ads, branding, or e-commerce), top-rated agencies in Noida are categorized below by their core strengths:",
+          "original_text": "Noida is a major hub for digital and performance marketing agencies, catering to everything from local startups to global enterprises. Because \"the best\" agency depends heavily on your specific goals (e.g., SEO, paid ads, branding, or e-commerce), top-rated agencies in Noida are categorized below by their core strengths:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### 1. Established & Full-Service Agencies",
+          "original_text": "1. Established & Full-Service Agencies",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Techmagnate:** One of the most prominent names in the Delhi-NCR region. They specialize in enterprise SEO, large-scale paid campaigns, and comprehensive digital marketing strategies. Best for large brands and established businesses looking for high-volume growth.\n* **DigitalOye:** Operating with over two decades of experience, they are a well-established player focusing on AI-powered SEO, PPC, social media, and e-commerce marketing.\n* **SARC Technology:** Known for offering 360-degree digital solutions (SEO, SMM, PPC, and web design) with a strong track record across education, real estate, and e-commerceWhen looking for the best marketing agency in Noida, several top-rated firms stand out for their expertise in digital marketing, SEO, social media management, and performance marketing. Depending on whether you are looking for a startup-friendly agency or a large-scale enterprise partner, here are some of the most prominent marketing agencies located in Noida:",
+          "original_text": "Techmagnate: One of the most prominent names in the Delhi-NCR region. They specialize in enterprise SEO, large-scale paid campaigns, and comprehensive digital marketing strategies. Best for large brands and established businesses looking for high-volume growth.\nDigitalOye: Operating with over two decades of experience, they are a well-established player focusing on AI-powered SEO, PPC, social media, and e-commerce marketing.\nSARC Technology: Known for offering 360-degree digital solutions (SEO, SMM, PPC, and web design) with a strong track record across education, real estate, and e-commerceWhen looking for the best marketing agency in Noida, several top-rated firms stand out for their expertise in digital marketing, SEO, social media management, and performance marketing. Depending on whether you are looking for a startup-friendly agency or a large-scale enterprise partner, here are some of the most prominent marketing agencies located in Noida:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### Top Marketing Agencies in Noida",
+          "original_text": "Top Marketing Agencies in Noida",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "* **echologyx**\n  *   * **Specialties:** Digital marketing, SEO, brand strategy, web development, and performance marketing.\n  * **Overview:** Known for data-driven strategies and a strong focus on ROI, they work with both emerging brands and established enterprises.\n* **Techmagnate**\n  *   * **Specialties:** Enterprise SEO, PPC, app store optimization (ASO), and comprehensive digital marketing.\n  * **Overview:** One of India's leading digital marketing agencies with a robust presence in Noida, known for handling large-scale SEO and lead generation campaigns.\n* **ValueFirst (or local performance agencies like PageTraffic / Brandhype)**\n  *   * **Brandhype Digital:** Highly regarded for social media management, lead generation, and local SEO, especially for small to medium-sized businesses (SMBs).\n  * **PageTraffic:** A well-established SEO and digital marketing agency offering customized search engine optimization and web design services.\n* **imark Infotech**\n  *   * **Specialties:** Web design, SEO, social media marketing, and pay-per-click (PPC) advertising.\n  * **Overview:** Popular among growing businesses looking for affordable, end-to-end digital marketing solutions.",
+          "original_text": "echologyx\nSpecialties: Digital marketing, SEO, brand strategy, web development, and performance marketing.\nOverview: Known for data-driven strategies and a strong focus on ROI, they work with both emerging brands and established enterprises.\nTechmagnate\nSpecialties: Enterprise SEO, PPC, app store optimization (ASO), and comprehensive digital marketing.\nOverview: One of India's leading digital marketing agencies with a robust presence in Noida, known for handling large-scale SEO and lead generation campaigns.\nValueFirst (or local performance agencies like PageTraffic / Brandhype)\nBrandhype Digital: Highly regarded for social media management, lead generation, and local SEO, especially for small to medium-sized businesses (SMBs).\nPageTraffic: A well-established SEO and digital marketing agency offering customized search engine optimization and web design services.\nimark Infotech\nSpecialties: Web design, SEO, social media marketing, and pay-per-click (PPC) advertising.\nOverview: Popular among growing businesses looking for affordable, end-to-end digital marketing solutions.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "### How to Choose the Right Agency for Your Needs",
+          "original_text": "How to Choose the Right Agency for Your Needs",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "1.  **Define Your Goals:** Are you looking to build brand awareness (social media, PR) or drive direct sales (performance marketing, PPC, e-commerce SEO)?\n2.  **Check Case Studies:** Ask prospective agencies for proven results or case studies within your specific industry.\n3.  **Transparency & Reporting:** Ensure they provide regular, easy-to-understand performance reports detailing key metrics like traffic, conversion rates, and ROI.",
+          "original_text": "Define Your Goals: Are you looking to build brand awareness (social media, PR) or drive direct sales (performance marketing, PPC, e-commerce SEO)?\nCheck Case Studies: Ask prospective agencies for proven results or case studies within your specific industry.\nTransparency & Reporting: Ensure they provide regular, easy-to-understand performance reports detailing key metrics like traffic, conversion rates, and ROI.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "Want help outlining a brief or questionnaire to send to these agencies?",
+          "original_text": "Want help outlining a brief or questionnaire to send to these agencies?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 9,
+          "markdown": "Help me write a professional agency brief and questionnaire to send to digital marketing agencies in Noida.",
+          "original_text": "Help me write a professional agency brief and questionnaire to send to digital marketing agencies in Noida.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

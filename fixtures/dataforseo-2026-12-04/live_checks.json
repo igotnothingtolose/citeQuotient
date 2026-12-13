@@ -1,0 +1,41 @@
+{
+  "checked_on": "4-5 Dec 2026, from Noida, logged out",
+  "method": "Each prompt asked once on each live site (Google AI Overview, Google AI Mode, chatgpt.com, gemini.google.com) in a signed-out browser. Brands were detected with the same brands.csv list the reports use.",
+  "checks": {
+    "A01": {
+      "ai_overview": ["Digital Magma", "PraharX Technologies", "Bliss Marcom"],
+      "ai_mode": ["DigiStreet Media", "Adsdad Digital", "Bliss Marcom", "PraharX Technologies", "Digital Magma"],
+      "chatgpt": ["ROI Hunt", "DigiStreet Media", "Digital Asia", "PromotionAdda", "AP Web World", "SolvoBiz", "ViralBulls"],
+      "gemini": ["Techmagnate", "PageTraffic", "EZ Rankings", "Wildnet Technologies", "DigitalOye", "Tronologic", "Singsys"]
+    },
+    "A03": {
+      "ai_overview": ["Techmagnate", "PageTraffic", "PraharX Technologies", "Digital Magma", "ROI Hunt", "Cinzel India"],
+      "ai_mode": ["Wildnet Technologies", "ROI Hunt", "DigiDir"],
+      "chatgpt": ["PromotionAdda", "EZ Rankings", "Digital Asia", "Wildnet Technologies", "Digital Magma"],
+      "gemini": ["Tronologic", "PageTraffic", "Wildnet Technologies", "EZ Rankings"]
+    },
+    "A07": {
+      "ai_overview": ["Techmagnate", "EZ Rankings", "PageTraffic"],
+      "ai_mode": ["Wildnet Technologies", "PraharX Technologies", "Adsdad Digital", "DigitalOye", "BM Digital Utilization"],
+      "chatgpt": ["ROI Hunt", "Digital Asia", "AP Web World", "PromotionAdda", "ViralBulls", "DigiStreet Media"],
+      "gemini": ["ViralBulls", "Wildnet Technologies", "EZ Rankings", "PageTraffic", "Sociapa", "ROI Mantra", "Drona Infotech"]
+    },
+    "B01": {
+      "ai_overview": ["Zoho CRM", "Pipeline CRM", "Freshsales", "HubSpot", "TeleCRM", "Kylas", "Salesforce", "Odoo"],
+      "ai_mode": ["Zoho CRM", "HubSpot", "Salesforce", "Pipedrive", "TeleCRM", "Kylas", "Odoo"],
+      "chatgpt": ["Zoho CRM", "Freshsales", "HubSpot", "Kylas", "LeadSquared", "TeleCRM"],
+      "gemini": ["Zoho CRM", "Freshsales", "HubSpot", "Kylas", "TeleCRM", "Interakt"]
+    },
+    "B04": {
+      "ai_mode": ["TeleCRM", "Interakt", "Zoho CRM", "Freshsales"],
+      "chatgpt": ["Salesforce", "HubSpot", "Zoho CRM", "TeleCRM", "Interakt", "WATI", "Kylas"],
+      "gemini": ["Pipeline CRM", "Zoho CRM", "Kylas", "TeleCRM", "WATI", "Interakt", "Freshsales"]
+    },
+    "C01": {
+      "ai_overview": ["The Derma Co", "Deconstruct", "Minimalist", "Dr. Sheth's", "La Roche-Posay", "Lakme", "Beauty of Joseon"],
+      "ai_mode": ["Cetaphil", "Fixderma", "Re'equil"],
+      "chatgpt": ["Re'equil", "Plum", "Minimalist", "Fixderma"],
+      "gemini": ["Re'equil", "La Roche-Posay", "Pilgrim", "Deconstruct", "Minimalist", "Neutrogena"]
+    }
+  }
+}

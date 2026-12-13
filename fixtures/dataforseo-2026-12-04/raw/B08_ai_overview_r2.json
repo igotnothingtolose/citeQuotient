@@ -1,0 +1,641 @@
+{
+  "id": "12041753-3391-0066-0000-349715fa2fc4",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0423 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-349715fa2fc4"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B08|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=whatsapp%20ke%20saath%20kaam%20karne%20wala%20crm%20kaunsa%20accha%20hai&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:19 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask"
+      ],
+      "se_results_count": 76,
+      "pages_count": 1,
+      "items_count": 11,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "India mein **Interakt**,  [Highlight start] **Bitespeed**, **Freshchat**, **Respond.io** [Highlight end] , aur **DelightChat** WhatsApp ke saath kaam karne wale popular CRM aur messaging tools hain. Kaunsa sabse accha hai, yeh aapke business type (jaise D2C/e-commerce, service/sales team, ya customer support) par depend karta hai.[[1]](https://www.interakt.shop/whatsapp-business-api/whatsapp-messaging-best-practices/)[[2]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)[[3]](https://gallabox.com/blog/whatsapp-crm-providers)\n\n### D2C aur E-commerce ke liye\n\n- **Bitespeed** : Cart recovery, chat automation, aur WhatsApp marketing tools ko ek saath jodta hai, jo online stores ke liye kaafi helpful hai (Analytics Insight).\n- **DelightChat** : DTC brands ke liye bana hai, jisme team inbox, WhatsApp marketing, aur automation milte hain (Analytics Insight).[[1]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)\n\n### Sales, Leads aur Customer Support ke liye\n\n- **Interakt** : Jio Haptik se backed yeh platform small se mid-sized businesses ke liye kaafi chalta hai aur official WhatsApp Business API ke saath 2-way messaging aur notifications support karta hai (Analytics Insight, Interakt).[[1]](https://www.interakt.shop/whatsapp-business-api/whatsapp-messaging-best-practices/)[[2]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)\n- **Freshchat** : Freshworks ka yeh tool support aur sales dono ke liye kaam aata hai, jisme unified customer view aur WhatsApp integration milta hai (Analytics Insight).[[1]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)\n- **Respond.io** : WhatsApp aur baaki messaging channels ko ek inbox mein laata hai, jisse multi-channel leads aur chats manage karna aasaan hota hai (Analytics Insight).[[1]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)\n\nAapka **business type** (jaise e-commerce, real estate, coaching, ya service) aur **team size** kya hai? Iske hisaab se main aapke liye zyada suited options chhant sakta hoon.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "India mein Interakt,  [Highlight start] Bitespeed, Freshchat, Respond.io [Highlight end] , aur DelightChat WhatsApp ke saath kaam karne wale popular CRM aur messaging tools hain. Kaunsa sabse accha hai, yeh aapke business type (jaise D2C/e-commerce, service/sales team, ya customer support) par depend karta hai.",
+              "markdown": "India mein **Interakt**,  [Highlight start] **Bitespeed**, **Freshchat**, **Respond.io** [Highlight end] , aur **DelightChat** WhatsApp ke saath kaam karne wale popular CRM aur messaging tools hain. Kaunsa sabse accha hai, yeh aapke business type (jaise D2C/e-commerce, service/sales team, ya customer support) par depend karta hai.[[1]](https://www.interakt.shop/whatsapp-business-api/whatsapp-messaging-best-practices/)[[2]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)[[3]](https://gallabox.com/blog/whatsapp-crm-providers)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Interakt",
+                  "domain": "www.interakt.shop",
+                  "url": "https://www.interakt.shop/whatsapp-business-api/whatsapp-messaging-best-practices/",
+                  "title": "Best Practices for 2‑Way Conversations Using WhatsApp API",
+                  "text": "Two-way messaging on WhatsApp drives: * – Real-time engagement. – Higher customer satisfaction. – Faster query resolution. – Impro..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Analytics Insight",
+                  "domain": "www.analyticsinsight.net",
+                  "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india",
+                  "title": "Best WhatsApp CRM Providers in India",
+                  "text": "# Best WhatsApp CRM Providers in India * Bitespeed: More than just a CRM - Bitespeed combines WhatsApp with cart recovery, chat au..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Gallabox",
+                  "domain": "gallabox.com",
+                  "url": "https://gallabox.com/blog/whatsapp-crm-providers",
+                  "title": "Top WhatsApp CRM Providers in India: Features & Guide",
+                  "text": "# What is a WhatsApp CRM? A WhatsApp CRM is a communication powerhouse built into the world's most used messaging app. It lets you..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "D2C aur E-commerce ke liye",
+              "text": "Bitespeed : Cart recovery, chat automation, aur WhatsApp marketing tools ko ek saath jodta hai, jo online stores ke liye kaafi helpful hai (Analytics Insight). DelightChat : DTC brands ke liye bana hai, jisme team inbox, WhatsApp marketing, aur automation milte hain (Analytics Insight).",
+              "markdown": "- **Bitespeed** : Cart recovery, chat automation, aur WhatsApp marketing tools ko ek saath jodta hai, jo online stores ke liye kaafi helpful hai (Analytics Insight).\n- **DelightChat** : DTC brands ke liye bana hai, jisme team inbox, WhatsApp marketing, aur automation milte hain (Analytics Insight).[[1]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Analytics Insight",
+                  "domain": "www.analyticsinsight.net",
+                  "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india",
+                  "title": "Best WhatsApp CRM Providers in India",
+                  "text": "# Best WhatsApp CRM Providers in India * Bitespeed: More than just a CRM - Bitespeed combines WhatsApp with cart recovery, chat automation, and marketing tools for..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Sales, Leads aur Customer Support ke liye",
+              "text": "Interakt : Jio Haptik se backed yeh platform small se mid-sized businesses ke liye kaafi chalta hai aur official WhatsApp Business API ke saath 2-way messaging aur notifications support karta hai (Analytics Insight, Interakt). Freshchat : Freshworks ka yeh tool support aur sales dono ke liye kaam aata hai, jisme unified customer view aur WhatsApp integration milta hai (Analytics Insight). Respond.io : WhatsApp aur baaki messaging channels ko ek inbox mein laata hai, jisse multi-channel leads aur chats manage karna aasaan hota hai (Analytics Insight).",
+              "markdown": "- **Interakt** : Jio Haptik se backed yeh platform small se mid-sized businesses ke liye kaafi chalta hai aur official WhatsApp Business API ke saath 2-way messaging aur notifications support karta hai (Analytics Insight, Interakt).[[1]](https://www.interakt.shop/whatsapp-business-api/whatsapp-messaging-best-practices/)[[2]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)\n- **Freshchat** : Freshworks ka yeh tool support aur sales dono ke liye kaam aata hai, jisme unified customer view aur WhatsApp integration milta hai (Analytics Insight).[[1]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)\n- **Respond.io** : WhatsApp aur baaki messaging channels ko ek inbox mein laata hai, jisse multi-channel leads aur chats manage karna aasaan hota hai (Analytics Insight).[[1]](https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Interakt",
+                  "domain": "www.interakt.shop",
+                  "url": "https://www.interakt.shop/whatsapp-business-api/whatsapp-messaging-best-practices/",
+                  "title": "Best Practices for 2‑Way Conversations Using WhatsApp API",
+                  "text": "Two-way messaging on WhatsApp drives: * – Real-time engagement. – Higher customer satisfaction. – Faster query resolution. – Improved conversion rates. * – Use an ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Analytics Insight",
+                  "domain": "www.analyticsinsight.net",
+                  "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india",
+                  "title": "Best WhatsApp CRM Providers in India",
+                  "text": "# Best WhatsApp CRM Providers in India * Bitespeed: More than just a CRM - Bitespeed combines WhatsApp with cart recovery, chat automation, and marketing tools for..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Aapka business type (jaise e-commerce, real estate, coaching, ya service) aur team size kya hai? Iske hisaab se main aapke liye zyada suited options chhant sakta hoon.",
+              "markdown": "Aapka **business type** (jaise e-commerce, real estate, coaching, ya service) aur **team size** kya hai? Iske hisaab se main aapke liye zyada suited options chhant sakta hoon.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Analytics Insight",
+              "domain": "www.analyticsinsight.net",
+              "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india",
+              "title": "Best WhatsApp CRM Providers in India",
+              "text": "# Best WhatsApp CRM Providers in India * Bitespeed: More than just a CRM - Bitespeed combines WhatsApp with cart recovery, chat automation, and marketing tools for..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Interakt",
+              "domain": "www.interakt.shop",
+              "url": "https://www.interakt.shop/whatsapp-business-api/whatsapp-messaging-best-practices/",
+              "title": "Best Practices for 2‑Way Conversations Using WhatsApp API",
+              "text": "Two-way messaging on WhatsApp drives: * – Real-time engagement. – Higher customer satisfaction. – Faster query resolution. – Improved conversion rates. * – Use an ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Gallabox",
+              "domain": "gallabox.com",
+              "url": "https://gallabox.com/blog/whatsapp-crm-providers",
+              "title": "Top WhatsApp CRM Providers in India: Features & Guide",
+              "text": "# What is a WhatsApp CRM? A WhatsApp CRM is a communication powerhouse built into the world's most used messaging app. It lets you manage and optimize all your cus..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.analyticsinsight.net",
+          "title": "Best WhatsApp CRM Providers in India",
+          "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.analyticsinsight.net › Tech news",
+          "website_name": "Analytics Insight",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Wati : Built for growing teams, Wati offers seamless access to the WhatsApp Business API with automation, broadcasts, and shared inboxes - all in one place! Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Wati"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india#:~:text=Wati%3A%20Built%20for%20growing%20teams%2C,-%20all%20in%20one%20place!",
+              "domain": "www.analyticsinsight.net"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "CRM कितने प्रकार की होती है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "CRM का पूरा नाम क्या है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "WhatsApp से पैसे कैसे कमाएं?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "बैंक में CRM क्या होता है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "gallabox.com",
+          "title": "Top WhatsApp CRM Providers in India: Features & Guide",
+          "url": "https://gallabox.com/blog/whatsapp-crm-providers",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://gallabox.com › blog › whatsapp-crm-providers",
+          "website_name": "Gallabox",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "20 Jun 2025 — Gallabox is a no-code WhatsApp CRM built for scaling sales. It helps you automate campaigns, assign leads, and manage conversations from a ... Read more",
+          "pre_snippet": "06/20/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Gallabox"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://gallabox.com/blog/whatsapp-crm-providers#:~:text=Gallabox%20is%20a%20no-code%20WhatsApp,from%20a%20single%2C%20intuitive%20workspace.",
+              "domain": "gallabox.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-06-20 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "www.freelistingindia.in",
+          "title": "Best WhatsApp CRM for small businesses",
+          "url": "https://www.freelistingindia.in/listings/best-whatsapp-crm-for-small-businesses",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.freelistingindia.in › Online Service",
+          "website_name": "FreeListingIndia",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Finding the right Best WhatsApp CRM software can be a game-changer for small businesses. It helps you easily manage customer conversations, ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best WhatsApp CRM software"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.freelistingindia.in/listings/best-whatsapp-crm-for-small-businesses#:~:text=Finding%20the%20right%20Best%20WhatsApp,customer%20information%20organized%E2%80%94all%20within%20WhatsApp.",
+              "domain": "www.freelistingindia.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[10]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "WA CRM Automation Tools | WhatsApp Marketing Software",
+          "url": "https://www.youtube.com/watch?v=HJeuS1BcqRA",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "7 months ago",
+          "website_name": "YouTube · Flypped Hindi",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": "WA CRM Automation Tools | WhatsApp Marketing Software | Allows Free Update. WhatsApp: +8801305367222 Mail: info@sadigitalmart.com",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WA CRM Automation Tools"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-04-13 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[12]/div[1]/div[1]",
+          "domain": "advertz.co",
+          "title": "Best WhatsApp CRM & Business API Platforms in India (2026)",
+          "url": "https://advertz.co/compare/best-whatsapp-crm-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://advertz.co › Comparisons",
+          "website_name": "advertz.co",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "15 Oct 2026 — The most widely used WhatsApp CRM and Business API platforms in India are Advertz, WATI, Interakt and AiSensy. Choose based on three things: ...",
+          "pre_snippet": "10/15/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Advertz, WATI, Interakt and AiSensy"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-10-15 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "Whatsapp CRM Extention || Whatsapp Marketing Software",
+          "url": "https://www.youtube.com/shorts/S7fgTUUcgxI",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "390+ views  ·  2 years ago",
+          "website_name": "YouTube · GST Suvidha Kendra",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": "For Order Call or whatsapp CALL :- 8899999849. Whatsapp CRM Free || Whatsapp CRM Extention || Whatsapp Marketing Software",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Whatsapp CRM Free"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-12-12 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.onlinegrowthhub.in",
+          "title": "Best WhatsApp CRM & Follow-Up Automation Tool (2026)",
+          "url": "https://www.onlinegrowthhub.in/blog/wacrm-best-whatsapp-crm-automation-software-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.onlinegrowthhub.in › Blog",
+          "website_name": "Online Growth Hub",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "23 Oct 2026 — WACRM: The #1 WhatsApp CRM & Follow-Up Automation Software in India (2026 Review) ... Tired of losing leads on WhatsApp? Discover WACRM by Online ... Read more",
+          "pre_snippet": "10/23/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WACRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.onlinegrowthhub.in/blog/wacrm-best-whatsapp-crm-automation-software-india#:~:text=WACRM%3A%20The%20%231%20WhatsApp%20CRM,Software%20in%20India%20(2026%20Review)&text=Tired%20of%20losing%20leads%20on,WhatsApp%3F%20Discover%20WACRM%20by%20Online",
+              "domain": "www.onlinegrowthhub.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-10-23 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[16]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "Ultimate WhatsApp CRM Guide 2026",
+          "url": "https://www.youtube.com/shorts/XelxeKaYQB4",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.youtube.com · 25 Apr 2026",
+          "website_name": "YouTube · BUZZ SEARCH",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": "Ultimate WhatsApp CRM Guide 2026 🚀 | Track & Convert Leads Easily - YouTube",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Ultimate WhatsApp CRM Guide 2026"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-04-25 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[18]/div[1]/div[1]",
+          "domain": "www.linkedin.com",
+          "title": "Junkies Coder - Mobile App Development Company's Post",
+          "url": "https://www.linkedin.com/posts/junkiescoder_top-5-whatsapp-crm-platforms-for-growing-activity-7516125801113726976-g4qA",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "270+ reactions  ·  1 month ago",
+          "website_name": "LinkedIn · CRYPTO KING WAQAS",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "... WhatsApp CRM platforms available, which one should you choose? Why does the right WhatsApp CRM matter? ✓ Automate repetitive conversations ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WhatsApp CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

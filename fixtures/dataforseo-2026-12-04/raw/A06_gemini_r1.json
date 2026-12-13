@@ -1,0 +1,182 @@
+{
+  "id": "12041753-3391-0626-0000-86fd808b5a62",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0226 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-86fd808b5a62"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "affordable digital marketing agency in noida for startups",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A06|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable digital marketing agency in noida for startups",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:24 +00:00",
+      "markdown": "Several Noida-based digital marketing agencies offer budget-friendly retainers, modular packages, and startup-focused growth models:[superbcompanies.com](https://superbcompanies.com/categories/digital-marketing-agencies-for-startups-in-noida/#:~:text=These%20experts%20provide%20comprehensive%20services%2C%20including%20SEO%2C,Ltd.%20Claimed.%20Innovative%20%7C%20Gracious%20%7C%20Inspired.)\n\n| Agency | Primary Strengths | Best Fit For |\n| :--- | :--- | :--- |\n| **EZ Rankings** | AI-enabled SEO, PPC, and Online Reputation Management (ORM) with tiered small-business packages | Early-stage startups needing structured, predictable monthly SEO and paid search |\n| **eSearch Logix** | Comprehensive SEO, GEO (Generative Engine Optimization), link building, and web development | Startups building organic visibility across both Google and AI search engines |\n| **Digital Asia** | Cost-effective bundled packages covering branding, website setup, social media, and Google Ads | Bootstrapped local startups or D2C brands needing zero-to-one launch support |\n| **ViralGraphs** | Lean team (under 10 specialists) focused on data-driven social media and viral organic growth | Consumer apps and early-stage brands prioritizing agile social traction over heavy retainers |\n| **OneMetrik** | AI-powered attribution, CRM-connected campaigns, and performance ads across Google, Meta, and LinkedIn | B2B SaaS and fintech startups focused strictly on pipeline and lowering Customer Acquisition Cost (CAC) |\n| **Digiwin Media Solutions** | Revenue-focused SEO and web optimization tailored for Indian SMBs and growing startups | Domestic service or e-commerce startups looking for measurable lead generation |\n\n---\n\n### Typical Noida Startup Pricing & Engagement Models\n\n* **Starter Retainers (₹15,000 – ₹35,000/month):** Usually covers basic local SEO, Google Business Profile management, and 8–12 social media creatives per month.\n* **Growth Retainers (₹40,000 – ₹80,000/month):** Includes full technical SEO, content creation, and management of Google/Meta ad campaigns (excluding actual ad spend).\n* **Performance / Hybrid Models:** Boutique Noida agencies often accept a lower base retainer paired with a percentage of ad spend (typically 10–15%) or qualified-lead milestones.\n\n### How to Vet Before Signing\n\n1.  **Ask for startup-specific case studies:** Request proof of how they scaled a brand from near-zero traffic rather than showcasing enterprise clients with massive ad budgets.\n2.  **Avoid 6-month lock-in contracts:** Opt for a 3-month pilot with clear KPIs (e.g., cost per qualified lead or organic keyword movement) before committing long-term.\n3.  **Verify account ownership:** Ensure your startup retains admin ownership of all Google Ads, Meta Business Manager, and Google Analytics accounts from day one.\n\nCompare B2B vs. B2C marketing agency strategies -> Compare what a B2B startup vs. a B2C startup should look for when hiring a digital marketing agency in Noida.\n\nCreate a checklist of questions to ask agencies -> Create a checklist of questions to ask a digital marketing agency during discovery calls before signing a contract.\n\nEstimate a realistic monthly marketing budget -> Help me estimate a realistic monthly digital marketing budget and ad spend split for an early-stage Indian startup.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Digital Marketing Agencies for Startups in Noida - Dec 2026",
+          "snippet": " These experts provide comprehensive services, including SEO, PPC \ncampaigns, social media management, and content creation, helping startups \nlike yours stand ou...",
+          "domain": "superbcompanies.com",
+          "url": "https://superbcompanies.com/categories/digital-marketing-agencies-for-startups-in-noida/#:~:text=These%20experts%20provide%20comprehensive%20services%2C%20including%20SEO%2C,Ltd.%20Claimed.%20Innovative%20%7C%20Gracious%20%7C%20Inspired.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSMNp1wwVBE51xCwTv84PyBHQfFSz89D_f2-4U1uoWSsq1ShLVNl1K8WVu4muZfuriaUtHFhPecP3le377cQ59A_zUDQZPhewUIHqIYSOw",
+          "source_name": "SuperbCompanies",
+          "publication_date": null,
+          "markdown": "Several Noida-based digital marketing agencies offer budget-friendly retainers, modular packages, and startup-focused growth models:"
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Several Noida-based digital marketing agencies offer budget-friendly retainers, modular packages, and startup-focused growth models:[superbcompanies.com](https://superbcompanies.com/categories/digital-marketing-agencies-for-startups-in-noida/#:~:text=These%20experts%20provide%20comprehensive%20services%2C%20including%20SEO%2C,Ltd.%20Claimed.%20Innovative%20%7C%20Gracious%20%7C%20Inspired.)",
+          "original_text": "Several Noida-based digital marketing agencies offer budget-friendly retainers, modular packages, and startup-focused growth models:",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Digital Marketing Agencies for Startups in Noida - Dec 2026",
+              "snippet": " These experts provide comprehensive services, including SEO, PPC \ncampaigns, social media management, and content creation, helping startups \nlike yours stand ou...",
+              "domain": "superbcompanies.com",
+              "url": "https://superbcompanies.com/categories/digital-marketing-agencies-for-startups-in-noida/#:~:text=These%20experts%20provide%20comprehensive%20services%2C%20including%20SEO%2C,Ltd.%20Claimed.%20Innovative%20%7C%20Gracious%20%7C%20Inspired.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSMNp1wwVBE51xCwTv84PyBHQfFSz89D_f2-4U1uoWSsq1ShLVNl1K8WVu4muZfuriaUtHFhPecP3le377cQ59A_zUDQZPhewUIHqIYSOw",
+              "source_name": "SuperbCompanies",
+              "publication_date": null,
+              "markdown": "Several Noida-based digital marketing agencies offer budget-friendly retainers, modular packages, and startup-focused growth models:"
+            }
+          ]
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| Agency | Primary Strengths | Best Fit For |\n| :--- | :--- | :--- |\n| **EZ Rankings** | AI-enabled SEO, PPC, and Online Reputation Management (ORM) with tiered small-business packages | Early-stage startups needing structured, predictable monthly SEO and paid search |\n| **eSearch Logix** | Comprehensive SEO, GEO (Generative Engine Optimization), link building, and web development | Startups building organic visibility across both Google and AI search engines |\n| **Digital Asia** | Cost-effective bundled packages covering branding, website setup, social media, and Google Ads | Bootstrapped local startups or D2C brands needing zero-to-one launch support |\n| **ViralGraphs** | Lean team (under 10 specialists) focused on data-driven social media and viral organic growth | Consumer apps and early-stage brands prioritizing agile social traction over heavy retainers |\n| **OneMetrik** | AI-powered attribution, CRM-connected campaigns, and performance ads across Google, Meta, and LinkedIn | B2B SaaS and fintech startups focused strictly on pipeline and lowering Customer Acquisition Cost (CAC) |\n| **Digiwin Media Solutions** | Revenue-focused SEO and web optimization tailored for Indian SMBs and growing startups | Domestic service or e-commerce startups looking for measurable lead generation |",
+          "original_text": "Agency\tPrimary Strengths\tBest Fit For\nEZ Rankings\tAI-enabled SEO, PPC, and Online Reputation Management (ORM) with tiered small-business packages\tEarly-stage startups needing structured, predictable monthly SEO and paid search\neSearch Logix\tComprehensive SEO, GEO (Generative Engine Optimization), link building, and web development\tStartups building organic visibility across both Google and AI search engines\nDigital Asia\tCost-effective bundled packages covering branding, website setup, social media, and Google Ads\tBootstrapped local startups or D2C brands needing zero-to-one launch support\nViralGraphs\tLean team (under 10 specialists) focused on data-driven social media and viral organic growth\tConsumer apps and early-stage brands prioritizing agile social traction over heavy retainers\nOneMetrik\tAI-powered attribution, CRM-connected campaigns, and performance ads across Google, Meta, and LinkedIn\tB2B SaaS and fintech startups focused strictly on pipeline and lowering Customer Acquisition Cost (CAC)\nDigiwin Media Solutions\tRevenue-focused SEO and web optimization tailored for Indian SMBs and growing startups\tDomestic service or e-commerce startups looking for measurable lead generation",
+          "table": {
+            "table_header": [
+              "Agency",
+              "Primary Strengths",
+              "Best Fit For"
+            ],
+            "table_content": [
+              [
+                "EZ Rankings",
+                "AI-enabled SEO, PPC, and Online Reputation Management (ORM) with tiered small-business packages",
+                "Early-stage startups needing structured, predictable monthly SEO and paid search"
+              ],
+              [
+                "eSearch Logix",
+                "Comprehensive SEO, GEO (Generative Engine Optimization), link building, and web development",
+                "Startups building organic visibility across both Google and AI search engines"
+              ],
+              [
+                "Digital Asia",
+                "Cost-effective bundled packages covering branding, website setup, social media, and Google Ads",
+                "Bootstrapped local startups or D2C brands needing zero-to-one launch support"
+              ],
+              [
+                "ViralGraphs",
+                "Lean team (under 10 specialists) focused on data-driven social media and viral organic growth",
+                "Consumer apps and early-stage brands prioritizing agile social traction over heavy retainers"
+              ],
+              [
+                "OneMetrik",
+                "AI-powered attribution, CRM-connected campaigns, and performance ads across Google, Meta, and LinkedIn",
+                "B2B SaaS and fintech startups focused strictly on pipeline and lowering Customer Acquisition Cost (CAC)"
+              ],
+              [
+                "Digiwin Media Solutions",
+                "Revenue-focused SEO and web optimization tailored for Indian SMBs and growing startups",
+                "Domestic service or e-commerce startups looking for measurable lead generation"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Typical Noida Startup Pricing & Engagement Models",
+          "original_text": "Typical Noida Startup Pricing & Engagement Models",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Starter Retainers (₹15,000 – ₹35,000/month):** Usually covers basic local SEO, Google Business Profile management, and 8–12 social media creatives per month.\n* **Growth Retainers (₹40,000 – ₹80,000/month):** Includes full technical SEO, content creation, and management of Google/Meta ad campaigns (excluding actual ad spend).\n* **Performance / Hybrid Models:** Boutique Noida agencies often accept a lower base retainer paired with a percentage of ad spend (typically 10–15%) or qualified-lead milestones.",
+          "original_text": "Starter Retainers (₹15,000 – ₹35,000/month): Usually covers basic local SEO, Google Business Profile management, and 8–12 social media creatives per month.\nGrowth Retainers (₹40,000 – ₹80,000/month): Includes full technical SEO, content creation, and management of Google/Meta ad campaigns (excluding actual ad spend).\nPerformance / Hybrid Models: Boutique Noida agencies often accept a lower base retainer paired with a percentage of ad spend (typically 10–15%) or qualified-lead milestones.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### How to Vet Before Signing",
+          "original_text": "How to Vet Before Signing",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "1.  **Ask for startup-specific case studies:** Request proof of how they scaled a brand from near-zero traffic rather than showcasing enterprise clients with massive ad budgets.\n2.  **Avoid 6-month lock-in contracts:** Opt for a 3-month pilot with clear KPIs (e.g., cost per qualified lead or organic keyword movement) before committing long-term.\n3.  **Verify account ownership:** Ensure your startup retains admin ownership of all Google Ads, Meta Business Manager, and Google Analytics accounts from day one.",
+          "original_text": "Ask for startup-specific case studies: Request proof of how they scaled a brand from near-zero traffic rather than showcasing enterprise clients with massive ad budgets.\nAvoid 6-month lock-in contracts: Opt for a 3-month pilot with clear KPIs (e.g., cost per qualified lead or organic keyword movement) before committing long-term.\nVerify account ownership: Ensure your startup retains admin ownership of all Google Ads, Meta Business Manager, and Google Analytics accounts from day one.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Compare B2B vs. B2C marketing agency strategies -> Compare what a B2B startup vs. a B2C startup should look for when hiring a digital marketing agency in Noida.",
+          "original_text": "Compare B2B vs. B2C marketing agency strategies -> Compare what a B2B startup vs. a B2C startup should look for when hiring a digital marketing agency in Noida.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Create a checklist of questions to ask agencies -> Create a checklist of questions to ask a digital marketing agency during discovery calls before signing a contract.",
+          "original_text": "Create a checklist of questions to ask agencies -> Create a checklist of questions to ask a digital marketing agency during discovery calls before signing a contract.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Estimate a realistic monthly marketing budget -> Help me estimate a realistic monthly digital marketing budget and ad spend split for an early-stage Indian startup.",
+          "original_text": "Estimate a realistic monthly marketing budget -> Help me estimate a realistic monthly digital marketing budget and ad spend split for an early-stage Indian startup.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

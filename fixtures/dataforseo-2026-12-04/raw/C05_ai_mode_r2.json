@@ -1,0 +1,237 @@
+{
+  "id": "12041753-3391-0066-0000-685908ae3577",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0605 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-685908ae3577"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best indian skincare brands for sensitive skin",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C05|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best indian skincare brands for sensitive skin",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20indian%20skincare%20brands%20for%20sensitive%20skin&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:15 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Navigating Indian skincare with sensitive or reactive skin means  [Highlight start] prioritizing **transparency, fragrance-free formulations, and barrier support** over aggressive active ingredients or heavy herbal blends [Highlight end].[[1]](https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india)\n\n#### Top Indian Skincare Brands for Sensitive Skin\n\n- **Minimalist** \n\t- **Standout Vibe:** Science-first, transparent, and strictly fragrance-free.\n\t- **Why it works for sensitive skin:** They clearly list ingredient percentages and avoid essential oils, drying alcohols, and synthetic perfumes.\n\t- **Key picks:** *B12 + Oat Extract 6.5% Gentle Cleanser* and *Vitmain B12 + Repair Complex 5.5% Face Moisturizer*.\n\t- **Explore lines:** Browse through the [Minimalist Sensitive Skin Collection](https://beminimalist.co/collections/sensitive-skin).[[1]](https://beminimalist.co/collections/sensitive-skin)\n- **Dot & Key** \n\t- **Standout Vibe:** Barrier-focused, accessible, and formulation-conscious.\n\t- **Why it works for sensitive skin:** Their barrier-repair range heavily features ceramide blends, rice water, and probiotics designed to calm inflammation and reinforce the skin mantle.\n\t- **Key picks:** *Barrier Repair Face Cream with Ceramides & Hyaluronic Acid* and their fragrance-free gel options.\n\t- **Explore options:** Check user reviews and details via the [Dot & Key Barrier Repair Moisturizer on Amazon India](https://www.amazon.in/Moisturizer-Combination-Moisturization-Hyaluronic-Non-Comedogenic/dp/B0BDVG99J5).[[1]](https://www.amazon.in/Moisturizer-Combination-Moisturization-Hyaluronic-Non-Comedogenic/dp/B0BDVG99J5)[[2]](https://www.glowbareskin.com/library/blogs/best-indian-skincare-brand)\n- **Re'equil** \n\t- **Standout Vibe:** Derm-tested, clinical-grade formulations without banned or harsh irritants.\n\t- **Why it works for sensitive skin:** Widely recommended by Indian dermatologists for sensitive, acne-prone, or sun-reactive skin types, particularly known for ultra-gentle sunscreens and non-stripping washes.\n\t- **Key picks:** *Atorepair Cream* and their ultra-gentle physical/mineral sunscreens.\n- **The Derma Co.** \n\t- **Standout Vibe:** Active-meets-gentle engineering with dermatological backing.\n\t- **Why it works for sensitive skin:** Formulated by dermatologists to deliver targeted results (like soothing niacinamide or salicylic alternatives) without disrupting sensitive barriers—just be sure to check labels for specific fragrance-free tags.\n\t- **Key picks:** *Cica Glow Face Wash* or their ceramide-infused daily hydrators.\n- **Fixderma** \n\t- **Standout Vibe:** Pharma-backed functional skincare.\n\t- **Why it works for sensitive skin:** Sitting right on the line between pharmacy and cosmetics, Fixderma specializes in high-tolerance, low-allergen products ideal for eczema-prone, rosacea-prone, or hyper-reactive skin.\n\t- **Key picks:** *Shadow Sunscreen* series (specifically designed for sensitive/allergy-prone skin) and *FCL* or basic non-foaming cleansers.\n\n#### Quick Cheat-Sheet for Sensitive Skin in India\n\n| What to Look For | What to Avoid |\n|---|---|\n| **Ceramides, Oat Extract, Cica (Centella), Niacinamide (5%)** | **Artificial Fragrance / *Parfum*** |\n| **Non-foaming or low-pH cleansers** | **Essential Oils (e.g., lavender, tea tree oil)** |\n| **Mineral or hybrid UV filters** | **Denatured Alcohol high up the INCI list** |\n\nIf you'd like to narrow this down, tell me:\n\n- What is your **primary skin concern** (e.g., redness, dryness, breakouts, stinging)?\n- What specific **step in your routine** (cleanser, moisturizer, sunscreen) are you looking to buy?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Navigating Indian skincare with sensitive or reactive skin means  [Highlight start] prioritizing transparency, fragrance-free formulations, and barrier support over aggressive active ingredients or heavy herbal blends [Highlight end] .",
+              "markdown": "Navigating Indian skincare with sensitive or reactive skin means  [Highlight start] prioritizing **transparency, fragrance-free formulations, and barrier support** over aggressive active ingredients or heavy herbal blends [Highlight end].[[1]](https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Apollo Pharmacy",
+                  "domain": "www.apollopharmacy.in",
+                  "url": "https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india",
+                  "title": "Best Skincare Brands in India: Dermatologist's Guide",
+                  "text": "These are the key skincare ingredients to avoid if you have reactive or sensitive skin. * Fragrance and essential oils: Listed as ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Indian Skincare Brands for Sensitive Skin",
+              "text": "Minimalist Standout Vibe: Science-first, transparent, and strictly fragrance-free. Why it works for sensitive skin: They clearly list ingredient percentages and avoid essential oils, drying alcohols, and synthetic perfumes. Key picks: B12 + Oat Extract 6.5% Gentle Cleanser and Vitmain B12 + Repair Complex 5.5% Face Moisturizer. Explore lines: Browse through the Minimalist Sensitive Skin Collection. Dot & Key Standout Vibe: Barrier-focused, accessible, and formulation-conscious. Why it works for sensitive skin: Their barrier-repair range heavily features ceramide blends, rice water, and probiotics designed to calm inflammation and reinforce the skin mantle. Key picks: Barrier Repair Face Cream with Ceramides & Hyaluronic Acid and their fragrance-free gel options. Explore options: Check user reviews and details via the Dot & Key Barrier Repair Moisturizer on Amazon India. Re'equil Standout Vibe: Derm-tested, clinical-grade formulations without banned or harsh irritants. Why it works for sensitive skin: Widely recommended by Indian dermatologists for sensitive, acne-prone, or sun-reactive skin types, particularly known for ultra-gentle sunscreens and non-stripping washes. Key picks: Atorepair Cream and their ultra-gentle physical/mineral sunscreens. The Derma Co. Standout Vibe: Active-meets-gentle engineering with dermatological backing. Why it works for sensitive skin: Formulated by dermatologists to deliver targeted results (like soothing niacinamide or salicylic alternatives) without disrupting sensitive barriers—just be sure to check labels for specific fragrance-free tags. Key picks: Cica Glow Face Wash or their ceramide-infused daily hydrators. Fixderma Standout Vibe: Pharma-backed functional skincare. Why it works for sensitive skin: Sitting right on the line between pharmacy and cosmetics, Fixderma specializes in high-tolerance, low-allergen products ideal for eczema-prone, rosacea-prone, or hyper-reactive skin. Key picks: Shadow Sunscreen series (specifically designed for sensitive/allergy-prone skin) and FCL or basic non-foaming cleansers.",
+              "markdown": "- **Minimalist** \n\t- **Standout Vibe:** Science-first, transparent, and strictly fragrance-free.\n\t- **Why it works for sensitive skin:** They clearly list ingredient percentages and avoid essential oils, drying alcohols, and synthetic perfumes.\n\t- **Key picks:** *B12 + Oat Extract 6.5% Gentle Cleanser* and *Vitmain B12 + Repair Complex 5.5% Face Moisturizer*.\n\t- **Explore lines:** Browse through the [Minimalist Sensitive Skin Collection](https://beminimalist.co/collections/sensitive-skin).[[1]](https://beminimalist.co/collections/sensitive-skin)\n- **Dot & Key** \n\t- **Standout Vibe:** Barrier-focused, accessible, and formulation-conscious.\n\t- **Why it works for sensitive skin:** Their barrier-repair range heavily features ceramide blends, rice water, and probiotics designed to calm inflammation and reinforce the skin mantle.\n\t- **Key picks:** *Barrier Repair Face Cream with Ceramides & Hyaluronic Acid* and their fragrance-free gel options.\n\t- **Explore options:** Check user reviews and details via the [Dot & Key Barrier Repair Moisturizer on Amazon India](https://www.amazon.in/Moisturizer-Combination-Moisturization-Hyaluronic-Non-Comedogenic/dp/B0BDVG99J5).[[1]](https://www.amazon.in/Moisturizer-Combination-Moisturization-Hyaluronic-Non-Comedogenic/dp/B0BDVG99J5)[[2]](https://www.glowbareskin.com/library/blogs/best-indian-skincare-brand)\n- **Re'equil** \n\t- **Standout Vibe:** Derm-tested, clinical-grade formulations without banned or harsh irritants.\n\t- **Why it works for sensitive skin:** Widely recommended by Indian dermatologists for sensitive, acne-prone, or sun-reactive skin types, particularly known for ultra-gentle sunscreens and non-stripping washes.\n\t- **Key picks:** *Atorepair Cream* and their ultra-gentle physical/mineral sunscreens.\n- **The Derma Co.** \n\t- **Standout Vibe:** Active-meets-gentle engineering with dermatological backing.\n\t- **Why it works for sensitive skin:** Formulated by dermatologists to deliver targeted results (like soothing niacinamide or salicylic alternatives) without disrupting sensitive barriers—just be sure to check labels for specific fragrance-free tags.\n\t- **Key picks:** *Cica Glow Face Wash* or their ceramide-infused daily hydrators.\n- **Fixderma** \n\t- **Standout Vibe:** Pharma-backed functional skincare.\n\t- **Why it works for sensitive skin:** Sitting right on the line between pharmacy and cosmetics, Fixderma specializes in high-tolerance, low-allergen products ideal for eczema-prone, rosacea-prone, or hyper-reactive skin.\n\t- **Key picks:** *Shadow Sunscreen* series (specifically designed for sensitive/allergy-prone skin) and *FCL* or basic non-foaming cleansers.",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Minimalist Sensitive Skin Collection",
+                  "description": null,
+                  "url": "https://beminimalist.co/collections/sensitive-skin",
+                  "domain": "beminimalist.co"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Dot & Key Barrier Repair Moisturizer on Amazon India",
+                  "description": null,
+                  "url": "https://www.amazon.in/Moisturizer-Combination-Moisturization-Hyaluronic-Non-Comedogenic/dp/B0BDVG99J5",
+                  "domain": "www.amazon.in"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Minimalist",
+                  "domain": "beminimalist.co",
+                  "url": "https://beminimalist.co/collections/sensitive-skin",
+                  "title": "sensitive skin",
+                  "text": "# sensitive skin Vitamin C 10% Face Serum Niacinamide 5% Face Serum B12 + Oat Extract 6.5% Gentle Cleanser Light Fluid SPF 50 Suns..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Amazon.in",
+                  "domain": "www.amazon.in",
+                  "url": "https://www.amazon.in/Moisturizer-Combination-Moisturization-Hyaluronic-Non-Comedogenic/dp/B0BDVG99J5",
+                  "title": "Dot & Key Barrier Repair Moisturizer For Normal, Dry, Combination ...",
+                  "text": "# Product description Daily moisturising face cream for hydrated, plump & healthy skin. Infused with hyaluronic acid & Japanese Ri..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "GlowBareSkin",
+                  "domain": "www.glowbareskin.com",
+                  "url": "https://www.glowbareskin.com/library/blogs/best-indian-skincare-brand",
+                  "title": "Best Indian Skincare Brand: A Science-Backed Guide to Choosi",
+                  "text": "₹700 to ₹1,500: Dot and Key, Mamaearth, and Biotique Dot & Key's Watermelon Hyaluronic Cooling Gel Moisturizer (₹595 / 85g) is a c..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Cheat-Sheet for Sensitive Skin in India",
+              "text": null,
+              "markdown": "#### Quick Cheat-Sheet for Sensitive Skin in India",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| What to Look For | What to Avoid |\n|---|---|\n| **Ceramides, Oat Extract, Cica (Centella), Niacinamide (5%)** | **Artificial Fragrance / *Parfum*** |\n| **Non-foaming or low-pH cleansers** | **Essential Oils (e.g., lavender, tea tree oil)** |\n| **Mineral or hybrid UV filters** | **Denatured Alcohol high up the INCI list** |",
+              "table": {
+                "table_header": [
+                  "What to Look For",
+                  "What to Avoid"
+                ],
+                "table_content": [
+                  [
+                    "Ceramides, Oat Extract, Cica (Centella), Niacinamide (5%)",
+                    "Artificial Fragrance / Parfum"
+                  ],
+                  [
+                    "Non-foaming or low-pH cleansers",
+                    "Essential Oils (e.g., lavender, tea tree oil)"
+                  ],
+                  [
+                    "Mineral or hybrid UV filters",
+                    "Denatured Alcohol high up the INCI list"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you'd like to narrow this down, tell me:",
+              "markdown": "If you'd like to narrow this down, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "What is your primary skin concern (e.g., redness, dryness, breakouts, stinging)? What specific step in your routine (cleanser, moisturizer, sunscreen) are you looking to buy?",
+              "markdown": "- What is your **primary skin concern** (e.g., redness, dryness, breakouts, stinging)?\n- What specific **step in your routine** (cleanser, moisturizer, sunscreen) are you looking to buy?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Minimalist",
+              "domain": "beminimalist.co",
+              "url": "https://beminimalist.co/collections/sensitive-skin",
+              "title": "sensitive skin",
+              "text": "# sensitive skin Vitamin C 10% Face Serum Niacinamide 5% Face Serum B12 + Oat Extract 6.5% Gentle Cleanser Light Fluid SPF 50 Sunscreen Polyhydroxy Acid (PHA) 3% F..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Apollo Pharmacy",
+              "domain": "www.apollopharmacy.in",
+              "url": "https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india",
+              "title": "Best Skincare Brands in India: Dermatologist's Guide",
+              "text": "# FAQs * Which is the No. 1 skincare brand in India? No single brand holds that title objectively, because the best brand depends on your skin type, concerns, and ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "GlowBareSkin",
+              "domain": "www.glowbareskin.com",
+              "url": "https://www.glowbareskin.com/library/blogs/best-indian-skincare-brand",
+              "title": "Best Indian Skincare Brand: A Science-Backed Guide to Choosi",
+              "text": "₹700 to ₹1,500: Dot and Key, Mamaearth, and Biotique Dot & Key's Watermelon Hyaluronic Cooling Gel Moisturizer (₹595 / 85g) is a consistent Nykaa bestseller for co..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Apollo Pharmacy",
+              "domain": "www.apollopharmacy.in",
+              "url": "https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india",
+              "title": "Best Skincare Brands in India: Dermatologist's Guide",
+              "text": "These are the key skincare ingredients to avoid if you have reactive or sensitive skin. * Fragrance and essential oils: Listed as ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Amazon.in",
+              "domain": "www.amazon.in",
+              "url": "https://www.amazon.in/Moisturizer-Combination-Moisturization-Hyaluronic-Non-Comedogenic/dp/B0BDVG99J5",
+              "title": "Dot & Key Barrier Repair Moisturizer For Normal, Dry, Combination ...",
+              "text": "# Product description Daily moisturising face cream for hydrated, plump & healthy skin. Infused with hyaluronic acid & Japanese Ri..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "id": "12041753-3391-0626-0000-37172f7fb6c1",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1717 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-37172f7fb6c1"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "affordable crm with whatsapp integration india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B04|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable crm with whatsapp integration india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:37 +00:00",
+      "markdown": "In India, \"WhatsApp CRMs\" split into two categories: **WhatsApp-first marketing/inbox tools** (built around the official WhatsApp Business API for broadcasts, chatbots, and shared inboxes) and **traditional sales CRMs** (built around deal pipelines, tasks, and calls that connect to WhatsApp).\n\n### Top Affordable Options in India\n\n| Platform | Category | Starting Price (INR) | Best For | Key Watch-Out |\n| :--- | :--- | :--- | :--- | :--- |\n| **AiSensy** | WhatsApp Inbox & Broadcasts | **₹1,500/month** (5 agents; Free plan available without broadcasts) | Budget-conscious bulk broadcasting, Click-to-WhatsApp ads, and basic shared inbox | Lacks a traditional deal-stage sales pipeline; scheduling & chatbots require the ₹3,200/mo Pro plan. |\n| **Interakt** (by Jio) | E-commerce & WhatsApp Inbox | **₹3,499/quarter** (~₹1,166/mo) or **₹2,799/month** | Shopify/WooCommerce stores needing automated order updates, cart recovery, and catalogs | Monthly ₹999 starter plan is Instagram-only; WhatsApp requires quarterly/annual billing or higher tiers. |\n| **Zixflow** | Full CRM + WhatsApp API | **₹1,999/month** (Free tier available) | Sales teams wanting a traditional pipeline (contacts, deals) alongside WhatsApp, SMS, and Email | Newer platform with fewer third-party app integrations than Zoho. |\n| **Gallabox** | WhatsApp Sales & Automation | **₹2,399/month** (billed annually) | SMBs wanting no-code chatbot flows, lead qualification, and native Zoho CRM sync | Extra charges apply for additional user seats and Shopify integrations. |\n| **WATI** | Chatbot & Support Inbox | **₹2,199 – ₹2,499/month** | Support-heavy teams needing polished no-code chatbot flows | Capped at 3 users on the starter plan; charges a markup (~20%) on Meta's message fees. |\n| **Zoho CRM / Bigin** | Traditional Sales CRM | **~₹400 – ₹800/user/month** | Structured B2B/B2C sales teams tracking calls, follow-ups, and multi-stage deals | Requires connecting a WhatsApp Business API provider (like Interakt, Gallabox, or Twilio) separately. |\n\n---\n\n### Hidden Costs to Factor In\n\n1.  **Meta Per-Message Charges:** Regardless of which platform you choose, Meta bills separately per delivered message in India:[aisensy.com](https://aisensy.com/pricing#:~:text=Charged%20per%20delivered%20message%20after%20your%201%2C000,point%20window%20from%20Click-to-WhatsApp%20ads%20stay%20free.)\n    * **Marketing messages:** ~₹1.09 per message[aisensy.com](https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C,%28OTP%29%20template%20message%20for%20users%20in%20India.)\n    * **Utility / Authentication (OTPs, order updates):** ~₹0.145 per message[aisensy.com](https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C,your%201%2C000%20free%20service%20messages%20each%20month.)\n    * **Service (user-initiated support chats):** First 1,000 conversations/month are free; ~₹0.145 thereafter.\n2.  **Number Requirement:** Official WhatsApp API tools require a phone number **not currently active** on the standard WhatsApp or WhatsApp Business mobile app (you must delete the app account to migrate the number, though some tools like Kommo support coexistence).[www.assistro.co](https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Chrome%20extensions%20like%20SyncMate%20and%20Eazybe%20work,a%20number%20that%20isn't%20active%20on%20WhatsApp.)\n\n### Which One Should You Pick?\n\n* **For sending promotional broadcasts & offers cheaply:** Start with **AiSensy** (₹1,500/mo).[rateup.app](https://rateup.app/blog/best-whatsapp-crm-for-small-business-in-india#:~:text=AiSensy%20is%20a%20widely%20used%20Indian%20WhatsApp,published%20per-message%20rates%20against%20Meta's%20rate%20card.)\n* **For running an online store (Shopify/WooCommerce):** Go with **Interakt**.[www.assistro.co](https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Interakt%20focuses%20on%20e-commerce%3A%20automated%20order%20notifications%2C,trial%20is%20available.%20Pros%3A%20low%20entry%20price%3B)\n* **For tracking sales leads, follow-ups, and deals:** Choose **Zixflow** or pair **Zoho Bigin** with **Gallabox**.\n\nCompare Zoho Bigin vs Zixflow for a small sales team -> Compare Zoho Bigin vs Zixflow for a small Indian sales team needing WhatsApp integration, including total monthly cost for 3 users.\n\nCalculate monthly WhatsApp API costs for my business -> Help me calculate my estimated monthly WhatsApp Business API cost in India based on marketing broadcasts and customer support volume.\n\nExplore Chrome extensions that work with normal WhatsApp Web -> What are the best affordable Chrome extension CRMs like Eazybe or SyncMate that connect normal WhatsApp Web without needing the official API?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp Business API Pricing in India (2026) - AiSensy",
+          "snippet": "Charged per delivered message after your 1,000 free service messages each \nmonth. | ₹0.145 | ₹0.145 | ₹0.145 | ₹0.145 | Custom | | Free service \nmessages / month ...",
+          "domain": "aisensy.com",
+          "url": "https://aisensy.com/pricing#:~:text=Charged%20per%20delivered%20message%20after%20your%201%2C000,point%20window%20from%20Click-to-WhatsApp%20ads%20stay%20free.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT2lL-C389NmdjrDD3jna-E2Jekv_SBgSgCVUmle6cb6Zsl1p9CPaEjucbN0Bky4_0WSTjcKZgwieByCboUYoL5BQzx-fHJ",
+          "source_name": "AiSensy",
+          "publication_date": null,
+          "markdown": "Regardless of which platform you choose, Meta bills separately per delivered message in India:"
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp Business API Pricing in India (2026) - AiSensy",
+          "snippet": "| ₹1.09 | ₹1.09 | ₹1.09 | ₹1.09 | Custom | | Utility message iPer delivered \nutility template message for users in India. Utility messages are \nchargeable even wh...",
+          "domain": "aisensy.com",
+          "url": "https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C,(OTP)%20template%20message%20for%20users%20in%20India.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT2lL-C389NmdjrDD3jna-E2Jekv_SBgSgCVUmle6cb6Zsl1p9CPaEjucbN0Bky4_0WSTjcKZgwieByCboUYoL5BQzx-fHJ",
+          "source_name": "AiSensy",
+          "publication_date": null,
+          "markdown": "~₹1.09 per message"
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp Business API Pricing in India (2026) - AiSensy",
+          "snippet": "| ₹0.145 | ₹0.145 | ₹0.145 | ₹0.145 | Custom | | Authentication message \niPer delivered authentication (OTP) template message for users in India. | \n₹0.145 | ₹0.1...",
+          "domain": "aisensy.com",
+          "url": "https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C,your%201%2C000%20free%20service%20messages%20each%20month.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT2lL-C389NmdjrDD3jna-E2Jekv_SBgSgCVUmle6cb6Zsl1p9CPaEjucbN0Bky4_0WSTjcKZgwieByCboUYoL5BQzx-fHJ",
+          "source_name": "AiSensy",
+          "publication_date": null,
+          "markdown": "~₹0.145 per message"
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp CRM: 8 Best Options for Small Businesses (2026) - Assistro",
+          "snippet": " Chrome extensions like SyncMate and Eazybe work with the number you \nalready use on WhatsApp Web. Kommo can connect a WhatsApp Business app \nnumber through coexi...",
+          "domain": "www.assistro.co",
+          "url": "https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Chrome%20extensions%20like%20SyncMate%20and%20Eazybe%20work,a%20number%20that%20isn't%20active%20on%20WhatsApp.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSAh82dHSkZim1D-Iu13fBbraPEnGjrnmApRT8GGYKTRvB84ILNkzKGrLpbF6z-d_ViIJTOPgpJljSvb9H9QjgAyxbmXMfCYSqiRQ",
+          "source_name": "Assistro",
+          "publication_date": null,
+          "markdown": "Official WhatsApp API tools require a phone number **not currently active** on the standard WhatsApp or WhatsApp Business mobile app (you must delete the app account to migrate the number, though some tools like Kommo support coexistence)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best WhatsApp CRM for Small Business in India (2026) Compared",
+          "snippet": "AiSensy is a widely used Indian WhatsApp marketing platform with a free \nplan and INR billing. It suits businesses whose main need is sending \ncampaigns and simpl...",
+          "domain": "rateup.app",
+          "url": "https://rateup.app/blog/best-whatsapp-crm-for-small-business-in-india#:~:text=AiSensy%20is%20a%20widely%20used%20Indian%20WhatsApp,published%20per-message%20rates%20against%20Meta's%20rate%20card.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTBdjPbBFg-pD5tnlyvHUCdmHfUJfVfScixnWEkAdYVvCEvdG-leX9e4FAYmMqglvmk1uOoQ4j3alfFWrGTrrj_QSlnYHU",
+          "source_name": "RateUp",
+          "publication_date": null,
+          "markdown": "Start with **AiSensy** (₹1,500/mo)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp CRM: 8 Best Options for Small Businesses (2026) - Assistro",
+          "snippet": "Interakt focuses on e-commerce: automated order notifications, cart \nreminders and a shared team inbox, with official API setup and blue tick \napplication support...",
+          "domain": "www.assistro.co",
+          "url": "https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Interakt%20focuses%20on%20e-commerce%3A%20automated%20order%20notifications%2C,trial%20is%20available.%20Pros%3A%20low%20entry%20price%3B",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSAh82dHSkZim1D-Iu13fBbraPEnGjrnmApRT8GGYKTRvB84ILNkzKGrLpbF6z-d_ViIJTOPgpJljSvb9H9QjgAyxbmXMfCYSqiRQ",
+          "source_name": "Assistro",
+          "publication_date": null,
+          "markdown": "Go with **Interakt**."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "In India, \"WhatsApp CRMs\" split into two categories: **WhatsApp-first marketing/inbox tools** (built around the official WhatsApp Business API for broadcasts, chatbots, and shared inboxes) and **traditional sales CRMs** (built around deal pipelines, tasks, and calls that connect to WhatsApp).",
+          "original_text": "In India, \"WhatsApp CRMs\" split into two categories: WhatsApp-first marketing/inbox tools (built around the official WhatsApp Business API for broadcasts, chatbots, and shared inboxes) and traditional sales CRMs (built around deal pipelines, tasks, and calls that connect to WhatsApp).",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top Affordable Options in India",
+          "original_text": "Top Affordable Options in India",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Platform | Category | Starting Price (INR) | Best For | Key Watch-Out |\n| :--- | :--- | :--- | :--- | :--- |\n| **AiSensy** | WhatsApp Inbox & Broadcasts | **₹1,500/month** (5 agents; Free plan available without broadcasts) | Budget-conscious bulk broadcasting, Click-to-WhatsApp ads, and basic shared inbox | Lacks a traditional deal-stage sales pipeline; scheduling & chatbots require the ₹3,200/mo Pro plan. |\n| **Interakt** (by Jio) | E-commerce & WhatsApp Inbox | **₹3,499/quarter** (~₹1,166/mo) or **₹2,799/month** | Shopify/WooCommerce stores needing automated order updates, cart recovery, and catalogs | Monthly ₹999 starter plan is Instagram-only; WhatsApp requires quarterly/annual billing or higher tiers. |\n| **Zixflow** | Full CRM + WhatsApp API | **₹1,999/month** (Free tier available) | Sales teams wanting a traditional pipeline (contacts, deals) alongside WhatsApp, SMS, and Email | Newer platform with fewer third-party app integrations than Zoho. |\n| **Gallabox** | WhatsApp Sales & Automation | **₹2,399/month** (billed annually) | SMBs wanting no-code chatbot flows, lead qualification, and native Zoho CRM sync | Extra charges apply for additional user seats and Shopify integrations. |\n| **WATI** | Chatbot & Support Inbox | **₹2,199 – ₹2,499/month** | Support-heavy teams needing polished no-code chatbot flows | Capped at 3 users on the starter plan; charges a markup (~20%) on Meta's message fees. |\n| **Zoho CRM / Bigin** | Traditional Sales CRM | **~₹400 – ₹800/user/month** | Structured B2B/B2C sales teams tracking calls, follow-ups, and multi-stage deals | Requires connecting a WhatsApp Business API provider (like Interakt, Gallabox, or Twilio) separately. |",
+          "original_text": "Platform\tCategory\tStarting Price (INR)\tBest For\tKey Watch-Out\nAiSensy\tWhatsApp Inbox & Broadcasts\t₹1,500/month (5 agents; Free plan available without broadcasts)\tBudget-conscious bulk broadcasting, Click-to-WhatsApp ads, and basic shared inbox\tLacks a traditional deal-stage sales pipeline; scheduling & chatbots require the ₹3,200/mo Pro plan.\nInterakt (by Jio)\tE-commerce & WhatsApp Inbox\t₹3,499/quarter (~₹1,166/mo) or ₹2,799/month\tShopify/WooCommerce stores needing automated order updates, cart recovery, and catalogs\tMonthly ₹999 starter plan is Instagram-only; WhatsApp requires quarterly/annual billing or higher tiers.\nZixflow\tFull CRM + WhatsApp API\t₹1,999/month (Free tier available)\tSales teams wanting a traditional pipeline (contacts, deals) alongside WhatsApp, SMS, and Email\tNewer platform with fewer third-party app integrations than Zoho.\nGallabox\tWhatsApp Sales & Automation\t₹2,399/month (billed annually)\tSMBs wanting no-code chatbot flows, lead qualification, and native Zoho CRM sync\tExtra charges apply for additional user seats and Shopify integrations.\nWATI\tChatbot & Support Inbox\t₹2,199 – ₹2,499/month\tSupport-heavy teams needing polished no-code chatbot flows\tCapped at 3 users on the starter plan; charges a markup (~20%) on Meta's message fees.\nZoho CRM / Bigin\tTraditional Sales CRM\t~₹400 – ₹800/user/month\tStructured B2B/B2C sales teams tracking calls, follow-ups, and multi-stage deals\tRequires connecting a WhatsApp Business API provider (like Interakt, Gallabox, or Twilio) separately.",
+          "table": {
+            "table_header": [
+              "Platform",
+              "Category",
+              "Starting Price (INR)",
+              "Best For",
+              "Key Watch-Out"
+            ],
+            "table_content": [
+              [
+                "AiSensy",
+                "WhatsApp Inbox & Broadcasts",
+                "₹1,500/month (5 agents; Free plan available without broadcasts)",
+                "Budget-conscious bulk broadcasting, Click-to-WhatsApp ads, and basic shared inbox",
+                "Lacks a traditional deal-stage sales pipeline; scheduling & chatbots require the ₹3,200/mo Pro plan."
+              ],
+              [
+                "Interakt (by Jio)",
+                "E-commerce & WhatsApp Inbox",
+                "₹3,499/quarter (~₹1,166/mo) or ₹2,799/month",
+                "Shopify/WooCommerce stores needing automated order updates, cart recovery, and catalogs",
+                "Monthly ₹999 starter plan is Instagram-only; WhatsApp requires quarterly/annual billing or higher tiers."
+              ],
+              [
+                "Zixflow",
+                "Full CRM + WhatsApp API",
+                "₹1,999/month (Free tier available)",
+                "Sales teams wanting a traditional pipeline (contacts, deals) alongside WhatsApp, SMS, and Email",
+                "Newer platform with fewer third-party app integrations than Zoho."
+              ],
+              [
+                "Gallabox",
+                "WhatsApp Sales & Automation",
+                "₹2,399/month (billed annually)",
+                "SMBs wanting no-code chatbot flows, lead qualification, and native Zoho CRM sync",
+                "Extra charges apply for additional user seats and Shopify integrations."
+              ],
+              [
+                "WATI",
+                "Chatbot & Support Inbox",
+                "₹2,199 – ₹2,499/month",
+                "Support-heavy teams needing polished no-code chatbot flows",
+                "Capped at 3 users on the starter plan; charges a markup (~20%) on Meta's message fees."
+              ],
+              [
+                "Zoho CRM / Bigin",
+                "Traditional Sales CRM",
+                "~₹400 – ₹800/user/month",
+                "Structured B2B/B2C sales teams tracking calls, follow-ups, and multi-stage deals",
+                "Requires connecting a WhatsApp Business API provider (like Interakt, Gallabox, or Twilio) separately."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Hidden Costs to Factor In",
+          "original_text": "Hidden Costs to Factor In",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "1.  **Meta Per-Message Charges:** Regardless of which platform you choose, Meta bills separately per delivered message in India:[aisensy.com](https://aisensy.com/pricing#:~:text=Charged%20per%20delivered%20message%20after%20your%201%2C000,point%20window%20from%20Click-to-WhatsApp%20ads%20stay%20free.)\n    * **Marketing messages:** ~₹1.09 per message[aisensy.com](https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C,%28OTP%29%20template%20message%20for%20users%20in%20India.)\n    * **Utility / Authentication (OTPs, order updates):** ~₹0.145 per message[aisensy.com](https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C,your%201%2C000%20free%20service%20messages%20each%20month.)\n    * **Service (user-initiated support chats):** First 1,000 conversations/month are free; ~₹0.145 thereafter.\n2.  **Number Requirement:** Official WhatsApp API tools require a phone number **not currently active** on the standard WhatsApp or WhatsApp Business mobile app (you must delete the app account to migrate the number, though some tools like Kommo support coexistence).[www.assistro.co](https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Chrome%20extensions%20like%20SyncMate%20and%20Eazybe%20work,a%20number%20that%20isn't%20active%20on%20WhatsApp.)",
+          "original_text": "Meta Per-Message Charges: Regardless of which platform you choose, Meta bills separately per delivered message in India:\nMarketing messages: ~₹1.09 per message\nUtility / Authentication (OTPs, order updates): ~₹0.145 per message\nService (user-initiated support chats): First 1,000 conversations/month are free; ~₹0.145 thereafter.\nNumber Requirement: Official WhatsApp API tools require a phone number not currently active on the standard WhatsApp or WhatsApp Business mobile app (you must delete the app account to migrate the number, though some tools like Kommo support coexistence).",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp Business API Pricing in India (2026) - AiSensy",
+              "snippet": "Charged per delivered message after your 1,000 free service messages each \nmonth. | ₹0.145 | ₹0.145 | ₹0.145 | ₹0.145 | Custom | | Free service \nmessages / month ...",
+              "domain": "aisensy.com",
+              "url": "https://aisensy.com/pricing#:~:text=Charged%20per%20delivered%20message%20after%20your%201%2C000,point%20window%20from%20Click-to-WhatsApp%20ads%20stay%20free.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT2lL-C389NmdjrDD3jna-E2Jekv_SBgSgCVUmle6cb6Zsl1p9CPaEjucbN0Bky4_0WSTjcKZgwieByCboUYoL5BQzx-fHJ",
+              "source_name": "AiSensy",
+              "publication_date": null,
+              "markdown": "Regardless of which platform you choose, Meta bills separately per delivered message in India:"
+            },
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp Business API Pricing in India (2026) - AiSensy",
+              "snippet": "| ₹1.09 | ₹1.09 | ₹1.09 | ₹1.09 | Custom | | Utility message iPer delivered \nutility template message for users in India. Utility messages are \nchargeable even wh...",
+              "domain": "aisensy.com",
+              "url": "https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C%20%E2%82%B91.09%20%7C,(OTP)%20template%20message%20for%20users%20in%20India.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT2lL-C389NmdjrDD3jna-E2Jekv_SBgSgCVUmle6cb6Zsl1p9CPaEjucbN0Bky4_0WSTjcKZgwieByCboUYoL5BQzx-fHJ",
+              "source_name": "AiSensy",
+              "publication_date": null,
+              "markdown": "~₹1.09 per message"
+            },
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp Business API Pricing in India (2026) - AiSensy",
+              "snippet": "| ₹0.145 | ₹0.145 | ₹0.145 | ₹0.145 | Custom | | Authentication message \niPer delivered authentication (OTP) template message for users in India. | \n₹0.145 | ₹0.1...",
+              "domain": "aisensy.com",
+              "url": "https://aisensy.com/pricing#:~:text=%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C%20%E2%82%B90.145%20%7C,your%201%2C000%20free%20service%20messages%20each%20month.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT2lL-C389NmdjrDD3jna-E2Jekv_SBgSgCVUmle6cb6Zsl1p9CPaEjucbN0Bky4_0WSTjcKZgwieByCboUYoL5BQzx-fHJ",
+              "source_name": "AiSensy",
+              "publication_date": null,
+              "markdown": "~₹0.145 per message"
+            },
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp CRM: 8 Best Options for Small Businesses (2026) - Assistro",
+              "snippet": " Chrome extensions like SyncMate and Eazybe work with the number you \nalready use on WhatsApp Web. Kommo can connect a WhatsApp Business app \nnumber through coexi...",
+              "domain": "www.assistro.co",
+              "url": "https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Chrome%20extensions%20like%20SyncMate%20and%20Eazybe%20work,a%20number%20that%20isn't%20active%20on%20WhatsApp.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSAh82dHSkZim1D-Iu13fBbraPEnGjrnmApRT8GGYKTRvB84ILNkzKGrLpbF6z-d_ViIJTOPgpJljSvb9H9QjgAyxbmXMfCYSqiRQ",
+              "source_name": "Assistro",
+              "publication_date": null,
+              "markdown": "Official WhatsApp API tools require a phone number **not currently active** on the standard WhatsApp or WhatsApp Business mobile app (you must delete the app account to migrate the number, though some tools like Kommo support coexistence)."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Which One Should You Pick?",
+          "original_text": "Which One Should You Pick?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "* **For sending promotional broadcasts & offers cheaply:** Start with **AiSensy** (₹1,500/mo).[rateup.app](https://rateup.app/blog/best-whatsapp-crm-for-small-business-in-india#:~:text=AiSensy%20is%20a%20widely%20used%20Indian%20WhatsApp,published%20per-message%20rates%20against%20Meta's%20rate%20card.)\n* **For running an online store (Shopify/WooCommerce):** Go with **Interakt**.[www.assistro.co](https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Interakt%20focuses%20on%20e-commerce%3A%20automated%20order%20notifications%2C,trial%20is%20available.%20Pros%3A%20low%20entry%20price%3B)\n* **For tracking sales leads, follow-ups, and deals:** Choose **Zixflow** or pair **Zoho Bigin** with **Gallabox**.",
+          "original_text": "For sending promotional broadcasts & offers cheaply: Start with AiSensy (₹1,500/mo).\nFor running an online store (Shopify/WooCommerce): Go with Interakt.\nFor tracking sales leads, follow-ups, and deals: Choose Zixflow or pair Zoho Bigin with Gallabox.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best WhatsApp CRM for Small Business in India (2026) Compared",
+              "snippet": "AiSensy is a widely used Indian WhatsApp marketing platform with a free \nplan and INR billing. It suits businesses whose main need is sending \ncampaigns and simpl...",
+              "domain": "rateup.app",
+              "url": "https://rateup.app/blog/best-whatsapp-crm-for-small-business-in-india#:~:text=AiSensy%20is%20a%20widely%20used%20Indian%20WhatsApp,published%20per-message%20rates%20against%20Meta's%20rate%20card.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTBdjPbBFg-pD5tnlyvHUCdmHfUJfVfScixnWEkAdYVvCEvdG-leX9e4FAYmMqglvmk1uOoQ4j3alfFWrGTrrj_QSlnYHU",
+              "source_name": "RateUp",
+              "publication_date": null,
+              "markdown": "Start with **AiSensy** (₹1,500/mo)."
+            },
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp CRM: 8 Best Options for Small Businesses (2026) - Assistro",
+              "snippet": "Interakt focuses on e-commerce: automated order notifications, cart \nreminders and a shared team inbox, with official API setup and blue tick \napplication support...",
+              "domain": "www.assistro.co",
+              "url": "https://www.assistro.co/blogs/best-whatsapp-crm/#:~:text=Interakt%20focuses%20on%20e-commerce%3A%20automated%20order%20notifications%2C,trial%20is%20available.%20Pros%3A%20low%20entry%20price%3B",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSAh82dHSkZim1D-Iu13fBbraPEnGjrnmApRT8GGYKTRvB84ILNkzKGrLpbF6z-d_ViIJTOPgpJljSvb9H9QjgAyxbmXMfCYSqiRQ",
+              "source_name": "Assistro",
+              "publication_date": null,
+              "markdown": "Go with **Interakt**."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Compare Zoho Bigin vs Zixflow for a small sales team -> Compare Zoho Bigin vs Zixflow for a small Indian sales team needing WhatsApp integration, including total monthly cost for 3 users.",
+          "original_text": "Compare Zoho Bigin vs Zixflow for a small sales team -> Compare Zoho Bigin vs Zixflow for a small Indian sales team needing WhatsApp integration, including total monthly cost for 3 users.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Calculate monthly WhatsApp API costs for my business -> Help me calculate my estimated monthly WhatsApp Business API cost in India based on marketing broadcasts and customer support volume.",
+          "original_text": "Calculate monthly WhatsApp API costs for my business -> Help me calculate my estimated monthly WhatsApp Business API cost in India based on marketing broadcasts and customer support volume.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Explore Chrome extensions that work with normal WhatsApp Web -> What are the best affordable Chrome extension CRMs like Eazybe or SyncMate that connect normal WhatsApp Web without needing the official API?",
+          "original_text": "Explore Chrome extensions that work with normal WhatsApp Web -> What are the best affordable Chrome extension CRMs like Eazybe or SyncMate that connect normal WhatsApp Web without needing the official API?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

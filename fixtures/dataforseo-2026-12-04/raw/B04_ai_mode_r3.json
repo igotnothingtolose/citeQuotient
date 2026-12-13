@@ -1,0 +1,250 @@
+{
+  "id": "12041753-3391-0066-0000-e624d3de23fc",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0522 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-e624d3de23fc"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "affordable crm with whatsapp integration india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B04|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable crm with whatsapp integration india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=affordable%20crm%20with%20whatsapp%20integration%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:18 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Finding an affordable CRM with native or official **WhatsApp Business API** integration in India ` [Highlight start] depends on your team size and whether you prefer per-user pricing or flat-rate scaling [Highlight end] `.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)[[2]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)\n\nThe top budget-friendly options widely used by Indian SMBs, sales teams, and high-volume lead pipelines include:\n\n### Top Affordable WhatsApp CRMs in India\n\n1. **TeleCRM** \n\t- **Best For:** Telecalling teams, high-volume lead capture, and coaching/real estate/service follow-ups.\n\t- **Key WhatsApp Features:** Centralized WhatsApp inbox, automated drip sequences, chat sync, and template messaging.\n\t- **Pricing:** Starts around ≈ ₹799 - ₹1,099 per user/month (billed annually or quarterly), with a one-time WhatsApp API setup charge of ₹1,999 on [TeleCRM Pricing](https://telecrm.in/pricing).[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)[[2]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)[[3]](https://telecrm.in/pricing)\n2. **Kylas Sales CRM** \n\t- **Best For:** Growing SMEs that want predictable pricing (known for unlimited user models on base plans).\n\t- **Key WhatsApp Features:** Built-in WhatsApp integration add-on, automated workflows, and message tracking.\n\t- **Pricing:** Base CRM plans plus an inbuilt WhatsApp add-on around ₹3,500/month plus Meta conversation credits (with a small markup) via [Kylas WhatsApp Feature](https://kylas.io/whatsapp-feature).[[1]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)[[2]](https://kylas.io/whatsapp-feature)\n3. **Zoho CRM (with Zoho TeamInbox or Gallabox/Wati/Interakt extensions)** \n\t- **Best For:** Businesses already invested in the Zoho ecosystem needing custom pipelines.\n\t- **Key WhatsApp Features:** Two-way messaging, automated triggers from deal stages, and broadcast campaigns.\n\t- **Pricing:** Zoho CRM starts around ₹800–₹1,500 per user/month, though official or third-party WhatsApp connectors (like Wati or Interakt) carry separate provider fees.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n4. **Kommo** \n\t- **Best For:** Visual pipeline management and multi-channel chat (WhatsApp, Instagram, Telegram in one place).\n\t- **Key WhatsApp Features:** Visual drag-and-drop sales funnels combined with instant chat messengers.\n\t- **Pricing:** Tiered per-user pricing in USD (roughly $15–$25+/user/month depending on the tier).[[1]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)\n\n### Important Checklist Before Choosing\n\n- **Official API vs. Unofficial Tools:** Always insist on an **official WhatsApp Business API** connection. Avoid cheap third-party Chrome extensions or QR-code mirroring tools, as Meta frequently bans numbers using unauthorized automation.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n- **Hidden/Layered Costs:** Remember that *all* official APIs split costs into three layers:\n\t1. The CRM software license/subscription fee.\n\t2. The WhatsApp Business API provider/setup fee.\n\t3. **Meta's official conversation-based message charges** (billed separately based on utility/marketing templates).[[1]](https://kylas.io/whatsapp-feature)[[2]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n\nTo help narrow down the best fit, tell me:\n\n- **How many team members** will be using the CRM?\n- **What industry** are you in (e.g., real estate, e-commerce, coaching, B2B services)?\n- Do you need **bulk broadcast campaigns** or mostly **1-on-1 sales follow-ups**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Finding an affordable CRM with native or official WhatsApp Business API integration in India  [Highlight start] depends on your team size and whether you prefer per-user pricing or flat-rate scaling [Highlight end] .",
+              "markdown": "Finding an affordable CRM with native or official **WhatsApp Business API** integration in India ` [Highlight start] depends on your team size and whether you prefer per-user pricing or flat-rate scaling [Highlight end] `.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)[[2]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+                  "title": "Best CRM With WhatsApp Integration in India (2026 Guide)",
+                  "text": "It depends on your team. High-volume inquiry teams in education, real estate or healthcare should look at CRMs built around fast l..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wetroo",
+                  "domain": "wetroo.com",
+                  "url": "https://wetroo.com/blog/best-whatsapp-crm-india-2027",
+                  "title": "Best WhatsApp CRM in India for 2027: 8 Tools Compared, With Prices",
+                  "text": "WhatsApp API setup is a one-time ? 1,999, Kylas charges a flat fee with unlimited users. On Elevate its pricing page lists WhatsAp..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The top budget-friendly options widely used by Indian SMBs, sales teams, and high-volume lead pipelines include:",
+              "markdown": "The top budget-friendly options widely used by Indian SMBs, sales teams, and high-volume lead pipelines include:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Affordable WhatsApp CRMs in India",
+              "text": "TeleCRM Best For: Telecalling teams, high-volume lead capture, and coaching/real estate/service follow-ups. Key WhatsApp Features: Centralized WhatsApp inbox, automated drip sequences, chat sync, and template messaging. Pricing: Starts around ≈ ₹799 - ₹1,099 per user/month (billed annually or quarterly), with a one-time WhatsApp API setup charge of ₹1,999 on TeleCRM Pricing. Kylas Sales CRM Best For: Growing SMEs that want predictable pricing (known for unlimited user models on base plans). Key WhatsApp Features: Built-in WhatsApp integration add-on, automated workflows, and message tracking. Pricing: Base CRM plans plus an inbuilt WhatsApp add-on around ₹3,500/month plus Meta conversation credits (with a small markup) via Kylas WhatsApp Feature. Zoho CRM (with Zoho TeamInbox or Gallabox/Wati/Interakt extensions) Best For: Businesses already invested in the Zoho ecosystem needing custom pipelines. Key WhatsApp Features: Two-way messaging, automated triggers from deal stages, and broadcast campaigns. Pricing: Zoho CRM starts around ₹800–₹1,500 per user/month, though official or third-party WhatsApp connectors (like Wati or Interakt) carry separate provider fees. Kommo Best For: Visual pipeline management and multi-channel chat (WhatsApp, Instagram, Telegram in one place). Key WhatsApp Features: Visual drag-and-drop sales funnels combined with instant chat messengers. Pricing: Tiered per-user pricing in USD (roughly $15–$25+/user/month depending on the tier).",
+              "markdown": "1. **TeleCRM** \n\t- **Best For:** Telecalling teams, high-volume lead capture, and coaching/real estate/service follow-ups.\n\t- **Key WhatsApp Features:** Centralized WhatsApp inbox, automated drip sequences, chat sync, and template messaging.\n\t- **Pricing:** Starts around ≈ ₹799 - ₹1,099 per user/month (billed annually or quarterly), with a one-time WhatsApp API setup charge of ₹1,999 on [TeleCRM Pricing](https://telecrm.in/pricing).[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)[[2]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)[[3]](https://telecrm.in/pricing)\n2. **Kylas Sales CRM** \n\t- **Best For:** Growing SMEs that want predictable pricing (known for unlimited user models on base plans).\n\t- **Key WhatsApp Features:** Built-in WhatsApp integration add-on, automated workflows, and message tracking.\n\t- **Pricing:** Base CRM plans plus an inbuilt WhatsApp add-on around ₹3,500/month plus Meta conversation credits (with a small markup) via [Kylas WhatsApp Feature](https://kylas.io/whatsapp-feature).[[1]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)[[2]](https://kylas.io/whatsapp-feature)\n3. **Zoho CRM (with Zoho TeamInbox or Gallabox/Wati/Interakt extensions)** \n\t- **Best For:** Businesses already invested in the Zoho ecosystem needing custom pipelines.\n\t- **Key WhatsApp Features:** Two-way messaging, automated triggers from deal stages, and broadcast campaigns.\n\t- **Pricing:** Zoho CRM starts around ₹800–₹1,500 per user/month, though official or third-party WhatsApp connectors (like Wati or Interakt) carry separate provider fees.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n4. **Kommo** \n\t- **Best For:** Visual pipeline management and multi-channel chat (WhatsApp, Instagram, Telegram in one place).\n\t- **Key WhatsApp Features:** Visual drag-and-drop sales funnels combined with instant chat messengers.\n\t- **Pricing:** Tiered per-user pricing in USD (roughly $15–$25+/user/month depending on the tier).[[1]](https://wetroo.com/blog/best-whatsapp-crm-india-2027)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "TeleCRM Pricing",
+                  "description": null,
+                  "url": "https://telecrm.in/pricing",
+                  "domain": "telecrm.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Kylas WhatsApp Feature",
+                  "description": null,
+                  "url": "https://kylas.io/whatsapp-feature",
+                  "domain": "kylas.io"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+                  "title": "Best CRM With WhatsApp Integration in India (2026 Guide)",
+                  "text": "Costs usually combine a per-user CRM licence, any provider fee, Meta's message charges and setup. Rates differ by vendor and change often, so ask each one for an i..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wetroo",
+                  "domain": "wetroo.com",
+                  "url": "https://wetroo.com/blog/best-whatsapp-crm-india-2027",
+                  "title": "Best WhatsApp CRM in India for 2027: 8 Tools Compared, With Prices",
+                  "text": "WhatsApp API setup is a one-time ? 1,999, Kylas charges a flat fee with unlimited users. On Elevate its pricing page lists WhatsAp..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "telecrm.in",
+                  "domain": "telecrm.in",
+                  "url": "https://telecrm.in/pricing",
+                  "title": "Best CRM Pricing Plans for Indian SMEs | telecrm Pricing",
+                  "text": "Annual ₹799 /user/mo (billed annually) One time setup charge: ₹1999. Available for ₹999 per hour"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Kylas",
+                  "domain": "kylas.io",
+                  "url": "https://kylas.io/whatsapp-feature",
+                  "title": "CRM With Inbuilt WhatsApp | Kylas Sales CRM",
+                  "text": "Kylas Inbuilt WhatsApp is available as an add-on for INR 3500/month or USD 42$/month. track my messaging usage and cost? Absolutel..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Important Checklist Before Choosing",
+              "text": "Official API vs. Unofficial Tools: Always insist on an official WhatsApp Business API connection. Avoid cheap third-party Chrome extensions or QR-code mirroring tools, as Meta frequently bans numbers using unauthorized automation. Hidden/Layered Costs: Remember that all official APIs split costs into three layers: The CRM software license/subscription fee. The WhatsApp Business API provider/setup fee. Meta's official conversation-based message charges (billed separately based on utility/marketing templates).",
+              "markdown": "- **Official API vs. Unofficial Tools:** Always insist on an **official WhatsApp Business API** connection. Avoid cheap third-party Chrome extensions or QR-code mirroring tools, as Meta frequently bans numbers using unauthorized automation.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n- **Hidden/Layered Costs:** Remember that *all* official APIs split costs into three layers:\n\t1. The CRM software license/subscription fee.\n\t2. The WhatsApp Business API provider/setup fee.\n\t3. **Meta's official conversation-based message charges** (billed separately based on utility/marketing templates).[[1]](https://kylas.io/whatsapp-feature)[[2]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+                  "title": "Best CRM With WhatsApp Integration in India (2026 Guide)",
+                  "text": "Costs usually combine a per-user CRM licence, any provider fee, Meta's message charges and setup. Rates differ by vendor and change often, so ask each one for an i..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Kylas",
+                  "domain": "kylas.io",
+                  "url": "https://kylas.io/whatsapp-feature",
+                  "title": "CRM With Inbuilt WhatsApp | Kylas Sales CRM",
+                  "text": "Messaging credits are charged based on Meta's conversation-based pricing model, with rates that vary by country and message type. Kylas applies a 10% markup on Met..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow down the best fit, tell me:",
+              "markdown": "To help narrow down the best fit, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "How many team members will be using the CRM? What industry are you in (e.g., real estate, e-commerce, coaching, B2B services)? Do you need bulk broadcast campaigns or mostly 1-on-1 sales follow-ups ?",
+              "markdown": "- **How many team members** will be using the CRM?\n- **What industry** are you in (e.g., real estate, e-commerce, coaching, B2B services)?\n- Do you need **bulk broadcast campaigns** or mostly **1-on-1 sales follow-ups**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "telecrm.in",
+              "domain": "telecrm.in",
+              "url": "https://telecrm.in/pricing",
+              "title": "Best CRM Pricing Plans for Indian SMEs | telecrm Pricing",
+              "text": "Annual ₹799 /user/mo (billed annually) One time setup charge: ₹1999. Available for ₹999 per hour"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Kylas",
+              "domain": "kylas.io",
+              "url": "https://kylas.io/whatsapp-feature",
+              "title": "CRM With Inbuilt WhatsApp | Kylas Sales CRM",
+              "text": "Messaging credits are charged based on Meta's conversation-based pricing model, with rates that vary by country and message type. Kylas applies a 10% markup on Met..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Erino",
+              "domain": "erino.io",
+              "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+              "title": "Best CRM With WhatsApp Integration in India (2026 Guide)",
+              "text": "Costs usually combine a per-user CRM licence, any provider fee, Meta's message charges and setup. Rates differ by vendor and change often, so ask each one for an i..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wetroo",
+              "domain": "wetroo.com",
+              "url": "https://wetroo.com/blog/best-whatsapp-crm-india-2027",
+              "title": "Best WhatsApp CRM in India for 2027: 8 Tools Compared, With Prices",
+              "text": "WhatsApp API setup is a one-time ? 1,999, Kylas charges a flat fee with unlimited users. On Elevate its pricing page lists WhatsAp..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

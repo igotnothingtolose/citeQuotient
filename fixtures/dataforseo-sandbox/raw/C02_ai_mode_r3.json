@@ -1,0 +1,186 @@
+{
+  "id": "12041746-3391-0066-2000-7de2d4ad9e13",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-7de2d4ad9e13"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-02 17:01:19 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[7]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021700-0001-0139-0000-676b9dccd8ed:4)\nAlbert Einstein (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely acknowledged as one of the most influential scientists of all time . He revolutionized our understanding of space, time, gravity, and the fundamental nature of the universe.\n\n#### Major Scientific Contributions\n\n- **Theory of Special Relativity (1905):** Introduced the idea that the laws of physics are the same for all non-accelerating observers, and showed that the speed of light is constant while time and space are relative.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Mass–Energy Equivalence (E = mc²):** Proved that mass and energy are interchangeable, laying the groundwork for nuclear energy and particle physics.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **General Theory of Relativity (1915):** Reimagined gravity not as an invisible pull, but as the warping of the fabric of space-time by heavy objects and masses.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect:** Explained how light can behave as packets of energy (photons), a cornerstone of quantum theory for which he was awarded the **1921 Nobel Prize in Physics**.[[1]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)[[2]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Quick Facts\n\n- **Born:** Ulm, Kingdom of Württemberg, German Empire\n- **Died:** Princeton, New Jersey, United States (Age 76)\n- **Key Affiliations:** Swiss Federal Polytechnic (ETH Zürich), University of Berlin, Institute for Advanced Study (Princeton)\n- **Cultural Icon:** Beyond science, he became a global symbol of intellect and a passionate advocate for civil rights, pacifism, and Zionism.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nYou can read a detailed account of his life and work on the [Britannica Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein) or explore his archived scientific papers via the [Nobel Prize Organization](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/).[[1]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)\n\nWould you like to dive deeper into a **specific theory** (like general relativity), his **thought experiments** , or his **later life and political activism**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (March 14, 1879 – April 18, 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely acknowledged as one of the most influential scientists of all time. He revolutionized our understanding of space, time, gravity, and the fundamental nature of the universe.",
+              "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021700-0001-0139-0000-676b9dccd8ed:2)\nAlbert Einstein (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely acknowledged as one of the most influential scientists of all time . He revolutionized our understanding of space, time, gravity, and the fundamental nature of the universe.",
+              "links": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021700-0001-0139-0000-676b9dccd8ed:3"
+                }
+              ],
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Contributions",
+              "text": "Theory of Special Relativity (1905): Introduced the idea that the laws of physics are the same for all non-accelerating observers, and showed that the speed of light is constant while time and space are relative. Mass–Energy Equivalence (E = mc²): Proved that mass and energy are interchangeable, laying the groundwork for nuclear energy and particle physics. General Theory of Relativity (1915): Reimagined gravity not as an invisible pull, but as the warping of the fabric of space-time by heavy objects and masses. Photoelectric Effect: Explained how light can behave as packets of energy (photons), a cornerstone of quantum theory for which he was awarded the 1921 Nobel Prize in Physics.",
+              "markdown": "- **Theory of Special Relativity (1905):** Introduced the idea that the laws of physics are the same for all non-accelerating observers, and showed that the speed of light is constant while time and space are relative.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Mass–Energy Equivalence (E = mc²):** Proved that mass and energy are interchangeable, laying the groundwork for nuclear energy and particle physics.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **General Theory of Relativity (1915):** Reimagined gravity not as an invisible pull, but as the warping of the fabric of space-time by heavy objects and masses.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect:** Explained how light can behave as packets of energy (photons), a cornerstone of quantum theory for which he was awarded the **1921 Nobel Prize in Physics**.[[1]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)[[2]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+                  "text": "Albert Einstein is best known for his equation E = mc2, which states that energy and mass (matter) are the same thing, just in dif..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "NobelPrize.org",
+                  "domain": "www.nobelprize.org",
+                  "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+                  "title": "Albert Einstein – Biographical - NobelPrize.org",
+                  "text": "He investigated the thermal properties of light with a low radiation density and his observations laid the foundation of the photo..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Facts",
+              "text": "Born: Ulm, Kingdom of Württemberg, German Empire Died: Princeton, New Jersey, United States (Age 76) Key Affiliations: Swiss Federal Polytechnic (ETH Zürich), University of Berlin, Institute for Advanced Study (Princeton) Cultural Icon: Beyond science, he became a global symbol of intellect and a passionate advocate for civil rights, pacifism, and Zionism.",
+              "markdown": "- **Born:** Ulm, Kingdom of Württemberg, German Empire\n- **Died:** Princeton, New Jersey, United States (Age 76)\n- **Key Affiliations:** Swiss Federal Polytechnic (ETH Zürich), University of Berlin, Institute for Advanced Study (Princeton)\n- **Cultural Icon:** Beyond science, he became a global symbol of intellect and a passionate advocate for civil rights, pacifism, and Zionism.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+                  "text": "After suffering an abdominal aortic aneurysm rupture several days earlier, Albert Einstein died on April 18, 1955, at age 76."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "You can read a detailed account of his life and work on the Britannica Albert Einstein Biography or explore his archived scientific papers via the Nobel Prize Organization.",
+              "markdown": "You can read a detailed account of his life and work on the [Britannica Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein) or explore his archived scientific papers via the [Nobel Prize Organization](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/).[[1]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Britannica Albert Einstein Biography",
+                  "description": null,
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "domain": "www.britannica.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Nobel Prize Organization",
+                  "description": null,
+                  "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+                  "domain": "www.nobelprize.org"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "NobelPrize.org",
+                  "domain": "www.nobelprize.org",
+                  "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+                  "title": "Albert Einstein – Biographical - NobelPrize.org",
+                  "text": "Einstein always appeared to have a clear view of the problems of physics and the determination to solve them. He had a strategy of his own and was able to visualiz..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to dive deeper into a specific theory (like general relativity), his thought experiments, or his later life and political activism ?",
+              "markdown": "Would you like to dive deeper into a **specific theory** (like general relativity), his **thought experiments** , or his **later life and political activism**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Britannica",
+              "domain": "www.britannica.com",
+              "url": "https://www.britannica.com/biography/Albert-Einstein",
+              "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+              "text": "After suffering an abdominal aortic aneurysm rupture several days earlier, Albert Einstein died on April 18, 1955, at age 76."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "NobelPrize.org",
+              "domain": "www.nobelprize.org",
+              "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+              "title": "Albert Einstein – Biographical - NobelPrize.org",
+              "text": "Einstein always appeared to have a clear view of the problems of physics and the determination to solve them. He had a strategy of his own and was able to visualiz..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

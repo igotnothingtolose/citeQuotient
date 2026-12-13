@@ -1,0 +1,777 @@
+{
+  "id": "12041753-3391-0066-0000-5818a125d30c",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.9035 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-5818a125d30c"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best crm for education institutes in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B05|ai_overview|1",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for education institutes in india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20for%20education%20institutes%20in%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:49 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask"
+      ],
+      "se_results_count": 86,
+      "pages_count": 1,
+      "items_count": 11,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "The best CRM for an educational institute in India depends on your scale, admission model, and budget—with  [Highlight start] **Meritto**, **LeadSquared** , and **ExtraaEdge** [Highlight end] leading for dedicated admissions workflows, and **Zoho CRM** standing out for customizable, budget-friendly setups.[[1]](https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)[[4]](https://erino.io/blog/top-5-edtech-crm-software-in-india)\n\n### Top Education CRMs in India\n\n- **Meritto (formerly NoPaperForms):** Best for colleges, universities, and institutes with heavy application and enrollment workflows. Built specifically around student recruitment, application forms, document verification, fee collection, and multi-branch reporting.[[1]](https://acemagick.com/blog/best-crm-education-sector-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://erino.io/blog/top-5-edtech-crm-software-in-india)[[4]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)\n- **LeadSquared:** Strong for high-volume lead capture, multi-center coaching/college networks, and field or tele-calling teams. Excels at task routing, counsellor follow-up alerts, and tracking large enquiry volumes.[[1]](https://www.xale.in/best-education-crm)[[2]](https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/)[[3]](https://erino.io/blog/top-5-edtech-crm-software-in-india)\n- **ExtraaEdge:** Well-suited for coaching centers and admission teams focused on telecalling, follow-ups, and multi-channel outreach. Includes features like click-to-call, call recording, WhatsApp automation, and counsellor tracking.[[1]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)[[2]](https://www.xale.in/best-education-crm)[[3]](https://www.extraaedge.com/)\n- **Zoho CRM:** Good for smaller or budget-conscious schools, academies, and institutes that want flexibility and already use other Zoho apps. It isn't education-native out of the box, so you will need to configure admission fields, stages, and integrations.[[1]](https://acemagick.com/blog/best-crm-education-sector-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)\n- **Salesforce Education Cloud:** Built for large universities and multi-campus institutions with complex workflows, larger budgets, and dedicated IT or implementation support.[[1]](https://acemagick.com/blog/best-crm-education-sector-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)\n\n### What to Check Before You Pick\n\n- **WhatsApp & Calling:** Make sure WhatsApp Business API and cloud telephony/call tracking fit how your counsellors actually reach students and parents.\n- **CRM vs. ERP:** Most admissions CRMs focus on enquiries, follow-ups, and applications—check if you also need a separate ERP or student management system for classes, attendance, or exams.\n- **Multi-Branch & Fee Tracking:** If you run multiple centers or batches, verify centre-wise permissions, seat/batch tracking, and fee/payment link workflows.[[1]](https://ezyo.in/education-crm/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://acemagick.com/blog/best-crm-education-sector-india/)[[4]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)[[5]](https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/)[[6]](https://www.youtube.com/watch?v=3K9M83QIHrU)[[7]](https://nofeck.in/crm-for-coaching-institute-admissions-india/)\n\nIf you share your **institute type** (school, college, coaching center, or study abroad), **approximate monthly enquiry volume** , and **team size** , I can narrow down the best fit.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The best CRM for an educational institute in India depends on your scale, admission model, and budget—with  [Highlight start] Meritto, LeadSquared, and ExtraaEdge [Highlight end]  leading for dedicated admissions workflows, and Zoho CRM standing out for customizable, budget-friendly setups.",
+              "markdown": "The best CRM for an educational institute in India depends on your scale, admission model, and budget—with  [Highlight start] **Meritto**, **LeadSquared** , and **ExtraaEdge** [Highlight end] leading for dedicated admissions workflows, and **Zoho CRM** standing out for customizable, budget-friendly setups.[[1]](https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)[[4]](https://erino.io/blog/top-5-edtech-crm-software-in-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Groweon",
+                  "domain": "www.groweon.com",
+                  "url": "https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/",
+                  "title": "Best Education CRM in India for Colleges & Coaching Institutes",
+                  "text": "# 3. LeadSquared — High-Volume Lead Management Best suited for: Large coaching networks and institutions with substantial enquiry ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Xale CRM",
+                  "domain": "www.xale.in",
+                  "url": "https://www.xale.in/best-education-crm",
+                  "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+                  "text": "# Best education CRM in India 2026: Xale CRM vs 6 others Which education CRM is best for whom? Xale CRM for study abroad consultan..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiGro",
+                  "domain": "digigro.tech",
+                  "url": "https://digigro.tech/insights/best-admissions-crm-tools-schools-india",
+                  "title": "Best Admissions CRM Tools for Schools: An Evaluation Guide ...",
+                  "text": "# The 5 Best Admissions CRM Tools for Indian Schools 1. Meritto (Formerly NoPaperForms) 2. LeadSquared 3. ExtraaEdge 4. Zoho CRM f..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/top-5-edtech-crm-software-in-india",
+                  "title": "Top 5 EdTech CRM in India: Features, Benefits & Pricing | Erino",
+                  "text": "Top 5 EdTech CRM Software in India (2026): Ranked for High-Velocity Admissions & Sales Teams - #2 Meritto (formerly NoPaperForms) ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Education CRMs in India",
+              "text": "Meritto (formerly NoPaperForms): Best for colleges, universities, and institutes with heavy application and enrollment workflows. Built specifically around student recruitment, application forms, document verification, fee collection, and multi-branch reporting. LeadSquared: Strong for high-volume lead capture, multi-center coaching/college networks, and field or tele-calling teams. Excels at task routing, counsellor follow-up alerts, and tracking large enquiry volumes. ExtraaEdge: Well-suited for coaching centers and admission teams focused on telecalling, follow-ups, and multi-channel outreach. Includes features like click-to-call, call recording, WhatsApp automation, and counsellor tracking. Zoho CRM: Good for smaller or budget-conscious schools, academies, and institutes that want flexibility and already use other Zoho apps. It isn't education-native out of the box, so you will need to configure admission fields, stages, and integrations. Salesforce Education Cloud: Built for large universities and multi-campus institutions with complex workflows, larger budgets, and dedicated IT or implementation support.",
+              "markdown": "- **Meritto (formerly NoPaperForms):** Best for colleges, universities, and institutes with heavy application and enrollment workflows. Built specifically around student recruitment, application forms, document verification, fee collection, and multi-branch reporting.[[1]](https://acemagick.com/blog/best-crm-education-sector-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://erino.io/blog/top-5-edtech-crm-software-in-india)[[4]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)\n- **LeadSquared:** Strong for high-volume lead capture, multi-center coaching/college networks, and field or tele-calling teams. Excels at task routing, counsellor follow-up alerts, and tracking large enquiry volumes.[[1]](https://www.xale.in/best-education-crm)[[2]](https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/)[[3]](https://erino.io/blog/top-5-edtech-crm-software-in-india)\n- **ExtraaEdge:** Well-suited for coaching centers and admission teams focused on telecalling, follow-ups, and multi-channel outreach. Includes features like click-to-call, call recording, WhatsApp automation, and counsellor tracking.[[1]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)[[2]](https://www.xale.in/best-education-crm)[[3]](https://www.extraaedge.com/)\n- **Zoho CRM:** Good for smaller or budget-conscious schools, academies, and institutes that want flexibility and already use other Zoho apps. It isn't education-native out of the box, so you will need to configure admission fields, stages, and integrations.[[1]](https://acemagick.com/blog/best-crm-education-sector-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)\n- **Salesforce Education Cloud:** Built for large universities and multi-campus institutions with complex workflows, larger budgets, and dedicated IT or implementation support.[[1]](https://acemagick.com/blog/best-crm-education-sector-india/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Acemagick",
+                  "domain": "acemagick.com",
+                  "url": "https://acemagick.com/blog/best-crm-education-sector-india/",
+                  "title": "Best CRM for Education Sector India: 6 Options for Admissions",
+                  "text": "# Parent and student records linked Best CRM for education sector India: the six options Here is how the common choices compare. W..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Xale CRM",
+                  "domain": "www.xale.in",
+                  "url": "https://www.xale.in/best-education-crm",
+                  "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+                  "text": "# Best education CRM in India 2026: Xale CRM vs 6 others Which education CRM is best for whom? Xale CRM for study abroad consultancies, multi-branch institutes and..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/top-5-edtech-crm-software-in-india",
+                  "title": "Top 5 EdTech CRM in India: Features, Benefits & Pricing | Erino",
+                  "text": "Top 5 EdTech CRM Software in India (2026): Ranked for High-Velocity Admissions & Sales Teams - #2 Meritto (formerly NoPaperForms) ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiGro",
+                  "domain": "digigro.tech",
+                  "url": "https://digigro.tech/insights/best-admissions-crm-tools-schools-india",
+                  "title": "Best Admissions CRM Tools for Schools: An Evaluation Guide ...",
+                  "text": "# The 5 Best Admissions CRM Tools for Indian Schools 1. Meritto (Formerly NoPaperForms) 2. LeadSquared 3. ExtraaEdge 4. Zoho CRM f..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Groweon",
+                  "domain": "www.groweon.com",
+                  "url": "https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/",
+                  "title": "Best Education CRM in India for Colleges & Coaching Institutes",
+                  "text": "# 3. LeadSquared — High-Volume Lead Management Best suited for: Large coaching networks and institutions with substantial enquiry volumes. Pricing: Confirm current..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "ExtraaEdge",
+                  "domain": "www.extraaedge.com",
+                  "url": "https://www.extraaedge.com/",
+                  "title": "The Best Admission CRM for Educational Institutions",
+                  "text": "ExtraaEdge Admission CRM: AI-Powered Admission Intelligence (AI Admission Assist, AI Lead Intent Scoring, Smart Follow-up Intellig..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "What to Check Before You Pick",
+              "text": "WhatsApp & Calling: Make sure WhatsApp Business API and cloud telephony/call tracking fit how your counsellors actually reach students and parents. CRM vs. ERP: Most admissions CRMs focus on enquiries, follow-ups, and applications—check if you also need a separate ERP or student management system for classes, attendance, or exams. Multi-Branch & Fee Tracking: If you run multiple centers or batches, verify centre-wise permissions, seat/batch tracking, and fee/payment link workflows.",
+              "markdown": "- **WhatsApp & Calling:** Make sure WhatsApp Business API and cloud telephony/call tracking fit how your counsellors actually reach students and parents.\n- **CRM vs. ERP:** Most admissions CRMs focus on enquiries, follow-ups, and applications—check if you also need a separate ERP or student management system for classes, attendance, or exams.\n- **Multi-Branch & Fee Tracking:** If you run multiple centers or batches, verify centre-wise permissions, seat/batch tracking, and fee/payment link workflows.[[1]](https://ezyo.in/education-crm/)[[2]](https://www.xale.in/best-education-crm)[[3]](https://acemagick.com/blog/best-crm-education-sector-india/)[[4]](https://digigro.tech/insights/best-admissions-crm-tools-schools-india)[[5]](https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/)[[6]](https://www.youtube.com/watch?v=3K9M83QIHrU)[[7]](https://nofeck.in/crm-for-coaching-institute-admissions-india/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "ezyo.in",
+                  "domain": "ezyo.in",
+                  "url": "https://ezyo.in/education-crm/",
+                  "title": "Education CRM for Schools & Institutes | Ezyo",
+                  "text": "# Questions schools ask us * What is an education CRM? * CRM focuses mainly on enquiries, relationships and follow-up, while ERP o..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Xale CRM",
+                  "domain": "www.xale.in",
+                  "url": "https://www.xale.in/best-education-crm",
+                  "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+                  "text": "# Best education CRM in India 2026: Xale CRM vs 6 others Which education CRM is best for whom? Xale CRM for study abroad consultancies, multi-branch institutes and..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Acemagick",
+                  "domain": "acemagick.com",
+                  "url": "https://acemagick.com/blog/best-crm-education-sector-india/",
+                  "title": "Best CRM for Education Sector India: 6 Options for Admissions",
+                  "text": "# Parent and student records linked Best CRM for education sector India: the six options Here is how the common choices compare. W..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiGro",
+                  "domain": "digigro.tech",
+                  "url": "https://digigro.tech/insights/best-admissions-crm-tools-schools-india",
+                  "title": "Best Admissions CRM Tools for Schools: An Evaluation Guide ...",
+                  "text": "# The 5 Best Admissions CRM Tools for Indian Schools 1. Meritto (Formerly NoPaperForms) 2. LeadSquared 3. ExtraaEdge 4. Zoho CRM f..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Groweon",
+                  "domain": "www.groweon.com",
+                  "url": "https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/",
+                  "title": "Best Education CRM in India for Colleges & Coaching Institutes",
+                  "text": "# 3. LeadSquared — High-Volume Lead Management Best suited for: Large coaching networks and institutions with substantial enquiry volumes. Pricing: Confirm current..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=3K9M83QIHrU",
+                  "title": "What is an EdTech CRM? | A quick guide by Meritto",
+                  "text": "What is an EdTech CRM? | A quick guide by Meritto an edtech CRM is a unified platform for learner acquisition retention and upsell..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nofeck.in",
+                  "domain": "nofeck.in",
+                  "url": "https://nofeck.in/crm-for-coaching-institute-admissions-india/",
+                  "title": "CRM for Coaching Institute Admissions India 2026 Guide",
+                  "text": "- Omnichannel lead capture: auto-import from website forms, Facebook/Instagram Ads, Google Ads, Justdial, IndiaMART, and WhatsApp ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you share your institute type (school, college, coaching center, or study abroad), approximate monthly enquiry volume, and team size, I can narrow down the best fit.",
+              "markdown": "If you share your **institute type** (school, college, coaching center, or study abroad), **approximate monthly enquiry volume** , and **team size** , I can narrow down the best fit.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "ezyo.in",
+              "domain": "ezyo.in",
+              "url": "https://ezyo.in/education-crm/",
+              "title": "Education CRM for Schools & Institutes | Ezyo",
+              "text": "# Questions schools ask us * What is an education CRM? * CRM focuses mainly on enquiries, relationships and follow-up, while ERP or school management software cove..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Groweon",
+              "domain": "www.groweon.com",
+              "url": "https://www.groweon.com/blog/best-crm-colleges-universities-coaching-institutes-india/",
+              "title": "Best Education CRM in India for Colleges & Coaching Institutes",
+              "text": "# 3. LeadSquared — High-Volume Lead Management Best suited for: Large coaching networks and institutions with substantial enquiry volumes. Pricing: Confirm current..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Xale CRM",
+              "domain": "www.xale.in",
+              "url": "https://www.xale.in/best-education-crm",
+              "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+              "text": "# Best education CRM in India 2026: Xale CRM vs 6 others Which education CRM is best for whom? Xale CRM for study abroad consultancies, multi-branch institutes and..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "DigiGro",
+              "domain": "digigro.tech",
+              "url": "https://digigro.tech/insights/best-admissions-crm-tools-schools-india",
+              "title": "Best Admissions CRM Tools for Schools: An Evaluation Guide ...",
+              "text": "# The 5 Best Admissions CRM Tools for Indian Schools 1. Meritto (Formerly NoPaperForms) 2. LeadSquared 3. ExtraaEdge 4. Zoho CRM f..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Erino",
+              "domain": "erino.io",
+              "url": "https://erino.io/blog/top-5-edtech-crm-software-in-india",
+              "title": "Top 5 EdTech CRM in India: Features, Benefits & Pricing | Erino",
+              "text": "Top 5 EdTech CRM Software in India (2026): Ranked for High-Velocity Admissions & Sales Teams - #2 Meritto (formerly NoPaperForms) ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Acemagick",
+              "domain": "acemagick.com",
+              "url": "https://acemagick.com/blog/best-crm-education-sector-india/",
+              "title": "Best CRM for Education Sector India: 6 Options for Admissions",
+              "text": "# Parent and student records linked Best CRM for education sector India: the six options Here is how the common choices compare. W..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "ExtraaEdge",
+              "domain": "www.extraaedge.com",
+              "url": "https://www.extraaedge.com/",
+              "title": "The Best Admission CRM for Educational Institutions",
+              "text": "ExtraaEdge Admission CRM: AI-Powered Admission Intelligence (AI Admission Assist, AI Lead Intent Scoring, Smart Follow-up Intellig..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=3K9M83QIHrU",
+              "title": "What is an EdTech CRM? | A quick guide by Meritto",
+              "text": "What is an EdTech CRM? | A quick guide by Meritto an edtech CRM is a unified platform for learner acquisition retention and upsell..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "nofeck.in",
+              "domain": "nofeck.in",
+              "url": "https://nofeck.in/crm-for-coaching-institute-admissions-india/",
+              "title": "CRM for Coaching Institute Admissions India 2026 Guide",
+              "text": "- Omnichannel lead capture: auto-import from website forms, Facebook/Instagram Ads, Google Ads, Justdial, IndiaMART, and WhatsApp ..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.meritto.com",
+          "title": "How CRM software helps educational organizations grow ...",
+          "url": "https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.meritto.com › blog › how-crm-software-hel...",
+          "website_name": "Meritto",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "11 Apr 2025 — The platform is intuitive, flexible, and designed for real-world education workflows. Over 1000+ educational institutions already trust Meritto ... Read more",
+          "pre_snippet": "04/11/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Meritto"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.meritto.com/blog/how-crm-software-helps-educational-organizations-grow-enrollments/#:~:text=The%20platform%20is%20intuitive%2C%20flexible%2C,their%20admissions%20and%20enrollment%20operations.",
+              "domain": "www.meritto.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-04-11 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "www.salesbabu.com",
+          "title": "CRM For Education Industry | Education CRM Software",
+          "url": "https://www.salesbabu.com/solutions/crm-for-education-industry/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.salesbabu.com › solutions › crm-for-educat...",
+          "website_name": "SalesBabu",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "CRM for Education Industry helps the institute attract and manage corresponding qualified leads more appropriately and improve the conversion rates and reduce ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "CRM for Education Industry"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Which CRM is most used in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What CRMs do universities use?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which ERP system is best for educational institutions?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What are the top 10 CRMs?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "theeazy.io",
+          "title": "Best CRM for Education: 8 Platforms Compared on 20 ...",
+          "url": "https://theeazy.io/blog/best-crm-for-education-8-platforms-compared-on-20-features",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://theeazy.io › blog › best-crm-for-education-8-platf...",
+          "website_name": "TheEazy",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "29 Jan 2026 — Discover crm for education. Best CRM for Education — complete guide with strategies, features, and expert recommendations for your business.",
+          "pre_snippet": "01/29/2026 00:00:00",
+          "extended_snippet": "4.8(2,400)  · Free · ‎Business/Productivity",
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 2400,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Best CRM for Education"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-01-29 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "devtechnosys.com",
+          "title": "Top 15 Education CRM Development Companies",
+          "url": "https://devtechnosys.com/education-crm-development-companies.php",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://devtechnosys.com › education-crm-development...",
+          "website_name": "Dev Technosys",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Rank #01 Dev Technosys. Dev Technosys is a CMMI Level 3 certified education CRM development company. Location Jaipur, India … $5,000+ Hourly Cost $25 per hour ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Dev Technosys"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "ezyo.in",
+          "title": "Education CRM for Schools & Institutes",
+          "url": "https://ezyo.in/education-crm/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://ezyo.in › education-crm",
+          "website_name": "ezyo.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Ezyo education CRM connects enquiries, student records, fee follow-up and communication workflows for schools, coaching centres and institutes. Call 90767 ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Ezyo education CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.techimply.com",
+          "title": "20 Best Institute management software in India 2026",
+          "url": "https://www.techimply.com/software/institute-management-software/india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.techimply.com › software › india",
+          "website_name": "Techimply",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Entab is a comprehensive school management software solution designed to streamline academic and administrative operations for educational institutions.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Entab"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.meritto.com",
+          "title": "How to Choose the Best CRM for Training Institutes?",
+          "url": "https://www.meritto.com/blog/how-to-choose-the-best-crm-for-training-institutes/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.meritto.com › blog › how-to-choose-the-bes...",
+          "website_name": "Meritto",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "23 Jan 2023 — Compare pricing and features of different CRM options. Attract, Engage, & Enrol more with Meritto's Training Institutes CRM With an industry- ...",
+          "pre_snippet": "01/23/2023 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Meritto's Training Institutes CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-01-23 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "neodove.com",
+          "title": "Discover the Best CRM Software for Education Institutes",
+          "url": "https://neodove.com/blog/best-crm-software-for-education-institutes/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://neodove.com › blog",
+          "website_name": "NeoDove",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "19 Aug 2025 — Boost admissions with the best CRM software for education institutes. Manage leads, automate follow-ups, and improve student engagement ...",
+          "pre_snippet": "08/19/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "best CRM software for education institutes"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-08-19 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "www.spotsaas.com",
+          "title": "Best CRM Software for Schools & Universities (2026)",
+          "url": "https://www.spotsaas.com/category/crm-software/for-education",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.spotsaas.com › CRM Software",
+          "website_name": "Spotsaas",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Best CRM Software for Schools and Universities (2026). The best CRM software for schools and universities includes Salesforce, HubSpot, and Zoho. These ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Salesforce, HubSpot, and Zoho"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.spotsaas.com/category/crm-software/for-education#:~:text=Best%20CRM%20Software%20for%20Schools,them%20ideal%20for%20educational%20institutions.",
+              "domain": "www.spotsaas.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

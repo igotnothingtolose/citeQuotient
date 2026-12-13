@@ -1,0 +1,195 @@
+{
+  "id": "12041746-3391-0066-2000-db186528c0d1",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-db186528c0d1"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-01 12:56:49 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[2]/div[1]/div[3]",
+          "markdown": "![File:Albert Einstein Head cleaned.jpg - Wikimedia Commons](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:32)\n![File:Albert Einstein sticks his tongue.jpg - Wikipedia](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:33)\n![Portrait Photograph of Albert Einstein, signed by Yousuf Karsh ...](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:34)\n![Albert Einstein : in his study in Princeton, New Jersey - The Edythe ...](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:35)\n![Albert Einstein, Swiss-German physicist - Science Photo Library](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:36)\n![Albert Einstein | National Portrait Gallery](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:37)\n![Portrait d&#39;Albert Einstein - Photographic print for sale](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:38)\n![File:Albert Einstein photo 1921.jpg - Wikimedia Commons](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:39)\n\n**Albert Einstein** (**March 14, 1879** – **April 18, 1955** ) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` who developed the **theory of relativity** and fundamentally reshaped modern science.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Major Scientific Contributions\n\n- **Theory of Relativity:** He formulated **special relativity** (introducing the mass-energy equivalence formula **E = mc²** ) and **general relativity** , which reinterpreted gravity as the warping of spacetime.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** He proved that light can behave as streams of particles (photons), earning him the **1921 Nobel Prize in Physics**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Annus Mirabilis (1905):** In his \"miracle year,\" he published four groundbreaking papers on the photoelectric effect, Brownian motion, special relativity, and mass-energy equivalence.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Quantum & Statistical Physics:** He contributed to early quantum theory, the concept of stimulated emission (which led to lasers), and **Bose–Einstein statistics** alongside Satyendra Nath Bose.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Life and Career Highlights\n\n- **Birth & Death:** Born in **Ulm, Kingdom of Württemberg, German Empire** , and died at age 76 in **Princeton, New Jersey, United States**.\n- **Citizenship:** Held citizenships in Germany, Switzerland (from 1901), and the United States (from 1940, where he worked at the Institute for Advanced Study).\n- **Activism:** An outspoken advocate for **pacifism**, **civil rights** , and **Zionism** , he famously signed the Einstein–Szilárd letter warning U.S. President Franklin D. Roosevelt about potential atomic weapon research in Nazi Germany.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\nWould you like to explore a specific aspect of Einstein's life, such as his **1905 papers** , his **theories of relativity** , or his **political and humanitarian work**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": null,
+              "markdown": "![File:Albert Einstein Head cleaned.jpg - Wikimedia Commons](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:16)\n![File:Albert Einstein sticks his tongue.jpg - Wikipedia](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:17)\n![Portrait Photograph of Albert Einstein, signed by Yousuf Karsh ...](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:18)\n![Albert Einstein : in his study in Princeton, New Jersey - The Edythe ...](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:19)\n![Albert Einstein, Swiss-German physicist - Science Photo Library](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:20)\n![Albert Einstein | National Portrait Gallery](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:21)\n![Portrait d&#39;Albert Einstein - Photographic print for sale](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:22)\n![File:Albert Einstein photo 1921.jpg - Wikimedia Commons](https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:23)",
+              "links": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "File:Albert Einstein Head cleaned.jpg - Wikimedia Commons",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:24"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "File:Albert Einstein sticks his tongue.jpg - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:25"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Portrait Photograph of Albert Einstein, signed by Yousuf Karsh ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:26"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein : in his study in Princeton, New Jersey - The Edythe ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:27"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein, Swiss-German physicist - Science Photo Library",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:28"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | National Portrait Gallery",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:29"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Portrait d'Albert Einstein - Photographic print for sale",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:30"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "File:Albert Einstein photo 1921.jpg - Wikimedia Commons",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011256-0001-0066-0000-f2514be2fb12:31"
+                }
+              ],
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein ( March 14, 1879 – April 18, 1955 ) was a  [Highlight start] German-born theoretical physicist [Highlight end]  who developed the theory of relativity and fundamentally reshaped modern science.",
+              "markdown": "**Albert Einstein** (**March 14, 1879** – **April 18, 1955** ) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` who developed the **theory of relativity** and fundamentally reshaped modern science.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of re..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Contributions",
+              "text": "Theory of Relativity: He formulated special relativity (introducing the mass-energy equivalence formula E = mc² ) and general relativity, which reinterpreted gravity as the warping of spacetime. Photoelectric Effect: He proved that light can behave as streams of particles (photons), earning him the 1921 Nobel Prize in Physics. Annus Mirabilis (1905): In his \"miracle year,\" he published four groundbreaking papers on the photoelectric effect, Brownian motion, special relativity, and mass-energy equivalence. Quantum & Statistical Physics: He contributed to early quantum theory, the concept of stimulated emission (which led to lasers), and Bose–Einstein statistics alongside Satyendra Nath Bose.",
+              "markdown": "- **Theory of Relativity:** He formulated **special relativity** (introducing the mass-energy equivalence formula **E = mc²** ) and **general relativity** , which reinterpreted gravity as the warping of spacetime.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** He proved that light can behave as streams of particles (photons), earning him the **1921 Nobel Prize in Physics**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Annus Mirabilis (1905):** In his \"miracle year,\" he published four groundbreaking papers on the photoelectric effect, Brownian motion, special relativity, and mass-energy equivalence.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Quantum & Statistical Physics:** He contributed to early quantum theory, the concept of stimulated emission (which led to lasers), and **Bose–Einstein statistics** alongside Satyendra Nath Bose.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist. Physics: special relativity; general relativity; mass–energy equivalence. Institute for Advanced Study; pacifis..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Life and Career Highlights",
+              "text": "Birth & Death: Born in Ulm, Kingdom of Württemberg, German Empire, and died at age 76 in Princeton, New Jersey, United States. Citizenship: Held citizenships in Germany, Switzerland (from 1901), and the United States (from 1940, where he worked at the Institute for Advanced Study). Activism: An outspoken advocate for pacifism, civil rights, and Zionism, he famously signed the Einstein–Szilárd letter warning U.S. President Franklin D. Roosevelt about potential atomic weapon research in Nazi Germany.",
+              "markdown": "- **Birth & Death:** Born in **Ulm, Kingdom of Württemberg, German Empire** , and died at age 76 in **Princeton, New Jersey, United States**.\n- **Citizenship:** Held citizenships in Germany, Switzerland (from 1901), and the United States (from 1940, where he worked at the Institute for Advanced Study).\n- **Activism:** An outspoken advocate for **pacifism**, **civil rights** , and **Zionism** , he famously signed the Einstein–Szilárd letter warning U.S. President Franklin D. Roosevelt about potential atomic weapon research in Nazi Germany.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist. Physics: special relativity; general relativity; mass–energy equivalence. Institute for Advanced Study; pacifis..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore a specific aspect of Einstein's life, such as his 1905 papers, his theories of relativity, or his political and humanitarian work ?",
+              "markdown": "Would you like to explore a specific aspect of Einstein's life, such as his **1905 papers** , his **theories of relativity** , or his **political and humanitarian work**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein: German-born theoretical physicist. Physics: special relativity; general relativity; mass–energy equivalence. Institute for Advanced Study; pacifis..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,785 @@
+{
+  "id": "12041753-3391-0066-0000-c59412b01ca7",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0960 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-c59412b01ca7"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "oily skin ke liye best sunscreen kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C07|ai_overview|1",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "oily skin ke liye best sunscreen kaunsa hai",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=oily%20skin%20ke%20liye%20best%20sunscreen%20kaunsa%20hai&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:47 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "video",
+        "people_also_ask",
+        "short_videos",
+        "organic",
+        "images",
+        "related_searches"
+      ],
+      "se_results_count": 98,
+      "pages_count": 1,
+      "items_count": 12,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Oily skin ke liye **gel-based, oil-free, non-comedogenic, aur matte finish** sunscreen (` [Highlight start] kam se kam SPF 30 ya SPF 50, PA+++ ya PA++++ [Highlight end] ` ) sabse best rehta hai. Yeh skin ko heavy ya chipchipa kiye bina UV rays se bachata hai.[[1]](https://oldschoolrituals.in/blogs/skincare/best-sunscreen-cream-for-oily-skin)[[2]](https://www.dailymotion.com/video/x9hvlr2)[[3]](https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin)\n\n### Popular Options for Oily Skin\n\n- **[Re'equil Ultra Matte Dry Touch Sunscreen SPF 50](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462400269717744,imageDocid:7423310064184119202,gpcid:298222776741786084,headlineOfferDocid:15440582903007629299,catalogid:17555507136503342576,productDocid:3400605167014116725,rds:PC_298222776741786084%7CPROD_PC_298222776741786084&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAD)** : Matte aur dry-touch finish ke liye kaafi popular hai, jo extra oil control mein madad karta hai.\n- **[La Shield Ultra Matte Gel Sunscreen SPF 40](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462511710520440,imageDocid:5803890095562255208,gpcid:5872633383281505761,headlineOfferDocid:3283531007379126248,catalogid:10586303400890070799,productDocid:16741008404277245784&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAG)** : Oily aur acne-prone skin ke liye gel formula mein ek achha option mana jata hai.\n- **Minimalist SPF 50 Sunscreen** : Oily skin ke liye bina heavy feel ke hydration aur protection deta hai.\n- **[Lakme Sun Expert Ultramatte Gel Sunscreen](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462859583816448,imageDocid:7148959838784274576,gpcid:1589211571176084248,headlineOfferDocid:233687127597308142,catalogid:13287227380020467295,productDocid:15510444730372491675,rds:PC_14442573813486068807%7CPROD_PC_14442573813486068807&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAL)** : Non-sticky aur lightweight gel texture ke saath matte finish ke liye jaana jata hai.[[1]](https://deyga.in/blogs/news/top-10-sunscreen-for-oily-skin-in-india)[[2]](https://www.youtube.com/shorts/D2cns3j6vh8)[[3]](https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin)\n\n### Quick Tips\n\n- Subah skincare ke aakhiri step mein lagayein aur bahar ho toh har 2–3 ghante mein re-apply karein.\n- Agar skin pimples ya acne-prone hai, toh \"non-comedogenic\" aur fragrance-free option dekhna zyada safe rehta hai.[[1]](https://oldschoolrituals.in/blogs/skincare/best-sunscreen-cream-for-oily-skin)[[2]](https://www.dailymotion.com/video/x9hvlr2)\n\nAapke liye best option chunne mein madad ke liye batayein:\n\n- Kya aapki skin **acne-prone** ya **sensitive** hai?\n- Aap zyada **indoors** rehte hain ya **dhoop/outdoors** mein?\n- Aapka **budget** ya pasandida **finish** (bilkul matte ya light glowing) kya hai?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Oily skin ke liye gel-based, oil-free, non-comedogenic, aur matte finish sunscreen ( [Highlight start] kam se kam SPF 30 ya SPF 50, PA+++ ya PA++++ [Highlight end] ) sabse best rehta hai. Yeh skin ko heavy ya chipchipa kiye bina UV rays se bachata hai.",
+              "markdown": "Oily skin ke liye **gel-based, oil-free, non-comedogenic, aur matte finish** sunscreen (` [Highlight start] kam se kam SPF 30 ya SPF 50, PA+++ ya PA++++ [Highlight end] ` ) sabse best rehta hai. Yeh skin ko heavy ya chipchipa kiye bina UV rays se bachata hai.[[1]](https://oldschoolrituals.in/blogs/skincare/best-sunscreen-cream-for-oily-skin)[[2]](https://www.dailymotion.com/video/x9hvlr2)[[3]](https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Old School Rituals",
+                  "domain": "oldschoolrituals.in",
+                  "url": "https://oldschoolrituals.in/blogs/skincare/best-sunscreen-cream-for-oily-skin",
+                  "title": "Best Sunscreen for Oily Skin in India - Old School Rituals",
+                  "text": "TL;DR: Key Takeaways. ... Oily skin still needs daily sunscreen because sebum offers no real UV protection. India's UV index stays..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Dailymotion",
+                  "domain": "www.dailymotion.com",
+                  "url": "https://www.dailymotion.com/video/x9hvlr2",
+                  "title": "Best Sunscreen For Oily Skin: ऑयली स्किन पर कौन सी सनस्क्रीन ...",
+                  "text": "ऑयली स्किन के लिए ऑयल-फ्री, जेल-बेस्ड, नॉन-कॉमेडोजेनिक, मैट फिनिश और SPF 30+ PA+++ वाली सनस्क्रीन चुनें।"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Credihealth",
+                  "domain": "www.credihealth.com",
+                  "url": "https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin",
+                  "title": "तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन | क्रेडीहेल्थ",
+                  "text": "तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन · 1. Lakme Sun Expert Ultramatte Gel Sunscreen -. प्रमुख विशेषताएं: इसका अल्ट्रा मैट जे..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Popular Options for Oily Skin",
+              "text": "Re'equil Ultra Matte Dry Touch Sunscreen SPF 50 : Matte aur dry-touch finish ke liye kaafi popular hai, jo extra oil control mein madad karta hai. Re'equil Ultra Matte Dry Touch Sunscreen SPF 50 La Shield Ultra Matte Gel Sunscreen SPF 40 : Oily aur acne-prone skin ke liye gel formula mein ek achha option mana jata hai. La Shield Ultra Matte Gel Sunscreen SPF 40 Minimalist SPF 50 Sunscreen : Oily skin ke liye bina heavy feel ke hydration aur protection deta hai. Lakme Sun Expert Ultramatte Gel Sunscreen : Non-sticky aur lightweight gel texture ke saath matte finish ke liye jaana jata hai. Lakme Sun Expert Ultramatte Gel Sunscreen",
+              "markdown": "- **[Re'equil Ultra Matte Dry Touch Sunscreen SPF 50](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462400269717744,imageDocid:7423310064184119202,gpcid:298222776741786084,headlineOfferDocid:15440582903007629299,catalogid:17555507136503342576,productDocid:3400605167014116725,rds:PC_298222776741786084%7CPROD_PC_298222776741786084&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAD)** : Matte aur dry-touch finish ke liye kaafi popular hai, jo extra oil control mein madad karta hai.\n- **[La Shield Ultra Matte Gel Sunscreen SPF 40](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462511710520440,imageDocid:5803890095562255208,gpcid:5872633383281505761,headlineOfferDocid:3283531007379126248,catalogid:10586303400890070799,productDocid:16741008404277245784&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAG)** : Oily aur acne-prone skin ke liye gel formula mein ek achha option mana jata hai.\n- **Minimalist SPF 50 Sunscreen** : Oily skin ke liye bina heavy feel ke hydration aur protection deta hai.\n- **[Lakme Sun Expert Ultramatte Gel Sunscreen](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462859583816448,imageDocid:7148959838784274576,gpcid:1589211571176084248,headlineOfferDocid:233687127597308142,catalogid:13287227380020467295,productDocid:15510444730372491675,rds:PC_14442573813486068807%7CPROD_PC_14442573813486068807&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAL)** : Non-sticky aur lightweight gel texture ke saath matte finish ke liye jaana jata hai.[[1]](https://deyga.in/blogs/news/top-10-sunscreen-for-oily-skin-in-india)[[2]](https://www.youtube.com/shorts/D2cns3j6vh8)[[3]](https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Re'equil Ultra Matte Dry Touch Sunscreen SPF 50Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462400269717744,imageDocid:7423310064184119202,gpcid:298222776741786084,headlineOfferDocid:15440582903007629299,catalogid:17555507136503342576,productDocid:3400605167014116725,rds:PC_298222776741786084%7CPROD_PC_298222776741786084&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAD",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "La Shield Ultra Matte Gel Sunscreen SPF 40Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462511710520440,imageDocid:5803890095562255208,gpcid:5872633383281505761,headlineOfferDocid:3283531007379126248,catalogid:10586303400890070799,productDocid:16741008404277245784&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAG",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Lakme Sun Expert Ultramatte Gel SunscreenGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462859583816448,imageDocid:7148959838784274576,gpcid:1589211571176084248,headlineOfferDocid:233687127597308142,catalogid:13287227380020467295,productDocid:15510444730372491675,rds:PC_14442573813486068807%7CPROD_PC_14442573813486068807&q=product&sa=X&ved=2ahUKEwj2ybuEqbqYAxWXTmwGHZeBAgYQxa4PegoIAggACAAIEhAL",
+                  "domain": "www.google.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Deyga Organics",
+                  "domain": "deyga.in",
+                  "url": "https://deyga.in/blogs/news/top-10-sunscreen-for-oily-skin-in-india",
+                  "title": "Top 10 Sunscreen for Oily Skin in India: No Greasy Shine?",
+                  "text": "Table_title: Top 10 Sunscreen for Oily Skin in India Table_content: | Sunscreen | Best For | | --- | --- | | La Shield Ultra Matte..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/shorts/D2cns3j6vh8",
+                  "title": "Right Matte Sunscreen for Oily Skin I Re'equil Ultra Matte Dry ...",
+                  "text": "you can check out the Riquil ultra matte bright touch sunscreen it's a broadspectctrum sunscreen with SPF 50 and PA4 plus it is al..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Credihealth",
+                  "domain": "www.credihealth.com",
+                  "url": "https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin",
+                  "title": "तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन | क्रेडीहेल्थ",
+                  "text": "तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन · 1. Lakme Sun Expert Ultramatte Gel Sunscreen -. प्रमुख विशेषताएं: इसका अल्ट्रा मैट जेल सनस्क्रीन आपकी त्वचा पर कम घनत्..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Tips",
+              "text": "Subah skincare ke aakhiri step mein lagayein aur bahar ho toh har 2–3 ghante mein re-apply karein. Agar skin pimples ya acne-prone hai, toh \"non-comedogenic\" aur fragrance-free option dekhna zyada safe rehta hai.",
+              "markdown": "- Subah skincare ke aakhiri step mein lagayein aur bahar ho toh har 2–3 ghante mein re-apply karein.\n- Agar skin pimples ya acne-prone hai, toh \"non-comedogenic\" aur fragrance-free option dekhna zyada safe rehta hai.[[1]](https://oldschoolrituals.in/blogs/skincare/best-sunscreen-cream-for-oily-skin)[[2]](https://www.dailymotion.com/video/x9hvlr2)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Old School Rituals",
+                  "domain": "oldschoolrituals.in",
+                  "url": "https://oldschoolrituals.in/blogs/skincare/best-sunscreen-cream-for-oily-skin",
+                  "title": "Best Sunscreen for Oily Skin in India - Old School Rituals",
+                  "text": "TL;DR: Key Takeaways. ... Oily skin still needs daily sunscreen because sebum offers no real UV protection. India's UV index stays high to extreme most of the year..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Dailymotion",
+                  "domain": "www.dailymotion.com",
+                  "url": "https://www.dailymotion.com/video/x9hvlr2",
+                  "title": "Best Sunscreen For Oily Skin: ऑयली स्किन पर कौन सी सनस्क्रीन ...",
+                  "text": "ऑयली स्किन के लिए ऑयल-फ्री, जेल-बेस्ड, नॉन-कॉमेडोजेनिक, मैट फिनिश और SPF 30+ PA+++ वाली सनस्क्रीन चुनें।"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Aapke liye best option chunne mein madad ke liye batayein:Kya aapki skin acne-prone ya sensitive hai?\nAap zyada indoors rehte hain ya dhoop/outdoors mein?\nAapka budget ya pasandida finish (bilkul matte ya light glowing) kya hai?",
+              "markdown": "Aapke liye best option chunne mein madad ke liye batayein:\n\n- Kya aapki skin **acne-prone** ya **sensitive** hai?\n- Aap zyada **indoors** rehte hain ya **dhoop/outdoors** mein?\n- Aapka **budget** ya pasandida **finish** (bilkul matte ya light glowing) kya hai?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Old School Rituals",
+              "domain": "oldschoolrituals.in",
+              "url": "https://oldschoolrituals.in/blogs/skincare/best-sunscreen-cream-for-oily-skin",
+              "title": "Best Sunscreen for Oily Skin in India - Old School Rituals",
+              "text": "TL;DR: Key Takeaways. ... Oily skin still needs daily sunscreen because sebum offers no real UV protection. India's UV index stays high to extreme most of the year..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Dailymotion",
+              "domain": "www.dailymotion.com",
+              "url": "https://www.dailymotion.com/video/x9hvlr2",
+              "title": "Best Sunscreen For Oily Skin: ऑयली स्किन पर कौन सी सनस्क्रीन ...",
+              "text": "ऑयली स्किन के लिए ऑयल-फ्री, जेल-बेस्ड, नॉन-कॉमेडोजेनिक, मैट फिनिश और SPF 30+ PA+++ वाली सनस्क्रीन चुनें।"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Credihealth",
+              "domain": "www.credihealth.com",
+              "url": "https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin",
+              "title": "तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन | क्रेडीहेल्थ",
+              "text": "तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन · 1. Lakme Sun Expert Ultramatte Gel Sunscreen -. प्रमुख विशेषताएं: इसका अल्ट्रा मैट जेल सनस्क्रीन आपकी त्वचा पर कम घनत्..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Deyga Organics",
+              "domain": "deyga.in",
+              "url": "https://deyga.in/blogs/news/top-10-sunscreen-for-oily-skin-in-india",
+              "title": "Top 10 Sunscreen for Oily Skin in India: No Greasy Shine?",
+              "text": "Table_title: Top 10 Sunscreen for Oily Skin in India Table_content: | Sunscreen | Best For | | --- | --- | | La Shield Ultra Matte..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/shorts/D2cns3j6vh8",
+              "title": "Right Matte Sunscreen for Oily Skin I Re'equil Ultra Matte Dry ...",
+              "text": "you can check out the Riquil ultra matte bright touch sunscreen it's a broadspectctrum sunscreen with SPF 50 and PA4 plus it is al..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "video",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]",
+          "items": [
+            {
+              "type": "video_element",
+              "source": "YouTube · M Renuka Bharti",
+              "title": "Oily Face Ke Liye Best Sunscreen?  Lotus SPF 40 ...",
+              "timestamp": "2026-11-27 17:54:15 +00:00",
+              "url": "https://www.youtube.com/watch?v=-AiITZuG1C8"
+            },
+            {
+              "type": "video_element",
+              "source": "YouTube · Archana S",
+              "title": "Best Sunscreen for Oily Skin Under 800 in India",
+              "timestamp": "2026-12-01 17:54:15 +00:00",
+              "url": "https://m.youtube.com/shorts/G2e6nI4WlKc"
+            },
+            {
+              "type": "video_element",
+              "source": "YouTube · My Best Reviews",
+              "title": "Best Sunscreen For Face, Oily, Dry & Combination Skin",
+              "timestamp": "2026-03-10 00:00:00 +00:00",
+              "url": "https://www.youtube.com/watch?v=ZgN2jdjRimo"
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "ऑयली स्किन वालों को चेहरे पर क्या लगाना चाहिए?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "पिग्मेंटेशन के लिए कौन सा सनस्क्रीन लगाना चाहिए?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "चेहरे के लिए कौन सी सनस्क्रीन क्रीम सबसे अच्छी है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "तैलीय त्वचा के लिए SPF 50 सनस्क्रीन का क्या विकल्प है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "short_videos",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]",
+          "title": "Short videos",
+          "items": [
+            {
+              "type": "short_videos_element",
+              "title": "Best Sunscreen for Oily Skin Under 800 in India",
+              "url": "https://www.youtube.com/shorts/G2e6nI4WlKc",
+              "domain": "google.com",
+              "source": "Archana S"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "3 Best Sunscreens for Oily Skin (No White Cast!)",
+              "url": "https://www.youtube.com/shorts/89D1PkSLzeM",
+              "domain": "google.com",
+              "source": "Aakansha Patel"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "Anirudh's Favourite Sunscreen for Oily Skin | Deconstruct Gel ...",
+              "url": "https://www.youtube.com/shorts/nFeHXevmVWY",
+              "domain": "google.com",
+              "source": "Deconstruct Skincare"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "Oily Skin Ke Liye Best Sunscreen?  Deconstruct SPF 50 ...",
+              "url": "https://www.youtube.com/shorts/xJm-chZ8Mls",
+              "domain": "google.com",
+              "source": "Brown Beauty Tips  🐻"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "3 Best Sunscreens to Buy This Summer",
+              "url": "https://www.youtube.com/shorts/acDc096gAkg",
+              "domain": "google.com",
+              "source": "ZolieSkinClinic"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "Right Matte Sunscreen for Oily Skin I Re'equil Ultra Matte Dry ...",
+              "url": "https://www.youtube.com/shorts/D2cns3j6vh8",
+              "domain": "google.com",
+              "source": "Dr. Priyanka Reddy"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "Lightweight Sunscreen for Indian Summers | Oily Skin Approved",
+              "url": "https://www.youtube.com/shorts/BMfKOSb8G6M",
+              "domain": "google.com",
+              "source": "Kanika devrani"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "Best Sunscreens for Oily Skin under ₹300",
+              "url": "https://www.youtube.com/shorts/YCMlvWHczFI",
+              "domain": "google.com",
+              "source": "Godsownprayag"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "TOP 3 NON GREASY SUNBLOCKS IN PAKISTAN! ...",
+              "url": "https://www.youtube.com/shorts/vHMbjSz6wvA",
+              "domain": "google.com",
+              "source": "Doctor Zak"
+            },
+            {
+              "type": "short_videos_element",
+              "title": "Which Sunscreen is Best for Oily Skin? Top 5 Picks",
+              "url": "https://www.youtube.com/shorts/ynI_u27Hkso",
+              "domain": "google.com",
+              "source": "Ana Tamang"
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "jotnonow.com",
+          "title": "সেরা ৫ টি তৈলাক্ত ত্বকের সানস্ক্রিন ক্রিম | Jotnonow",
+          "url": "https://jotnonow.com/sunscreen-cream-for-oily-skin/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://jotnonow.com › Blog",
+          "website_name": "jotnonow.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "নিউট্রোজিনা অয়েল-ফ্রি ময়েশ্চার (Neutrogena Oil-Free Moisture SPF 15 115ml). Neutrogena Oil-Free Moisture SPF 15 115ml. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "নিউট্রোজিনা অয়েল-ফ্রি ময়েশ্চার"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://jotnonow.com/sunscreen-cream-for-oily-skin/#:~:text=%E0%A6%A8%E0%A6%BF%E0%A6%89%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A6%BE%20%E0%A6%85%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B2-%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BE%E0%A6%B0%20(Neutrogena%20Oil-Free,Moisture%20SPF%2015%20115ml)",
+              "domain": "jotnonow.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "www.instagram.com",
+          "title": "Best Sunscreen Brands For Oily Skin India",
+          "url": "https://www.instagram.com/popular/best-sunscreen-brands-for-oily-skin-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.instagram.com › popular › best-sunscreen-...",
+          "website_name": "Instagram",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "28 Mar 2026 — If you have oily skin, these are the tinted sunscreens I recommend the most. Eclipse Solaire Aquafusion Tinted Sunscreen Bioderma Photoderm Max ...",
+          "pre_snippet": "03/28/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Eclipse Solaire Aquafusion Tinted Sunscreen"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-03-28 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.herzindagi.com",
+          "title": "Oily Skin के लिए 4 होममेड Sunscreen,धूप से बचाने के साथ देंगी ...",
+          "url": "https://www.herzindagi.com/hindi/beauty/best-homemade-sunscreen-for-oily-skin-article-1063499",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.herzindagi.com › hindi",
+          "website_name": "Herzindagi",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "27 May 2026 — 1 कप ग्रीन टी का पानी; 1 स्‍प्रे बॉटल ; 2 बड़े चम्‍मच एलोवेरा जेल; 2 विटामिन-ई ... Read more",
+          "pre_snippet": "05/27/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "एलोवेरा जेल"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.herzindagi.com/hindi/beauty/best-homemade-sunscreen-for-oily-skin-article-1063499#:~:text=1%20%E0%A4%95%E0%A4%AA%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8%20%E0%A4%9F%E0%A5%80%20%E0%A4%95%E0%A4%BE,1%20%E0%A4%B8%E0%A5%8D%E2%80%8D%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%20%E0%A4%AC%E0%A5%89%E0%A4%9F%E0%A4%B2&text=2%20%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A5%87%20%E0%A4%9A%E0%A4%AE%E0%A5%8D%E2%80%8D%E0%A4%AE%E0%A4%9A%20%E0%A4%8F%E0%A4%B2%E0%A5%8B%E0%A4%B5%E0%A5%87%E0%A4%B0%E0%A4%BE%20%E0%A4%9C%E0%A5%87%E0%A4%B2,2%20%E0%A4%B5%E0%A4%BF%E0%A4%9F%E0%A4%BE%E0%A4%AE%E0%A4%BF%E0%A4%A8-%E0%A4%88%20%E0%A4%95%E0%A5%88%E0%A4%AA%E0%A5%8D%E2%80%8D%E0%A4%B8%E0%A5%82%E0%A4%B2",
+              "domain": "www.herzindagi.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-05-27 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[14]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "Right Matte Sunscreen for Oily Skin I Re'equil Ultra Matte Dry ...",
+          "url": "https://www.youtube.com/shorts/D2cns3j6vh8",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "20+ views  ·  1 month ago",
+          "website_name": "YouTube · Anish Care Reviews",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": "Meet Re'equil Ultra Matte Dry Touch Sunscreen formulated with Cage Trap Technology to help trap excess oil and reduce shine, leaving your skin ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Re'equil Ultra Matte Dry Touch Sunscreen"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-10-30 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[16]/div[1]/div[1]",
+          "domain": "www.credihealth.com",
+          "title": "तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन | क्रेडीहेल्थ",
+          "url": "https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.credihealth.com › blog",
+          "website_name": "Credihealth",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "5 Feb 2025 — तैलीय त्वचा के लिए 10 सबसे अच्छी सनस्क्रीन · 1. Lakme Sun Expert Ultramatte Gel Sunscreen - · 2. Read more",
+          "pre_snippet": "02/05/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Lakme Sun Expert Ultramatte Gel Sunscreen"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.credihealth.com/hi/blog/best-face-sunscreen-for-oily-skin#:~:text=%E0%A4%A4%E0%A5%88%E0%A4%B2%E0%A5%80%E0%A4%AF%20%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%9A%E0%A4%BE%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%2010,%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87%20%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A5%80%20%E0%A4%B8%E0%A4%A8%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8&text=1.%20Lakme%20Sun%20Expert%20Ultramatte,Gel%20Sunscreen%20-&text=2.%20%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%97%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%85%E0%A4%B2%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BE%20%E0%A4%B6%E0%A5%80%E0%A4%B0%20%E0%A4%A1%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%88",
+              "domain": "www.credihealth.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-02-05 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[18]/div[1]/div[1]",
+          "domain": "www.flipkart.com",
+          "title": "SPF 50 PA++++ Sunscreen Gel for Oily Skin, Dry Skin ...",
+          "url": "https://www.flipkart.com/hi/olisun-sunscreen-spf-50-pa-gel-oily-skin-dry-skin-all-type/p/itmbced78e3be540",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.flipkart.com › olisun-sunscreen-spf-50-pa-...",
+          "website_name": "Flipkart",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Flipkart.com: Buy OLISUN Sunscreen - SPF 50 PA++++ Sunscreen Gel for Oily Skin, Dry Skin and All Skin Type for Rs. 575 from Flipkart.com. OLISUN ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": {
+            "current": 445,
+            "regular": null,
+            "max_value": null,
+            "currency": "INR",
+            "is_price_range": false,
+            "displayed_price": "₹445.00"
+          },
+          "highlighted": [
+            "OLISUN Sunscreen - SPF 50 PA++++ Sunscreen Gel for Oily Skin"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "images",
+          "rank_group": 1,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[20]/div[1]",
+          "title": "Images",
+          "url": null,
+          "items": [
+            {
+              "type": "images_element",
+              "alt": "Oily Skin Ke Liye Kaun Sa Sunscreen Achcha Hota Hai",
+              "url": "https://www.instagram.com/popular/oily-skin-ke-liye-kaun-sa-sunscreen-achcha-hota-hai/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnpiJp-TuctEmIGUuY5xW8IDgNS2vHri9mkF2R8M9-lnB5Nev8sWAIsI0&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Top 7 Sunscreen in Indian to Remove Pigmentation & Sun Tan",
+              "url": "https://www.youtube.com/watch?v=8m3Numod1lg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbnWqux6_bSBPzviUiki0Q6MB6KgNgtgXbp0l0v36z&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Best Sunscreen for Oily Skin SPF 50 | No Grease, Radiant ...",
+              "url": "https://www.dermabay.in/pages/best-sunscreen-for-oily-skin?srsltid=AY6E962r19Is0MbK6c4gZCQD36Ntfr02OIpZS478sjzf2SDcppOFwJyL",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXXQ0S25dxreVlKNovA4_wzsysOIRR7KqbuY2rHJIknJ7BGw8v_mMbojw&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Best Sunscreen for Oily Skin and Every Skin Type India 2026 ...",
+              "url": "https://blog.beautybarn.in/best-sunscreen-for-oily-skin-and-every-skin-type-india-2026",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl8nDKZk7Pk6Lk04DnPP-X-mszaomef6vQNHZWT1l0hipkbax6WoW_SnE&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Best Sunscreen for Oily Skin SPF 50 | No Grease, Radiant ...",
+              "url": "https://www.dermabay.in/pages/best-sunscreen-for-oily-skin?srsltid=AY6E961ejNMQLTRWbrWd2zG4xIOG_7_qfsm1JF-I_gzmjLbqt9dQ8oX2",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUB4TFIcH_bYEeC_X5Q1hMzZDe4P1nMtcy6EFXwQc_udnM-llHMH7mO0U&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Best Sunscreen for Oily Skin SPF 50 | No Grease, Radiant ...",
+              "url": "https://www.dermabay.in/pages/best-sunscreen-for-oily-skin?srsltid=AY6E961fAgiuLyLkuZQzJVHQ5YQ5ZSEEtJ5AQUsOX4Jyik360Fe_O26l",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSekV0b5JcZAGSFIuKCrXM0IJMqHHPDYbLr14v5NTN2vuSEYjtNj2rvvmQ&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "कोई अच्छी सी sunscream बता दो ऑयली ...",
+              "url": "https://www.facebook.com/seema.rawat.774932/posts/%E0%A4%95%E0%A5%8B%E0%A4%88-%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A5%80-%E0%A4%B8%E0%A5%80-sunscream-%E0%A4%AC%E0%A4%A4%E0%A4%BE-%E0%A4%A6%E0%A5%8B-%E0%A4%91%E0%A4%AF%E0%A4%B2%E0%A5%80-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BF%E0%A4%A8-%E0%A4%95%E0%A5%87-%E0%A4%B2%E0%A4%BF%E0%A4%8F-sunscream-for-oily-skin-skincare/2852199245234628/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQHt6AN5d2wChLp2YtH2dpd950wCqHfa0ZYdzETaN63Zll1HsrFkDq7RE&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Oily Face Ke Liye Best Sunscreen? 😱 Lotus SPF 40 + ...",
+              "url": "https://www.youtube.com/watch?v=-AiITZuG1C8",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmXJ_aFc9UjJjf6a3AxfgCMjD_BjqhFrgn-vBw7g4F&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Best Sunscreen for Oily Skin SPF 50 | No Grease, Radiant ...",
+              "url": "https://www.dermabay.in/pages/best-sunscreen-for-oily-skin?srsltid=AY6E961p5TBzAdknIsjQ3djtNa2zuFU-HzavpZY-LciABbzxBSQICz75",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaORVBpuTHG1D6atLxVuEh4hkacrsvcW_9zSN--jPEU1hrhXXoGOack-U&s"
+            }
+          ],
+          "related_image_searches": null,
+          "rectangle": null
+        },
+        {
+          "type": "related_searches",
+          "rank_group": 1,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[2]",
+          "items": [
+            "মেয়েদের তৈলাক্ত ত্বকের জন্য কোন সানস্ক্রিন ভালো",
+            "তৈলাক্ত ত্বকের জন্য কোন সানস্ক্রিন ভালো তার নাম",
+            "সানস্ক্রিন ক্রিম কোনটা ভালো",
+            "তৈলাক্ত ত্বকের জন্য সানস্ক্রিন ক্রিম",
+            "ছেলেদের তৈলাক্ত ত্বকের জন্য কোন সানস্ক্রিন ভালো",
+            "সানস্ক্রিন ক্রিম ব্যবহারের নিয়ম",
+            "সানস্ক্রিন ক্রিম কোনটা ভালো মেয়েদের জন্য",
+            "সানস্ক্রিন ক্রিম কোনটা ভালো ছেলেদের"
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

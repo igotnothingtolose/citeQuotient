@@ -1,0 +1,65 @@
+# Secrets and environment variables
+
+Rule (SP-32): secrets live only in Vercel, Railway and GitHub Actions settings. Never in the repo, a log, a screenshot or a chat. Only the founders hold production keys.
+
+`.env.example` lists every variable with what it is for, who reads it today and which step adds the rest. `packages/config` validates them when a service starts: a service refuses to boot when a variable it uses is missing or malformed, or, in staging and production, when it holds a secret it must never have.
+
+## Who needs what
+
+Least privilege: a service is given a variable only from the step that builds what uses it. Until then the variable is not entered on that service's platform at all, even if it will be needed later. The step that starts using a variable adds it to `needs` in `packages/config/src/env.ts`, to `.env.example` and to the table below, in the same pull request.
+
+`always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
+
+### Today (step 01)
+
+| Variable                                  | web (Vercel)           | worker (Railway)          | pingback (Railway)          |
+| ----------------------------------------- | ---------------------- | ------------------------- | --------------------------- |
+| `APP_ENV`                                 | always in deployments  | always in deployments     | always in deployments       |
+| `REDIS_URL`                               | —                      | always                    | —                           |
+| `SENTRY_DSN`                              | deployed (web project) | deployed (worker project) | deployed (pingback project) |
+| `TEST_ROUTES_TOKEN`                       | optional               | —                         | optional                    |
+| `PORT`                                    | —                      | —                         | optional (Railway sets it)  |
+| `SUPABASE_SERVICE_ROLE_KEY`               | **never**              | —                         | —                           |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | **never**              | —                         | **never**                   |
+| `PINGBACK_SECRET`                         | **never**              | —                         | —                           |
+
+So a step 01 deployment holds only: web `APP_ENV`, `SENTRY_DSN`; worker `APP_ENV`, `REDIS_URL`, `SENTRY_DSN`; pingback `APP_ENV`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works (remove it afterwards to turn the test routes off).
+
+### Planned
+
+| Variable                                                                 | Planned use                                               |
+| ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `DATABASE_URL`, `SUPABASE_URL`                                           | web from step 03; worker from step 04                     |
+| `SUPABASE_ANON_KEY`                                                      | web from step 03                                          |
+| `SUPABASE_SERVICE_ROLE_KEY`                                              | worker from step 04; never web                            |
+| `REDIS_URL`                                                              | pingback from step 02; web once it enqueues jobs          |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | worker from step 04; web for PDFs and logos               |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | worker from step 04; never web or pingback                |
+| `PINGBACK_SECRET`                                                        | pingback from step 02; worker from step 04; never web     |
+| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | worker from step 05                                       |
+| `RESEND_API_KEY`                                                         | web from step 03; worker once it sends reports and alerts |
+| `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                               |
+
+`APP_ENV` is `staging` for Vercel previews, the staging branch and Railway's staging environment, and `production` for production. A build running with `NODE_ENV=production` and no `APP_ENV` refuses to start rather than fall back to development's lenient rules.
+
+Locally every service reads the one `.env.local` at the repository root, so it may hold variables for all of them; there a secret a service must never hold is ignored rather than refused.
+
+## Generating values
+
+- `PINGBACK_SECRET`, `TEST_ROUTES_TOKEN`: `openssl rand -hex 32` (64 characters; at least 32 are required).
+- `TOKEN_ENCRYPTION_KEY`: `openssl rand -base64 32` (exactly 32 bytes). Changing it makes stored encrypted tokens unreadable, so rotate it only with a re-encryption step.
+- Each environment gets its own values. Staging and production never share a secret.
+
+## Where each secret is entered
+
+| Platform       | Where                                                                                 | Who                                                                                                                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vercel         | Project → Settings → Environment Variables, scoped to Preview (staging) or Production | Founders; Claude may set staging values only if the founders hand it a scoped token                                                                                                                  |
+| Railway        | Each service → Variables, per environment (staging, production)                       | Same                                                                                                                                                                                                 |
+| GitHub Actions | Repository → Settings → Secrets and variables → Actions                               | Founders. CI needs none, because it never calls paid APIs. The "Database migrations" workflow needs `STAGING_DATABASE_URL`: the staging project's session pooler connection string (decision S01-21) |
+
+## Rotation
+
+- **DataForSEO password (brief B1):** rotate in the DataForSEO dashboard before entering it anywhere, then update the worker's variable in Railway and redeploy.
+- **Any secret that may have leaked** (pasted in a chat, shown in a screenshot, committed): rotate it at the provider first, then update every platform that holds it, then check the provider's logs for use you do not recognise. If it was committed, removing the commit is not enough: rotation is.
+- gitleaks runs on every commit (pre-commit hook) and on every pull request (CI). A finding stops the commit or fails CI.

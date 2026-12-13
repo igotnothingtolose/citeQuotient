@@ -1,0 +1,121 @@
+{
+  "id": "12041746-3391-0626-2000-0593f571ad95",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-0593f571ad95"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-0593f571ad95"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-03 06:17:06 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational work in quantum mechanics.\n\n![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)\n\n---\n\n### Major Scientific Contributions\n\n* **1905 (\"Miracle Year\"):** While working as a patent clerk in Bern, Switzerland, he published four papers that transformed physics:\n  *   * **Photoelectric effect:** Showed that light behaves as discrete packets of energy (photons), earning him the **1921 Nobel Prize in Physics**.\n  * **Brownian motion:** Provided empirical proof for the existence of atoms by explaining the random movement of particles suspended in fluid.\n  * **Special relativity:** Established that the speed of light is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**).\n  * **Mass–energy equivalence:** Introduced $E = mc^2$, demonstrating that mass and energy are interchangeable.\n* **General Relativity (1915):** Extended special relativity to include gravity, describing it not as a force, but as the curvature of spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse, this theory predicts black holes, gravitational waves, and the expansion of the universe.\n\n### Key Milestones\n\nIf you'd like to keep track of chats like this and revisit them anytime, signing in to a Google Account saves your conversation history automatically.\n\nExplain special and general relativity in simple terms -> Explain Einstein's theories of special and general relativity in simple, intuitive terms.\n\nBreak down his 1905 Miracle Year papers -> Break down the four papers Albert Einstein published during his 1905 Miracle Year and why each mattered.\n\nExplore his role in the Manhattan Project and nuclear policy -> What was Albert Einstein's actual role in the Manhattan Project and his later stance on nuclear weapons?",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational work in quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational work in quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+              "alt": "Albert Einstein in 1947",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10",
+              "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Major Scientific Contributions",
+          "original_text": "Major Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **1905 (\"Miracle Year\"):** While working as a patent clerk in Bern, Switzerland, he published four papers that transformed physics:\n  *   * **Photoelectric effect:** Showed that light behaves as discrete packets of energy (photons), earning him the **1921 Nobel Prize in Physics**.\n  * **Brownian motion:** Provided empirical proof for the existence of atoms by explaining the random movement of particles suspended in fluid.\n  * **Special relativity:** Established that the speed of light is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**).\n  * **Mass–energy equivalence:** Introduced $E = mc^2$, demonstrating that mass and energy are interchangeable.\n* **General Relativity (1915):** Extended special relativity to include gravity, describing it not as a force, but as the curvature of spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse, this theory predicts black holes, gravitational waves, and the expansion of the universe.",
+          "original_text": "1905 (\"Miracle Year\"): While working as a patent clerk in Bern, Switzerland, he published four papers that transformed physics:\nPhotoelectric effect: Showed that light behaves as discrete packets of energy (photons), earning him the 1921 Nobel Prize in Physics.\nBrownian motion: Provided empirical proof for the existence of atoms by explaining the random movement of particles suspended in fluid.\nSpecial relativity: Established that the speed of light is constant for all observers and that space and time are interwoven into a single continuum (spacetime).\nMass–energy equivalence: Introduced E = mc^2, demonstrating that mass and energy are interchangeable.\nGeneral Relativity (1915): Extended special relativity to include gravity, describing it not as a force, but as the curvature of spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse, this theory predicts black holes, gravitational waves, and the expansion of the universe.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Key Milestones",
+          "original_text": "Key Milestones",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "If you'd like to keep track of chats like this and revisit them anytime, signing in to a Google Account saves your conversation history automatically.",
+          "original_text": "If you'd like to keep track of chats like this and revisit them anytime, signing in to a Google Account saves your conversation history automatically.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Explain special and general relativity in simple terms -> Explain Einstein's theories of special and general relativity in simple, intuitive terms.",
+          "original_text": "Explain special and general relativity in simple terms -> Explain Einstein's theories of special and general relativity in simple, intuitive terms.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Break down his 1905 Miracle Year papers -> Break down the four papers Albert Einstein published during his 1905 Miracle Year and why each mattered.",
+          "original_text": "Break down his 1905 Miracle Year papers -> Break down the four papers Albert Einstein published during his 1905 Miracle Year and why each mattered.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Explore his role in the Manhattan Project and nuclear policy -> What was Albert Einstein's actual role in the Manhattan Project and his later stance on nuclear weapons?",
+          "original_text": "Explore his role in the Manhattan Project and nuclear policy -> What was Albert Einstein's actual role in the Manhattan Project and his later stance on nuclear weapons?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

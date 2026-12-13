@@ -1,0 +1,203 @@
+{
+  "id": "12041746-3391-0066-2000-dcc741d34da6",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-dcc741d34da6"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-01 11:38:43 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[2]/div[1]/div[3]",
+          "markdown": "![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:32)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:33)\n![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:34)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:35)\n![Amazon.com: Albert Einstein: The Man, the Genius, and the ...](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:36)\n![Biography of Albert Einstein, Theoretical Physicist](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:37)\n![Albert Einstein - Nuclear Museum](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:38)\n![Albert Einstein | SEE Science Center](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:39)\n\nAlbert Einstein (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` who developed the [theory of relativity](https://en.wikipedia.org/wiki/Albert_Einstein) and transformed modern physics.⁠Wikipedia[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Key Scientific Contributions\n\n- **Theory of Relativity:** Formulated special relativity and general relativity, reshaping our understanding of space, time, and gravity.\n- **Mass–Energy Equivalence:** Derived the famous equation E = mc².\n- **Photoelectric Effect:** Explained the photoelectric effect, earning him the **1921 Nobel Prize in Physics**.\n- **Quantum & Statistical Mechanics:** Contributed to early quantum theory, Brownian motion, and Bose–Einstein statistics.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Life and Career Highlights\n\n- **Born:** Ulm, Germany (March 14, 1879)\n- **Citizenships:** Swiss (from 1901) and later U.S. citizen (from 1940) after fleeing Nazi Germany\n- **Notable Positions:** Worked at the Swiss Patent Office, ETH Zürich, the University of Zurich, and the Institute for Advanced Study in Princeton, New Jersey.\n- **Passed Away:** April 18, 1955, in Princeton, New Jersey (age 76).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\nWould you like to explore a specific aspect of **Albert Einstein's life** , his **scientific papers from 1905** , or his **political and humanitarian work**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": null,
+              "markdown": "![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:16)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:17)\n![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:18)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:19)\n![Amazon.com: Albert Einstein: The Man, the Genius, and the ...](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:20)\n![Biography of Albert Einstein, Theoretical Physicist](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:21)\n![Albert Einstein - Nuclear Museum](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:22)\n![Albert Einstein | SEE Science Center](https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:23)",
+              "links": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein: Biography, Physicist, Nobel Prize Winner",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:24"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:25"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein: Biography, Physicist, Nobel Prize Winner",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:26"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:27"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Amazon.com: Albert Einstein: The Man, the Genius, and the ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:28"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Biography of Albert Einstein, Theoretical Physicist",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:29"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Nuclear Museum",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:30"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | SEE Science Center",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011138-0001-0139-0000-9bf98f2e4c79:31"
+                }
+              ],
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (March 14, 1879 – April 18, 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  who developed the theory of relativity and transformed modern physics. ⁠ Wikipedia",
+              "markdown": "Albert Einstein (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` who developed the [theory of relativity](https://en.wikipedia.org/wiki/Albert_Einstein) and transformed modern physics.⁠Wikipedia[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "theory of relativity",
+                  "description": null,
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "domain": "en.wikipedia.org"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of re..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Scientific Contributions",
+              "text": "Theory of Relativity: Formulated special relativity and general relativity, reshaping our understanding of space, time, and gravity. Mass–Energy Equivalence: Derived the famous equation E = mc². Photoelectric Effect: Explained the photoelectric effect, earning him the 1921 Nobel Prize in Physics. Quantum & Statistical Mechanics: Contributed to early quantum theory, Brownian motion, and Bose–Einstein statistics.",
+              "markdown": "- **Theory of Relativity:** Formulated special relativity and general relativity, reshaping our understanding of space, time, and gravity.\n- **Mass–Energy Equivalence:** Derived the famous equation E = mc².\n- **Photoelectric Effect:** Explained the photoelectric effect, earning him the **1921 Nobel Prize in Physics**.\n- **Quantum & Statistical Mechanics:** Contributed to early quantum theory, Brownian motion, and Bose–Einstein statistics.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist. U.S. citizen (from 1940); Swiss citizen (from 1901). Physics: special relativity; general relativity; mass–ener..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Life and Career Highlights",
+              "text": "Born: Ulm, Germany (March 14, 1879) Citizenships: Swiss (from 1901) and later U.S. citizen (from 1940) after fleeing Nazi Germany Notable Positions: Worked at the Swiss Patent Office, ETH Zürich, the University of Zurich, and the Institute for Advanced Study in Princeton, New Jersey. Passed Away: April 18, 1955, in Princeton, New Jersey (age 76).",
+              "markdown": "- **Born:** Ulm, Germany (March 14, 1879)\n- **Citizenships:** Swiss (from 1901) and later U.S. citizen (from 1940) after fleeing Nazi Germany\n- **Notable Positions:** Worked at the Swiss Patent Office, ETH Zürich, the University of Zurich, and the Institute for Advanced Study in Princeton, New Jersey.\n- **Passed Away:** April 18, 1955, in Princeton, New Jersey (age 76).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist. U.S. citizen (from 1940); Swiss citizen (from 1901). Physics: special relativity; general relativity; mass–ener..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore a specific aspect of Albert Einstein's life, his scientific papers from 1905, or his political and humanitarian work ?",
+              "markdown": "Would you like to explore a specific aspect of **Albert Einstein's life** , his **scientific papers from 1905** , or his **political and humanitarian work**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein: German-born theoretical physicist. U.S. citizen (from 1940); Swiss citizen (from 1901). Physics: special relativity; general relativity; mass–ener..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

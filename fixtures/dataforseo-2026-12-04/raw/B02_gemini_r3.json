@@ -1,0 +1,321 @@
+{
+  "id": "12041753-3391-0626-0000-5727ecbba8bc",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0193 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-5727ecbba8bc"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best crm for real estate agents in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B02|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for real estate agents in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:33 +00:00",
+      "markdown": "The best CRM for real estate agents in India depends on whether you are a **solo broker**, a **telecalling-heavy agency**, or a **large developer/channel partner network**.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.)\n\nUnlike generic western CRMs, Indian real estate tools need native integrations for **99acres, MagicBricks, Housing.com, WhatsApp Business API, and IVR/cloud telephony** out of the box.[acemagick.com](https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.)\n\n### Top Real Estate CRMs in India\n\n| CRM | Best For | Key Strengths | Approximate Pricing |\n| :--- | :--- | :--- | :--- |\n| **Sell.Do** | Organised brokerages & developers | Built specifically for Indian real estate; handles portal leads, site visits, inventory, and channel partners natively. | Custom (Mid-to-high tier) |\n| **TeleCRM** | Telecalling-heavy broker teams | Auto-dialer, WhatsApp sync, automatic call recording/tracking, and strict follow-up reminders. | ₹599 – ₹749 /user/month |\n| **LeadSquared** | High-volume sales teams | Fast lead capture, automated round-robin lead distribution, and field-agent GPS tracking. | Custom (Enterprise/mid-market) |\n| **Zoho CRM** | Boutique agencies & consultants | Highly customizable pipelines, strong mobile app, and seamless integration if you already use Zoho Mail/Books. | Free tier; Paid from ₹800 /user/month |\n| **Realatic / ClosingFox** | Solo agents & small teams (1–15 users) | Fast setup, built-in WhatsApp inbox, portal integrations, and simple daily mobile usability. | Free – ₹699 /user/month |\n| **Bitrix24** | Growing SMEs wanting all-in-one tools | Combines CRM, task management, internal chat, and telephony in a single workspace. | Free plan; Paid tiers per organization |\n\n---\n\n### Which One Should You Choose?\n\n* **Solo Agent or Small Brokerage (1–10 agents):** Start with **Realatic**, **ClosingFox**, or **Zoho CRM**. You avoid heavy onboarding fees while getting immediate WhatsApp follow-ups and portal lead capture without complex setup.[realatic.com](https://realatic.com/blog/best-crm-for-real-estate-india-what-brokers-check/#:~:text=*%20The%20best%20CRM%20for%20real%20estate,run%20all%20new%20leads%20through%20the%20CRM.)\n* **Inside-Sales & Cold-Calling Teams:** Go with **TeleCRM**.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.) If your agents spend all day on the phone, its auto-dialer and call-logging features prevent lead leakage better than general CRMs.\n* **Channel Partners & Mandate Agencies:** Choose **Sell.Do** or **LeadSquared**.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Why%20you%20should%20choose%20it%3A%20Choose%20Sell.Do,defined%20response%20rules%20and%20controlled%20lead%20journeys.) Both handle high ad-lead volumes, prevent duplicate lead clashes across portals, and track site-visit attribution accurately.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Why%20you%20should%20choose%20it%3A%20Choose%20Sell.Do,defined%20response%20rules%20and%20controlled%20lead%20journeys.)\n\n### Must-Have Checklist Before Buying\n\nBefore signing up for an annual plan, verify these four features:\n\n1.  **Zero-CSV Portal Sync:** Direct API capture from 99acres, MagicBricks, Housing.com, and Meta (Facebook/Instagram) Lead Ads.[acemagick.com](https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.)\n2.  **Shared WhatsApp Inbox:** Ability to send brochures, location pins, and automated follow-ups directly from the CRM without agents using personal numbers.\n3.  **Duplicate Lead Merging:** Automatically flags when the same buyer enquires on two different property portals.\n4.  **Mobile-First Site Visit Logging:** Quick mobile check-ins and post-visit feedback forms for agents on the field.\n\nFind the best free CRM for a solo broker -> What is the best free CRM setup for a solo real estate broker in India handling 50-100 leads a month?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+          "snippet": "Best for: Broker call centres, inside-sales teams and regional property \nagencies. Why you should choose it: Choose TeleCRM when phone productivity \nis the main o...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "The best CRM for real estate agents in India depends on whether you are a **solo broker**, a **telecalling-heavy agency**, or a **large developer/channel partner network**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for Real Estate in India: A Comparison of 6 Options",
+          "snippet": "* Integrations that matter in India. WhatsApp Business API, IVR and cloud \ntelephony, Facebook Lead Ads, website forms and payment links such as \nRazorpay. * Open...",
+          "domain": "acemagick.com",
+          "url": "https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+          "source_name": "Acemagick",
+          "publication_date": null,
+          "markdown": "Unlike generic western CRMs, Indian real estate tools need native integrations for **99acres, MagicBricks, Housing.com, WhatsApp Business API, and IVR/cloud telephony** out of the box."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for Real Estate India: 10 Checks Before Buying - Realatic",
+          "snippet": "* The best CRM for real estate India is one that fits how Indian brokers \nactually work: leads from 99acres, MagicBricks and Housing.com, follow-ups \non WhatsApp,...",
+          "domain": "realatic.com",
+          "url": "https://realatic.com/blog/best-crm-for-real-estate-india-what-brokers-check/#:~:text=*%20The%20best%20CRM%20for%20real%20estate,run%20all%20new%20leads%20through%20the%20CRM.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8ANmV9tj4YqMREQlRvPE5GMaN3uugNcY_QUL1jg0zZ4-ESuScZxnFR5_Q6MBJIV-_-WFyXHFwpL6TKOY4TpWNcLIo_yTSng",
+          "source_name": "Realatic",
+          "publication_date": null,
+          "markdown": "You avoid heavy onboarding fees while getting immediate WhatsApp follow-ups and portal lead capture without complex setup."
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+          "snippet": "Best for: Broker call centres, inside-sales teams and regional property \nagencies. Why you should choose it: Choose TeleCRM when phone productivity \nis the main o...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "Go with **TeleCRM**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+          "snippet": "Why you should choose it: Choose Sell.Do when developer operations and \nreal-estate-specific process depth matter more than a lightweight sales \npipeline. * 3. Le...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Why%20you%20should%20choose%20it%3A%20Choose%20Sell.Do,defined%20response%20rules%20and%20controlled%20lead%20journeys.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "Choose **Sell.Do** or **LeadSquared**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+          "snippet": "Why you should choose it: Choose Sell.Do when developer operations and \nreal-estate-specific process depth matter more than a lightweight sales \npipeline. * 3. Le...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Why%20you%20should%20choose%20it%3A%20Choose%20Sell.Do,defined%20response%20rules%20and%20controlled%20lead%20journeys.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "Both handle high ad-lead volumes, prevent duplicate lead clashes across portals, and track site-visit attribution accurately."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for Real Estate in India: A Comparison of 6 Options",
+          "snippet": "* Integrations that matter in India. WhatsApp Business API, IVR and cloud \ntelephony, Facebook Lead Ads, website forms and payment links such as \nRazorpay. * Open...",
+          "domain": "acemagick.com",
+          "url": "https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+          "source_name": "Acemagick",
+          "publication_date": null,
+          "markdown": "Direct API capture from 99acres, MagicBricks, Housing.com, and Meta (Facebook/Instagram) Lead Ads."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best CRM for real estate agents in India depends on whether you are a **solo broker**, a **telecalling-heavy agency**, or a **large developer/channel partner network**.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.)",
+          "original_text": "The best CRM for real estate agents in India depends on whether you are a solo broker, a telecalling-heavy agency, or a large developer/channel partner network.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+              "snippet": "Best for: Broker call centres, inside-sales teams and regional property \nagencies. Why you should choose it: Choose TeleCRM when phone productivity \nis the main o...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "The best CRM for real estate agents in India depends on whether you are a **solo broker**, a **telecalling-heavy agency**, or a **large developer/channel partner network**."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Unlike generic western CRMs, Indian real estate tools need native integrations for **99acres, MagicBricks, Housing.com, WhatsApp Business API, and IVR/cloud telephony** out of the box.[acemagick.com](https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.)",
+          "original_text": "Unlike generic western CRMs, Indian real estate tools need native integrations for 99acres, MagicBricks, Housing.com, WhatsApp Business API, and IVR/cloud telephony out of the box.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for Real Estate in India: A Comparison of 6 Options",
+              "snippet": "* Integrations that matter in India. WhatsApp Business API, IVR and cloud \ntelephony, Facebook Lead Ads, website forms and payment links such as \nRazorpay. * Open...",
+              "domain": "acemagick.com",
+              "url": "https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+              "source_name": "Acemagick",
+              "publication_date": null,
+              "markdown": "Unlike generic western CRMs, Indian real estate tools need native integrations for **99acres, MagicBricks, Housing.com, WhatsApp Business API, and IVR/cloud telephony** out of the box."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### Top Real Estate CRMs in India",
+          "original_text": "Top Real Estate CRMs in India",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "markdown": "| CRM | Best For | Key Strengths | Approximate Pricing |\n| :--- | :--- | :--- | :--- |\n| **Sell.Do** | Organised brokerages & developers | Built specifically for Indian real estate; handles portal leads, site visits, inventory, and channel partners natively. | Custom (Mid-to-high tier) |\n| **TeleCRM** | Telecalling-heavy broker teams | Auto-dialer, WhatsApp sync, automatic call recording/tracking, and strict follow-up reminders. | ₹599 – ₹749 /user/month |\n| **LeadSquared** | High-volume sales teams | Fast lead capture, automated round-robin lead distribution, and field-agent GPS tracking. | Custom (Enterprise/mid-market) |\n| **Zoho CRM** | Boutique agencies & consultants | Highly customizable pipelines, strong mobile app, and seamless integration if you already use Zoho Mail/Books. | Free tier; Paid from ₹800 /user/month |\n| **Realatic / ClosingFox** | Solo agents & small teams (1–15 users) | Fast setup, built-in WhatsApp inbox, portal integrations, and simple daily mobile usability. | Free – ₹699 /user/month |\n| **Bitrix24** | Growing SMEs wanting all-in-one tools | Combines CRM, task management, internal chat, and telephony in a single workspace. | Free plan; Paid tiers per organization |",
+          "original_text": "CRM\tBest For\tKey Strengths\tApproximate Pricing\nSell.Do\tOrganised brokerages & developers\tBuilt specifically for Indian real estate; handles portal leads, site visits, inventory, and channel partners natively.\tCustom (Mid-to-high tier)\nTeleCRM\tTelecalling-heavy broker teams\tAuto-dialer, WhatsApp sync, automatic call recording/tracking, and strict follow-up reminders.\t₹599 – ₹749 /user/month\nLeadSquared\tHigh-volume sales teams\tFast lead capture, automated round-robin lead distribution, and field-agent GPS tracking.\tCustom (Enterprise/mid-market)\nZoho CRM\tBoutique agencies & consultants\tHighly customizable pipelines, strong mobile app, and seamless integration if you already use Zoho Mail/Books.\tFree tier; Paid from ₹800 /user/month\nRealatic / ClosingFox\tSolo agents & small teams (1–15 users)\tFast setup, built-in WhatsApp inbox, portal integrations, and simple daily mobile usability.\tFree – ₹699 /user/month\nBitrix24\tGrowing SMEs wanting all-in-one tools\tCombines CRM, task management, internal chat, and telephony in a single workspace.\tFree plan; Paid tiers per organization",
+          "table": {
+            "table_header": [
+              "CRM",
+              "Best For",
+              "Key Strengths",
+              "Approximate Pricing"
+            ],
+            "table_content": [
+              [
+                "Sell.Do",
+                "Organised brokerages & developers",
+                "Built specifically for Indian real estate; handles portal leads, site visits, inventory, and channel partners natively.",
+                "Custom (Mid-to-high tier)"
+              ],
+              [
+                "TeleCRM",
+                "Telecalling-heavy broker teams",
+                "Auto-dialer, WhatsApp sync, automatic call recording/tracking, and strict follow-up reminders.",
+                "₹599 – ₹749 /user/month"
+              ],
+              [
+                "LeadSquared",
+                "High-volume sales teams",
+                "Fast lead capture, automated round-robin lead distribution, and field-agent GPS tracking.",
+                "Custom (Enterprise/mid-market)"
+              ],
+              [
+                "Zoho CRM",
+                "Boutique agencies & consultants",
+                "Highly customizable pipelines, strong mobile app, and seamless integration if you already use Zoho Mail/Books.",
+                "Free tier; Paid from ₹800 /user/month"
+              ],
+              [
+                "Realatic / ClosingFox",
+                "Solo agents & small teams (1–15 users)",
+                "Fast setup, built-in WhatsApp inbox, portal integrations, and simple daily mobile usability.",
+                "Free – ₹699 /user/month"
+              ],
+              [
+                "Bitrix24",
+                "Growing SMEs wanting all-in-one tools",
+                "Combines CRM, task management, internal chat, and telephony in a single workspace.",
+                "Free plan; Paid tiers per organization"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Which One Should You Choose?",
+          "original_text": "Which One Should You Choose?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "* **Solo Agent or Small Brokerage (1–10 agents):** Start with **Realatic**, **ClosingFox**, or **Zoho CRM**. You avoid heavy onboarding fees while getting immediate WhatsApp follow-ups and portal lead capture without complex setup.[realatic.com](https://realatic.com/blog/best-crm-for-real-estate-india-what-brokers-check/#:~:text=*%20The%20best%20CRM%20for%20real%20estate,run%20all%20new%20leads%20through%20the%20CRM.)\n* **Inside-Sales & Cold-Calling Teams:** Go with **TeleCRM**.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.) If your agents spend all day on the phone, its auto-dialer and call-logging features prevent lead leakage better than general CRMs.\n* **Channel Partners & Mandate Agencies:** Choose **Sell.Do** or **LeadSquared**.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Why%20you%20should%20choose%20it%3A%20Choose%20Sell.Do,defined%20response%20rules%20and%20controlled%20lead%20journeys.) Both handle high ad-lead volumes, prevent duplicate lead clashes across portals, and track site-visit attribution accurately.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Why%20you%20should%20choose%20it%3A%20Choose%20Sell.Do,defined%20response%20rules%20and%20controlled%20lead%20journeys.)",
+          "original_text": "Solo Agent or Small Brokerage (1–10 agents): Start with Realatic, ClosingFox, or Zoho CRM. You avoid heavy onboarding fees while getting immediate WhatsApp follow-ups and portal lead capture without complex setup.\nInside-Sales & Cold-Calling Teams: Go with TeleCRM. If your agents spend all day on the phone, its auto-dialer and call-logging features prevent lead leakage better than general CRMs.\nChannel Partners & Mandate Agencies: Choose Sell.Do or LeadSquared. Both handle high ad-lead volumes, prevent duplicate lead clashes across portals, and track site-visit attribution accurately.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for Real Estate India: 10 Checks Before Buying - Realatic",
+              "snippet": "* The best CRM for real estate India is one that fits how Indian brokers \nactually work: leads from 99acres, MagicBricks and Housing.com, follow-ups \non WhatsApp,...",
+              "domain": "realatic.com",
+              "url": "https://realatic.com/blog/best-crm-for-real-estate-india-what-brokers-check/#:~:text=*%20The%20best%20CRM%20for%20real%20estate,run%20all%20new%20leads%20through%20the%20CRM.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8ANmV9tj4YqMREQlRvPE5GMaN3uugNcY_QUL1jg0zZ4-ESuScZxnFR5_Q6MBJIV-_-WFyXHFwpL6TKOY4TpWNcLIo_yTSng",
+              "source_name": "Realatic",
+              "publication_date": null,
+              "markdown": "You avoid heavy onboarding fees while getting immediate WhatsApp follow-ups and portal lead capture without complex setup."
+            },
+            {
+              "type": "gemini_source",
+              "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+              "snippet": "Best for: Broker call centres, inside-sales teams and regional property \nagencies. Why you should choose it: Choose TeleCRM when phone productivity \nis the main o...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Best%20for%3A%20Broker%20call%20centres%2C%20inside-sales%20teams,teams%20that%20value%20adoption%20and%20pipeline%20discipline.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "Go with **TeleCRM**."
+            },
+            {
+              "type": "gemini_source",
+              "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+              "snippet": "Why you should choose it: Choose Sell.Do when developer operations and \nreal-estate-specific process depth matter more than a lightweight sales \npipeline. * 3. Le...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Why%20you%20should%20choose%20it%3A%20Choose%20Sell.Do,defined%20response%20rules%20and%20controlled%20lead%20journeys.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "Choose **Sell.Do** or **LeadSquared**."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "### Must-Have Checklist Before Buying",
+          "original_text": "Must-Have Checklist Before Buying",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Before signing up for an annual plan, verify these four features:",
+          "original_text": "Before signing up for an annual plan, verify these four features:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "1.  **Zero-CSV Portal Sync:** Direct API capture from 99acres, MagicBricks, Housing.com, and Meta (Facebook/Instagram) Lead Ads.[acemagick.com](https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.)\n2.  **Shared WhatsApp Inbox:** Ability to send brochures, location pins, and automated follow-ups directly from the CRM without agents using personal numbers.\n3.  **Duplicate Lead Merging:** Automatically flags when the same buyer enquires on two different property portals.\n4.  **Mobile-First Site Visit Logging:** Quick mobile check-ins and post-visit feedback forms for agents on the field.",
+          "original_text": "Zero-CSV Portal Sync: Direct API capture from 99acres, MagicBricks, Housing.com, and Meta (Facebook/Instagram) Lead Ads.\nShared WhatsApp Inbox: Ability to send brochures, location pins, and automated follow-ups directly from the CRM without agents using personal numbers.\nDuplicate Lead Merging: Automatically flags when the same buyer enquires on two different property portals.\nMobile-First Site Visit Logging: Quick mobile check-ins and post-visit feedback forms for agents on the field.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for Real Estate in India: A Comparison of 6 Options",
+              "snippet": "* Integrations that matter in India. WhatsApp Business API, IVR and cloud \ntelephony, Facebook Lead Ads, website forms and payment links such as \nRazorpay. * Open...",
+              "domain": "acemagick.com",
+              "url": "https://acemagick.com/blog/best-crm-real-estate-india-comparison/#:~:text=*%20Integrations%20that%20matter%20in%20India.%20WhatsApp,property%20and%20need%20no%20other%20business%20tools.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+              "source_name": "Acemagick",
+              "publication_date": null,
+              "markdown": "Direct API capture from 99acres, MagicBricks, Housing.com, and Meta (Facebook/Instagram) Lead Ads."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Find the best free CRM for a solo broker -> What is the best free CRM setup for a solo real estate broker in India handling 50-100 leads a month?",
+          "original_text": "Find the best free CRM for a solo broker -> What is the best free CRM setup for a solo real estate broker in India handling 50-100 leads a month?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

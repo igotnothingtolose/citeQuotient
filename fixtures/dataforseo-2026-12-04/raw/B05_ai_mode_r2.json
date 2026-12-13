@@ -1,0 +1,198 @@
+{
+  "id": "12041753-3391-0066-0000-dbf3691ec523",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0140 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-dbf3691ec523"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best crm for education institutes in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B05|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for education institutes in india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20for%20education%20institutes%20in%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:08 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Choosing the right **education CRM** in India depends heavily on your institute type (e.g., ` [Highlight start] K-12 school, multi-branch coaching center, university, or study abroad consultancy [Highlight end] ` ), your student volume, and whether you need heavy tele-calling vs. complete campus lifecycle management.\n\n### Top Education CRMs in India\n\n1. **LeadSquared** *(Best for High-Volume Admissions & Tele-calling Teams)* \n\t- **Key Strengths:** Built heavily for speed, automated lead distribution, task reminders, and high-volume counselor workflows. Deep integration with call center telephony and WhatsApp Business.\n\t- **Best For:** Colleges, large coaching institutes, and EdTech firms managing massive daily inquiry volumes.\n\t- **Pricing:** Starts around ₹2,500 per user/month (billed annually).\n\t- **Explore more:** LeadSquared Education CRM[[1]](https://www.xale.in/best-education-crm)\n2. **Meritto (formerly NoPaperForms)** *(Best for End-to-End Enrolment & Application Management)* \n\t- **Key Strengths:** Designed explicitly for education with built-in online application forms, fee collection gateways, document verification, and a student enrolment portal.\n\t- **Best For:** Universities and large colleges running digital application funnels at scale.\n\t- **Pricing:** Starts around $8,000 per year for lower application tiers (Starter plan).\n\t- **Explore more:** Meritto Enrollment Platform[[1]](https://www.xale.in/best-education-crm)\n3. **Zoho CRM (Education Vertical)** *(Best Value & Customization for Growing Institutes)* \n\t- **Key Strengths:** Highly customizable workflow automation, portal creation for parents/students/staff, and smooth integration with the broader Zoho suite (books, mail, desk).\n\t- **Best For:** Small-to-medium academies, independent schools, or institutes wanting a cost-effective, scalable setup.\n\t- **Explore more:** [Zoho Education CRM](https://www.zoho.com/crm/verticals/education/) [[1]](https://www.zoho.com/crm/verticals/education/)[[2]](https://www.xale.in/best-education-crm)\n4. **Xale CRM** *(Best for Study Abroad & Multi-Branch Consultancies)* \n\t- **Key Strengths:** Tailored for counselor-driven workflows, multi-branch tracking, document pipelines, and overseas education milestones.\n\t- **Best For:** Study abroad agencies and multi-location training centers.\n\t- **Explore more:** Xale CRM[[1]](https://www.xale.in/best-education-crm)\n5. **ExtraaEdge** *(Best for Coaching Chains & Performance Marketing Tracking)* \n\t- **Key Strengths:** Strong predictive analytics on admission probability, marketing attribution (knowing which ad/campaign brought which student), and telecalling tracking.\n\t- **Best For:** Coaching classes and vocational training chains.[[1]](https://www.xale.in/best-education-crm)\n6. **Salesforce Education Cloud** *(Best for Large Universities & Enterprise)* \n\t- **Key Strengths:** Enterprise-grade security, deep institutional customization, alumni tracking, and donor management.\n\t- **Best For:** Large private/deemed universities with dedicated IT departments.[[1]](https://www.xale.in/best-education-crm)\n\n### Quick Comparison Guide\n\n| CRM | Best Suited For | Standout Feature |\n|---|---|---|\n| **LeadSquared** | High-velocity sales & tele-calling | Fast lead routing & WhatsApp/Call integrations |\n| **Meritto** | Full digital admission cycles | Built-in application forms & fee collection |\n| **Zoho CRM** | Budget-conscious & growing academies | Deep customizability & ecosystem apps |\n| **Xale CRM** | Study abroad & multi-branch setups | Counselor & visa-pipeline tracking |\n| **ExtraaEdge** | Coaching & test-prep centers | Admission probability scoring & ad ROI tracking |\n\nTo narrow this down to the single best fit, tell me:\n\n- What **type of institute** do you run (K-12, university, coaching, or study abroad)?\n- Roughly **how many inquiries or applications** do you handle per admission season?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Choosing the right education CRM in India depends heavily on your institute type (e.g.,  [Highlight start] K-12 school, multi-branch coaching center, university, or study abroad consultancy [Highlight end] ), your student volume, and whether you need heavy tele-calling vs. complete campus lifecycle management.",
+              "markdown": "Choosing the right **education CRM** in India depends heavily on your institute type (e.g., ` [Highlight start] K-12 school, multi-branch coaching center, university, or study abroad consultancy [Highlight end] ` ), your student volume, and whether you need heavy tele-calling vs. complete campus lifecycle management.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Education CRMs in India",
+              "text": "LeadSquared (Best for High-Volume Admissions & Tele-calling Teams) Key Strengths: Built heavily for speed, automated lead distribution, task reminders, and high-volume counselor workflows. Deep integration with call center telephony and WhatsApp Business. Best For: Colleges, large coaching institutes, and EdTech firms managing massive daily inquiry volumes. Pricing: Starts around ₹2,500 per user/month (billed annually). Explore more: LeadSquared Education CRM LeadSquared Education CRM Meritto (formerly NoPaperForms) (Best for End-to-End Enrolment & Application Management) Key Strengths: Designed explicitly for education with built-in online application forms, fee collection gateways, document verification, and a student enrolment portal. Best For: Universities and large colleges running digital application funnels at scale. Pricing: Starts around $8,000 per year for lower application tiers (Starter plan). Explore more: Meritto Enrollment Platform Meritto Enrollment Platform Zoho CRM (Education Vertical) (Best Value & Customization for Growing Institutes) Key Strengths: Highly customizable workflow automation, portal creation for parents/students/staff, and smooth integration with the broader Zoho suite (books, mail, desk). Best For: Small-to-medium academies, independent schools, or institutes wanting a cost-effective, scalable setup. Explore more: Zoho Education CRM Xale CRM (Best for Study Abroad & Multi-Branch Consultancies) Key Strengths: Tailored for counselor-driven workflows, multi-branch tracking, document pipelines, and overseas education milestones. Best For: Study abroad agencies and multi-location training centers. Explore more: Xale CRM Xale CRM ExtraaEdge (Best for Coaching Chains & Performance Marketing Tracking) Key Strengths: Strong predictive analytics on admission probability, marketing attribution (knowing which ad/campaign brought which student), and telecalling tracking. Best For: Coaching classes and vocational training chains. Salesforce Education Cloud (Best for Large Universities & Enterprise) Key Strengths: Enterprise-grade security, deep institutional customization, alumni tracking, and donor management. Best For: Large private/deemed universities with dedicated IT departments.",
+              "markdown": "1. **LeadSquared** *(Best for High-Volume Admissions & Tele-calling Teams)* \n\t- **Key Strengths:** Built heavily for speed, automated lead distribution, task reminders, and high-volume counselor workflows. Deep integration with call center telephony and WhatsApp Business.\n\t- **Best For:** Colleges, large coaching institutes, and EdTech firms managing massive daily inquiry volumes.\n\t- **Pricing:** Starts around ₹2,500 per user/month (billed annually).\n\t- **Explore more:** LeadSquared Education CRM[[1]](https://www.xale.in/best-education-crm)\n2. **Meritto (formerly NoPaperForms)** *(Best for End-to-End Enrolment & Application Management)* \n\t- **Key Strengths:** Designed explicitly for education with built-in online application forms, fee collection gateways, document verification, and a student enrolment portal.\n\t- **Best For:** Universities and large colleges running digital application funnels at scale.\n\t- **Pricing:** Starts around $8,000 per year for lower application tiers (Starter plan).\n\t- **Explore more:** Meritto Enrollment Platform[[1]](https://www.xale.in/best-education-crm)\n3. **Zoho CRM (Education Vertical)** *(Best Value & Customization for Growing Institutes)* \n\t- **Key Strengths:** Highly customizable workflow automation, portal creation for parents/students/staff, and smooth integration with the broader Zoho suite (books, mail, desk).\n\t- **Best For:** Small-to-medium academies, independent schools, or institutes wanting a cost-effective, scalable setup.\n\t- **Explore more:** [Zoho Education CRM](https://www.zoho.com/crm/verticals/education/) [[1]](https://www.zoho.com/crm/verticals/education/)[[2]](https://www.xale.in/best-education-crm)\n4. **Xale CRM** *(Best for Study Abroad & Multi-Branch Consultancies)* \n\t- **Key Strengths:** Tailored for counselor-driven workflows, multi-branch tracking, document pipelines, and overseas education milestones.\n\t- **Best For:** Study abroad agencies and multi-location training centers.\n\t- **Explore more:** Xale CRM[[1]](https://www.xale.in/best-education-crm)\n5. **ExtraaEdge** *(Best for Coaching Chains & Performance Marketing Tracking)* \n\t- **Key Strengths:** Strong predictive analytics on admission probability, marketing attribution (knowing which ad/campaign brought which student), and telecalling tracking.\n\t- **Best For:** Coaching classes and vocational training chains.[[1]](https://www.xale.in/best-education-crm)\n6. **Salesforce Education Cloud** *(Best for Large Universities & Enterprise)* \n\t- **Key Strengths:** Enterprise-grade security, deep institutional customization, alumni tracking, and donor management.\n\t- **Best For:** Large private/deemed universities with dedicated IT departments.[[1]](https://www.xale.in/best-education-crm)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Zoho Education CRM",
+                  "description": null,
+                  "url": "https://www.zoho.com/crm/verticals/education/",
+                  "domain": "www.zoho.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Xale CRM",
+                  "domain": "www.xale.in",
+                  "url": "https://www.xale.in/best-education-crm",
+                  "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+                  "text": "LeadSquared and Meritto for colleges running application forms at scale, ExtraaEdge for telecalling-heavy coaching chains, Zoho CR..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/crm/verticals/education/",
+                  "title": "Education CRM | A customizable CRM for schools and universities",
+                  "text": "Create custom portals for educators, admins, students, parents, and government auditors … view, own, and modify student records. s..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Comparison Guide",
+              "text": null,
+              "markdown": "### Quick Comparison Guide",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| CRM | Best Suited For | Standout Feature |\n|---|---|---|\n| **LeadSquared** | High-velocity sales & tele-calling | Fast lead routing & WhatsApp/Call integrations |\n| **Meritto** | Full digital admission cycles | Built-in application forms & fee collection |\n| **Zoho CRM** | Budget-conscious & growing academies | Deep customizability & ecosystem apps |\n| **Xale CRM** | Study abroad & multi-branch setups | Counselor & visa-pipeline tracking |\n| **ExtraaEdge** | Coaching & test-prep centers | Admission probability scoring & ad ROI tracking |",
+              "table": {
+                "table_header": [
+                  "CRM",
+                  "Best Suited For",
+                  "Standout Feature"
+                ],
+                "table_content": [
+                  [
+                    "LeadSquared",
+                    "High-velocity sales & tele-calling",
+                    "Fast lead routing & WhatsApp/Call integrations"
+                  ],
+                  [
+                    "Meritto",
+                    "Full digital admission cycles",
+                    "Built-in application forms & fee collection"
+                  ],
+                  [
+                    "Zoho CRM",
+                    "Budget-conscious & growing academies",
+                    "Deep customizability & ecosystem apps"
+                  ],
+                  [
+                    "Xale CRM",
+                    "Study abroad & multi-branch setups",
+                    "Counselor & visa-pipeline tracking"
+                  ],
+                  [
+                    "ExtraaEdge",
+                    "Coaching & test-prep centers",
+                    "Admission probability scoring & ad ROI tracking"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow this down to the single best fit, tell me:",
+              "markdown": "To narrow this down to the single best fit, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "What type of institute do you run (K-12, university, coaching, or study abroad)? Roughly how many inquiries or applications do you handle per admission season?",
+              "markdown": "- What **type of institute** do you run (K-12, university, coaching, or study abroad)?\n- Roughly **how many inquiries or applications** do you handle per admission season?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Xale CRM",
+              "domain": "www.xale.in",
+              "url": "https://www.xale.in/best-education-crm",
+              "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+              "text": "LeadSquared and Meritto for colleges running application forms at scale, ExtraaEdge for telecalling-heavy coaching chains, Zoho CRM or HubSpot"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/verticals/education/",
+              "title": "Education CRM | A customizable CRM for schools and universities",
+              "text": "Create custom portals for educators, admins, students, parents, and government auditors … view, own, and modify student records. staff can update students' attenda..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

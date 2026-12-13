@@ -1,0 +1,212 @@
+{
+  "id": "12041753-3391-0066-0000-e3d822af9bbe",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0371 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-e3d822af9bbe"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B10|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=%E0%A4%9B%E0%A5%8B%E0%A4%9F%E0%A5%87%20%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A4%BE%E0%A4%AF%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87%20%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE%20CRM%20%E0%A4%B8%E0%A5%89%E0%A4%AB%E0%A5%8D%E0%A4%9F%E0%A4%B5%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%95%E0%A5%8C%E0%A4%A8%20%E0%A4%B8%E0%A4%BE%20%E0%A4%B9%E0%A5%88&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:08 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "छोटे व्यवसायों (Small Businesses) के लिए सबसे अच्छा **CRM (Customer Relationship Management)** सॉफ्टवेयर आपकी बजट, टीम के आकार और ज़रूरतों पर निर्भर करता है। विभिन्न रिव्यू और मार्केट डेटा (जैसे  [Highlight start] [CRM.org](https://crm.org/crmland/best-crm-for-small-business) और [DigiSME](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/) [Highlight end] ) के अनुसार छोटे व्यवसायों के लिए टॉप विकल्प निम्नलिखित हैं:[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n\n### छोटे व्यवसायों के लिए शीर्ष CRM सॉफ्टवेयर\n\n1. **Zoho CRM / Bigin by Zoho** \n\t- **खासियत:** भारत और दुनियाभर के छोटे व्यवसायों के लिए सबसे लोकप्रिय और किफायती विकल्पों में से एक। इसका ‘Bigin’ वर्जन खासतौर पर छोटे और माइक्रो-बिजनेस के लिए डिज़ाइन किया गया है।\n\t- **बेहतरीन किसके लिए:** कम बजट और आसान पाइपलाइन मैनेजमेंट चाहने वाले व्यवसायों के लिए।[[1]](https://crm.org/crmland/best-crm-for-small-business)[[2]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n2. **HubSpot CRM** \n\t- **खासियत:** इसका **फ्री-फॉरएवर (Free-forever) प्लान** छोटे व्यवसायों में काफी प्रसिद्ध है, जिसमें कॉन्टैक्ट मैनेजमेंट, डील पाइपलाइन और टास्क रिमाइंडर की सुविधा मिलती है।\n\t- **बेहतरीन किसके लिए:** ऐसे स्टार्टअप या छोटे व्यवसाय जो बिना शुरुआती निवेश के बेहतरीन UI और इनबाउंड मार्केटिंग टूल्स चाहते हैं।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n3. **Freshsales (Freshworks)** \n\t- **खासियत:** भारतीय मूल की कंपनी Freshworks का यह टूल इस्तेमाल करने में बेहद आसान है और इसमें इन-बिल्ट फोन व ईमेल ट्रैकिंग मिलती है।\n\t- **बेहतरीन किसके लिए:** सेल्स टीम को ट्रैक करने और ऑटोमेशन के लिए।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n4. **Salesforce Starter Suite** \n\t- **खासियत:** दुनिया का सबसे बड़ा CRM प्लेटफॉर्म, जिसे छोटे व्यवसायों के लिए 'Starter' पैकेज के रूप में पेश किया गया है। यह बिजनेस के बढ़ने के साथ आसानी से स्केल हो जाता है।\n\t- **बेहतरीन किसके लिए:** जो भविष्य में बड़े स्तर पर विस्तार करने की योजना बना रहे हैं।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n\n### आपके व्यवसाय के लिए सही CRM कैसे चुनें?\n\n- **बजट:** अगर शुरुआती खर्च बिल्कुल नहीं करना है, तो **HubSpot Free** चुनें।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n- **कम कीमत और भारतीय सपोर्ट:** **Zoho** या **Freshsales** स्थानीय करेंसी और आसान टिकटिंग/सपोर्ट के लिए बेहतर हैं।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n- **इस्तेमाल में आसानी:** ऐसा सॉफ्टवेयर चुनें जिसका इंटरफेस आपकी टीम बिना ज्यादा ट्रेनिंग के आसानी से समझ सके।\n\nक्या आप बता सकते हैं कि आपका व्यवसाय **किस चीज़ से जुड़ा है (B2B, B2C या रिटेल)** और आपकी **टीम में कितने लोग** हैं? इससे मैं आपको आपके काम के हिसाब से सबसे सही CRM सुझा सकता हूँ।",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "छोटे व्यवसायों (Small Businesses) के लिए सबसे अच्छा CRM (Customer Relationship Management) सॉफ्टवेयर आपकी बजट, टीम के आकार और ज़रूरतों पर निर्भर करता है। विभिन्न रिव्यू और मार्केट डेटा (जैसे  [Highlight start] CRM.org और DigiSME [Highlight end] ) के अनुसार छोटे व्यवसायों के लिए टॉप विकल्प निम्नलिखित हैं:",
+              "markdown": "छोटे व्यवसायों (Small Businesses) के लिए सबसे अच्छा **CRM (Customer Relationship Management)** सॉफ्टवेयर आपकी बजट, टीम के आकार और ज़रूरतों पर निर्भर करता है। विभिन्न रिव्यू और मार्केट डेटा (जैसे  [Highlight start] [CRM.org](https://crm.org/crmland/best-crm-for-small-business) और [DigiSME](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/) [Highlight end] ) के अनुसार छोटे व्यवसायों के लिए टॉप विकल्प निम्नलिखित हैं:[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://crm.org/crmland/best-crm-for-small-business)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "CRM.org",
+                  "description": null,
+                  "url": "https://crm.org/crmland/best-crm-for-small-business",
+                  "domain": "crm.org"
+                },
+                {
+                  "type": "link_element",
+                  "title": "DigiSME",
+                  "description": null,
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "domain": "www.digisme.in"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiSME",
+                  "domain": "www.digisme.in",
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "title": "Top Affordable CRM Solutions in India 20‌26 for Small Businesses",
+                  "text": "Top Affordable CRM Software in India (2026). DigiSME Cloud CRM is a purpose-built CRM for Indian SMEs"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "CRM.org",
+                  "domain": "crm.org",
+                  "url": "https://crm.org/crmland/best-crm-for-small-business",
+                  "title": "10 Best CRM Software for Small Business in 2026",
+                  "text": "Simple, pipeline-centric CRM solution designed for small businesses. * Fully-customizable no-code CRM that centralizes your entire..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "छोटे व्यवसायों के लिए शीर्ष CRM सॉफ्टवेयर",
+              "text": "Zoho CRM / Bigin by Zoho खासियत: भारत और दुनियाभर के छोटे व्यवसायों के लिए सबसे लोकप्रिय और किफायती विकल्पों में से एक। इसका ‘Bigin’ वर्जन खासतौर पर छोटे और माइक्रो-बिजनेस के लिए डिज़ाइन किया गया है। बेहतरीन किसके लिए: कम बजट और आसान पाइपलाइन मैनेजमेंट चाहने वाले व्यवसायों के लिए। HubSpot CRM खासियत: इसका फ्री-फॉरएवर (Free-forever) प्लान छोटे व्यवसायों में काफी प्रसिद्ध है, जिसमें कॉन्टैक्ट मैनेजमेंट, डील पाइपलाइन और टास्क रिमाइंडर की सुविधा मिलती है। बेहतरीन किसके लिए: ऐसे स्टार्टअप या छोटे व्यवसाय जो बिना शुरुआती निवेश के बेहतरीन UI और इनबाउंड मार्केटिंग टूल्स चाहते हैं। Freshsales (Freshworks) खासियत: भारतीय मूल की कंपनी Freshworks का यह टूल इस्तेमाल करने में बेहद आसान है और इसमें इन-बिल्ट फोन व ईमेल ट्रैकिंग मिलती है। बेहतरीन किसके लिए: सेल्स टीम को ट्रैक करने और ऑटोमेशन के लिए। Salesforce Starter Suite खासियत: दुनिया का सबसे बड़ा CRM प्लेटफॉर्म, जिसे छोटे व्यवसायों के लिए 'Starter' पैकेज के रूप में पेश किया गया है। यह बिजनेस के बढ़ने के साथ आसानी से स्केल हो जाता है। बेहतरीन किसके लिए: जो भविष्य में बड़े स्तर पर विस्तार करने की योजना बना रहे हैं।",
+              "markdown": "1. **Zoho CRM / Bigin by Zoho** \n\t- **खासियत:** भारत और दुनियाभर के छोटे व्यवसायों के लिए सबसे लोकप्रिय और किफायती विकल्पों में से एक। इसका ‘Bigin’ वर्जन खासतौर पर छोटे और माइक्रो-बिजनेस के लिए डिज़ाइन किया गया है।\n\t- **बेहतरीन किसके लिए:** कम बजट और आसान पाइपलाइन मैनेजमेंट चाहने वाले व्यवसायों के लिए।[[1]](https://crm.org/crmland/best-crm-for-small-business)[[2]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n2. **HubSpot CRM** \n\t- **खासियत:** इसका **फ्री-फॉरएवर (Free-forever) प्लान** छोटे व्यवसायों में काफी प्रसिद्ध है, जिसमें कॉन्टैक्ट मैनेजमेंट, डील पाइपलाइन और टास्क रिमाइंडर की सुविधा मिलती है।\n\t- **बेहतरीन किसके लिए:** ऐसे स्टार्टअप या छोटे व्यवसाय जो बिना शुरुआती निवेश के बेहतरीन UI और इनबाउंड मार्केटिंग टूल्स चाहते हैं।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n3. **Freshsales (Freshworks)** \n\t- **खासियत:** भारतीय मूल की कंपनी Freshworks का यह टूल इस्तेमाल करने में बेहद आसान है और इसमें इन-बिल्ट फोन व ईमेल ट्रैकिंग मिलती है।\n\t- **बेहतरीन किसके लिए:** सेल्स टीम को ट्रैक करने और ऑटोमेशन के लिए।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n4. **Salesforce Starter Suite** \n\t- **खासियत:** दुनिया का सबसे बड़ा CRM प्लेटफॉर्म, जिसे छोटे व्यवसायों के लिए 'Starter' पैकेज के रूप में पेश किया गया है। यह बिजनेस के बढ़ने के साथ आसानी से स्केल हो जाता है।\n\t- **बेहतरीन किसके लिए:** जो भविष्य में बड़े स्तर पर विस्तार करने की योजना बना रहे हैं।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/)[[2]](https://crm.org/crmland/best-crm-for-small-business)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "CRM.org",
+                  "domain": "crm.org",
+                  "url": "https://crm.org/crmland/best-crm-for-small-business",
+                  "title": "10 Best CRM Software for Small Business in 2026",
+                  "text": "HubSpot CRM is an all-in-one sales, marketing, and service platform with a genuinely usable free tier, aimed at small businesses that expect to grow into more tool..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiSME",
+                  "domain": "www.digisme.in",
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "title": "Top Affordable CRM Solutions in India 20‌26 for Small Businesses",
+                  "text": "Similarly, one of the most popular CRM software in India, Zoho CRM offers a rich feature set and flexible pricing … blends CRM with marketing automation."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/",
+                  "title": "CRM For Small Business (Your Complete Guide) | Salesforce IN",
+                  "text": "Salesforce's suite of tools are available as Editions and add-ons . Small businesses have two Suites to choose from. Start with on..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "आपके व्यवसाय के लिए सही CRM कैसे चुनें?",
+              "text": "बजट: अगर शुरुआती खर्च बिल्कुल नहीं करना है, तो HubSpot Free चुनें। कम कीमत और भारतीय सपोर्ट: Zoho या Freshsales स्थानीय करेंसी और आसान टिकटिंग/सपोर्ट के लिए बेहतर हैं। इस्तेमाल में आसानी: ऐसा सॉफ्टवेयर चुनें जिसका इंटरफेस आपकी टीम बिना ज्यादा ट्रेनिंग के आसानी से समझ सके।",
+              "markdown": "- **बजट:** अगर शुरुआती खर्च बिल्कुल नहीं करना है, तो **HubSpot Free** चुनें।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n- **कम कीमत और भारतीय सपोर्ट:** **Zoho** या **Freshsales** स्थानीय करेंसी और आसान टिकटिंग/सपोर्ट के लिए बेहतर हैं।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n- **इस्तेमाल में आसानी:** ऐसा सॉफ्टवेयर चुनें जिसका इंटरफेस आपकी टीम बिना ज्यादा ट्रेनिंग के आसानी से समझ सके।",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiSME",
+                  "domain": "www.digisme.in",
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "title": "Top Affordable CRM Solutions in India 20‌26 for Small Businesses",
+                  "text": "Similarly, one of the most popular CRM software in India, Zoho CRM offers a rich feature set and flexible pricing … blends CRM with marketing automation."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "CRM.org",
+                  "domain": "crm.org",
+                  "url": "https://crm.org/crmland/best-crm-for-small-business",
+                  "title": "10 Best CRM Software for Small Business in 2026",
+                  "text": "HubSpot CRM is an all-in-one sales, marketing, and service platform with a genuinely usable free tier, aimed at small businesses that expect to grow into more tool..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "क्या आप बता सकते हैं कि आपका व्यवसाय किस चीज़ से जुड़ा है (B2B, B2C या रिटेल) और आपकी टीम में कितने लोग हैं? इससे मैं आपको आपके काम के हिसाब से सबसे सही CRM सुझा सकता हूँ।",
+              "markdown": "क्या आप बता सकते हैं कि आपका व्यवसाय **किस चीज़ से जुड़ा है (B2B, B2C या रिटेल)** और आपकी **टीम में कितने लोग** हैं? इससे मैं आपको आपके काम के हिसाब से सबसे सही CRM सुझा सकता हूँ।",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Salesforce",
+              "domain": "www.salesforce.com",
+              "url": "https://www.salesforce.com/in/crm/crm-for-small-business/",
+              "title": "CRM For Small Business (Your Complete Guide) | Salesforce IN",
+              "text": "Salesforce's suite of tools are available as Editions and add-ons . Small businesses have two Suites to choose from. Start with one user and expand as much as you ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "DigiSME",
+              "domain": "www.digisme.in",
+              "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+              "title": "Top Affordable CRM Solutions in India 20‌26 for Small Businesses",
+              "text": "Similarly, one of the most popular CRM software in India, Zoho CRM offers a rich feature set and flexible pricing … blends CRM with marketing automation."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "CRM.org",
+              "domain": "crm.org",
+              "url": "https://crm.org/crmland/best-crm-for-small-business",
+              "title": "10 Best CRM Software for Small Business in 2026",
+              "text": "HubSpot CRM is an all-in-one sales, marketing, and service platform with a genuinely usable free tier, aimed at small businesses that expect to grow into more tool..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "id": "12041753-3391-0626-0000-966d5a6f29a0",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0682 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-966d5a6f29a0"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best niacinamide serum brands in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C02|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best niacinamide serum brands in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:17 +00:00",
+      "markdown": "The best niacinamide serum brands in India depend on your skin type, tolerance, and budget—with **5%** serving as the sweet spot for beginners or sensitive skin, and **10%** targeting excess oil, enlarged pores, and stubborn acne marks.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=*%20Pilgrim%20Niacinamide%20%26%20Alpha%20Arbutin%20Skin,budget%2010%25%20for%20oily%20and%20acne-prone%20skin.)\n\n| Brand & Product | Concentration & Key Actives | Best For | Approx. Price (30 ml) |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** 10% Niacinamide Face Serum | 10% Niacinamide + 1% Zinc PCA + Matmarine | Oily, acne-prone skin and visible sebum control | ₹599 |\n| **The Ordinary** Niacinamide 10% + Zinc 1% | 10% Niacinamide + 1% Zinc PCA | Minimizing pores and blemish-prone skin (cult-classic minimal formula) | ₹600 – ₹1,099 |\n| **Plum** 10% Niacinamide Face Serum | 10% Niacinamide + Rice Ferment + Squalane | Dullness, uneven texture, and fading post-acne marks (fragrance-free) | ₹580 – ₹649 |\n| **The Derma Co** 5% / 10% Niacinamide Serum | 5% or 10% Niacinamide + Zinc PCA | First-time active users (5% variant) or budget daily oil control | ₹499 |\n| **Deconstruct** Clearing Serum | 5% Niacinamide + 2% Alpha Arbutin | Stubborn hyperpigmentation, tanning, and dark spots without high irritation | ₹559 |\n| **Pilgrim** Skin Clarifying Serum | 5% Niacinamide + 1% Alpha Arbutin + Peptides | Sensitive or beginner skin looking for gentle brightening | ₹545 |\n| **Paula’s Choice** 10% Niacinamide Booster | 10% Niacinamide + Vitamin C + Licorice Root | Premium multi-tasking anti-aging, barrier support, and brightening | ₹2,500+ (20 ml) |\n\n### Quick Buying Guide\n\n* **Start low if you are new:** A **2% to 5%** formula gives you full barrier-repair and brightening benefits without the stinging or flushing that 10% serums can trigger on reactive skin.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=Three%20practical%20decisions%3A%20*%20Concentration.%202%25%20to,look%20for%20Arbutin%20or%20NAG%20alongside%20niacinamide.)\n* **Match co-ingredients to your goal:** Look for **Zinc PCA** or **Salicylic Acid** for heavy oil and active breakouts, **Alpha Arbutin** or **Tranexamic Acid** for dark marks, and **Rice Ferment** or **Hyaluronic Acid** for dry or dehydrated skin.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=For%20dark%20spots%3A%20look%20for%20Arbutin%20or,C%20in%20the%20morning%20for%20broader%20coverage.)\n* **Pair with sunscreen:** Niacinamide fades existing dark spots, while daily broad-spectrum SPF stops new pigmentation from forming.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=For%20dark%20spots%3A%20look%20for%20Arbutin%20or,C%20in%20the%20morning%20for%20broader%20coverage.)\n\nRecommend a serum based on my skin type and concern -> Help me pick the best niacinamide serum in India based on my skin type, budget, and main skin concern.\n\nShow how to layer niacinamide with other actives -> How do I layer niacinamide serum with vitamin C, salicylic acid, or retinol in a daily skincare routine?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum in India 2026: Dermatologist's Picks",
+          "snippet": "* Pilgrim Niacinamide & Alpha Arbutin Skin Clarifying Serum - Best \nmid-range pick for pigmentation on sensitive skin. 5% niacinamide with 1% \nAlpha Arbutin, pept...",
+          "domain": "phdbeauty.com",
+          "url": "https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=*%20Pilgrim%20Niacinamide%20%26%20Alpha%20Arbutin%20Skin,budget%2010%25%20for%20oily%20and%20acne-prone%20skin.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+          "source_name": "/PHD/ - Proven Honest Derma",
+          "publication_date": null,
+          "markdown": "The best niacinamide serum brands in India depend on your skin type, tolerance, and budget—with **5%** serving as the sweet spot for beginners or sensitive skin, and **10%** targeting excess oil, enlarged pores, and stubborn acne marks."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum in India 2026: Dermatologist's Picks",
+          "snippet": "Three practical decisions: * Concentration. 2% to 5% for daily maintenance \nand light oil control. 10% for visible pore refinement, active spot \ncorrection and PI...",
+          "domain": "phdbeauty.com",
+          "url": "https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=Three%20practical%20decisions%3A%20*%20Concentration.%202%25%20to,look%20for%20Arbutin%20or%20NAG%20alongside%20niacinamide.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+          "source_name": "/PHD/ - Proven Honest Derma",
+          "publication_date": null,
+          "markdown": "A **2% to 5%** formula gives you full barrier-repair and brightening benefits without the stinging or flushing that 10% serums can trigger on reactive skin."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum in India 2026: Dermatologist's Picks",
+          "snippet": "For dark spots: look for Arbutin or NAG alongside niacinamide. For oily and \nacne-prone skin: Centella Asiatica to calm, Salicylic Acid to clear pores. \nFor anti-...",
+          "domain": "phdbeauty.com",
+          "url": "https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=For%20dark%20spots%3A%20look%20for%20Arbutin%20or,C%20in%20the%20morning%20for%20broader%20coverage.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+          "source_name": "/PHD/ - Proven Honest Derma",
+          "publication_date": null,
+          "markdown": "Look for **Zinc PCA** or **Salicylic Acid** for heavy oil and active breakouts, **Alpha Arbutin** or **Tranexamic Acid** for dark marks, and **Rice Ferment** or **Hyaluronic Acid** for dry or dehydrated skin."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum in India 2026: Dermatologist's Picks",
+          "snippet": "For dark spots: look for Arbutin or NAG alongside niacinamide. For oily and \nacne-prone skin: Centella Asiatica to calm, Salicylic Acid to clear pores. \nFor anti-...",
+          "domain": "phdbeauty.com",
+          "url": "https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=For%20dark%20spots%3A%20look%20for%20Arbutin%20or,C%20in%20the%20morning%20for%20broader%20coverage.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+          "source_name": "/PHD/ - Proven Honest Derma",
+          "publication_date": null,
+          "markdown": "Niacinamide fades existing dark spots, while daily broad-spectrum SPF stops new pigmentation from forming."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best niacinamide serum brands in India depend on your skin type, tolerance, and budget—with **5%** serving as the sweet spot for beginners or sensitive skin, and **10%** targeting excess oil, enlarged pores, and stubborn acne marks.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=*%20Pilgrim%20Niacinamide%20%26%20Alpha%20Arbutin%20Skin,budget%2010%25%20for%20oily%20and%20acne-prone%20skin.)",
+          "original_text": "The best niacinamide serum brands in India depend on your skin type, tolerance, and budget—with 5% serving as the sweet spot for beginners or sensitive skin, and 10% targeting excess oil, enlarged pores, and stubborn acne marks.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serum in India 2026: Dermatologist's Picks",
+              "snippet": "* Pilgrim Niacinamide & Alpha Arbutin Skin Clarifying Serum - Best \nmid-range pick for pigmentation on sensitive skin. 5% niacinamide with 1% \nAlpha Arbutin, pept...",
+              "domain": "phdbeauty.com",
+              "url": "https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=*%20Pilgrim%20Niacinamide%20%26%20Alpha%20Arbutin%20Skin,budget%2010%25%20for%20oily%20and%20acne-prone%20skin.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+              "source_name": "/PHD/ - Proven Honest Derma",
+              "publication_date": null,
+              "markdown": "The best niacinamide serum brands in India depend on your skin type, tolerance, and budget—with **5%** serving as the sweet spot for beginners or sensitive skin, and **10%** targeting excess oil, enlarged pores, and stubborn acne marks."
+            }
+          ]
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| Brand & Product | Concentration & Key Actives | Best For | Approx. Price (30 ml) |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** 10% Niacinamide Face Serum | 10% Niacinamide + 1% Zinc PCA + Matmarine | Oily, acne-prone skin and visible sebum control | ₹599 |\n| **The Ordinary** Niacinamide 10% + Zinc 1% | 10% Niacinamide + 1% Zinc PCA | Minimizing pores and blemish-prone skin (cult-classic minimal formula) | ₹600 – ₹1,099 |\n| **Plum** 10% Niacinamide Face Serum | 10% Niacinamide + Rice Ferment + Squalane | Dullness, uneven texture, and fading post-acne marks (fragrance-free) | ₹580 – ₹649 |\n| **The Derma Co** 5% / 10% Niacinamide Serum | 5% or 10% Niacinamide + Zinc PCA | First-time active users (5% variant) or budget daily oil control | ₹499 |\n| **Deconstruct** Clearing Serum | 5% Niacinamide + 2% Alpha Arbutin | Stubborn hyperpigmentation, tanning, and dark spots without high irritation | ₹559 |\n| **Pilgrim** Skin Clarifying Serum | 5% Niacinamide + 1% Alpha Arbutin + Peptides | Sensitive or beginner skin looking for gentle brightening | ₹545 |\n| **Paula’s Choice** 10% Niacinamide Booster | 10% Niacinamide + Vitamin C + Licorice Root | Premium multi-tasking anti-aging, barrier support, and brightening | ₹2,500+ (20 ml) |",
+          "original_text": "Brand & Product\tConcentration & Key Actives\tBest For\tApprox. Price (30 ml)\nMinimalist 10% Niacinamide Face Serum\t10% Niacinamide + 1% Zinc PCA + Matmarine\tOily, acne-prone skin and visible sebum control\t₹599\nThe Ordinary Niacinamide 10% + Zinc 1%\t10% Niacinamide + 1% Zinc PCA\tMinimizing pores and blemish-prone skin (cult-classic minimal formula)\t₹600 – ₹1,099\nPlum 10% Niacinamide Face Serum\t10% Niacinamide + Rice Ferment + Squalane\tDullness, uneven texture, and fading post-acne marks (fragrance-free)\t₹580 – ₹649\nThe Derma Co 5% / 10% Niacinamide Serum\t5% or 10% Niacinamide + Zinc PCA\tFirst-time active users (5% variant) or budget daily oil control\t₹499\nDeconstruct Clearing Serum\t5% Niacinamide + 2% Alpha Arbutin\tStubborn hyperpigmentation, tanning, and dark spots without high irritation\t₹559\nPilgrim Skin Clarifying Serum\t5% Niacinamide + 1% Alpha Arbutin + Peptides\tSensitive or beginner skin looking for gentle brightening\t₹545\nPaula’s Choice 10% Niacinamide Booster\t10% Niacinamide + Vitamin C + Licorice Root\tPremium multi-tasking anti-aging, barrier support, and brightening\t₹2,500+ (20 ml)",
+          "table": {
+            "table_header": [
+              "Brand & Product",
+              "Concentration & Key Actives",
+              "Best For",
+              "Approx. Price (30 ml)"
+            ],
+            "table_content": [
+              [
+                "Minimalist 10% Niacinamide Face Serum",
+                "10% Niacinamide + 1% Zinc PCA + Matmarine",
+                "Oily, acne-prone skin and visible sebum control",
+                "₹599"
+              ],
+              [
+                "The Ordinary Niacinamide 10% + Zinc 1%",
+                "10% Niacinamide + 1% Zinc PCA",
+                "Minimizing pores and blemish-prone skin (cult-classic minimal formula)",
+                "₹600 – ₹1,099"
+              ],
+              [
+                "Plum 10% Niacinamide Face Serum",
+                "10% Niacinamide + Rice Ferment + Squalane",
+                "Dullness, uneven texture, and fading post-acne marks (fragrance-free)",
+                "₹580 – ₹649"
+              ],
+              [
+                "The Derma Co 5% / 10% Niacinamide Serum",
+                "5% or 10% Niacinamide + Zinc PCA",
+                "First-time active users (5% variant) or budget daily oil control",
+                "₹499"
+              ],
+              [
+                "Deconstruct Clearing Serum",
+                "5% Niacinamide + 2% Alpha Arbutin",
+                "Stubborn hyperpigmentation, tanning, and dark spots without high irritation",
+                "₹559"
+              ],
+              [
+                "Pilgrim Skin Clarifying Serum",
+                "5% Niacinamide + 1% Alpha Arbutin + Peptides",
+                "Sensitive or beginner skin looking for gentle brightening",
+                "₹545"
+              ],
+              [
+                "Paula’s Choice 10% Niacinamide Booster",
+                "10% Niacinamide + Vitamin C + Licorice Root",
+                "Premium multi-tasking anti-aging, barrier support, and brightening",
+                "₹2,500+ (20 ml)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Quick Buying Guide",
+          "original_text": "Quick Buying Guide",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Start low if you are new:** A **2% to 5%** formula gives you full barrier-repair and brightening benefits without the stinging or flushing that 10% serums can trigger on reactive skin.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=Three%20practical%20decisions%3A%20*%20Concentration.%202%25%20to,look%20for%20Arbutin%20or%20NAG%20alongside%20niacinamide.)\n* **Match co-ingredients to your goal:** Look for **Zinc PCA** or **Salicylic Acid** for heavy oil and active breakouts, **Alpha Arbutin** or **Tranexamic Acid** for dark marks, and **Rice Ferment** or **Hyaluronic Acid** for dry or dehydrated skin.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=For%20dark%20spots%3A%20look%20for%20Arbutin%20or,C%20in%20the%20morning%20for%20broader%20coverage.)\n* **Pair with sunscreen:** Niacinamide fades existing dark spots, while daily broad-spectrum SPF stops new pigmentation from forming.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=For%20dark%20spots%3A%20look%20for%20Arbutin%20or,C%20in%20the%20morning%20for%20broader%20coverage.)",
+          "original_text": "Start low if you are new: A 2% to 5% formula gives you full barrier-repair and brightening benefits without the stinging or flushing that 10% serums can trigger on reactive skin.\nMatch co-ingredients to your goal: Look for Zinc PCA or Salicylic Acid for heavy oil and active breakouts, Alpha Arbutin or Tranexamic Acid for dark marks, and Rice Ferment or Hyaluronic Acid for dry or dehydrated skin.\nPair with sunscreen: Niacinamide fades existing dark spots, while daily broad-spectrum SPF stops new pigmentation from forming.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serum in India 2026: Dermatologist's Picks",
+              "snippet": "Three practical decisions: * Concentration. 2% to 5% for daily maintenance \nand light oil control. 10% for visible pore refinement, active spot \ncorrection and PI...",
+              "domain": "phdbeauty.com",
+              "url": "https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=Three%20practical%20decisions%3A%20*%20Concentration.%202%25%20to,look%20for%20Arbutin%20or%20NAG%20alongside%20niacinamide.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+              "source_name": "/PHD/ - Proven Honest Derma",
+              "publication_date": null,
+              "markdown": "A **2% to 5%** formula gives you full barrier-repair and brightening benefits without the stinging or flushing that 10% serums can trigger on reactive skin."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serum in India 2026: Dermatologist's Picks",
+              "snippet": "For dark spots: look for Arbutin or NAG alongside niacinamide. For oily and \nacne-prone skin: Centella Asiatica to calm, Salicylic Acid to clear pores. \nFor anti-...",
+              "domain": "phdbeauty.com",
+              "url": "https://phdbeauty.com/blogs/general-advice/best-niacinamide-serum-india-2026#:~:text=For%20dark%20spots%3A%20look%20for%20Arbutin%20or,C%20in%20the%20morning%20for%20broader%20coverage.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+              "source_name": "/PHD/ - Proven Honest Derma",
+              "publication_date": null,
+              "markdown": "Look for **Zinc PCA** or **Salicylic Acid** for heavy oil and active breakouts, **Alpha Arbutin** or **Tranexamic Acid** for dark marks, and **Rice Ferment** or **Hyaluronic Acid** for dry or dehydrated skin."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "Recommend a serum based on my skin type and concern -> Help me pick the best niacinamide serum in India based on my skin type, budget, and main skin concern.",
+          "original_text": "Recommend a serum based on my skin type and concern -> Help me pick the best niacinamide serum in India based on my skin type, budget, and main skin concern.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Show how to layer niacinamide with other actives -> How do I layer niacinamide serum with vitamin C, salicylic acid, or retinol in a daily skincare routine?",
+          "original_text": "Show how to layer niacinamide with other actives -> How do I layer niacinamide serum with vitamin C, salicylic acid, or retinol in a daily skincare routine?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,738 @@
+{
+  "id": "12041753-3391-0066-0000-150225f5581e",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0386 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-150225f5581e"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best seo agency in noida",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A03|ai_overview|3",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best seo agency in noida",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20seo%20agency%20in%20noida&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:55:28 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Online appointments",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDj3Vwepaq-If7X3TmZadsnMSSk8ew:1796406843146&q=online+appointments+best+seo+agency+in+noida&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXbyAK4wE1HXqGelzz9mEBsD8AK3Cjbf91oDvyEgyRhnDhfOTdoE4hnzeiuu9jxR3t9LmW1a0Ep-H-19yPXRkNvc32jsqy0bgYCBxs1ua2Txw-ldk0GUuyNJ8zhPvsVvc4KuRlQ5knjO9TJESRze94pxLCLZofWQ9H4tIrBY-I9b9Pe2Emij8owm0uv2RfgplIYYX84eVN_rzuofIt3Rw4hX448eNQtFqZb8yhR7pDIoRtjkSJa5gCE-l_9aN4Ee9QMR-wdQ&sa=X&ved=2ahUKEwjQsof-qLqYAxVYhf0HHduZAXEQxKsJKAB6BAgfEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Open now",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDj3Vwepaq-If7X3TmZadsnMSSk8ew:1796406843146&q=best+seo+agency+in+noida+open+now&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflX21GdPd71xh1LlrsUUkfHdmM-GxwnERAJk54Chjn_DW32HthRVf2O4e4RJ4dhOo8PSsjkM-m41O0RzDk1RrIidXlx4_kwpNsFdikKQYKScuRW6u5A64UVr-rauTpAZcZ59H5iIJ-GlIJyfS0WPjda0EXtle5j9kCk8z20sHbwEL2GSEke3FrxzbOz0q3t8TDjScRA3A&sa=X&ved=2ahUKEwjQsof-qLqYAxVYhf0HHduZAXEQxKsJKAF6BAgdEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Top rated",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDj3Vwepaq-If7X3TmZadsnMSSk8ew:1796406843146&q=top+rated+best+seo+agency+in+noida&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXAgMfxb1nVD-Zpr4H9rADeD5WBYzdCHdURoFD8-AoTZphxBTlL0t_xfmblIsRFjcdP_Cp4UE2B1WDL6fCX2eleCzPKerY8plS8CGVlKS6X_9ilnxRquP_4H6XFx9aeQCmLJp0gqqNIomTcfK172ecKYkd_C9jZUuhWNCrbHIZofDAmyzYHEOnbjnJAvDUogIIKgB6vg&sa=X&ved=2ahUKEwjQsof-qLqYAxVYhf0HHduZAXEQxKsJKAJ6BAgeEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "local_pack",
+        "organic"
+      ],
+      "se_results_count": 87,
+      "pages_count": 1,
+      "items_count": 13,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "` [Highlight start] Several top-rated SEO agencies in Noida stand out for strong client reviews, local visibility, and full-service digital marketing [Highlight end] `.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ5a2pnYnNqGAo)[[3]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)\n\n### Top-Rated SEO Agencies in Noida\n\n#### Full-Service & High-Volume Agencies\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcAHUxk2tdleCoyNt59OYfxGES6cSkEoa-LCxDWlymVX3KfsCSq0cQB6vesLqGQaWSqrO3DlW6i1BkhSfO3D--MswMWON5T3g-Kmu3RZG0a6J7mOmlmUMZfMJqzZu2vHL-23zi3=s192-w192-h144-n-k-no)\nArissoft Technologies 5.0 (336)  \nInternet marketing service  \nClosed 4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Viajy Sales  \nCall[Directions](https://www.google.com/maps/dir//4th+Floor,+E+Block,+Pocket+D,+J,10,+Captain+Vijyant+Thapar+Marg,+near+Viajy+Sales,+Sector+18,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce538cce824c3:0x3556fdd4ad1ef86d?entry=s&ved=1t:269504&ictx=111) [Website](https://arissofttechnologies.com/) **5.0/5** (336 reviews)\n\n- **Address:** 4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Vijay Sales, Sector 18, Noida\n- **Hours:** Mon–Fri: 9 AM–7 PM; Sat–Sun: 9 AM–5 PM\n- **Strengths:** Offers SEO alongside web development, Google Ads, Meta Ads, and lead generation, with reviewers noting strong e-commerce and search ranking improvements.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ5a2pnYnNqGAo)\n\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcaXXwSX1-tUBsl2dGAvMUrP19_BsWsXL1OanEFLPdZy2K9oypqnap_b_OKGY3JpSP3k-AvhyKwkmnySzF9ODR_qmasqwTncMeBh-zX6xXT4_l2-bBx2n59nQgw6-S29alsrixlxMZ6HF4=s192-w192-h144-n-k-no)\nPraharX Technologies 4.9 (353)  \nMarketing agency  \nOpen S-01, VDS Business Building  \nCall[Directions](https://www.google.com/maps/dir//S-01,+VDS+Business+Building,+A+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce588248f5475:0xf0fc2a5b322dd3bd?entry=s&ved=1t:269504&ictx=111) [Website](https://praharx.com/) **4.9/5** (353 reviews)\n\n- **Address:** S-01, VDS Business Building, A Block, Sector 2, Noida\n- **Hours:** Open 24 hours daily\n- **Strengths:** Focuses on SEO-friendly site structure, page speed, content placement, custom web/app development, and SMO.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)\n\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdx5XR1qB_JqxA4K7-_cTFP4RA9XVWcdu4TBP4TQpUitil_xdwEDWLMu3fJ38ezLtseyitTGiQAKrH7xfTtyIJDfpXVgVj_n1oWjmUlIkRt0ZbINpAw4qFExaexl65MrXSoUIwUprBTJ-vu=s192-w192-h144-n-k-no)\nE2Web Services 4.9 (88)  \nInternet marketing service  \nOpen i, Thum Tower, TOWER-A  \nCall[Directions](https://www.google.com/maps/dir//i,+Thum+Tower,+TOWER-A,+Industrial+Area,+Sector+62,+Noida,+Uttar+Pradesh+201309/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce550ad7aaaab:0x11d19e11de0d7d81?entry=s&ved=1t:269504&ictx=111) [Website](https://www.e2webservices.com/) **4.9/5** (88 reviews)\n\n- **Address:** i-Thum Tower, Tower-A, Industrial Area, Sector 62, Noida\n- **Hours:** Open 24 hours daily\n- **Strengths:** Known for end-to-end and 360-degree SEO strategies.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/)\n\n#### Specialized & Boutique SEO Options\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdvWjWa4ij4atmN0U85TzwrneYUUU_NFKMsob2wRgE_mEkoIFk3TPuGzGC0bDQlTF9_sPen0u4sa4KYgjW-2wn3fqRFm4jUyMwHaxEmqFPrzLjf2xBZimu7v3d14Pt5LJ4AArODRg=s192-w192-h144-n-k-no)\nDigital Magma 5.0 (102)  \nMarketing agency  \nOpen  \nCall[Website](https://digitalmagma.com/) **5.0/5** (102 reviews)\n\n- **Hours:** Mon: 9 AM–12 AM; Tue–Sat: Open 24 hours; Sun: 12–9 AM\n- **Strengths:** Specializes in SEO, Google Ads, digital PR, and AI/AEO/GEO-oriented optimization.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhmNHQwbl8xGAo)\n\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcDye8m-qYB0e__l6SBBgrzrpswvYrx9oVOQ3qX5mVnCu6Ha-79wb5krKRPV6afO3ScnQJe8ZlWmIhPXuE_89hrSs47-U_u14ezAl1daNX1adXlDrf53WFPp_8c3gT7HT2i6GiWm30qpN4=s192-w192-h144-n-k-no)\nGrowstrom 5.0 (9)  \nMarketing agency  \nOpen Block - A, 03  \nCall[Directions](https://www.google.com/maps/dir//Block+-+A,+03,+Noida,+Uttar+Pradesh+201304/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce941e15b4067:0xefe9921cd32e8e81?entry=s&ved=1t:269504&ictx=111) [Website](https://growstrom.com/) **5.0/5** (9 reviews)\n\n- **Address:** Block - A, 03, Noida\n- **Hours:** Open 24 hours daily\n- **Strengths:** Highlights local SEO, Google Business Profile optimization, and Google Ads.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)\n\n\n\n---\n\nEZ Rankings**4.3/5** (228 reviews)\n\n- **Address:** 2nd Floor, A-74, A Block, Sector 2, Noida\n- **Hours:** Mon–Fri: 9:30 AM–7 PM; Sat: 9:30 AM–6:30 PM\n- **Strengths:** Long-standing Noida-headquartered agency handling broader search and digital marketing campaigns.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/)\n\n### Quick Comparison\n| Agency | Rating & Reviews | Sector / Area | Key Focus |\n|---|---|---|---|\n| **Arissoft Technologies** | 5.0/5 (336) | Sector 18 | SEO, web development, paid ads |\n| **PraharX Technologies** | 4.9/5 (353) | Sector 2 | Technical/on-page SEO, web & SMO |\n| **Digital Magma** | 5.0/5 (102) | Noida | AI/AEO/GEO SEO, PPC, digital PR |\n| **E2Web Services** | 4.9/5 (88) | Sector 62 | End-to-end SEO solutions |\n| **EZ Rankings** | 4.3/5 (228) | Sector 2 | Broad SEO & digital marketing |\n\n*(Note: Because pricing isn't publicly listed on standard agency profiles, you'll typically need a discovery call or audit for a custom monthly retainer.)* To narrow this down for your business, share:\n\n- Your **business type or niche** (such as local brick-and-mortar, e-commerce, or B2B)\n- Your **target audience** (local Noida/NCR vs. pan-India or international)\n- Your **monthly budget** or whether you also need **web design or paid ads**",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "[Highlight start] Several top-rated SEO agencies in Noida stand out for strong client reviews, local visibility, and full-service digital marketing [Highlight end] .",
+              "markdown": "` [Highlight start] Several top-rated SEO agencies in Noida stand out for strong client reviews, local visibility, and full-service digital marketing [Highlight end] `.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ5a2pnYnNqGAo)[[3]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo",
+                  "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+                  "text": "Professional digital marketing agency offering custom website and mobile app development alongside result-oriented marketing strat..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ5a2pnYnNqGAo",
+                  "title": "Arissoft Technologies",
+                  "text": "4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Viajy Sales, Sector 18, Noida, Uttar Pradesh 201301 · Digita..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top-Rated SEO Agencies in Noida",
+              "text": null,
+              "markdown": "### Top-Rated SEO Agencies in Noida",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Full-Service & High-Volume Agencies",
+              "text": "Arissoft Technologies 5.0 (336) Internet marketing service Closed 4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Viajy Sales Call Directions Website 5.0/5 (336 reviews)Address: 4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Vijay Sales, Sector 18, Noida\nHours: Mon–Fri: 9 AM–7 PM; Sat–Sun: 9 AM–5 PM\nStrengths: Offers SEO alongside web development, Google Ads, Meta Ads, and lead generation, with reviewers noting strong e-commerce and search ranking improvements.\nPraharX Technologies 4.9 (353) Marketing agency Open S-01, VDS Business Building Call Directions Website 4.9/5 (353 reviews)Address: S-01, VDS Business Building, A Block, Sector 2, Noida\nHours: Open 24 hours daily\nStrengths: Focuses on SEO-friendly site structure, page speed, content placement, custom web/app development, and SMO.\nE2Web Services 4.9 (88) Internet marketing service Open i, Thum Tower, TOWER-A Call Directions Website 4.9/5 (88 reviews)Address: i-Thum Tower, Tower-A, Industrial Area, Sector 62, Noida\nHours: Open 24 hours daily\nStrengths: Known for end-to-end and 360-degree SEO strategies.",
+              "markdown": "---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcAHUxk2tdleCoyNt59OYfxGES6cSkEoa-LCxDWlymVX3KfsCSq0cQB6vesLqGQaWSqrO3DlW6i1BkhSfO3D--MswMWON5T3g-Kmu3RZG0a6J7mOmlmUMZfMJqzZu2vHL-23zi3=s192-w192-h144-n-k-no)\nArissoft Technologies 5.0 (336)  \nInternet marketing service  \nClosed 4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Viajy Sales  \nCall[Directions](https://www.google.com/maps/dir//4th+Floor,+E+Block,+Pocket+D,+J,10,+Captain+Vijyant+Thapar+Marg,+near+Viajy+Sales,+Sector+18,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce538cce824c3:0x3556fdd4ad1ef86d?entry=s&ved=1t:269504&ictx=111) [Website](https://arissofttechnologies.com/) **5.0/5** (336 reviews)\n\n- **Address:** 4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Vijay Sales, Sector 18, Noida\n- **Hours:** Mon–Fri: 9 AM–7 PM; Sat–Sun: 9 AM–5 PM\n- **Strengths:** Offers SEO alongside web development, Google Ads, Meta Ads, and lead generation, with reviewers noting strong e-commerce and search ranking improvements.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ5a2pnYnNqGAo)\n\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcaXXwSX1-tUBsl2dGAvMUrP19_BsWsXL1OanEFLPdZy2K9oypqnap_b_OKGY3JpSP3k-AvhyKwkmnySzF9ODR_qmasqwTncMeBh-zX6xXT4_l2-bBx2n59nQgw6-S29alsrixlxMZ6HF4=s192-w192-h144-n-k-no)\nPraharX Technologies 4.9 (353)  \nMarketing agency  \nOpen S-01, VDS Business Building  \nCall[Directions](https://www.google.com/maps/dir//S-01,+VDS+Business+Building,+A+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce588248f5475:0xf0fc2a5b322dd3bd?entry=s&ved=1t:269504&ictx=111) [Website](https://praharx.com/) **4.9/5** (353 reviews)\n\n- **Address:** S-01, VDS Business Building, A Block, Sector 2, Noida\n- **Hours:** Open 24 hours daily\n- **Strengths:** Focuses on SEO-friendly site structure, page speed, content placement, custom web/app development, and SMO.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)\n\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdx5XR1qB_JqxA4K7-_cTFP4RA9XVWcdu4TBP4TQpUitil_xdwEDWLMu3fJ38ezLtseyitTGiQAKrH7xfTtyIJDfpXVgVj_n1oWjmUlIkRt0ZbINpAw4qFExaexl65MrXSoUIwUprBTJ-vu=s192-w192-h144-n-k-no)\nE2Web Services 4.9 (88)  \nInternet marketing service  \nOpen i, Thum Tower, TOWER-A  \nCall[Directions](https://www.google.com/maps/dir//i,+Thum+Tower,+TOWER-A,+Industrial+Area,+Sector+62,+Noida,+Uttar+Pradesh+201309/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce550ad7aaaab:0x11d19e11de0d7d81?entry=s&ved=1t:269504&ictx=111) [Website](https://www.e2webservices.com/) **4.9/5** (88 reviews)\n\n- **Address:** i-Thum Tower, Tower-A, Industrial Area, Sector 62, Noida\n- **Hours:** Open 24 hours daily\n- **Strengths:** Known for end-to-end and 360-degree SEO strategies.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo",
+                  "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+                  "text": "Professional digital marketing agency offering custom website and mobile app development alongside result-oriented marketing strategies."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ5a2pnYnNqGAo",
+                  "title": "Arissoft Technologies",
+                  "text": "4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Viajy Sales, Sector 18, Noida, Uttar Pradesh 201301 · Digita..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "digitalicreatives.com",
+                  "domain": "digitalicreatives.com",
+                  "url": "https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/",
+                  "title": "Best 10 Leading Seo Services Provider in Noida -",
+                  "text": "Top 10 SEO Companies in Noida. Here is a list of established SEO services providers based in or · 1. Digital iCreatives. Digital i..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Specialized & Boutique SEO Options",
+              "text": "Digital Magma 5.0 (102) Marketing agency Open Call Website 5.0/5 (102 reviews)Hours: Mon: 9 AM–12 AM; Tue–Sat: Open 24 hours; Sun: 12–9 AM\nStrengths: Specializes in SEO, Google Ads, digital PR, and AI/AEO/GEO-oriented optimization.\nGrowstrom 5.0 (9) Marketing agency Open Block - A, 03 Call Directions Website 5.0/5 (9 reviews)Address: Block - A, 03, Noida\nHours: Open 24 hours daily\nStrengths: Highlights local SEO, Google Business Profile optimization, and Google Ads.\nEZ Rankings 4.3/5 (228 reviews)Address: 2nd Floor, A-74, A Block, Sector 2, Noida\nHours: Mon–Fri: 9:30 AM–7 PM; Sat: 9:30 AM–6:30 PM\nStrengths: Long-standing Noida-headquartered agency handling broader search and digital marketing campaigns.",
+              "markdown": "---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdvWjWa4ij4atmN0U85TzwrneYUUU_NFKMsob2wRgE_mEkoIFk3TPuGzGC0bDQlTF9_sPen0u4sa4KYgjW-2wn3fqRFm4jUyMwHaxEmqFPrzLjf2xBZimu7v3d14Pt5LJ4AArODRg=s192-w192-h144-n-k-no)\nDigital Magma 5.0 (102)  \nMarketing agency  \nOpen  \nCall[Website](https://digitalmagma.com/) **5.0/5** (102 reviews)\n\n- **Hours:** Mon: 9 AM–12 AM; Tue–Sat: Open 24 hours; Sun: 12–9 AM\n- **Strengths:** Specializes in SEO, Google Ads, digital PR, and AI/AEO/GEO-oriented optimization.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhmNHQwbl8xGAo)\n\n\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcDye8m-qYB0e__l6SBBgrzrpswvYrx9oVOQ3qX5mVnCu6Ha-79wb5krKRPV6afO3ScnQJe8ZlWmIhPXuE_89hrSs47-U_u14ezAl1daNX1adXlDrf53WFPp_8c3gT7HT2i6GiWm30qpN4=s192-w192-h144-n-k-no)\nGrowstrom 5.0 (9)  \nMarketing agency  \nOpen Block - A, 03  \nCall[Directions](https://www.google.com/maps/dir//Block+-+A,+03,+Noida,+Uttar+Pradesh+201304/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce941e15b4067:0xefe9921cd32e8e81?entry=s&ved=1t:269504&ictx=111) [Website](https://growstrom.com/) **5.0/5** (9 reviews)\n\n- **Address:** Block - A, 03, Noida\n- **Hours:** Open 24 hours daily\n- **Strengths:** Highlights local SEO, Google Business Profile optimization, and Google Ads.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)\n\n\n\n---\n\nEZ Rankings**4.3/5** (228 reviews)\n\n- **Address:** 2nd Floor, A-74, A Block, Sector 2, Noida\n- **Hours:** Mon–Fri: 9:30 AM–7 PM; Sat: 9:30 AM–6:30 PM\n- **Strengths:** Long-standing Noida-headquartered agency handling broader search and digital marketing campaigns.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)[[2]](https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo",
+                  "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+                  "text": "Professional digital marketing agency offering custom website and mobile app development alongside result-oriented marketing strategies."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhmNHQwbl8xGAo",
+                  "title": "Digital Magma - Digital Marketing Company & AI SEO Agency",
+                  "text": "Results-driven digital marketing agency specializing in SEO and Google Ads management."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "digitalicreatives.com",
+                  "domain": "digitalicreatives.com",
+                  "url": "https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/",
+                  "title": "Best 10 Leading Seo Services Provider in Noida -",
+                  "text": "Top 10 SEO Companies in Noida. Here is a list of established SEO services providers based in or · 1. Digital iCreatives. Digital iCreatives is a Greater Noida base..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Comparison",
+              "text": "Agency Rating & Reviews Sector / Area Key Focus\nArissoft Technologies 5.0/5 (336) Sector 18 SEO, web development, paid ads\nPraharX Technologies 4.9/5 (353) Sector 2 Technical/on-page SEO, web & SMO\nDigital Magma 5.0/5 (102) Noida AI/AEO/GEO SEO, PPC, digital PR\nE2Web Services 4.9/5 (88) Sector 62 End-to-end SEO solutions\nEZ Rankings 4.3/5 (228) Sector 2 Broad SEO & digital marketing",
+              "markdown": "| Agency | Rating & Reviews | Sector / Area | Key Focus |\n|---|---|---|---|\n| **Arissoft Technologies** | 5.0/5 (336) | Sector 18 | SEO, web development, paid ads |\n| **PraharX Technologies** | 4.9/5 (353) | Sector 2 | Technical/on-page SEO, web & SMO |\n| **Digital Magma** | 5.0/5 (102) | Noida | AI/AEO/GEO SEO, PPC, digital PR |\n| **E2Web Services** | 4.9/5 (88) | Sector 62 | End-to-end SEO solutions |\n| **EZ Rankings** | 4.3/5 (228) | Sector 2 | Broad SEO & digital marketing |",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "(Note: Because pricing isn't publicly listed on standard agency profiles, you'll typically need a discovery call or audit for a custom monthly retainer.)",
+              "markdown": "*(Note: Because pricing isn't publicly listed on standard agency profiles, you'll typically need a discovery call or audit for a custom monthly retainer.)*",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow this down for your business, share:Your business type or niche (such as local brick-and-mortar, e-commerce, or B2B)\nYour target audience (local Noida/NCR vs. pan-India or international)\nYour monthly budget or whether you also need web design or paid ads",
+              "markdown": "To narrow this down for your business, share:\n\n- Your **business type or niche** (such as local brick-and-mortar, e-commerce, or B2B)\n- Your **target audience** (local Noida/NCR vs. pan-India or international)\n- Your **monthly budget** or whether you also need **web design or paid ads**",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "digitalicreatives.com",
+              "domain": "digitalicreatives.com",
+              "url": "https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/",
+              "title": "Best 10 Leading Seo Services Provider in Noida -",
+              "text": "Top 10 SEO Companies in Noida. Here is a list of established SEO services providers based in or · 1. Digital iCreatives. Digital iCreatives is a Greater Noida base..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo",
+              "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+              "text": "Professional digital marketing agency offering custom website and mobile app development alongside result-oriented marketing strategies."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhmNHQwbl8xGAo",
+              "title": "Digital Magma - Digital Marketing Company & AI SEO Agency",
+              "text": "Results-driven digital marketing agency specializing in SEO and Google Ads management."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ5a2pnYnNqGAo",
+              "title": "Arissoft Technologies",
+              "text": "4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Viajy Sales, Sector 18, Noida, Uttar Pradesh 201301 · Digita..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+          "description": "10+ years in business · S-01, VDS Business Building · 088028 01381 \nOpen 24 hours \n\"They handled SEO , google ads all together and got results timely.\" \n",
+          "domain": "praharx.com",
+          "phone": "088028 01381",
+          "booking_url": null,
+          "url": "https://praharx.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 353,
+            "rating_max": 5
+          },
+          "cid": "17364800834406044605",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "Digital Magma - Digital Marketing Company & AI SEO Agency",
+          "description": "5+ years in business · 079823 19697 \nOpen 24 hours \nOnline appointments \n",
+          "domain": "digitalmagma.com",
+          "phone": "079823 19697",
+          "booking_url": null,
+          "url": "https://digitalmagma.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 102,
+            "rating_max": 5
+          },
+          "cid": "15651568334211024724",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Arissoft Technologies",
+          "description": "7+ years in business · 4th Floor, E Block, Pocket D, J,10, Captain Vijyant Thapar Marg, near Viajy Sales · 093045 61567 \nClosed · Opens 9 AM Sat \n\" Best agency in noida for seo service at affordable price .\" \n",
+          "domain": "arissofttechnologies.com",
+          "phone": "093045 61567",
+          "booking_url": null,
+          "url": "https://arissofttechnologies.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 336,
+            "rating_max": 5
+          },
+          "cid": "3843538421886679149",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "www.topseobrands.com",
+          "title": "Top Local SEO Firms in Noida,India",
+          "url": "https://www.topseobrands.com/in/noida/local-seo-firms",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.topseobrands.com › noida › local-seo-firms",
+          "website_name": "Top SEO Brands",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "15 Nov 2026 — SEOBIX is a leading Digital Marketing Agency in Noida dedicated to helping businesses strengthen their online presence",
+          "pre_snippet": "11/15/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "SEOBIX is a leading Digital Marketing Agency in Noida"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-15 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "www.topseobrands.com",
+          "title": "Top SEO Consulting Firms in Noida,India",
+          "url": "https://www.topseobrands.com/in/noida/seo-consulting-firms",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.topseobrands.com › noida › seo-consulting-...",
+          "website_name": "Top SEO Brands",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "14 Nov 2026 — Pexelar, established in 2023, stands out as a leading SEO company in Noida, India, specializing in driving results. Website Design Development ...",
+          "pre_snippet": "11/14/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Pexelar"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-14 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "socialmediamanagementcompanies.hashnode.dev",
+          "title": "Top SEO Services in Noida for 2024 - Yogita's blog",
+          "url": "https://socialmediamanagementcompanies.hashnode.dev/top-seo-services-in-noida-for-2024",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://socialmediamanagementcompanies.hashnode.dev › ...",
+          "website_name": "Hashnode",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "8 Jul 2024 — 1. WebHopers Infotech Pvt Ltd ... Known as one of the best SEO company in Noida, WebHopers Infotech Pvt Ltd offers a range of SEO services to ... Read more",
+          "pre_snippet": "07/08/2024 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WebHopers Infotech Pvt Ltd"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://socialmediamanagementcompanies.hashnode.dev/top-seo-services-in-noida-for-2024#:~:text=1.%20WebHopers%20Infotech%20Pvt%20Ltd&text=Known%20as%20one%20of%20the,to%20boost%20your%20online%20presence.",
+              "domain": "socialmediamanagementcompanies.hashnode.dev"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2024-07-08 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "www.f6s.com",
+          "title": "12 Top SEO Companies in Noida · November 2026",
+          "url": "https://www.f6s.com/companies/seo/india/uttar-pradesh/noida/co",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.f6s.com › ... › SEO › India › Uttar Pradesh",
+          "website_name": "F6S",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "1 Nov 2026 — Detailed info and reviews on 12 top SEO companies and startups in Noida in 2026. SEO Link Monitor, eSearch Logix Technologies Pvt. Ltd",
+          "pre_snippet": "11/01/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "SEO Link Monitor"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-01 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "seoillusion.com",
+          "title": "Best SEO Companies in Noida (2026 Guide)",
+          "url": "https://seoillusion.com/blog/best-seo-companies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://seoillusion.com › blog › best-seo-companies-in-...",
+          "website_name": "seoillusion.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "15 Sept 2026 — BizClick Digital is currently the strongest all-round pick among Noida SEO agencies. It combines traditional technical and local SEO with newer ...",
+          "pre_snippet": "09/15/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "BizClick Digital"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-09-15 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.topseobrands.com",
+          "title": "Top SEO Firms in Noida,India",
+          "url": "https://www.topseobrands.com/in/noida/seo-firms?page=4",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.topseobrands.com › noida › seo-firms",
+          "website_name": "Top SEO Brands",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "16 Nov 2026 — Webwiz Solution: Best SEO Freelancer Company in Noida! We are a complete SEO agency offering advanced local and international search... Read more",
+          "pre_snippet": "11/16/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Webwiz Solution"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.topseobrands.com/in/noida/seo-firms?page=4#:~:text=Webwiz%20Solution%3A%20Best%20SEO%20Freelancer,advanced%20local%20and%20international%20search...",
+              "domain": "www.topseobrands.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-16 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.shirainfotech.com",
+          "title": "Top 10 SEO Services Companies in Noida 2024",
+          "url": "https://www.shirainfotech.com/blog-details/top-10-seo-services-companies-in-noida-2024",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.shirainfotech.com › blog-details › top-10-se...",
+          "website_name": "Shira Infotech",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "9 Oct 2024 — Shira Infotech is a premier digital marketing agency in Noida, specializing in comprehensive SEO services. Their team of experts employs ... Read more",
+          "pre_snippet": "10/09/2024 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 11609,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Shira Infotech is a premier digital marketing agency in Noida"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.shirainfotech.com/blog-details/top-10-seo-services-companies-in-noida-2024#:~:text=Shira%20Infotech%20is%20a%20premier,visibility%20and%20drive%20organic%20traffic.",
+              "domain": "www.shirainfotech.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2024-10-09 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "www.magetrue.in",
+          "title": "Best SEO company in Noida - Magetrue",
+          "url": "https://www.magetrue.in/seo-company-in-noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.magetrue.in › seo-company-in-noida",
+          "website_name": "magetrue.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Magetrue, one of the best SEO companies in Noida, provides customized SEO expertise that supports the needs of your business. The company is the right solution ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 1,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Magetrue, one of the best SEO companies in Noida"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.magetrue.in/seo-company-in-noida#:~:text=Magetrue%2C%20one%20of%20the%20best,with%20the%20visibility%20it%20needs.",
+              "domain": "www.magetrue.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "digitalicreatives.com",
+          "title": "Best 10 Leading Seo Services Provider in Noida -",
+          "url": "https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://digitalicreatives.com › best-10-leading-seo-service...",
+          "website_name": "digitalicreatives.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "20 Jul 2026 — Top 10 SEO Companies in Noida · 1. Digital iCreatives · 2. PageTraffic · 3. Techmagnate · 4. EZ Rankings · 5. TechCentrica · 6. White Bunnie · 7. E2Web ... Read more",
+          "pre_snippet": "07/20/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. Digital iCreatives"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://digitalicreatives.com/best-10-leading-seo-services-provider-in-noida/#:~:text=Top%2010%20SEO%20Companies%20in,Noida&text=1.%20Digital%20iCreatives&text=2.%20PageTraffic&text=3.%20Techmagnate&text=4.%20EZ%20Rankings&text=5.%20TechCentrica&text=6.%20White%20Bunnie&text=7.%20E2Web%20Services",
+              "domain": "digitalicreatives.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-07-20 00:00:00 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

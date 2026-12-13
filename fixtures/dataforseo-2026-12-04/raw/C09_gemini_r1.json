@@ -1,0 +1,127 @@
+{
+  "id": "12041753-3391-0626-0000-ce7c69f79038",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0216 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-ce7c69f79038"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "dark spots ke liye best serum kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C09|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "dark spots ke liye best serum kaunsa hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:21 +00:00",
+      "markdown": "Dark spots (pigmentation ya acne marks) ke liye kaunsa serum best rahega, yeh is baat par depend karta hai ki aapki skin type kya hai aur spots kis wajah se hain. India mein aasani se milne wale kuch sabse effective options niche diye gaye hain:\n\n### 1. Best Overall Serums (Beginner-Friendly)\n\n* **Minimalist 10% Niacinamide Face Serum:** Agar aapko acne ke baad ke nishaan (PIH) hatane hain aur saath hi open pores aur oil control bhi chahiye, toh yeh sabse safe aur effective option hai. Yeh har skin type ko suit karta hai.\n* **Garnier Bright Complete 30X Vitamin C Booster Serum:** Dullness aur halke dark spots ke liye accha budget option hai. Vitamin C skin ko brighten karta hai aur sun damage ko kam karta hai.\n\n### 2. Stubborn (Ziddi) Dark Spots aur Melasma ke liye\n\n* **Minimalist 2% Alpha Arbutin Serum:** Yeh melanin (jo skin ko dark banata hai) ke production ko rokta hai. Purane aur gehre daag-dhabbon ke liye yeh Vitamin C se zyada targeted kaam karta hai.\n* **The Derma Co 2% Kojic Acid Face Serum:** Kojic acid aur Alpha Arbutin ka combination melasma, tanning, aur ziddi pigmentation ko tezi se halka karta hai. (Note: Sensitive skin par thodi jalan ho sakti hai, isliye patch test zaroor karein).\n\n### 3. Sensitive Skin ke liye\n\n* **Deconstruct 5% Niacinamide + 2% Alpha Arbutin Serum:** Agar aapki skin jaldi red ho jaati hai ya harsh ingredients se irritate hoti hai, toh yeh low-concentration formula bina kisi side-effect ke spots kam karta hai.\n\n---\n\n### Zaroori Tips (Result ke liye):\n\n* **Sunscreen zaroori hai:** Koi bhi serum tab tak kaam nahi karega jab tak aap subah **SPF 50 sunscreen** nahi lagate. Dhoop se dark spots wapas gehre ho jaate hain.\n* **Patience rakhein:** Dark spots halka hone mein kam se kam **4 se 6 hafte** lagte hain.\n* **Mixing se bachein:** Ek saath bahut saare active ingredients (jaise Vitamin C aur Kojic Acid ek hi time par) na lagayein.\n\nAapki skin type (oily, dry, ya sensitive) kya hai aur yeh spots pimples ke hain ya tanning ke? Bataiye toh main aapke liye ek exact option suggest kar sakta hoon.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Dark spots (pigmentation ya acne marks) ke liye kaunsa serum best rahega, yeh is baat par depend karta hai ki aapki skin type kya hai aur spots kis wajah se hain. India mein aasani se milne wale kuch sabse effective options niche diye gaye hain:",
+          "original_text": "Dark spots (pigmentation ya acne marks) ke liye kaunsa serum best rahega, yeh is baat par depend karta hai ki aapki skin type kya hai aur spots kis wajah se hain. India mein aasani se milne wale kuch sabse effective options niche diye gaye hain:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### 1. Best Overall Serums (Beginner-Friendly)",
+          "original_text": "1. Best Overall Serums (Beginner-Friendly)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Minimalist 10% Niacinamide Face Serum:** Agar aapko acne ke baad ke nishaan (PIH) hatane hain aur saath hi open pores aur oil control bhi chahiye, toh yeh sabse safe aur effective option hai. Yeh har skin type ko suit karta hai.\n* **Garnier Bright Complete 30X Vitamin C Booster Serum:** Dullness aur halke dark spots ke liye accha budget option hai. Vitamin C skin ko brighten karta hai aur sun damage ko kam karta hai.",
+          "original_text": "Minimalist 10% Niacinamide Face Serum: Agar aapko acne ke baad ke nishaan (PIH) hatane hain aur saath hi open pores aur oil control bhi chahiye, toh yeh sabse safe aur effective option hai. Yeh har skin type ko suit karta hai.\nGarnier Bright Complete 30X Vitamin C Booster Serum: Dullness aur halke dark spots ke liye accha budget option hai. Vitamin C skin ko brighten karta hai aur sun damage ko kam karta hai.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### 2. Stubborn (Ziddi) Dark Spots aur Melasma ke liye",
+          "original_text": "2. Stubborn (Ziddi) Dark Spots aur Melasma ke liye",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "* **Minimalist 2% Alpha Arbutin Serum:** Yeh melanin (jo skin ko dark banata hai) ke production ko rokta hai. Purane aur gehre daag-dhabbon ke liye yeh Vitamin C se zyada targeted kaam karta hai.\n* **The Derma Co 2% Kojic Acid Face Serum:** Kojic acid aur Alpha Arbutin ka combination melasma, tanning, aur ziddi pigmentation ko tezi se halka karta hai. (Note: Sensitive skin par thodi jalan ho sakti hai, isliye patch test zaroor karein).",
+          "original_text": "Minimalist 2% Alpha Arbutin Serum: Yeh melanin (jo skin ko dark banata hai) ke production ko rokta hai. Purane aur gehre daag-dhabbon ke liye yeh Vitamin C se zyada targeted kaam karta hai.\nThe Derma Co 2% Kojic Acid Face Serum: Kojic acid aur Alpha Arbutin ka combination melasma, tanning, aur ziddi pigmentation ko tezi se halka karta hai. (Note: Sensitive skin par thodi jalan ho sakti hai, isliye patch test zaroor karein).",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "### 3. Sensitive Skin ke liye",
+          "original_text": "3. Sensitive Skin ke liye",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "* **Deconstruct 5% Niacinamide + 2% Alpha Arbutin Serum:** Agar aapki skin jaldi red ho jaati hai ya harsh ingredients se irritate hoti hai, toh yeh low-concentration formula bina kisi side-effect ke spots kam karta hai.",
+          "original_text": "Deconstruct 5% Niacinamide + 2% Alpha Arbutin Serum: Agar aapki skin jaldi red ho jaati hai ya harsh ingredients se irritate hoti hai, toh yeh low-concentration formula bina kisi side-effect ke spots kam karta hai.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "### Zaroori Tips (Result ke liye):",
+          "original_text": "Zaroori Tips (Result ke liye):",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 9,
+          "markdown": "* **Sunscreen zaroori hai:** Koi bhi serum tab tak kaam nahi karega jab tak aap subah **SPF 50 sunscreen** nahi lagate. Dhoop se dark spots wapas gehre ho jaate hain.\n* **Patience rakhein:** Dark spots halka hone mein kam se kam **4 se 6 hafte** lagte hain.\n* **Mixing se bachein:** Ek saath bahut saare active ingredients (jaise Vitamin C aur Kojic Acid ek hi time par) na lagayein.",
+          "original_text": "Sunscreen zaroori hai: Koi bhi serum tab tak kaam nahi karega jab tak aap subah SPF 50 sunscreen nahi lagate. Dhoop se dark spots wapas gehre ho jaate hain.\nPatience rakhein: Dark spots halka hone mein kam se kam 4 se 6 hafte lagte hain.\nMixing se bachein: Ek saath bahut saare active ingredients (jaise Vitamin C aur Kojic Acid ek hi time par) na lagayein.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 10,
+          "markdown": "Aapki skin type (oily, dry, ya sensitive) kya hai aur yeh spots pimples ke hain ya tanning ke? Bataiye toh main aapke liye ek exact option suggest kar sakta hoon.",
+          "original_text": "Aapki skin type (oily, dry, ya sensitive) kya hai aur yeh spots pimples ke hain ya tanning ke? Bataiye toh main aapke liye ek exact option suggest kar sakta hoon.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

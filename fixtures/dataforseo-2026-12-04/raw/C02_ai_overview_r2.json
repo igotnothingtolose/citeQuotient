@@ -1,0 +1,1844 @@
+{
+  "id": "12041753-3391-0066-0000-aa9caf4344c7",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0271 sec.",
+  "cost": 0.0006,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-aa9caf4344c7"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best niacinamide serum brands in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C02|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best niacinamide serum brands in india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20niacinamide%20serum%20brands%20in%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:58 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[9]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Under ₹250",
+            "url": "https://www.google.com/search?q=best+niacinamide+serum+brands+in+india+under+250&hl=en&gl=IN&shoprs=Eg0SCxEAAAAAZc2tQRgBGAUqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMiUIBRIMVW5kZXIg4oK5MjUwGAIiDRILEQAAAABlza1BGAEqAhgBWMOSIWAB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAB6BAgjEAI",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Reviews",
+            "url": "https://www.google.com/search?q=reviews+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GBIqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMgsIEhIHUmV2aWV3c2AB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAF6BAgjEAM",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For Oily Skin",
+            "url": "https://www.google.com/search?q=best+niacinamide+serum+brands+for+oily+skin+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMh8IARINRm9yIE9pbHkgU2tpbhgCOgoIsvg7ELT4OzAAWMOSIWAB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAJ6BAgjEAQ",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Price",
+            "url": "https://www.google.com/search?q=price+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GBIqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMgkIEhIFUHJpY2VgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAN6BAgjEAU",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For Dry Skin",
+            "url": "https://www.google.com/search?q=best+niacinamide+serum+brands+for+dry+skin+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMh4IARIMRm9yIERyeSBTa2luGAI6Cgiy-DsQs_g7MABYw5IhYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAR6BAgjEAY",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Men's",
+            "url": "https://www.google.com/search?q=men's+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhUIARIFTWVuJ3M6Cgig2y0Qr9stMANYw5IhYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAV6BAgjEAc",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Facial Serums",
+            "url": "https://www.google.com/search?q=facial+serums+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAkqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhEICRINRmFjaWFsIFNlcnVtc2AB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAZ6BAgjEAg",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For All Skin Types",
+            "url": "https://www.google.com/search?q=best+niacinamide+serum+brands+for+all+skin+types+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMiQIARISRm9yIEFsbCBTa2luIFR5cGVzGAI6Cgiy-DsQtfg7MABYw5IhYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAd6BAgjEAk",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For Combination Skin",
+            "url": "https://www.google.com/search?q=best+niacinamide+serum+brands+for+combination+skin+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMiYIARIURm9yIENvbWJpbmF0aW9uIFNraW4YAjoKCLL4OxDq6jwwAFjDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAh6BAgjEAo",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "1mg",
+            "url": "https://www.google.com/search?q=1mg+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAIqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMgcIAhIDMW1nWMOSIWAB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAl6BAgjEAs",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Anti-ageing",
+            "url": "https://www.google.com/search?q=anti-ageing+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhsIARILQW50aS1hZ2Vpbmc6Cgjs4S0QodstMABYw5IhYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAp6BAgjEAw",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Moisturisers",
+            "url": "https://www.google.com/search?q=moisturisers+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAkqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhAICRIMTW9pc3R1cmlzZXJzYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAt6BAgjEA0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Facial Moisturisers",
+            "url": "https://www.google.com/search?q=facial+moisturisers+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAkqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhcICRITRmFjaWFsIE1vaXN0dXJpc2Vyc2AB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKAx6BAgjEA4",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "La Roche-Posay",
+            "url": "https://www.google.com/search?q=la+roche-posay+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMh4IARIOTGEgUm9jaGUtUG9zYXk6CgiD8zwQ-_09MAFYw5IhYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKA16BAgjEA8",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Hyperpigmentation",
+            "url": "https://www.google.com/search?q=hyperpigmentation+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMiMIARIRSHlwZXJwaWdtZW50YXRpb246DAiygKwCELSArAIwAFjDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKA56BAgjEBA",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Online",
+            "url": "https://www.google.com/search?q=online+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GBIqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMgoIEhIGT25saW5lYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKA96BAgjEBE",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Acne Treatments",
+            "url": "https://www.google.com/search?q=acne+treatments+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAkqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhMICRIPQWNuZSBUcmVhdG1lbnRzYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBB6BAgjEBI",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Paraben-free",
+            "url": "https://www.google.com/search?q=paraben-free+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMh4IARIMUGFyYWJlbi1mcmVlOgwIpNuIARCl24gBMANYw5IhYAE&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBF6BAgjEBM",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Organic",
+            "url": "https://www.google.com/search?q=organic+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhcIARIHT3JnYW5pYzoKCIbgPBCH4DwwA1jDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBJ6BAgjEBQ",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Black",
+            "url": "https://www.google.com/search?q=black+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhcIARIFQmxhY2s6DAjYjPUBEOWK9QEwC1jDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBN6BAgjEBU",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "White",
+            "url": "https://www.google.com/search?q=white+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhcIARIFV2hpdGU6DAjYjPUBEKGL9QEwC1jDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBR6BAgjEBY",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Green",
+            "url": "https://www.google.com/search?q=green+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhcIARIFR3JlZW46DAjYjPUBEOiK9QEwC1jDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBV6BAgjEBc",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Wrinkles",
+            "url": "https://www.google.com/search?q=wrinkles+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhoIARIIV3JpbmtsZXM6DAiygKwCELaArAIwAFjDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBZ6BAgjEBg",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Fragrance-free",
+            "url": "https://www.google.com/search?q=fragrance-free+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMiAIARIORnJhZ3JhbmNlLWZyZWU6DAjc34cBEN3fhwEwA1jDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBd6BAgjEBk",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Enlarged Pores",
+            "url": "https://www.google.com/search?q=enlarged+pores+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMiAIARIORW5sYXJnZWQgUG9yZXM6DAiygKwCELWArAIwAFjDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBh6BAgjEBo",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Olay",
+            "url": "https://www.google.com/search?q=olay+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhQIARIET2xheToKCIPzPBD3s0AwAVjDkiFgAQ&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBl6BAgjEBs",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Bottle",
+            "url": "https://www.google.com/search?q=bottle+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAEqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMhYIARIGQm90dGxlOgoIxotpEMeLaTAAWMOSIWAB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBp6BAgjEBw",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Myntra",
+            "url": "https://www.google.com/search?q=myntra+best+niacinamide+serum+brands+in+india&hl=en&gl=IN&shoprs=GAIqJmJlc3QgbmlhY2luYW1pZGUgc2VydW0gYnJhbmRzIGluIGluZGlhMgoIAhIGTXludHJhWMOSIWAB&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQip4GKBt6BAgjEB0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask",
+        "popular_products"
+      ],
+      "se_results_count": 107,
+      "pages_count": 1,
+      "items_count": 12,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": false,
+          "markdown": "![10 Best Niacinamide Serum in India](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-aa9caf4344c7:4)\nThe best niacinamide serums in India depend on your skin type and whether you want a gentler **5%** formula or a stronger **10%** option. Top picks across Indian skincare include  [Highlight start] **[The Ordinary Niacinamide 10% + Zinc 1%](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916366089759,imageDocid:1607988836625112534,gpcid:6665921866928934805,headlineOfferDocid:1042282155339561827,catalogid:11612029621943036438,productDocid:3475184969177853079,rds:PC_892758143087622264%7CPROD_PC_892758143087622264&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAc)**, **[Minimalist 5% or 10% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462860463131110,imageDocid:4992865760479234229,gpcid:797171659296490909,headlineOfferDocid:8626214813766144927,catalogid:17880753636115551642,productDocid:16444140440846408237,rds:PC_12205091394848097333%7CPROD_PC_12205091394848097333&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAg)** , and **[The Derma Co 10% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917675635136,imageDocid:1683902643043507169,gpcid:2163100385163408235,headlineOfferDocid:16326837420699201541,catalogid:5964356724604677637,productDocid:1556051021907857732,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAk)** [Highlight end] , usually priced between **₹224 and ₹600**.[[1]](https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:3475184969177853079,catalogid:11612029621943036438,gpcid:6665921866928934805,mid:576462916366089759&ibp=oshop)[[3]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop)[[4]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:1556051021907857732,catalogid:5964356724604677637,gpcid:2163100385163408235,mid:576462917675635136&ibp=oshop)\n\n### Top Options in India\n\n- **Best Overall for Oil & Blemishes:** **[The Ordinary Niacinamide 10% + Zinc 1% (30 ml)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916366089759,imageDocid:1607988836625112534,gpcid:6665921866928934805,headlineOfferDocid:1042282155339561827,catalogid:11612029621943036438,productDocid:3475184969177853079,rds:PC_892758143087622264%7CPROD_PC_892758143087622264&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEBI)** — Around **₹540–₹600** on [Nykaa](https://www.nykaa.com/the-ordinary-niacinamide-10percent-zinc-1percent/p/15707745?ptype=product&skuId=5003164&srsltid=AYCX9vJys5STIDq6WRJIPmjyEXM1anRZlxjLI0oEfTIjZ-zYyWwwXBfvK8k) and [Tira](https://www.tirabeauty.com/product/the-ordinary-niacinamide-10-zinc-1-30-ml-7608432?srsltid=AYCX9vJ03J9iI_5vcMRgpfNQ9v13ePGUgCA-ed9FgqUxeXDiSIvLmcqfbdM) . Pairs 10% niacinamide with 1% zinc PCA to control shine and blemishes.[[1]](https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:3475184969177853079,catalogid:11612029621943036438,gpcid:6665921866928934805,mid:576462916366089759&ibp=oshop)\n- **Best Gentle Daily / Beginner Option:** **[Minimalist 5% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462860463131110,imageDocid:4992865760479234229,gpcid:797171659296490909,headlineOfferDocid:8626214813766144927,catalogid:17880753636115551642,productDocid:16444140440846408237,rds:PC_12205091394848097333%7CPROD_PC_12205091394848097333&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEBs)** — Around **₹224** (10 ml) on [Minimalist](https://beminimalist.co/products/niacinamide-5-face-serum-10ml?currency=INR&country=IN&variant=45099558338721&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=f4faea6d89b6&srsltid=AYCX9vITVb4b4Ebf806C9NWhuPwYAG8TwR8i01xgVs2Fo4crCweXaTW_NJM) or **₹540–₹569** (30 ml). Includes bifida ferment lysate, oat extract, and hyaluronic acid for dry, sensitive, or normal skin.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop)\n- **Best Budget High-Strength Option:** **[Minimalist 10% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462539830025140,imageDocid:17639328523416744696,gpcid:10498015940641548004,headlineOfferDocid:10465734773993180660,catalogid:14523880823984427695,productDocid:9379442057829334154,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggeEAI)** — Around **₹455–₹599** (30 ml) across retailers like [Minimalist](https://beminimalist.co/products/niacinamide-10-with-matmarine?currency=INR&country=IN&variant=46819999776929&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=f4faea6d89b6&srsltid=AYCX9vJL-IVF05tG0Hl7eoHqCxMVBlY8Km-ysqscL-kmZBCnIxDe1wU2rUc) and [Shoppers Stop](https://www.shoppersstop.com/10-Percent-Niacinamide-Face-Serum-with-Zinc-30-ml/p-A22MINI8100030_base_NoColour?srsltid=AYCX9vLtZh0ADYme_IL2vV28DmYHkFY0cVjqfjTyMs0XHufcdHzB_1BWTuA) . Targets excess oil, uneven texture, and acne marks.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:9379442057829334154,catalogid:14523880823984427695,gpcid:10498015940641548004,mid:576462539830025140&ibp=oshop)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:13619063261637826983,catalogid:15536437870439696016,gpcid:13172030970732938834&ibp=oshop)\n- **Best for Acne Marks & Sebum:** **[The Derma Co 10% Niacinamide Face Serum (30 ml)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917675635136,imageDocid:2994978831709017734,gpcid:2163100385163408235,headlineOfferDocid:12835925333292247806,catalogid:5964356724604677637,productDocid:1556051021907857732,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggeEAk)** — Around **₹449–₹515** on [The Derma Co](https://thedermaco.com/products/10-percent-niacinamide-serum?srsltid=AYCX9vIDPoZkDkOcwnKheAiZ6lbsYTCpFcM35a551rh1lQfp-qG5vGPV3po) and [JioMart](https://www.jiomart.com/p/groceries/the-derma-co-10-niacinamide-face-serum-30-ml/611187854?source=fbads&city=Davangere&pin=577001) . Formulated with zinc PCA to calm breakouts and fade post-acne marks.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:1556051021907857732,catalogid:5964356724604677637,gpcid:2163100385163408235,mid:576462917675635136&ibp=oshop)\n\n### Quick Buying Tips\n\n- **5% vs. 10%:** Dermatological guidance notes **5%** is often enough to even tone and support the barrier without irritation, while **10%** suits oily or blemish-prone skin that tolerates stronger actives well.[[1]](https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:9379442057829334154,catalogid:14523880823984427695,gpcid:10498015940641548004,mid:576462539830025140&ibp=oshop)\n- **Community takes:** On [Reddit's r/IndianSkincareAddicts](https://www.reddit.com/r/IndianSkincareAddicts/comments/16jjliz/which_is_the_best_niacinamide_serum/) , users share mixed opinions across brands and strengths—some prefer gentler or targeted formulas like Dr. Sheth's or Axis Y, while others warn that high-percentage or budget serums can occasionally irritate sensitive skin.[[1]](https://www.reddit.com/r/IndianSkincareAddicts/comments/16jjliz/which_is_the_best_niacinamide_serum/)\n\nTo help narrow this down, tell me:\n\n- Your **skin type** and main goal (oil control, acne marks, or barrier support)\n- Any **sensitive skin** or irritation issues with strong actives\n- Your **preferred budget**",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The best niacinamide serums in India depend on your skin type and whether you want a gentler 5% formula or a stronger 10% option. Top picks across Indian skincare include  [Highlight start] The Ordinary Niacinamide 10% + Zinc 1%, Minimalist 5% or 10% Niacinamide Face Serum, and The Derma Co 10% Niacinamide Face Serum [Highlight end] , usually priced between ₹224 and ₹600.",
+              "markdown": "![10 Best Niacinamide Serum in India](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-aa9caf4344c7:2)\nThe best niacinamide serums in India depend on your skin type and whether you want a gentler **5%** formula or a stronger **10%** option. Top picks across Indian skincare include  [Highlight start] **[The Ordinary Niacinamide 10% + Zinc 1%](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916366089759,imageDocid:1607988836625112534,gpcid:6665921866928934805,headlineOfferDocid:1042282155339561827,catalogid:11612029621943036438,productDocid:3475184969177853079,rds:PC_892758143087622264%7CPROD_PC_892758143087622264&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAc)**, **[Minimalist 5% or 10% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462860463131110,imageDocid:4992865760479234229,gpcid:797171659296490909,headlineOfferDocid:8626214813766144927,catalogid:17880753636115551642,productDocid:16444140440846408237,rds:PC_12205091394848097333%7CPROD_PC_12205091394848097333&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAg)** , and **[The Derma Co 10% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917675635136,imageDocid:1683902643043507169,gpcid:2163100385163408235,headlineOfferDocid:16326837420699201541,catalogid:5964356724604677637,productDocid:1556051021907857732,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAk)** [Highlight end] , usually priced between **₹224 and ₹600**.[[1]](https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:3475184969177853079,catalogid:11612029621943036438,gpcid:6665921866928934805,mid:576462916366089759&ibp=oshop)[[3]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop)[[4]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:1556051021907857732,catalogid:5964356724604677637,gpcid:2163100385163408235,mid:576462917675635136&ibp=oshop)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "The Ordinary Niacinamide 10% + Zinc 1%Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916366089759,imageDocid:1607988836625112534,gpcid:6665921866928934805,headlineOfferDocid:1042282155339561827,catalogid:11612029621943036438,productDocid:3475184969177853079,rds:PC_892758143087622264%7CPROD_PC_892758143087622264&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAc",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Minimalist 5% or 10% Niacinamide Face SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462860463131110,imageDocid:4992865760479234229,gpcid:797171659296490909,headlineOfferDocid:8626214813766144927,catalogid:17880753636115551642,productDocid:16444140440846408237,rds:PC_12205091394848097333%7CPROD_PC_12205091394848097333&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAg",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "The Derma Co 10% Niacinamide Face SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917675635136,imageDocid:1683902643043507169,gpcid:2163100385163408235,headlineOfferDocid:16326837420699201541,catalogid:5964356724604677637,productDocid:1556051021907857732,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEAk",
+                  "domain": "www.google.com"
+                }
+              ],
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "10 Best Niacinamide Serum in India",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-aa9caf4344c7:3"
+                }
+              ],
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Pilgrim India",
+                  "domain": "discoverpilgrim.com",
+                  "url": "https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength",
+                  "title": "Best Niacinamide Serum in India: 5% vs 10% Explained",
+                  "text": "# Best Niacinamide Serum in India: 5% vs 10% Explained * Redensyl & Anagain Hair Growth Serum 10% Vitamin C Face Serum 10% Niacina..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:3475184969177853079,catalogid:11612029621943036438,gpcid:6665921866928934805,mid:576462916366089759&ibp=oshop",
+                  "title": "The Ordinary Niacinamide 10% + Zinc 1%",
+                  "text": "Specially curated to promote a plump and smooth finish, The Ordinary's Smooth Skin Bundle combines powerhouse actives to visibly r..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop",
+                  "title": "Minimalist 5% Niacinamide Face Serum",
+                  "text": "Minimalist 5% Niacinamide Face Serum is a gentle daily niacinamide serum that clears, heals and soothes stressed skin while keepin..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:1556051021907857732,catalogid:5964356724604677637,gpcid:2163100385163408235,mid:576462917675635136&ibp=oshop",
+                  "title": "The Derma Co 10% Niacinamide Face Serum",
+                  "text": "The Derma Co 10% Niacinamide Serum is the ultimate solution for reducing acne marks and controlling sebum production. Niacinamide ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Options in India",
+              "text": "Best Overall for Oil & Blemishes: The Ordinary Niacinamide 10% + Zinc 1% (30 ml) — Around ₹540–₹600 on Nykaa and Tira. Pairs 10% niacinamide with 1% zinc PCA to control shine and blemishes. The Ordinary Niacinamide 10% + Zinc 1% (30 ml) Nykaa Tira Best Gentle Daily / Beginner Option: Minimalist 5% Niacinamide Face Serum — Around ₹224 (10 ml) on Minimalist or ₹540–₹569 (30 ml). Includes bifida ferment lysate, oat extract, and hyaluronic acid for dry, sensitive, or normal skin. Minimalist 5% Niacinamide Face Serum Minimalist Best Budget High-Strength Option: Minimalist 10% Niacinamide Face Serum — Around ₹455–₹599 (30 ml) across retailers like Minimalist and Shoppers Stop. Targets excess oil, uneven texture, and acne marks. Minimalist 10% Niacinamide Face Serum Minimalist Shoppers Stop Best for Acne Marks & Sebum: The Derma Co 10% Niacinamide Face Serum (30 ml) — Around ₹449–₹515 on The Derma Co and JioMart. Formulated with zinc PCA to calm breakouts and fade post-acne marks. The Derma Co 10% Niacinamide Face Serum (30 ml) The Derma Co JioMart",
+              "markdown": "- **Best Overall for Oil & Blemishes:** **[The Ordinary Niacinamide 10% + Zinc 1% (30 ml)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916366089759,imageDocid:1607988836625112534,gpcid:6665921866928934805,headlineOfferDocid:1042282155339561827,catalogid:11612029621943036438,productDocid:3475184969177853079,rds:PC_892758143087622264%7CPROD_PC_892758143087622264&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEBI)** — Around **₹540–₹600** on [Nykaa](https://www.nykaa.com/the-ordinary-niacinamide-10percent-zinc-1percent/p/15707745?ptype=product&skuId=5003164&srsltid=AYCX9vJys5STIDq6WRJIPmjyEXM1anRZlxjLI0oEfTIjZ-zYyWwwXBfvK8k) and [Tira](https://www.tirabeauty.com/product/the-ordinary-niacinamide-10-zinc-1-30-ml-7608432?srsltid=AYCX9vJ03J9iI_5vcMRgpfNQ9v13ePGUgCA-ed9FgqUxeXDiSIvLmcqfbdM) . Pairs 10% niacinamide with 1% zinc PCA to control shine and blemishes.[[1]](https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:3475184969177853079,catalogid:11612029621943036438,gpcid:6665921866928934805,mid:576462916366089759&ibp=oshop)\n- **Best Gentle Daily / Beginner Option:** **[Minimalist 5% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462860463131110,imageDocid:4992865760479234229,gpcid:797171659296490909,headlineOfferDocid:8626214813766144927,catalogid:17880753636115551642,productDocid:16444140440846408237,rds:PC_12205091394848097333%7CPROD_PC_12205091394848097333&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEBs)** — Around **₹224** (10 ml) on [Minimalist](https://beminimalist.co/products/niacinamide-5-face-serum-10ml?currency=INR&country=IN&variant=45099558338721&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=f4faea6d89b6&srsltid=AYCX9vITVb4b4Ebf806C9NWhuPwYAG8TwR8i01xgVs2Fo4crCweXaTW_NJM) or **₹540–₹569** (30 ml). Includes bifida ferment lysate, oat extract, and hyaluronic acid for dry, sensitive, or normal skin.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop)\n- **Best Budget High-Strength Option:** **[Minimalist 10% Niacinamide Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462539830025140,imageDocid:17639328523416744696,gpcid:10498015940641548004,headlineOfferDocid:10465734773993180660,catalogid:14523880823984427695,productDocid:9379442057829334154,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggeEAI)** — Around **₹455–₹599** (30 ml) across retailers like [Minimalist](https://beminimalist.co/products/niacinamide-10-with-matmarine?currency=INR&country=IN&variant=46819999776929&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=f4faea6d89b6&srsltid=AYCX9vJL-IVF05tG0Hl7eoHqCxMVBlY8Km-ysqscL-kmZBCnIxDe1wU2rUc) and [Shoppers Stop](https://www.shoppersstop.com/10-Percent-Niacinamide-Face-Serum-with-Zinc-30-ml/p-A22MINI8100030_base_NoColour?srsltid=AYCX9vLtZh0ADYme_IL2vV28DmYHkFY0cVjqfjTyMs0XHufcdHzB_1BWTuA) . Targets excess oil, uneven texture, and acne marks.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:9379442057829334154,catalogid:14523880823984427695,gpcid:10498015940641548004,mid:576462539830025140&ibp=oshop)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:13619063261637826983,catalogid:15536437870439696016,gpcid:13172030970732938834&ibp=oshop)\n- **Best for Acne Marks & Sebum:** **[The Derma Co 10% Niacinamide Face Serum (30 ml)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917675635136,imageDocid:2994978831709017734,gpcid:2163100385163408235,headlineOfferDocid:12835925333292247806,catalogid:5964356724604677637,productDocid:1556051021907857732,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggeEAk)** — Around **₹449–₹515** on [The Derma Co](https://thedermaco.com/products/10-percent-niacinamide-serum?srsltid=AYCX9vIDPoZkDkOcwnKheAiZ6lbsYTCpFcM35a551rh1lQfp-qG5vGPV3po) and [JioMart](https://www.jiomart.com/p/groceries/the-derma-co-10-niacinamide-face-serum-30-ml/611187854?source=fbads&city=Davangere&pin=577001) . Formulated with zinc PCA to calm breakouts and fade post-acne marks.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:1556051021907857732,catalogid:5964356724604677637,gpcid:2163100385163408235,mid:576462917675635136&ibp=oshop)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "The Ordinary Niacinamide 10% + Zinc 1% (30 ml)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916366089759,imageDocid:1607988836625112534,gpcid:6665921866928934805,headlineOfferDocid:1042282155339561827,catalogid:11612029621943036438,productDocid:3475184969177853079,rds:PC_892758143087622264%7CPROD_PC_892758143087622264&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEBI",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Nykaa",
+                  "description": null,
+                  "url": "https://www.nykaa.com/the-ordinary-niacinamide-10percent-zinc-1percent/p/15707745?ptype=product&skuId=5003164&srsltid=AYCX9vJys5STIDq6WRJIPmjyEXM1anRZlxjLI0oEfTIjZ-zYyWwwXBfvK8k",
+                  "domain": "www.nykaa.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Tira",
+                  "description": null,
+                  "url": "https://www.tirabeauty.com/product/the-ordinary-niacinamide-10-zinc-1-30-ml-7608432?srsltid=AYCX9vJ03J9iI_5vcMRgpfNQ9v13ePGUgCA-ed9FgqUxeXDiSIvLmcqfbdM",
+                  "domain": "www.tirabeauty.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Minimalist 5% Niacinamide Face SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462860463131110,imageDocid:4992865760479234229,gpcid:797171659296490909,headlineOfferDocid:8626214813766144927,catalogid:17880753636115551642,productDocid:16444140440846408237,rds:PC_12205091394848097333%7CPROD_PC_12205091394848097333&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggDEBs",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Minimalist",
+                  "description": null,
+                  "url": "https://beminimalist.co/products/niacinamide-5-face-serum-10ml?currency=INR&country=IN&variant=45099558338721&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=f4faea6d89b6&srsltid=AYCX9vITVb4b4Ebf806C9NWhuPwYAG8TwR8i01xgVs2Fo4crCweXaTW_NJM",
+                  "domain": "beminimalist.co"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Minimalist 10% Niacinamide Face SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462539830025140,imageDocid:17639328523416744696,gpcid:10498015940641548004,headlineOfferDocid:10465734773993180660,catalogid:14523880823984427695,productDocid:9379442057829334154,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggeEAI",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Minimalist",
+                  "description": null,
+                  "url": "https://beminimalist.co/products/niacinamide-10-with-matmarine?currency=INR&country=IN&variant=46819999776929&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=f4faea6d89b6&srsltid=AYCX9vJL-IVF05tG0Hl7eoHqCxMVBlY8Km-ysqscL-kmZBCnIxDe1wU2rUc",
+                  "domain": "beminimalist.co"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Shoppers Stop",
+                  "description": null,
+                  "url": "https://www.shoppersstop.com/10-Percent-Niacinamide-Face-Serum-with-Zinc-30-ml/p-A22MINI8100030_base_NoColour?srsltid=AYCX9vLtZh0ADYme_IL2vV28DmYHkFY0cVjqfjTyMs0XHufcdHzB_1BWTuA",
+                  "domain": "www.shoppersstop.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "The Derma Co 10% Niacinamide Face Serum (30 ml)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917675635136,imageDocid:2994978831709017734,gpcid:2163100385163408235,headlineOfferDocid:12835925333292247806,catalogid:5964356724604677637,productDocid:1556051021907857732,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235&q=product&sa=X&ved=2ahUKEwiR--D8qLqYAxXskyYFHfsBIKcQxa4PegYIAggeEAk",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "The Derma Co",
+                  "description": null,
+                  "url": "https://thedermaco.com/products/10-percent-niacinamide-serum?srsltid=AYCX9vIDPoZkDkOcwnKheAiZ6lbsYTCpFcM35a551rh1lQfp-qG5vGPV3po",
+                  "domain": "thedermaco.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "JioMart",
+                  "description": null,
+                  "url": "https://www.jiomart.com/p/groceries/the-derma-co-10-niacinamide-face-serum-30-ml/611187854?source=fbads&city=Davangere&pin=577001",
+                  "domain": "www.jiomart.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Pilgrim India",
+                  "domain": "discoverpilgrim.com",
+                  "url": "https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength",
+                  "title": "Best Niacinamide Serum in India: 5% vs 10% Explained",
+                  "text": "# Best Niacinamide Serum in India: 5% vs 10% Explained * Redensyl & Anagain Hair Growth Serum 10% Vitamin C Face Serum 10% Niacinamide Face Serum Non-Drying Anti-D..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:3475184969177853079,catalogid:11612029621943036438,gpcid:6665921866928934805,mid:576462916366089759&ibp=oshop",
+                  "title": "The Ordinary Niacinamide 10% + Zinc 1%",
+                  "text": "Specially curated to promote a plump and smooth finish, The Ordinary's Smooth Skin Bundle combines powerhouse actives to visibly r..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop",
+                  "title": "Minimalist 5% Niacinamide Face Serum",
+                  "text": "Minimalist 5% Niacinamide Face Serum is a gentle daily niacinamide serum that clears, heals and soothes stressed skin while keepin..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:9379442057829334154,catalogid:14523880823984427695,gpcid:10498015940641548004,mid:576462539830025140&ibp=oshop",
+                  "title": "Minimalist 10% Niacinamide Face Serum",
+                  "text": "High grade pure Vitamin B3 (Niacinamide) added in this serum is clinically proven to reduce acne marks \\& dark spots in 2 weeks, r..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:13619063261637826983,catalogid:15536437870439696016,gpcid:13172030970732938834&ibp=oshop",
+                  "title": "Minimalist 10% Niacinamide Face Serum",
+                  "text": "The Minimalist Niacinamide 10% Face Serum is a dermacosmetic treatment designed for both day and night use, specifically formulate..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:1556051021907857732,catalogid:5964356724604677637,gpcid:2163100385163408235,mid:576462917675635136&ibp=oshop",
+                  "title": "The Derma Co 10% Niacinamide Face Serum",
+                  "text": "The Derma Co 10% Niacinamide Serum is the ultimate solution for reducing acne marks and controlling sebum production. Niacinamide ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Buying Tips",
+              "text": "5% vs. 10%: Dermatological guidance notes 5% is often enough to even tone and support the barrier without irritation, while 10% suits oily or blemish-prone skin that tolerates stronger actives well. Community takes: On Reddit's r/IndianSkincareAddicts, users share mixed opinions across brands and strengths—some prefer gentler or targeted formulas like Dr. Sheth's or Axis Y, while others warn that high-percentage or budget serums can occasionally irritate sensitive skin.",
+              "markdown": "- **5% vs. 10%:** Dermatological guidance notes **5%** is often enough to even tone and support the barrier without irritation, while **10%** suits oily or blemish-prone skin that tolerates stronger actives well.[[1]](https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength)[[2]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:9379442057829334154,catalogid:14523880823984427695,gpcid:10498015940641548004,mid:576462539830025140&ibp=oshop)\n- **Community takes:** On [Reddit's r/IndianSkincareAddicts](https://www.reddit.com/r/IndianSkincareAddicts/comments/16jjliz/which_is_the_best_niacinamide_serum/) , users share mixed opinions across brands and strengths—some prefer gentler or targeted formulas like Dr. Sheth's or Axis Y, while others warn that high-percentage or budget serums can occasionally irritate sensitive skin.[[1]](https://www.reddit.com/r/IndianSkincareAddicts/comments/16jjliz/which_is_the_best_niacinamide_serum/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Reddit's r/IndianSkincareAddicts",
+                  "description": null,
+                  "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/16jjliz/which_is_the_best_niacinamide_serum/",
+                  "domain": "www.reddit.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Pilgrim India",
+                  "domain": "discoverpilgrim.com",
+                  "url": "https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength",
+                  "title": "Best Niacinamide Serum in India: 5% vs 10% Explained",
+                  "text": "# Best Niacinamide Serum in India: 5% vs 10% Explained * Redensyl & Anagain Hair Growth Serum 10% Vitamin C Face Serum 10% Niacinamide Face Serum Non-Drying Anti-D..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:9379442057829334154,catalogid:14523880823984427695,gpcid:10498015940641548004,mid:576462539830025140&ibp=oshop",
+                  "title": "Minimalist 10% Niacinamide Face Serum",
+                  "text": "High grade pure Vitamin B3 (Niacinamide) added in this serum is clinically proven to reduce acne marks \\& dark spots in 2 weeks, r..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Reddit",
+                  "domain": "www.reddit.com",
+                  "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/16jjliz/which_is_the_best_niacinamide_serum/",
+                  "title": "Which is the best Niacinamide Serum? : r/IndianSkincareAddicts",
+                  "text": "Alternative Niacinamide Serums: Several other niacinamide serums are recommended by users, including Inkey List, Sugandha (noted f..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow this down, tell me:Your skin type and main goal (oil control, acne marks, or barrier support)\nAny sensitive skin or irritation issues with strong actives\nYour preferred budget",
+              "markdown": "To help narrow this down, tell me:\n\n- Your **skin type** and main goal (oil control, acne marks, or barrier support)\n- Any **sensitive skin** or irritation issues with strong actives\n- Your **preferred budget**",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Reddit",
+              "domain": "www.reddit.com",
+              "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/16jjliz/which_is_the_best_niacinamide_serum/",
+              "title": "Which is the best Niacinamide Serum? : r/IndianSkincareAddicts",
+              "text": "Alternative Niacinamide Serums: Several other niacinamide serums are recommended by users, including Inkey List, Sugandha (noted for dry, sensitive skin), Tree of ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Pilgrim India",
+              "domain": "discoverpilgrim.com",
+              "url": "https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-niacinamide-serum-in-india-2026-right-strength",
+              "title": "Best Niacinamide Serum in India: 5% vs 10% Explained",
+              "text": "# Best Niacinamide Serum in India: 5% vs 10% Explained * Redensyl & Anagain Hair Growth Serum 10% Vitamin C Face Serum 10% Niacinamide Face Serum Non-Drying Anti-D..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:16444140440846408237,catalogid:17880753636115551642,gpcid:797171659296490909,mid:576462860463131110&ibp=oshop",
+              "title": "Minimalist 5% Niacinamide Face Serum",
+              "text": "Minimalist 5% Niacinamide Face Serum is a gentle daily niacinamide serum that clears, heals and soothes stressed skin while keeping pores and oil in check. Powered by 5% niacinamide, bifida ferment lysate, oat extract and hydrating hyaluronic acid, it reduces excess sebum, shrinks the look of large pores and fades blemishes and post-acne marks for a more even skin tone. This lightweight formula strengthens the skin barrier, calms redness and improves resilience, making it ideal for oily, sensitive, dry, normal and acne-prone skin for clear, balanced and healthy-looking glow."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:3475184969177853079,catalogid:11612029621943036438,gpcid:6665921866928934805,mid:576462916366089759&ibp=oshop",
+              "title": "The Ordinary Niacinamide 10% + Zinc 1%",
+              "text": "Specially curated to promote a plump and smooth finish, The Ordinary's Smooth Skin Bundle combines powerhouse actives to visibly r..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:1556051021907857732,catalogid:5964356724604677637,gpcid:2163100385163408235,mid:576462917675635136&ibp=oshop",
+              "title": "The Derma Co 10% Niacinamide Face Serum",
+              "text": "The Derma Co 10% Niacinamide Serum is the ultimate solution for reducing acne marks and controlling sebum production. Niacinamide ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:9379442057829334154,catalogid:14523880823984427695,gpcid:10498015940641548004,mid:576462539830025140&ibp=oshop",
+              "title": "Minimalist 10% Niacinamide Face Serum",
+              "text": "High grade pure Vitamin B3 (Niacinamide) added in this serum is clinically proven to reduce acne marks \\& dark spots in 2 weeks, r..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:13619063261637826983,catalogid:15536437870439696016,gpcid:13172030970732938834&ibp=oshop",
+              "title": "Minimalist 10% Niacinamide Face Serum",
+              "text": "The Minimalist Niacinamide 10% Face Serum is a dermacosmetic treatment designed for both day and night use, specifically formulate..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.shopsy.in",
+          "title": "https://www.shopsy.in/sellers?pid=KMTH6BGRSYQZQGYF",
+          "url": "https://www.shopsy.in/sellers?pid=KMTH6BGRSYQZQGYF",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.shopsy.in › sellers",
+          "website_name": "Shopsy",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4,
+            "votes_count": 4923,
+            "rating_max": 5
+          },
+          "price": {
+            "current": 239,
+            "regular": null,
+            "max_value": null,
+            "currency": "INR",
+            "is_price_range": false,
+            "displayed_price": "₹239.00"
+          },
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Which one is the best niacinamide?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Who are the manufacturers of niacinamide in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the best face brightening serum in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which niacinamide gel cream is the best?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "www.facebook.com",
+          "title": "5 Niacinamide Serum India Minimalist - Best Picks & Reviews",
+          "url": "https://www.facebook.com/fb-answers/5-niacinamide-serum-india-minimalist/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.facebook.com › fb-answers › 5-niacinamid...",
+          "website_name": "Facebook",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "5% niacinamide serums from Minimalist, Deconstruct, and Pilgrim are recommended under ₹500 for daily use.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Minimalist, Deconstruct, and Pilgrim"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "www.reddit.com",
+          "title": "Best niacinamide serum ? : r/IndianSkincareAddicts",
+          "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/10wkuv8/best_niacinamide_serum/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.reddit.com › comments › best_niacinamide...",
+          "website_name": "Reddit",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "8 Feb 2023 — Heard many good reviews about plum 10 % niacinamide serum..hows it ? Need suggestions of niacinamide serum for oily acne prone skin",
+          "pre_snippet": "02/08/2023 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "16 answers",
+              "description": null,
+              "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/10wkuv8/best_niacinamide_serum/j7pzqmw/",
+              "domain": "www.reddit.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-02-08 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "blog.ajio.com",
+          "title": "Best Niacinamide Serums in India 2026: Top Picks & Benefits",
+          "url": "https://blog.ajio.com/2026/09/05/best-niacinamide-serums-in-india-2026-top-picks-benefits/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://blog.ajio.com › 2026/09/05 › best-niacinamide-s...",
+          "website_name": "Ajio",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "5 Sept 2026 — Minimalist's 10 percent niacinamide serum is the most talked-about option in the Indian. Dot and Key's niacinamide range is another consistent ...",
+          "pre_snippet": "09/05/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Minimalist's 10 percent niacinamide serum"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-09-05 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.facebook.com",
+          "title": "Top 10 Niacinamide Serums Reviewed by Indian Users",
+          "url": "https://www.facebook.com/fb-answers/top-10-niacinamide-serums-reviewed-by-indian-users/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.facebook.com › fb-answers › top-10-niaci...",
+          "website_name": "Facebook",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Indian users frequently recommend 10% niacinamide serums from brands like Pilgrim, The Derma Co, Minimalist, and The Ordinary for dark spots, oil control, and ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Pilgrim, The Derma Co, Minimalist, and The Ordinary"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.inzoraskin.com",
+          "title": "best niacinamide serum in india",
+          "url": "https://www.inzoraskin.com/blogs/news/best-niacinamide-serum-in-india?srsltid=AY6E963JIEhAEuoy7lDPAtYNyKOKY-2NUrNroRT1IO55X5c5T0lTqXCJ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.inzoraskin.com › blogs › news › best-niacin...",
+          "website_name": "Inzora Skin",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "popular_products",
+          "rank_group": 1,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]",
+          "title": "Popular products",
+          "items": [
+            {
+              "type": "popular_products_element",
+              "title": "The Derma Co 10% Niacinamide Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:2163100385163408235,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235,headlineOfferDocid:10179759354432673930,catalogid:17295084059436563286,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra & more\nFree delivery by Wed",
+              "more_sellers": true,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTz9wdYUwGj_8Sy8aMRd-nr4VbGOMfeqaOwgee3ONz3q2WHW9N3x7DYN0P3hgqnpyZ4hzFmkXFCFzSq42bw5Ght-SVVz6z081K8MsUv4WlRGgWG8PDFG5mU",
+              "price": {
+                "current": 149,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹149"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 771,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "17295084059436563286",
+                "data_docid": "4457127586108585292",
+                "gid": "2163100385163408235"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Anua Niacinamide 10% + TXA 4% Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:13851358986229435936,rds:PC_13851358986229435936%7CPROD_PC_13851358986229435936,headlineOfferDocid:12190478513661290801,catalogid:15103609615920273803,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Nykaa Now & more\nFree next-day delivery",
+              "more_sellers": true,
+              "seller": "Nykaa Now",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTXfbTYtS4CuJYtUFSG_xZFsS1z94ILQB1ZlPAHXO5QRR89F9tisKljy2aG8XQmsq2vhPX8iehfZ-GtFHqbuS4rBGMGrFCQz50LgFuMbG8BzFE6kq-SFMJBOQ",
+              "price": {
+                "current": 1600,
+                "regular": 2000,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹1,600 ₹2,000"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.5,
+                "votes_count": 8900,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15103609615920273803",
+                "data_docid": "15378067157930525852",
+                "gid": "13851358986229435936"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Deconstruct Brightening Serum with 10% Niacinamide & Alpha Arbutin",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:7630121161927136241,rds:PC_7630121161927136241%7CPROD_PC_7630121161927136241,headlineOfferDocid:5234585937145372272,catalogid:15331753445815554502,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in & more\nFree delivery",
+              "more_sellers": true,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR2S2_2PlGlLfliiiyqjtv6T9diAi3laGZL9LyBBXePbpfcesO66a-mRldV4jpDiQzadWYGETI8XybUq1zji5KbNfaUhkKj9wsoNkQyt4WddSGdjy5m4_sEC9Y",
+              "price": {
+                "current": 524,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹524"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 699,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15331753445815554502",
+                "data_docid": "4498002471203081899",
+                "gid": "7630121161927136241"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma co. Set of 2 10% Niacinamide Face Serum with Zinc - 10 ml each (Pack) by Myntra",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=headlineOfferDocid:8929445045624036324,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra\nFree delivery by Wed",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT1OQSS-SjfterQJVSzVSpqmCD7oW0UOJ0EaG0RKE4Y-hBJ9IunTbwCXDOgHFWfgNJEnictg9aavphYiz5jVwPB1HC5kaXp8KEZ177YqoDF3mGtF6oaqgLM",
+              "price": {
+                "current": 323,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹323"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 1200,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": null,
+                "data_docid": "8929445045624036324",
+                "gid": null
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Minimalist 10% Niacinamide Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:10498015940641548004,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004,headlineOfferDocid:10465734773993180660,catalogid:14523880823984427695,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Minimalist & more\nFree delivery",
+              "more_sellers": true,
+              "seller": "Minimalist",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTj-U-5Tc6wmr4YE_ml2xSbUBmaACP378zQU7-nkBoBHBO09gsmZyP6UOxV93wlBDe5BaJvHqvBvsfn8ChTuYsD6HamTi3DluceQL_bWqfjQnaLo0wnM1nUjA",
+              "price": {
+                "current": 237,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹237"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 4600,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "14523880823984427695",
+                "data_docid": "9379442057829334154",
+                "gid": "10498015940641548004"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Minimalist 5% Niacinamide Face Serum",
+              "url": null,
+              "domain": null,
+              "description": "Nykaa Now & more\nFree next-day delivery",
+              "more_sellers": true,
+              "seller": "Nykaa Now",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR723ZWMEHwFk1F_fjGTvgDlYqjCSTqvVpHxtG2hEJoPNu2vz8_4cf_WpnxDD3MGgBA3-5RmXgsJZScOMeqKu3buDtuDBZQKklsDue-R9wWvJYSCri4tXirUA",
+              "price": {
+                "current": 539,
+                "regular": 599,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹539 ₹599"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 2200,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "13097544588111267082",
+                "data_docid": "6309526726226409595",
+                "gid": "797171659296490909"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Pilgrim 10% Niacinamide Face Serum For Acne Marks",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:8968113597457014733,rds:PC_8968113597457014733%7CPROD_PC_8968113597457014733,headlineOfferDocid:2066015431850339108,catalogid:3301400763203486049,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in & more",
+              "more_sellers": true,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQcV3aH_Sgcp59uVkvRiGBnjpSyy8FhxjvqiWqT5Ma6u7DiK6oBfxFtE4DSJzfQ_XPi4oKKaMpCMAUFJvJXUOsD_wMZ8mpVJ8nTwyXBOUDvVfkoyhpv-mDP",
+              "price": {
+                "current": 498,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹498"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.5,
+                "votes_count": 201,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "3301400763203486049",
+                "data_docid": "3743213844568393237",
+                "gid": "8968113597457014733"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Pilgrim 10% Niacinamide Serum For Acne Marks & Bright Skin Pack Of 2",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:3419462597467357300,rds:PC_3419462597467357300%7CPROD_PC_3419462597467357300,headlineOfferDocid:13841010544854940440,catalogid:11383680859621831641,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in & more",
+              "more_sellers": true,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQNG-hgoNakojqYOJX59XyjZuIIpWBQESKEysM_hZcQp9aBAX0PwZ8xphk9Tjs8DEzdS9v330muLBOx-O_ZYw1t7c5t9KGKg4zYRxARvN5iNoLYsP8HIJwZWlo",
+              "price": {
+                "current": 423,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹423"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4,
+                "votes_count": 5,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "11383680859621831641",
+                "data_docid": "10722794882870258173",
+                "gid": "3419462597467357300"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Deconstruct 5% Niacinamide Alpha Arbutin Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:3472923360067811999,rds:PC_3472923360067811999%7CPROD_PC_3472923360067811999,headlineOfferDocid:6182684661339139297,catalogid:10215134088167636305,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra & more\nFree delivery by Wed",
+              "more_sellers": true,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRxBGKUpxHR49P26SbDRE3xeisy9R9MXWP_o4CqXPJTLgi1NrdS7_vvNmxfcmJJ-jsgdypv2IuVCkBY0wmsFB7Lzx2orKPsnkfhdJx9OMK3BDegK07x6vV-",
+              "price": {
+                "current": 404,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹404"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 1400,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "10215134088167636305",
+                "data_docid": "9841303993734536998",
+                "gid": "3472923360067811999"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Shop Best Niacinamide Serum in India for Smoother",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:8767010513754740058,rds:PC_8767010513754740058%7CPROD_PC_8767010513754740058,headlineOfferDocid:14888112672394969081,catalogid:4247274827778633207,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Glamzy - The World Of Beauty & more\nFree next-day delivery",
+              "more_sellers": true,
+              "seller": "Glamzy - The World Of Beauty",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ6YOiJWWFJFqb4sQGJFbcxAjq_mUqsfMK9a2jdJ5Yt40m72xwUP_tBG5bKYCXs2o1_8v_EaBvYvIhfCd594kL4X8U033ZAXL6WIODo_GQ",
+              "price": {
+                "current": 254,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹254"
+              },
+              "rating": null,
+              "product_identifiers": {
+                "product_id": "4247274827778633207",
+                "data_docid": "8693839694129512650",
+                "gid": "8767010513754740058"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Minimalist 10% Niacinamide Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:10498015940641548004,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004,headlineOfferDocid:10465734773993180660,catalogid:14523880823984427695,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Minimalist & more\nFree delivery",
+              "more_sellers": true,
+              "seller": "Minimalist",
+              "group_title": "Under ₹400",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTj-U-5Tc6wmr4YE_ml2xSbUBmaACP378zQU7-nkBoBHBO09gsmZyP6UOxV93wlBDe5BaJvHqvBvsfn8ChTuYsD6HamTi3DluceQL_bWqfjQnaLo0wnM1nUjA",
+              "price": {
+                "current": 237,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹237"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 4600,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "14523880823984427695",
+                "data_docid": "9379442057829334154",
+                "gid": "10498015940641548004"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma Co 10% Niacinamide Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:2163100385163408235,rds:PC_2163100385163408235%7CPROD_PC_2163100385163408235,headlineOfferDocid:10179759354432673930,catalogid:17295084059436563286,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra & more\nFree delivery by Wed",
+              "more_sellers": true,
+              "seller": "Myntra",
+              "group_title": "Under ₹400",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTz9wdYUwGj_8Sy8aMRd-nr4VbGOMfeqaOwgee3ONz3q2WHW9N3x7DYN0P3hgqnpyZ4hzFmkXFCFzSq42bw5Ght-SVVz6z081K8MsUv4WlRGgWG8PDFG5mU",
+              "price": {
+                "current": 149,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹149"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 771,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "17295084059436563286",
+                "data_docid": "4457127586108585292",
+                "gid": "2163100385163408235"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma co. Set of 2 10% Niacinamide Face Serum with Zinc - 10 ml each (Pack) by Myntra",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=headlineOfferDocid:8929445045624036324,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra\nFree delivery by Wed",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": "Under ₹400",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT1OQSS-SjfterQJVSzVSpqmCD7oW0UOJ0EaG0RKE4Y-hBJ9IunTbwCXDOgHFWfgNJEnictg9aavphYiz5jVwPB1HC5kaXp8KEZ177YqoDF3mGtF6oaqgLM",
+              "price": {
+                "current": 323,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹323"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 1200,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": null,
+                "data_docid": "8929445045624036324",
+                "gid": null
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Shop Best Niacinamide Serum in India for Smoother",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:8767010513754740058,rds:PC_8767010513754740058%7CPROD_PC_8767010513754740058,headlineOfferDocid:14888112672394969081,catalogid:4247274827778633207,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Glamzy - The World Of Beauty & more\nFree next-day delivery",
+              "more_sellers": true,
+              "seller": "Glamzy - The World Of Beauty",
+              "group_title": "Under ₹400",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ6YOiJWWFJFqb4sQGJFbcxAjq_mUqsfMK9a2jdJ5Yt40m72xwUP_tBG5bKYCXs2o1_8v_EaBvYvIhfCd594kL4X8U033ZAXL6WIODo_GQ",
+              "price": {
+                "current": 254,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹254"
+              },
+              "rating": null,
+              "product_identifiers": {
+                "product_id": "4247274827778633207",
+                "data_docid": "8693839694129512650",
+                "gid": "8767010513754740058"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Dot & Key Cica + 10% Niacinamide Spot Reduction Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:3291891713823658751,rds:PC_3291891713823658751%7CPROD_PC_3291891713823658751,headlineOfferDocid:17614031972155220015,catalogid:14953774087908348901,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in & more",
+              "more_sellers": true,
+              "seller": "Amazon.in",
+              "group_title": "Under ₹400",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRD0pjJilG2c6oWg0-WjfsXZAFYeOBEcZbk4kF9CLnBoKWaLsDSj0w0aFp4Fa-C8kOcGYk5s-8HHxtp4DT00c0Ish97wm7COndTDeSh_9sZpebnXYZJ3nCk",
+              "price": {
+                "current": 382,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹382"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 1100,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "14953774087908348901",
+                "data_docid": "6120387004861028027",
+                "gid": "3291891713823658751"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Deconstruct Brightening Serum with 10% Niacinamide & Alpha Arbutin",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:7630121161927136241,rds:PC_7630121161927136241%7CPROD_PC_7630121161927136241,headlineOfferDocid:5234585937145372272,catalogid:15331753445815554502,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in & more\nFree delivery",
+              "more_sellers": true,
+              "seller": "Amazon.in",
+              "group_title": "₹400–₹700",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR2S2_2PlGlLfliiiyqjtv6T9diAi3laGZL9LyBBXePbpfcesO66a-mRldV4jpDiQzadWYGETI8XybUq1zji5KbNfaUhkKj9wsoNkQyt4WddSGdjy5m4_sEC9Y",
+              "price": {
+                "current": 524,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹524"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 699,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15331753445815554502",
+                "data_docid": "4498002471203081899",
+                "gid": "7630121161927136241"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Minimalist 5% Niacinamide Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:797171659296490909,rds:PC_797171659296490909%7CPROD_PC_797171659296490909,headlineOfferDocid:2902656711293118713,catalogid:13097544588111267082,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Nykaa Now & more\nFree next-day delivery",
+              "more_sellers": true,
+              "seller": "Nykaa Now",
+              "group_title": "₹400–₹700",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR723ZWMEHwFk1F_fjGTvgDlYqjCSTqvVpHxtG2hEJoPNu2vz8_4cf_WpnxDD3MGgBA3-5RmXgsJZScOMeqKu3buDtuDBZQKklsDue-R9wWvJYSCri4tXirUA",
+              "price": {
+                "current": 539,
+                "regular": 599,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹539 ₹599"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 2200,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "13097544588111267082",
+                "data_docid": "6309526726226409595",
+                "gid": "797171659296490909"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Deconstruct 5% Niacinamide Alpha Arbutin Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:3472923360067811999,rds:PC_3472923360067811999%7CPROD_PC_3472923360067811999,headlineOfferDocid:6182684661339139297,catalogid:10215134088167636305,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra & more\nFree delivery by Wed",
+              "more_sellers": true,
+              "seller": "Myntra",
+              "group_title": "₹400–₹700",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRxBGKUpxHR49P26SbDRE3xeisy9R9MXWP_o4CqXPJTLgi1NrdS7_vvNmxfcmJJ-jsgdypv2IuVCkBY0wmsFB7Lzx2orKPsnkfhdJx9OMK3BDegK07x6vV-",
+              "price": {
+                "current": 404,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹404"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 1400,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "10215134088167636305",
+                "data_docid": "9841303993734536998",
+                "gid": "3472923360067811999"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Pilgrim 10% Niacinamide Face Serum For Acne Marks",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:8968113597457014733,rds:PC_8968113597457014733%7CPROD_PC_8968113597457014733,headlineOfferDocid:2066015431850339108,catalogid:3301400763203486049,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in & more",
+              "more_sellers": true,
+              "seller": "Amazon.in",
+              "group_title": "₹400–₹700",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQcV3aH_Sgcp59uVkvRiGBnjpSyy8FhxjvqiWqT5Ma6u7DiK6oBfxFtE4DSJzfQ_XPi4oKKaMpCMAUFJvJXUOsD_wMZ8mpVJ8nTwyXBOUDvVfkoyhpv-mDP",
+              "price": {
+                "current": 498,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹498"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.5,
+                "votes_count": 201,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "3301400763203486049",
+                "data_docid": "3743213844568393237",
+                "gid": "8968113597457014733"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Buy 10% Niacinamide Face Serum Oily Skin",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:15124626551028103954,rds:PC_15124626551028103954%7CPROD_PC_15124626551028103954,headlineOfferDocid:8634784954913610716,catalogid:8561626928420423026,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "SkinInspired & more\nFree delivery",
+              "more_sellers": true,
+              "seller": "SkinInspired",
+              "group_title": "₹400–₹700",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQkbMHpt3t6HTp_huLp8QWyui2aumakTPKSJGWWo3DYDBGeHEpKfv77SaynUNx9_ar7O-Tagxz5NQiFKEJMeWVs0JPnF99KtC71yy-7L6kt",
+              "price": {
+                "current": 549,
+                "regular": 1099,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹549 ₹1,099"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.5,
+                "votes_count": 13,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "8561626928420423026",
+                "data_docid": "16080432466748460554",
+                "gid": "15124626551028103954"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Pilgrim 10% Niacinamide Face Serum for Acne-Prone Skin -30ml (Pack of 2) | with Kojic Acid & Korean Rice Water, Fades Dark Spots, Boosts Glow,",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=headlineOfferDocid:274072036636407986,catalogid:17900418727345503033,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in\nFree delivery",
+              "more_sellers": false,
+              "seller": "Amazon.in",
+              "group_title": "₹700–₹1,500",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSkDknBWdzmlQ97fHMBMw8USb9VTfrlMejZ7JHcrdl-VIPro48GghKbAxjCqwkC9K6xfnmEnVRNnMB-NfMjAfzzcslES-Z2M9iiTvjywgtauFsnEFxn04H7MA",
+              "price": {
+                "current": 819.85,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹819.85"
+              },
+              "rating": null,
+              "product_identifiers": {
+                "product_id": "17900418727345503033",
+                "data_docid": "11020621501401239739",
+                "gid": null
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma co. Set of 2 10% Niacinamide Face Serum with Zinc - 30 ml each (Pack) by Myntra",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=headlineOfferDocid:3055061613768297624,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra\nFree delivery by Wed",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": "₹700–₹1,500",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT-TjHzdUPHbb4zsM6ifMAeHhuKGj86p6GgOgk7rR0yIKfipsEhh8yvBA0hJnKsXNa1F9_QiCviI903lEm8WWt2XXJwqgIvF5Y9GoAZLTtY8AGKxMXtALxU",
+              "price": {
+                "current": 778,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹778"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 1200,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": null,
+                "data_docid": "3055061613768297624",
+                "gid": null
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "La Roche-Posay Mela B3 Serum For Anti-Dark Spot & pigmented skin With Melasyl + Niacinamide",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:12243580305767274959,rds:PC_12243580305767274959%7CPROD_PC_12243580305767274959,headlineOfferDocid:14308353836183387963,catalogid:15034900961964829104,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Nykaa Man & more\nFree delivery by Sun",
+              "more_sellers": true,
+              "seller": "Nykaa Man",
+              "group_title": "₹700–₹1,500",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQSWHrML8zRluwtaIKkLOLQFB-4Fl0LiIwtDvE9qnZk0uh3tbc4o8jHYQpxLDAmJ2TeBByOMKg_6Cerdocy5B1iNt-PoHouA1E_iNrwgVdkcDX7q-INQod3slg",
+              "price": {
+                "current": 1188,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹1,188"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.9,
+                "votes_count": 238,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15034900961964829104",
+                "data_docid": "3147675767026834941",
+                "gid": "12243580305767274959"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "SkinInspired All Rounder 10% Niacinamide face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:14857327010069659273,rds:PC_14857327010069659273%7CPROD_PC_14857327010069659273,headlineOfferDocid:6595965184811465689,catalogid:11293982318101019884,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra & more\nFree delivery by Wed",
+              "more_sellers": true,
+              "seller": "Myntra",
+              "group_title": "₹700–₹1,500",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRo9DVqt7HfEGj-ofKSj8HgZUc9qOvY93hw0tyt8IvPQYz9UVXif_X_ATNFL0OOfBbhrLeXi2pszw5VVvFsD4FB0-BvVC5iy16awIm-NOxNM322p06agEP4xw",
+              "price": {
+                "current": 1166,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹1,166"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 22,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "11293982318101019884",
+                "data_docid": "4665606839166250059",
+                "gid": "14857327010069659273"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Plum 10% Niacinamide Face Serum with Rice Water",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+niacinamide+serum+brands+in+india&prds=gpcid:4241035205922491098,rds:PC_4241035205922491098%7CPROD_PC_4241035205922491098,headlineOfferDocid:2490901678323764403,catalogid:16133605621975449647,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Plazza & more\nFree next-day delivery",
+              "more_sellers": true,
+              "seller": "Plazza",
+              "group_title": "₹700–₹1,500",
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ_q0eSa1yGc51LevX7xE3zu8RJP8SJtiz1AnzENDIXMG4bAjIwH_stoF7O97uhJ45MfIrfp3DrClJnn0XbCqrDeWUtez_0f7xAfj8g31jTD2te2s_KlzeKa9Y",
+              "price": {
+                "current": 791,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹791"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 7100,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "16133605621975449647",
+                "data_docid": "356351028544809000",
+                "gid": "4241035205922491098"
+              }
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "www.belifindia.in",
+          "title": "5 Best Niacinamide Serums for Dark Spots in India (2024)",
+          "url": "https://www.belifindia.in/blogs/skincare/niacinamide-serum-for-dark-spots-india?srsltid=AY6E962nmLjqhHPEtUCqDCrQHs-E4R9UNherLmOdTQC6ymiib5KvYH2b",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.belifindia.in › skincare",
+          "website_name": "belif India",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "1. Belif Niacinamide Serum - Best Overall for Sensitive Indian Skin ・ reduction in dark spots within 4-6 weeks, serum, Belif is a top pick. 2. Niacinamide + ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Belif Niacinamide Serum"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "vivecosmetic.com",
+          "title": "Top 10 Niacid Serum Manufacturers in India",
+          "url": "https://vivecosmetic.com/top-10-niacid-serum-manufacturers-in-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://vivecosmetic.com › top-10-niacid-serum-manufa...",
+          "website_name": "Vive Cosmetics",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Kaya Limited is a leading skincare brand in India,ia #4. Dr Reddy's Laboratories. Niacid serums. Himalaya Drug Company Himalaya Drug Company, Lotus Herbals ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "best niacinamide serum brands in india from vivecosmetic.com",
+              "url": "https://vivecosmetic.com/top-10-niacid-serum-manufacturers-in-india",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdB5GI4JRHESfMQgad5lBTHG5kj9T2zSBzLG-SonoC_o2Ejib1nJwf&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 4559,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Kaya Limited is a leading skincare brand in India"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "www.instagram.com",
+          "title": "Top Niacinamide Serums For Indian Skin",
+          "url": "https://www.instagram.com/popular/top-niacinamide-serums-for-indian-skin/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.instagram.com › popular › top-niacinamid...",
+          "website_name": "Instagram",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Affordable Niacinamide Serum from @discover.pilgrim 😍✅! This 10% Niacinamide. Top 10 Skin Brightening Serums For Hyperpigmentation.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "best niacinamide serum brands in india from www.instagram.com",
+              "url": "https://www.instagram.com/popular/top-niacinamide-serums-for-indian-skin/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTtiv2iVg1qL74a-UpIeTz-_9xjTaYplPa2MzTPgDU91-51ztodmzG&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best Affordable Niacinamide Serum from @discover.pilgrim"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

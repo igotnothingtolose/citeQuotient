@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuses direct pushes to main (DW-03). Changes reach main only by merging a pull request.
+# GitHub Free cannot protect branches on a private repository, so this hook and the
+# deny rules in .claude/settings.json are the guard until the plan is upgraded.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "pre-push: direct pushes to main are not allowed. Push a branch and open a pull request." >&2
+    exit 1
+  fi
+done
+exit 0

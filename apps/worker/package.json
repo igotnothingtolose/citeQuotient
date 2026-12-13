@@ -1,0 +1,30 @@
+{
+  "name": "@cq/worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Node workers (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
+    "build": "cq-bundle src/main.ts src/sentry-test.ts",
+    "start": "node --env-file-if-exists=../../.env.local --enable-source-maps dist/main.js",
+    "sentry:test": "node --env-file-if-exists=../../.env.local --enable-source-maps dist/sentry-test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.int.config.ts"
+  },
+  "dependencies": {
+    "@sentry/node": "catalog:",
+    "bullmq": "catalog:",
+    "ioredis": "catalog:"
+  },
+  "devDependencies": {
+    "@cq/build-tools": "workspace:*",
+    "@cq/config": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

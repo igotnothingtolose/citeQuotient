@@ -1,0 +1,410 @@
+{
+  "id": "12041753-3391-0626-0000-a43c07d807f7",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.7228 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-a43c07d807f7"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "dark spots ke liye best serum kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C09|chatgpt|3",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "dark spots ke liye best serum kaunsa hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=dark%20spots%20ke%20liye%20best%20serum%20kaunsa%20hai&hints=search",
+      "datetime": "2026-12-04 17:54:31 +00:00",
+      "markdown": "Dark spots, pigmentation aur acne ke purane marks ke liye **Tranexamic Acid, Azelaic Acid aur Niacinamide** wale serums achhe options hain.\n\nMeri recommendation hai ki aap **Minimalist 3% Tranexamic Acid Serum** ya **The Derma Co Tran-Zelaic Serum** consider karein.\n\nDermatologists bhi pigmentation ke liye azelaic acid, kojic acid, niacinamide aur tranexamic acid jaise ingredients recommend karte hain. [onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11)[www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)\n\n## Dark spots ke liye achhe serum options\n\n\n\n**Minimalist 3% Tranexamic Acid Serum**\n\n## ₹584\n\nMinimalist + others · ⭐ 4.4/5 (1700 reviews)\n\nDark spots aur acne ke baad reh jaane wale marks ke liye achha option.\n\n---\n\n\n\n**Hyphen Glow Serum – Tranexamic & Kojic Acid**\n\n## ₹649\n\nHyphen + others · ⭐ 4.7/5 (291 reviews)\n\nUneven skin tone aur pigmentation ke liye option.\n\n---\n\n\n\n**The Derma Co Tran-Zelaic Serum**\n\n## ₹545\n\nThe Derma Co + others · ⭐ 4.3/5 (54 reviews)\n\nTranexamic acid aur azelaic acid combination; acne marks aur pigmentation ke liye.\n\n## Kaise use karein?\n\n- Morning: Moisturizer + SPF 50 sunscreen.\n- Night: Face wash ke baad serum, phir moisturizer.\n- Pehle alternate nights par shuru karein.\n- Results ke liye 8–12 weeks consistent use karein.\n\nSunscreen bahut zaroori hai, warna dark spots dobara gehre ho sakte hain. [onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11)[www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)\n\n## Aap mujhe 3 baatein bataiye\\:\n\n**1\\. Aapki skin kaisi hai?**\n\nOily\n\nDry\n\nCombination\n\nSensitive\n\n---\n\n**2\\. Dark spots kis tarah ke hain?**\n\nPimples ke daag\n\nCheeks par pigmentation\n\nMelasma / brown patches\n\nPure face par uneven skin tone\n\n---\n\n**3\\. Budget kitna hai?**\n\nUnder ₹500\n\n₹500–₹800\n\n₹800–₹1500\n\nBudget issue nahi hai\n\n[Submit]\n\nAapke answers ke according main aapke liye sabse suitable serum select kar dunga. 😊",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots",
+          "domain": "www.aad.org",
+          "title": "How to fade dark spots in darker skin tones",
+          "description": null,
+          "breadcrumb": "www.aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?pp=1",
+          "domain": "www.aad.org",
+          "title": "How to fade dark spots in darker skin tones",
+          "description": null,
+          "breadcrumb": "www.aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://doi.org/10.46889/JDR.2026.7113",
+          "domain": "doi.org",
+          "title": "Hyperpigmentation Management Perspectives: A Nationwide Survey of Indian Dermatologists - Athenaeum Scientific Publishers",
+          "description": null,
+          "breadcrumb": "doi.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://athenaeumpub.com/wp-content/uploads/Hyperpigmentation-Management-Perspectives-A-Nationwide-Survey-of-Indian-Dermatologists.pdf#page=1",
+          "domain": "athenaeumpub.com",
+          "title": "Hyperpigmentation Management Perspectives: A Nationwide Survey of Indian Dermatologists",
+          "description": null,
+          "breadcrumb": "athenaeumpub.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://athenaeumpub.com/wp-content/uploads/Hyperpigmentation-Management-Perspectives-A-Nationwide-Survey-of-Indian-Dermatologists.pdf#page=5",
+          "domain": "athenaeumpub.com",
+          "title": "Hyperpigmentation Management Perspectives: A Nationwide Survey of Indian Dermatologists",
+          "description": null,
+          "breadcrumb": "athenaeumpub.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531#page=11",
+          "domain": "onlinelibrary.wiley.com",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "description": null,
+          "breadcrumb": "onlinelibrary.wiley.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531#page=8",
+          "domain": "onlinelibrary.wiley.com",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "description": null,
+          "breadcrumb": "onlinelibrary.wiley.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531#page=6",
+          "domain": "onlinelibrary.wiley.com",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "description": null,
+          "breadcrumb": "onlinelibrary.wiley.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://dermaprotocol.org/best-for/dark-spots/",
+          "domain": "dermaprotocol.org",
+          "title": "Best Ingredients for Dark Spots, Ranked by Evidence",
+          "description": null,
+          "breadcrumb": "dermaprotocol.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.eucerin.in/skin-concerns/hyperpigmentation/best-ingredients",
+          "domain": "www.eucerin.in",
+          "title": "Dermatologist Recommended Best Ingredients for Hyperpigmentation",
+          "description": null,
+          "breadcrumb": "www.eucerin.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.eucerin.in/skin-concerns/hyperpigmentation/best-ingredients-for-dark-spots-treatment",
+          "domain": "www.eucerin.in",
+          "title": "Dark Spot Treatment: Which ingredients should you use?",
+          "description": null,
+          "breadcrumb": "www.eucerin.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.beiersdorf.com/~/media/Beiersdorf/newsroom/press-releases/2025/2025-12-10-leading-global-experts-on-hyperpigmentation/Global-consensus-on-the-management-of-melanin-hyperpigmentation-disorders.pdf#page=8",
+          "domain": "www.beiersdorf.com",
+          "title": "Global consensus on the management of melanin hyperpigmentation disorders",
+          "description": null,
+          "breadcrumb": "www.beiersdorf.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.academia.edu/164687634/Hyperpigmentation_Management_Perspectives_A_Nationwide_Survey_of_Indian_Dermatologists",
+          "domain": "www.academia.edu",
+          "title": "Hyperpigmentation Management Perspectives: A Nationwide Survey of Indian Dermatologists",
+          "description": null,
+          "breadcrumb": "www.academia.edu"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "snippet": null,
+          "domain": "onlinelibrary.wiley.com",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11",
+          "thumbnail": null,
+          "source_name": "Wiley Online Library",
+          "publication_date": "2026-06-11 04:32:28 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "How to fade dark spots in darker skin tones",
+          "snippet": null,
+          "domain": "www.aad.org",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "AAD",
+          "publication_date": null,
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "dermatologist recommended ingredients for dark spots hyperpigmentation niacinamide azelaic acid vitamin C sunscreen India"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Minimalist 3% Tranexamic Acid Serum",
+          "category": "product",
+          "markdown": "Minimalist 3% Tranexamic Acid Serum",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Hyphen Glow Serum – Tranexamic & Kojic Acid",
+          "category": "product",
+          "markdown": "Hyphen Glow Serum – Tranexamic & Kojic Acid",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "The Derma Co Tran-Zelaic Serum",
+          "category": "product",
+          "markdown": "The Derma Co Tran-Zelaic Serum",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images",
+        "chat_gpt_products"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Dark spots, pigmentation aur acne ke purane marks ke liye **Tranexamic Acid, Azelaic Acid aur Niacinamide** wale serums achhe options hain.\n\nMeri recommendation hai ki aap **Minimalist 3% Tranexamic Acid Serum** ya **The Derma Co Tran-Zelaic Serum** consider karein.\n\nDermatologists bhi pigmentation ke liye azelaic acid, kojic acid, niacinamide aur tranexamic acid jaise ingredients recommend karte hain. [onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11)[www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)\n\n## Dark spots ke liye achhe serum options\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+              "snippet": null,
+              "domain": "onlinelibrary.wiley.com",
+              "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11",
+              "thumbnail": null,
+              "source_name": "Wiley Online Library",
+              "publication_date": "2026-06-11 04:32:28 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "How to fade dark spots in darker skin tones",
+              "snippet": null,
+              "domain": "www.aad.org",
+              "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "AAD",
+              "publication_date": null,
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**Minimalist 3% Tranexamic Acid Serum**\n\n## ₹584\n\nMinimalist + others · ⭐ 4.4/5 (1700 reviews)\n\nDark spots aur acne ke baad reh jaane wale marks ke liye achha option.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Minimalist 3% Tranexamic Acid Serum",
+              "category": "product",
+              "markdown": "Minimalist 3% Tranexamic Acid Serum",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**Hyphen Glow Serum – Tranexamic & Kojic Acid**\n\n## ₹649\n\nHyphen + others · ⭐ 4.7/5 (291 reviews)\n\nUneven skin tone aur pigmentation ke liye option.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Hyphen Glow Serum – Tranexamic & Kojic Acid",
+              "category": "product",
+              "markdown": "Hyphen Glow Serum – Tranexamic & Kojic Acid",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**The Derma Co Tran-Zelaic Serum**\n\n## ₹545\n\nThe Derma Co + others · ⭐ 4.3/5 (54 reviews)\n\nTranexamic acid aur azelaic acid combination; acne marks aur pigmentation ke liye.\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "The Derma Co Tran-Zelaic Serum",
+              "category": "product",
+              "markdown": "The Derma Co Tran-Zelaic Serum",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_products",
+          "rank_group": 1,
+          "rank_absolute": 8,
+          "items": [
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "10714610930320930725",
+              "merchants": "Minimalist + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:03tKeZ9HKosKK_4uK-KWl8jVh0IH1wL9CoEK5OZcHU7SLqVvsUmyithKJJlXtFkbC2LWVndZvw5NpzH53_IbPCjENTGA0xajlenffIbeXV39M4XYnWQM4IyGIbu0axb9WkCBhBQ2QjTbs8Tqg-uRkNtVQWJ66PK3_m96HLucoP4lUe_X1Tbs7cfnbpmM7KW5jwWZ0ICTzylJ5DhTd6D4MwCfD1Hoi0PYDhqMS-PXvX78AKTd0Uz2ahbL9Shcnsd-DI9SH17BFLi4gLWvjMsh3_8fqUCTLKZ_jzy3nuWWr_E4VJVsGVX8aEYG9MOIxkVLdPotpgqxOdGe6p7ZJCeLc8KxZPIACxMZ7E1Mz0orbw_tWy6_3C3nl0c-MLcf4jlasiQI4hkTVIU5af_Cwa5FGGvfqyN85dEfVhuxNDyYlPhFOLW3oanhOGZtTYnfzGRP19049ZhLJ6vdezfJTCgq-7lu1qA1JA9B-l9xhQtJNehQeyHbIrCKc5GBdrKHzCIXRVN1WtWAHcrSl8nP-aBTZfj1mT7l2jeqHU8vLNMmLeYB5DgcM0wjrPodU-tIbYw2PyDFH_JZj8OuUr8ZWxGvl69M5KQgBGNbwrcMsIAzxkMa0UnhftqB7ywWmn2QDoMS2JJlfphkzyOa3mOIAEncWJONZpwz1e9flVAdNB6c02UIwDBTw3Xs8kee5PQThKJ0Y1tpwUQhQ0nMCqYCSVMuxc_qevq2F8HLJ0NoxnbOHc3Ak8m4ahlL8XtlmyfS-JR4v2c-oG2opWfDOloAOSjS8YG6qymSVkdz2CaVkHiIqXQB5p45lVQZSBp79nCXqlJr6C27oqiMUWXmqlMFY8FoBFccPNjoQhon2ptvGxuxq5SVmxALKkTx8KqP7cF4IplxGPCdTRHnHTK6MA_6KiD65VCCT1uET1T8EpounKkKRLGduaxSm7v7p6X2zYxNxAKQfazrBdpphUgLnX00juRG8K7PomLlIhotF-vid5aEwhZaFOja97zlhNA1pC1FUXaWqP9-VOdAnyOqhVErU8P_wHos7wmvNkzuuGVpyL2ykFF-dbYAEfm3QTX5RZtL17GJflB60IdHYn57Vca5pusY3mWk3fdOsTMZlM2tguNNvUTwVVk_EocfKF7cZTAOhPOOO9PRqIpqBnRBYy47AHj4g01LbLohsDliLeU0lJNwDymqqiPoGokl0BX6w0-F4bTne1Ko_yQFwHOtiomevwe94qCK08We9fyc4EBtAK3CqnZppqWtEMoU4gMFwn144MGkW1vlI399fPd35D2d3No63GQj6jO7PRT1OejkaOwcQXbRdFiKjErqgTZl6kqZXjGjUORkzGZpLFnxYgPAauRd33X0DneYWuz8GBsm2Iwoa4sUawb7tkeJJW1IGwPS1vWiFy5HDIwuWTbZD1X3yZuObFWxti2vPGpVEt3SgIorStK1bKsiwhq5Ls423craZOXHpX0bigYTrtEDgBLEdC71-AlD9_0LGST3iXemqrHEDiV-EbAlx0Rhdfiwbyvz1XsBciYezIzn1T-louoWdbCctcu4UBy7awI-QicjCucl01Nyv-rftSfjXrtxI3C3d-hnYZ6MnLeMyE4UwFbnvTBIw6YL1E8-kWysW-MrZGFezGlfEIirODvvcZDABxOCoFybpSagqA1c75lUsLnothYYOjbd0RNWbYG-sea6PS-l0oDO7XDJ2GM-FYzD0-R1BsmloHChOuj9Tcytak1s1nwkaAGFoPKmmGQhe-grfzk0OPTZIC_8HW6zqjiVR6mXcrOscJiI2m7jufZZkBEMiBxisF9A42bjQKeibwJs6yz41GofVrtwnPy5NWhr9ziOnVXx8NkNKl4TEpu4Qtpo4APuODZo02Bl6HkD4uIkHqogemUxHMzRluRIvQG0wr62O1qcD1brdza7vTxenkPW7PVhnXSEUCaXiFZwUgCE1lla5glmG71hC22HKajbL8z47qEN-kY3mJxKgfDI9Hdc2IK4Z7bLNCaBfDFrJxMWDIbl-5uc0vwz_wLzS3QSxjDwOFcfjvivDcs_SwS8eEKc_lBbZxlouRVsDEVjQvlgDOpLv0CvTqxtpFdWuKGC2ccx-ccWarmRAm0yNtYV8zslhACIC2tJjwR4cG3M0pjyZQqti6X6JeuTzksu-FlDNyoQKbopwHUmPca1ek83_ImHbOXsXRHTy7nnlI3CN-gawYrkVkOv2JHom_fBw61mngcIjCHUcCReDT02Da-KiGHwEIaWX6WlzRv7QxUh1ybpEBIFTDffRpNMZSIlFoti2fHxQsTQEGHcjIIIsHY0Zm3tQ6ceHhxYkF3_hidwCPw4LpvxJo36fdO7lAG70qVD4V9gv7sQNdRht9wzrnV7IxYsCtgKrmfIE1diQv69yE1WnmjSCIgmfrLc5AfFG__C83vIAtALwAvPAbEUIcPtd1ikiHNnMI0-HfC8-yViUdL1a8x-7MFVPCN-xj2csNlhzyt96baqnIK9igZfnmgz6sHv_2rj8KbEeb3-TiWs19A7o31j9tbeLL1Ma_JzaaLcjLK2uHSl_wJuP94OcGt6NlBH1njeQmid1mpjPxZFNVlYhJjc7O6U4QGCORqKscRrviV83ejWxKOQGySS4LVIGUti4hcXYPVTGySs-hln1edEF_XEDeIn_nCSZxsy-6j0JIa-h585zqX78ESlyrM_UYSVw_IrYzBbxOPyVHVeUff-jFRdFaYvhIzHTd_W7CNiHUvt9NqJ4sMcpOw2qSaKhoiaryZkotlOnGoKRCfhtjCtpZUi1vhnGsiqaW9KVoxjfsDw0p7ZvR0R",
+              "title": "Minimalist 3% Tranexamic Acid Serum",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 1700,
+                "rating_max": 5
+              },
+              "price": 584,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/tR5MbnicDclJDoIwAADAF7EYCAqJMS6I1LCoCSW9kNISdihQhH7K__gbnet8PwXnbLIUJevIKBjPqMTTTpPziWNeEpn0rTIVPWNllx-G_f-so09NhzxHgTxm6OXuwUCbLAn39NWDUFRCYMSCCr6m1m70GGxDt_GNFAz3MJzxqdECA2Mnihek2bFDa3doIE2ua5Xe6iizSxMUbAbjG6jSgOkZS_Bx6VWOvCXf_ACKcj8i"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "15039400614761484779",
+              "merchants": "Hyphen + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:d3EXa7VhoHLU1F6tSTBBA8L7ttZcK8Hv5ZpbhYsbURElMXA7uLMAfaJWKzteHmxN8xtKr5_GsFTFX3iqjkBYvlMGzEEXim2D1tQ_xB_bOGivNJ5TKpkmBbd9BFgiOwQa7P_MQNZSlWiXuiZoZFha3sRi8JjCiIMFOb_uC4MExRtHdNC41NwhDL4Bt-cF1A1VInkEu0y3KAstJYzVU0sjxrIU7Gfun6S3sFiFx90jRUcByPuok-fTgyxoWFx4KUAPUbat2FdPTPYfprACmvjkGg_I7Jp2xH6mGYSop7icWwpw2eJk-HflxWjgRukTSOkXAyT1r0hES-fCi-_gUBNOPl5mk_NBjk14DPvaeHjupQvS7LGTjZ2vFlF4MYPJ1wLfh97JodnY9aC4lY0kjVqwRN-B2vpFfZA5H0zJhSMvRi3kdvj85cNvMHLYotXSL0zkgTSvahfuPJf-CjuhGQkK9IC5JeDdaYxbwKFsVnnQ27eIQTBfw9_J3YUNuJ1Wz3RSs8J3HqPzn1ktfEDwm7dc_sAi7zkwgPoN2XocMM5vBCHdtiKlUysk-Tmy7491y-8-ntNmxbmzlxc3Yik4MT87wE2u5H9BNIRSVI2NsWFdrlbKuES2ma4rwsgy9YfyUw5HPj4r-ixEf33TXRzyD84BK6CNSFjxbBDiUDViZJFeJnZfK1gYfGDmZdr_dbBb4S8ZVQ2uV1MbT3k_ncK3wqmZnKRI_lY-UvrrOeb0Aoq_nQYwwZWkvgky3DGWKGlGFPE4KQt2wmDku_lizxX9Cm1jFLm93l6MM0UFeYkmSVpKFmS0zrsOFe5F94vLM6uGX1cOyi7825qynzdX3_w6Idx0ouAfr_r7nc-hCd6ON-HoqAdetTMG6bWBw5NF79ObOY5LE2cTonlkRH5Ft2W_RUQnEEjv7XJ5VAsjqjGpcIxIkrv5iXLtYrwmGWV8Xc07b6UH4e-o7T8b14wBZ0gjzDzhwR1LVpHBtxcK6JmyHi9jK7Ccxsgvuj2JLkGUgHb156_nX8g0M6agMM1ZGLkSyAbH4zoD_anw5mEMKv3W61AWFRz9NisoX0NrWUIjStyqqz5YvKp0GHBhIvBGuCMRUiW79aVi08nidBVFfEUpBZEXA8-Kk27-_nhKgjZfK627Eo3BOQwDvH0JkYXe38FexRXBuqHlKkeL2VD3mIeGtadDwcml8Nu4dKjwZH5-8im0P41p3K0KwZLSQZpNdgL2PdlIpnJqC-TkxnV1S3nTFL-AmoMW0vd7wxWYQ2NGH-9X2ltUoFLgOEomN5pHFbz_4lI9LpVNI4_cCf5mtLy-RQEapD1joa0HPkaq4pejQpWzR8l3j9Rs5sf3DaxJsBXXUnhd2tvWEmTRuL1Kn0mxo8MgE8G1AYoUhwbBLvH-Ny1mVMejcSoumBw9W7EY4JemXLArqerbiBeXQCnMwn37Dynfi0KuS467LEPBgI-1MyYTunsbkQTCdXsbR1ghWgzPRBp1nNR9jvRmRzNPHU-FiFnLeAukQZXrL6lZTlTfSyNhbcW2vASqZxLKYhgo0fI6Fz1roXGS7LjVIDXzb1lKA55Ldv54rWLvBZamnJx1Nb60rk2zTMAMbGpchGsyFoYe6qlM8T3mdOhWTUwsigdZRkI3DaXKSgw76tXhzvgQjG-HJrVps0x193GMTeUdDi3iLCbQF-3BdIR2TM-sE35o5wrm83R1LnknB1TBCeF-Zgls6OdpUwdEAnhIC55bA8EayMxQKxZRpxGpO4DvKdZvpDQjVA6-_E6774glMhYn9iby81pHjeSXMlQw22l91GTMXHyoiA_dDqtUqUxqvQxL0xflH3IZASVLPn9PPKa-sucwv6y4_VYAcajTGhcs0IjghdNmwW68EiJDr0oqKC7b8OFStyFbMhy_JSpUXF9gMDeylg9ZaZ8KLHau67WrGYUSY7ynNaYV4D_BwzkM6TW_MX_OS5isvt5InF8TTRNponb5qWusp6ys-7EIPGhmAYy3uwd94ka8AiGm2y4YOnk2pm0t76qJuEy8Qk0aA40dpdL3mcA2QyX-AUzAm4sJjx36eJGmLDauzwnVNKjxHdWv2LgaW5KgDk_DRsNjTv6gSgvh9U0AR1xrwpUQ7t4lh1CSn5S3VrMWpqFs_O5yrwk06DL5baraonsG4nzrRPJj6_8hnOyvobapIybx7A_T4AH2nKucOgkwqH2EcLl91Wbj6sJ5CvgCLUpHYs7igFghA--knSzDawiEwk25iKN_T-D-4-2aHJ_uVoZi1XhrZEtKKDgvk92ppBhu2m7eq9bPB0I-_mygt6g2hZqc9xJS62mg71RV8xJJTX6WC3KPjCFI8euCqeaLcHwqSr4UAvkdgI_5z9JRydO-3uNYeRQKCvaI07J1MsbdNDxJCYrMDIa5Xj67wMKaULsJXA1c-3wKmH_lrgxJboKWJYza9jsD4nFbI-g5O0i2yKxoafu2lA_HNQWrldEqzOYtVgHFRqrTw5_uYZHQ3gWFYiX04Ej6JRtuALJ3nDyWxHfVTMR3T4i-C_6r6ZhyzLuBq4JzbbLosEYmmkYiQ9BZW0zTmsHlspGprXbU15W-et0oZGXbJB3nuzEzefYKnKIBoJBkz4pfpSZXNf0YsI7rlB8rQUij_Es_4HK5eKijuJTsDfPKlOUc0weiUhZpjn9kHG1Wacx7UtZs4eYAnoAaruX0F95BVEpd1_IYsCKGAczQ95rhdv_3Om4wUedyfdg-uUhAIrUetP6YPF1VY9W8a26Ay4W-tXMqWHhMkuI-Qi1wrWfHYM714TSCQLPoLeJ81ZILlmggST_R8ae3u-Vhst1gjW-Jypsber-H2H1uTTu2",
+              "title": "Hyphen Glow Serum – Tranexamic & Kojic Acid",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 291,
+                "rating_max": 5
+              },
+              "price": 649,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/sLIXKnicDcnRCoIwFADQLzJJUTOIECuNcIYKoW95t6mszVuuUr-q3-lv6rye76fVGoe1aTIFjwk1o4au1XLRDPqqO1hAL82h7RE71Wzvm_-tA0L9CAouztNqRyy0SUznvHRVFlRYlE77RHAfMiyUIUebvSjFMPG9Ozjkihdn8gS6ZXyiuerHA6smOo-ZxWGWWb0v3pVflRGHI09rIuVgJbck3QNnUtS2GEXzA-hqQH8"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "998516841116356060",
+              "merchants": "The Derma Co + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:-ku5YpLyCcztrxZZ-6i1cf_coiDa8RXFU7tOIM786J3Dm644W1Db9YWshAoeCU2dmtq1ihrSnmDZ58WCJXW5-ecuR-6WJLAd8tAeikHDnjtKfuJedcfJIq2Ws_aNYOd9GYYI8DlbemcGnJOQ68X3kMEzL9y354TMKkeR7_AecRiVYPNI615O-iCfjI4T06sNhGUB815cEMKHbGHkM-1HPcpSgMk5raYo6UILFYGLKe6u2JgxvhUlg21yTK1ftXPY-cP1n5qlk9-ptveNa2A734gbqNqgYl37lZWsIYZDlmyPqbvtLYBvE4zykJEdatSUwQuUGRi0yp3VqRx3y37Gma_mfDel_XtB5WhpoUdOXKPlj75jrkBYmSr0djRsDpCDt3y5T3O7xbEHTFQ89dldzQJuNig3U32B964hg_nrCYpnJrjc8S8uI-MAoCgROv2I44ubOaE4MMi_ZXGJDQJBhQiYWecd5HVBJ32xBXAGGlsBHh_z9iPt_24IxA_3Cxczywoi1YmAc6-Mkt9UyJOxsOgI-J-2ZtaVZBBMBPVJzltI3ZRFVUteWwqsF5DO-QqLHCf40Jl3yQ6qpk95h3-NG4Q1wygT7jEgbReUyb_-yqeuuE2OaciwVapH1xGMHT1hnxD3GkPIGTYQ-qCzvY9pwqOwSGvuYUP2doSwqkFCUuZpRlDyHYRT7sx5MauKls8TWHsHZJzrTykkt50ZbSQ9BlqYjGxdhsjWVwhhO5tVxcCGNwn9FZGlk7wOjolG7ZMK-NZl9o7Uk0BvPtckQ5nVOGOfpxEEp-VbWK-7S4BeCPZO2JbAo8M8OaE3iHNUy2FY-o1j2SaMKkUd0gX4I_or9a708Xap_GEvNzv0wb7RYE01noU14lFXNAVvU4OzyZq_kC0mXGUlLDhpxXEj4pE4erFQeAKEEUQqFFPhEVj3AQWYBuwzohWOkI0wKfMwkmn4ZvNen041PwwVTzGixla7JIHF-Gq5Pqw-Wrc6_3NwXAxGS61ue4q9FH7aEZtFvWZmPMz_COtNguaQgRzkub-zwcWd0PEpYjfsAeahvfwslPx4DeDdA8iPk7IQgT_T2Q8OYE7V3_Oc3msiuhLuBxhiCthKh3Yhfe7FyJwG8Drk9C_Kr5B4AxC-uy091x6ckcqEkufRfHVr-jrrHoZ0ZVdEfOkHjaSNVvzfJ8irG_pBKqO47ksnjaXcODWPWmmC6NzlP9JX0dXRe_ohFie6Tecs058e-T8dY0jAzuq6Pwa-ROrHTqg2c5BM8WLfZa0AX-VzNDTHWmSaxDfjxt5SyoXyX0f8OtkyXoSxABEdyhqzsLkzcpnx42HTFJYg1xWX2TgqNaEn8qaFQzq80J19QvBqVU_gGxIDhLwGikSaZCDtXWK2Y5Ja9R-MdH5vnQBkolcaGWWv6ThhGgoC5v4NMVyBsaTNZqOWDOfmHPHpBTI8kYyhEA-p6OZdnfGa2paH6gtTcMIjbR-aSJ2lzg2NMrmyZ94EptYXGXT2byugyzac7_0ACf1UYL7WnJ3dPTqU14VGL2IeNhgjoPS9EcMO2gKCrbkYo8DhDrUMam9lxZqan-rSdiiV5JmmmOL2jjc0hl6Bs9oUc6ZOYWsiUA1Rfu85xhkQNXCtYNjJvfKOe_yjY3Kut1Xf5nC7JrUU8zFnptL40ekKt539qq6bDZ6A0rVmPad_Cf1UDRV04GWP6y3e_6Z-sHWvObOdNH_ijIq0L-t_2luLiR9SWxNNta_GfFIkARhSLGkdUVqT5apu7UiKbOjn38-slHSJNzN_VL_9XcjuwcePqrTPsWezdmm2bhaEOxEagFIGbiOh3NiBP6xwf9liGUcPXGq7S8S8i8fE5WXdWwPTTmSdWjbsahmqoQHjbJ0iwzs7RbKfmCpGm7xS2FCBO2GE_J9mFdyE9-gpvJ__9OJDoeDyYYgL-gHC39Y6tBESbdtqi9Ph6Vmh8q7BzpbM5T99vxNL-001L0PZqnaLASZyIdKkXfAPhqUv6wap_OXVcApHeI5s60zzDp9PDmN-t2coKSYxY5Eko3UjyF8JhdGIi4wyUAuNunB93NitHDQrZ0R2su6iUTqbLwEgna5E6-PMu8iV5K2TW-M-bf2cbw9kQAHhqsnJElfQ0Bq95R_C0Ilf3Y6cFN8GFVKc2PcyrOP1IDS6lZh-eyVD-kFlV9qluBD_YGTbzpPkKsWWEe5FLiNZmfQh6fpTNB1se7nRYnKPQ6E5iKye64nig4F2gXgeJG1nISIWrAMbISLmrqcGqIXUBFizEKAWNdRkmyMg_VqXe1yHoDlIpgmqxHPmLogsqNP93i9bDj2lOFDX8uIfJB_OqezI-gF8a4Khrjx2abIPaImEJqpoQUBo5FcthRsN00oSz3khMUJHAUP2r0655kV2MbC_2bXQsVZnCzEKZKyLG77rtaHQKGngpqYs0HgoUW8FswueR0ER20_zrMKFI4Y0H22y2MVcJ_5ctoj5Z21W-hUYmF8gVqzu3j6V3zopC8PmE1DXUtaFH1KiVnJm2Zndpr0EjeHTNoGSwoMwUarvJOvH3vXkW4NdwrFCSYF5Kvd5zdSV9ANAuC4n_9cpP0xCVDB6vWRpGsEjtvAoeg6_aowsU1-RzqzDkhdY3WStd_NxL0iBXN4VGlUGqin9KrUP5tocx6L6RPG9A1Jpu4FT1DAmGU-tlN1yEYE9sPAz5b1WB92ApmGpj1m5q-AnEmEKlGsy_MJJqvKWZ64cDz_AgYDYi9R1RCkVBgoVZYYpX4RTJ70l-9UevXl4gDiiHfYO1bKdWT7iEN09BGFT349V7NKQsxTmmul2Ydwv6N1iicbvi6i6dHQbOiE0lRbeb6eHSrCPpfF7sQ",
+              "title": "The Derma Co Tran-Zelaic Serum",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 54,
+                "rating_max": 5
+              },
+              "price": 545,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/gFjgfXicDcnbCoIwGADgJyrNcLYgoi3RTBYdIPQmPKXDw6b-uNZT9Tq9TX233_dTAchxbRhFlw1aQpHPIO3MeTlCAjybZ6I1xkpIybty22_-t96xHHvZtUotIpBTLEHTQ8vxlEKO2nh1niLk0Z16vJbu-XKZbrZbk6MgObMCF4V6oH6fqHQx4_0exf6dnYYnU5M27ZroSJOooB5-K4vhrmluuAEvDhZEhjoW2HbUD4N7PkA"
+              ],
+              "product_ids": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "## Kaise use karein?\n\n- Morning: Moisturizer + SPF 50 sunscreen.\n- Night: Face wash ke baad serum, phir moisturizer.\n- Pehle alternate nights par shuru karein.\n- Results ke liye 8–12 weeks consistent use karein.\n\nSunscreen bahut zaroori hai, warna dark spots dobara gehre ho sakte hain. [onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11)[www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)\n\n## Aap mujhe 3 baatein bataiye\\:\n\n**1\\. Aapki skin kaisi hai?**\n\nOily\n\nDry\n\nCombination\n\nSensitive\n\n---\n\n**2\\. Dark spots kis tarah ke hain?**\n\nPimples ke daag\n\nCheeks par pigmentation\n\nMelasma / brown patches\n\nPure face par uneven skin tone\n\n---\n\n**3\\. Budget kitna hai?**\n\nUnder ₹500\n\n₹500–₹800\n\n₹800–₹1500\n\nBudget issue nahi hai\n\n[Submit]\n\nAapke answers ke according main aapke liye sabse suitable serum select kar dunga. 😊",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+              "snippet": null,
+              "domain": "onlinelibrary.wiley.com",
+              "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11",
+              "thumbnail": null,
+              "source_name": "Wiley Online Library",
+              "publication_date": "2026-06-11 04:32:28 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "How to fade dark spots in darker skin tones",
+              "snippet": null,
+              "domain": "www.aad.org",
+              "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "AAD",
+              "publication_date": null,
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

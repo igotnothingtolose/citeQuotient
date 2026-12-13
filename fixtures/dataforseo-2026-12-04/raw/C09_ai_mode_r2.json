@@ -1,0 +1,187 @@
+{
+  "id": "12041753-3391-0066-0000-0fb09cbc464d",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.2510 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-0fb09cbc464d"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "dark spots ke liye best serum kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C09|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "dark spots ke liye best serum kaunsa hai",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=dark%20spots%20ke%20liye%20best%20serum%20kaunsa%20hai&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:21 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Dark spots (pigmentation ya acne marks) hatane ke liye best serums ` [Highlight start] aapke skin type aur spots ki wajah par depend karte hain [Highlight end] ` . Market mein kuch sabse effective ingredients aur unke top serums yeh hain:\n\n### Top Ingredients aur Best Serums\n\n1. **Vitamin C Serum (Glow aur Daily Dark Spots ke liye)** \n\t- **Kaise kaam karta hai:** Yeh melanin production ko slow karta hai aur skin ko bright banata hai.\n\t- **Best options:** \n\t\t- *[Garnier Bright Complete Vitamin C Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917345589199,imageDocid:15248261859157865005,gpcid:4267213105575332807,headlineOfferDocid:2954843021709967252,catalogid:10494692100237912380,productDocid:6346535373597743140,rds:PC_1923797334132225251%7CPROD_PC_1923797334132225251&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQBw) * \n\t\t- *Minimalist 10% Vitamin C Serum* \n\t\t- *[Plum 15% Vitamin C Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462569850641742,imageDocid:14070399315856484623,gpcid:17521147488897644282,headlineOfferDocid:3555792038391662744,catalogid:6240854859496185207,productDocid:11748578493852831912,rds:PC_17521147488897644282%7CPROD_PC_17521147488897644282&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQCg) * [[1]](https://www.amazon.in/s?k=vitamin+c+and+niacinamide+serum+for+dark+spots)\n2. **Niacinamide Serum (Acne Marks aur Oil Control ke liye)** \n\t- **Kaise kaam karta hai:** Yeh spots ko fade karta hai aur skin barrier ko strong banata hai. Sensitive skin ke liye bhi safe hai.\n\t- **Best options:** \n\t\t- *[The Derma Co 10% Niacinamide Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462914699295833,imageDocid:1371176457701823771,gpcid:8275336912678153567,headlineOfferDocid:4047291248769046050,catalogid:2734132347618534309,productDocid:4865830152921983208&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQFQ) * \n\t\t- *[Minimalist 5% ya 10% Niacinamide Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462539830025140,imageDocid:8914701371454001017,gpcid:10498015940641548004,headlineOfferDocid:6556149726754216128,catalogid:14523880823984427695,productDocid:9379442057829334154,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQFw) * [[1]](https://www.amazon.in/s?k=vitamin+c+and+niacinamide+serum+for+dark+spots)\n3. **Alpha Arbutin / Tranexamic Acid (Stubborn Pigmentation ke liye)** \n\t- **Kaise kaam karta hai:** Agar purane ya gehri spots (melasma ya stubborn marks) hain, toh yeh ingredients best maane jate hain.\n\t- **Best options:** \n\t\t- *Minimalist 2% Alpha Arbutin* \n\t\t- *[The Ordinary Alpha Arbutin 2% + HA](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462294971200615,imageDocid:7554718665186105179,gpcid:4273837487888298343,headlineOfferDocid:2844170101323060582,catalogid:9497504598645081926,productDocid:7749408057096581710,rds:PC_4273837487888298343%7CPROD_PC_4273837487888298343&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQIw) * [[1]](https://lymko.in/blogs/news/best-serum-for-pigmentation-and-dark-spots)\n\n### Kuch zaroori Tips:\n\n- **Sunscreen zaroor lagayein:** Agar aap serum use kar rahe hain aur subah sunscreen nahi lagate, toh dark spots aur zyada dark ho sakte hain.[[1]](https://lymko.in/blogs/news/best-serum-for-pigmentation-and-dark-spots)\n- **Patch Test:** Koi bhi naya serum use karne se pehle kohni (elbow) ya kaan ke peeche 24 hours ke liye patch test zaroor karein.\n- **Sabra rakhein:** Fungal ya acne marks ko halka hone mein kam se kam 4 se 6 hafte lagte hain.\n\nKya aap apne **skin type** (dry, oily, sensitive) ya apne **dark spots ki wajah** (pimples ke nishaan, dhoop ki wajah se, ya melasma) ke baare mein bata sakte hain? Isse main aapko bilkul sahi serum suggest kar paunga.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Dark spots (pigmentation ya acne marks) hatane ke liye best serums  [Highlight start] aapke skin type aur spots ki wajah par depend karte hain [Highlight end] . Market mein kuch sabse effective ingredients aur unke top serums yeh hain:",
+              "markdown": "Dark spots (pigmentation ya acne marks) hatane ke liye best serums ` [Highlight start] aapke skin type aur spots ki wajah par depend karte hain [Highlight end] ` . Market mein kuch sabse effective ingredients aur unke top serums yeh hain:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Ingredients aur Best Serums",
+              "text": "Vitamin C Serum (Glow aur Daily Dark Spots ke liye) Kaise kaam karta hai: Yeh melanin production ko slow karta hai aur skin ko bright banata hai. Best options: Garnier Bright Complete Vitamin C Serum Minimalist 10% Vitamin C Serum Plum 15% Vitamin C Face Serum Niacinamide Serum (Acne Marks aur Oil Control ke liye) Kaise kaam karta hai: Yeh spots ko fade karta hai aur skin barrier ko strong banata hai. Sensitive skin ke liye bhi safe hai. Best options: The Derma Co 10% Niacinamide Serum Minimalist 5% ya 10% Niacinamide Serum Alpha Arbutin / Tranexamic Acid (Stubborn Pigmentation ke liye) Kaise kaam karta hai: Agar purane ya gehri spots (melasma ya stubborn marks) hain, toh yeh ingredients best maane jate hain. Best options: Minimalist 2% Alpha Arbutin The Ordinary Alpha Arbutin 2% + HA",
+              "markdown": "1. **Vitamin C Serum (Glow aur Daily Dark Spots ke liye)** \n\t- **Kaise kaam karta hai:** Yeh melanin production ko slow karta hai aur skin ko bright banata hai.\n\t- **Best options:** \n\t\t- *[Garnier Bright Complete Vitamin C Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917345589199,imageDocid:15248261859157865005,gpcid:4267213105575332807,headlineOfferDocid:2954843021709967252,catalogid:10494692100237912380,productDocid:6346535373597743140,rds:PC_1923797334132225251%7CPROD_PC_1923797334132225251&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQBw) * \n\t\t- *Minimalist 10% Vitamin C Serum* \n\t\t- *[Plum 15% Vitamin C Face Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462569850641742,imageDocid:14070399315856484623,gpcid:17521147488897644282,headlineOfferDocid:3555792038391662744,catalogid:6240854859496185207,productDocid:11748578493852831912,rds:PC_17521147488897644282%7CPROD_PC_17521147488897644282&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQCg) * [[1]](https://www.amazon.in/s?k=vitamin+c+and+niacinamide+serum+for+dark+spots)\n2. **Niacinamide Serum (Acne Marks aur Oil Control ke liye)** \n\t- **Kaise kaam karta hai:** Yeh spots ko fade karta hai aur skin barrier ko strong banata hai. Sensitive skin ke liye bhi safe hai.\n\t- **Best options:** \n\t\t- *[The Derma Co 10% Niacinamide Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462914699295833,imageDocid:1371176457701823771,gpcid:8275336912678153567,headlineOfferDocid:4047291248769046050,catalogid:2734132347618534309,productDocid:4865830152921983208&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQFQ) * \n\t\t- *[Minimalist 5% ya 10% Niacinamide Serum](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462539830025140,imageDocid:8914701371454001017,gpcid:10498015940641548004,headlineOfferDocid:6556149726754216128,catalogid:14523880823984427695,productDocid:9379442057829334154,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQFw) * [[1]](https://www.amazon.in/s?k=vitamin+c+and+niacinamide+serum+for+dark+spots)\n3. **Alpha Arbutin / Tranexamic Acid (Stubborn Pigmentation ke liye)** \n\t- **Kaise kaam karta hai:** Agar purane ya gehri spots (melasma ya stubborn marks) hain, toh yeh ingredients best maane jate hain.\n\t- **Best options:** \n\t\t- *Minimalist 2% Alpha Arbutin* \n\t\t- *[The Ordinary Alpha Arbutin 2% + HA](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462294971200615,imageDocid:7554718665186105179,gpcid:4273837487888298343,headlineOfferDocid:2844170101323060582,catalogid:9497504598645081926,productDocid:7749408057096581710,rds:PC_4273837487888298343%7CPROD_PC_4273837487888298343&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQIw) * [[1]](https://lymko.in/blogs/news/best-serum-for-pigmentation-and-dark-spots)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Garnier Bright Complete Vitamin C SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917345589199,imageDocid:15248261859157865005,gpcid:4267213105575332807,headlineOfferDocid:2954843021709967252,catalogid:10494692100237912380,productDocid:6346535373597743140,rds:PC_1923797334132225251%7CPROD_PC_1923797334132225251&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQBw",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Plum 15% Vitamin C Face SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462569850641742,imageDocid:14070399315856484623,gpcid:17521147488897644282,headlineOfferDocid:3555792038391662744,catalogid:6240854859496185207,productDocid:11748578493852831912,rds:PC_17521147488897644282%7CPROD_PC_17521147488897644282&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQCg",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "The Derma Co 10% Niacinamide SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462914699295833,imageDocid:1371176457701823771,gpcid:8275336912678153567,headlineOfferDocid:4047291248769046050,catalogid:2734132347618534309,productDocid:4865830152921983208&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQFQ",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Minimalist 5% ya 10% Niacinamide SerumGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462539830025140,imageDocid:8914701371454001017,gpcid:10498015940641548004,headlineOfferDocid:6556149726754216128,catalogid:14523880823984427695,productDocid:9379442057829334154,rds:PC_10498015940641548004%7CPROD_PC_10498015940641548004&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQFw",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "The Ordinary Alpha Arbutin 2% + HAGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462294971200615,imageDocid:7554718665186105179,gpcid:4273837487888298343,headlineOfferDocid:2844170101323060582,catalogid:9497504598645081926,productDocid:7749408057096581710,rds:PC_4273837487888298343%7CPROD_PC_4273837487888298343&q=product&sa=X&ved=2ahUKEwjz2LaEqbqYAxXir1YBHa6tKYgQxa4PeggIAggBCBEQIw",
+                  "domain": "www.google.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Amazon.in",
+                  "domain": "www.amazon.in",
+                  "url": "https://www.amazon.in/s?k=vitamin+c+and+niacinamide+serum+for+dark+spots",
+                  "title": "Vitamin C And Niacinamide Serum For Dark Spots",
+                  "text": "Garnier Bright Complete Vitamin C Night Serum With 10% Pure Vitamin C, 15ml. Reduces Dark Spots & Combats Oxidative Stress | Suita..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "lymko.in",
+                  "domain": "lymko.in",
+                  "url": "https://lymko.in/blogs/news/best-serum-for-pigmentation-and-dark-spots",
+                  "title": "Best Serum for Pigmentation and Dark Spots (2026 Guide) | Lymko",
+                  "text": "It's made with niacinamide, tranexamic acid and alpha arbutin, plus glutathione for antioxidant care. The base is a light Korean w..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Kuch zaroori Tips:",
+              "text": "Sunscreen zaroor lagayein: Agar aap serum use kar rahe hain aur subah sunscreen nahi lagate, toh dark spots aur zyada dark ho sakte hain. Patch Test: Koi bhi naya serum use karne se pehle kohni (elbow) ya kaan ke peeche 24 hours ke liye patch test zaroor karein. Sabra rakhein: Fungal ya acne marks ko halka hone mein kam se kam 4 se 6 hafte lagte hain.",
+              "markdown": "- **Sunscreen zaroor lagayein:** Agar aap serum use kar rahe hain aur subah sunscreen nahi lagate, toh dark spots aur zyada dark ho sakte hain.[[1]](https://lymko.in/blogs/news/best-serum-for-pigmentation-and-dark-spots)\n- **Patch Test:** Koi bhi naya serum use karne se pehle kohni (elbow) ya kaan ke peeche 24 hours ke liye patch test zaroor karein.\n- **Sabra rakhein:** Fungal ya acne marks ko halka hone mein kam se kam 4 se 6 hafte lagte hain.",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "lymko.in",
+                  "domain": "lymko.in",
+                  "url": "https://lymko.in/blogs/news/best-serum-for-pigmentation-and-dark-spots",
+                  "title": "Best Serum for Pigmentation and Dark Spots (2026 Guide) | Lymko",
+                  "text": "Sunscreen is the one you never skip. It's made with niacinamide, tranexamic acid and alpha arbutin, it sits well under your moisturiser and sunscreen, even on a st..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Kya aap apne skin type (dry, oily, sensitive) ya apne dark spots ki wajah (pimples ke nishaan, dhoop ki wajah se, ya melasma) ke baare mein bata sakte hain? Isse main aapko bilkul sahi serum suggest kar paunga.",
+              "markdown": "Kya aap apne **skin type** (dry, oily, sensitive) ya apne **dark spots ki wajah** (pimples ke nishaan, dhoop ki wajah se, ya melasma) ke baare mein bata sakte hain? Isse main aapko bilkul sahi serum suggest kar paunga.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "lymko.in",
+              "domain": "lymko.in",
+              "url": "https://lymko.in/blogs/news/best-serum-for-pigmentation-and-dark-spots",
+              "title": "Best Serum for Pigmentation and Dark Spots (2026 Guide) | Lymko",
+              "text": "Sunscreen is the one you never skip. It's made with niacinamide, tranexamic acid and alpha arbutin, it sits well under your moisturiser and sunscreen, even on a st..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Amazon.in",
+              "domain": "www.amazon.in",
+              "url": "https://www.amazon.in/s?k=vitamin+c+and+niacinamide+serum+for+dark+spots",
+              "title": "Vitamin C And Niacinamide Serum For Dark Spots",
+              "text": "The Derma Co 10% Niacinamide Serum with 2% Zinc, Powered by Deep Penetration FormulaTM | Fades Acne Marks, Controls Oil & Reduces Dark Spots"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

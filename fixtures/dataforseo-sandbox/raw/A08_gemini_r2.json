@@ -1,0 +1,129 @@
+{
+  "id": "12041746-3391-0626-2000-b7a035c0e29d",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-b7a035c0e29d"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-b7a035c0e29d"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-03 02:18:06 +00:00",
+      "markdown": "**Albert Einstein (1879–1955)** was a German-born theoretical physicist who revolutionized modern physics by developing the theories of relativity and making foundational contributions to quantum mechanics. His work reshaped how scientists understand space, time, gravity, and energy.\n\n![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)\n\n---\n\n### Major Scientific Contributions\n\n* **Special Theory of Relativity (1905):** Showed that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant. This dismantled the Newtonian view of absolute time and space, demonstrating that time dilates and lengths contract at high speeds.\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation established that mass and energy are interchangeable—providing the theoretical basis for nuclear energy and explaining how stars generate power.\n* **Photoelectric Effect (1905):** Proposed that light travels in discrete energy packets (photons) rather than purely as a continuous wave. This breakthrough launched quantum theory and earned him the 1921 Nobel Prize in Physics.\n* **Brownian Motion (1905):** Mathematically explained the erratic movement of microscopic particles suspended in fluid, providing decisive empirical proof for the existence of atoms and molecules.\n* **General Theory of Relativity (1915):** Redefined gravity not as an invisible force pulling objects together, but as the curvature of four-dimensional spacetime caused by mass and energy. This predicted gravitational lensing, time dilation near massive bodies, black holes, and gravitational waves.\n\n### Key Milestones\n\n### Beyond Physics\n\nEinstein was an outspoken advocate for civil rights, pacifism, and international cooperation. Although he helped ignite quantum theory, he famously resisted its probabilistic nature—remarking that *\"God does not play dice with the universe\"*—and spent his final decades searching unsuccessfully for a unified field theory linking gravity and electromagnetism.\n\nBreak down special and general relativity in plain English -> Explain Albert Einstein's theories of special and general relativity in plain English with everyday analogies.\n\nExplore Einstein's debates with Niels Bohr over quantum mechanics -> Explain the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.\n\nLearn about Einstein's political activism and civil rights work -> Tell me about Albert Einstein's political views, pacifism, and civil rights activism in the United States.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein (1879–1955)** was a German-born theoretical physicist who revolutionized modern physics by developing the theories of relativity and making foundational contributions to quantum mechanics. His work reshaped how scientists understand space, time, gravity, and energy.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who revolutionized modern physics by developing the theories of relativity and making foundational contributions to quantum mechanics. His work reshaped how scientists understand space, time, gravity, and energy.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+              "alt": "Albert Einstein in 1947",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10",
+              "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Major Scientific Contributions",
+          "original_text": "Major Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Special Theory of Relativity (1905):** Showed that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant. This dismantled the Newtonian view of absolute time and space, demonstrating that time dilates and lengths contract at high speeds.\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation established that mass and energy are interchangeable—providing the theoretical basis for nuclear energy and explaining how stars generate power.\n* **Photoelectric Effect (1905):** Proposed that light travels in discrete energy packets (photons) rather than purely as a continuous wave. This breakthrough launched quantum theory and earned him the 1921 Nobel Prize in Physics.\n* **Brownian Motion (1905):** Mathematically explained the erratic movement of microscopic particles suspended in fluid, providing decisive empirical proof for the existence of atoms and molecules.\n* **General Theory of Relativity (1915):** Redefined gravity not as an invisible force pulling objects together, but as the curvature of four-dimensional spacetime caused by mass and energy. This predicted gravitational lensing, time dilation near massive bodies, black holes, and gravitational waves.",
+          "original_text": "Special Theory of Relativity (1905): Showed that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant. This dismantled the Newtonian view of absolute time and space, demonstrating that time dilates and lengths contract at high speeds.\nMass–Energy Equivalence (E = mc^2): Derived from special relativity, this equation established that mass and energy are interchangeable—providing the theoretical basis for nuclear energy and explaining how stars generate power.\nPhotoelectric Effect (1905): Proposed that light travels in discrete energy packets (photons) rather than purely as a continuous wave. This breakthrough launched quantum theory and earned him the 1921 Nobel Prize in Physics.\nBrownian Motion (1905): Mathematically explained the erratic movement of microscopic particles suspended in fluid, providing decisive empirical proof for the existence of atoms and molecules.\nGeneral Theory of Relativity (1915): Redefined gravity not as an invisible force pulling objects together, but as the curvature of four-dimensional spacetime caused by mass and energy. This predicted gravitational lensing, time dilation near massive bodies, black holes, and gravitational waves.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Key Milestones",
+          "original_text": "Key Milestones",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Beyond Physics",
+          "original_text": "Beyond Physics",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Einstein was an outspoken advocate for civil rights, pacifism, and international cooperation. Although he helped ignite quantum theory, he famously resisted its probabilistic nature—remarking that *\"God does not play dice with the universe\"*—and spent his final decades searching unsuccessfully for a unified field theory linking gravity and electromagnetism.",
+          "original_text": "Einstein was an outspoken advocate for civil rights, pacifism, and international cooperation. Although he helped ignite quantum theory, he famously resisted its probabilistic nature—remarking that \"God does not play dice with the universe\"—and spent his final decades searching unsuccessfully for a unified field theory linking gravity and electromagnetism.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Break down special and general relativity in plain English -> Explain Albert Einstein's theories of special and general relativity in plain English with everyday analogies.",
+          "original_text": "Break down special and general relativity in plain English -> Explain Albert Einstein's theories of special and general relativity in plain English with everyday analogies.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Explore Einstein's debates with Niels Bohr over quantum mechanics -> Explain the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "original_text": "Explore Einstein's debates with Niels Bohr over quantum mechanics -> Explain the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Learn about Einstein's political activism and civil rights work -> Tell me about Albert Einstein's political views, pacifism, and civil rights activism in the United States.",
+          "original_text": "Learn about Einstein's political activism and civil rights work -> Tell me about Albert Einstein's political views, pacifism, and civil rights activism in the United States.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

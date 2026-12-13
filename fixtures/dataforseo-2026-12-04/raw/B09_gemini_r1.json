@@ -1,0 +1,277 @@
+{
+  "id": "12041753-3391-0626-0000-539882716802",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0141 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-539882716802"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "real estate ke liye best crm software india mein",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B09|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "real estate ke liye best crm software india mein",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:31 +00:00",
+      "markdown": "India mein real estate ke liye \"best\" CRM aapke business ke size aur kaam ke tarike par depend karta hai—kya aap ek **individual broker/agency** hain ya ek **real estate builder/developer**.[wizix.in](https://wizix.in/blog/best-real-estate-software-india/#:~:text=*%20Sales%20and%20collection%20dashboards.%20Table_title%3A%203.,to%20yours%20%E2%80%94%20Wizix%20supports%20all%20three.)\n\nIndian property portals (99acres, Magicbricks, Housing.com) aur WhatsApp integration ke hisaab se sabse behtareen options niche diye gaye hain:[www.browndevs.com](https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Instead%20of%20acting%20like%20a%20generic%20CRM%2C,face%3A%20scattered%20inquiries.%20Real%20Estate%20Workflow%20Automation.)\n\n| CRM Software | Sabse Best Kiske Liye Hai | Khaas Features (India-Specific) | Approx. Pricing |\n| :--- | :--- | :--- | :--- |\n| **Sell.Do** | Mid se Large Builders aur Developers | Real-estate specific workflow, tower/unit inventory management, channel partner tracking, aur AI call analysis. | Custom (Enterprise level) |\n| **LeadSquared** | High-volume Sales Teams aur Multi-city Agencies | 99acres/Magicbricks/Meta ads se fast lead routing, field-sales tracking, aur automated drip marketing. | ~₹1,500 – ₹2,500 /user/month |\n| **TeleCRM** | Small Brokers aur Telecalling Teams | One-click auto-dialer, WhatsApp chat sync, call recording, aur simple follow-up reminders. | ₹599 – ₹749 /user/month |\n| **Zoho CRM** | Boutique Agencies aur Custom Needs | Poori tarah customizable modules, Zoho Books/Campaigns ke saath integration, aur strong mobile app. | Free (3 users tak) / ₹800+ /user/month |\n| **PropFlo** | Builders aur Construction Companies | Pre-sales se lekar booking, payment collection schedules, aur post-sales handover tak ka poora control. | Custom |\n| **91Leads / Trevion** | Independent Agents aur Chhoti Agencies | Budget-friendly, direct portal webhooks (NoBroker, 99acres, Housing), aur site-visit scheduler. | ₹199 – ₹999 /month |\n\n---\n\n### Sahi CRM kaise chunein?\n\n1.  **Agar aap ek Broker ya Chhoti Agency hain:** Aapko heavy inventory software ki zaroorat nahi hai. **TeleCRM** ya **Zoho CRM** chunein taaki Facebook ads aur property portals se aane wali leads par turant WhatsApp aur call follow-up ho sake.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Property%20businesses%20can%20configure%20it%20for%20residential%2C,lead%20activity%2C%20follow-up%20reminders%20and%20sales-team%20monitoring.)\n2.  **Agar aap ek Builder ya Developer hain:** Aapko unit-wise availability, payment milestones, aur broker (channel partner) commission track karna hoga.[wizix.in](https://wizix.in/blog/best-real-estate-software-india/#:~:text=Here's%20how%20to%20choose%20in%202026.%201.,and%20reminders.%20*%20Channel-partner%20management%20and%20commissions.) Iske liye **Sell.Do** ya **PropFlo** sabse behtar hain kyunki ye specifically Indian construction workflows ke liye bane hain.[www.proptechbuzz.com](https://www.proptechbuzz.com/blog/top-10-real-estate-crm-software-in-india#:~:text=ISO%2027001%E2%80%93compliant%20platform%20with%20quick%20go-live%20timelines,is%20the%20strongest%20candidate%20to%20evaluate%20first.)\n3.  **Zaroori Integrations check karein:** Koi bhi CRM lene se pehle ye confirm karein ki usme **WhatsApp Business API**, **IVR (Cloud Telephony)**, aur **99acres/Magicbricks/Housing.com** ka direct integration bina kisi third-party tool ke mil raha hai ya nahi.[www.browndevs.com](https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Follow-up%20reminders%20triggered.%20Booking%20status%20tracked.%20This,teams.%20Small%20agencies.%20Growing%20real%20estate%20companies.)\n\nReal estate CRM lene se pehle ki checklist banayein -> India mein real estate CRM software kharidne se pehle kaunse 10 zaroori features aur integrations check karne chahiye?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Real Estate Software for Builders in India (2026 Guide) - Wizix",
+          "snippet": "* Sales and collection dashboards. Table_title: 3. Cloud vs one-time cost \nTable_content: | Model | Cost pattern | Verdict | | --- | --- | --- | | \nSubscription |...",
+          "domain": "wizix.in",
+          "url": "https://wizix.in/blog/best-real-estate-software-india/#:~:text=*%20Sales%20and%20collection%20dashboards.%20Table_title%3A%203.,to%20yours%20%E2%80%94%20Wizix%20supports%20all%20three.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTIGyTio6pVwXkEbm9Iq9cD5PMtcWD_n8RVi_2W1y4Fmr3ZfvdypTDbzHnKZ346KdLElAAuY7KCK-fxqAD2-vEUSsIg",
+          "source_name": "Wizix",
+          "publication_date": null,
+          "markdown": "India mein real estate ke liye \"best\" CRM aapke business ke size aur kaam ke tarike par depend karta hai—kya aap ek **individual broker/agency** hain ya ek **real estate builder/developer**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "8 Best CRM Software for Real Estate Agents in India (2026)",
+          "snippet": "Instead of acting like a generic CRM, Trevion works more like a complete \nreal estate sales and operations system. Why Trevion CRM Works Well for \nReal Estate. Mo...",
+          "domain": "www.browndevs.com",
+          "url": "https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Instead%20of%20acting%20like%20a%20generic%20CRM%2C,face%3A%20scattered%20inquiries.%20Real%20Estate%20Workflow%20Automation.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSv2VjW8l-O2SnsPzwnsTKugYiAyvq5n1yui5jIXQWQlID-Zy5DuW3tCMikQBBwilxy6ge0_QZn2Tq0PG3QDEVYSwel_uc_tkUGMHqB",
+          "source_name": "Brown Devs",
+          "publication_date": null,
+          "markdown": "Indian property portals (99acres, Magicbricks, Housing.com) aur WhatsApp integration ke hisaab se sabse behtareen options niche diye gaye hain:"
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+          "snippet": "Property businesses can configure it for residential, commercial, leasing \nor channel-sales pipelines. Best for: Independent agencies, small \nbrokerages and comme...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Property%20businesses%20can%20configure%20it%20for%20residential%2C,lead%20activity%2C%20follow-up%20reminders%20and%20sales-team%20monitoring.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "**TeleCRM** ya **Zoho CRM** chunein taaki Facebook ads aur property portals se aane wali leads par turant WhatsApp aur call follow-up ho sake."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Real Estate Software for Builders in India (2026 Guide) - Wizix",
+          "snippet": "Here's how to choose in 2026. 1. CRM and inventory must be one system. If \nleads live in one tool and unit availability in another, sales teams \nover-promise and ...",
+          "domain": "wizix.in",
+          "url": "https://wizix.in/blog/best-real-estate-software-india/#:~:text=Here's%20how%20to%20choose%20in%202026.%201.,and%20reminders.%20*%20Channel-partner%20management%20and%20commissions.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTIGyTio6pVwXkEbm9Iq9cD5PMtcWD_n8RVi_2W1y4Fmr3ZfvdypTDbzHnKZ346KdLElAAuY7KCK-fxqAD2-vEUSsIg",
+          "source_name": "Wizix",
+          "publication_date": null,
+          "markdown": "Aapko unit-wise availability, payment milestones, aur broker (channel partner) commission track karna hoga."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Real Estate CRM Software in India 2026 - PropTechBuzz",
+          "snippet": "ISO 27001–compliant platform with quick go-live timelines (often within \ndays). Recommended for: Mid to large developers, builders, and \nsophisticated brokers who...",
+          "domain": "www.proptechbuzz.com",
+          "url": "https://www.proptechbuzz.com/blog/top-10-real-estate-crm-software-in-india#:~:text=ISO%2027001%E2%80%93compliant%20platform%20with%20quick%20go-live%20timelines,is%20the%20strongest%20candidate%20to%20evaluate%20first.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQaWAD5yCMtYy8Wok2M4BxAQWp8eMYeiii3UjgZvBQoCEPnNmJ7DfwbDPPl0byJulQzOAKrZpxGGNe23j0Ang8uYMYR1cZ7wlRdrhQPktia",
+          "source_name": "PropTechBuzz",
+          "publication_date": null,
+          "markdown": "Iske liye **Sell.Do** ya **PropFlo** sabse behtar hain kyunki ye specifically Indian construction workflows ke liye bane hain."
+        },
+        {
+          "type": "gemini_source",
+          "title": "8 Best CRM Software for Real Estate Agents in India (2026)",
+          "snippet": "Follow-up reminders triggered. Booking status tracked. This makes the \nsystem highly practical for busy sales teams handling large inquiry volumes \ndaily. Key Fea...",
+          "domain": "www.browndevs.com",
+          "url": "https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Follow-up%20reminders%20triggered.%20Booking%20status%20tracked.%20This,teams.%20Small%20agencies.%20Growing%20real%20estate%20companies.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSv2VjW8l-O2SnsPzwnsTKugYiAyvq5n1yui5jIXQWQlID-Zy5DuW3tCMikQBBwilxy6ge0_QZn2Tq0PG3QDEVYSwel_uc_tkUGMHqB",
+          "source_name": "Brown Devs",
+          "publication_date": null,
+          "markdown": "Koi bhi CRM lene se pehle ye confirm karein ki usme **WhatsApp Business API**, **IVR (Cloud Telephony)**, aur **99acres/Magicbricks/Housing.com** ka direct integration bina kisi third-party tool ke mil raha hai ya nahi."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "India mein real estate ke liye \"best\" CRM aapke business ke size aur kaam ke tarike par depend karta hai—kya aap ek **individual broker/agency** hain ya ek **real estate builder/developer**.[wizix.in](https://wizix.in/blog/best-real-estate-software-india/#:~:text=*%20Sales%20and%20collection%20dashboards.%20Table_title%3A%203.,to%20yours%20%E2%80%94%20Wizix%20supports%20all%20three.)",
+          "original_text": "India mein real estate ke liye \"best\" CRM aapke business ke size aur kaam ke tarike par depend karta hai—kya aap ek individual broker/agency hain ya ek real estate builder/developer.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Real Estate Software for Builders in India (2026 Guide) - Wizix",
+              "snippet": "* Sales and collection dashboards. Table_title: 3. Cloud vs one-time cost \nTable_content: | Model | Cost pattern | Verdict | | --- | --- | --- | | \nSubscription |...",
+              "domain": "wizix.in",
+              "url": "https://wizix.in/blog/best-real-estate-software-india/#:~:text=*%20Sales%20and%20collection%20dashboards.%20Table_title%3A%203.,to%20yours%20%E2%80%94%20Wizix%20supports%20all%20three.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTIGyTio6pVwXkEbm9Iq9cD5PMtcWD_n8RVi_2W1y4Fmr3ZfvdypTDbzHnKZ346KdLElAAuY7KCK-fxqAD2-vEUSsIg",
+              "source_name": "Wizix",
+              "publication_date": null,
+              "markdown": "India mein real estate ke liye \"best\" CRM aapke business ke size aur kaam ke tarike par depend karta hai—kya aap ek **individual broker/agency** hain ya ek **real estate builder/developer**."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Indian property portals (99acres, Magicbricks, Housing.com) aur WhatsApp integration ke hisaab se sabse behtareen options niche diye gaye hain:[www.browndevs.com](https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Instead%20of%20acting%20like%20a%20generic%20CRM%2C,face%3A%20scattered%20inquiries.%20Real%20Estate%20Workflow%20Automation.)",
+          "original_text": "Indian property portals (99acres, Magicbricks, Housing.com) aur WhatsApp integration ke hisaab se sabse behtareen options niche diye gaye hain:",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "8 Best CRM Software for Real Estate Agents in India (2026)",
+              "snippet": "Instead of acting like a generic CRM, Trevion works more like a complete \nreal estate sales and operations system. Why Trevion CRM Works Well for \nReal Estate. Mo...",
+              "domain": "www.browndevs.com",
+              "url": "https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Instead%20of%20acting%20like%20a%20generic%20CRM%2C,face%3A%20scattered%20inquiries.%20Real%20Estate%20Workflow%20Automation.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSv2VjW8l-O2SnsPzwnsTKugYiAyvq5n1yui5jIXQWQlID-Zy5DuW3tCMikQBBwilxy6ge0_QZn2Tq0PG3QDEVYSwel_uc_tkUGMHqB",
+              "source_name": "Brown Devs",
+              "publication_date": null,
+              "markdown": "Indian property portals (99acres, Magicbricks, Housing.com) aur WhatsApp integration ke hisaab se sabse behtareen options niche diye gaye hain:"
+            }
+          ]
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| CRM Software | Sabse Best Kiske Liye Hai | Khaas Features (India-Specific) | Approx. Pricing |\n| :--- | :--- | :--- | :--- |\n| **Sell.Do** | Mid se Large Builders aur Developers | Real-estate specific workflow, tower/unit inventory management, channel partner tracking, aur AI call analysis. | Custom (Enterprise level) |\n| **LeadSquared** | High-volume Sales Teams aur Multi-city Agencies | 99acres/Magicbricks/Meta ads se fast lead routing, field-sales tracking, aur automated drip marketing. | ~₹1,500 – ₹2,500 /user/month |\n| **TeleCRM** | Small Brokers aur Telecalling Teams | One-click auto-dialer, WhatsApp chat sync, call recording, aur simple follow-up reminders. | ₹599 – ₹749 /user/month |\n| **Zoho CRM** | Boutique Agencies aur Custom Needs | Poori tarah customizable modules, Zoho Books/Campaigns ke saath integration, aur strong mobile app. | Free (3 users tak) / ₹800+ /user/month |\n| **PropFlo** | Builders aur Construction Companies | Pre-sales se lekar booking, payment collection schedules, aur post-sales handover tak ka poora control. | Custom |\n| **91Leads / Trevion** | Independent Agents aur Chhoti Agencies | Budget-friendly, direct portal webhooks (NoBroker, 99acres, Housing), aur site-visit scheduler. | ₹199 – ₹999 /month |",
+          "original_text": "CRM Software\tSabse Best Kiske Liye Hai\tKhaas Features (India-Specific)\tApprox. Pricing\nSell.Do\tMid se Large Builders aur Developers\tReal-estate specific workflow, tower/unit inventory management, channel partner tracking, aur AI call analysis.\tCustom (Enterprise level)\nLeadSquared\tHigh-volume Sales Teams aur Multi-city Agencies\t99acres/Magicbricks/Meta ads se fast lead routing, field-sales tracking, aur automated drip marketing.\t~₹1,500 – ₹2,500 /user/month\nTeleCRM\tSmall Brokers aur Telecalling Teams\tOne-click auto-dialer, WhatsApp chat sync, call recording, aur simple follow-up reminders.\t₹599 – ₹749 /user/month\nZoho CRM\tBoutique Agencies aur Custom Needs\tPoori tarah customizable modules, Zoho Books/Campaigns ke saath integration, aur strong mobile app.\tFree (3 users tak) / ₹800+ /user/month\nPropFlo\tBuilders aur Construction Companies\tPre-sales se lekar booking, payment collection schedules, aur post-sales handover tak ka poora control.\tCustom\n91Leads / Trevion\tIndependent Agents aur Chhoti Agencies\tBudget-friendly, direct portal webhooks (NoBroker, 99acres, Housing), aur site-visit scheduler.\t₹199 – ₹999 /month",
+          "table": {
+            "table_header": [
+              "CRM Software",
+              "Sabse Best Kiske Liye Hai",
+              "Khaas Features (India-Specific)",
+              "Approx. Pricing"
+            ],
+            "table_content": [
+              [
+                "Sell.Do",
+                "Mid se Large Builders aur Developers",
+                "Real-estate specific workflow, tower/unit inventory management, channel partner tracking, aur AI call analysis.",
+                "Custom (Enterprise level)"
+              ],
+              [
+                "LeadSquared",
+                "High-volume Sales Teams aur Multi-city Agencies",
+                "99acres/Magicbricks/Meta ads se fast lead routing, field-sales tracking, aur automated drip marketing.",
+                "~₹1,500 – ₹2,500 /user/month"
+              ],
+              [
+                "TeleCRM",
+                "Small Brokers aur Telecalling Teams",
+                "One-click auto-dialer, WhatsApp chat sync, call recording, aur simple follow-up reminders.",
+                "₹599 – ₹749 /user/month"
+              ],
+              [
+                "Zoho CRM",
+                "Boutique Agencies aur Custom Needs",
+                "Poori tarah customizable modules, Zoho Books/Campaigns ke saath integration, aur strong mobile app.",
+                "Free (3 users tak) / ₹800+ /user/month"
+              ],
+              [
+                "PropFlo",
+                "Builders aur Construction Companies",
+                "Pre-sales se lekar booking, payment collection schedules, aur post-sales handover tak ka poora control.",
+                "Custom"
+              ],
+              [
+                "91Leads / Trevion",
+                "Independent Agents aur Chhoti Agencies",
+                "Budget-friendly, direct portal webhooks (NoBroker, 99acres, Housing), aur site-visit scheduler.",
+                "₹199 – ₹999 /month"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Sahi CRM kaise chunein?",
+          "original_text": "Sahi CRM kaise chunein?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "1.  **Agar aap ek Broker ya Chhoti Agency hain:** Aapko heavy inventory software ki zaroorat nahi hai. **TeleCRM** ya **Zoho CRM** chunein taaki Facebook ads aur property portals se aane wali leads par turant WhatsApp aur call follow-up ho sake.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Property%20businesses%20can%20configure%20it%20for%20residential%2C,lead%20activity%2C%20follow-up%20reminders%20and%20sales-team%20monitoring.)\n2.  **Agar aap ek Builder ya Developer hain:** Aapko unit-wise availability, payment milestones, aur broker (channel partner) commission track karna hoga.[wizix.in](https://wizix.in/blog/best-real-estate-software-india/#:~:text=Here's%20how%20to%20choose%20in%202026.%201.,and%20reminders.%20*%20Channel-partner%20management%20and%20commissions.) Iske liye **Sell.Do** ya **PropFlo** sabse behtar hain kyunki ye specifically Indian construction workflows ke liye bane hain.[www.proptechbuzz.com](https://www.proptechbuzz.com/blog/top-10-real-estate-crm-software-in-india#:~:text=ISO%2027001%E2%80%93compliant%20platform%20with%20quick%20go-live%20timelines,is%20the%20strongest%20candidate%20to%20evaluate%20first.)\n3.  **Zaroori Integrations check karein:** Koi bhi CRM lene se pehle ye confirm karein ki usme **WhatsApp Business API**, **IVR (Cloud Telephony)**, aur **99acres/Magicbricks/Housing.com** ka direct integration bina kisi third-party tool ke mil raha hai ya nahi.[www.browndevs.com](https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Follow-up%20reminders%20triggered.%20Booking%20status%20tracked.%20This,teams.%20Small%20agencies.%20Growing%20real%20estate%20companies.)",
+          "original_text": "Agar aap ek Broker ya Chhoti Agency hain: Aapko heavy inventory software ki zaroorat nahi hai. TeleCRM ya Zoho CRM chunein taaki Facebook ads aur property portals se aane wali leads par turant WhatsApp aur call follow-up ho sake.\nAgar aap ek Builder ya Developer hain: Aapko unit-wise availability, payment milestones, aur broker (channel partner) commission track karna hoga. Iske liye Sell.Do ya PropFlo sabse behtar hain kyunki ye specifically Indian construction workflows ke liye bane hain.\nZaroori Integrations check karein: Koi bhi CRM lene se pehle ye confirm karein ki usme WhatsApp Business API, IVR (Cloud Telephony), aur 99acres/Magicbricks/Housing.com ka direct integration bina kisi third-party tool ke mil raha hai ya nahi.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "10 Best Real Estate CRM Software in India for 2026 - FlowZo",
+              "snippet": "Property businesses can configure it for residential, commercial, leasing \nor channel-sales pipelines. Best for: Independent agencies, small \nbrokerages and comme...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-real-estate#:~:text=Property%20businesses%20can%20configure%20it%20for%20residential%2C,lead%20activity%2C%20follow-up%20reminders%20and%20sales-team%20monitoring.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "**TeleCRM** ya **Zoho CRM** chunein taaki Facebook ads aur property portals se aane wali leads par turant WhatsApp aur call follow-up ho sake."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Real Estate Software for Builders in India (2026 Guide) - Wizix",
+              "snippet": "Here's how to choose in 2026. 1. CRM and inventory must be one system. If \nleads live in one tool and unit availability in another, sales teams \nover-promise and ...",
+              "domain": "wizix.in",
+              "url": "https://wizix.in/blog/best-real-estate-software-india/#:~:text=Here's%20how%20to%20choose%20in%202026.%201.,and%20reminders.%20*%20Channel-partner%20management%20and%20commissions.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTIGyTio6pVwXkEbm9Iq9cD5PMtcWD_n8RVi_2W1y4Fmr3ZfvdypTDbzHnKZ346KdLElAAuY7KCK-fxqAD2-vEUSsIg",
+              "source_name": "Wizix",
+              "publication_date": null,
+              "markdown": "Aapko unit-wise availability, payment milestones, aur broker (channel partner) commission track karna hoga."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Real Estate CRM Software in India 2026 - PropTechBuzz",
+              "snippet": "ISO 27001–compliant platform with quick go-live timelines (often within \ndays). Recommended for: Mid to large developers, builders, and \nsophisticated brokers who...",
+              "domain": "www.proptechbuzz.com",
+              "url": "https://www.proptechbuzz.com/blog/top-10-real-estate-crm-software-in-india#:~:text=ISO%2027001%E2%80%93compliant%20platform%20with%20quick%20go-live%20timelines,is%20the%20strongest%20candidate%20to%20evaluate%20first.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQaWAD5yCMtYy8Wok2M4BxAQWp8eMYeiii3UjgZvBQoCEPnNmJ7DfwbDPPl0byJulQzOAKrZpxGGNe23j0Ang8uYMYR1cZ7wlRdrhQPktia",
+              "source_name": "PropTechBuzz",
+              "publication_date": null,
+              "markdown": "Iske liye **Sell.Do** ya **PropFlo** sabse behtar hain kyunki ye specifically Indian construction workflows ke liye bane hain."
+            },
+            {
+              "type": "gemini_source",
+              "title": "8 Best CRM Software for Real Estate Agents in India (2026)",
+              "snippet": "Follow-up reminders triggered. Booking status tracked. This makes the \nsystem highly practical for busy sales teams handling large inquiry volumes \ndaily. Key Fea...",
+              "domain": "www.browndevs.com",
+              "url": "https://www.browndevs.com/blogs/8-best-crm-software-for-real-estate-agents-in-india-2026#:~:text=Follow-up%20reminders%20triggered.%20Booking%20status%20tracked.%20This,teams.%20Small%20agencies.%20Growing%20real%20estate%20companies.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSv2VjW8l-O2SnsPzwnsTKugYiAyvq5n1yui5jIXQWQlID-Zy5DuW3tCMikQBBwilxy6ge0_QZn2Tq0PG3QDEVYSwel_uc_tkUGMHqB",
+              "source_name": "Brown Devs",
+              "publication_date": null,
+              "markdown": "Koi bhi CRM lene se pehle ye confirm karein ki usme **WhatsApp Business API**, **IVR (Cloud Telephony)**, aur **99acres/Magicbricks/Housing.com** ka direct integration bina kisi third-party tool ke mil raha hai ya nahi."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Real estate CRM lene se pehle ki checklist banayein -> India mein real estate CRM software kharidne se pehle kaunse 10 zaroori features aur integrations check karne chahiye?",
+          "original_text": "Real estate CRM lene se pehle ki checklist banayein -> India mein real estate CRM software kharidne se pehle kaunse 10 zaroori features aur integrations check karne chahiye?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

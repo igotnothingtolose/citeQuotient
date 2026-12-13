@@ -1,0 +1,275 @@
+{
+  "id": "12041753-3391-0626-0000-f3a323fd9a3d",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0355 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-f3a323fd9a3d"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "dark spots ke liye best serum kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C09|chatgpt|2",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "dark spots ke liye best serum kaunsa hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=dark%20spots%20ke%20liye%20best%20serum%20kaunsa%20hai&hints=search",
+      "datetime": "2026-12-04 17:54:31 +00:00",
+      "markdown": "Dark spots, pigmentation aur acne ke marks hatane ke liye **Alpha Arbutin, Niacinamide aur Azelaic Acid** wale serums achhe options hain. ❤️\n\nMeri recommendation\\:\n\n## Dark spots ke liye best serums\n\n![Minimalist Alpha Arbutin 2% Face Serum](https://images.openai.com/static-rsc-4/AzyOb3b4-fPXKyjKk7lKUEevbn9GU4WXVMrgfBmkMNAR59ltlVWT8wd5O_e6FJdmVDT-4eDWLC6V4hLV4PuEwaVKNf22VL-yzI33SmSkKy-yFeFKEVGY_XKZurb2CFoTXtYPA2XQVWiQdiVCmerOSm_cpMc2aLkNwr4Kc_bWB7BkLIHeRF4V2Ow_JRsJcec4?purpose=fullsize)\n\n**1\\. Minimalist 2% Alpha Arbutin Serum**\n\n(My pick for general dark spots)\n\n- Pigmentation aur uneven skin tone ke liye.\n- Dark spots ko gradually fade karne mein help.\n\n---\n\n![THE ORDINARY Serum Niacinamide 10% + Zinc 1% | Visage | ICI PARIS XL](https://images.openai.com/static-rsc-4/fG1QbBxj6Y1q-KxJqov-jnTP8dP2QPkZAbmazlOxk4a7yGCwvNTNWVdVoH2u5bAtHlKGwJKgUJPSW6nwkSKQ1_X0ISNLet3JmGKprzTRcH-ev71fOwTDXgQKTXDk6cm9m8n0FjkewyiJORzu-jKwJV8h-JyetC7Jy3uazEH1RIlb0LolbI8c_KohCGbnnqad?purpose=fullsize)\n\n**2\\. The Ordinary Niacinamide 10% + Zinc 1%**\n\n- Acne marks ke liye.\n- Excess oil aur uneven skin tone mein helpful.\n\n---\n\n![Hitta lägsta pris på The INKEY List 10% Azelaic Acid Serum 30ml](https://images.openai.com/static-rsc-4/GaahAd5X8y0u_TbZg5BZG7dcixlx_bzDLhyhRUleDRceb7VzB5pwJYF4dk5VCBWktHMmc9kXnWBWFarwm4juVt61MayZlnrc79bGIBy1nbtc8Ub4NZdNJGV3bIwp7bSqxnXitbFi37WR6JkBxh1FQg05w_ZZwNFKngAFIkRBqr3g0nEk-1-QFOzTfFvlY4iC?purpose=fullsize)\n\n**3\\. Azelaic Acid 10%**\n\n- Pimple ke purane daag.\n- Acne-related pigmentation ke liye achha option.\n\n**Important\\:** Subah SPF 50 sunscreen zaroor lagana. Sunscreen ke bina pigmentation dobara dark ho sakti hai. Results aane mein 8–12 weeks ya zyada lag sakte hain. [www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)[onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=8)\n\n## Aap mujhe 3 baatein bata dijiye\\:\n\n**1\\. Aapki skin type kya hai?**\n\n---\n\n**2\\. Dark spots kis tarah ke hain?**\n\n---\n\n**3\\. Skin sensitive hai?**\n\n[Submit]\n\nMain aapke answers ke according ek best serum recommend karungi, jo pigmentation kam karne mein help kare aur skin ko unnecessary irritate bhi na kare. ❤️",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "How to fade dark spots in darker skin tones",
+          "description": "WHAT TREATMENTS DO DERMATOLOGISTS RECOMMEND FOR HYPERPIGMENTATION?  Effective treatment for dark spots and patches begins with sunscreen.  To get the protection you need to prevent (and help clear) d...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?pp=1&utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "How to fade dark spots in darker skin tones",
+          "description": "HOW TO FADE DARK SPOTS IN DARKER SKIN TONES  Have you tried treating dark spots on your own without getting the results you want? Do you see new dark spots appear as others fade?  If you answered yes...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://doi.org/10.46889/JDR.2026.7113?utm_source=chatgpt.com",
+          "domain": "doi.org",
+          "title": "Hyperpigmentation Management Perspectives: A Nationwide Survey of Indian Dermatologists - Athenaeum Scientific Publishers",
+          "description": "This survey study aimed to assess the clinical practices, treatment preferences and perceptions of Indian dermatologists in managing hyperpigmentation.  Methods: A pan-India survey was conducted in 20...",
+          "breadcrumb": "doi.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13617359/?utm_source=chatgpt.com",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "title": "Hyperpigmentation Disorders Management in India: A Delphi Based Expert Consensus on Epidemiology, Therapeutic Challenges, and the Evolving Role of Dermocosmetics",
+          "description": "Hydroquinone, retinoids, kojic acid, azelaic acid, and niacinamide are front line treatment options for skin depigmentation in current practices, and many of these topical agents function through the...",
+          "breadcrumb": "nih.gov"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jocd.71188?utm_source=chatgpt.com",
+          "domain": "onlinelibrary.wiley.com",
+          "title": "Hyperpigmentation Disorders Management in India: A Delphi Based Expert Consensus on Epidemiology, Therapeutic Challenges, and the Evolving Role of Dermocosmetics",
+          "description": "1.2 CURRENT TREATMENT LANDSCAPE AND LIMITATIONS  A diverse array of treatment practices exists for managing hyperpigmentation, ranging from topical agents to in clinic procedures. Hydroquinone, retino...",
+          "breadcrumb": "wiley.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://dermaprotocol.org/best-for/dark-spots/?utm_source=chatgpt.com",
+          "domain": "dermaprotocol.org",
+          "title": "Best Ingredients for Dark Spots, Ranked by Evidence",
+          "description": "BEST INGREDIENTS FOR DARK SPOTS, RANKED BY EVIDENCE  Azelaic acid, niacinamide, tranexamic acid, vitamin C and more, ranked by how strong the evidence is for fading dark spots, melasma and post-acne...",
+          "breadcrumb": "dermaprotocol.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.pingmedoc.com/pharmacy/buying-guides/best-dark-spot-cream-india?utm_source=chatgpt.com",
+          "domain": "www.pingmedoc.com",
+          "title": "Best Cream for Dark Spots & Pigmentation in India 2026 | PingMeDoc",
+          "description": "Buying guide · Updated 4 November 2026  BEST CREAM FOR DARK SPOTS AND PIGMENTATION IN INDIA  Dark spots fade slowly, and the cream matters less than the sunscreen you wear with it. Marks left by pimp...",
+          "breadcrumb": "pingmedoc.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.eucerin.in/skin-concerns/hyperpigmentation/best-ingredients?utm_source=chatgpt.com",
+          "domain": "www.eucerin.in",
+          "title": "Dermatologist Recommended Best Ingredients for Hyperpigmentation",
+          "description": "THE BEST INGREDIENTS IN FACE SERUMS TO TREAT HYPERPIGMENTATION  5 min. read  Show more  Hyperpigmentation is a common skin concern that shows up as darkened patches, anywhere on the skin. Targeted to...",
+          "breadcrumb": "eucerin.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.academia.edu/164687634/Hyperpigmentation_Management_Perspectives_A_Nationwide_Survey_of_Indian_Dermatologists?utm_source=chatgpt.com",
+          "domain": "www.academia.edu",
+          "title": "Hyperpigmentation Management Perspectives: A Nationwide Survey of Indian Dermatologists",
+          "description": "Sun exposure (59.2%) was identified as the leading etiological factor, followed by hormonal changes (26.4%) and acne (14.4%). Hydroquinone combinations (45.5%) were the preferred first-line agent, whi...",
+          "breadcrumb": "academia.edu"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.hindustantimes.com/lifestyle/fashion/which-serum-is-best-for-pigmentation-experts-recommend-these-ingredients-to-look-for-in-an-anti-pigmentation-face-serum-101787206863548.html/?utm_source=chatgpt.com",
+          "domain": "www.hindustantimes.com",
+          "title": "Which serum is best for pigmentation? Experts recommend these ingredients to look for in an anti-pigmentation face serum | Fashion Trends",
+          "description": "WHICH SERUM IS BEST FOR PIGMENTATION? EXPERTS RECOMMEND THESE INGREDIENTS TO LOOK FOR IN AN ANTI-PIGMENTATION FACE SERUM  By Shweta Pandey  Published on: Aug 20, 2026 03:00 pm IST  ARE YOU WORRIED AB...",
+          "breadcrumb": "hindustantimes.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://cosmecell.com/blogs/news/best-serum-for-pigmentation-indian-skin?utm_source=chatgpt.com",
+          "domain": "cosmecell.com",
+          "title": "Best Serum for Pigmentation on Indian Skin | Cosmecell",
+          "description": "1. Home 2. Skincare Guides & Ingredient Science 3. Best Serum for Pigmentation on Indian Skin: Azelaic Acid vs Niacinamide vs Alpha Arbutin vs Vitamin C  Image: Cosmecell guide: best serum for pigmen...",
+          "breadcrumb": "cosmecell.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://cureskin.com/indianskincaredecoder/concern/concern-dark-spots-and-hyperpigmentation?utm_source=chatgpt.com",
+          "domain": "cureskin.com",
+          "title": "Dark Spots And Hyperpigmentation — ingredients Indian dermatologists commonly recommend | CureSkin",
+          "description": "Skin concern · 🇮🇳 India  DARK SPOTS AND HYPERPIGMENTATION: WHAT INDIAN DERMATOLOGISTS COMMONLY RECOMMEND  Medically reviewed by Dr. Charu Sharma, Head of Dermatology · CureSkin · 4 October 2026  Comm...",
+          "breadcrumb": "cureskin.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "How to fade dark spots in darker skin tones",
+          "snippet": null,
+          "domain": "www.aad.org",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "American Academy of Dermatology",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "snippet": null,
+          "domain": "onlinelibrary.wiley.com",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=8",
+          "thumbnail": null,
+          "source_name": "Wiley Online Library",
+          "publication_date": "2026-06-11 04:32:28 +00:00",
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "dermatologist recommended ingredients dark spots hyperpigmentation niacinamide azelaic acid alpha arbutin sunscreen India"
+      ],
+      "brand_entities": null,
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Dark spots, pigmentation aur acne ke marks hatane ke liye **Alpha Arbutin, Niacinamide aur Azelaic Acid** wale serums achhe options hain. ❤️\n\nMeri recommendation\\:\n\n## Dark spots ke liye best serums\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Minimalist Alpha Arbutin 2% Face Serum](https://images.openai.com/static-rsc-4/AzyOb3b4-fPXKyjKk7lKUEevbn9GU4WXVMrgfBmkMNAR59ltlVWT8wd5O_e6FJdmVDT-4eDWLC6V4hLV4PuEwaVKNf22VL-yzI33SmSkKy-yFeFKEVGY_XKZurb2CFoTXtYPA2XQVWiQdiVCmerOSm_cpMc2aLkNwr4Kc_bWB7BkLIHeRF4V2Ow_JRsJcec4?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://millies.ie/products/minimalist-alpha-arbutin-2-face-serum",
+              "alt": "Minimalist Alpha Arbutin 2% Face Serum",
+              "image_url": "https://images.openai.com/static-rsc-4/AzyOb3b4-fPXKyjKk7lKUEevbn9GU4WXVMrgfBmkMNAR59ltlVWT8wd5O_e6FJdmVDT-4eDWLC6V4hLV4PuEwaVKNf22VL-yzI33SmSkKy-yFeFKEVGY_XKZurb2CFoTXtYPA2XQVWiQdiVCmerOSm_cpMc2aLkNwr4Kc_bWB7BkLIHeRF4V2Ow_JRsJcec4?purpose=fullsize",
+              "markdown": "![Minimalist Alpha Arbutin 2% Face Serum](https://images.openai.com/static-rsc-4/AzyOb3b4-fPXKyjKk7lKUEevbn9GU4WXVMrgfBmkMNAR59ltlVWT8wd5O_e6FJdmVDT-4eDWLC6V4hLV4PuEwaVKNf22VL-yzI33SmSkKy-yFeFKEVGY_XKZurb2CFoTXtYPA2XQVWiQdiVCmerOSm_cpMc2aLkNwr4Kc_bWB7BkLIHeRF4V2Ow_JRsJcec4?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**1\\. Minimalist 2% Alpha Arbutin Serum**\n\n(My pick for general dark spots)\n\n- Pigmentation aur uneven skin tone ke liye.\n- Dark spots ko gradually fade karne mein help.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": "![THE ORDINARY Serum Niacinamide 10% + Zinc 1% | Visage | ICI PARIS XL](https://images.openai.com/static-rsc-4/fG1QbBxj6Y1q-KxJqov-jnTP8dP2QPkZAbmazlOxk4a7yGCwvNTNWVdVoH2u5bAtHlKGwJKgUJPSW6nwkSKQ1_X0ISNLet3JmGKprzTRcH-ev71fOwTDXgQKTXDk6cm9m8n0FjkewyiJORzu-jKwJV8h-JyetC7Jy3uazEH1RIlb0LolbI8c_KohCGbnnqad?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.iciparisxl.be/fr/the-ordinary/serum/niacinamide-10-zinc-1/p/BP_1168493?varSel=1168514",
+              "alt": "THE ORDINARY Serum Niacinamide 10% + Zinc 1% | Visage | ICI PARIS XL",
+              "image_url": "https://images.openai.com/static-rsc-4/fG1QbBxj6Y1q-KxJqov-jnTP8dP2QPkZAbmazlOxk4a7yGCwvNTNWVdVoH2u5bAtHlKGwJKgUJPSW6nwkSKQ1_X0ISNLet3JmGKprzTRcH-ev71fOwTDXgQKTXDk6cm9m8n0FjkewyiJORzu-jKwJV8h-JyetC7Jy3uazEH1RIlb0LolbI8c_KohCGbnnqad?purpose=fullsize",
+              "markdown": "![THE ORDINARY Serum Niacinamide 10% + Zinc 1% | Visage | ICI PARIS XL](https://images.openai.com/static-rsc-4/fG1QbBxj6Y1q-KxJqov-jnTP8dP2QPkZAbmazlOxk4a7yGCwvNTNWVdVoH2u5bAtHlKGwJKgUJPSW6nwkSKQ1_X0ISNLet3JmGKprzTRcH-ev71fOwTDXgQKTXDk6cm9m8n0FjkewyiJORzu-jKwJV8h-JyetC7Jy3uazEH1RIlb0LolbI8c_KohCGbnnqad?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**2\\. The Ordinary Niacinamide 10% + Zinc 1%**\n\n- Acne marks ke liye.\n- Excess oil aur uneven skin tone mein helpful.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": "![Hitta lägsta pris på The INKEY List 10% Azelaic Acid Serum 30ml](https://images.openai.com/static-rsc-4/GaahAd5X8y0u_TbZg5BZG7dcixlx_bzDLhyhRUleDRceb7VzB5pwJYF4dk5VCBWktHMmc9kXnWBWFarwm4juVt61MayZlnrc79bGIBy1nbtc8Ub4NZdNJGV3bIwp7bSqxnXitbFi37WR6JkBxh1FQg05w_ZZwNFKngAFIkRBqr3g0nEk-1-QFOzTfFvlY4iC?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://vegobeauty.se/produkt/the-inkey-list-super-solutions-10-azelaic-acid-serum-30ml/",
+              "alt": "Hitta lägsta pris på The INKEY List 10% Azelaic Acid Serum 30ml",
+              "image_url": "https://images.openai.com/static-rsc-4/GaahAd5X8y0u_TbZg5BZG7dcixlx_bzDLhyhRUleDRceb7VzB5pwJYF4dk5VCBWktHMmc9kXnWBWFarwm4juVt61MayZlnrc79bGIBy1nbtc8Ub4NZdNJGV3bIwp7bSqxnXitbFi37WR6JkBxh1FQg05w_ZZwNFKngAFIkRBqr3g0nEk-1-QFOzTfFvlY4iC?purpose=fullsize",
+              "markdown": "![Hitta lägsta pris på The INKEY List 10% Azelaic Acid Serum 30ml](https://images.openai.com/static-rsc-4/GaahAd5X8y0u_TbZg5BZG7dcixlx_bzDLhyhRUleDRceb7VzB5pwJYF4dk5VCBWktHMmc9kXnWBWFarwm4juVt61MayZlnrc79bGIBy1nbtc8Ub4NZdNJGV3bIwp7bSqxnXitbFi37WR6JkBxh1FQg05w_ZZwNFKngAFIkRBqr3g0nEk-1-QFOzTfFvlY4iC?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**3\\. Azelaic Acid 10%**\n\n- Pimple ke purane daag.\n- Acne-related pigmentation ke liye achha option.\n\n**Important\\:** Subah SPF 50 sunscreen zaroor lagana. Sunscreen ke bina pigmentation dobara dark ho sakti hai. Results aane mein 8–12 weeks ya zyada lag sakte hain. [www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)[onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=8)\n\n## Aap mujhe 3 baatein bata dijiye\\:\n\n**1\\. Aapki skin type kya hai?**\n\n---\n\n**2\\. Dark spots kis tarah ke hain?**\n\n---\n\n**3\\. Skin sensitive hai?**\n\n[Submit]\n\nMain aapke answers ke according ek best serum recommend karungi, jo pigmentation kam karne mein help kare aur skin ko unnecessary irritate bhi na kare. ❤️",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "How to fade dark spots in darker skin tones",
+              "snippet": null,
+              "domain": "www.aad.org",
+              "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "American Academy of Dermatology",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+              "snippet": null,
+              "domain": "onlinelibrary.wiley.com",
+              "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=8",
+              "thumbnail": null,
+              "source_name": "Wiley Online Library",
+              "publication_date": "2026-06-11 04:32:28 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

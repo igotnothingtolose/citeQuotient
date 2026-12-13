@@ -1,0 +1,165 @@
+{
+  "id": "12041753-3391-0626-0000-88d16499b700",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0349 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-88d16499b700"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "acne ke liye best face wash konsa hai india mein",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C08|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "acne ke liye best face wash konsa hai india mein",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:55:01 +00:00",
+      "markdown": "India mein acne (pimples) ke liye sabse achhe face washes aapki **skin type** aur **acne ke prakar** par depend karte hain. Dermatologists aam taur par **Salicylic Acid** ya **Benzoyl Peroxide** wale cleansers suggest karte hain.\n\nIndia mein easily milne wale kuch top-rated face washes:\n\n| Face Wash | Key Ingredient | Kis Skin Type Ke Liye Best Hai | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **Minimalist 2% Salicylic Acid Cleanser** | 2% Salicylic Acid + LHA | Oily aur blackheads/whiteheads wali skin | ₹299 |\n| **Cipla Saslic DS Foaming Face Wash** | 2% Salicylic Acid | Extra oily skin aur stubborn acne (Pharma grade) | ₹450 |\n| **Cetaphil Oily Skin Cleanser** | Niacinamide + Panthenol | Sensitive aur acne-prone skin (bina dry kiye saaf karta hai) | ₹545 |\n| **The Derma Co 1% Salicylic Acid Gel** | 1% Salicylic Acid | Mild acne aur beginners ke liye | ₹299 |\n| **AcneStar Face Wash (Mankind)** | Salicylic Acid + Glycolic Acid | Budget-friendly daily use ke liye | ₹150 |\n| **Benzac AC Wash (2.5% or 5%)** | Benzoyl Peroxide | Red, painful aur pus-filled pimples ke liye (Pharma) | ₹220 |\n\n### Sahi Face Wash Kaise Chunein:\n\n* **Oily Skin & Blackheads:** **2% Salicylic Acid** (jaise *Minimalist* ya *Saslic DS*) pores ke andar jakar extra oil aur dead skin ko saaf karta hai.\n* **Red & Painful Pimples:** **Benzoyl Peroxide** (jaise *Benzac AC*) acne paida karne wale bacteria ko khatam karta hai. Isse shuru mein thodi dryness ho sakti hai.\n* **Dry ya Sensitive Skin:** Agar aapki skin jaldi red ya dry ho jati hai, toh *Cetaphil Oily Skin Cleanser* ya *Simple Refreshing Facial Wash* jaise gentle, fragrance-free cleansers use karein.\n\n### Kuch Zaroori Tips:\n\n1.  **Over-washing se bachein:** Din mein sirf **2 baar** (subah aur raat ko) face wash karein. Zyada dhone se skin dry hoti hai aur aur zyada oil banati hai.\n2.  **Moisturizer aur Sunscreen:** Acne face wash use karne ke baad ek **oil-free / non-comedogenic moisturizer** aur din mein **sunscreen** zaroor lagayein, kyunki salicylic acid se skin dhoop ke liye sensitive ho sakti hai.\n3.  **Patience rakhein:** Kisi bhi skincare product ka asar dikhne mein kam se kam **4 se 6 hafte** lagte hain.\n\nBuild a simple daily skincare routine for acne-prone skin -> Acne-prone skin ke liye ek simple aur budget-friendly morning aur night skincare routine batao jo India mein available products se ban sake.\n\nCompare Salicylic Acid vs Benzoyl Peroxide for pimples -> Acne ke liye Salicylic Acid aur Benzoyl Peroxide mein kya farak hai aur mujhe konsa use karna chahiye?",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "India mein acne (pimples) ke liye sabse achhe face washes aapki **skin type** aur **acne ke prakar** par depend karte hain. Dermatologists aam taur par **Salicylic Acid** ya **Benzoyl Peroxide** wale cleansers suggest karte hain.",
+          "original_text": "India mein acne (pimples) ke liye sabse achhe face washes aapki skin type aur acne ke prakar par depend karte hain. Dermatologists aam taur par Salicylic Acid ya Benzoyl Peroxide wale cleansers suggest karte hain.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "India mein easily milne wale kuch top-rated face washes:",
+          "original_text": "India mein easily milne wale kuch top-rated face washes:",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Face Wash | Key Ingredient | Kis Skin Type Ke Liye Best Hai | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **Minimalist 2% Salicylic Acid Cleanser** | 2% Salicylic Acid + LHA | Oily aur blackheads/whiteheads wali skin | ₹299 |\n| **Cipla Saslic DS Foaming Face Wash** | 2% Salicylic Acid | Extra oily skin aur stubborn acne (Pharma grade) | ₹450 |\n| **Cetaphil Oily Skin Cleanser** | Niacinamide + Panthenol | Sensitive aur acne-prone skin (bina dry kiye saaf karta hai) | ₹545 |\n| **The Derma Co 1% Salicylic Acid Gel** | 1% Salicylic Acid | Mild acne aur beginners ke liye | ₹299 |\n| **AcneStar Face Wash (Mankind)** | Salicylic Acid + Glycolic Acid | Budget-friendly daily use ke liye | ₹150 |\n| **Benzac AC Wash (2.5% or 5%)** | Benzoyl Peroxide | Red, painful aur pus-filled pimples ke liye (Pharma) | ₹220 |",
+          "original_text": "Face Wash\tKey Ingredient\tKis Skin Type Ke Liye Best Hai\tApprox. Price\nMinimalist 2% Salicylic Acid Cleanser\t2% Salicylic Acid + LHA\tOily aur blackheads/whiteheads wali skin\t₹299\nCipla Saslic DS Foaming Face Wash\t2% Salicylic Acid\tExtra oily skin aur stubborn acne (Pharma grade)\t₹450\nCetaphil Oily Skin Cleanser\tNiacinamide + Panthenol\tSensitive aur acne-prone skin (bina dry kiye saaf karta hai)\t₹545\nThe Derma Co 1% Salicylic Acid Gel\t1% Salicylic Acid\tMild acne aur beginners ke liye\t₹299\nAcneStar Face Wash (Mankind)\tSalicylic Acid + Glycolic Acid\tBudget-friendly daily use ke liye\t₹150\nBenzac AC Wash (2.5% or 5%)\tBenzoyl Peroxide\tRed, painful aur pus-filled pimples ke liye (Pharma)\t₹220",
+          "table": {
+            "table_header": [
+              "Face Wash",
+              "Key Ingredient",
+              "Kis Skin Type Ke Liye Best Hai",
+              "Approx. Price"
+            ],
+            "table_content": [
+              [
+                "Minimalist 2% Salicylic Acid Cleanser",
+                "2% Salicylic Acid + LHA",
+                "Oily aur blackheads/whiteheads wali skin",
+                "₹299"
+              ],
+              [
+                "Cipla Saslic DS Foaming Face Wash",
+                "2% Salicylic Acid",
+                "Extra oily skin aur stubborn acne (Pharma grade)",
+                "₹450"
+              ],
+              [
+                "Cetaphil Oily Skin Cleanser",
+                "Niacinamide + Panthenol",
+                "Sensitive aur acne-prone skin (bina dry kiye saaf karta hai)",
+                "₹545"
+              ],
+              [
+                "The Derma Co 1% Salicylic Acid Gel",
+                "1% Salicylic Acid",
+                "Mild acne aur beginners ke liye",
+                "₹299"
+              ],
+              [
+                "AcneStar Face Wash (Mankind)",
+                "Salicylic Acid + Glycolic Acid",
+                "Budget-friendly daily use ke liye",
+                "₹150"
+              ],
+              [
+                "Benzac AC Wash (2.5% or 5%)",
+                "Benzoyl Peroxide",
+                "Red, painful aur pus-filled pimples ke liye (Pharma)",
+                "₹220"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Sahi Face Wash Kaise Chunein:",
+          "original_text": "Sahi Face Wash Kaise Chunein:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Oily Skin & Blackheads:** **2% Salicylic Acid** (jaise *Minimalist* ya *Saslic DS*) pores ke andar jakar extra oil aur dead skin ko saaf karta hai.\n* **Red & Painful Pimples:** **Benzoyl Peroxide** (jaise *Benzac AC*) acne paida karne wale bacteria ko khatam karta hai. Isse shuru mein thodi dryness ho sakti hai.\n* **Dry ya Sensitive Skin:** Agar aapki skin jaldi red ya dry ho jati hai, toh *Cetaphil Oily Skin Cleanser* ya *Simple Refreshing Facial Wash* jaise gentle, fragrance-free cleansers use karein.",
+          "original_text": "Oily Skin & Blackheads: 2% Salicylic Acid (jaise Minimalist ya Saslic DS) pores ke andar jakar extra oil aur dead skin ko saaf karta hai.\nRed & Painful Pimples: Benzoyl Peroxide (jaise Benzac AC) acne paida karne wale bacteria ko khatam karta hai. Isse shuru mein thodi dryness ho sakti hai.\nDry ya Sensitive Skin: Agar aapki skin jaldi red ya dry ho jati hai, toh Cetaphil Oily Skin Cleanser ya Simple Refreshing Facial Wash jaise gentle, fragrance-free cleansers use karein.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Kuch Zaroori Tips:",
+          "original_text": "Kuch Zaroori Tips:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "1.  **Over-washing se bachein:** Din mein sirf **2 baar** (subah aur raat ko) face wash karein. Zyada dhone se skin dry hoti hai aur aur zyada oil banati hai.\n2.  **Moisturizer aur Sunscreen:** Acne face wash use karne ke baad ek **oil-free / non-comedogenic moisturizer** aur din mein **sunscreen** zaroor lagayein, kyunki salicylic acid se skin dhoop ke liye sensitive ho sakti hai.\n3.  **Patience rakhein:** Kisi bhi skincare product ka asar dikhne mein kam se kam **4 se 6 hafte** lagte hain.",
+          "original_text": "Over-washing se bachein: Din mein sirf 2 baar (subah aur raat ko) face wash karein. Zyada dhone se skin dry hoti hai aur aur zyada oil banati hai.\nMoisturizer aur Sunscreen: Acne face wash use karne ke baad ek oil-free / non-comedogenic moisturizer aur din mein sunscreen zaroor lagayein, kyunki salicylic acid se skin dhoop ke liye sensitive ho sakti hai.\nPatience rakhein: Kisi bhi skincare product ka asar dikhne mein kam se kam 4 se 6 hafte lagte hain.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Build a simple daily skincare routine for acne-prone skin -> Acne-prone skin ke liye ek simple aur budget-friendly morning aur night skincare routine batao jo India mein available products se ban sake.",
+          "original_text": "Build a simple daily skincare routine for acne-prone skin -> Acne-prone skin ke liye ek simple aur budget-friendly morning aur night skincare routine batao jo India mein available products se ban sake.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Compare Salicylic Acid vs Benzoyl Peroxide for pimples -> Acne ke liye Salicylic Acid aur Benzoyl Peroxide mein kya farak hai aur mujhe konsa use karna chahiye?",
+          "original_text": "Compare Salicylic Acid vs Benzoyl Peroxide for pimples -> Acne ke liye Salicylic Acid aur Benzoyl Peroxide mein kya farak hai aur mujhe konsa use karna chahiye?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

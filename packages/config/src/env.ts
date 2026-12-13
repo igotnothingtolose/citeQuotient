@@ -1,0 +1,393 @@
+import { z } from 'zod';
+
+/**
+ * Environment variables for every service (step 01 section 4.6, SP-32).
+ *
+ * Each service validates its variables at start-up and refuses to boot when one it needs is
+ * missing or malformed, or when a secret it must never hold is present. Error messages name
+ * variables, never their values.
+ *
+ * Least privilege: `needs` lists only the services that read a variable today. A service gets a
+ * secret in the step that starts using it (`plannedUse` says which), so no deployment holds keys
+ * it does not use. `forbiddenIn` applies from day one in staging and production; locally all
+ * services share one .env file, so there a forbidden variable is ignored rather than refused.
+ */
+
+export const APP_ENVS = ['development', 'test', 'staging', 'production'] as const;
+export type AppEnv = (typeof APP_ENVS)[number];
+
+export const SERVICES = ['web', 'worker', 'pingback'] as const;
+export type Service = (typeof SERVICES)[number];
+
+/**
+ * When a service needs a variable:
+ * - `always`: in every environment, local development included;
+ * - `deployed`: in staging and production; optional locally, where fixtures, the local
+ *   filesystem or a no-op stand in for the outside service;
+ * - `optional`: never required.
+ */
+export type Need = 'always' | 'deployed' | 'optional';
+
+export interface VariableSpec {
+  /** One line, used in error messages and kept in step with .env.example. */
+  readonly description: string;
+  /** The services that read this variable today, and when each one needs it. */
+  readonly needs: Readonly<Partial<Record<Service, Need>>>;
+  /** Who will read it once a later step builds that feature (documentation only). */
+  readonly plannedUse?: string;
+  /** Services that must never hold this variable, such as the web app and the service-role key. */
+  readonly forbiddenIn?: readonly Service[];
+  /** Secrets are never logged; only their names appear in messages. */
+  readonly secret: boolean;
+  readonly schema: z.ZodType<string>;
+}
+
+function urlWithProtocol(protocols: readonly string[]): z.ZodType<string> {
+  return z
+    .string()
+    .trim()
+    .refine(
+      (value) => {
+        try {
+          return protocols.includes(new URL(value).protocol);
+        } catch {
+          return false;
+        }
+      },
+      `must be a URL starting with ${protocols.map((p) => `${p}//`).join(' or ')}`,
+    );
+}
+
+const nonEmpty = z.string().trim().min(1, 'must not be empty');
+const postgresUrl = urlWithProtocol(['postgres:', 'postgresql:']);
+const httpUrl = urlWithProtocol(['http:', 'https:']);
+const redisUrl = urlWithProtocol(['redis:', 'rediss:']);
+/** Unguessable tokens: at least 32 characters, e.g. `openssl rand -hex 32` (128+ bits). */
+const longToken = z.string().trim().min(32, 'must be at least 32 characters (try: openssl rand -hex 32)');
+const base64Key32 = z
+  .string()
+  .trim()
+  .refine(
+    (value) => /^[A-Za-z0-9+/]+={0,2}$/.test(value) && Buffer.from(value, 'base64').length === 32,
+    'must be 32 bytes encoded as base64 (try: openssl rand -base64 32)',
+  );
+const r2Bucket = z
+  .string()
+  .trim()
+  .regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/, 'must be a bucket name: lower-case letters, digits and dashes');
+const port = z
+  .string()
+  .trim()
+  .regex(/^\d{1,5}$/, 'must be a port number')
+  .refine((value) => Number(value) > 0 && Number(value) < 65536, 'must be between 1 and 65535');
+
+export const VARIABLES = {
+  DATABASE_URL: {
+    description: 'Postgres connection string for the Supabase database',
+    needs: {},
+    plannedUse: 'web from step 03; worker from step 04',
+    secret: true,
+    schema: postgresUrl,
+  },
+  SUPABASE_URL: {
+    description: 'Supabase project URL',
+    needs: {},
+    plannedUse: 'web from step 03; worker from step 04',
+    secret: false,
+    schema: httpUrl,
+  },
+  SUPABASE_ANON_KEY: {
+    description: "Supabase anon (publishable) key; the web app acts with the signed-in user's session",
+    needs: {},
+    plannedUse: 'web from step 03',
+    secret: false,
+    schema: nonEmpty,
+  },
+  SUPABASE_SERVICE_ROLE_KEY: {
+    description: 'Supabase service-role key; bypasses row-level security, so workers only (SP-05)',
+    needs: {},
+    plannedUse: 'worker from step 04',
+    forbiddenIn: ['web'],
+    secret: true,
+    schema: nonEmpty,
+  },
+  REDIS_URL: {
+    description: 'Redis for the BullMQ queues',
+    needs: { worker: 'always' },
+    plannedUse: 'pingback from step 02; web once it enqueues jobs',
+    secret: true,
+    schema: redisUrl,
+  },
+  R2_ACCOUNT_ID: {
+    description: 'Cloudflare account ID that owns the R2 bucket',
+    needs: {},
+    plannedUse: 'worker from step 04; web for PDFs and logos',
+    secret: false,
+    schema: nonEmpty,
+  },
+  R2_ACCESS_KEY_ID: {
+    description: 'R2 access key ID',
+    needs: {},
+    plannedUse: 'worker from step 04; web for PDFs and logos',
+    secret: true,
+    schema: nonEmpty,
+  },
+  R2_SECRET_ACCESS_KEY: {
+    description: 'R2 secret access key',
+    needs: {},
+    plannedUse: 'worker from step 04; web for PDFs and logos',
+    secret: true,
+    schema: nonEmpty,
+  },
+  R2_BUCKET: {
+    description: 'R2 bucket for raw answers, PDFs and logos (<name>-staging or <name>-prod)',
+    needs: {},
+    plannedUse: 'worker from step 04; web for PDFs and logos',
+    secret: false,
+    schema: r2Bucket,
+  },
+  DATAFORSEO_LOGIN: {
+    description: 'DataForSEO API login; workers only',
+    needs: {},
+    plannedUse: 'worker from step 04',
+    forbiddenIn: ['web', 'pingback'],
+    secret: true,
+    schema: nonEmpty,
+  },
+  DATAFORSEO_PASSWORD: {
+    description: 'DataForSEO API password, rotated before first use (brief B1); workers only',
+    needs: {},
+    plannedUse: 'worker from step 04',
+    forbiddenIn: ['web', 'pingback'],
+    secret: true,
+    schema: nonEmpty,
+  },
+  PINGBACK_SECRET: {
+    description: 'Token in the pingback URL that DataForSEO calls',
+    needs: {},
+    plannedUse: 'pingback from step 02; worker from step 04',
+    forbiddenIn: ['web'],
+    secret: true,
+    schema: longToken,
+  },
+  ANTHROPIC_API_KEY: {
+    description: 'Anthropic API key (extraction candidate, drafting, narratives)',
+    needs: {},
+    plannedUse: 'worker from step 05',
+    secret: true,
+    schema: nonEmpty,
+  },
+  GEMINI_API_KEY: {
+    description: 'Google Gemini API key (extraction candidate)',
+    needs: {},
+    plannedUse: 'worker from step 05',
+    secret: true,
+    schema: nonEmpty,
+  },
+  RESEND_API_KEY: {
+    description: 'Resend API key for email',
+    needs: {},
+    plannedUse: 'web from step 03; worker once it sends reports and alerts',
+    secret: true,
+    schema: nonEmpty,
+  },
+  SENTRY_DSN: {
+    description: "Sentry DSN of this service's own Sentry project",
+    needs: { web: 'deployed', worker: 'deployed', pingback: 'deployed' },
+    secret: false,
+    schema: httpUrl,
+  },
+  TOKEN_ENCRYPTION_KEY: {
+    description: 'Key that encrypts stored tokens such as Slack tokens',
+    needs: {},
+    plannedUse: 'web and worker from step 14',
+    secret: true,
+    schema: base64Key32,
+  },
+  TEST_ROUTES_TOKEN: {
+    description: 'Turns on the Sentry test-error routes, which callers must send it to; unset = routes off',
+    needs: { web: 'optional', pingback: 'optional' },
+    secret: true,
+    schema: longToken,
+  },
+  PORT: {
+    description: 'Port the pingback service listens on; Railway sets it (default 8080)',
+    needs: { pingback: 'optional' },
+    secret: false,
+    schema: port,
+  },
+} as const satisfies Record<string, VariableSpec>;
+
+export type VariableName = keyof typeof VARIABLES;
+
+type NeedOf<N extends VariableName, S extends Service> = S extends keyof (typeof VARIABLES)[N]['needs']
+  ? (typeof VARIABLES)[N]['needs'][S]
+  : 'none';
+
+type NamesWithNeed<S extends Service, W extends Need> = {
+  [N in VariableName]: NeedOf<N, S> extends W ? N : never;
+}[VariableName];
+
+/** The validated environment of one service: `always` variables are strings, the rest may be absent. */
+export type EnvFor<S extends Service> = Readonly<
+  { APP_ENV: AppEnv } & { [N in NamesWithNeed<S, 'always'>]: string } & {
+    [N in NamesWithNeed<S, 'deployed' | 'optional'>]?: string;
+  }
+>;
+
+export type EnvSource = Readonly<Record<string, string | undefined>>;
+
+export class EnvValidationError extends Error {
+  readonly service: Service;
+  readonly problems: readonly string[];
+
+  constructor(service: Service, appEnv: AppEnv, problems: readonly string[]) {
+    super(
+      [
+        `${service} cannot start (APP_ENV=${appEnv}): ${problems.length} environment ${problems.length === 1 ? 'problem' : 'problems'}.`,
+        ...problems.map((problem) => `  - ${problem}`),
+        'See .env.example for every variable; secrets belong in Vercel, Railway or GitHub settings.',
+      ].join('\n'),
+    );
+    this.name = 'EnvValidationError';
+    this.service = service;
+    this.problems = problems;
+  }
+}
+
+export type VariableSpecs = Readonly<Record<string, VariableSpec>>;
+
+function entries(variables: VariableSpecs): ReadonlyArray<[string, VariableSpec]> {
+  return Object.entries(variables);
+}
+
+/** The variables a service reads, with when it needs each one. */
+export function variablesFor(
+  service: Service,
+  variables: VariableSpecs = VARIABLES,
+): ReadonlyArray<{ name: string; need: Need }> {
+  return entries(variables).flatMap(([name, spec]) => {
+    const need = spec.needs[service];
+    return need ? [{ name, need }] : [];
+  });
+}
+
+function isDeployed(appEnv: AppEnv): boolean {
+  return appEnv === 'staging' || appEnv === 'production';
+}
+
+function isRequired(need: Need, appEnv: AppEnv): boolean {
+  if (need === 'always') return true;
+  if (need === 'deployed') return isDeployed(appEnv);
+  return false;
+}
+
+function isAppEnv(value: string): value is AppEnv {
+  return (APP_ENVS as readonly string[]).includes(value);
+}
+
+function resolveAppEnv(source: EnvSource, problems: string[]): AppEnv {
+  const raw = source.APP_ENV?.trim();
+  if (raw) {
+    if (isAppEnv(raw)) return raw;
+    problems.push(`APP_ENV must be one of ${APP_ENVS.join(', ')}`);
+    return 'production';
+  }
+  if (source.NODE_ENV === 'production') {
+    // A deployed build without APP_ENV must not fall back to development's leniency.
+    problems.push('APP_ENV is missing; set it to staging or production when NODE_ENV=production');
+    return 'production';
+  }
+  return source.NODE_ENV === 'test' ? 'test' : 'development';
+}
+
+function parseValue(
+  spec: VariableSpec,
+  value: string,
+): { ok: true; value: string } | { ok: false; message: string } {
+  const parsed = spec.schema.safeParse(value);
+  if (parsed.success) return { ok: true, value: parsed.data };
+  return { ok: false, message: parsed.error.issues[0]?.message ?? 'is not valid' };
+}
+
+/** Checks one value against its variable's format, e.g. before entering it in a platform's settings. */
+export function checkVariable(
+  name: VariableName,
+  value: string,
+): { ok: true; value: string } | { ok: false; message: string } {
+  return parseValue(VARIABLES[name], value);
+}
+
+/**
+ * Validates one service's environment against a variable spec and returns only the variables
+ * that service reads, plus APP_ENV. Throws EnvValidationError listing every problem at once.
+ */
+export function validateEnv(
+  variables: VariableSpecs,
+  service: Service,
+  source: EnvSource,
+): Readonly<Record<string, string>> & { readonly APP_ENV: AppEnv } {
+  const problems: string[] = [];
+  const appEnv = resolveAppEnv(source, problems);
+  const values: Record<string, string> = {};
+
+  for (const [name, spec] of entries(variables)) {
+    const raw = source[name];
+    const present = raw !== undefined && raw.trim() !== '';
+
+    if (spec.forbiddenIn?.includes(service)) {
+      // Deployed services each have their own settings (Vercel, Railway), so a forbidden secret
+      // there is a real leak. Locally every service shares one .env file; the value is ignored.
+      if (present && isDeployed(appEnv)) {
+        problems.push(`${name} must not be set for ${service}: ${spec.description}`);
+      }
+      continue;
+    }
+
+    const need = spec.needs[service];
+    if (!need) continue;
+
+    if (!present) {
+      if (isRequired(need, appEnv)) problems.push(`${name} is missing: ${spec.description}`);
+      continue;
+    }
+
+    const checked = parseValue(spec, raw);
+    if (checked.ok) values[name] = checked.value;
+    else problems.push(`${name} ${checked.message}`);
+  }
+
+  if (problems.length > 0) throw new EnvValidationError(service, appEnv, problems);
+  return Object.freeze({ ...values, APP_ENV: appEnv });
+}
+
+/** Validates the environment of one service against the product's variable spec. */
+export function loadEnv<S extends Service>(service: S, source: EnvSource = process.env): EnvFor<S> {
+  return validateEnv(VARIABLES, service, source) as unknown as EnvFor<S>;
+}
+
+/**
+ * Start-up helper for Node services: prints the problems and exits with status 1, so a
+ * misconfigured worker or pingback service never starts half-working.
+ */
+export function loadEnvOrExit<S extends Service>(service: S, source: EnvSource = process.env): EnvFor<S> {
+  try {
+    return loadEnv(service, source);
+  } catch (error) {
+    if (error instanceof EnvValidationError) {
+      console.error(error.message);
+      process.exit(1);
+    }
+    throw error;
+  }
+}
+
+/** One log line naming which variables are set, for start-up logs. Never includes values. */
+export function describeEnv(service: Service, env: Readonly<Record<string, unknown>>): string {
+  const set: string[] = [];
+  const unset: string[] = [];
+  for (const { name } of variablesFor(service)) {
+    (env[name] === undefined ? unset : set).push(name);
+  }
+  return `${service} APP_ENV=${String(env.APP_ENV)}; set: ${set.join(', ') || 'none'}; not set: ${unset.join(', ') || 'none'}`;
+}

@@ -1,0 +1,234 @@
+{
+  "id": "12041753-3391-0626-0000-89e4b5472383",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0210 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-89e4b5472383"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "noida mein best digital marketing agency kaunsi hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A07|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "noida mein best digital marketing agency kaunsi hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:21 +00:00",
+      "markdown": "Noida mein kisi ek agency ko \"best\" kehna aapke **budget, business size, aur specific zaroorat** (jaise SEO, Paid Ads, ya Branding) par nirbhar karta hai.[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=Comprehensive%20Digital%20Marketing%20Services%20in%20Noida.%20Take,%26%20Meta%20Ads%20optimized%20for%20maximum%20ROI.)\n\nTrack record, client reviews, aur expertise ke aadhar par Noida ki kuch top digital marketing agencies niche di gayi hain:[www.morismedia.in](https://www.morismedia.in/noidas-top-digital-marketing-agency-year-india-uttar-pradesh-noida#:~:text=Whether%20you're%20a%20start-up%20or%20an%20established,caters%20to%20startups%20and%20global%20enterprises%20alike.)\n\n| Agency ka Naam | Main Expertise | Kis Tarah ke Business ke Liye Best Hai |\n| :--- | :--- | :--- |\n| **EZ Rankings** | SEO, PPC (Google/Meta Ads), aur ORM (Online Reputation Management) | Small se mid-sized businesses aur startups ke liye |\n| **Wildnet Technologies** | Enterprise SEO, Performance Marketing, aur AI-driven Search | Bade brands aur global/B2B companies ke liye |\n| **Brandconn Digital** | Web Development, SEO, aur AI Search Optimization | Digital transformation aur e-commerce brands ke liye |\n| **eSearch Logix** | SEO, Link Building, aur Website Design/Development | Organic traffic aur search ranking badhane ke liye |\n| **DigiDir** | Performance Marketing, Lead Generation, aur CRO (Conversion Optimization) | D2C brands, Real Estate, aur Healthcare businesses ke liye |\n| **Finessse Interactive** | Social Media Marketing, Creative Branding, aur Digital PR | Lifestyle, FMCG, aur brand awareness campaigns ke liye |\n\n### Sahi Agency Kaise Chunein?\n\n1.  **Apna Goal Tay Karein:** Agar aapko turant leads chahiye toh **Performance Marketing (Google/Meta Ads)** wali agency chunein (jaise DigiDir).[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=Social%20Media%20Marketing%20%28SMM%29%20Engage%20and%20grow,on%20Google%2C%20Facebook%2C%20and%20Instagram.%20Influencer%20Marketing.) Agar long-term growth chahiye toh **SEO** expert chunein (jaise EZ Rankings ya Wildnet).[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=Search%20Engine%20Optimization%20%28SEO%29%20Rank%20higher%20on,image%20by%20managing%20reviews%20and%20online%20mentions.)\n2.  **Portfolio aur Case Studies Dekhein:** Unse poochein ki kya unhone pehle aapki industry mein kaam kiya hai aur unka ROI (Return on Investment) kya raha hai.\n3.  **Transparency:** Reporting aur pricing ke maamle mein jo agency shuru se clear ho, usi ke saath kaam karein.\n\n*(Tip: Aap apne Google Account se sign in karke is chat ko save rakh sakte hain taaki baad mein agency shortlist karte waqt aasani se dobara dekh sakein.)*\n\nAap kis tarah ke business ke liye agency dhoond rahe hain aur aapka main focus kya hai (jaise leads, social media growth, ya website SEO)?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency",
+          "snippet": "Comprehensive Digital Marketing Services in Noida. Take your online \npresence to the next level with our services to grow your Business in to a \nBrand. Search Eng...",
+          "domain": "www.dronainfotech.com",
+          "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=Comprehensive%20Digital%20Marketing%20Services%20in%20Noida.%20Take,%26%20Meta%20Ads%20optimized%20for%20maximum%20ROI.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+          "source_name": "Drona Infotech",
+          "publication_date": null,
+          "markdown": "Noida mein kisi ek agency ko \"best\" kehna aapke **budget, business size, aur specific zaroorat** (jaise SEO, Paid Ads, ya Branding) par nirbhar karta hai."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Noida's Top Ranked Digital Marketing Firm in 2026 - Moris Media",
+          "snippet": "Whether you're a start-up or an established enterprise, these agencies \ndeliver unparalleled expertise and proven results. Moris Media. Moris Media \nhas consisten...",
+          "domain": "www.morismedia.in",
+          "url": "https://www.morismedia.in/noidas-top-digital-marketing-agency-year-india-uttar-pradesh-noida#:~:text=Whether%20you're%20a%20start-up%20or%20an%20established,caters%20to%20startups%20and%20global%20enterprises%20alike.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcR-m7VjDdwp6mvVu_IgwzQT8zW4IVHJnPZToO33UhhLcZpkD3OmvQNUO16BElisAfUMfeZhx9K0BA_YBabYo4t7mbdfTrKRgsnBz4CX",
+          "source_name": "Moris Media",
+          "publication_date": null,
+          "markdown": "Track record, client reviews, aur expertise ke aadhar par Noida ki kuch top digital marketing agencies niche di gayi hain:"
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency",
+          "snippet": "Social Media Marketing (SMM) Engage and grow your audience with creative \ncontent and targeted social media campaigns. Online Reputation Management \n(ORM) Protect...",
+          "domain": "www.dronainfotech.com",
+          "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=Social%20Media%20Marketing%20(SMM)%20Engage%20and%20grow,on%20Google%2C%20Facebook%2C%20and%20Instagram.%20Influencer%20Marketing.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+          "source_name": "Drona Infotech",
+          "publication_date": null,
+          "markdown": "Agar aapko turant leads chahiye toh **Performance Marketing (Google/Meta Ads)** wali agency chunein (jaise DigiDir)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency",
+          "snippet": "Search Engine Optimization (SEO) Rank higher on Google, attract organic \ntraffic, and grow your online visibility with proven SEO strategies. Search \nEngine Marke...",
+          "domain": "www.dronainfotech.com",
+          "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=Search%20Engine%20Optimization%20(SEO)%20Rank%20higher%20on,image%20by%20managing%20reviews%20and%20online%20mentions.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+          "source_name": "Drona Infotech",
+          "publication_date": null,
+          "markdown": "Agar long-term growth chahiye toh **SEO** expert chunein (jaise EZ Rankings ya Wildnet)."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Noida mein kisi ek agency ko \"best\" kehna aapke **budget, business size, aur specific zaroorat** (jaise SEO, Paid Ads, ya Branding) par nirbhar karta hai.[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=Comprehensive%20Digital%20Marketing%20Services%20in%20Noida.%20Take,%26%20Meta%20Ads%20optimized%20for%20maximum%20ROI.)",
+          "original_text": "Noida mein kisi ek agency ko \"best\" kehna aapke budget, business size, aur specific zaroorat (jaise SEO, Paid Ads, ya Branding) par nirbhar karta hai.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency",
+              "snippet": "Comprehensive Digital Marketing Services in Noida. Take your online \npresence to the next level with our services to grow your Business in to a \nBrand. Search Eng...",
+              "domain": "www.dronainfotech.com",
+              "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=Comprehensive%20Digital%20Marketing%20Services%20in%20Noida.%20Take,%26%20Meta%20Ads%20optimized%20for%20maximum%20ROI.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+              "source_name": "Drona Infotech",
+              "publication_date": null,
+              "markdown": "Noida mein kisi ek agency ko \"best\" kehna aapke **budget, business size, aur specific zaroorat** (jaise SEO, Paid Ads, ya Branding) par nirbhar karta hai."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Track record, client reviews, aur expertise ke aadhar par Noida ki kuch top digital marketing agencies niche di gayi hain:[www.morismedia.in](https://www.morismedia.in/noidas-top-digital-marketing-agency-year-india-uttar-pradesh-noida#:~:text=Whether%20you're%20a%20start-up%20or%20an%20established,caters%20to%20startups%20and%20global%20enterprises%20alike.)",
+          "original_text": "Track record, client reviews, aur expertise ke aadhar par Noida ki kuch top digital marketing agencies niche di gayi hain:",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Noida's Top Ranked Digital Marketing Firm in 2026 - Moris Media",
+              "snippet": "Whether you're a start-up or an established enterprise, these agencies \ndeliver unparalleled expertise and proven results. Moris Media. Moris Media \nhas consisten...",
+              "domain": "www.morismedia.in",
+              "url": "https://www.morismedia.in/noidas-top-digital-marketing-agency-year-india-uttar-pradesh-noida#:~:text=Whether%20you're%20a%20start-up%20or%20an%20established,caters%20to%20startups%20and%20global%20enterprises%20alike.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcR-m7VjDdwp6mvVu_IgwzQT8zW4IVHJnPZToO33UhhLcZpkD3OmvQNUO16BElisAfUMfeZhx9K0BA_YBabYo4t7mbdfTrKRgsnBz4CX",
+              "source_name": "Moris Media",
+              "publication_date": null,
+              "markdown": "Track record, client reviews, aur expertise ke aadhar par Noida ki kuch top digital marketing agencies niche di gayi hain:"
+            }
+          ]
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Agency ka Naam | Main Expertise | Kis Tarah ke Business ke Liye Best Hai |\n| :--- | :--- | :--- |\n| **EZ Rankings** | SEO, PPC (Google/Meta Ads), aur ORM (Online Reputation Management) | Small se mid-sized businesses aur startups ke liye |\n| **Wildnet Technologies** | Enterprise SEO, Performance Marketing, aur AI-driven Search | Bade brands aur global/B2B companies ke liye |\n| **Brandconn Digital** | Web Development, SEO, aur AI Search Optimization | Digital transformation aur e-commerce brands ke liye |\n| **eSearch Logix** | SEO, Link Building, aur Website Design/Development | Organic traffic aur search ranking badhane ke liye |\n| **DigiDir** | Performance Marketing, Lead Generation, aur CRO (Conversion Optimization) | D2C brands, Real Estate, aur Healthcare businesses ke liye |\n| **Finessse Interactive** | Social Media Marketing, Creative Branding, aur Digital PR | Lifestyle, FMCG, aur brand awareness campaigns ke liye |",
+          "original_text": "Agency ka Naam\tMain Expertise\tKis Tarah ke Business ke Liye Best Hai\nEZ Rankings\tSEO, PPC (Google/Meta Ads), aur ORM (Online Reputation Management)\tSmall se mid-sized businesses aur startups ke liye\nWildnet Technologies\tEnterprise SEO, Performance Marketing, aur AI-driven Search\tBade brands aur global/B2B companies ke liye\nBrandconn Digital\tWeb Development, SEO, aur AI Search Optimization\tDigital transformation aur e-commerce brands ke liye\neSearch Logix\tSEO, Link Building, aur Website Design/Development\tOrganic traffic aur search ranking badhane ke liye\nDigiDir\tPerformance Marketing, Lead Generation, aur CRO (Conversion Optimization)\tD2C brands, Real Estate, aur Healthcare businesses ke liye\nFinessse Interactive\tSocial Media Marketing, Creative Branding, aur Digital PR\tLifestyle, FMCG, aur brand awareness campaigns ke liye",
+          "table": {
+            "table_header": [
+              "Agency ka Naam",
+              "Main Expertise",
+              "Kis Tarah ke Business ke Liye Best Hai"
+            ],
+            "table_content": [
+              [
+                "EZ Rankings",
+                "SEO, PPC (Google/Meta Ads), aur ORM (Online Reputation Management)",
+                "Small se mid-sized businesses aur startups ke liye"
+              ],
+              [
+                "Wildnet Technologies",
+                "Enterprise SEO, Performance Marketing, aur AI-driven Search",
+                "Bade brands aur global/B2B companies ke liye"
+              ],
+              [
+                "Brandconn Digital",
+                "Web Development, SEO, aur AI Search Optimization",
+                "Digital transformation aur e-commerce brands ke liye"
+              ],
+              [
+                "eSearch Logix",
+                "SEO, Link Building, aur Website Design/Development",
+                "Organic traffic aur search ranking badhane ke liye"
+              ],
+              [
+                "DigiDir",
+                "Performance Marketing, Lead Generation, aur CRO (Conversion Optimization)",
+                "D2C brands, Real Estate, aur Healthcare businesses ke liye"
+              ],
+              [
+                "Finessse Interactive",
+                "Social Media Marketing, Creative Branding, aur Digital PR",
+                "Lifestyle, FMCG, aur brand awareness campaigns ke liye"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Sahi Agency Kaise Chunein?",
+          "original_text": "Sahi Agency Kaise Chunein?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "1.  **Apna Goal Tay Karein:** Agar aapko turant leads chahiye toh **Performance Marketing (Google/Meta Ads)** wali agency chunein (jaise DigiDir).[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=Social%20Media%20Marketing%20%28SMM%29%20Engage%20and%20grow,on%20Google%2C%20Facebook%2C%20and%20Instagram.%20Influencer%20Marketing.) Agar long-term growth chahiye toh **SEO** expert chunein (jaise EZ Rankings ya Wildnet).[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=Search%20Engine%20Optimization%20%28SEO%29%20Rank%20higher%20on,image%20by%20managing%20reviews%20and%20online%20mentions.)\n2.  **Portfolio aur Case Studies Dekhein:** Unse poochein ki kya unhone pehle aapki industry mein kaam kiya hai aur unka ROI (Return on Investment) kya raha hai.\n3.  **Transparency:** Reporting aur pricing ke maamle mein jo agency shuru se clear ho, usi ke saath kaam karein.",
+          "original_text": "Apna Goal Tay Karein: Agar aapko turant leads chahiye toh Performance Marketing (Google/Meta Ads) wali agency chunein (jaise DigiDir). Agar long-term growth chahiye toh SEO expert chunein (jaise EZ Rankings ya Wildnet).\nPortfolio aur Case Studies Dekhein: Unse poochein ki kya unhone pehle aapki industry mein kaam kiya hai aur unka ROI (Return on Investment) kya raha hai.\nTransparency: Reporting aur pricing ke maamle mein jo agency shuru se clear ho, usi ke saath kaam karein.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency",
+              "snippet": "Social Media Marketing (SMM) Engage and grow your audience with creative \ncontent and targeted social media campaigns. Online Reputation Management \n(ORM) Protect...",
+              "domain": "www.dronainfotech.com",
+              "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=Social%20Media%20Marketing%20(SMM)%20Engage%20and%20grow,on%20Google%2C%20Facebook%2C%20and%20Instagram.%20Influencer%20Marketing.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+              "source_name": "Drona Infotech",
+              "publication_date": null,
+              "markdown": "Agar aapko turant leads chahiye toh **Performance Marketing (Google/Meta Ads)** wali agency chunein (jaise DigiDir)."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency",
+              "snippet": "Search Engine Optimization (SEO) Rank higher on Google, attract organic \ntraffic, and grow your online visibility with proven SEO strategies. Search \nEngine Marke...",
+              "domain": "www.dronainfotech.com",
+              "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=Search%20Engine%20Optimization%20(SEO)%20Rank%20higher%20on,image%20by%20managing%20reviews%20and%20online%20mentions.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+              "source_name": "Drona Infotech",
+              "publication_date": null,
+              "markdown": "Agar long-term growth chahiye toh **SEO** expert chunein (jaise EZ Rankings ya Wildnet)."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "*(Tip: Aap apne Google Account se sign in karke is chat ko save rakh sakte hain taaki baad mein agency shortlist karte waqt aasani se dobara dekh sakein.)*",
+          "original_text": "(Tip: Aap apne Google Account se sign in karke is chat ko save rakh sakte hain taaki baad mein agency shortlist karte waqt aasani se dobara dekh sakein.)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Aap kis tarah ke business ke liye agency dhoond rahe hain aur aapka main focus kya hai (jaise leads, social media growth, ya website SEO)?",
+          "original_text": "Aap kis tarah ke business ke liye agency dhoond rahe hain aur aapka main focus kya hai (jaise leads, social media growth, ya website SEO)?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

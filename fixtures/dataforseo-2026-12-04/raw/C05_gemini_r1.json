@@ -1,0 +1,283 @@
+{
+  "id": "12041753-3391-0626-0000-9debc94c58fd",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0309 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-9debc94c58fd"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best indian skincare brands for sensitive skin",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C05|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best indian skincare brands for sensitive skin",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:30 +00:00",
+      "markdown": "The best Indian skincare brands for sensitive skin focus on **fragrance-free, barrier-repairing, and minimalist formulations** rather than heavy botanicals or essential oils, which can trigger irritation.[hueandshades.com](https://hueandshades.com/blogs/skincare-guides/which-organic-skincare-brands-offer-products-for-sensitive-skin-in-india#:~:text=*%20Minimalist%20Formulations%20for%20Daily%20Use.%20A,support.%20*%20Supporting%20the%20Skin's%20Natural%20Barrier.)\n\n### 1. Science-Backed D2C Brands\n\n* **Minimalist:** Known for full ingredient transparency, exact active percentages, and strictly **fragrance-free** formulas.[smytten.com](https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=If%20you%20have%20ever%20wanted%20to%20know,Best%20For%3A%20Oily%2C%20acne-prone%2C%20and%20hyperpigmentation-prone%20skin.) Great for sensitive skin looking to slowly introduce gentle actives (like 5% Niacinamide, Marula Oil, or Vitamin B5 moisturizers) without unnecessary fillers.[smytten.com](https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=Worth%20adding%20to%20your%20routine%20if%20you,while%20still%20delivering%20visible%20results%20over%20time.)\n* **Re'equil:** Focuses heavily on **skin barrier repair** and sun protection without irritating additives. Their *Ceramide & Hyaluronic Acid Moisturizer* and *Oxybenzone and OMC Free Sunscreen* are staples for reactive skin.\n* **Deconstruct:** Offers beginner-friendly, low-concentration single-active products (like their *NMF Hydrating Moisturizer* and *Soothing Cleansing Balm*) designed to minimize the risk of stinging or redness.\n* **FormulaRx:** Specializes in barrier-first skincare using ceramides, peptides, and colloidal oatmeal to calm compromised, flaky, or sensitized skin.\n\n### 2. Indian Pharmacy Brands (Dermatologist Favorites)\n\nIndian pharmaceutical brands often offer the safest, most affordable, and most reliable products for highly reactive or eczema-prone skin:[smytten.com](https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=The%20brand%20specialises%20in%20gentle%2C%20clinically%20proven,hydration%2C%20going%20beyond%20standard%20hyaluronic%20acid%20formulations.)\n\n* **Episoft (Glenmark):** Their *Episoft AC Moisturizer with Microencapsulated Sunscreen (SPF 30)* and *Episoft Cleansing Lotion* are soap-free, fragrance-free, and widely prescribed for hypersensitive or post-procedure skin.\n* **Venusia (Dr. Reddy's):** Formulated specifically for dry, sensitive skin using squalane, aloe, and vitamin E to restore moisture without clogging pores.\n* **Excela (Cipla):** Ideal for **oily yet sensitive** skin, offering lightweight, non-comedogenic hydration that calms inflammation.\n* **Fixderma:** Pharmaceutical-grade formulations tailored to Indian weather, known for gentle cleansers and their *Shadow SPF* sunscreen range.\n\n---\n\n### Quick Comparison\n\n| Brand | Best For | Standout Ingredients / Feature | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** | Gentle, targeted actives | Fragrance-free, transparent percentages | ₹299 – ₹700 |\n| **Re'equil** | Barrier repair & sunscreens | Ceramides, non-irritating UV filters | ₹350 – ₹750 |\n| **Episoft** | Ultra-reactive / dry skin | Soap-free, microencapsulated SPF | ₹300 – ₹600 |\n| **Cipla Excela** | Oily / acne-prone sensitive skin | Lightweight, non-comedogenic niacinamide | ₹400 – ₹550 |\n| **FormulaRx** | Damaged skin barrier | Ceramides, peptides, colloidal oatmeal | ₹450 – ₹700 |\n\n### Tips for Choosing Sensitive-Skin Products in India\n\n* **Watch out for \"natural\" labels:** Heavy essential oils, raw botanical extracts, and strong herbal fragrances (common in traditional Ayurvedic or mass-market \"natural\" brands) are frequent triggers for contact dermatitis.\n* **Patch test first:** Apply a small amount behind your ear or along your jawline for 24–48 hours before applying any new product to your full face.\n\nBuild a simple 3-step routine for dry sensitive skin -> Build a simple 3-step skincare routine using Indian brands for dry, sensitive skin.\n\nBuild a simple 3-step routine for oily sensitive skin -> Build a simple 3-step skincare routine using Indian brands for oily, acne-prone sensitive skin.\n\nRecommend the best Indian sunscreens for sensitive skin -> What are the best Indian sunscreens for sensitive, reactive skin that don't sting eyes?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Which Organic Skincare Brands Offer Products for Sensitive Skin in Ind",
+          "snippet": "* Minimalist Formulations for Daily Use. A short ingredient list is easier \non sensitive skin and easier to troubleshoot if a reaction does happen. A \nroutine bui...",
+          "domain": "hueandshades.com",
+          "url": "https://hueandshades.com/blogs/skincare-guides/which-organic-skincare-brands-offer-products-for-sensitive-skin-in-india#:~:text=*%20Minimalist%20Formulations%20for%20Daily%20Use.%20A,support.%20*%20Supporting%20the%20Skin's%20Natural%20Barrier.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQvOKr925gdv3c-QDmDQIdr2L068uqsPj9MpTvu1ZIg4akTCrafNJFizcICjAjGUjbSW1wP3iRhE7qwoixijNYKJVheVpsy8aut_Qs",
+          "source_name": "Hue And Shades",
+          "publication_date": null,
+          "markdown": "The best Indian skincare brands for sensitive skin focus on **fragrance-free, barrier-repairing, and minimalist formulations** rather than heavy botanicals or essential oils, which can trigger irritation."
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Best Skincare Brands in India for Every Skin Type",
+          "snippet": "If you have ever wanted to know exactly what percentage of niacinamide is \nin your serum, Minimalist was made for you. This brand has built its entire \nidentity a...",
+          "domain": "smytten.com",
+          "url": "https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=If%20you%20have%20ever%20wanted%20to%20know,Best%20For%3A%20Oily%2C%20acne-prone%2C%20and%20hyperpigmentation-prone%20skin.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSc1cKEOAK1m2E1zY7-PesmXpkYyZAquK6xKzPR0RGsMyhQ5x7JAvgk5Xk87bIlf5UUDZ-7H2eBPfyRxNMij9A-w_Do4zV-",
+          "source_name": "Smytten",
+          "publication_date": null,
+          "markdown": "Known for full ingredient transparency, exact active percentages, and strictly **fragrance-free** formulas."
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Best Skincare Brands in India for Every Skin Type",
+          "snippet": "Worth adding to your routine if you are a beginner building with actives \nlike retinol or AHAs at lower, skin-safe starting strengths. Limitation: \nFewer options ...",
+          "domain": "smytten.com",
+          "url": "https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=Worth%20adding%20to%20your%20routine%20if%20you,while%20still%20delivering%20visible%20results%20over%20time.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSc1cKEOAK1m2E1zY7-PesmXpkYyZAquK6xKzPR0RGsMyhQ5x7JAvgk5Xk87bIlf5UUDZ-7H2eBPfyRxNMij9A-w_Do4zV-",
+          "source_name": "Smytten",
+          "publication_date": null,
+          "markdown": "Great for sensitive skin looking to slowly introduce gentle actives (like 5% Niacinamide, Marula Oil, or Vitamin B5 moisturizers) without unnecessary fillers."
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Best Skincare Brands in India for Every Skin Type",
+          "snippet": "The brand specialises in gentle, clinically proven formulations for \nsensitive, dry, and eczema-prone skin. Its Moisturising Cream for Face and \nBody uses a ceram...",
+          "domain": "smytten.com",
+          "url": "https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=The%20brand%20specialises%20in%20gentle%2C%20clinically%20proven,hydration%2C%20going%20beyond%20standard%20hyaluronic%20acid%20formulations.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSc1cKEOAK1m2E1zY7-PesmXpkYyZAquK6xKzPR0RGsMyhQ5x7JAvgk5Xk87bIlf5UUDZ-7H2eBPfyRxNMij9A-w_Do4zV-",
+          "source_name": "Smytten",
+          "publication_date": null,
+          "markdown": "Indian pharmaceutical brands often offer the safest, most affordable, and most reliable products for highly reactive or eczema-prone skin:"
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 13,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best Indian skincare brands for sensitive skin focus on **fragrance-free, barrier-repairing, and minimalist formulations** rather than heavy botanicals or essential oils, which can trigger irritation.[hueandshades.com](https://hueandshades.com/blogs/skincare-guides/which-organic-skincare-brands-offer-products-for-sensitive-skin-in-india#:~:text=*%20Minimalist%20Formulations%20for%20Daily%20Use.%20A,support.%20*%20Supporting%20the%20Skin's%20Natural%20Barrier.)",
+          "original_text": "The best Indian skincare brands for sensitive skin focus on fragrance-free, barrier-repairing, and minimalist formulations rather than heavy botanicals or essential oils, which can trigger irritation.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Which Organic Skincare Brands Offer Products for Sensitive Skin in Ind",
+              "snippet": "* Minimalist Formulations for Daily Use. A short ingredient list is easier \non sensitive skin and easier to troubleshoot if a reaction does happen. A \nroutine bui...",
+              "domain": "hueandshades.com",
+              "url": "https://hueandshades.com/blogs/skincare-guides/which-organic-skincare-brands-offer-products-for-sensitive-skin-in-india#:~:text=*%20Minimalist%20Formulations%20for%20Daily%20Use.%20A,support.%20*%20Supporting%20the%20Skin's%20Natural%20Barrier.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQvOKr925gdv3c-QDmDQIdr2L068uqsPj9MpTvu1ZIg4akTCrafNJFizcICjAjGUjbSW1wP3iRhE7qwoixijNYKJVheVpsy8aut_Qs",
+              "source_name": "Hue And Shades",
+              "publication_date": null,
+              "markdown": "The best Indian skincare brands for sensitive skin focus on **fragrance-free, barrier-repairing, and minimalist formulations** rather than heavy botanicals or essential oils, which can trigger irritation."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### 1. Science-Backed D2C Brands",
+          "original_text": "1. Science-Backed D2C Brands",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Minimalist:** Known for full ingredient transparency, exact active percentages, and strictly **fragrance-free** formulas.[smytten.com](https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=If%20you%20have%20ever%20wanted%20to%20know,Best%20For%3A%20Oily%2C%20acne-prone%2C%20and%20hyperpigmentation-prone%20skin.) Great for sensitive skin looking to slowly introduce gentle actives (like 5% Niacinamide, Marula Oil, or Vitamin B5 moisturizers) without unnecessary fillers.[smytten.com](https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=Worth%20adding%20to%20your%20routine%20if%20you,while%20still%20delivering%20visible%20results%20over%20time.)\n* **Re'equil:** Focuses heavily on **skin barrier repair** and sun protection without irritating additives. Their *Ceramide & Hyaluronic Acid Moisturizer* and *Oxybenzone and OMC Free Sunscreen* are staples for reactive skin.\n* **Deconstruct:** Offers beginner-friendly, low-concentration single-active products (like their *NMF Hydrating Moisturizer* and *Soothing Cleansing Balm*) designed to minimize the risk of stinging or redness.\n* **FormulaRx:** Specializes in barrier-first skincare using ceramides, peptides, and colloidal oatmeal to calm compromised, flaky, or sensitized skin.",
+          "original_text": "Minimalist: Known for full ingredient transparency, exact active percentages, and strictly fragrance-free formulas. Great for sensitive skin looking to slowly introduce gentle actives (like 5% Niacinamide, Marula Oil, or Vitamin B5 moisturizers) without unnecessary fillers.\nRe'equil: Focuses heavily on skin barrier repair and sun protection without irritating additives. Their Ceramide & Hyaluronic Acid Moisturizer and Oxybenzone and OMC Free Sunscreen are staples for reactive skin.\nDeconstruct: Offers beginner-friendly, low-concentration single-active products (like their NMF Hydrating Moisturizer and Soothing Cleansing Balm) designed to minimize the risk of stinging or redness.\nFormulaRx: Specializes in barrier-first skincare using ceramides, peptides, and colloidal oatmeal to calm compromised, flaky, or sensitized skin.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "7 Best Skincare Brands in India for Every Skin Type",
+              "snippet": "If you have ever wanted to know exactly what percentage of niacinamide is \nin your serum, Minimalist was made for you. This brand has built its entire \nidentity a...",
+              "domain": "smytten.com",
+              "url": "https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=If%20you%20have%20ever%20wanted%20to%20know,Best%20For%3A%20Oily%2C%20acne-prone%2C%20and%20hyperpigmentation-prone%20skin.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSc1cKEOAK1m2E1zY7-PesmXpkYyZAquK6xKzPR0RGsMyhQ5x7JAvgk5Xk87bIlf5UUDZ-7H2eBPfyRxNMij9A-w_Do4zV-",
+              "source_name": "Smytten",
+              "publication_date": null,
+              "markdown": "Known for full ingredient transparency, exact active percentages, and strictly **fragrance-free** formulas."
+            },
+            {
+              "type": "gemini_source",
+              "title": "7 Best Skincare Brands in India for Every Skin Type",
+              "snippet": "Worth adding to your routine if you are a beginner building with actives \nlike retinol or AHAs at lower, skin-safe starting strengths. Limitation: \nFewer options ...",
+              "domain": "smytten.com",
+              "url": "https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=Worth%20adding%20to%20your%20routine%20if%20you,while%20still%20delivering%20visible%20results%20over%20time.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSc1cKEOAK1m2E1zY7-PesmXpkYyZAquK6xKzPR0RGsMyhQ5x7JAvgk5Xk87bIlf5UUDZ-7H2eBPfyRxNMij9A-w_Do4zV-",
+              "source_name": "Smytten",
+              "publication_date": null,
+              "markdown": "Great for sensitive skin looking to slowly introduce gentle actives (like 5% Niacinamide, Marula Oil, or Vitamin B5 moisturizers) without unnecessary fillers."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### 2. Indian Pharmacy Brands (Dermatologist Favorites)",
+          "original_text": "2. Indian Pharmacy Brands (Dermatologist Favorites)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "Indian pharmaceutical brands often offer the safest, most affordable, and most reliable products for highly reactive or eczema-prone skin:[smytten.com](https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=The%20brand%20specialises%20in%20gentle%2C%20clinically%20proven,hydration%2C%20going%20beyond%20standard%20hyaluronic%20acid%20formulations.)",
+          "original_text": "Indian pharmaceutical brands often offer the safest, most affordable, and most reliable products for highly reactive or eczema-prone skin:",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "7 Best Skincare Brands in India for Every Skin Type",
+              "snippet": "The brand specialises in gentle, clinically proven formulations for \nsensitive, dry, and eczema-prone skin. Its Moisturising Cream for Face and \nBody uses a ceram...",
+              "domain": "smytten.com",
+              "url": "https://smytten.com/blogs/skincare/7-best-skincare-brands-in-india-for-every-skin-type#:~:text=The%20brand%20specialises%20in%20gentle%2C%20clinically%20proven,hydration%2C%20going%20beyond%20standard%20hyaluronic%20acid%20formulations.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSc1cKEOAK1m2E1zY7-PesmXpkYyZAquK6xKzPR0RGsMyhQ5x7JAvgk5Xk87bIlf5UUDZ-7H2eBPfyRxNMij9A-w_Do4zV-",
+              "source_name": "Smytten",
+              "publication_date": null,
+              "markdown": "Indian pharmaceutical brands often offer the safest, most affordable, and most reliable products for highly reactive or eczema-prone skin:"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "* **Episoft (Glenmark):** Their *Episoft AC Moisturizer with Microencapsulated Sunscreen (SPF 30)* and *Episoft Cleansing Lotion* are soap-free, fragrance-free, and widely prescribed for hypersensitive or post-procedure skin.\n* **Venusia (Dr. Reddy's):** Formulated specifically for dry, sensitive skin using squalane, aloe, and vitamin E to restore moisture without clogging pores.\n* **Excela (Cipla):** Ideal for **oily yet sensitive** skin, offering lightweight, non-comedogenic hydration that calms inflammation.\n* **Fixderma:** Pharmaceutical-grade formulations tailored to Indian weather, known for gentle cleansers and their *Shadow SPF* sunscreen range.",
+          "original_text": "Episoft (Glenmark): Their Episoft AC Moisturizer with Microencapsulated Sunscreen (SPF 30) and Episoft Cleansing Lotion are soap-free, fragrance-free, and widely prescribed for hypersensitive or post-procedure skin.\nVenusia (Dr. Reddy's): Formulated specifically for dry, sensitive skin using squalane, aloe, and vitamin E to restore moisture without clogging pores.\nExcela (Cipla): Ideal for oily yet sensitive skin, offering lightweight, non-comedogenic hydration that calms inflammation.\nFixderma: Pharmaceutical-grade formulations tailored to Indian weather, known for gentle cleansers and their Shadow SPF sunscreen range.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "### Quick Comparison",
+          "original_text": "Quick Comparison",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 8,
+          "markdown": "| Brand | Best For | Standout Ingredients / Feature | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** | Gentle, targeted actives | Fragrance-free, transparent percentages | ₹299 – ₹700 |\n| **Re'equil** | Barrier repair & sunscreens | Ceramides, non-irritating UV filters | ₹350 – ₹750 |\n| **Episoft** | Ultra-reactive / dry skin | Soap-free, microencapsulated SPF | ₹300 – ₹600 |\n| **Cipla Excela** | Oily / acne-prone sensitive skin | Lightweight, non-comedogenic niacinamide | ₹400 – ₹550 |\n| **FormulaRx** | Damaged skin barrier | Ceramides, peptides, colloidal oatmeal | ₹450 – ₹700 |",
+          "original_text": "Brand\tBest For\tStandout Ingredients / Feature\tApprox. Price\nMinimalist\tGentle, targeted actives\tFragrance-free, transparent percentages\t₹299 – ₹700\nRe'equil\tBarrier repair & sunscreens\tCeramides, non-irritating UV filters\t₹350 – ₹750\nEpisoft\tUltra-reactive / dry skin\tSoap-free, microencapsulated SPF\t₹300 – ₹600\nCipla Excela\tOily / acne-prone sensitive skin\tLightweight, non-comedogenic niacinamide\t₹400 – ₹550\nFormulaRx\tDamaged skin barrier\tCeramides, peptides, colloidal oatmeal\t₹450 – ₹700",
+          "table": {
+            "table_header": [
+              "Brand",
+              "Best For",
+              "Standout Ingredients / Feature",
+              "Approx. Price"
+            ],
+            "table_content": [
+              [
+                "Minimalist",
+                "Gentle, targeted actives",
+                "Fragrance-free, transparent percentages",
+                "₹299 – ₹700"
+              ],
+              [
+                "Re'equil",
+                "Barrier repair & sunscreens",
+                "Ceramides, non-irritating UV filters",
+                "₹350 – ₹750"
+              ],
+              [
+                "Episoft",
+                "Ultra-reactive / dry skin",
+                "Soap-free, microencapsulated SPF",
+                "₹300 – ₹600"
+              ],
+              [
+                "Cipla Excela",
+                "Oily / acne-prone sensitive skin",
+                "Lightweight, non-comedogenic niacinamide",
+                "₹400 – ₹550"
+              ],
+              [
+                "FormulaRx",
+                "Damaged skin barrier",
+                "Ceramides, peptides, colloidal oatmeal",
+                "₹450 – ₹700"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "### Tips for Choosing Sensitive-Skin Products in India",
+          "original_text": "Tips for Choosing Sensitive-Skin Products in India",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "* **Watch out for \"natural\" labels:** Heavy essential oils, raw botanical extracts, and strong herbal fragrances (common in traditional Ayurvedic or mass-market \"natural\" brands) are frequent triggers for contact dermatitis.\n* **Patch test first:** Apply a small amount behind your ear or along your jawline for 24–48 hours before applying any new product to your full face.",
+          "original_text": "Watch out for \"natural\" labels: Heavy essential oils, raw botanical extracts, and strong herbal fragrances (common in traditional Ayurvedic or mass-market \"natural\" brands) are frequent triggers for contact dermatitis.\nPatch test first: Apply a small amount behind your ear or along your jawline for 24–48 hours before applying any new product to your full face.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 11,
+          "markdown": "Build a simple 3-step routine for dry sensitive skin -> Build a simple 3-step skincare routine using Indian brands for dry, sensitive skin.",
+          "original_text": "Build a simple 3-step routine for dry sensitive skin -> Build a simple 3-step skincare routine using Indian brands for dry, sensitive skin.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 11,
+          "rank_absolute": 12,
+          "markdown": "Build a simple 3-step routine for oily sensitive skin -> Build a simple 3-step skincare routine using Indian brands for oily, acne-prone sensitive skin.",
+          "original_text": "Build a simple 3-step routine for oily sensitive skin -> Build a simple 3-step skincare routine using Indian brands for oily, acne-prone sensitive skin.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 12,
+          "rank_absolute": 13,
+          "markdown": "Recommend the best Indian sunscreens for sensitive skin -> What are the best Indian sunscreens for sensitive, reactive skin that don't sting eyes?",
+          "original_text": "Recommend the best Indian sunscreens for sensitive skin -> What are the best Indian sunscreens for sensitive, reactive skin that don't sting eyes?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

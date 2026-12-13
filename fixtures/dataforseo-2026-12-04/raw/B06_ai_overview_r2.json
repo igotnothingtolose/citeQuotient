@@ -1,0 +1,681 @@
+{
+  "id": "12041753-3391-0066-0000-4812fdc15270",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0302 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-4812fdc15270"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best free crm for startups in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B06|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best free crm for startups in india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20free%20crm%20for%20startups%20in%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:57:01 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask"
+      ],
+      "se_results_count": 86,
+      "pages_count": 1,
+      "items_count": 11,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "The best free CRM options for startups in India are  [Highlight start] **Zoho CRM**, **HubSpot CRM** , and **Bigin by Zoho** [Highlight end] , depending on your team size and workflow.[[1]](https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/)\n\n- **Zoho CRM:** Great for small Indian sales teams and local integrations, with a free tier typically supporting up to 3 users.\n- **HubSpot CRM:** Best if you want an all-in-one setup for contacts, deal pipelines, and basic email tracking on a free plan.\n- **Bigin by Zoho:** Ideal for solo founders or lean teams that prefer a simple, pipeline-focused CRM over heavy features.\n- **Bitrix24:** Useful if your startup wants basic CRM alongside internal team chat, tasks, and collaboration tools in one place.\n- **India-focused tools (such as IndiaCRM):** Worth a look if local needs like GST-compliant billing, *khata* /credit tracking, and WhatsApp sharing matter more than global sales automation.[[1]](https://www.hubspot.com/products/crm)[[2]](https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/)[[3]](https://www.krowdbase.com/best-free-customer-engagement-crm-software-india)[[4]](https://www.zoho.com/crm/free-crm.html)[[5]](https://indiacrm.in/blog/free-crm-software-india)\n\n**Quick tip before picking:** Most free plans cap user seats, contacts, or automation, so check your expected team size and whether you need WhatsApp or local billing workflows first.[[1]](https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/)[[2]](https://indiacrm.in/blog/free-crm-software-india)If you share your **team size**, **primary sales channel** (like cold calling, inbound web leads, or WhatsApp), and whether you need **GST billing** , I can narrow this down to the best fit.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The best free CRM options for startups in India are  [Highlight start] Zoho CRM, HubSpot CRM, and Bigin by Zoho [Highlight end] , depending on your team size and workflow.",
+              "markdown": "The best free CRM options for startups in India are  [Highlight start] **Zoho CRM**, **HubSpot CRM** , and **Bigin by Zoho** [Highlight end] , depending on your team size and workflow.[[1]](https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Lite14 Email Extractor",
+                  "domain": "lite14.net",
+                  "url": "https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/",
+                  "title": "20 Best Free CRM Software for Startups - Lite14 Tools & Blog",
+                  "text": "2. Zoho CRM – Best for Small Sales Teams. Zoho CRM is a practical option for startups that need a structured sales process but can..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Zoho CRM: Great for small Indian sales teams and local integrations, with a free tier typically supporting up to 3 users. HubSpot CRM: Best if you want an all-in-one setup for contacts, deal pipelines, and basic email tracking on a free plan. Bigin by Zoho: Ideal for solo founders or lean teams that prefer a simple, pipeline-focused CRM over heavy features. Bitrix24: Useful if your startup wants basic CRM alongside internal team chat, tasks, and collaboration tools in one place. India-focused tools (such as IndiaCRM): Worth a look if local needs like GST-compliant billing, khata/credit tracking, and WhatsApp sharing matter more than global sales automation.",
+              "markdown": "- **Zoho CRM:** Great for small Indian sales teams and local integrations, with a free tier typically supporting up to 3 users.\n- **HubSpot CRM:** Best if you want an all-in-one setup for contacts, deal pipelines, and basic email tracking on a free plan.\n- **Bigin by Zoho:** Ideal for solo founders or lean teams that prefer a simple, pipeline-focused CRM over heavy features.\n- **Bitrix24:** Useful if your startup wants basic CRM alongside internal team chat, tasks, and collaboration tools in one place.\n- **India-focused tools (such as IndiaCRM):** Worth a look if local needs like GST-compliant billing, *khata* /credit tracking, and WhatsApp sharing matter more than global sales automation.[[1]](https://www.hubspot.com/products/crm)[[2]](https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/)[[3]](https://www.krowdbase.com/best-free-customer-engagement-crm-software-india)[[4]](https://www.zoho.com/crm/free-crm.html)[[5]](https://indiacrm.in/blog/free-crm-software-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "HubSpot",
+                  "domain": "www.hubspot.com",
+                  "url": "https://www.hubspot.com/products/crm",
+                  "title": "Free CRM Software for Small Businesses - HubSpot",
+                  "text": "HubSpot's free CRM brings all your customer data and insights together, making it easy to create remarkable customer experiences t..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Lite14 Email Extractor",
+                  "domain": "lite14.net",
+                  "url": "https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/",
+                  "title": "20 Best Free CRM Software for Startups - Lite14 Tools & Blog",
+                  "text": "2. Zoho CRM – Best for Small Sales Teams. Zoho CRM is a practical option for startups that need a structured sales process but can..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Krowdbase",
+                  "domain": "www.krowdbase.com",
+                  "url": "https://www.krowdbase.com/best-free-customer-engagement-crm-software-india",
+                  "title": "Best Free Customer Engagement CRM Software in India for ...",
+                  "text": "Explore top Free Customer Engagement CRM Softwares in India with features, pricing, screenshots, and videos. Features. Devices. Pr..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/crm/free-crm.html",
+                  "title": "Free CRM software for all your business needs - Zoho",
+                  "text": "Zoho's Free CRM Software - rich in features, free of cost. That's right–robust features for sales and marketing, powerful integrat..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "indiacrm.in",
+                  "domain": "indiacrm.in",
+                  "url": "https://indiacrm.in/blog/free-crm-software-india",
+                  "title": "Free CRM Software in India: What to Look For (2026)",
+                  "text": "Run your whole business free with IndiaCRM. GST-compliant invoices in seconds; Bill book, khata & udhaar tracking; WhatsApp remind..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Quick tip before picking: Most free plans cap user seats, contacts, or automation, so check your expected team size and whether you need WhatsApp or local billing workflows first.",
+              "markdown": "**Quick tip before picking:** Most free plans cap user seats, contacts, or automation, so check your expected team size and whether you need WhatsApp or local billing workflows first.[[1]](https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/)[[2]](https://indiacrm.in/blog/free-crm-software-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Lite14 Email Extractor",
+                  "domain": "lite14.net",
+                  "url": "https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/",
+                  "title": "20 Best Free CRM Software for Startups - Lite14 Tools & Blog",
+                  "text": "2. Zoho CRM – Best for Small Sales Teams. Zoho CRM is a practical option for startups that need a structured sales process but can..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "indiacrm.in",
+                  "domain": "indiacrm.in",
+                  "url": "https://indiacrm.in/blog/free-crm-software-india",
+                  "title": "Free CRM Software in India: What to Look For (2026)",
+                  "text": "Run your whole business free with IndiaCRM. GST-compliant invoices in seconds; Bill book, khata & udhaar tracking; WhatsApp remind..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you share your team size, primary sales channel (like cold calling, inbound web leads, or WhatsApp), and whether you need GST billing, I can narrow this down to the best fit.",
+              "markdown": "If you share your **team size**, **primary sales channel** (like cold calling, inbound web leads, or WhatsApp), and whether you need **GST billing** , I can narrow this down to the best fit.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "HubSpot",
+              "domain": "www.hubspot.com",
+              "url": "https://www.hubspot.com/products/crm",
+              "title": "Free CRM Software for Small Businesses - HubSpot",
+              "text": "HubSpot's free CRM brings all your customer data and insights together, making it easy to create remarkable customer experiences that help you grow — without the p..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/free-crm.html",
+              "title": "Free CRM software for all your business needs - Zoho",
+              "text": "Zoho's Free CRM Software - rich in features, free of cost. That's right–robust features for sales and marketing, powerful integrations, and secure cloud storage, a..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Lite14 Email Extractor",
+              "domain": "lite14.net",
+              "url": "https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/",
+              "title": "20 Best Free CRM Software for Startups - Lite14 Tools & Blog",
+              "text": "2. Zoho CRM – Best for Small Sales Teams. Zoho CRM is a practical option for startups that need a structured sales process but can..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Krowdbase",
+              "domain": "www.krowdbase.com",
+              "url": "https://www.krowdbase.com/best-free-customer-engagement-crm-software-india",
+              "title": "Best Free Customer Engagement CRM Software in India for ...",
+              "text": "Explore top Free Customer Engagement CRM Softwares in India with features, pricing, screenshots, and videos. Features. Devices. Pr..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "indiacrm.in",
+              "domain": "indiacrm.in",
+              "url": "https://indiacrm.in/blog/free-crm-software-india",
+              "title": "Free CRM Software in India: What to Look For (2026)",
+              "text": "Run your whole business free with IndiaCRM. GST-compliant invoices in seconds; Bill book, khata & udhaar tracking; WhatsApp remind..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "startup.info",
+          "title": "10 Free Innovative CRM Tools to Boost Your Startup's Sales",
+          "url": "https://startup.info/10-free-innovative-crm-tools-to-boost-your-startups-sales/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://startup.info › 10-free-innovative-crm-tools-to-bo...",
+          "website_name": "Startup Info",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "14 Jan 2025 — 10 Free Innovative CRM Tools to Boost Your Startup's Sales · 1. HubSpot CRM · 2. Zoho CRM Free Edition · 3. Agile CRM Free Version · 4. Bitrix24 ... Read more",
+          "pre_snippet": "01/14/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. HubSpot CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://startup.info/10-free-innovative-crm-tools-to-boost-your-startups-sales/#:~:text=10%20Free%20Innovative%20CRM%20Tools,to%20Boost%20Your%20Startup's%20Sales&text=1.%20HubSpot%20CRM&text=2.%20Zoho%20CRM%20Free%20Edition&text=3.%20Agile%20CRM%20Free%20Version&text=4.%20Bitrix24%20Free%20CRM",
+              "domain": "startup.info"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-01-14 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "www.facebookprompt.com",
+          "title": "Top Free CRM Tools for Startups in 2024 - Facebook Prompt",
+          "url": "https://www.facebookprompt.com/top-free-crm-tools-for-startups-in-2024/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.facebookprompt.com › top-free-crm-tools-f...",
+          "website_name": "facebookprompt.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "9 Aug 2024 — The best free CRM tools for startups in 2024 may include options such as HubSpot CRM, Zoho CRM, Freshsales, Bitrix24, and Agile CRM. These tools ... Read more",
+          "pre_snippet": "08/09/2024 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "HubSpot CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.facebookprompt.com/top-free-crm-tools-for-startups-in-2024/#:~:text=The%20best%20free%20CRM%20tools,without%20a%20significant%20financial%20investment.",
+              "domain": "www.facebookprompt.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2024-08-09 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "lite14.net",
+          "title": "20 Best Free CRM Software for Startups - Lite14 Tools & Blog",
+          "url": "https://lite14.net/blog/2026/11/10/20-best-free-crm-software-for-startups/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://lite14.net › blog › 2026/11/10 › 20-best-free-crm...",
+          "website_name": "Lite14 Email Extractor",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "10 Nov 2026 — Free CRM options for startups 1. HubSpot CRM – Best Free CRM Overall 2. Zoho CRM – Best for Small Sales Teams 3. Bitrix24 – Best .",
+          "pre_snippet": "11/10/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "HubSpot CRM – Best Free CRM Overall"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-10 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "crm.heladeriasenuruguay.online",
+          "title": "Best Free CRM Software Tools for Startups and Freelancers",
+          "url": "https://crm.heladeriasenuruguay.online/index.php/2025/06/11/best-free-crm-software-tools-for-startups-and-freelancers/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://crm.heladeriasenuruguay.online › 2025 › June › 11",
+          "website_name": "heladeriasenuruguay.online",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "11 Jun 2025 — Best Free CRM Software Tools for Startups and Freelancers · 1. HubSpot CRM · 2. Zoho CRM Free Edition · 3. Bitrix24 Free CRM · 4. Freshsales by ... Read more",
+          "pre_snippet": "06/11/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. HubSpot CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://crm.heladeriasenuruguay.online/index.php/2025/06/11/best-free-crm-software-tools-for-startups-and-freelancers/#:~:text=Best%20Free%20CRM%20Software%20Tools,for%20Startups%20and%20Freelancers&text=1.%20HubSpot%20CRM&text=2.%20Zoho%20CRM%20Free%20Edition&text=3.%20Bitrix24%20Free%20CRM&text=4.%20Freshsales%20by%20Freshworks%20(Free,Tier)",
+              "domain": "crm.heladeriasenuruguay.online"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-06-11 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "entrepreneurs.ng",
+          "title": "15 Best Free CRM Tools for Startups and Entrepreneurs",
+          "url": "https://entrepreneurs.ng/best-free-crm-tools-for-startups/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://entrepreneurs.ng › best-free-crm-tools-for-startups",
+          "website_name": "Entrepreneurs.ng",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "2 Feb 2026 — Free CRM tools help startups manage customers, automate tasks, and boost sales at no cost. Options like HubSpot, Zoho, Bitrix24, and Freshsales ...",
+          "pre_snippet": "02/02/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Free CRM tools help startups manage customers, automate tasks, and boost sales"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-02-02 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.krowdbase.com",
+          "title": "Best Free Customer Engagement CRM Software in India ...",
+          "url": "https://www.krowdbase.com/best-free-customer-engagement-crm-software-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.krowdbase.com › best-free-customer-enga...",
+          "website_name": "Krowdbase",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Explore top Free Customer Engagement CRM Softwares in India with features, pricing, screenshots, and videos · Zoho CRM · HubSpot CRM · Freshsales · Pipedrive. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.krowdbase.com/best-free-customer-engagement-crm-software-india#:~:text=Explore%20top%20Free%20Customer%20Engagement,features%2C%20pricing%2C%20screenshots%2C%20and%20videos&text=Zoho%20CRM&text=HubSpot%20CRM&text=Freshsales&text=Pipedrive",
+              "domain": "www.krowdbase.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Are there any free CRM tools?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is HubSpot?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Will CRM be replaced by AI?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What are the top 5 startups in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[16]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "Best 3 Free CRM Software For Small Business in 2022",
+          "url": "https://www.youtube.com/watch?v=64w5EjPeC3o",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.youtube.com · 4 Jul 2022",
+          "website_name": "YouTube · Soulvista Digital (Hindi)",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": "I select the best 3 Free CRM softwares - 1. HubSpot 2. EnageBay and 3. Zoho CRM. won't cost you anything. CRM Software For Small Business in ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "HubSpot"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2022-07-04 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[18]/div[1]/div[1]",
+          "domain": "indiacrm.in",
+          "title": "Free CRM Software in India: What to Look For (2026)",
+          "url": "https://indiacrm.in/blog/free-crm-software-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://indiacrm.in › Blog",
+          "website_name": "indiacrm.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "13 Aug 2026 — Free with unlimited users. No per-user. Free, no credit card required. The best free CRM for Indian businesses. IndiaCRM - Customer ...",
+          "pre_snippet": "08/13/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "IndiaCRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-08-13 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[20]/div[1]/div[1]",
+          "domain": "www.techimply.com",
+          "title": "Top 10 Free CRM Software in Bengaluru for October 2026",
+          "url": "https://www.techimply.com/software/free-crm-software/bengaluru",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.techimply.com › software › bengaluru",
+          "website_name": "Techimply",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Top 3 Featured Softwares · Creatio CRM · Salesforce · Monday CRM · List of 10 Best Free CRM Software in Bengaluru Area - Get Free Demo Now · Salesforce · Creatio CRM. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Creatio CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.techimply.com/software/free-crm-software/bengaluru#:~:text=Top%203%20Featured%20Softwares&text=Creatio%20CRM&text=Salesforce&text=Monday%20CRM&text=List%20of%2010%20Best%20Free,-%20Get%20Free%20Demo%20Now&text=Salesforce&text=Creatio%20CRM",
+              "domain": "www.techimply.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

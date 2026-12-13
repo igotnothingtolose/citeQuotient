@@ -1,0 +1,686 @@
+{
+  "id": "12041753-3391-0066-0000-cf6361bc7dd5",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1514 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-cf6361bc7dd5"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B10|ai_overview|3",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=%E0%A4%9B%E0%A5%8B%E0%A4%9F%E0%A5%87%20%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A4%BE%E0%A4%AF%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87%20%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE%20CRM%20%E0%A4%B8%E0%A5%89%E0%A4%AB%E0%A5%8D%E0%A4%9F%E0%A4%B5%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%95%E0%A5%8C%E0%A4%A8%20%E0%A4%B8%E0%A4%BE%20%E0%A4%B9%E0%A5%88&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:47 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask"
+      ],
+      "se_results_count": 88,
+      "pages_count": 1,
+      "items_count": 11,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "छोटे व्यवसाय के लिए  [Highlight start] **Zoho CRM** और **HubSpot CRM** [Highlight end] सबसे लोकप्रिय और भरोसेमंद विकल्प हैं, खासकर भारत के छोटे व्यवसायों और स्टार्टअप्स के लिए जो कम लागत में लीड ट्रैकिंग, ग्राहक प्रबंधन और ऑटोमेशन चाहते हैं। यदि आपकी टीम बहुत छोटी है और आपको सिर्फ आसान पाइपलाइन प्रबंधन चाहिए, तो **Bigin by Zoho** भी एक बेहतरीन विकल्प है।[[1]](https://crm.org/crmland/best-crm-for-small-business)[[2]](https://zapier.com/blog/best-crms-for-small-business/)[[3]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[4]](https://www.bigin.com/best-small-business-crm.html)\n\n### छोटे व्यवसायों के लिए प्रमुख CRM विकल्प\n\n- **Zoho CRM** : यह बढ़ते छोटे व्यवसायों के लिए मजबूत ऑटोमेशन, कस्टमाइज़ेशन और डेटा एनालिटिक्स देता है। Zapier और DigiSME के अनुसार, यह स्प्रेडशीट से आसानी से डेटा शिफ्ट करने और विभिन्न टूल्स जोड़ने के लिए काफी उपयोगी है।[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://zapier.com/blog/best-crms-for-small-business/)[[3]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n- **HubSpot CRM** : इसका फ़्री प्लान सोलोप्रिनर्स और छोटे व्यवसायों के लिए बुनियादी संपर्क और लीड प्रबंधन के लिए उपयोगी माना जाता है। Zapier के अनुसार, यह कंटेंट मार्केटिंग और वेब लीड वर्कफ़्लो के लिए भी अच्छा रहता है।[[1]](https://zapier.com/blog/best-crms-for-small-business/)[[2]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n- **Bigin by Zoho** : यह छोटे सेल्स ग्रुप के लिए बना सरल पाइपलाइन-आधारित CRM है। Bigin के अनुसार, इसमें एक सिंगल-यूज़र फ़्री प्लान उपलब्ध है और इसे एक दिन के भीतर सेटअप किया जा सकता है।[[1]](https://www.bigin.com/best-small-business-crm.html)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n- **Freshsales (Freshworks)** : DigiSME के अनुसार, यह तेज़ ऑनबोर्डिंग और सरल इंटरफ़ेस के साथ सेल्स-केंद्रित सुविधाएँ देता है।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n\n### त्वरित तुलना\n| CRM सॉफ्टवेयर | सबसे उपयुक्त किसके लिए | मुख्य खासियत (स्रोत के अनुसार) |\n|---|---|---|\n| **Zoho CRM** | बढ़ते हुए छोटे व्यवसाय | कस्टमाइज़ेशन, ऑटोमेशन और आसान डेटा माइग्रेशन (Zoho, Zapier) |\n| **HubSpot CRM** | शुरुआती टीम और कंटेंट लीड्स | बुनियादी फ़्री प्लान और मार्केटिंग वर्कफ़्लो (DigiSME, Zapier) |\n| **Bigin by Zoho** | छोटी टीम और तेज़ पाइपलाइन ट्रैकिंग | सरल सेटअप, पाइपलाइन और फ़्री सिंगल-यूज़र विकल्प (Bigin) |\n| **Freshsales** | तेज़ सेल्स प्रक्रिया वाली छोटी टीम | आसान इंटरफ़ेस और सेल्स फ़ोकस (DigiSME) |\n\nअपनी ज़रूरत के हिसाब से सही विकल्प चुनने के लिए बताएं:\n\n- आपका **व्यवसाय किस तरह का है** (जैसे रिटेल, सर्विस, B2B या एजेंसी) और **टीम में कितने लोग** CRM इस्तेमाल करेंगे?\n- क्या आपको **फ़्री प्लान** चाहिए या **महीने का बजट** तय है?\n- क्या आप इसे **WhatsApp, ईमेल या वेबसाइट फ़ॉर्म** से जोड़ना चाहते हैं?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "छोटे व्यवसाय के लिए  [Highlight start] Zoho CRM और HubSpot CRM [Highlight end]  सबसे लोकप्रिय और भरोसेमंद विकल्प हैं, खासकर भारत के छोटे व्यवसायों और स्टार्टअप्स के लिए जो कम लागत में लीड ट्रैकिंग, ग्राहक प्रबंधन और ऑटोमेशन चाहते हैं। यदि आपकी टीम बहुत छोटी है और आपको सिर्फ आसान पाइपलाइन प्रबंधन चाहिए, तो Bigin by Zoho भी एक बेहतरीन विकल्प है।",
+              "markdown": "छोटे व्यवसाय के लिए  [Highlight start] **Zoho CRM** और **HubSpot CRM** [Highlight end] सबसे लोकप्रिय और भरोसेमंद विकल्प हैं, खासकर भारत के छोटे व्यवसायों और स्टार्टअप्स के लिए जो कम लागत में लीड ट्रैकिंग, ग्राहक प्रबंधन और ऑटोमेशन चाहते हैं। यदि आपकी टीम बहुत छोटी है और आपको सिर्फ आसान पाइपलाइन प्रबंधन चाहिए, तो **Bigin by Zoho** भी एक बेहतरीन विकल्प है।[[1]](https://crm.org/crmland/best-crm-for-small-business)[[2]](https://zapier.com/blog/best-crms-for-small-business/)[[3]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[4]](https://www.bigin.com/best-small-business-crm.html)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "CRM.org",
+                  "domain": "crm.org",
+                  "url": "https://crm.org/crmland/best-crm-for-small-business",
+                  "title": "10 Best CRM Software for Small Business in 2026 - CRM.org",
+                  "text": "TL;DR * Bigin by Zoho. Simple, pipeline-centric CRM solution designed for small businesses. * Fully-customizable no-code CRM that ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zapier",
+                  "domain": "zapier.com",
+                  "url": "https://zapier.com/blog/best-crms-for-small-business/",
+                  "title": "The 11 Best CRMs for Small Business in 2026 - Zapier",
+                  "text": "Table_title: The best CRMs for small businesses at a glance Table_content: | | Best for | Standout feature | | --- | --- | --- | |"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiSME",
+                  "domain": "www.digisme.in",
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "title": "Top Affordable CRM Solutions in India 20‌26 for Small ...",
+                  "text": "Top Affordable CRM Software in India (2026) * DigiSME Cloud CRM. First of all, DigiSME Cloud CRM is a purpose-built CRM for Indian..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Bigin by Zoho CRM",
+                  "domain": "www.bigin.com",
+                  "url": "https://www.bigin.com/best-small-business-crm.html",
+                  "title": "Best CRM for Small Business: A comprehensive guide | Bigin",
+                  "text": "Still have more doubts? Here are the answers to some frequently asked questions! * Is there a free easy CRM for small business? Ye..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "छोटे व्यवसायों के लिए प्रमुख CRM विकल्प",
+              "text": "Zoho CRM : यह बढ़ते छोटे व्यवसायों के लिए मजबूत ऑटोमेशन, कस्टमाइज़ेशन और डेटा एनालिटिक्स देता है। Zapier और DigiSME के अनुसार, यह स्प्रेडशीट से आसानी से डेटा शिफ्ट करने और विभिन्न टूल्स जोड़ने के लिए काफी उपयोगी है। HubSpot CRM : इसका फ़्री प्लान सोलोप्रिनर्स और छोटे व्यवसायों के लिए बुनियादी संपर्क और लीड प्रबंधन के लिए उपयोगी माना जाता है। Zapier के अनुसार, यह कंटेंट मार्केटिंग और वेब लीड वर्कफ़्लो के लिए भी अच्छा रहता है। Bigin by Zoho : यह छोटे सेल्स ग्रुप के लिए बना सरल पाइपलाइन-आधारित CRM है। Bigin के अनुसार, इसमें एक सिंगल-यूज़र फ़्री प्लान उपलब्ध है और इसे एक दिन के भीतर सेटअप किया जा सकता है। Freshsales (Freshworks) : DigiSME के अनुसार, यह तेज़ ऑनबोर्डिंग और सरल इंटरफ़ेस के साथ सेल्स-केंद्रित सुविधाएँ देता है।",
+              "markdown": "- **Zoho CRM** : यह बढ़ते छोटे व्यवसायों के लिए मजबूत ऑटोमेशन, कस्टमाइज़ेशन और डेटा एनालिटिक्स देता है। Zapier और DigiSME के अनुसार, यह स्प्रेडशीट से आसानी से डेटा शिफ्ट करने और विभिन्न टूल्स जोड़ने के लिए काफी उपयोगी है।[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://zapier.com/blog/best-crms-for-small-business/)[[3]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n- **HubSpot CRM** : इसका फ़्री प्लान सोलोप्रिनर्स और छोटे व्यवसायों के लिए बुनियादी संपर्क और लीड प्रबंधन के लिए उपयोगी माना जाता है। Zapier के अनुसार, यह कंटेंट मार्केटिंग और वेब लीड वर्कफ़्लो के लिए भी अच्छा रहता है।[[1]](https://zapier.com/blog/best-crms-for-small-business/)[[2]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n- **Bigin by Zoho** : यह छोटे सेल्स ग्रुप के लिए बना सरल पाइपलाइन-आधारित CRM है। Bigin के अनुसार, इसमें एक सिंगल-यूज़र फ़्री प्लान उपलब्ध है और इसे एक दिन के भीतर सेटअप किया जा सकता है।[[1]](https://www.bigin.com/best-small-business-crm.html)[[2]](https://crm.org/crmland/best-crm-for-small-business)\n- **Freshsales (Freshworks)** : DigiSME के अनुसार, यह तेज़ ऑनबोर्डिंग और सरल इंटरफ़ेस के साथ सेल्स-केंद्रित सुविधाएँ देता है।[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/crm/small-business-crm-software/",
+                  "title": "The Best CRM Software for Small Businesses - Zoho",
+                  "text": "Why is Zoho CRM the best choice for small businesses? * Easy to use. We know that you don't have time to master a complex, bloated..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zapier",
+                  "domain": "zapier.com",
+                  "url": "https://zapier.com/blog/best-crms-for-small-business/",
+                  "title": "The 11 Best CRMs for Small Business in 2026 - Zapier",
+                  "text": "Table_title: The best CRMs for small businesses at a glance Table_content: | | Best for | Standout feature | | --- | --- | --- | | Zoho CRM | Scaling your business..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiSME",
+                  "domain": "www.digisme.in",
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "title": "Top Affordable CRM Solutions in India 20‌26 for Small ...",
+                  "text": "Top Affordable CRM Software in India (2026) * DigiSME Cloud CRM. First of all, DigiSME Cloud CRM is a purpose-built CRM for Indian..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Bigin by Zoho CRM",
+                  "domain": "www.bigin.com",
+                  "url": "https://www.bigin.com/best-small-business-crm.html",
+                  "title": "Best CRM for Small Business: A comprehensive guide | Bigin",
+                  "text": "Still have more doubts? Here are the answers to some frequently asked questions! * Is there a free easy CRM for small business? Yes. Bigin offers a free plan for a..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "CRM.org",
+                  "domain": "crm.org",
+                  "url": "https://crm.org/crmland/best-crm-for-small-business",
+                  "title": "10 Best CRM Software for Small Business in 2026 - CRM.org",
+                  "text": "TL;DR * Bigin by Zoho. Simple, pipeline-centric CRM solution designed for small businesses. * Fully-customizable no-code CRM that centralizes your entire sales cyc..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "त्वरित तुलना",
+              "text": "CRM सॉफ्टवेयर सबसे उपयुक्त किसके लिए मुख्य खासियत (स्रोत के अनुसार)\nZoho CRM बढ़ते हुए छोटे व्यवसाय कस्टमाइज़ेशन, ऑटोमेशन और आसान डेटा माइग्रेशन (Zoho, Zapier)\nHubSpot CRM शुरुआती टीम और कंटेंट लीड्स बुनियादी फ़्री प्लान और मार्केटिंग वर्कफ़्लो (DigiSME, Zapier)\nBigin by Zoho छोटी टीम और तेज़ पाइपलाइन ट्रैकिंग सरल सेटअप, पाइपलाइन और फ़्री सिंगल-यूज़र विकल्प (Bigin)\nFreshsales तेज़ सेल्स प्रक्रिया वाली छोटी टीम आसान इंटरफ़ेस और सेल्स फ़ोकस (DigiSME)",
+              "markdown": "| CRM सॉफ्टवेयर | सबसे उपयुक्त किसके लिए | मुख्य खासियत (स्रोत के अनुसार) |\n|---|---|---|\n| **Zoho CRM** | बढ़ते हुए छोटे व्यवसाय | कस्टमाइज़ेशन, ऑटोमेशन और आसान डेटा माइग्रेशन (Zoho, Zapier) |\n| **HubSpot CRM** | शुरुआती टीम और कंटेंट लीड्स | बुनियादी फ़्री प्लान और मार्केटिंग वर्कफ़्लो (DigiSME, Zapier) |\n| **Bigin by Zoho** | छोटी टीम और तेज़ पाइपलाइन ट्रैकिंग | सरल सेटअप, पाइपलाइन और फ़्री सिंगल-यूज़र विकल्प (Bigin) |\n| **Freshsales** | तेज़ सेल्स प्रक्रिया वाली छोटी टीम | आसान इंटरफ़ेस और सेल्स फ़ोकस (DigiSME) |",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "अपनी ज़रूरत के हिसाब से सही विकल्प चुनने के लिए बताएं:आपका व्यवसाय किस तरह का है (जैसे रिटेल, सर्विस, B2B या एजेंसी) और टीम में कितने लोग CRM इस्तेमाल करेंगे?\nक्या आपको फ़्री प्लान चाहिए या महीने का बजट तय है?\nक्या आप इसे WhatsApp, ईमेल या वेबसाइट फ़ॉर्म से जोड़ना चाहते हैं?",
+              "markdown": "अपनी ज़रूरत के हिसाब से सही विकल्प चुनने के लिए बताएं:\n\n- आपका **व्यवसाय किस तरह का है** (जैसे रिटेल, सर्विस, B2B या एजेंसी) और **टीम में कितने लोग** CRM इस्तेमाल करेंगे?\n- क्या आपको **फ़्री प्लान** चाहिए या **महीने का बजट** तय है?\n- क्या आप इसे **WhatsApp, ईमेल या वेबसाइट फ़ॉर्म** से जोड़ना चाहते हैं?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "CRM.org",
+              "domain": "crm.org",
+              "url": "https://crm.org/crmland/best-crm-for-small-business",
+              "title": "10 Best CRM Software for Small Business in 2026 - CRM.org",
+              "text": "TL;DR * Bigin by Zoho. Simple, pipeline-centric CRM solution designed for small businesses. * Fully-customizable no-code CRM that centralizes your entire sales cyc..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zapier",
+              "domain": "zapier.com",
+              "url": "https://zapier.com/blog/best-crms-for-small-business/",
+              "title": "The 11 Best CRMs for Small Business in 2026 - Zapier",
+              "text": "Table_title: The best CRMs for small businesses at a glance Table_content: | | Best for | Standout feature | | --- | --- | --- | | Zoho CRM | Scaling your business..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Bigin by Zoho CRM",
+              "domain": "www.bigin.com",
+              "url": "https://www.bigin.com/best-small-business-crm.html",
+              "title": "Best CRM for Small Business: A comprehensive guide | Bigin",
+              "text": "Still have more doubts? Here are the answers to some frequently asked questions! * Is there a free easy CRM for small business? Yes. Bigin offers a free plan for a..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Pinterest",
+              "domain": "in.pinterest.com",
+              "url": "https://in.pinterest.com/pin/6-best-open-source-crm-software-for-small-businesses--698409854716515159/",
+              "title": "6 Free and Open Source CRM Software for Small Businesses",
+              "text": "6 Free and Open Source CRM Software for Small Businesses. Few of the best open source CRM software for small businesses include EspoCRM, Flowlu, Yetiforce, Vtiger ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "DigiSME",
+              "domain": "www.digisme.in",
+              "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+              "title": "Top Affordable CRM Solutions in India 20‌26 for Small ...",
+              "text": "Top Affordable CRM Software in India (2026) * DigiSME Cloud CRM. First of all, DigiSME Cloud CRM is a purpose-built CRM for Indian..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/small-business-crm-software/",
+              "title": "The Best CRM Software for Small Businesses - Zoho",
+              "text": "Why is Zoho CRM the best choice for small businesses? * Easy to use. We know that you don't have time to master a complex, bloated..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "in.pinterest.com",
+          "title": "6 Free and Open Source CRM Software for Small Businesses",
+          "url": "https://in.pinterest.com/pin/6-best-open-source-crm-software-for-small-businesses--698409854716515159/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "5 years ago",
+          "website_name": "Pinterest · soulvistadigitalhindi",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Few of the best open source CRM software for small businesses include EspoCRM, Flowlu, Yetiforce, Vtiger CRM, FreshSales and SuiteCRM. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "EspoCRM, Flowlu, Yetiforce, Vtiger CRM, FreshSales and SuiteCRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://in.pinterest.com/pin/6-best-open-source-crm-software-for-small-businesses--698409854716515159/#:~:text=Few%20of%20the%20best%20open,Vtiger%20CRM%2C%20FreshSales%20and%20SuiteCRM.",
+              "domain": "in.pinterest.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "सीआरएम क्या है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "CRM कितने प्रकार की होती है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "मेडिकल में सीआरएम का पूरा नाम क्या है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "www.syncrafts.org",
+          "title": "Application error: a client-side exception has occurred (see ...",
+          "url": "https://www.syncrafts.org/blog/top-10-crm-for-small-business",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.syncrafts.org › top-10-crm-for-small-business",
+          "website_name": "syncrafts.org",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Application error: a client-side exception has occurred (see the browser console for more information). Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.syncrafts.org/blog/top-10-crm-for-small-business#:~:text=Application%20error%3A%20a%20client-side%20exception,browser%20console%20for%20more%20information).",
+              "domain": "www.syncrafts.org"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "telecrm.in",
+          "title": "13 Best CRM for Small Business in India [2026] - telecrm",
+          "url": "https://telecrm.in/blog/best-crm-small-business/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://telecrm.in › Blog › CRM",
+          "website_name": "telecrm.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "4 May 2026 — ... CRM for small business. 2. Bigin. Bigin by zoho CRM l 2nd best crm software for small business. Bigin is a cloud-based CRM built by Zoho for ... Read more",
+          "pre_snippet": "05/04/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Bigin"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://telecrm.in/blog/best-crm-small-business/#:~:text=So%20if%20you%20are%20looking,refund%20processing%20and%20much%20more.",
+              "domain": "telecrm.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-05-04 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "in.pinterest.com",
+          "title": "Best Free CRM Software: Top 9 Picks for 2026",
+          "url": "https://in.pinterest.com/pin/best-free-crm-software-top-9-picks-for-2021--745697650803042445/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://in.pinterest.com › pin › best-free-crm-software-t...",
+          "website_name": "Pinterest",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "9 free CRM software to help manage customer relationships in 2026. Free CRM software examples include live chat tools, knowledge base apps, and more.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "CRM software"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.sobot.io",
+          "title": "10 Best CRM Software for Small Business Sales Teams in ...",
+          "url": "https://www.sobot.io/article/top-10-crm-software-for-small-business-in-india-sales/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.sobot.io › article › top-10-crm-software-for-...",
+          "website_name": "Sobot",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "13 Mar 2026 — Zoho CRM stands out as one of the most popular choices for small businesses in India. You get sales automation, omnichannel communication, and ... Read more",
+          "pre_snippet": "03/13/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.sobot.io/article/top-10-crm-software-for-small-business-in-india-sales/#:~:text=Zoho%20CRM%20stands%20out%20as,omnichannel%20communication%2C%20and%20detailed%20analytics.",
+              "domain": "www.sobot.io"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-03-13 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "sutharsolutions.quora.com",
+          "title": "What is the best CRM Software for Small Businesses ...",
+          "url": "https://sutharsolutions.quora.com/What-is-the-best-CRM-Software-for-Small-Businesses-Freelancers-and-Agencies",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://sutharsolutions.quora.com › What-is-the-best-CR...",
+          "website_name": "Quora",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "24 Nov 2022 — What is the best CRM Software for Small Businesses, Freelancers and Agencies. - Suthar Solutions - Quora",
+          "pre_snippet": "11/24/2022 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "CRM Software"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2022-11-24 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "rawlemon.in",
+          "title": "RawLemon Technologies — India's Growth Partner",
+          "url": "https://rawlemon.in/blog/best-crm-software-small-business-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://rawlemon.in › blog › best-crm-software-small-b...",
+          "website_name": "rawlemon.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "RawLemon Technologies builds brands that people remember. Digital marketing, influencer marketing, web development, and brand strategy.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "kr.pinterest.com",
+          "title": "10 Best CRM For Small Business Reviewed For 2026",
+          "url": "https://kr.pinterest.com/pin/342836590413705110/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "2 years ago",
+          "website_name": "Pinterest · TechMoodly",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "2. 저장수 · Samantha. 핀 48개. 7년 ; Pipeline · 19. 저장수. 1. 좋아요 · Ui. 핀 102개. 6일 ; Teamhood Kanban Software: Scale Your Projects · 31. 저장수. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Software"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://kr.pinterest.com/pin/342836590413705110/#:~:text=Pipeline&text=Pipeline&text=Pipeline",
+              "domain": "kr.pinterest.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "guardianholdings.in",
+          "title": "Best CRM Software for Very Small Businesses",
+          "url": "http://guardianholdings.in/2017/11/09/best-crm-software-for-very-small-businesses/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "http://guardianholdings.in › best-cr...",
+          "website_name": "guardianholdings.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "9 Nov 2017 — Best CRM Software for Very Small Businesses. November 9, 2017 0 ... Business Market · Business Trends · Investment Management · News & Events ... Read more",
+          "pre_snippet": "11/09/2017 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best CRM Software for Very Small Businesses"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "http://guardianholdings.in/2017/11/09/best-crm-software-for-very-small-businesses/#:~:text=Best%20CRM%20Software%20for%20Very,By%20guardian&text=Business%20Market,News%20%26%20Events",
+              "domain": "guardianholdings.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2017-11-09 00:00:00 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

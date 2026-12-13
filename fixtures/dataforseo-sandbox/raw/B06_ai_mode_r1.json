@@ -1,0 +1,164 @@
+{
+  "id": "12041746-3391-0066-2000-b481a7c6e323",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-b481a7c6e323"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-04 03:03:21 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[7]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Albert Einstein (1879–1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely regarded as one of the most influential and iconic scientists of all time . He fundamentally reshaped our understanding of space, time, gravity, and the universe.⁠Britannica[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Major Scientific Contributions\n\n- **Theory of Special Relativity (1905):** Introduced the revolutionary idea that the laws of physics are the same for all non-accelerating observers, and that the speed of light in a vacuum is constant. This led to the famous mass-energy equivalence formula:  \nE=m c 2 cap E equals m c squared𝐸=𝑚𝑐2  \n- **Theory of General Relativity (1915):** Expanded special relativity to include gravity, reinterpreting it not as a traditional pulling force, but as the warping of the fabric of space-time by mass and energy.\n- **The Photoelectric Effect (1905):** Proved that light can behave as both a wave and a stream of particles (quanta/photons), laying a foundational cornerstone for the development of quantum mechanics . For this work, he was awarded the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Quick Timeline & Facts\n\n- **Born:** March 14, 1879 — Ulm, Württemberg, Germany\n- **Died:** April 18, 1955 — Princeton, New Jersey, USA (age 76)\n- **Key Milestones:** Published his miraculous year (*Annus Mirabilis* ) papers in 1905; emigrated to the United States in 1933 after the rise of the Nazi regime in Germany, taking a position at the Institute for Advanced Study in Princeton.\n- **Cultural Legacy:** Beyond physics, he became a global icon of genius, a vocal advocate for civil rights, pacifism, and Zionism, and the namesake for countless scientific principles.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nExplore a detailed biography and primary texts via [Britannica's Albert Einstein Profile](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nWould you like to dive deeper into a **specific theory** (like general relativity), his **1905 papers** , or his **life outside of physics**?\n\nAlbert Einstein (1879–1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely regarded as one of the most influential and iconic scientists of all time . He fundamentally reshaped our understanding of space, time, gravity, and the universe.⁠Britannica[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Major Scientific Contributions\n\n- **Theory of Special Relativity (1905):** Introduced the revolutionary idea that the laws of physics are the same for all non-accelerating observers, and that the speed of light in a vacuum is constant. This led to the famous mass-energy equivalence formula:  \nE=m c 2 cap E equals m c squared𝐸=𝑚𝑐2  \n- **Theory of General Relativity (1915):** Expanded special relativity to include gravity, reinterpreting it not as a traditional pulling force, but as the warping of the fabric of space-time by mass and energy.\n- **The Photoelectric Effect (1905):** Proved that light can behave as both a wave and a stream of particles (quanta/photons), laying a foundational cornerstone for the development of quantum mechanics . For this work, he was awarded the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Quick Timeline & Facts\n\n- **Born:** March 14, 1879 — Ulm, Württemberg, Germany\n- **Died:** April 18, 1955 — Princeton, New Jersey, USA (age 76)\n- **Key Milestones:** Published his miraculous year (*Annus Mirabilis* ) papers in 1905; emigrated to the United States in 1933 after the rise of the Nazi regime in Germany, taking a position at the Institute for Advanced Study in Princeton.\n- **Cultural Legacy:** Beyond physics, he became a global icon of genius, a vocal advocate for civil rights, pacifism, and Zionism, and the namesake for countless scientific principles.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nExplore a detailed biography and primary texts via [Britannica's Albert Einstein Profile](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nWould you like to dive deeper into a **specific theory** (like general relativity), his **1905 papers** , or his **life outside of physics**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (1879–1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely regarded as one of the most influential and iconic scientists of all time. He fundamentally reshaped our understanding of space, time, gravity, and the universe. ⁠ Britannica",
+              "markdown": "Albert Einstein (1879–1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely regarded as one of the most influential and iconic scientists of all time . He fundamentally reshaped our understanding of space, time, gravity, and the universe.⁠Britannica[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein was raised in a secular Jewish family and had one sister, Maja, who was two years younger than him. In 1903 Einste..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Contributions",
+              "text": "Theory of Special Relativity (1905): Introduced the revolutionary idea that the laws of physics are the same for all non-accelerating observers, and that the speed of light in a vacuum is constant. This led to the famous mass-energy equivalence formula:\nE = m c 2 cap E equals m c squared 𝐸 = 𝑚 𝑐 2 Theory of General Relativity (1915): Expanded special relativity to include gravity, reinterpreting it not as a traditional pulling force, but as the warping of the fabric of space-time by mass and energy. The Photoelectric Effect (1905): Proved that light can behave as both a wave and a stream of particles (quanta/photons), laying a foundational cornerstone for the development of quantum mechanics. For this work, he was awarded the 1921 Nobel Prize in Physics.",
+              "markdown": "- **Theory of Special Relativity (1905):** Introduced the revolutionary idea that the laws of physics are the same for all non-accelerating observers, and that the speed of light in a vacuum is constant. This led to the famous mass-energy equivalence formula:  \nE=m c 2 cap E equals m c squared𝐸=𝑚𝑐2  \n- **Theory of General Relativity (1915):** Expanded special relativity to include gravity, reinterpreting it not as a traditional pulling force, but as the warping of the fabric of space-time by mass and energy.\n- **The Photoelectric Effect (1905):** Proved that light can behave as both a wave and a stream of particles (quanta/photons), laying a foundational cornerstone for the development of quantum mechanics . For this work, he was awarded the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein Albert Einstein developed the special and general theory of relativity, which recast gravity as a bending in space..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Timeline & Facts",
+              "text": "Born: March 14, 1879 — Ulm, Württemberg, Germany Died: April 18, 1955 — Princeton, New Jersey, USA (age 76) Key Milestones: Published his miraculous year (Annus Mirabilis) papers in 1905; emigrated to the United States in 1933 after the rise of the Nazi regime in Germany, taking a position at the Institute for Advanced Study in Princeton. Cultural Legacy: Beyond physics, he became a global icon of genius, a vocal advocate for civil rights, pacifism, and Zionism, and the namesake for countless scientific principles.",
+              "markdown": "- **Born:** March 14, 1879 — Ulm, Württemberg, Germany\n- **Died:** April 18, 1955 — Princeton, New Jersey, USA (age 76)\n- **Key Milestones:** Published his miraculous year (*Annus Mirabilis* ) papers in 1905; emigrated to the United States in 1933 after the rise of the Nazi regime in Germany, taking a position at the Institute for Advanced Study in Princeton.\n- **Cultural Legacy:** Beyond physics, he became a global icon of genius, a vocal advocate for civil rights, pacifism, and Zionism, and the namesake for countless scientific principles.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein was raised in a secular Jewish family and had one sister, Maja, who was two years younger than him. In 1903 Einste..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Explore a detailed biography and primary texts via Britannica's Albert Einstein Profile.",
+              "markdown": "Explore a detailed biography and primary texts via [Britannica's Albert Einstein Profile](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Britannica's Albert Einstein Profile",
+                  "description": null,
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "domain": "www.britannica.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein Albert Einstein developed the special and general theory of relativity, which recast gravity as a bending in space..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to dive deeper into a specific theory (like general relativity), his 1905 papers, or his life outside of physics ?",
+              "markdown": "Would you like to dive deeper into a **specific theory** (like general relativity), his **1905 papers** , or his **life outside of physics**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Britannica",
+              "domain": "www.britannica.com",
+              "url": "https://www.britannica.com/biography/Albert-Einstein",
+              "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+              "text": "Albert Einstein died on April 18, 1955, at age 76. Albert Einstein (born March 14, 1879, was a German-born physicist who developed the special and general theories"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

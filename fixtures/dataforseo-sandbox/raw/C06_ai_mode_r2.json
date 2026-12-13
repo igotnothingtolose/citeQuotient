@@ -1,0 +1,195 @@
+{
+  "id": "12041746-3391-0066-2000-c0a90f9c5977",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-c0a90f9c5977"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-02 10:59:21 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[7]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:32)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:33)\n![Albert Einstein World Award of Science](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:34)\n![Albert Einstein – Historical Society of Princeton](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:35)\n![Albert Einstein - Nuclear Museum](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:36)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:37)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:38)\n![Albert Einstein - Global Governance Forum](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:39)\n\n**Albert Einstein** (**March 14, 1879 – April 18, 1955** ) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely recognized as one of the most influential scientists in human history.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Key Contributions & Scientific Work\n\n- **Theory of Relativity:** Developed the **special theory of relativity** (1905) and the **general theory of relativity** (1915), which revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** Formulated **E = mc²** , the world's most famous equation, demonstrating that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** Awarded the **1921 Nobel Prize in Physics** for his explanation of the photoelectric effect, which proved a foundational breakthrough for quantum theory.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Miracle Year (1905):** Published four groundbreaking papers in a single year covering the photoelectric effect, Brownian motion, special relativity, and mass–energy equivalence.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Life & Career Highlights\n\n- **Citizenship:** Born in Ulm, Kingdom of Württemberg, German Empire; later acquired **Swiss citizenship** (1901) and **U.S. citizenship** (1940) while working at the **Institute for Advanced Study** in Princeton, New Jersey.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Humanitarian & Political Views:** A vocal advocate for pacifism, civil rights, and Zionism. In 1939, he signed a famous letter to President Franklin D. Roosevelt warning of potential German nuclear research, which helped spark the Manhattan Project (though Einstein himself was not involved in building the bomb).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\nWould you like to explore a specific aspect of Albert Einstein's life, such as **his scientific papers from 1905**, **his stance on the atomic bomb** , or **how general relativity works**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": null,
+              "markdown": "![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:16)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:17)\n![Albert Einstein World Award of Science](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:18)\n![Albert Einstein – Historical Society of Princeton](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:19)\n![Albert Einstein - Nuclear Museum](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:20)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:21)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:22)\n![Albert Einstein - Global Governance Forum](https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:23)",
+              "links": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein: Biography, Physicist, Nobel Prize Winner",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:24"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:25"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein World Award of Science",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:26"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein – Historical Society of Princeton",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:27"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Nuclear Museum",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:28"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:29"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | Biography, Relativity, Education ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:30"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Global Governance Forum",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021059-0001-0139-0000-00b52912653c:31"
+                }
+              ],
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein ( March 14, 1879 – April 18, 1955 ) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely recognized as one of the most influential scientists in human history.",
+              "markdown": "**Albert Einstein** (**March 14, 1879 – April 18, 1955** ) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely recognized as one of the most influential scientists in human history.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Contributions & Scientific Work",
+              "text": "Theory of Relativity: Developed the special theory of relativity (1905) and the general theory of relativity (1915), which revolutionized our understanding of space, time, gravity, and the universe. Mass–Energy Equivalence: Formulated E = mc², the world's most famous equation, demonstrating that mass and energy are interchangeable. Photoelectric Effect: Awarded the 1921 Nobel Prize in Physics for his explanation of the photoelectric effect, which proved a foundational breakthrough for quantum theory. Miracle Year (1905): Published four groundbreaking papers in a single year covering the photoelectric effect, Brownian motion, special relativity, and mass–energy equivalence.",
+              "markdown": "- **Theory of Relativity:** Developed the **special theory of relativity** (1905) and the **general theory of relativity** (1915), which revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** Formulated **E = mc²** , the world's most famous equation, demonstrating that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** Awarded the **1921 Nobel Prize in Physics** for his explanation of the photoelectric effect, which proved a foundational breakthrough for quantum theory.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Miracle Year (1905):** Published four groundbreaking papers in a single year covering the photoelectric effect, Brownian motion, special relativity, and mass–energy equivalence.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see Einstein (disambiguation) and Al..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Life & Career Highlights",
+              "text": "Citizenship: Born in Ulm, Kingdom of Württemberg, German Empire; later acquired Swiss citizenship (1901) and U.S. citizenship (1940) while working at the Institute for Advanced Study in Princeton, New Jersey. Humanitarian & Political Views: A vocal advocate for pacifism, civil rights, and Zionism. In 1939, he signed a famous letter to President Franklin D. Roosevelt warning of potential German nuclear research, which helped spark the Manhattan Project (though Einstein himself was not involved in building the bomb).",
+              "markdown": "- **Citizenship:** Born in Ulm, Kingdom of Württemberg, German Empire; later acquired **Swiss citizenship** (1901) and **U.S. citizenship** (1940) while working at the **Institute for Advanced Study** in Princeton, New Jersey.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Humanitarian & Political Views:** A vocal advocate for pacifism, civil rights, and Zionism. In 1939, he signed a famous letter to President Franklin D. Roosevelt warning of potential German nuclear research, which helped spark the Manhattan Project (though Einstein himself was not involved in building the bomb).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see Einstein (disambiguation) and Al..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore a specific aspect of Albert Einstein's life, such as his scientific papers from 1905, his stance on the atomic bomb, or how general relativity works ?",
+              "markdown": "Would you like to explore a specific aspect of Albert Einstein's life, such as **his scientific papers from 1905**, **his stance on the atomic bomb** , or **how general relativity works**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see Einstein (disambiguation) and Al..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

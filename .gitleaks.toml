@@ -1,0 +1,7 @@
+# Secret scanning (SP-32). Runs as a pre-commit hook (.githooks/pre-commit) and in CI.
+# Uses gitleaks' default rules. Add an allowlist here only for a reviewed false positive,
+# with a comment saying why; never allowlist a whole directory.
+title = "CiteQuotient gitleaks config"
+
+[extend]
+useDefault = true

@@ -1,0 +1,174 @@
+{
+  "id": "12041746-3391-0066-2000-6dbe0ebd666a",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-6dbe0ebd666a"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-04 11:03:50 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Albert Einstein (March 14, 1879 – April 18, 1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely recognized as one of the most influential and iconic scientists in human history.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Key Scientific Contributions\n\n- **Theory of Special Relativity (1905):** Introduced the constancy of the speed of light and revolutionized how physics treats space, time, and motion.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Mass–Energy Equivalence (E = mc²):** Proved that mass and energy are interchangeable , laying foundational concepts for nuclear energy and modern particle physics.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **General Theory of Relativity (1915):** Reimagined gravity not as an invisible pull, but as the warping of the fabric of space-time by heavy masses.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect (1905):** Demonstrated that light can behave as both a wave and a stream of particles (photons), earning him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Quick Facts\n\n- **Born:** Ulm, Württemberg, Germany\n- **Died:** Princeton, New Jersey, USA (at age 76)\n- **Citizenships:** German, Swiss , and later American\n- **Legacy:** Beyond physics, he became a global cultural icon of genius and a prominent advocate for civil rights, Zionism, and pacifism.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nDetailed biographies, primary papers, and historical records can be explored via the [Britannica Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nWould you like to focus on:\n\n**Specific scientific theories** (like relativity or quantum mechanics)**His personal life** and history**Famous quotes** or writings\n\nAlbert Einstein (March 14, 1879 – April 18, 1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely recognized as one of the most influential and iconic scientists in human history.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Key Scientific Contributions\n\n- **Theory of Special Relativity (1905):** Introduced the constancy of the speed of light and revolutionized how physics treats space, time, and motion.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Mass–Energy Equivalence (E = mc²):** Proved that mass and energy are interchangeable , laying foundational concepts for nuclear energy and modern particle physics.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **General Theory of Relativity (1915):** Reimagined gravity not as an invisible pull, but as the warping of the fabric of space-time by heavy masses.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect (1905):** Demonstrated that light can behave as both a wave and a stream of particles (photons), earning him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Quick Facts\n\n- **Born:** Ulm, Württemberg, Germany\n- **Died:** Princeton, New Jersey, USA (at age 76)\n- **Citizenships:** German, Swiss , and later American\n- **Legacy:** Beyond physics, he became a global cultural icon of genius and a prominent advocate for civil rights, Zionism, and pacifism.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nDetailed biographies, primary papers, and historical records can be explored via the [Britannica Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nWould you like to focus on:\n\n**Specific scientific theories** (like relativity or quantum mechanics)**His personal life** and history**Famous quotes** or writings",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (March 14, 1879 – April 18, 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely recognized as one of the most influential and iconic scientists in human history.",
+              "markdown": "Albert Einstein (March 14, 1879 – April 18, 1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely recognized as one of the most influential and iconic scientists in human history.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "They were married in 1919, the same year he divorced Marić. After suffering an abdominal aortic aneurysm rupture several days earl..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Scientific Contributions",
+              "text": "Theory of Special Relativity (1905): Introduced the constancy of the speed of light and revolutionized how physics treats space, time, and motion. Mass–Energy Equivalence (E = mc²): Proved that mass and energy are interchangeable, laying foundational concepts for nuclear energy and modern particle physics. General Theory of Relativity (1915): Reimagined gravity not as an invisible pull, but as the warping of the fabric of space-time by heavy masses. Photoelectric Effect (1905): Demonstrated that light can behave as both a wave and a stream of particles (photons), earning him the 1921 Nobel Prize in Physics.",
+              "markdown": "- **Theory of Special Relativity (1905):** Introduced the constancy of the speed of light and revolutionized how physics treats space, time, and motion.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Mass–Energy Equivalence (E = mc²):** Proved that mass and energy are interchangeable , laying foundational concepts for nuclear energy and modern particle physics.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **General Theory of Relativity (1915):** Reimagined gravity not as an invisible pull, but as the warping of the fabric of space-time by heavy masses.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect (1905):** Demonstrated that light can behave as both a wave and a stream of particles (photons), earning him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein Albert Einstein developed the special and general theory of relativity, which recast gravity as a bending in space..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Facts",
+              "text": "Born: Ulm, Württemberg, Germany Died: Princeton, New Jersey, USA (at age 76) Citizenships: German, Swiss, and later American Legacy: Beyond physics, he became a global cultural icon of genius and a prominent advocate for civil rights, Zionism, and pacifism.",
+              "markdown": "- **Born:** Ulm, Württemberg, Germany\n- **Died:** Princeton, New Jersey, USA (at age 76)\n- **Citizenships:** German, Swiss , and later American\n- **Legacy:** Beyond physics, he became a global cultural icon of genius and a prominent advocate for civil rights, Zionism, and pacifism.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "They were married in 1919, the same year he divorced Marić. After suffering an abdominal aortic aneurysm rupture several days earl..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Detailed biographies, primary papers, and historical records can be explored via the Britannica Albert Einstein Biography.",
+              "markdown": "Detailed biographies, primary papers, and historical records can be explored via the [Britannica Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Britannica Albert Einstein Biography",
+                  "description": null,
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "domain": "www.britannica.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein Albert Einstein developed the special and general theory of relativity, which recast gravity as a bending in space..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to focus on:",
+              "markdown": "Would you like to focus on:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Specific scientific theories (like relativity or quantum mechanics) His personal life and history Famous quotes or writings",
+              "markdown": "**Specific scientific theories** (like relativity or quantum mechanics)**His personal life** and history**Famous quotes** or writings",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Britannica",
+              "domain": "www.britannica.com",
+              "url": "https://www.britannica.com/biography/Albert-Einstein",
+              "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+              "text": "They were married in 1919, the same year he divorced Marić. After suffering an abdominal aortic aneurysm rupture several days earlier, Albert Einstein died on Apri..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

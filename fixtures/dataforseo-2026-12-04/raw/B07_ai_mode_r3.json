@@ -1,0 +1,257 @@
+{
+  "id": "12041753-3391-0066-0000-a409c2a8d846",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0231 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-a409c2a8d846"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "chhote business ke liye best crm software kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B07|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "chhote business ke liye best crm software kaunsa hai",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=chhote%20business%20ke%20liye%20best%20crm%20software%20kaunsa%20hai&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:08 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "` [Highlight start] छोटे बिजनेस (Small Business) के लिए CRM (Customer Relationship Management) सॉफ्टवेयर चुनना इस बात पर निर्भर करता है कि आपका बजट क्या है और आपकी टीम कितनी बड़ी है [Highlight end] `।\n\nउद्योग विश्लेषकों और मार्केट रिव्यू के अनुसार, छोटे व्यवसायों के लिए कुछ सबसे बेहतरीन CRM विकल्प यहाँ दिए गए हैं:\n\n### 1. Zoho CRM (छोटे और भारतीय व्यवसायों के लिए बेस्ट)\n\n- **खासियत:** यह छोटे व्यवसायों और शुरुआती कंपनियों के बीच भारत में सबसे ज्यादा लोकप्रिय है।\n- **फ्री प्लान:** [Airanklab](https://www.airanklab.com/hi/blog/chote-business-ke-liye-best-crm-software) की रिपोर्ट के अनुसार, 3 यूजर्स तक के लिए इसका फ्री प्लान काफी अच्छा माना जाता है जिसमें बुनियादी ऑटोमेशन और वर्कफ़्लो रूल्स मिल जाते हैं।[[1]](https://www.airanklab.com/hi/blog/chote-business-ke-liye-best-crm-software)\n- **पेड प्लान:** इसके पेड वर्जन किफायती हैं और यह इंडियन टैक्स (GST) व अन्य लोकल ऐप्स के साथ आसानी से इंटीग्रेट हो जाता है।\n\n### 2. HubSpot CRM (इजी-टू-यूज़ और फ्री टू स्टार्ट)\n\n- **खासियत:** इसका फ्री टूल बहुत पावरफुल है। अगर आप बिना पैसे खर्च किए कस्टमर डेटा, ईमेल्स और सेल्स पाइपलाइन मैनेज करना चाहते हैं, तो यह बेहतरीन है।\n- **फ्री प्लान:** अनलिमिटेड कॉन्टैक्ट्स की सुविधा मिलती है और इसका यूजर इंटरफेस बहुत आसान (User-friendly) है।\n- **स्केलेबिलिटी:** जैसे-जैसे आपका बिजनेस बढ़ेगा, आप इसके महंगे टियर में अपग्रेड कर सकते हैं।\n\n### 3. Pipedrive (सेल्स-फोकस्ड टीमों के लिए)\n\n- **खासियत:** अगर आपके बिजनेस का मुख्य काम कॉल्स, फॉलो-अप्स और डील्स (Deals) को क्लोज करना है, तो Pipedrive सबसे विजुअल और शानदार CRM है।\n- **फायदा:** इसे इस्तेमाल करना सीखना बहुत आसान है। यह सेल्सपर्सन को टार्गेट पर फोकस करने में मदद करता है।[[1]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n\n### 4. Freshsales (Freshworks द्वारा)\n\n- **खासियत:** भारत में बनी एक और बेहतरीन सर्विस। इसमें इन-बिल्ट फोन, ईमेल और चैट का सपोर्ट मिलता है।\n- **फायदा:** छोटे बिजनेस के लिए इसकी कस्टमर सपोर्ट और लोकल इंडियन करेंसी/प्राइसिंग काफी सुविधाजनक रहती है।\n\n### 5. Salesforce Starter Suite (लंबी ग्रोथ के लिए)\n\n- **खासियत:** [Salesforce](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/) के अनुसार, उनका 'Starter Suite' छोटे बिजनेस के लिए डिज़ाइन किया गया है जो सेल्स, सर्विस और मार्केटिंग को एक ही जगह ले आता है।\n- **फायदा:** अगर आप भविष्य में अपने बिजनेस को बहुत बड़े स्तर पर ले जाना चाहते हैं, तो Salesforce सबसे भरोसेमंद और स्केलेबल प्लेटफॉर्म है।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n\n### आपके बिजनेस के लिए सही CRM कैसे चुनें?\n\n- **फ्री या कम बजट:** HubSpot या Zoho CRM से शुरुआत करें।\n- **सिर्फ सेल्स पाइपलाइन देखनी हो:** Pipedrive चुनें।\n- **फ्यूचर में बड़ा बिजनेस करने का प्लान हो:** Salesforce देखें।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n\nक्या आप बता सकते हैं कि:\n\n- आपका बिजनेस **किस चीज़ का है** (जैसे- प्रोडक्ट सेलिंग, सर्विस या एजेंसी)?\n- आपकी **टीम में कितने लोग** हैं जो इसे इस्तेमाल करेंगे?\n\nइससे मैं आपको आपके लिए **सबसे सटीक CRM** चुनने में मदद कर सकता हूँ।",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "[Highlight start] छोटे बिजनेस (Small Business) के लिए CRM (Customer Relationship Management) सॉफ्टवेयर चुनना इस बात पर निर्भर करता है कि आपका बजट क्या है और आपकी टीम कितनी बड़ी है [Highlight end] ।",
+              "markdown": "` [Highlight start] छोटे बिजनेस (Small Business) के लिए CRM (Customer Relationship Management) सॉफ्टवेयर चुनना इस बात पर निर्भर करता है कि आपका बजट क्या है और आपकी टीम कितनी बड़ी है [Highlight end] `।",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "उद्योग विश्लेषकों और मार्केट रिव्यू के अनुसार, छोटे व्यवसायों के लिए कुछ सबसे बेहतरीन CRM विकल्प यहाँ दिए गए हैं:",
+              "markdown": "उद्योग विश्लेषकों और मार्केट रिव्यू के अनुसार, छोटे व्यवसायों के लिए कुछ सबसे बेहतरीन CRM विकल्प यहाँ दिए गए हैं:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "1. Zoho CRM (छोटे और भारतीय व्यवसायों के लिए बेस्ट)",
+              "text": "खासियत: यह छोटे व्यवसायों और शुरुआती कंपनियों के बीच भारत में सबसे ज्यादा लोकप्रिय है। फ्री प्लान: Airanklab की रिपोर्ट के अनुसार, 3 यूजर्स तक के लिए इसका फ्री प्लान काफी अच्छा माना जाता है जिसमें बुनियादी ऑटोमेशन और वर्कफ़्लो रूल्स मिल जाते हैं। पेड प्लान: इसके पेड वर्जन किफायती हैं और यह इंडियन टैक्स (GST) व अन्य लोकल ऐप्स के साथ आसानी से इंटीग्रेट हो जाता है।",
+              "markdown": "- **खासियत:** यह छोटे व्यवसायों और शुरुआती कंपनियों के बीच भारत में सबसे ज्यादा लोकप्रिय है।\n- **फ्री प्लान:** [Airanklab](https://www.airanklab.com/hi/blog/chote-business-ke-liye-best-crm-software) की रिपोर्ट के अनुसार, 3 यूजर्स तक के लिए इसका फ्री प्लान काफी अच्छा माना जाता है जिसमें बुनियादी ऑटोमेशन और वर्कफ़्लो रूल्स मिल जाते हैं।[[1]](https://www.airanklab.com/hi/blog/chote-business-ke-liye-best-crm-software)\n- **पेड प्लान:** इसके पेड वर्जन किफायती हैं और यह इंडियन टैक्स (GST) व अन्य लोकल ऐप्स के साथ आसानी से इंटीग्रेट हो जाता है।",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Airanklab",
+                  "description": null,
+                  "url": "https://www.airanklab.com/hi/blog/chote-business-ke-liye-best-crm-software",
+                  "domain": "www.airanklab.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "AI Rank Lab",
+                  "domain": "www.airanklab.com",
+                  "url": "https://www.airanklab.com/hi/blog/chote-business-ke-liye-best-crm-software",
+                  "title": "छोटे बिज़नेस के लिए बेस्ट CRM 2026: 3 और 10 सीटों का असली ख़र्च",
+                  "text": "Zoho CRM Free: 3 यूज़र, 5,000 रिकॉर्ड, वर्कफ़्लो. Attio Free: 3 सीटों तक, 50,000 रिकॉर्ड, 3 रिपोर्ट, हर महीने 200 ईमेल।"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "2. HubSpot CRM (इजी-टू-यूज़ और फ्री टू स्टार्ट)",
+              "text": "खासियत: इसका फ्री टूल बहुत पावरफुल है। अगर आप बिना पैसे खर्च किए कस्टमर डेटा, ईमेल्स और सेल्स पाइपलाइन मैनेज करना चाहते हैं, तो यह बेहतरीन है। फ्री प्लान: अनलिमिटेड कॉन्टैक्ट्स की सुविधा मिलती है और इसका यूजर इंटरफेस बहुत आसान (User-friendly) है। स्केलेबिलिटी: जैसे-जैसे आपका बिजनेस बढ़ेगा, आप इसके महंगे टियर में अपग्रेड कर सकते हैं।",
+              "markdown": "- **खासियत:** इसका फ्री टूल बहुत पावरफुल है। अगर आप बिना पैसे खर्च किए कस्टमर डेटा, ईमेल्स और सेल्स पाइपलाइन मैनेज करना चाहते हैं, तो यह बेहतरीन है।\n- **फ्री प्लान:** अनलिमिटेड कॉन्टैक्ट्स की सुविधा मिलती है और इसका यूजर इंटरफेस बहुत आसान (User-friendly) है।\n- **स्केलेबिलिटी:** जैसे-जैसे आपका बिजनेस बढ़ेगा, आप इसके महंगे टियर में अपग्रेड कर सकते हैं।",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "3. Pipedrive (सेल्स-फोकस्ड टीमों के लिए)",
+              "text": "खासियत: अगर आपके बिजनेस का मुख्य काम कॉल्स, फॉलो-अप्स और डील्स (Deals) को क्लोज करना है, तो Pipedrive सबसे विजुअल और शानदार CRM है। फायदा: इसे इस्तेमाल करना सीखना बहुत आसान है। यह सेल्सपर्सन को टार्गेट पर फोकस करने में मदद करता है।",
+              "markdown": "- **खासियत:** अगर आपके बिजनेस का मुख्य काम कॉल्स, फॉलो-अप्स और डील्स (Deals) को क्लोज करना है, तो Pipedrive सबसे विजुअल और शानदार CRM है।\n- **फायदा:** इसे इस्तेमाल करना सीखना बहुत आसान है। यह सेल्सपर्सन को टार्गेट पर फोकस करने में मदद करता है।[[1]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.thechatquotient.com",
+                  "domain": "www.thechatquotient.com",
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+                  "text": "HubSpot, Zoho CRM और Salesforce यहां हैं। सरल, कम लागत CRM. एक संपर्क सूची से"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "4. Freshsales (Freshworks द्वारा)",
+              "text": "खासियत: भारत में बनी एक और बेहतरीन सर्विस। इसमें इन-बिल्ट फोन, ईमेल और चैट का सपोर्ट मिलता है। फायदा: छोटे बिजनेस के लिए इसकी कस्टमर सपोर्ट और लोकल इंडियन करेंसी/प्राइसिंग काफी सुविधाजनक रहती है।",
+              "markdown": "- **खासियत:** भारत में बनी एक और बेहतरीन सर्विस। इसमें इन-बिल्ट फोन, ईमेल और चैट का सपोर्ट मिलता है।\n- **फायदा:** छोटे बिजनेस के लिए इसकी कस्टमर सपोर्ट और लोकल इंडियन करेंसी/प्राइसिंग काफी सुविधाजनक रहती है।",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "5. Salesforce Starter Suite (लंबी ग्रोथ के लिए)",
+              "text": "खासियत: Salesforce के अनुसार, उनका 'Starter Suite' छोटे बिजनेस के लिए डिज़ाइन किया गया है जो सेल्स, सर्विस और मार्केटिंग को एक ही जगह ले आता है। फायदा: अगर आप भविष्य में अपने बिजनेस को बहुत बड़े स्तर पर ले जाना चाहते हैं, तो Salesforce सबसे भरोसेमंद और स्केलेबल प्लेटफॉर्म है।",
+              "markdown": "- **खासियत:** [Salesforce](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/) के अनुसार, उनका 'Starter Suite' छोटे बिजनेस के लिए डिज़ाइन किया गया है जो सेल्स, सर्विस और मार्केटिंग को एक ही जगह ले आता है।\n- **फायदा:** अगर आप भविष्य में अपने बिजनेस को बहुत बड़े स्तर पर ले जाना चाहते हैं, तो Salesforce सबसे भरोसेमंद और स्केलेबल प्लेटफॉर्म है।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Salesforce",
+                  "description": null,
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "domain": "www.salesforce.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "Salesforce Starter Suite provides smaller teams with a powerful platform, simplified into a ready-to-use solution that takes minut..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "आपके बिजनेस के लिए सही CRM कैसे चुनें?",
+              "text": "फ्री या कम बजट: HubSpot या Zoho CRM से शुरुआत करें। HubSpot Zoho CRM सिर्फ सेल्स पाइपलाइन देखनी हो: Pipedrive चुनें। फ्यूचर में बड़ा बिजनेस करने का प्लान हो: Salesforce देखें।",
+              "markdown": "- **फ्री या कम बजट:** HubSpot या Zoho CRM से शुरुआत करें।\n- **सिर्फ सेल्स पाइपलाइन देखनी हो:** Pipedrive चुनें।\n- **फ्यूचर में बड़ा बिजनेस करने का प्लान हो:** Salesforce देखें।[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "Salesforce Starter Suite provides smaller teams with a powerful platform, simplified into a ready-to-use solution that takes minutes to set up."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "क्या आप बता सकते हैं कि:",
+              "markdown": "क्या आप बता सकते हैं कि:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "आपका बिजनेस किस चीज़ का है (जैसे- प्रोडक्ट सेलिंग, सर्विस या एजेंसी)? आपकी टीम में कितने लोग हैं जो इसे इस्तेमाल करेंगे?",
+              "markdown": "- आपका बिजनेस **किस चीज़ का है** (जैसे- प्रोडक्ट सेलिंग, सर्विस या एजेंसी)?\n- आपकी **टीम में कितने लोग** हैं जो इसे इस्तेमाल करेंगे?",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "इससे मैं आपको आपके लिए सबसे सटीक CRM चुनने में मदद कर सकता हूँ।",
+              "markdown": "इससे मैं आपको आपके लिए **सबसे सटीक CRM** चुनने में मदद कर सकता हूँ।",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Salesforce",
+              "domain": "www.salesforce.com",
+              "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+              "title": "Best CRM for Small Business in India | Salesforce IN",
+              "text": "Salesforce Starter Suite provides smaller teams with a powerful platform, simplified into a ready-to-use solution that takes minutes to set up."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "AI Rank Lab",
+              "domain": "www.airanklab.com",
+              "url": "https://www.airanklab.com/hi/blog/chote-business-ke-liye-best-crm-software",
+              "title": "छोटे बिज़नेस के लिए बेस्ट CRM 2026: 3 और 10 सीटों का असली ख़र्च",
+              "text": "Zoho CRM Free: 3 यूज़र, 5,000 रिकॉर्ड, वर्कफ़्लो. Attio Free: 3 सीटों तक, 50,000 रिकॉर्ड, 3 रिपोर्ट, हर महीने 200 ईमेल।"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.thechatquotient.com",
+              "domain": "www.thechatquotient.com",
+              "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+              "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+              "text": "HubSpot, Zoho CRM और Salesforce यहां हैं। सरल, कम लागत CRM. एक संपर्क सूची से"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

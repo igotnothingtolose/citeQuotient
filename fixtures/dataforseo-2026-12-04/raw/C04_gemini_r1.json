@@ -1,0 +1,253 @@
+{
+  "id": "12041753-3391-0626-0000-24267e7cc133",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0482 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-24267e7cc133"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best vitamin c serum under 1000 in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C04|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best vitamin c serum under 1000 in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:55:17 +00:00",
+      "markdown": "For Indian skin and humid weather, **Minimalist 10% Vitamin C Face Serum** is the most reliable all-round pick under ₹1,000, using a stable, fragrance-free derivative that resists oxidation.[bestdeals.xpertbees.in](https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Oily%20skin%20wale%20lightweight%2C%20water-based%20formulas%20chunein.,jaldi%20oxidize%20nahi%20hota.%20Science-backed%20trusted%20brand.)\n\nBest Vitamin C Serums Under ₹1,000\n\n### Key Formulation & Buying Differences\n\n| Serum | Active Form & Strength | Skin Type Fit | Notable Caveat |\n| :--- | :--- | :--- | :--- |\n| **Minimalist 10%** | 10% 3-O-Ethyl Ascorbic Acid | Sensitive, normal, combination | Takes 4–6 weeks of daily use for visible spot fading |\n| **Plum 15%** | 15% 3-O-Ethyl Ascorbic Acid | Normal, dry, experienced users | Higher percentage may tingle on compromised skin barriers |\n| **The Derma Co 10%** | 10% Ethyl Ascorbic Acid + 5% Niacinamide | Oily, acne-prone, combination | Dropper bottle requires tight sealing to slow oxidation |\n| **Foxtale 10%** | 10% L-Ascorbic Acid / derivative blend + Glutathione | Dry to normal, hyperpigmented | Creamy texture can feel heavy in peak summer humidity |\n| **Garnier 30X** | Ascorbyl Glucoside + Niacinamide | Normal, non-sensitive | Contains added fragrance and denatured alcohol |\n\n### How to Get Real Results\n\n* **Check the color before applying:** Fresh Vitamin C serum is clear to pale champagne. If it turns dark orange or brown, it has oxidized and will irritate skin rather than brighten it.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=%2FPHD%2F%20Panthenol%20Hydrating%20Gel%20Sunscreen%20SPF%2060,your%20skin.%20*%20Skipping%20sunscreen%20over%20it.) Store bottles in a cool, dark drawer.\n* **Pair with broad-spectrum sunscreen:** Apply 2–3 drops on clean, dry skin every morning, followed by moisturizer and **SPF 50 PA++++**.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=Clear%20glass%20dropper%20bottles%20look%20appealing%20and,two%20work%20together%20or%20not%20at%20all.) Without daily sunscreen, UV exposure triggers new melanin faster than Vitamin C can fade existing marks.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=Clear%20glass%20dropper%20bottles%20look%20appealing%20and,two%20work%20together%20or%20not%20at%20all.)\n* **Avoid direct layering conflicts:** Do not apply Vitamin C in the same routine as benzoyl peroxide or high-strength exfoliating acids (AHA/BHA); keep retinoids for nighttime use.[bestdeals.xpertbees.in](https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Patli%20consistency%20pehle%2C%20gadhi%20baad%20me.%20*,me%20nahi%20%E2%80%94%20alternate%20nights%20use%20karo.)\n\nMatch a serum to my skin type and concerns -> Recommend the best Vitamin C serum under ₹1,000 for my specific skin type and concern (oily, dry, sensitive, or dark spots).\n\nBuild a simple morning skincare routine under ₹1,500 -> Build a complete 3-step morning skincare routine (cleanser, Vitamin C serum, and sunscreen) available in India under ₹1,500.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serum in India (2026): 3 Honest Picks for Glowing Skin",
+          "snippet": "Oily skin wale lightweight, water-based formulas chunein. * 1. Minimalist \n10% Vitamin C Face Serum (30ml) Best for beginners. Pehli baar vitamin C \ntry kar rahe ...",
+          "domain": "bestdeals.xpertbees.in",
+          "url": "https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Oily%20skin%20wale%20lightweight%2C%20water-based%20formulas%20chunein.,jaldi%20oxidize%20nahi%20hota.%20Science-backed%20trusted%20brand.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTvJjx56366EGqCpHGD7eDoQZXS_Q3Fp7zEubHzHGbqtzQz-BjQBVKeOgB5pt32t1IgWxEPU61iM_UeI1nvLmRgbybNlgr76YTJJiDz0n-dOgo",
+          "source_name": "Honest Beauty & Skincare Deals - XpertBees",
+          "publication_date": null,
+          "markdown": "For Indian skin and humid weather, **Minimalist 10% Vitamin C Face Serum** is the most reliable all-round pick under ₹1,000, using a stable, fragrance-free derivative that resists oxidation."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serum in India 2026: Dermatologist's Picks",
+          "snippet": "/PHD/ Panthenol Hydrating Gel Sunscreen SPF 60 PA++++ for normal to dry \nskin or the /PHD/ Niacinamide Dry Touch Matte Sunscreen SPF 50 PA++++ for \noily skin. * U...",
+          "domain": "phdbeauty.com",
+          "url": "https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=%2FPHD%2F%20Panthenol%20Hydrating%20Gel%20Sunscreen%20SPF%2060,your%20skin.%20*%20Skipping%20sunscreen%20over%20it.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+          "source_name": "/PHD/ - Proven Honest Derma",
+          "publication_date": null,
+          "markdown": "If it turns dark orange or brown, it has oxidized and will irritate skin rather than brighten it."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serum in India 2026: Dermatologist's Picks",
+          "snippet": "Clear glass dropper bottles look appealing and kill the serum faster. * \nSupporting ingredients. Ferulic Acid stabilises vitamin C and boosts \nantioxidant action....",
+          "domain": "phdbeauty.com",
+          "url": "https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=Clear%20glass%20dropper%20bottles%20look%20appealing%20and,two%20work%20together%20or%20not%20at%20all.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+          "source_name": "/PHD/ - Proven Honest Derma",
+          "publication_date": null,
+          "markdown": "Apply 2–3 drops on clean, dry skin every morning, followed by moisturizer and **SPF 50 PA++++**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serum in India 2026: Dermatologist's Picks",
+          "snippet": "Clear glass dropper bottles look appealing and kill the serum faster. * \nSupporting ingredients. Ferulic Acid stabilises vitamin C and boosts \nantioxidant action....",
+          "domain": "phdbeauty.com",
+          "url": "https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=Clear%20glass%20dropper%20bottles%20look%20appealing%20and,two%20work%20together%20or%20not%20at%20all.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+          "source_name": "/PHD/ - Proven Honest Derma",
+          "publication_date": null,
+          "markdown": "Without daily sunscreen, UV exposure triggers new melanin faster than Vitamin C can fade existing marks."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serum in India (2026): 3 Honest Picks for Glowing Skin",
+          "snippet": "Patli consistency pehle, gadhi baad me. * Quantity: 3-4 drops poore chehre \nke liye kaafi hain. Zyada lagane se results tez nahi aate, irritation badh \nsakti hai....",
+          "domain": "bestdeals.xpertbees.in",
+          "url": "https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Patli%20consistency%20pehle%2C%20gadhi%20baad%20me.%20*,me%20nahi%20%E2%80%94%20alternate%20nights%20use%20karo.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTvJjx56366EGqCpHGD7eDoQZXS_Q3Fp7zEubHzHGbqtzQz-BjQBVKeOgB5pt32t1IgWxEPU61iM_UeI1nvLmRgbybNlgr76YTJJiDz0n-dOgo",
+          "source_name": "Honest Beauty & Skincare Deals - XpertBees",
+          "publication_date": null,
+          "markdown": "keep retinoids for nighttime use."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 8,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "For Indian skin and humid weather, **Minimalist 10% Vitamin C Face Serum** is the most reliable all-round pick under ₹1,000, using a stable, fragrance-free derivative that resists oxidation.[bestdeals.xpertbees.in](https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Oily%20skin%20wale%20lightweight%2C%20water-based%20formulas%20chunein.,jaldi%20oxidize%20nahi%20hota.%20Science-backed%20trusted%20brand.)",
+          "original_text": "For Indian skin and humid weather, Minimalist 10% Vitamin C Face Serum is the most reliable all-round pick under ₹1,000, using a stable, fragrance-free derivative that resists oxidation.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Vitamin C Serum in India (2026): 3 Honest Picks for Glowing Skin",
+              "snippet": "Oily skin wale lightweight, water-based formulas chunein. * 1. Minimalist \n10% Vitamin C Face Serum (30ml) Best for beginners. Pehli baar vitamin C \ntry kar rahe ...",
+              "domain": "bestdeals.xpertbees.in",
+              "url": "https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Oily%20skin%20wale%20lightweight%2C%20water-based%20formulas%20chunein.,jaldi%20oxidize%20nahi%20hota.%20Science-backed%20trusted%20brand.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTvJjx56366EGqCpHGD7eDoQZXS_Q3Fp7zEubHzHGbqtzQz-BjQBVKeOgB5pt32t1IgWxEPU61iM_UeI1nvLmRgbybNlgr76YTJJiDz0n-dOgo",
+              "source_name": "Honest Beauty & Skincare Deals - XpertBees",
+              "publication_date": null,
+              "markdown": "For Indian skin and humid weather, **Minimalist 10% Vitamin C Face Serum** is the most reliable all-round pick under ₹1,000, using a stable, fragrance-free derivative that resists oxidation."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Best Vitamin C Serums Under ₹1,000",
+          "original_text": "Best Vitamin C Serums Under ₹1,000",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### Key Formulation & Buying Differences",
+          "original_text": "Key Formulation & Buying Differences",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "markdown": "| Serum | Active Form & Strength | Skin Type Fit | Notable Caveat |\n| :--- | :--- | :--- | :--- |\n| **Minimalist 10%** | 10% 3-O-Ethyl Ascorbic Acid | Sensitive, normal, combination | Takes 4–6 weeks of daily use for visible spot fading |\n| **Plum 15%** | 15% 3-O-Ethyl Ascorbic Acid | Normal, dry, experienced users | Higher percentage may tingle on compromised skin barriers |\n| **The Derma Co 10%** | 10% Ethyl Ascorbic Acid + 5% Niacinamide | Oily, acne-prone, combination | Dropper bottle requires tight sealing to slow oxidation |\n| **Foxtale 10%** | 10% L-Ascorbic Acid / derivative blend + Glutathione | Dry to normal, hyperpigmented | Creamy texture can feel heavy in peak summer humidity |\n| **Garnier 30X** | Ascorbyl Glucoside + Niacinamide | Normal, non-sensitive | Contains added fragrance and denatured alcohol |",
+          "original_text": "Serum\tActive Form & Strength\tSkin Type Fit\tNotable Caveat\nMinimalist 10%\t10% 3-O-Ethyl Ascorbic Acid\tSensitive, normal, combination\tTakes 4–6 weeks of daily use for visible spot fading\nPlum 15%\t15% 3-O-Ethyl Ascorbic Acid\tNormal, dry, experienced users\tHigher percentage may tingle on compromised skin barriers\nThe Derma Co 10%\t10% Ethyl Ascorbic Acid + 5% Niacinamide\tOily, acne-prone, combination\tDropper bottle requires tight sealing to slow oxidation\nFoxtale 10%\t10% L-Ascorbic Acid / derivative blend + Glutathione\tDry to normal, hyperpigmented\tCreamy texture can feel heavy in peak summer humidity\nGarnier 30X\tAscorbyl Glucoside + Niacinamide\tNormal, non-sensitive\tContains added fragrance and denatured alcohol",
+          "table": {
+            "table_header": [
+              "Serum",
+              "Active Form & Strength",
+              "Skin Type Fit",
+              "Notable Caveat"
+            ],
+            "table_content": [
+              [
+                "Minimalist 10%",
+                "10% 3-O-Ethyl Ascorbic Acid",
+                "Sensitive, normal, combination",
+                "Takes 4–6 weeks of daily use for visible spot fading"
+              ],
+              [
+                "Plum 15%",
+                "15% 3-O-Ethyl Ascorbic Acid",
+                "Normal, dry, experienced users",
+                "Higher percentage may tingle on compromised skin barriers"
+              ],
+              [
+                "The Derma Co 10%",
+                "10% Ethyl Ascorbic Acid + 5% Niacinamide",
+                "Oily, acne-prone, combination",
+                "Dropper bottle requires tight sealing to slow oxidation"
+              ],
+              [
+                "Foxtale 10%",
+                "10% L-Ascorbic Acid / derivative blend + Glutathione",
+                "Dry to normal, hyperpigmented",
+                "Creamy texture can feel heavy in peak summer humidity"
+              ],
+              [
+                "Garnier 30X",
+                "Ascorbyl Glucoside + Niacinamide",
+                "Normal, non-sensitive",
+                "Contains added fragrance and denatured alcohol"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### How to Get Real Results",
+          "original_text": "How to Get Real Results",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "* **Check the color before applying:** Fresh Vitamin C serum is clear to pale champagne. If it turns dark orange or brown, it has oxidized and will irritate skin rather than brighten it.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=%2FPHD%2F%20Panthenol%20Hydrating%20Gel%20Sunscreen%20SPF%2060,your%20skin.%20*%20Skipping%20sunscreen%20over%20it.) Store bottles in a cool, dark drawer.\n* **Pair with broad-spectrum sunscreen:** Apply 2–3 drops on clean, dry skin every morning, followed by moisturizer and **SPF 50 PA++++**.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=Clear%20glass%20dropper%20bottles%20look%20appealing%20and,two%20work%20together%20or%20not%20at%20all.) Without daily sunscreen, UV exposure triggers new melanin faster than Vitamin C can fade existing marks.[phdbeauty.com](https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=Clear%20glass%20dropper%20bottles%20look%20appealing%20and,two%20work%20together%20or%20not%20at%20all.)\n* **Avoid direct layering conflicts:** Do not apply Vitamin C in the same routine as benzoyl peroxide or high-strength exfoliating acids (AHA/BHA); keep retinoids for nighttime use.[bestdeals.xpertbees.in](https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Patli%20consistency%20pehle%2C%20gadhi%20baad%20me.%20*,me%20nahi%20%E2%80%94%20alternate%20nights%20use%20karo.)",
+          "original_text": "Check the color before applying: Fresh Vitamin C serum is clear to pale champagne. If it turns dark orange or brown, it has oxidized and will irritate skin rather than brighten it. Store bottles in a cool, dark drawer.\nPair with broad-spectrum sunscreen: Apply 2–3 drops on clean, dry skin every morning, followed by moisturizer and SPF 50 PA++++. Without daily sunscreen, UV exposure triggers new melanin faster than Vitamin C can fade existing marks.\nAvoid direct layering conflicts: Do not apply Vitamin C in the same routine as benzoyl peroxide or high-strength exfoliating acids (AHA/BHA); keep retinoids for nighttime use.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Vitamin C Serum in India 2026: Dermatologist's Picks",
+              "snippet": "/PHD/ Panthenol Hydrating Gel Sunscreen SPF 60 PA++++ for normal to dry \nskin or the /PHD/ Niacinamide Dry Touch Matte Sunscreen SPF 50 PA++++ for \noily skin. * U...",
+              "domain": "phdbeauty.com",
+              "url": "https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=%2FPHD%2F%20Panthenol%20Hydrating%20Gel%20Sunscreen%20SPF%2060,your%20skin.%20*%20Skipping%20sunscreen%20over%20it.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+              "source_name": "/PHD/ - Proven Honest Derma",
+              "publication_date": null,
+              "markdown": "If it turns dark orange or brown, it has oxidized and will irritate skin rather than brighten it."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Vitamin C Serum in India 2026: Dermatologist's Picks",
+              "snippet": "Clear glass dropper bottles look appealing and kill the serum faster. * \nSupporting ingredients. Ferulic Acid stabilises vitamin C and boosts \nantioxidant action....",
+              "domain": "phdbeauty.com",
+              "url": "https://phdbeauty.com/blogs/general-advice/best-vitamin-c-serum-india-2026#:~:text=Clear%20glass%20dropper%20bottles%20look%20appealing%20and,two%20work%20together%20or%20not%20at%20all.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTHElZEmbbXG_pRIig06ArilzqLsmMkmx9F5sxF3o2hP-Olx_XIFc5NLeKkl8a63ss04Fr_DVBX9PiC-RIhfWrWQbWVpkQtJWs",
+              "source_name": "/PHD/ - Proven Honest Derma",
+              "publication_date": null,
+              "markdown": "Apply 2–3 drops on clean, dry skin every morning, followed by moisturizer and **SPF 50 PA++++**."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Vitamin C Serum in India (2026): 3 Honest Picks for Glowing Skin",
+              "snippet": "Patli consistency pehle, gadhi baad me. * Quantity: 3-4 drops poore chehre \nke liye kaafi hain. Zyada lagane se results tez nahi aate, irritation badh \nsakti hai....",
+              "domain": "bestdeals.xpertbees.in",
+              "url": "https://bestdeals.xpertbees.in/blog/best-vitamin-c-serum-india#:~:text=Patli%20consistency%20pehle%2C%20gadhi%20baad%20me.%20*,me%20nahi%20%E2%80%94%20alternate%20nights%20use%20karo.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTvJjx56366EGqCpHGD7eDoQZXS_Q3Fp7zEubHzHGbqtzQz-BjQBVKeOgB5pt32t1IgWxEPU61iM_UeI1nvLmRgbybNlgr76YTJJiDz0n-dOgo",
+              "source_name": "Honest Beauty & Skincare Deals - XpertBees",
+              "publication_date": null,
+              "markdown": "keep retinoids for nighttime use."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Match a serum to my skin type and concerns -> Recommend the best Vitamin C serum under ₹1,000 for my specific skin type and concern (oily, dry, sensitive, or dark spots).",
+          "original_text": "Match a serum to my skin type and concerns -> Recommend the best Vitamin C serum under ₹1,000 for my specific skin type and concern (oily, dry, sensitive, or dark spots).",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Build a simple morning skincare routine under ₹1,500 -> Build a complete 3-step morning skincare routine (cleanser, Vitamin C serum, and sunscreen) available in India under ₹1,500.",
+          "original_text": "Build a simple morning skincare routine under ₹1,500 -> Build a complete 3-step morning skincare routine (cleanser, Vitamin C serum, and sunscreen) available in India under ₹1,500.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

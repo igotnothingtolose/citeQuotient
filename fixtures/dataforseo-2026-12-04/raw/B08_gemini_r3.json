@@ -1,0 +1,141 @@
+{
+  "id": "12041753-3391-0626-0000-08509f48017e",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0159 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-08509f48017e"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B08|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:35 +00:00",
+      "markdown": "WhatsApp ke saath kaam karne wale sabse acche CRM aapke business ke size aur zaroorat par depend karte hain. India mein aur global level par ye options sabse zyada popular aur reliable hain:\n\n| CRM Name | Kis Business Ke Liye Best Hai | Main Features | Starting Price (Approx.) |\n| :--- | :--- | :--- | :--- |\n| **Wati** | Small & Medium Businesses (SMBs) | Shared team inbox, no-code chatbot builder, bulk broadcasts, Shopify/Zoho integration | ₹2,499 / month se shuru |\n| **Interakt** | E-commerce & D2C Brands | WhatsApp catalog, automated order updates, payment links, Razorpay/Shopify integration | ₹999 / month se shuru |\n| **AiSensy** | Marketing & Bulk Campaigns | Official WhatsApp Business API, high-speed broadcasting, smart retargeting, chatbots | ₹999 / month se shuru |\n| **Zoho CRM** | Growing & Medium Enterprises | Complete sales pipeline, email + WhatsApp integration, strong reporting, Indian tax compliance | ₹800 / user / month (+ WhatsApp API charges) |\n| **HubSpot** | B2B & Scaling Companies | Deep automation, lead scoring, multi-channel tracking (Email, Call, WhatsApp) | Free plan available (Paid ₹1,500+/month se) |\n| **Kommo (amoCRM)** | Sales-focused Teams | Messenger-based CRM, lead pipeline directly inside chat, Instagram + WhatsApp sync | $15 (approx. ₹1,250) / user / month |\n\n---\n\n### Aapke liye kaunsa sahi rahega?\n\n* **Agar sirf WhatsApp Marketing aur Support chahiye:** **Interakt** ya **AiSensy** best hain. Ye budget-friendly hain aur Indian businesses (especially Shopify/WooCommerce stores) ke liye bane hain.\n* **Agar ek proper Sales CRM chahiye (Leads, Follow-ups, Deals):** **Zoho CRM** ya **Kommo** chunein. Inme aap customer ki poori history aur deal stages manage kar sakte hain.\n* **Agar Team Inbox aur Chatbot priority hai:** **Wati** ka interface sabse clean hai aur isme multiple agents ek hi WhatsApp number se aasani se reply kar sakte hain.\n\n**Ek zaroori baat:** In sabhi CRMs ko chalane ke liye aapko **Official WhatsApp Business API** ki zaroorat padegi, jisme Meta (WhatsApp) har conversation ke hisaab se alag se charge karta hai (India mein marketing messages ke approx. ₹0.78 aur utility/service messages ke ₹0.11–₹0.30 ke aaspaas lagte hain).\n\nAapka business kis category ka hai (jaise E-commerce, Real Estate, Education, ya Service) aur aapki team mein kitne log hain? Us hisaab se main aapko ek exact option suggest kar sakta hoon.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "WhatsApp ke saath kaam karne wale sabse acche CRM aapke business ke size aur zaroorat par depend karte hain. India mein aur global level par ye options sabse zyada popular aur reliable hain:",
+          "original_text": "WhatsApp ke saath kaam karne wale sabse acche CRM aapke business ke size aur zaroorat par depend karte hain. India mein aur global level par ye options sabse zyada popular aur reliable hain:",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| CRM Name | Kis Business Ke Liye Best Hai | Main Features | Starting Price (Approx.) |\n| :--- | :--- | :--- | :--- |\n| **Wati** | Small & Medium Businesses (SMBs) | Shared team inbox, no-code chatbot builder, bulk broadcasts, Shopify/Zoho integration | ₹2,499 / month se shuru |\n| **Interakt** | E-commerce & D2C Brands | WhatsApp catalog, automated order updates, payment links, Razorpay/Shopify integration | ₹999 / month se shuru |\n| **AiSensy** | Marketing & Bulk Campaigns | Official WhatsApp Business API, high-speed broadcasting, smart retargeting, chatbots | ₹999 / month se shuru |\n| **Zoho CRM** | Growing & Medium Enterprises | Complete sales pipeline, email + WhatsApp integration, strong reporting, Indian tax compliance | ₹800 / user / month (+ WhatsApp API charges) |\n| **HubSpot** | B2B & Scaling Companies | Deep automation, lead scoring, multi-channel tracking (Email, Call, WhatsApp) | Free plan available (Paid ₹1,500+/month se) |\n| **Kommo (amoCRM)** | Sales-focused Teams | Messenger-based CRM, lead pipeline directly inside chat, Instagram + WhatsApp sync | $15 (approx. ₹1,250) / user / month |",
+          "original_text": "CRM Name\tKis Business Ke Liye Best Hai\tMain Features\tStarting Price (Approx.)\nWati\tSmall & Medium Businesses (SMBs)\tShared team inbox, no-code chatbot builder, bulk broadcasts, Shopify/Zoho integration\t₹2,499 / month se shuru\nInterakt\tE-commerce & D2C Brands\tWhatsApp catalog, automated order updates, payment links, Razorpay/Shopify integration\t₹999 / month se shuru\nAiSensy\tMarketing & Bulk Campaigns\tOfficial WhatsApp Business API, high-speed broadcasting, smart retargeting, chatbots\t₹999 / month se shuru\nZoho CRM\tGrowing & Medium Enterprises\tComplete sales pipeline, email + WhatsApp integration, strong reporting, Indian tax compliance\t₹800 / user / month (+ WhatsApp API charges)\nHubSpot\tB2B & Scaling Companies\tDeep automation, lead scoring, multi-channel tracking (Email, Call, WhatsApp)\tFree plan available (Paid ₹1,500+/month se)\nKommo (amoCRM)\tSales-focused Teams\tMessenger-based CRM, lead pipeline directly inside chat, Instagram + WhatsApp sync\t$15 (approx. ₹1,250) / user / month",
+          "table": {
+            "table_header": [
+              "CRM Name",
+              "Kis Business Ke Liye Best Hai",
+              "Main Features",
+              "Starting Price (Approx.)"
+            ],
+            "table_content": [
+              [
+                "Wati",
+                "Small & Medium Businesses (SMBs)",
+                "Shared team inbox, no-code chatbot builder, bulk broadcasts, Shopify/Zoho integration",
+                "₹2,499 / month se shuru"
+              ],
+              [
+                "Interakt",
+                "E-commerce & D2C Brands",
+                "WhatsApp catalog, automated order updates, payment links, Razorpay/Shopify integration",
+                "₹999 / month se shuru"
+              ],
+              [
+                "AiSensy",
+                "Marketing & Bulk Campaigns",
+                "Official WhatsApp Business API, high-speed broadcasting, smart retargeting, chatbots",
+                "₹999 / month se shuru"
+              ],
+              [
+                "Zoho CRM",
+                "Growing & Medium Enterprises",
+                "Complete sales pipeline, email + WhatsApp integration, strong reporting, Indian tax compliance",
+                "₹800 / user / month (+ WhatsApp API charges)"
+              ],
+              [
+                "HubSpot",
+                "B2B & Scaling Companies",
+                "Deep automation, lead scoring, multi-channel tracking (Email, Call, WhatsApp)",
+                "Free plan available (Paid ₹1,500+/month se)"
+              ],
+              [
+                "Kommo (amoCRM)",
+                "Sales-focused Teams",
+                "Messenger-based CRM, lead pipeline directly inside chat, Instagram + WhatsApp sync",
+                "$15 (approx. ₹1,250) / user / month"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Aapke liye kaunsa sahi rahega?",
+          "original_text": "Aapke liye kaunsa sahi rahega?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Agar sirf WhatsApp Marketing aur Support chahiye:** **Interakt** ya **AiSensy** best hain. Ye budget-friendly hain aur Indian businesses (especially Shopify/WooCommerce stores) ke liye bane hain.\n* **Agar ek proper Sales CRM chahiye (Leads, Follow-ups, Deals):** **Zoho CRM** ya **Kommo** chunein. Inme aap customer ki poori history aur deal stages manage kar sakte hain.\n* **Agar Team Inbox aur Chatbot priority hai:** **Wati** ka interface sabse clean hai aur isme multiple agents ek hi WhatsApp number se aasani se reply kar sakte hain.",
+          "original_text": "Agar sirf WhatsApp Marketing aur Support chahiye: Interakt ya AiSensy best hain. Ye budget-friendly hain aur Indian businesses (especially Shopify/WooCommerce stores) ke liye bane hain.\nAgar ek proper Sales CRM chahiye (Leads, Follow-ups, Deals): Zoho CRM ya Kommo chunein. Inme aap customer ki poori history aur deal stages manage kar sakte hain.\nAgar Team Inbox aur Chatbot priority hai: Wati ka interface sabse clean hai aur isme multiple agents ek hi WhatsApp number se aasani se reply kar sakte hain.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "**Ek zaroori baat:** In sabhi CRMs ko chalane ke liye aapko **Official WhatsApp Business API** ki zaroorat padegi, jisme Meta (WhatsApp) har conversation ke hisaab se alag se charge karta hai (India mein marketing messages ke approx. ₹0.78 aur utility/service messages ke ₹0.11–₹0.30 ke aaspaas lagte hain).",
+          "original_text": "Ek zaroori baat: In sabhi CRMs ko chalane ke liye aapko Official WhatsApp Business API ki zaroorat padegi, jisme Meta (WhatsApp) har conversation ke hisaab se alag se charge karta hai (India mein marketing messages ke approx. ₹0.78 aur utility/service messages ke ₹0.11–₹0.30 ke aaspaas lagte hain).",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Aapka business kis category ka hai (jaise E-commerce, Real Estate, Education, ya Service) aur aapki team mein kitne log hain? Us hisaab se main aapko ek exact option suggest kar sakta hoon.",
+          "original_text": "Aapka business kis category ka hai (jaise E-commerce, Real Estate, Education, ya Service) aur aapki team mein kitne log hain? Us hisaab se main aapko ek exact option suggest kar sakta hoon.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

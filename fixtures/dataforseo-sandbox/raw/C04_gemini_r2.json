@@ -1,0 +1,113 @@
+{
+  "id": "12041746-3391-0626-2000-855677fb4975",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-855677fb4975"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-855677fb4975"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-02 16:18:21 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who revolutionized modern science by developing the **theory of relativity** and making foundational contributions to **quantum mechanics**.\n\n### Key Scientific Contributions\n\n* **1905 — The \"Miracle Year\" (*Annus Mirabilis*):** While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers that transformed physics:\n  *   * **Photoelectric Effect:** Proposed that light travels in discrete energy packets (photons), establishing a cornerstone of quantum theory and earning him the **1921 Nobel Prize in Physics**.\n  * **Brownian Motion:** Provided empirical proof for the existence of atoms by mathematically explaining the random movement of microscopic particles suspended in fluid.\n  * **Special Relativity:** Showed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant, fundamentally linking space and time into **spacetime**.\n  * **Mass-Energy Equivalence:** Derived the famous equation $E = mc^2$, demonstrating that mass and energy are interchangeable.\n* **1915 — General Relativity:** Expanded special relativity to include gravity, describing it not as a traditional force, but as the curvature of spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.\n\n---\n\n### Biographical Timeline\n\n---\n\n### Broader Legacy\n\nBeyond physics, Einstein was an outspoken pacifist, civil rights advocate, and humanitarian. In 1939, he co-signed a letter to President Franklin D. Roosevelt warning that Nazi Germany might develop nuclear weapons—a catalyst that led to the Manhattan Project, though Einstein later deeply regretted the atomic bombings and campaigned tirelessly for nuclear disarmament.\n\nExplain special and general relativity in plain terms -> Explain Einstein's theories of special and general relativity in plain, intuitive terms with everyday examples.\n\nExplore Einstein's debates with Niels Bohr on quantum mechanics -> Explain the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.\n\nSummarize Einstein's political activism and civil rights work -> Summarize Albert Einstein's political activism, pacifism, and civil rights advocacy in the United States.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who revolutionized modern science by developing the **theory of relativity** and making foundational contributions to **quantum mechanics**.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who revolutionized modern science by developing the theory of relativity and making foundational contributions to quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Key Scientific Contributions",
+          "original_text": "Key Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **1905 — The \"Miracle Year\" (*Annus Mirabilis*):** While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers that transformed physics:\n  *   * **Photoelectric Effect:** Proposed that light travels in discrete energy packets (photons), establishing a cornerstone of quantum theory and earning him the **1921 Nobel Prize in Physics**.\n  * **Brownian Motion:** Provided empirical proof for the existence of atoms by mathematically explaining the random movement of microscopic particles suspended in fluid.\n  * **Special Relativity:** Showed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant, fundamentally linking space and time into **spacetime**.\n  * **Mass-Energy Equivalence:** Derived the famous equation $E = mc^2$, demonstrating that mass and energy are interchangeable.\n* **1915 — General Relativity:** Expanded special relativity to include gravity, describing it not as a traditional force, but as the curvature of spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.",
+          "original_text": "1905 — The \"Miracle Year\" (Annus Mirabilis): While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers that transformed physics:\nPhotoelectric Effect: Proposed that light travels in discrete energy packets (photons), establishing a cornerstone of quantum theory and earning him the 1921 Nobel Prize in Physics.\nBrownian Motion: Provided empirical proof for the existence of atoms by mathematically explaining the random movement of microscopic particles suspended in fluid.\nSpecial Relativity: Showed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant, fundamentally linking space and time into spacetime.\nMass-Energy Equivalence: Derived the famous equation E = mc^2, demonstrating that mass and energy are interchangeable.\n1915 — General Relativity: Expanded special relativity to include gravity, describing it not as a traditional force, but as the curvature of spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### Biographical Timeline",
+          "original_text": "Biographical Timeline",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "### Broader Legacy",
+          "original_text": "Broader Legacy",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "Beyond physics, Einstein was an outspoken pacifist, civil rights advocate, and humanitarian. In 1939, he co-signed a letter to President Franklin D. Roosevelt warning that Nazi Germany might develop nuclear weapons—a catalyst that led to the Manhattan Project, though Einstein later deeply regretted the atomic bombings and campaigned tirelessly for nuclear disarmament.",
+          "original_text": "Beyond physics, Einstein was an outspoken pacifist, civil rights advocate, and humanitarian. In 1939, he co-signed a letter to President Franklin D. Roosevelt warning that Nazi Germany might develop nuclear weapons—a catalyst that led to the Manhattan Project, though Einstein later deeply regretted the atomic bombings and campaigned tirelessly for nuclear disarmament.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "Explain special and general relativity in plain terms -> Explain Einstein's theories of special and general relativity in plain, intuitive terms with everyday examples.",
+          "original_text": "Explain special and general relativity in plain terms -> Explain Einstein's theories of special and general relativity in plain, intuitive terms with everyday examples.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "Explore Einstein's debates with Niels Bohr on quantum mechanics -> Explain the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "original_text": "Explore Einstein's debates with Niels Bohr on quantum mechanics -> Explain the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 9,
+          "markdown": "Summarize Einstein's political activism and civil rights work -> Summarize Albert Einstein's political activism, pacifism, and civil rights advocacy in the United States.",
+          "original_text": "Summarize Einstein's political activism and civil rights work -> Summarize Albert Einstein's political activism, pacifism, and civil rights advocacy in the United States.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

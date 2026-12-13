@@ -1,0 +1,285 @@
+{
+  "id": "12041753-3391-0626-0000-de5f4da6321b",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0833 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-de5f4da6321b"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best indian skincare brands for sensitive skin",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C05|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best indian skincare brands for sensitive skin",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:19 +00:00",
+      "markdown": "The best Indian skincare brands for sensitive skin focus on barrier repair, pH-balanced formulas, and avoiding common triggers like artificial fragrance, essential oils, and drying alcohols.[mahilstyle.com](https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=*%20Barrier-friendly%20ingredients%20like%20glycerin%2C%20ceramides%2C%20panthenol,working%29%20*%20Strong%20fragrance%20or%20essential%20oils.)\n\n### Top Indian Brands for Sensitive Skin\n\n| Brand | Category | Best For | Standout Products |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** | Science-backed D2C | Fragrance-free routines & gentle actives | Oat Extract 6% Gentle Cleanser, 0.3% Ceramide Moisturizer, Marula Oil Moisturizer |\n| **The Formularx** | Barrier-focused D2C | Damaged skin barriers & redness | Barrier Relief Lightweight Ceramide Moisturizer, Barrier Plus Peptide Moisturizer |\n| **Re'equil** | Cosmeceutical | Dermatologist-tested basics & sun protection | Ceramide & Hyaluronic Acid Moisturizer, Ultra Matte Dry Touch Sunscreen |\n| **Fixderma** | Indian Pharmacy | Clinical, budget-friendly daily care | Non-Drying Cleanser, Shadow SPF 50+ Gel |\n| **Cipla (Excela / Rivela)** | Indian Pharmacy | Acne-prone & reactive skin | Excela Moisturizer (for oily/sensitive skin), Rivela Lite Sunscreen |\n| **Dr. Reddy's (Venusia)** | Indian Pharmacy | Very dry, eczema-prone, or flaky skin | Venusia Max Intensive Moisturizing Cream, Venusia CeraPlus |\n| **d'you** | Premium D2C | Compromised barriers & post-procedure recovery | In My Defence (5-ceramide barrier moisturizer) |\n| **Deconstruct** | Beginner-friendly D2C | Slow introduction to mild actives | Soothing Cleansing Balm, Niacinamide & Brightening Moisturizer |\n\n---\n\n### How to Choose Based on Your Skin's Needs\n\n* **For Extreme Reactivity or Post-Treatment Care:** Stick to Indian pharmacy staples like **Venusia** or **Fixderma**.[blog.flash.co](https://blog.flash.co/face-wash/top-25-face-washes-for-sensitive-skin/#:~:text=Cetaphil%20targets%20uneven%20tone%20with%20niacinamide.%20Vanicream,Fixderma%20scores%2094%2C%20matching%20the%20%E2%82%B9909%20Vanicream.) Pharmacy brands strip out unnecessary botanical extracts and focus strictly on bland, soothing emollients like squalane, glycerin, and colloidal oatmeal.\n* **For Redness & Broken Skin Barrier:** Look at **The Formularx** or **d'you**.[www.tirabeauty.com](https://www.tirabeauty.com/product/the-formularx-barrier-relief-lightweight-ceramide-moisturizer-50g-7577762#:~:text=The%20Formularx%20Barrier%20Relief%20Ceramide%20Lightweight%20Moisturizer,Above%2020.%20*%20Make%20up%20Finish.%20Creme.) Both prioritize ceramides, fatty acids, and cholesterol in ratios designed to calm inflammation quickly.\n* **For Sensitive + Oily/Acne-Prone Skin:** Heavy creams often clog pores on reactive oily skin. **Cipla Excela** and **Minimalist** offer lightweight, non-comedogenic lotions that hydrate without feeling greasy.\n\n### Label Red Flags to Avoid\n\nEven within sensitive-friendly brands, check the ingredient list and skip products containing:\n\n* **Fragrance / Parfum & Essential Oils** (e.g., lavender, tea tree, citrus, or peppermint oils—common in \"natural\" or Ayurvedic brands).\n* **Denatured Alcohol (Alcohol Denat.)** high up on the ingredient list.\n* **Physical Scrubs** (walnut shells, apricot beads) and high-percentage exfoliating acids.[mahilstyle.com](https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=Look%20for%20these%3A%20*%20Fragrance-free.%20Fragrance%20is,*%20High-strength%20acids%20in%20a%20daily%20wash.)\n\nBuild a 3-step routine for dry sensitive skin -> Build a simple 3-step Indian skincare routine (cleanser, moisturizer, sunscreen) for dry, sensitive skin.\n\nBuild a 3-step routine for oily sensitive skin -> Build a simple 3-step Indian skincare routine (cleanser, moisturizer, sunscreen) for oily, acne-prone sensitive skin.\n\nCompare the best Indian sunscreens for sensitive skin -> What are the best Indian sunscreens for sensitive skin that do not sting eyes or leave a heavy white cast?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Cleanser for Sensitive Skin in India (2026): 6 Gentle Picks",
+          "snippet": "* Barrier-friendly ingredients like glycerin, ceramides, panthenol or \nniacinamide. * Short ingredient list. Fewer ingredients means fewer chances \nof a reaction....",
+          "domain": "mahilstyle.com",
+          "url": "https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=*%20Barrier-friendly%20ingredients%20like%20glycerin%2C%20ceramides%2C%20panthenol,working)%20*%20Strong%20fragrance%20or%20essential%20oils.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+          "source_name": "Mahil Style",
+          "publication_date": null,
+          "markdown": "The best Indian skincare brands for sensitive skin focus on barrier repair, pH-balanced formulas, and avoiding common triggers like artificial fragrance, essential oils, and drying alcohols."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Face Washes for Sensitive Skin in India (2026) | Flash AI",
+          "snippet": " Cetaphil targets uneven tone with niacinamide. Vanicream delivers the \npurest gentle cleanse with the highest user rating (4.7 stars) for \nclinically sensitive c...",
+          "domain": "blog.flash.co",
+          "url": "https://blog.flash.co/face-wash/top-25-face-washes-for-sensitive-skin/#:~:text=Cetaphil%20targets%20uneven%20tone%20with%20niacinamide.%20Vanicream,Fixderma%20scores%2094%2C%20matching%20the%20%E2%82%B9909%20Vanicream.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQQJE9FMSCwQ_XK5UrrZ5XbdQZp4m_35IUefD3z4WDM8V7rTjtWKM-UKNyWrQX9lECW96N2wqcYtJhF1K_x-W22tJLDPbIFUs0",
+          "source_name": "Flash AI",
+          "publication_date": null,
+          "markdown": "Stick to Indian pharmacy staples like **Venusia** or **Fixderma**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "The Formularx Barrier Relief Ceramide Lightweight Moisturizer ... - Tira",
+          "snippet": "The Formularx Barrier Relief Ceramide Lightweight Moisturizer for Oily and \nAcne prone Skin (50 g) * Face Moisturiser. * Conscious. Cruelty Free. * \nDullness, Acn...",
+          "domain": "www.tirabeauty.com",
+          "url": "https://www.tirabeauty.com/product/the-formularx-barrier-relief-lightweight-ceramide-moisturizer-50g-7577762#:~:text=The%20Formularx%20Barrier%20Relief%20Ceramide%20Lightweight%20Moisturizer,Above%2020.%20*%20Make%20up%20Finish.%20Creme.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTxkxrMA7PqH0wJlnhlAEu5j8jz3N8GMH7AsnF7nSduKN_L8EXedcNQ_2kjqWag5i4NPaFRJyCP193pg0DiCz4f390lQGaw5mXv-9Qj_Q",
+          "source_name": "Tira",
+          "publication_date": null,
+          "markdown": "Look at **The Formularx** or **d'you**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Cleanser for Sensitive Skin in India (2026): 6 Gentle Picks",
+          "snippet": "Look for these: * Fragrance-free. Fragrance is one of the most common \ntriggers of irritation. * Low or no foam. Strong foaming washes can strip \nthe skin's natur...",
+          "domain": "mahilstyle.com",
+          "url": "https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=Look%20for%20these%3A%20*%20Fragrance-free.%20Fragrance%20is,*%20High-strength%20acids%20in%20a%20daily%20wash.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+          "source_name": "Mahil Style",
+          "publication_date": null,
+          "markdown": "(walnut shells, apricot beads) and high-percentage exfoliating acids."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 11,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best Indian skincare brands for sensitive skin focus on barrier repair, pH-balanced formulas, and avoiding common triggers like artificial fragrance, essential oils, and drying alcohols.[mahilstyle.com](https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=*%20Barrier-friendly%20ingredients%20like%20glycerin%2C%20ceramides%2C%20panthenol,working%29%20*%20Strong%20fragrance%20or%20essential%20oils.)",
+          "original_text": "The best Indian skincare brands for sensitive skin focus on barrier repair, pH-balanced formulas, and avoiding common triggers like artificial fragrance, essential oils, and drying alcohols.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Cleanser for Sensitive Skin in India (2026): 6 Gentle Picks",
+              "snippet": "* Barrier-friendly ingredients like glycerin, ceramides, panthenol or \nniacinamide. * Short ingredient list. Fewer ingredients means fewer chances \nof a reaction....",
+              "domain": "mahilstyle.com",
+              "url": "https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=*%20Barrier-friendly%20ingredients%20like%20glycerin%2C%20ceramides%2C%20panthenol,working)%20*%20Strong%20fragrance%20or%20essential%20oils.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+              "source_name": "Mahil Style",
+              "publication_date": null,
+              "markdown": "The best Indian skincare brands for sensitive skin focus on barrier repair, pH-balanced formulas, and avoiding common triggers like artificial fragrance, essential oils, and drying alcohols."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top Indian Brands for Sensitive Skin",
+          "original_text": "Top Indian Brands for Sensitive Skin",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Brand | Category | Best For | Standout Products |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** | Science-backed D2C | Fragrance-free routines & gentle actives | Oat Extract 6% Gentle Cleanser, 0.3% Ceramide Moisturizer, Marula Oil Moisturizer |\n| **The Formularx** | Barrier-focused D2C | Damaged skin barriers & redness | Barrier Relief Lightweight Ceramide Moisturizer, Barrier Plus Peptide Moisturizer |\n| **Re'equil** | Cosmeceutical | Dermatologist-tested basics & sun protection | Ceramide & Hyaluronic Acid Moisturizer, Ultra Matte Dry Touch Sunscreen |\n| **Fixderma** | Indian Pharmacy | Clinical, budget-friendly daily care | Non-Drying Cleanser, Shadow SPF 50+ Gel |\n| **Cipla (Excela / Rivela)** | Indian Pharmacy | Acne-prone & reactive skin | Excela Moisturizer (for oily/sensitive skin), Rivela Lite Sunscreen |\n| **Dr. Reddy's (Venusia)** | Indian Pharmacy | Very dry, eczema-prone, or flaky skin | Venusia Max Intensive Moisturizing Cream, Venusia CeraPlus |\n| **d'you** | Premium D2C | Compromised barriers & post-procedure recovery | In My Defence (5-ceramide barrier moisturizer) |\n| **Deconstruct** | Beginner-friendly D2C | Slow introduction to mild actives | Soothing Cleansing Balm, Niacinamide & Brightening Moisturizer |",
+          "original_text": "Brand\tCategory\tBest For\tStandout Products\nMinimalist\tScience-backed D2C\tFragrance-free routines & gentle actives\tOat Extract 6% Gentle Cleanser, 0.3% Ceramide Moisturizer, Marula Oil Moisturizer\nThe Formularx\tBarrier-focused D2C\tDamaged skin barriers & redness\tBarrier Relief Lightweight Ceramide Moisturizer, Barrier Plus Peptide Moisturizer\nRe'equil\tCosmeceutical\tDermatologist-tested basics & sun protection\tCeramide & Hyaluronic Acid Moisturizer, Ultra Matte Dry Touch Sunscreen\nFixderma\tIndian Pharmacy\tClinical, budget-friendly daily care\tNon-Drying Cleanser, Shadow SPF 50+ Gel\nCipla (Excela / Rivela)\tIndian Pharmacy\tAcne-prone & reactive skin\tExcela Moisturizer (for oily/sensitive skin), Rivela Lite Sunscreen\nDr. Reddy's (Venusia)\tIndian Pharmacy\tVery dry, eczema-prone, or flaky skin\tVenusia Max Intensive Moisturizing Cream, Venusia CeraPlus\nd'you\tPremium D2C\tCompromised barriers & post-procedure recovery\tIn My Defence (5-ceramide barrier moisturizer)\nDeconstruct\tBeginner-friendly D2C\tSlow introduction to mild actives\tSoothing Cleansing Balm, Niacinamide & Brightening Moisturizer",
+          "table": {
+            "table_header": [
+              "Brand",
+              "Category",
+              "Best For",
+              "Standout Products"
+            ],
+            "table_content": [
+              [
+                "Minimalist",
+                "Science-backed D2C",
+                "Fragrance-free routines & gentle actives",
+                "Oat Extract 6% Gentle Cleanser, 0.3% Ceramide Moisturizer, Marula Oil Moisturizer"
+              ],
+              [
+                "The Formularx",
+                "Barrier-focused D2C",
+                "Damaged skin barriers & redness",
+                "Barrier Relief Lightweight Ceramide Moisturizer, Barrier Plus Peptide Moisturizer"
+              ],
+              [
+                "Re'equil",
+                "Cosmeceutical",
+                "Dermatologist-tested basics & sun protection",
+                "Ceramide & Hyaluronic Acid Moisturizer, Ultra Matte Dry Touch Sunscreen"
+              ],
+              [
+                "Fixderma",
+                "Indian Pharmacy",
+                "Clinical, budget-friendly daily care",
+                "Non-Drying Cleanser, Shadow SPF 50+ Gel"
+              ],
+              [
+                "Cipla (Excela / Rivela)",
+                "Indian Pharmacy",
+                "Acne-prone & reactive skin",
+                "Excela Moisturizer (for oily/sensitive skin), Rivela Lite Sunscreen"
+              ],
+              [
+                "Dr. Reddy's (Venusia)",
+                "Indian Pharmacy",
+                "Very dry, eczema-prone, or flaky skin",
+                "Venusia Max Intensive Moisturizing Cream, Venusia CeraPlus"
+              ],
+              [
+                "d'you",
+                "Premium D2C",
+                "Compromised barriers & post-procedure recovery",
+                "In My Defence (5-ceramide barrier moisturizer)"
+              ],
+              [
+                "Deconstruct",
+                "Beginner-friendly D2C",
+                "Slow introduction to mild actives",
+                "Soothing Cleansing Balm, Niacinamide & Brightening Moisturizer"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Choose Based on Your Skin's Needs",
+          "original_text": "How to Choose Based on Your Skin's Needs",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **For Extreme Reactivity or Post-Treatment Care:** Stick to Indian pharmacy staples like **Venusia** or **Fixderma**.[blog.flash.co](https://blog.flash.co/face-wash/top-25-face-washes-for-sensitive-skin/#:~:text=Cetaphil%20targets%20uneven%20tone%20with%20niacinamide.%20Vanicream,Fixderma%20scores%2094%2C%20matching%20the%20%E2%82%B9909%20Vanicream.) Pharmacy brands strip out unnecessary botanical extracts and focus strictly on bland, soothing emollients like squalane, glycerin, and colloidal oatmeal.\n* **For Redness & Broken Skin Barrier:** Look at **The Formularx** or **d'you**.[www.tirabeauty.com](https://www.tirabeauty.com/product/the-formularx-barrier-relief-lightweight-ceramide-moisturizer-50g-7577762#:~:text=The%20Formularx%20Barrier%20Relief%20Ceramide%20Lightweight%20Moisturizer,Above%2020.%20*%20Make%20up%20Finish.%20Creme.) Both prioritize ceramides, fatty acids, and cholesterol in ratios designed to calm inflammation quickly.\n* **For Sensitive + Oily/Acne-Prone Skin:** Heavy creams often clog pores on reactive oily skin. **Cipla Excela** and **Minimalist** offer lightweight, non-comedogenic lotions that hydrate without feeling greasy.",
+          "original_text": "For Extreme Reactivity or Post-Treatment Care: Stick to Indian pharmacy staples like Venusia or Fixderma. Pharmacy brands strip out unnecessary botanical extracts and focus strictly on bland, soothing emollients like squalane, glycerin, and colloidal oatmeal.\nFor Redness & Broken Skin Barrier: Look at The Formularx or d'you. Both prioritize ceramides, fatty acids, and cholesterol in ratios designed to calm inflammation quickly.\nFor Sensitive + Oily/Acne-Prone Skin: Heavy creams often clog pores on reactive oily skin. Cipla Excela and Minimalist offer lightweight, non-comedogenic lotions that hydrate without feeling greasy.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Face Washes for Sensitive Skin in India (2026) | Flash AI",
+              "snippet": " Cetaphil targets uneven tone with niacinamide. Vanicream delivers the \npurest gentle cleanse with the highest user rating (4.7 stars) for \nclinically sensitive c...",
+              "domain": "blog.flash.co",
+              "url": "https://blog.flash.co/face-wash/top-25-face-washes-for-sensitive-skin/#:~:text=Cetaphil%20targets%20uneven%20tone%20with%20niacinamide.%20Vanicream,Fixderma%20scores%2094%2C%20matching%20the%20%E2%82%B9909%20Vanicream.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQQJE9FMSCwQ_XK5UrrZ5XbdQZp4m_35IUefD3z4WDM8V7rTjtWKM-UKNyWrQX9lECW96N2wqcYtJhF1K_x-W22tJLDPbIFUs0",
+              "source_name": "Flash AI",
+              "publication_date": null,
+              "markdown": "Stick to Indian pharmacy staples like **Venusia** or **Fixderma**."
+            },
+            {
+              "type": "gemini_source",
+              "title": "The Formularx Barrier Relief Ceramide Lightweight Moisturizer ... - Tira",
+              "snippet": "The Formularx Barrier Relief Ceramide Lightweight Moisturizer for Oily and \nAcne prone Skin (50 g) * Face Moisturiser. * Conscious. Cruelty Free. * \nDullness, Acn...",
+              "domain": "www.tirabeauty.com",
+              "url": "https://www.tirabeauty.com/product/the-formularx-barrier-relief-lightweight-ceramide-moisturizer-50g-7577762#:~:text=The%20Formularx%20Barrier%20Relief%20Ceramide%20Lightweight%20Moisturizer,Above%2020.%20*%20Make%20up%20Finish.%20Creme.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTxkxrMA7PqH0wJlnhlAEu5j8jz3N8GMH7AsnF7nSduKN_L8EXedcNQ_2kjqWag5i4NPaFRJyCP193pg0DiCz4f390lQGaw5mXv-9Qj_Q",
+              "source_name": "Tira",
+              "publication_date": null,
+              "markdown": "Look at **The Formularx** or **d'you**."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Label Red Flags to Avoid",
+          "original_text": "Label Red Flags to Avoid",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Even within sensitive-friendly brands, check the ingredient list and skip products containing:",
+          "original_text": "Even within sensitive-friendly brands, check the ingredient list and skip products containing:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "* **Fragrance / Parfum & Essential Oils** (e.g., lavender, tea tree, citrus, or peppermint oils—common in \"natural\" or Ayurvedic brands).\n* **Denatured Alcohol (Alcohol Denat.)** high up on the ingredient list.\n* **Physical Scrubs** (walnut shells, apricot beads) and high-percentage exfoliating acids.[mahilstyle.com](https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=Look%20for%20these%3A%20*%20Fragrance-free.%20Fragrance%20is,*%20High-strength%20acids%20in%20a%20daily%20wash.)",
+          "original_text": "Fragrance / Parfum & Essential Oils (e.g., lavender, tea tree, citrus, or peppermint oils—common in \"natural\" or Ayurvedic brands).\nDenatured Alcohol (Alcohol Denat.) high up on the ingredient list.\nPhysical Scrubs (walnut shells, apricot beads) and high-percentage exfoliating acids.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Cleanser for Sensitive Skin in India (2026): 6 Gentle Picks",
+              "snippet": "Look for these: * Fragrance-free. Fragrance is one of the most common \ntriggers of irritation. * Low or no foam. Strong foaming washes can strip \nthe skin's natur...",
+              "domain": "mahilstyle.com",
+              "url": "https://mahilstyle.com/best-cleanser-for-sensitive-skin-india/#:~:text=Look%20for%20these%3A%20*%20Fragrance-free.%20Fragrance%20is,*%20High-strength%20acids%20in%20a%20daily%20wash.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+              "source_name": "Mahil Style",
+              "publication_date": null,
+              "markdown": "(walnut shells, apricot beads) and high-percentage exfoliating acids."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Build a 3-step routine for dry sensitive skin -> Build a simple 3-step Indian skincare routine (cleanser, moisturizer, sunscreen) for dry, sensitive skin.",
+          "original_text": "Build a 3-step routine for dry sensitive skin -> Build a simple 3-step Indian skincare routine (cleanser, moisturizer, sunscreen) for dry, sensitive skin.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Build a 3-step routine for oily sensitive skin -> Build a simple 3-step Indian skincare routine (cleanser, moisturizer, sunscreen) for oily, acne-prone sensitive skin.",
+          "original_text": "Build a 3-step routine for oily sensitive skin -> Build a simple 3-step Indian skincare routine (cleanser, moisturizer, sunscreen) for oily, acne-prone sensitive skin.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 11,
+          "markdown": "Compare the best Indian sunscreens for sensitive skin -> What are the best Indian sunscreens for sensitive skin that do not sting eyes or leave a heavy white cast?",
+          "original_text": "Compare the best Indian sunscreens for sensitive skin -> What are the best Indian sunscreens for sensitive skin that do not sting eyes or leave a heavy white cast?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "12041753-3391-0066-0000-18e501d89931",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0760 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-18e501d89931"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B08|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=whatsapp%20ke%20saath%20kaam%20karne%20wala%20crm%20kaunsa%20accha%20hai&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:40 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "भारत में और ग्लोबल मार्केट में व्हाट्सएप (WhatsApp) के साथ काम करने वाले कई बेहतरीन CRM उपलब्ध हैं।  [Highlight start] [SalesHiker](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/) और [The Chat Quotient](https://www.thechatquotient.com/hi/blog/whatsapp-crm-india/) [Highlight end] जैसी इंडस्ट्री रिपोर्ट्स के अनुसार, आपकी ज़रूरत के हिसाब से टॉप विकल्प नीचे दिए गए हैं:\n\n### 1. WATI\n\n- **किसके लिए बेस्ट है:** छोटे और मध्यम आकार के व्यवसायों (SMBs) तथा कस्टमर सपोर्ट टीमों के लिए [Interakt](https://www.interakt.shop/hi/whatsapp-crm/best-whatsapp-crm-tools/)।[[1]](https://www.interakt.shop/hi/whatsapp-crm/best-whatsapp-crm-tools/)\n- **मुख्य खासियत:** \n\t- शानदार मल्टी-यूज़र टीम इनबॉक्स (Team Inbox)।\n\t- नो-कोड चैटबॉट बिल्डर और ऑटोमेशन।\n\t- ब्रॉडकास्ट मैसेज भेजने और लीड मैनेज करने में आसान।\n\t- अफोर्डेबल और इस्तेमाल में बहुत सरल इंटरफ़ेस।\n\n### 2. Kommo\n\n- **किसके लिए बेस्ट है:** मैसेंजर-फर्स्ट (Messenger-First) और विजुअल सेल्स पाइपलाइन वाले बिज़नेस के लिए।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- चैट को ही लीड स्टेज (New, Follow-up, Closed) में विजुअली मूव करने का बेहतरीन डैशबोर्ड।\n\t- व्हाट्सएप के अलावा इंस्टाग्राम, टेलीग्राम और फेसबुक को एक साथ जोड़ने की सुविधा।\n\t- सेल्स फोकस्ड टीम्स के लिए बेहतरीन ऑटोमेशन।\n\n### 3. Interakt\n\n- **किसके लिए बेस्ट है:** D2C ब्रांड्स और ई-कॉमर्स (Shopify/WooCommerce) स्टोर के लिए।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- Shopify के साथ तुरंत इंटीग्रेशन (ऑर्डर अपडेट, कार्ट रिकवरी व्हाट्सएप पर भेजना)।\n\t- ऑटोमेटेड नोटिफिकेशन और ग्रीन टिक (Official API) पाने में मदद।\n\t- कस्टमर एंगेजमेंट और कैटलॉग शेयरिंग आसान।\n\n### 4. Zoho CRM (व्हाट्सएप इंटीग्रेशन के साथ)\n\n- **किसके लिए बेस्ट है:** जिन कंपनियों को पहले से ही फुल-फ्लेज्ड कॉर्पोरेट CRM चाहिए और वे उसमें व्हाट्सएप जोड़ना चाहती हैं।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- डीप एनालिटिक्स, कस्टम रिपोर्ट्स और पावरफुल सेल्स पाइपलाइन।\n\t- ऑफिशियल एक्सटेंशन या पार्टनर ऐप्स के जरिए व्हाट्सएप चैट को Zoho के अंदर लाना।\n\t- बड़ी सेल्स टीम्स और एंटरप्राइज़ लेवल के काम के लिए परफेक्ट।\n\n### 5. Gallabox\n\n- **किसके लिए बेस्ट है:** ग्रोइंग बिज़नेस और नो-कोड व्हाट्सएप ऑटोमेशन चाहने वालों के लिए।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- ड्रैग-एंड-ड्रॉप व्हाट्सएप चैटबॉट बनाने की सुविधा।\n\t- टीम कोलैबोरेशन और लीड असाइनमेंट टूल्स।\n\n### आपके लिए कौन सा सही रहेगा?\n\n- अगर आपको **सिर्फ व्हाट्सएप सेंट्रिक सपोर्ट और मार्केटिंग** चाहिए: **WATI** या **Gallabox** चुन सकते हैं।\n- अगर आपका **ई-कॉमर्स स्टोर (Shopify)** है: **Interakt** सबसे बढ़िया है।\n- अगर आपको **विजुअल सेल्स फनल** चाहिए: **Kommo** बेहतरीन है।\n- अगर आप **पूरा एंटरप्राइज़ CRM** चाहते हैं: **Zoho CRM** बेहतर रहेगा।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n\n*(नोट: हमेशा ऑफिशियल **WhatsApp Business API** वाले टूल्स का ही इस्तेमाल करें, वरना बिना ऑफिशियल API वाले थर्ड-पार्टी मॉड/सॉफ्टवेयर से व्हाट्सएप नंबर बैन होने का खतरा रहता है).* [[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n\nक्या आप बता सकते हैं कि **आपका बिजनेस किस चीज़ का है** (जैसे- ई-कॉमर्स, सर्विस, कोचिंग या रियल एस्टेट) और **आपकी टीम में कितने लोग व्हाट्सएप का इस्तेमाल करेंगे** ? इससे मैं आपके लिए सही CRM चुनने में और बेहतर मदद कर सकता हूँ।",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "भारत में और ग्लोबल मार्केट में व्हाट्सएप (WhatsApp) के साथ काम करने वाले कई बेहतरीन CRM उपलब्ध हैं।  [Highlight start] SalesHiker और The Chat Quotient [Highlight end]  जैसी इंडस्ट्री रिपोर्ट्स के अनुसार, आपकी ज़रूरत के हिसाब से टॉप विकल्प नीचे दिए गए हैं:",
+              "markdown": "भारत में और ग्लोबल मार्केट में व्हाट्सएप (WhatsApp) के साथ काम करने वाले कई बेहतरीन CRM उपलब्ध हैं।  [Highlight start] [SalesHiker](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/) और [The Chat Quotient](https://www.thechatquotient.com/hi/blog/whatsapp-crm-india/) [Highlight end] जैसी इंडस्ट्री रिपोर्ट्स के अनुसार, आपकी ज़रूरत के हिसाब से टॉप विकल्प नीचे दिए गए हैं:",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "SalesHiker",
+                  "description": null,
+                  "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+                  "domain": "saleshiker.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "The Chat Quotient",
+                  "description": null,
+                  "url": "https://www.thechatquotient.com/hi/blog/whatsapp-crm-india/",
+                  "domain": "www.thechatquotient.com"
+                }
+              ],
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "1. WATI",
+              "text": "किसके लिए बेस्ट है: छोटे और मध्यम आकार के व्यवसायों (SMBs) तथा कस्टमर सपोर्ट टीमों के लिए Interakt । मुख्य खासियत: शानदार मल्टी-यूज़र टीम इनबॉक्स (Team Inbox)। नो-कोड चैटबॉट बिल्डर और ऑटोमेशन। ब्रॉडकास्ट मैसेज भेजने और लीड मैनेज करने में आसान। अफोर्डेबल और इस्तेमाल में बहुत सरल इंटरफ़ेस।",
+              "markdown": "- **किसके लिए बेस्ट है:** छोटे और मध्यम आकार के व्यवसायों (SMBs) तथा कस्टमर सपोर्ट टीमों के लिए [Interakt](https://www.interakt.shop/hi/whatsapp-crm/best-whatsapp-crm-tools/)।[[1]](https://www.interakt.shop/hi/whatsapp-crm/best-whatsapp-crm-tools/)\n- **मुख्य खासियत:** \n\t- शानदार मल्टी-यूज़र टीम इनबॉक्स (Team Inbox)।\n\t- नो-कोड चैटबॉट बिल्डर और ऑटोमेशन।\n\t- ब्रॉडकास्ट मैसेज भेजने और लीड मैनेज करने में आसान।\n\t- अफोर्डेबल और इस्तेमाल में बहुत सरल इंटरफ़ेस।",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Interakt",
+                  "description": null,
+                  "url": "https://www.interakt.shop/hi/whatsapp-crm/best-whatsapp-crm-tools/",
+                  "domain": "www.interakt.shop"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.interakt.shop",
+                  "domain": "www.interakt.shop",
+                  "url": "https://www.interakt.shop/hi/whatsapp-crm/best-whatsapp-crm-tools/",
+                  "title": "2025 में सर्वश्रेष्ठ WhatsApp CRM टूल: बिक्री, सहायता और जुड़ाव बढ़ाएँ",
+                  "text": "WATI छोटे और मध्यम आकार के उद्यमों के लिए बनाया गया एक WhatsApp CRM टूल है।"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "2. Kommo",
+              "text": "किसके लिए बेस्ट है: मैसेंजर-फर्स्ट (Messenger-First) और विजुअल सेल्स पाइपलाइन वाले बिज़नेस के लिए। मुख्य खासियत: चैट को ही लीड स्टेज (New, Follow-up, Closed) में विजुअली मूव करने का बेहतरीन डैशबोर्ड। व्हाट्सएप के अलावा इंस्टाग्राम, टेलीग्राम और फेसबुक को एक साथ जोड़ने की सुविधा। सेल्स फोकस्ड टीम्स के लिए बेहतरीन ऑटोमेशन।",
+              "markdown": "- **किसके लिए बेस्ट है:** मैसेंजर-फर्स्ट (Messenger-First) और विजुअल सेल्स पाइपलाइन वाले बिज़नेस के लिए।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- चैट को ही लीड स्टेज (New, Follow-up, Closed) में विजुअली मूव करने का बेहतरीन डैशबोर्ड।\n\t- व्हाट्सएप के अलावा इंस्टाग्राम, टेलीग्राम और फेसबुक को एक साथ जोड़ने की सुविधा।\n\t- सेल्स फोकस्ड टीम्स के लिए बेहतरीन ऑटोमेशन।",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SalesHiker",
+                  "domain": "saleshiker.com",
+                  "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+                  "title": "Best WhatsApp CRM Software Compared: Top 6 Tools in 2026",
+                  "text": "1. SalesHiker: WhatsApp CRM Built Around Sales Teams 2. Kommo: Messenger-First CRM 3. WATI: Popular WhatsApp Team Inbox and Automa..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "3. Interakt",
+              "text": "किसके लिए बेस्ट है: D2C ब्रांड्स और ई-कॉमर्स (Shopify/WooCommerce) स्टोर के लिए। मुख्य खासियत: Shopify के साथ तुरंत इंटीग्रेशन (ऑर्डर अपडेट, कार्ट रिकवरी व्हाट्सएप पर भेजना)। ऑटोमेटेड नोटिफिकेशन और ग्रीन टिक (Official API) पाने में मदद। कस्टमर एंगेजमेंट और कैटलॉग शेयरिंग आसान।",
+              "markdown": "- **किसके लिए बेस्ट है:** D2C ब्रांड्स और ई-कॉमर्स (Shopify/WooCommerce) स्टोर के लिए।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- Shopify के साथ तुरंत इंटीग्रेशन (ऑर्डर अपडेट, कार्ट रिकवरी व्हाट्सएप पर भेजना)।\n\t- ऑटोमेटेड नोटिफिकेशन और ग्रीन टिक (Official API) पाने में मदद।\n\t- कस्टमर एंगेजमेंट और कैटलॉग शेयरिंग आसान।",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SalesHiker",
+                  "domain": "saleshiker.com",
+                  "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+                  "title": "Best WhatsApp CRM Software Compared: Top 6 Tools in 2026",
+                  "text": "1. SalesHiker: WhatsApp CRM Built Around Sales Teams 2. Kommo: Messenger-First CRM 3. WATI: Popular WhatsApp Team Inbox and Automation Tool 4. Interakt: Built for ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "4. Zoho CRM (व्हाट्सएप इंटीग्रेशन के साथ)",
+              "text": "किसके लिए बेस्ट है: जिन कंपनियों को पहले से ही फुल-फ्लेज्ड कॉर्पोरेट CRM चाहिए और वे उसमें व्हाट्सएप जोड़ना चाहती हैं। मुख्य खासियत: डीप एनालिटिक्स, कस्टम रिपोर्ट्स और पावरफुल सेल्स पाइपलाइन। ऑफिशियल एक्सटेंशन या पार्टनर ऐप्स के जरिए व्हाट्सएप चैट को Zoho के अंदर लाना। बड़ी सेल्स टीम्स और एंटरप्राइज़ लेवल के काम के लिए परफेक्ट।",
+              "markdown": "- **किसके लिए बेस्ट है:** जिन कंपनियों को पहले से ही फुल-फ्लेज्ड कॉर्पोरेट CRM चाहिए और वे उसमें व्हाट्सएप जोड़ना चाहती हैं।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- डीप एनालिटिक्स, कस्टम रिपोर्ट्स और पावरफुल सेल्स पाइपलाइन।\n\t- ऑफिशियल एक्सटेंशन या पार्टनर ऐप्स के जरिए व्हाट्सएप चैट को Zoho के अंदर लाना।\n\t- बड़ी सेल्स टीम्स और एंटरप्राइज़ लेवल के काम के लिए परफेक्ट।",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SalesHiker",
+                  "domain": "saleshiker.com",
+                  "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+                  "title": "Best WhatsApp CRM Software Compared: Top 6 Tools in 2026",
+                  "text": "1. SalesHiker: WhatsApp CRM Built Around Sales Teams 2. Kommo: Messenger-First CRM 3. WATI: Popular WhatsApp Team Inbox and Automation Tool 4. Interakt: Built for ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "5. Gallabox",
+              "text": "किसके लिए बेस्ट है: ग्रोइंग बिज़नेस और नो-कोड व्हाट्सएप ऑटोमेशन चाहने वालों के लिए। मुख्य खासियत: ड्रैग-एंड-ड्रॉप व्हाट्सएप चैटबॉट बनाने की सुविधा। टीम कोलैबोरेशन और लीड असाइनमेंट टूल्स।",
+              "markdown": "- **किसके लिए बेस्ट है:** ग्रोइंग बिज़नेस और नो-कोड व्हाट्सएप ऑटोमेशन चाहने वालों के लिए।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)\n- **मुख्य खासियत:** \n\t- ड्रैग-एंड-ड्रॉप व्हाट्सएप चैटबॉट बनाने की सुविधा।\n\t- टीम कोलैबोरेशन और लीड असाइनमेंट टूल्स।",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SalesHiker",
+                  "domain": "saleshiker.com",
+                  "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+                  "title": "Best WhatsApp CRM Software Compared: Top 6 Tools in 2026",
+                  "text": "1. SalesHiker: WhatsApp CRM Built Around Sales Teams 2. Kommo: Messenger-First CRM 3. WATI: Popular WhatsApp Team Inbox and Automation Tool 4. Interakt: Built for ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "आपके लिए कौन सा सही रहेगा?",
+              "text": "अगर आपको सिर्फ व्हाट्सएप सेंट्रिक सपोर्ट और मार्केटिंग चाहिए: WATI या Gallabox चुन सकते हैं। अगर आपका ई-कॉमर्स स्टोर (Shopify) है: Interakt सबसे बढ़िया है। अगर आपको विजुअल सेल्स फनल चाहिए: Kommo बेहतरीन है। अगर आप पूरा एंटरप्राइज़ CRM चाहते हैं: Zoho CRM बेहतर रहेगा।",
+              "markdown": "- अगर आपको **सिर्फ व्हाट्सएप सेंट्रिक सपोर्ट और मार्केटिंग** चाहिए: **WATI** या **Gallabox** चुन सकते हैं।\n- अगर आपका **ई-कॉमर्स स्टोर (Shopify)** है: **Interakt** सबसे बढ़िया है।\n- अगर आपको **विजुअल सेल्स फनल** चाहिए: **Kommo** बेहतरीन है।\n- अगर आप **पूरा एंटरप्राइज़ CRM** चाहते हैं: **Zoho CRM** बेहतर रहेगा।[[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SalesHiker",
+                  "domain": "saleshiker.com",
+                  "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+                  "title": "Best WhatsApp CRM Software Compared: Top 6 Tools in 2026",
+                  "text": "1. SalesHiker: WhatsApp CRM Built Around Sales Teams 2. Kommo: Messenger-First CRM 3. WATI: Popular WhatsApp Team Inbox and Automation Tool 4. Interakt: Built for ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "(नोट: हमेशा ऑफिशियल WhatsApp Business API वाले टूल्स का ही इस्तेमाल करें, वरना बिना ऑफिशियल API वाले थर्ड-पार्टी मॉड/सॉफ्टवेयर से व्हाट्सएप नंबर बैन होने का खतरा रहता है).",
+              "markdown": "*(नोट: हमेशा ऑफिशियल **WhatsApp Business API** वाले टूल्स का ही इस्तेमाल करें, वरना बिना ऑफिशियल API वाले थर्ड-पार्टी मॉड/सॉफ्टवेयर से व्हाट्सएप नंबर बैन होने का खतरा रहता है).* [[1]](https://saleshiker.com/blog/best-whatsapp-crm-software-compared/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SalesHiker",
+                  "domain": "saleshiker.com",
+                  "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+                  "title": "Best WhatsApp CRM Software Compared: Top 6 Tools in 2026",
+                  "text": "1. SalesHiker: WhatsApp CRM Built Around Sales Teams 2. Kommo: Messenger-First CRM 3. WATI: Popular WhatsApp Team Inbox and Automation Tool 4. Interakt: Built for ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "क्या आप बता सकते हैं कि आपका बिजनेस किस चीज़ का है (जैसे- ई-कॉमर्स, सर्विस, कोचिंग या रियल एस्टेट) और आपकी टीम में कितने लोग व्हाट्सएप का इस्तेमाल करेंगे ? इससे मैं आपके लिए सही CRM चुनने में और बेहतर मदद कर सकता हूँ।",
+              "markdown": "क्या आप बता सकते हैं कि **आपका बिजनेस किस चीज़ का है** (जैसे- ई-कॉमर्स, सर्विस, कोचिंग या रियल एस्टेट) और **आपकी टीम में कितने लोग व्हाट्सएप का इस्तेमाल करेंगे** ? इससे मैं आपके लिए सही CRM चुनने में और बेहतर मदद कर सकता हूँ।",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "SalesHiker",
+              "domain": "saleshiker.com",
+              "url": "https://saleshiker.com/blog/best-whatsapp-crm-software-compared/",
+              "title": "Best WhatsApp CRM Software Compared: Top 6 Tools in 2026",
+              "text": "1. SalesHiker: WhatsApp CRM Built Around Sales Teams 2. Kommo: Messenger-First CRM 3. WATI: Popular WhatsApp Team Inbox and Automation Tool 4. Interakt: Built for ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.interakt.shop",
+              "domain": "www.interakt.shop",
+              "url": "https://www.interakt.shop/hi/whatsapp-crm/best-whatsapp-crm-tools/",
+              "title": "2025 में सर्वश्रेष्ठ WhatsApp CRM टूल: बिक्री, सहायता और जुड़ाव बढ़ाएँ",
+              "text": "WATI छोटे और मध्यम आकार के उद्यमों के लिए बनाया गया एक WhatsApp CRM टूल है।"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

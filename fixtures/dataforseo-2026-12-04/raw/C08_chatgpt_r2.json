@@ -1,0 +1,448 @@
+{
+  "id": "12041753-3391-0626-0000-515194e76ba8",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0451 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-515194e76ba8"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "acne ke liye best face wash konsa hai india mein",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C08|chatgpt|2",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "acne ke liye best face wash konsa hai india mein",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=acne%20ke%20liye%20best%20face%20wash%20konsa%20hai%20india%20mein&hints=search",
+      "datetime": "2026-12-04 17:54:39 +00:00",
+      "markdown": "Agar acne, pimples aur blackheads hain, toh India mein **2% Salicylic Acid face wash** ek achha starting option hai, especially oily skin ke liye.\n\nMeri recommendations\\:\n\n## Best face washes for acne in India\n\n\n\n**1\\. Cipla Saslic DS Face Wash**\n\n(My top pick)\n\n**₹441**\n\n2% Salicylic Acid · Oily, acne-prone skin\n\n\\- Dermatology-focused option.\n\n---\n\n\n\n**2\\. Minimalist 2% Salicylic Acid Cleanser**\n\n**₹160**\n\nOily skin · Blackheads · Whiteheads\n\n\\- Budget-friendly option.\n\n---\n\n\n\n**3\\. The Derma Co Sali-Cinamide Face Wash**\n\n**₹229**\n\n2% Salicylic Acid + 2% Niacinamide\n\n\\- Acne-prone, oily skin ke liye option.\n\n---\n\n\n\n**4\\. Cetaphil Gentle Exfoliating SA Cleanser**\n\n**₹570**\n\nOily and acne-prone skin\n\n\\- Gentle exfoliating alternative.\n\n**Meri advice\\:** Face wash din mein 1–2 baar use karo. Moisturizer aur SPF 30+ sunscreen bhi lagao. Face wash akela acne completely treat nahi karta. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com)[www.icmr.gov.in](https://www.icmr.gov.in/icmrobject/uploads/STWs/1725967368_acne_roseacea.pdf?utm_source=chatgpt.com#page=1)[www.aad.org](https://www.aad.org/public/diseases/acne/derm-treat/treat?utm_source=chatgpt.com)\n\n## Ek baat batao, tumhari skin kaisi hai?\n\n**1\\. Skin type?**\n\nOily skin\n\nDry skin\n\nCombination skin\n\nSensitive skin\n\n---\n\n**2\\. Acne kis type ka hai?**\n\nRed pimples\n\nChhote-chhote bumps\n\nBlackheads / Whiteheads\n\nBade, painful pimples\n\nPimples + dark spots\n\n---\n\n**3\\. Budget?**\n\nUnder ₹200\n\n₹200–₹400\n\n₹400–₹700\n\nNo budget limit\n\n[Submit]\n\nTumhare answers ke according main ek best face wash recommend karunga. 😊",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.siamdermatology.com/en/post/acne-face-wash-salicylic-acid-benzoyl-peroxide-guide?utm_source=chatgpt.com",
+          "domain": "www.siamdermatology.com",
+          "title": "Acne Face Wash: Salicylic 2% or BPO 4%? | Siam Dermatology",
+          "description": "ACNE FACE WASH: HOW TO CHOOSE, EXPLAINED BY A DERMATOLOGIST (SALICYLIC ACID AND BENZOYL PEROXIDE FOR YOUR ACNE TYPE)  Nov 5  17 min read  Updated: 3 days ago  Written by Dr. Patara Voravutinon, Derma...",
+          "breadcrumb": "siamdermatology.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "title": "PRACT-India: Practical Recommendations on Acne Care and Medical Treatment in India—A Modified Delphi Consensus",
+          "description": "PRACT-INDIA: PRACTICAL RECOMMENDATIONS ON ACNE CARE AND MEDICAL TREATMENT IN INDIA—A MODIFIED DELPHI CONSENSUS  ABSTRACT  Background/Objectives: Acne vulgaris is a prevalent dermatological condition,...",
+          "breadcrumb": "nih.gov"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK573056/?report=reader&utm_source=chatgpt.com",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "title": "Acne vulgaris: management",
+          "description": "ACNE VULGARIS: MANAGEMENT  NICE Guideline, No. 198  London: National Institute for Health and Care Excellence (NICE); 2023 Dec 7.  ISBN-13: 978-1-4731-5623-4  Copyright © NICE 2023.  OVERVIEW  This g...",
+          "breadcrumb": "nih.gov"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573057/?utm_source=chatgpt.com",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "title": "Skin care advice for people with acne vulgaris",
+          "description": "BENEFITS AND HARMS  Overall, the evidence on the use of skin care products was very limited. The committee recommended that advising the use of a syndet skin cleansing product for acne vulgaris affec...",
+          "breadcrumb": "nih.gov"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/diseases/acne/derm-treat/treat?utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "Acne: Diagnosis and treatment",
+          "description": "DERMATOLOGISTS' TIPS FOR USING A RETINOID  * * *  If you’ve used a retinoid in the past and found that it irritated your skin, let your dermatologist know. This happens to some people. Developing irri...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment?utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "Adult acne treatment dermatologists recommend",
+          "description": "ADULT ACNE TREATMENT DERMATOLOGISTS RECOMMEND  * * *  Are you 25 or older and seeing pimples, whiteheads, or blackheads when you look in the mirror? You’re not alone. An increasing number of adults,...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.mayoclinic.org/diseases-conditions/acne/diagnosis-treatment/drc-20368048?METHOD=print&p=1&utm_source=chatgpt.com",
+          "domain": "www.mayoclinic.org",
+          "title": "Diagnosis and treatment",
+          "description": "SELF-CARE  You can try to avoid or control mild or moderate acne with nonprescription products, good basic skin care and other self-care techniques:  * Wash problem areas with a gentle cleanser. Twic...",
+          "breadcrumb": "mayoclinic.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.mayoclinic.org/diseases-conditions/acne/diagnosis-treatment/drc-20368048?p=1&utm_source=chatgpt.com",
+          "domain": "www.mayoclinic.org",
+          "title": "Diagnosis and treatment",
+          "description": "For the first few months of treatment, you may use both a retinoid and an antibiotic, with the antibiotic applied in the morning and the retinoid in the evening. The antibiotics are often combined wit...",
+          "breadcrumb": "mayoclinic.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://health.clevelandclinic.org/best-acne-face-wash?utm_source=chatgpt.com",
+          "domain": "health.clevelandclinic.org",
+          "title": "How to Choose the Best Acne Face Wash",
+          "description": "June 15, 2023/Health Conditions/Skin Care & Beauty  BEST FACE FORWARD: HOW TO CHOOSE AN ACNE FACE WASH  Look for a formula with either benzoyl peroxide or salicylic acid  Right along with brushing yo...",
+          "breadcrumb": "clevelandclinic.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://doi.org/10.3390/antibiotics14080844?utm_source=chatgpt.com",
+          "domain": "doi.org",
+          "title": "PRACT-India: Practical Recommendations on Acne Care and Medical Treatment in India—A Modified Delphi Consensus",
+          "description": "PRACT-INDIA: PRACTICAL RECOMMENDATIONS ON ACNE CARE AND MEDICAL TREATMENT IN INDIA—A MODIFIED DELPHI CONSENSUS  Nina Madnani^{ 1},  Abir Saraswat^{ 2},  Anand Nott^{ 3},  Deepak Jakhar^{ 4},  Lalit K...",
+          "breadcrumb": "doi.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.apollo247.com/health-topics/general-medical-consultation/10-best-face-washes-for-pimples-acne?utm_source=chatgpt.com",
+          "domain": "www.apollo247.com",
+          "title": "10 Best Face Washes for Pimples and Acne",
+          "description": "10 BEST FACE WASHES FOR PIMPLES AND ACNE  Top 10 acne face washes, picks with dermatologist-backed ingredients. Compare skincare products, and learn how to choose and use them safely.  Written by Dr....",
+          "breadcrumb": "apollo247.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000750.htm?utm_source=chatgpt.com",
+          "domain": "medlineplus.gov",
+          "title": "Acne - self-care: MedlinePlus Medical Encyclopedia",
+          "description": "ACNE - SELF-CARE  To use the sharing features on this page, please enable JavaScript.  Acne is a skin condition that causes pimples or \"zits.\" Whiteheads (closed comedones), blackheads (open comedone...",
+          "breadcrumb": "medlineplus.gov"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "PRACT-India: Practical Recommendations on Acne Care and Medical Treatment in India—A Modified Delphi Consensus",
+          "snippet": null,
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "PubMed Central (PMC)",
+          "publication_date": "2025-08-20 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "ICMR Standard Treatment Workflow (STW) ACNE AND ROSACEA",
+          "snippet": null,
+          "domain": "www.icmr.gov.in",
+          "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725967368_acne_roseacea.pdf?utm_source=chatgpt.com#page=1",
+          "thumbnail": null,
+          "source_name": "Indian Council of Medical Research",
+          "publication_date": "2022-07-12 08:25:06 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Acne: Diagnosis and treatment",
+          "snippet": null,
+          "domain": "www.aad.org",
+          "url": "https://www.aad.org/public/diseases/acne/derm-treat/treat?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "AAD",
+          "publication_date": null,
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "dermatologist acne face wash salicylic acid benzoyl peroxide guidance India acne prone skin"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Cipla Saslic DS Face Wash",
+          "category": "product",
+          "markdown": "Cipla Saslic DS Face Wash",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Minimalist 2% Salicylic Acid Cleanser",
+          "category": "product",
+          "markdown": "Minimalist 2% Salicylic Acid Cleanser",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "The Derma Co Sali-Cinamide Face Wash",
+          "category": "product",
+          "markdown": "The Derma Co Sali-Cinamide Face Wash",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Cetaphil Gentle Exfoliating SA Cleanser",
+          "category": "product",
+          "markdown": "Cetaphil Gentle Exfoliating SA Cleanser",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images",
+        "chat_gpt_products"
+      ],
+      "items_count": 11,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Agar acne, pimples aur blackheads hain, toh India mein **2% Salicylic Acid face wash** ek achha starting option hai, especially oily skin ke liye.\n\nMeri recommendations\\:\n\n## Best face washes for acne in India\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**1\\. Cipla Saslic DS Face Wash**\n\n(My top pick)\n\n**₹441**\n\n2% Salicylic Acid · Oily, acne-prone skin\n\n\\- Dermatology-focused option.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Cipla Saslic DS Face Wash",
+              "category": "product",
+              "markdown": "Cipla Saslic DS Face Wash",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**2\\. Minimalist 2% Salicylic Acid Cleanser**\n\n**₹160**\n\nOily skin · Blackheads · Whiteheads\n\n\\- Budget-friendly option.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Minimalist 2% Salicylic Acid Cleanser",
+              "category": "product",
+              "markdown": "Minimalist 2% Salicylic Acid Cleanser",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**3\\. The Derma Co Sali-Cinamide Face Wash**\n\n**₹229**\n\n2% Salicylic Acid + 2% Niacinamide\n\n\\- Acne-prone, oily skin ke liye option.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "The Derma Co Sali-Cinamide Face Wash",
+              "category": "product",
+              "markdown": "The Derma Co Sali-Cinamide Face Wash",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "\n\n**4\\. Cetaphil Gentle Exfoliating SA Cleanser**\n\n**₹570**\n\nOily and acne-prone skin\n\n\\- Gentle exfoliating alternative.\n\n**Meri advice\\:** Face wash din mein 1–2 baar use karo. Moisturizer aur SPF 30+ sunscreen bhi lagao. Face wash akela acne completely treat nahi karta. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com)[www.icmr.gov.in](https://www.icmr.gov.in/icmrobject/uploads/STWs/1725967368_acne_roseacea.pdf?utm_source=chatgpt.com#page=1)[www.aad.org](https://www.aad.org/public/diseases/acne/derm-treat/treat?utm_source=chatgpt.com)\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "PRACT-India: Practical Recommendations on Acne Care and Medical Treatment in India—A Modified Delphi Consensus",
+              "snippet": null,
+              "domain": "pmc.ncbi.nlm.nih.gov",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "PubMed Central (PMC)",
+              "publication_date": "2025-08-20 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "ICMR Standard Treatment Workflow (STW) ACNE AND ROSACEA",
+              "snippet": null,
+              "domain": "www.icmr.gov.in",
+              "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725967368_acne_roseacea.pdf?utm_source=chatgpt.com#page=1",
+              "thumbnail": null,
+              "source_name": "Indian Council of Medical Research",
+              "publication_date": "2022-07-12 08:25:06 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Acne: Diagnosis and treatment",
+              "snippet": null,
+              "domain": "www.aad.org",
+              "url": "https://www.aad.org/public/diseases/acne/derm-treat/treat?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "AAD",
+              "publication_date": null,
+              "markdown": null
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Cetaphil Gentle Exfoliating SA Cleanser",
+              "category": "product",
+              "markdown": "Cetaphil Gentle Exfoliating SA Cleanser",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_products",
+          "rank_group": 1,
+          "rank_absolute": 10,
+          "items": [
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "11003447918821340351",
+              "merchants": "Apollo247",
+              "id_to_token_map": "oai-shopping-id:v1:detail:9Fd2Gb8QQnXoU_FhDUXWs_k_6p8liAmcG71liQtUOpa0tJGj-S1ZOmrkt-eFAQ9Lygm5TXw5EDsRhauiuMhtq_xB-156tMFrWiUP85NHEQRiUNQAXuv6OZiPOHRaayDACWTgI07rQN1kzyO6LrjYUABtmnybYywp6fCp-8wCFzZXiG4HFKj44TE_YIwXxqpxiE21I97swULdEUlc1oyEwF2u8uBpWhQ6yuR6hX9SAmIHhOOwf3qCfXu-cGVXmfZwNiitjNNV-xgx-trZmJraJqFtdM9VKKDLL4gZ3HXMnfvdT9FF3CYLsgy66s905LR4YkK_qMZN1AvxwfePskQL3DGuWNi6Wic2ezv4mgIaChsoudIUnKo-MAaogFOb8yEaQ_AWpk_nA-vjBAyHbHbdkgB8sKv8ASgNWyViRDTR9c4TMQ_FJqYURz_Vz2S6Hh4D9-bbcYYThkjtZe9ioewKw7hL4y_kLXAJHs_cGmjrDSu-Nwp1eq3Dd7q2HNYUSDbFaQrxPbQvzLD-7yth94hubBUchnr6PC3ezYrSLyYomBtW_S_PWjOT0wHs774CrJ2Jie4d0-D_dPVG48ZV6yBPoHXDmDJoFaqdod3-Tnh2lZuFoRWpYP7YLOdzyqueDr6-8KAbPEcyn8gf-I7qRignQATF5SOLWQ-LsFH_mVn2cnaB8KdOixTjry45PWWcjs9AF_66_Lbm-sDtAx0YKyR8YPue1bTN9sFAGVLzS5hz5kzMeYI7LdnuOJfWbbnmjpWv6HGXSGtyz1Qdh2M4gA6l7WyoGRdwtIOq2xr0m0qvAU-rZflO-asCVZbIzPdymXTYEPqcqR-i34z7ezBEIhLkgEqETgo5PN48aPXyRwc3jtHqkRExS6hlpJ5ynIl91RNRK57iZWyMd73VhkF9FMOexu8JXiHH5eyCgJJP8ZXwQwX5g2N7f-3GvrLk1vmOT8d6mKt1YPEWqzSuCyZQviYXPn6KtikazadeppndJZ89b6LLqq2_LFP9QXBh4jdZQs8iXZ050FmBemVjbcIKgbofhWekI_qB06h-cknQ1B6atoI0xQ828wrADPHnv7wZx1p59L5D6zafMS2sO_TFMzsq507RD2lPizq9aocxE7wzXwp-q5S-7YF2EDbU7pFjiOPBtN0LnpxhY0uYXBAIuVYKQTeUAw2oMysOcB7-tbicRl7dj4zzquWf0q8sjTFeXeRVJDgMiRF7awzTxxQ1W5VbbtmTY6PmGrOUiJ5gbFXYriZCVj-XccUoNz55L7vtPXQCIRBxUaCqXOuvobFjsMsYyyPvTwfU0bRdS_hH7_qC6Ec6j-_a5t9sdHnTrWb_YOc6GuDbLKHaD0emSMLlfgMI2fF6gajK_YmFVGUA6zjqrenRbhoQflHD-_Ja0KRNAafv3zoX_r2kgoqS9i-8KYjUbcdWoOASvML41c1QDgBlRxvGVzb8T6UGWW3JRB6G2XbKYDRRz3MybUgH70Tuz0_KtJNxwgy8v3Dmtz0CDJkl4Kom1PSCi9KN6-IUJeD3HkYfyxryCWeJ-4vSadhyHMFDwJAhqE8HPX9XDt1gdct_WGGQxkYaxfIgRslKwI2XMF36X2SqkEQK_36Yb4G3x8PO4JQtd_svDcvh4tetOeqKQTogDNtRvI3DOR26_b9oudYnvMNrWgJwIY8L_BZUvkbjPprJ-N3SFqGv99I8T2ZNgkrkPwLvkiQCVObEsjWJBcepIqqkpiMuOEpHQo9lmr02NkeyDF3fvnKWnxWW8HRx6-6EgxUthSr2B6HwkggPUkSvtxhU68DoJ8jRGRaL5J3XVOSSHR1xQszk_neZyBb0cUonZQmR7F_vdW6WxcEBr8yiXp66icfSm7jgiZRg_6fBPIJimeaWJHiCIo85QfbKZAD-5s5rz4nkAjD7RM3sZyHQuaD8yOj8byTCRazMAl3zZDoF7b4EazzsKF6ZeBUjRMbSEq1XHfXFIF9sSz56RSUC0MBsZYI5xOLqFNI0xLvvhoxUFaZHP8D3aTk8_fAnr5SPrSiGEN2kZIR9uH2F1VgC2pQ14LdtjQ_2cpTyaot-yS3LdBz5pgVIuOmpeWT3gp8H80zFANZYFOplJYmLb7TBaDJDt-WU_PG7tPyWrb1lUZ-YXfHewoYFjXfItvFXLHaKzCE9aWD9s26nAnZtKcHXeIMOyxJlCnWARxGML4c0BmKaT46BC4muxLhpz0yiZ1OBoB8p9_zpgBBB55Io5NdV71pBlib7InVXUtNDUW_Ej5676UIdXgduDvKK3Maz5Mh5a3u1bxjFhKtumKvTWDfpiZdslrUi4MGZgdnJaqsFIVlttNirOmcmQn4qA2pqzWYzHcZ0qI8giMGzrv8ZlAAQiRgmT2JeeUQyZZyZYzVb1lkUopuTsnIPi71fA7FRgbu_q1x5MjVe4Ol_wbNgvv_U4uzd4hTTJfz3EmT4Z0c7ORKnVTjCnuor-qImefs5rPrLWQI1c6ZmyroyiH8_tWY9L9-sEo2NDvJlrnkpwQipeKKyPiqkd75fCJN7vk3ucKjP3nyBVRjR-TadP_Knt0YUK3I2p937WIOCj2s5zR0Esx1XmkR5GOc_AORRayVtPe86ftUp-pj7HwUhIZ9C4t3lG9gGNPzrMrmvgWNL-cVeIsZn6aNVPhzl-5dv7AOlppLxkqP8HmQIOtxTbEgwoTxwYJW2-yVL0rNGOzJY4JdkujBpfvJWgYz-jbbE5HuGuJ07CVDEc7Eoh14lUBMv-x1lQ3RWzOtOMDL_TaWIm-DucyxOx0QD3loxePnCxRkva3WcYtMvMKxdeseTmntmCLPyNHflIIooTk-fy2FXt6Q8mLV3Ji-rrG-3nwpIEXxCWRy_ZGotWOoVVLbQ7Ww6_QRJvY4i_NUZ",
+              "title": "Cipla Saslic DS Face Wash",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 238,
+                "rating_max": 5
+              },
+              "price": 441,
+              "currency": "INR",
+              "tag": "My top pick",
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/5NLAL3icDcndCoIwGADQJ1L7YaZBhEwybeRGC8IbqWlqzGntc1ZP1ev0NnVuz_dTA_R66TilEo9XD2VhwUXN7UrDGRphi651dN31faOq9X31v2WwL_xIsOPFB5LBK6ldorqA30ibQTEMdTs1OMWMS9FQ9-luDR1nGFEzOVg8RNPhgKlHrmaUcZha542eVeLEtaLRW7LAEJYtbtwbIynQAhXdHc1zGV8Tlqc77D2CH8KiPmQ"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "14478410506157161788",
+              "merchants": "Amazon.in + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:z-GUuASbzz1w-M6ZPrcQmLoXTCbMvLDswiWNitlA_GQkv-Kesy8mhl7fIHPmiTR7jqhMD4fcyTZuFY79PKbpTQJzBabQX-4lJhjmbB1m_ec8Rh2Ue_xd7DfhM7pD44QTeti9ofPL-dEaH9HXZsYc0tuUjG0aIDK8aXLqaNcGP7Lc7bGbEhvtw2GnXc26xl2NIh7iOjxGtw_A3l5E7fUHULrlUXe8B19yS1gVt4aDjxMtBn6hyC5pbPVqImkMT4gSDckulZRK2JL65vDjco-KfhGAK0c38pXi3VJqFNcVrS_pz45UIjr8_3pp8BC-WjH4AsLHKfxhkrn8dX7AGoqRXigPM97o-k_y7A3BFUnQfxDxQaLQlv8BEsYx-_8EkWRQn0cD2DIvVIdiG52CFEdinpCTyJCjVT4sbz__oBTZtDuHI2EK8x-z7KY3TLIf9brgzEvIGdaKAByQR1Bhi3K5sgnXd2EGhGyyOre_0IwfEmhUeUc852zp8ohZBsW5ufmcBMH7euqi6yvEBCOdwHJ2OVjWejhCiwZPvvp7ScU7he5b_LzZirl14v_ozGo6uAQ2v--0zZWMzrV0iNWfCDbAkRgBUW9Ni7hd9wWMGNXP5DgdKKF_ho8B5MnLJ9Xh3CUAPcpzX6KLRWQOBROpOX6twgtj6EKrjarLqHnsEs7ks7Cf1J5OIM-HqnvOose8jdyacSS7naUB03NBujwDwxR8f35_bT1u1nyW3F2PUOAGYozlqVN1_5ba4kTLjWNusNg_8k-b8hyMX7xLVXUwIHCXZ_aIp95P_TbBsjrFpim_Ajk4TVsemCt7H3cXvJcqFWgMNyUXiY8AzUrGwpZpeOJ0RXKhedJ6WP0Z7qRNyeJ9ZsE8lHDzMCSMgz3pGSOBxOt7mEuOhbEAPksaN0s04dxXF-bF2lH4ooXzbnMTs9ockdxmBEfAHvX3t68_U5tHkBMV79wvMUX0IXP9UZRcWe1xC5T7s1Fgdr11ECkul5ec_ID5DTLJh7GO1j079kevN7d79Ku8QYZ-PnOnbOHRmV-epE-6tAzchBKifGSAuiM2gg1ur9fTzQX002z0YW8WjU1YhaI8-xAwk0bCrC_1UI-QuoKAyKuwqt24OtwjPnwOrQgcoKA8649tx5yRr8PGdQUoFCAblqBdBvV-zkO56DqWoVFDNJ_qAfWFe_qqyFaHL9z1m3K4v_Atnw__7squzWSu87Ow_PnL1_necpACHNf_gWtzXxZAiOPVv6yy9qhn3w7UK-dAFQaX9deYJz4KW8peFoSt8Cq5KPuQGYhbmV9Wvlz7LEHxJ6Xjb-abVdFjleEg773oSeAcX309cq_krKo_HszjSIcba0OInRSFF4bQtj9CntqwHbatGxFVlH5wN3gZMj_ohryhM4DagCSrFv9ecInJZvUHtGxV9MsG7Qype9g9MRW-fEk17MQb_TCOF9UekGOmv_fSMsOMwi4DsShRllePLLDMwShsd7EvkmiMhM_Zyk3xLabCyUyCM1KwlI7uzH7AEqsDGdiKwLXr2Jmp0CQ-w3oX91xkh_hK_Tsy3LsFvW5UVVQ8l2sja-855dGnCPkF7hDv2qyVxVjYKmygZIs1P8vUYXuMoEqGVW44D2cv-qL2r5ArvcVCoBkucqjv6DSLyR_wDr1Dyq_bskkf3rRYYC0oj5HSG5pv8BvMxcvrpWVXkjzUvsAUkOIL5mBme31Ve0QBaphCYE6Ehm5rMSQ_P_StyEwReUD3qclynZA3bgWpnYfwgiESr24Ytj7J-HH5wgbHO2b3oQzyoWaQaJFbNRNlUZamCf4qjVIuCsgD3O5Syfy-IdU24tOBnmPFmMLKryvfzY5Bp7j4K8nmH1t5ZmLwjJDnyZ6n8FCb7MYVktPxjSMdgVeXViDQPExfFwz40BDhca4knS2NTeUmY6nIDKsKGu7imFst1tO7yBWQAH8GTuUFvd_ARwks_KvAQIVvUSJB6bAaSeCsf_Q_bhU_UBfx_szeNepXgrvWxEnUKlVCI_1ZuITMge5Yt6jwOJOJ57V14qs8swHOwNHM9orhriVUfbSC8T84VmEmtdLdgkbZ9tWZWh8yN2A-0KCQJThgy0rOJftXgZdxmumlNKZ6bkY9Hp7uWbPB6UZtXnZmeIgl8mPamtDZavcOLBbe3jQlyIl7NOXezyyggJXdRFJCQnEKkuy6h84uVHttIK6MOoK44USmb3yu0v3AUUIPNHLy6qfWjlk7Qf8Qmlng4HpgYFOJbRodQr02r6EgOgkzfajk4pADV0vUlFtEj6nhZfs5rYp_2h3oHwCVcqwVxHt6bjccMuLnhKK7_t5FDIgpyCbAUZ7cQ6XlIRHp1xXwz08nFWCDIMeoz3euZ2x9YUbegg-p1louqk8q85bZJMlaB7f5xyHxfAb67aZVCDfdrrSwsx_bBt3jsp70ZwQC1SjarMYb6Fwl0hUQzEv_9G7o8oDjJ6LsPl-NbUtrCEkHjDI9khgu80XmcaZB3XZW3qLYfpsk06SePxqfEuUcVoe1k3H6a2wactE3d0wLlx_jtAzFZG1aM6xIrIv1yZQ1p9M474vUdz7g3L1334lt71OXcFZIEWnIEAWpDS58MOnEQr1Bp1a1VqJHeBaAqu_V8GKToxeMMCjvt9nJsPjXLt9gavGi3KGlQ8MYqrm_riuZvoHQ04uuKwJTP4-lN4zHEclqpa8xqZnCJpe7eOHvbwTahPrBZueMLe9vVqmCw6LlKRDmzQ2cBbA9hYza0KEhEL455U6AakL4zxrR0MMFbnGND1OQO8FalZOJAULg",
+              "title": "Minimalist 2% Salicylic Acid Cleanser",
+              "rating": null,
+              "price": 160,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/UXZb4nicDclRDoIgAADQE5GtrSK31jQ3XBrNSlP_jBShEgSy6FRdp9vU-33fT2uM1K7j1B1RVpr6Asy5m4yoNpVhZETE3dGtkJJ1dNUv_-d6-LJAZI8NYDar1pHKkiGexmkowpMdCLT8VXFbPnhyYLTIxutG1nTrQ3jceMVBWI6UDxswi3YZnwcmP95SOkzTRof-hAfXtrilKkAaeGSMAetxAnOG-hLz9q3j5w_sID-W"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "2597367895166337477",
+              "merchants": "The Derma Co + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:LlB60q_OKjfByfPJsOiu57qif-ujnyF3X6mNo1CS2wMqHMLzOpG1yeFJmWJXEnGDd0pZItRhpjtzuDMNu5EwghdNDxrVlezGOPXk81DjzXOB_V5lZt58c2_qbZh0_FTxZ6LL5PVUp89z289mGyLK_X0qHZJeJxJk3mwMFm7wIuIG3M89nybSK4hEd7x884bci1AEVJVis_G8yo3KySbNgjJ6ZoLVfOnYXS7nP-QC4cz7iyg6soTfgUHA6eYV4pSWzP4gbTxu7eQ_Ju1Yg_mS9nK3_UokcpLiPTldP5oXqELhxlGD9M540J8wXj4YSF3My8dTp2HqZvn37uPHvI4WznUAnMyhrckaYpSEyEEBm87Hyj-qID_qGJdoXSIhgxI7Hw_0tMm4ob1s1Loi3W5VH-snj8BSzwiXFyLrL3xrR3fb--1hpHhR2b1M8ORveOWPPQP07ACTpX9sWAzlyeF0-s4F4Qi2hepLeoNPuEYn2UcU4w-UolF41iBPZyZpGhAxaVgfrvPJfNy1gMR_FHHkxvmqVUJK48ijwSk_UqpaYzrRQLrAJWWrgUj6jK4AsN5iKjWKg51nO0lcw-87JA08zO5vYYpbqEl0SO5aHU5eW-Hf_Uxwx-m4oEt-phN-6klD1nU8tqespQ9DBIlVieYqBcJMIHhB4T7rmyeDypZw5Uk1oThKa_vLnOEjGgGTsIj-ELn5q86rnX-T7PB5CEhzm87VG-LYozSx_rWn5ajlctC2XG0TUiNrnisRlHjb6FomBnmok9gWk7QV5HxMKJr6aF6-6fPMxjGG1nz_D1boYVC6NJQPPr9u1lMfWZvXtEvOD1vEtf_BiLI43dHYxYEm6xfNGykNliozNuxmLhEXg86zkoq7hxa5Xt_Sv2WFkY8pToy4O1tow2BoWQmqeEluIK0aJBrn8IqCVdlXrpF69R5TahBC0trg2CCbiK8lB_G9_Ep9oQ6iJZduj2s29Mg5RZGoDfkOwecLlti6TPzUbYd5wnhB5Hks3F1j2s989_FA7OgReEzjGLckyxWE_bwCuvY5GbG0E46lzf3ISQyqJRN8GgQ9zTy-6t8TITmCs1ysVa-iZZxNt2TFQyy17_XtikwZM55g8CcRm8DMATesPFEsHaDDGwz74JcQrx2jhpsz-O0an6Svu3A_I6VfAjDwAgfV3Ew1DNN4wLeAsS_trVbmKLzknYfUt9-EcFR9W-geut9KZ_DI1c7iw-hQm0HsOTwJ-kucmuCPGQHDVvqxa0t1HumT8tJDYAvF9SS414oQVBGYDSYVHS8Kx7MM5B3IE7sufdOLfdaDF7Edk4y-ObrrtU-8Rd7xxz4V4GuMoA8R16zN5Ir0pwm_eQ_ZGDiDiOEKuWGa6CU7FSIWGN3yaPVJGlciNVxVaHWhdMDjmm9d0lh1bImLYwOn3UzCelrgLzFQE20FGZoWnVmbSOHdnp59Ixxv0beu9W2SPL_t2ZQshd6Jt1Ja3sD2lfB4k1w6Km2xXtGEdY4PHggvDcxce7Vmb7Y3LYS_irqwSPdigtTBCWB7dbf3ap_Jw-uVY0HDwx6dTUOo6gfyf2LjAMR4U9DlypPMCZh6Bjz1U3aFM-jkX9OwwY8OL08Iix6mEDMBmCV5-EEAFwyXRia4lYnjZzbXh488R9bFzkaHVCaXEJAAC0MzFMK0ZjJo1Y2zXgHGhUozjAZPav3B5Q-bRj-fXzt2u4c86kx4VpDgZ4blLh5etPpb81lVHPM8-ir_bNein8SFK7kHPV0negsnpynFfc8fWyc70kXQOnR3g0flQy_cCWSrmNSbBZ2uT1W7iWjVOgrmj4UnM-zD35eO3I9TBwVtpNkYEqFurfXAC9YLfNb7jTpS0I5TWG4X29pSi3Hb4Nuzuob5jbqhfZVoi0FZ2XQMWrEbvRdFl8XaQEFGKi1b_g52f2wLQ7nQL1i8IsdTgAWloRREncY-EaDoXpnrXE7PdT78ntVeKeMmr6RcF3sVUDMkCpp7omWahOHyypDchUpjn0GVbPmSMheyWHtKU1fmUOgE135TjWdECDfPgyrCEC0yD2Q8NUCHQs6Qci3kSEvQrB-up_YtjO-eK5iA2FymawVfkerW2CDsLI2ZHxmnvEDEsnQ-wLU0Bvma57Y55EEY6x3YL5odl2qTNj_wjjBeWumDujB2Y9F5KIGpqWL6XxJKTKdlhJpRTL2lMQrUb3_ykS_AOVon4DnSDoz2hsAq7ySAV1SBlX3S0jI4r2_OYn7xmXAa9PPIraz7IQNI4WwVhxQJnTGwchlHh0f3BQPlztjREf5uUisFGIrLbsJXW3AV22ePm83BPHCkXwrDMt6mmLpYNiBX55s2I0Dfc4QBLF5xE8YZQQWqFuTIHzzJgL9Q4MfoBGNQgJvGoJOMgpEc240u0s5p1ixG28kIu8sVfHRCd588FfMDhM2p96_G5PC50Yxh6r-8XL4qq2kNV_YslYPGXBD1xQalBBZi3_BGjhex3tvfdG5rwPzNvzxhRDQMPslkeDQz6qe-NbkRmKhfLnygJNDRFSgpFfUkxPHkPwahaGlUAj3VcTxunJTa0OAX2vwaiB1Jbv5PZjPMc31OYAe4Uch4NdQDr2Z6y6kn-gsR39WK25vEYk_5TB4GIUPXwSwJSO5tZjJKO3HDwGbUuSJTXdt3ucHhXznxQ0mK_6nC-hcsyCiXbF23pIEI9EpW8qmYH6lmItumvMEdPW5esC3gGQFwx6JZ3y6j-pBRlPZUdcD_01iTfGIe_y0NUINnh0eG5-tjZuFahsVD3HCw938ii8Q7AAYlgze1P0PDn_d4pIfyjCuzNKGg8odSZw1pGUIpMCQwQPBnZhdTmEzDxRzO2RZDiLwCurnf07rw6E9U",
+              "title": "The Derma Co Sali-Cinamide Face Wash",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.5,
+                "votes_count": 2700,
+                "rating_max": 5
+              },
+              "price": 229,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/mJZo2XicDcnbDoIgAADQL_LSTMu21tIsu5GQm9mLM1SwEWJQWh_V__Q3dV7P90OVEnJiGCXH95dQZaGpCzd1IlWuaqzj5mZI2ghRczJrp_-bzEHhrjB8hyGCNEAx9Elgth3y-7R47E-glOEwolewsXEl-LPvF1bJPG6xsQTXPKbueVefl2Nkp0loW_VaRU2E3GAJM6rBKpYMjRJyWMTdNgPp5pXZhCYD78gcVjg_NTI9yA"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "1436099339464841026",
+              "merchants": "Nykaa",
+              "id_to_token_map": "oai-shopping-id:v1:detail:089PT0xZKkVGL01Ofq2-P3Qw-K2ZHPnieUUjGkGwq0oqZX7phxvGilkvETeWS5y2O4bzmAr6Jgw3NRuI3NZtxZl9aDGd3hF5zzGzpx3z4C6EaN96iJizTOEFflEZe7Yj9dcn3LOmYlmldf95ztQfm_36mnhLZX1puHH87TP8HFEkJ58I57nXp1P3Nwua6eG6yQUZozYec3WAPgCj_KLP-Rid9P8GFqoS78Dd9VKfykbMiNi9pZ5-krCK92JuoahomC-4yjw2kc8vAyrPnV1BbWAnTYhHzPbIa3LfK_LdFQPG8DpcCD115N_Sv2eTh-QJ1GweZhX7xJ2D5tkKG314_J6wYIeiZo0F11uqHTSIWmDHzh9aERFVNif3SS2NsOTkgny0zrFQk4h-xDpCXp2y9VH46O0RZX-YIviy-ba7-X81nhjcPv8q2VXcYGVUTyqanAp2raOCl4WPXfqOpcvUbkwPYwSVMdkjo9Bib66YuMp7caW2qTaaGPjEla990GB5kwuQQ5qx3IWaj6Jg61QJZeV6MLxzUsoz5OvQ579DbWVCn9ny2NTu6y5TFDAwOY77Wr6UNk2Zuk2y9Cg-3yc53_0zXydRDpevAKcdUGGvgZK-7iGSN0NkQOOYUrMSxgoZ8JFWBVuhIooqhBDi0WL8zDCkZay82CL6ZDheTyCJFweovnFUxzh0gCAj_aqgZMXxku6_d9FWmWN-ZOphPnfcPrhiHmf_xmQloBBpxRQXkH3PS9fCviDWDaqNYNl7sXfrFXC_pj6spngCRHKX7knHDFUQp_bprj4c6Z92KCoTdphatrlLgKIpaCMVpab6x7aJy8vwEfpwxXJIljul9vmJsW-EcAvWt7Hmp9RXNNLLw8Dmn1bhEcpTh4DOfTbXZHN9ULuVALx0-Vmq6A0NtlxLaegJtGNhtdt3ib65GkM7bmIxI4n8uESCzJfRPfBKF4Ea_ZWL-KaWqUt0AdgxYNrNEpUEXIEdVmtW5n5H9GLaxz31NM4th55v19iYgwdV7sxfBX-tKxgJSBSGzCkGc4RqUlAdAwcObkYyBTKnwUi9lP3tvPtzX1BkZdzfu1NILobJGivZp3npQtX09okfGOBglMQw9oqFK3OlmizozrzgApQn8yKARJEPW2Ql4PEITxSe1QJzYnIX1arKdJcr4teD1P_g_HfVYaPyouEuOOHLp5-EYfI9v8xzeF0Th_SinmxlMjhihmwY3HIUb0VL3asixiT0W4lAQzryS8I5rN_RI9G643qS2n9EbY_uf6BGsuYYjGF54kPeRWVYjwJnxZ5LI_KBl6oGuTGR3d9-Qw3VggUjIZxY5A6Xv0IBn-Ah9dOMaNI_1UkITUtGI7AQ5CQFeGWwd4pCDDEjHvJChvBwg4ha3pWp411oB0B2upJOkxn_NAadWmt4Fk09_hV4KU6PRoJ7Vgo5K79kW5B-laGWEUlrbHauZcuxbiJF1i7il281f7QhpSERHqM7YWCWMhZEM-8p5Ejn4uB7Bu7Ckxw70IarwvAJhTcWi2x1QEUvdx7TRcYbKnfTvs48VbeFiOSiC5ViRd-ySrCN7P26JKzoosL7T0ZD2GmG3Mv_Yui5JTS1jVfWL_vVlYIDnhffWYW8jTv0wS3pGDTV0IYkz63az93o_XwI2uZKt_5DJ3yTcpkBzznnIGWmeqrW6XMAeB7Uhsusi1_ky-Fx9nZSLQSey5fDDNBlk375NArScVPnleBTqzBEI1GQ3Ma7SWKAocQNGxWOzZIkd9cTlwRrE6HnqoK3rJ5KK30kUnPfniGNMudfsiryEoX6E2ppRrX7NosCsx9_pf_AC2tDTgELtSa5_SYiW63fs2PCRCJNY_vMKbvkWQBpKNxma1gY-bifg-K5hkL-NTdTa7zasb0hAeYSh0wQe3FerqeQK09KJDU1SoEjYY-fFHr7gl1nufFxo3Zgs5bvQel0XcXqmwqXOkOAKMbJW41w28ErrE_ZhIec6Y5WiLKF3AGpXCy_-ItAAKDOeHsOZLWm6ot1W7ufXwyVA61RJMRsFuzCinrZe_b3FKiw6osMKgb9sxCnigeJrQudyz_vsOTawi_ub6Oe7Wg97WxiMC8EPLOIsD42zzc0S4QwxAjYqz0zJhktrXgnbgDtJWKdruSpqnGXT3EpbJWU3O1knn5LnhSri4WEguWLfpXpm0Agj5zouTF1I8gB9cZ5RJnjy86DSK65CdLhCxfGnH8Zq3VRpda4ZUyCWsAx-PCEcIQHAjRkiuqt1BuBvGFOGdKhONNDIVji1gN4_d8pQGBQsGnFpsZY3X8hkyI8tLCpkrc-Uc-eT1kn4yVpJeGwKRqiaBOLr23RGDKf-MSyTr-5O1xMrgwfdLYesbfiQc5zXlXaLy1N130VHRUEH8dS9atvAgtmFNkKN1ZE8r1STSpVliZ6COzSQJV4NNhuoIjzLCUYjuOAHbOWHuJrttIGMG5rhL5ADEh7HK1grtlFGxTldWb3O1VQ_q3JWVUKiWDOlwuz78AFl7dh6tgYtx-4oMH-lSIAlEGlFT74XoCZlMl0cWTJkQrChWtOdyJd4BIQ74FHpnXlE4fHxEuK9oxCTAjPGKOl5jBPS3J498luFV3g5jYGE50ELZzRHyQVHHw5--9b7zHnpZyyVRk2XC3dLibsloHo1rzxGlI9W21NvQZlIEwy0G1ss0F5AQW6M2_WraJA9csxuEkLe9zTzHLUM30d3KuR2kfwreVAiUccI5o7wnO7vBdkdH-W-A4cFivVfWniPC7V64jhZ1l3qtEf8iiCWALG29ZKY9w2TtIgnO2dxecG32J6YnfGfRVJZm3jLJrkpUElLyRHsgif7kvXeSnCli3em5Qogwo364J1MWYbiDHHzA",
+              "title": "Cetaphil Gentle Exfoliating SA Cleanser",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 3100,
+                "rating_max": 5
+              },
+              "price": 570,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/EwW-HnicDclJDoIwAADAFwGisVYSY0wVFAKoJW4Xw1pAKaWLoq_yO_5G5zrfTyklE5Zh5DTlLybzTJMJNXUiZCyrVE_bxhBly1hFybyb_c9aBNnUSfEKKE9eIHjX9rteJwGq-YFlqgPgRrAqqR-BAIRXAjdwz1uRjN1u2W0c6p3iNTqii1Qj1w15CCetNrD3MUYDvykeN1yTQvh9UDTnUd8zDd8jJ99tn0INuWeSH8S4P1Y"
+              ],
+              "product_ids": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "markdown": "## Ek baat batao, tumhari skin kaisi hai?\n\n**1\\. Skin type?**\n\nOily skin\n\nDry skin\n\nCombination skin\n\nSensitive skin\n\n---\n\n**2\\. Acne kis type ka hai?**\n\nRed pimples\n\nChhote-chhote bumps\n\nBlackheads / Whiteheads\n\nBade, painful pimples\n\nPimples + dark spots\n\n---\n\n**3\\. Budget?**\n\nUnder ₹200\n\n₹200–₹400\n\n₹400–₹700\n\nNo budget limit\n\n[Submit]\n\nTumhare answers ke according main ek best face wash recommend karunga. 😊",
+          "sources": null,
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@cq/pingback",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Small always-on HTTP service that receives DataForSEO pingbacks.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
+    "build": "cq-bundle src/main.ts",
+    "start": "node --env-file-if-exists=../../.env.local --enable-source-maps dist/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "@sentry/node": "catalog:",
+    "hono": "catalog:"
+  },
+  "devDependencies": {
+    "@cq/build-tools": "workspace:*",
+    "@cq/config": "workspace:*",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

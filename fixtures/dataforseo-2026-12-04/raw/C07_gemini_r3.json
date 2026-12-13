@@ -1,0 +1,127 @@
+{
+  "id": "12041753-3391-0626-0000-6ec252e07843",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0178 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-6ec252e07843"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "oily skin ke liye best sunscreen kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C07|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "oily skin ke liye best sunscreen kaunsa hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:24 +00:00",
+      "markdown": "Oily skin ke liye sabse achha sunscreen wahi hota hai jo **lightweight, oil-free (non-comedogenic)** ho aur chehre par chipchipahat ya white cast na chhode. India mein easily milne wale kuch best options neeche diye gaye hain:\n\n### 1. Gel-Based Sunscreens (Best for Extremely Oily Skin)\n\n* **Minimalist Sunscreen SPF 50 (Multi-Vitamin):** Yeh bahut hi lightweight hai, jaldi absorb ho jata hai aur koi white cast nahi deta. Ismein Vitamins A, B3, B5, E aur F bhi hain.\n* **Re'equil Ultra Matte Dry Touch Sunscreen Gel (SPF 50 PA++++):** Agar aapko bilkul matte finish chahiye aur pasina zyada aata hai, toh yeh sabse behtareen hai. Yeh water-resistant bhi hai.\n* **Neutrogena Ultra Sheer Dry-Touch Sunblock (SPF 50+):** Yeh ek classic option hai jo skin ko greasy nahi banata aur pores band nahi karta.\n\n### 2. Water-Based / Fluid Sunscreens (Light & Hydrating)\n\n* **Aqualogica Glow+ Dewy Sunscreen (SPF 50 PA++++):** Ismein Hyaluronic Acid aur Papaya extracts hain. Yeh bilkul paani jaisa halka hai aur skin ko bina chipchipa kiye glow deta hai.\n* **The Derma Co 1% Hyaluronic Sunscreen Aqua Gel (SPF 50 PA++++):** Yeh fragrance-free hai aur sensitive-oily skin ke liye bahut achha hai.\n\n---\n\n### Sunscreen Kharidate Waqt Kin Baaton Ka Dhyan Rakhein:\n\n* **Label Check Karein:** Bottle par **\"Oil-Free\"**, **\"Non-Comedogenic\"** (jo pores block na kare), aur **\"Matte Finish\"** ya **\"Aqua Gel\"** likha hona chahiye.\n* **SPF aur PA Rating:** Kam se kam **SPF 30 ya SPF 50** aur **PA+++ ya PA++++** wala sunscreen hi chunein.\n* **Ingredients:** Agar aapki skin par pimples (acne) jaldi hote hain, toh **Niacinamide** ya **Zinc Oxide** wale sunscreens zyada faydemand rehte hain.\n\n**Ek Choti Tip:** Sunscreen hamesha \"Two-Finger Rule\" (do ungliyon ki lambai ke barabar matra) ke hisab se lagayein aur agar aap bahar dhoop mein hain, toh har 2-3 ghante mein reapply karein.\n\nAcne-prone oily skin ke liye best sunscreen kaunsa hai? -> Acne-prone oily skin ke liye best sunscreen kaunsa hai?\n\nSunscreen lagane ka sahi tarika aur routine kya hai? -> Oily skin par sunscreen lagane ka sahi tarika aur morning skincare routine kya hai?",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Oily skin ke liye sabse achha sunscreen wahi hota hai jo **lightweight, oil-free (non-comedogenic)** ho aur chehre par chipchipahat ya white cast na chhode. India mein easily milne wale kuch best options neeche diye gaye hain:",
+          "original_text": "Oily skin ke liye sabse achha sunscreen wahi hota hai jo lightweight, oil-free (non-comedogenic) ho aur chehre par chipchipahat ya white cast na chhode. India mein easily milne wale kuch best options neeche diye gaye hain:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### 1. Gel-Based Sunscreens (Best for Extremely Oily Skin)",
+          "original_text": "1. Gel-Based Sunscreens (Best for Extremely Oily Skin)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Minimalist Sunscreen SPF 50 (Multi-Vitamin):** Yeh bahut hi lightweight hai, jaldi absorb ho jata hai aur koi white cast nahi deta. Ismein Vitamins A, B3, B5, E aur F bhi hain.\n* **Re'equil Ultra Matte Dry Touch Sunscreen Gel (SPF 50 PA++++):** Agar aapko bilkul matte finish chahiye aur pasina zyada aata hai, toh yeh sabse behtareen hai. Yeh water-resistant bhi hai.\n* **Neutrogena Ultra Sheer Dry-Touch Sunblock (SPF 50+):** Yeh ek classic option hai jo skin ko greasy nahi banata aur pores band nahi karta.",
+          "original_text": "Minimalist Sunscreen SPF 50 (Multi-Vitamin): Yeh bahut hi lightweight hai, jaldi absorb ho jata hai aur koi white cast nahi deta. Ismein Vitamins A, B3, B5, E aur F bhi hain.\nRe'equil Ultra Matte Dry Touch Sunscreen Gel (SPF 50 PA++++): Agar aapko bilkul matte finish chahiye aur pasina zyada aata hai, toh yeh sabse behtareen hai. Yeh water-resistant bhi hai.\nNeutrogena Ultra Sheer Dry-Touch Sunblock (SPF 50+): Yeh ek classic option hai jo skin ko greasy nahi banata aur pores band nahi karta.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### 2. Water-Based / Fluid Sunscreens (Light & Hydrating)",
+          "original_text": "2. Water-Based / Fluid Sunscreens (Light & Hydrating)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "* **Aqualogica Glow+ Dewy Sunscreen (SPF 50 PA++++):** Ismein Hyaluronic Acid aur Papaya extracts hain. Yeh bilkul paani jaisa halka hai aur skin ko bina chipchipa kiye glow deta hai.\n* **The Derma Co 1% Hyaluronic Sunscreen Aqua Gel (SPF 50 PA++++):** Yeh fragrance-free hai aur sensitive-oily skin ke liye bahut achha hai.",
+          "original_text": "Aqualogica Glow+ Dewy Sunscreen (SPF 50 PA++++): Ismein Hyaluronic Acid aur Papaya extracts hain. Yeh bilkul paani jaisa halka hai aur skin ko bina chipchipa kiye glow deta hai.\nThe Derma Co 1% Hyaluronic Sunscreen Aqua Gel (SPF 50 PA++++): Yeh fragrance-free hai aur sensitive-oily skin ke liye bahut achha hai.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "### Sunscreen Kharidate Waqt Kin Baaton Ka Dhyan Rakhein:",
+          "original_text": "Sunscreen Kharidate Waqt Kin Baaton Ka Dhyan Rakhein:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "* **Label Check Karein:** Bottle par **\"Oil-Free\"**, **\"Non-Comedogenic\"** (jo pores block na kare), aur **\"Matte Finish\"** ya **\"Aqua Gel\"** likha hona chahiye.\n* **SPF aur PA Rating:** Kam se kam **SPF 30 ya SPF 50** aur **PA+++ ya PA++++** wala sunscreen hi chunein.\n* **Ingredients:** Agar aapki skin par pimples (acne) jaldi hote hain, toh **Niacinamide** ya **Zinc Oxide** wale sunscreens zyada faydemand rehte hain.",
+          "original_text": "Label Check Karein: Bottle par \"Oil-Free\", \"Non-Comedogenic\" (jo pores block na kare), aur \"Matte Finish\" ya \"Aqua Gel\" likha hona chahiye.\nSPF aur PA Rating: Kam se kam SPF 30 ya SPF 50 aur PA+++ ya PA++++ wala sunscreen hi chunein.\nIngredients: Agar aapki skin par pimples (acne) jaldi hote hain, toh Niacinamide ya Zinc Oxide wale sunscreens zyada faydemand rehte hain.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "**Ek Choti Tip:** Sunscreen hamesha \"Two-Finger Rule\" (do ungliyon ki lambai ke barabar matra) ke hisab se lagayein aur agar aap bahar dhoop mein hain, toh har 2-3 ghante mein reapply karein.",
+          "original_text": "Ek Choti Tip: Sunscreen hamesha \"Two-Finger Rule\" (do ungliyon ki lambai ke barabar matra) ke hisab se lagayein aur agar aap bahar dhoop mein hain, toh har 2-3 ghante mein reapply karein.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 9,
+          "markdown": "Acne-prone oily skin ke liye best sunscreen kaunsa hai? -> Acne-prone oily skin ke liye best sunscreen kaunsa hai?",
+          "original_text": "Acne-prone oily skin ke liye best sunscreen kaunsa hai? -> Acne-prone oily skin ke liye best sunscreen kaunsa hai?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 10,
+          "markdown": "Sunscreen lagane ka sahi tarika aur routine kya hai? -> Oily skin par sunscreen lagane ka sahi tarika aur morning skincare routine kya hai?",
+          "original_text": "Sunscreen lagane ka sahi tarika aur routine kya hai? -> Oily skin par sunscreen lagane ka sahi tarika aur morning skincare routine kya hai?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/build
+  - tools/fixtures
+
+# One version of each shared dependency across the monorepo.
+# Packages refer to these with "catalog:" in their package.json.
+# pnpm refuses releases younger than its minimumReleaseAge (a supply-chain guard): pick a
+# version older than that rather than adding it to minimumReleaseAgeExclude.
+catalog:
+  '@eslint/js': 10.0.1
+  '@hono/node-server': 2.1.11
+  '@sentry/core': 11.27.0
+  '@sentry/nextjs': 11.27.0
+  '@sentry/node': 11.27.0
+  '@types/node': ^24.10.0
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
+  bullmq: 6.7.14
+  drizzle-kit: 0.31.11
+  drizzle-orm: 0.45.4
+  esbuild: 0.28.2
+  eslint: 10.17.0
+  eslint-config-next: 16.5.1
+  globals: 17.15.0
+  hono: 5.0.2
+  ioredis: 6.1.1
+  next: 16.5.1
+  postgres: 3.4.11
+  prettier: 3.10.2
+  react: 19.3.1
+  react-dom: 19.3.1
+  tsx: 4.23.15
+  turbo: 2.11.14
+  # TypeScript 7 is not yet supported by typescript-eslint or eslint-config-next (both need <6.1).
+  typescript: 6.0.3
+  typescript-eslint: 8.75.0
+  vitest: 5.1.2
+  zod: 4.6.7
+
+# Dependencies allowed to run install scripts. Add one only after checking what its script does.
+allowBuilds:
+  # Checks that its platform binary is installed.
+  esbuild: true
+  # Optional native speed-up for msgpackr (used by BullMQ); without it msgpackr uses plain
+  # JavaScript, so we skip its build script rather than compile native code.
+  msgpackr-extract: false

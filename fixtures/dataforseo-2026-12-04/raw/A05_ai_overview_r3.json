@@ -1,0 +1,798 @@
+{
+  "id": "12041753-3391-0066-0000-9959b5fead26",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0446 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-9959b5fead26"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "which social media marketing agency in noida is good for d2c brands",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A05|ai_overview|3",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "which social media marketing agency in noida is good for d2c brands",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=which%20social%20media%20marketing%20agency%20in%20noida%20is%20good%20for%20d2c%20brands&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:55:51 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Online appointments",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDiVGv5oYDLpP0eFYhPXYhONXd8ukw:1796406858203&q=online+appointments+which+social+media+marketing+agency+in+noida+is+good+for+d2c+brands&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXFeoug-YRZEkQnjEfYgaraUIydGUZHr9u_nxLHX6INIzGcsWf4OVrasGy4_s8p5upocDXdwb1IW33KQfZjfYCo5qonzOkBkkBqBVHJyIuoHLEJK4C_R3GthtH6Gs71HrLj0tPZwTkMV7U1Km82eGkUaOMqrnj0kOGrp46EZjU_hfy6SaWSkRbPGxf5otPISh-k4JAp4dPltphJJx8PKnooGpmBE9eW4y6ThDS506P-ZoTgyfFnkwInjnyn6aZ_NVvxyGlXb44mwQTRbBaooAgclxy2TfUfiamwlkZC92Y_ZshJM8YJf0a4g_welzUdUKZUey5gg&sa=X&ved=2ahUKEwjhwJ6FqbqYAxW3sFYBHXZnMPkQxKsJKAB6BAghEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Open now",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDiVGv5oYDLpP0eFYhPXYhONXd8ukw:1796406858203&q=which+social+media+marketing+agency+in+noida+is+good+for+d2c+brands+open+now&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflX_nmFOr-zgaaOf_7WyvZsTEOpq08KO-TshHIVnrdQfThmjZUW_mD6vY9Gtf1tQuXDeQd1h_Wa-mXAw6eAxRs9XOFtttHFN0MxX670oWjRbHrVVsl7CxO9czpXiE5nNsVU_8Pck97LCujVjTrTaNwN0KSDL3UfOtpERPISRHdJPySB3LzYEInLSz2R2g4VXANTzq6jj1g7ykBHnsxboyBh19lkhCfA29TmeseITXhmoSRGLHq5oK05ncJ5AZU4Aa7-Ci0Esg&sa=X&ved=2ahUKEwjhwJ6FqbqYAxW3sFYBHXZnMPkQxKsJKAF6BAgiEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Top rated",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDiVGv5oYDLpP0eFYhPXYhONXd8ukw:1796406858203&q=top+rated+which+social+media+marketing+agency+in+noida+is+good+for+d2c+brands&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflX2WT-BXjLwEmLqitkUPbv4TQH6cSTDsiOGFHa9iyKkn2E3fnASzRuhz-uVZYMYY9HvJWQCpNxdL-G3z-Kgk8O9MzxBXLcJxOZIrZvPgozEv4X3g-wd7hm4gcTYmFmL9p3zpjMp4YEbpVMf860vGzVcAfVNvBaewIFKUeLJTC1VudpALKSFar17pZaTJPyoZ16D9Zl0UjiS9GbRRykHcbmeonA_oNoQ-Mltc2IT66A2TJclgnXQH-ZJqRKtHP7hJ5nnMaazg&sa=X&ved=2ahUKEwjhwJ6FqbqYAxW3sFYBHXZnMPkQxKsJKAJ6BAgkEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask",
+        "local_pack"
+      ],
+      "se_results_count": 74,
+      "pages_count": 1,
+      "items_count": 14,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "` [Highlight start] There isn’t a single \"best\" social media agency in Noida for D2C brands [Highlight end] ` —the right fit depends on whether you need **performance ads (Meta/paid social)**, **influencer/creator content** , or **full-funnel brand building**.[[1]](https://creativethinksmedia.com/digital-marketing-agency-in-noida/)[[2]](https://founderpal.ai/best-marketing-agencies/noida)A few Noida and Delhi NCR options that frequently come up for social media and digital marketing include:\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLfYuWNNQz8NZ8gRpulXfLqoAmbaFRFdznnJYw6qqium-b2hKsGoEash8KZ3tYFUKelw3R640D6GAM2fMt8d5ZChRcp_ml4pDmTIuWVM2q15y8wrui2kAAq8nOeySPlT_6RFFKRqsQ=s192-w192-h144-n-k-no)\nWebenza 4.3 (96)  \nInternet marketing service  \nClosed Bengaluru, Karnataka  \nCall[Directions](https://www.google.com/maps/dir//3rd+floor,+Oxford+House,+401+-+402,+15,+Rustam+Bagh+Main+Rd,+Kodihalli,+Bengaluru,+Karnataka+560017/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3bae0dfe79590f9f:0x649a1dc5b6a1aa8e?entry=s&ved=1t:269504&ictx=111) [Website](https://www.webenza.com/) Based in Noida, covering social media marketing, SEO, and web development for startups and growing businesses looking for bundled services.[[1]](https://founderpal.ai/best-marketing-agencies/noida)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLewHgy2nx0TCJUxusJ59EPp542_PPN946az3pcWKcqnCuxUlnCAPeH07td3Kez4Q-6Uqy-yPFuXZVnsK0gBtMm5KnUdMbUwb3nASTZ_kf2oje_hGxbCqKCnLGVcJhnmiHYVaJs5wA=s192-w192-h144-n-k-no)\nSocial Beat 3.7 (100)  \nInternet marketing service  \nClosed Chennai, Tamil Nadu  \nCall[Directions](https://www.google.com/maps/dir//3rd+floor,+403,+Pantheon+Rd,+Sulaiman+Zackria+Avenue,+Egmore,+Chennai,+Tamil+Nadu+600008/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3a526612ebd4d9eb:0xabb8e370b0afdfed?entry=s&ved=1t:269504&ictx=111) [Website](https://www.socialbeat.in/?utm_source=GMB-Link) Operates across India including Delhi NCR, focusing heavily on social media, influencer campaigns, and performance marketing for consumer brands.[[1]](https://founderpal.ai/best-marketing-agencies/noida)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcwZ1FLTOd5p1nvqgwG3wuSH3jeezr7zhasDXRr7jCF10buI00Uqb57uoSUqR0gXe-Rj69tjBqgrGx94PxD9WhIAjvse_651k6V_tIs8Y2TT0HNGVMcbY7AJJGD4l7-ELjEkGKt=s192-w192-h144-n-k-no)\nBrandBurp Digital 4.3 (18)  \nInternet marketing service  \nOpen 2nd Floor, C- 19  \nCall[Directions](https://www.google.com/maps/dir//2nd+Floor,+C-+19,+C+Block,+Sector+63,+Noida,+Uttar+Pradesh+201309/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce52e544d0463:0xc7dc7e9c6c042c45?entry=s&ved=1t:269504&ictx=111) [Website](https://www.brandburp.com/) A Noida-based agency handling digital marketing, PPC, SEO, and web design.[[1]](https://www.topseobrands.com/in/noida/digital-marketing-firms)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdfAUxwyitseRvu7mFvlfErKZ82gzXfnxqlxL9OBMCWPU1VHzsYrYFzpDxrpkq4_j_tZQe0L7i7a44Ce_S8H04douMp9B-q2K6pOD0xMzHYQjB8t4Zr6oP840q4lcvRK2SnBXCT=s192-w192-h144-n-k-no)\nWhite Bunnie 4.7 (52)  \nMarketing agency  \nClosed Office No.-203, BSI Business Park, H-160  \nCall[Directions](https://www.google.com/maps/dir//Office+No.-203,+BSI+Business+Park,+H-160,+H+Block,+Sector+63,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce5229b065c81:0xf39234a7e6a0c2cd?entry=s&ved=1t:269504&ictx=111) [Website](https://whitebunnie.com/) A Noida digital agency offering social media marketing, content/copywriting, PPC, branding, and email marketing.[[1]](https://swiftpropel.com/digital-marketing-companies-in-noida/)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdlJ07OFx6io_v552VOS9KW91MVty5QDx9N30kSzaQhxnsfxxRzTI_K3BSgvZVRbUa4viVL2P-haukXWRPzLmLwlI62rT4m5YyfxNljcHqW2KUX8AzPjIozrxPLrfnLaSN61M78u11gt4hU=s192-w192-h144-n-k-no)\nCreative Thinks Media 4.4 (45)  \nAdvertising agency  \nClosed 7th Floor, Tower A2, corporate park, PLOT NO. 7A/1  \nCall[Directions](https://www.google.com/maps/dir//7th+Floor,+Tower+A2,+corporate+park,+PLOT+NO.+7A%2F1,+Sector+142,+Noida,+Uttar+Pradesh+201305/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce45f27594419:0x77b8ce8d435dfbd1?entry=s&ved=1t:269504&ictx=111) [Website](http://www.creativethinksmedia.com/) A long-running full-service agency in Noida with a large client portfolio and case studies across brands.[[1]](https://creativethinksmedia.com/digital-marketing-agency-in-noida/)\n\n### What to check before hiring for a D2C brand\n\n- **D2C unit economics:** Ask how they optimize for **ROAS, CAC, and repeat purchases/retention** , not just likes or reach.\n- **Creative testing speed:** D2C social ads fatigue fast—check if they produce fresh short-form video/UGC concepts weekly.\n- **Channel ownership:** Confirm whether they handle Meta/Instagram ads, creator seeding/influencer tie-ups, and community management in-house.\n- **Relevant case studies:** Look for proof with D2C brands at a similar ticket size and category (fashion, beauty, F&B, home, etc.).[[1]](https://peakpilots.in/d2c-marketing-agency)[[2]](https://creativethinksmedia.com/digital-marketing-agency-in-noida/)\n\nIf you share your **D2C category**, **monthly marketing budget** , and **main goal** (like **paid social sales**, **influencer growth** , or **organic brand building** ), I can help narrow down what to look for and ask on discovery calls.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "[Highlight start] There isn’t a single \"best\" social media agency in Noida for D2C brands [Highlight end] —the right fit depends on whether you need performance ads (Meta/paid social), influencer/creator content, or full-funnel brand building.",
+              "markdown": "` [Highlight start] There isn’t a single \"best\" social media agency in Noida for D2C brands [Highlight end] ` —the right fit depends on whether you need **performance ads (Meta/paid social)**, **influencer/creator content** , or **full-funnel brand building**.[[1]](https://creativethinksmedia.com/digital-marketing-agency-in-noida/)[[2]](https://founderpal.ai/best-marketing-agencies/noida)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Creative Thinks Media",
+                  "domain": "creativethinksmedia.com",
+                  "url": "https://creativethinksmedia.com/digital-marketing-agency-in-noida/",
+                  "title": "Best Digital Marketing Agency in Noida: 2026 Buyer's Guide",
+                  "text": "Which is the best digital marketing agency in Noida in 2026? The right agency depends entirely on your industry and budget, whethe..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "FounderPal",
+                  "domain": "founderpal.ai",
+                  "url": "https://founderpal.ai/best-marketing-agencies/noida",
+                  "title": "10 Best Marketing Agencies in Noida [2026 Updated]",
+                  "text": "# Get the #1 spot 7. Webenza Focus: Digital marketing and web development. URL: https://www.webenza.com Overview: Webenza is a Noi..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "A few Noida and Delhi NCR options that frequently come up for social media and digital marketing include:",
+              "markdown": "A few Noida and Delhi NCR options that frequently come up for social media and digital marketing include:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Webenza 4.3 (96) Internet marketing service Closed Bengaluru, Karnataka Call Directions Website Based in Noida, covering social media marketing, SEO, and web development for startups and growing businesses looking for bundled services. Social Beat 3.7 (100) Internet marketing service Closed Chennai, Tamil Nadu Call Directions Website Operates across India including Delhi NCR, focusing heavily on social media, influencer campaigns, and performance marketing for consumer brands. BrandBurp Digital 4.3 (18) Internet marketing service Open 2nd Floor, C- 19 Call Directions Website A Noida-based agency handling digital marketing, PPC, SEO, and web design. White Bunnie 4.7 (52) Marketing agency Closed Office No.-203, BSI Business Park, H-160 Call Directions Website A Noida digital agency offering social media marketing, content/copywriting, PPC, branding, and email marketing. Creative Thinks Media 4.4 (45) Advertising agency Closed 7th Floor, Tower A2, corporate park, PLOT NO. 7A/1 Call Directions Website A long-running full-service agency in Noida with a large client portfolio and case studies across brands.",
+              "markdown": "---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLfYuWNNQz8NZ8gRpulXfLqoAmbaFRFdznnJYw6qqium-b2hKsGoEash8KZ3tYFUKelw3R640D6GAM2fMt8d5ZChRcp_ml4pDmTIuWVM2q15y8wrui2kAAq8nOeySPlT_6RFFKRqsQ=s192-w192-h144-n-k-no)\nWebenza 4.3 (96)  \nInternet marketing service  \nClosed Bengaluru, Karnataka  \nCall[Directions](https://www.google.com/maps/dir//3rd+floor,+Oxford+House,+401+-+402,+15,+Rustam+Bagh+Main+Rd,+Kodihalli,+Bengaluru,+Karnataka+560017/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3bae0dfe79590f9f:0x649a1dc5b6a1aa8e?entry=s&ved=1t:269504&ictx=111) [Website](https://www.webenza.com/) Based in Noida, covering social media marketing, SEO, and web development for startups and growing businesses looking for bundled services.[[1]](https://founderpal.ai/best-marketing-agencies/noida)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLewHgy2nx0TCJUxusJ59EPp542_PPN946az3pcWKcqnCuxUlnCAPeH07td3Kez4Q-6Uqy-yPFuXZVnsK0gBtMm5KnUdMbUwb3nASTZ_kf2oje_hGxbCqKCnLGVcJhnmiHYVaJs5wA=s192-w192-h144-n-k-no)\nSocial Beat 3.7 (100)  \nInternet marketing service  \nClosed Chennai, Tamil Nadu  \nCall[Directions](https://www.google.com/maps/dir//3rd+floor,+403,+Pantheon+Rd,+Sulaiman+Zackria+Avenue,+Egmore,+Chennai,+Tamil+Nadu+600008/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3a526612ebd4d9eb:0xabb8e370b0afdfed?entry=s&ved=1t:269504&ictx=111) [Website](https://www.socialbeat.in/?utm_source=GMB-Link) Operates across India including Delhi NCR, focusing heavily on social media, influencer campaigns, and performance marketing for consumer brands.[[1]](https://founderpal.ai/best-marketing-agencies/noida)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLcwZ1FLTOd5p1nvqgwG3wuSH3jeezr7zhasDXRr7jCF10buI00Uqb57uoSUqR0gXe-Rj69tjBqgrGx94PxD9WhIAjvse_651k6V_tIs8Y2TT0HNGVMcbY7AJJGD4l7-ELjEkGKt=s192-w192-h144-n-k-no)\nBrandBurp Digital 4.3 (18)  \nInternet marketing service  \nOpen 2nd Floor, C- 19  \nCall[Directions](https://www.google.com/maps/dir//2nd+Floor,+C-+19,+C+Block,+Sector+63,+Noida,+Uttar+Pradesh+201309/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce52e544d0463:0xc7dc7e9c6c042c45?entry=s&ved=1t:269504&ictx=111) [Website](https://www.brandburp.com/) A Noida-based agency handling digital marketing, PPC, SEO, and web design.[[1]](https://www.topseobrands.com/in/noida/digital-marketing-firms)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdfAUxwyitseRvu7mFvlfErKZ82gzXfnxqlxL9OBMCWPU1VHzsYrYFzpDxrpkq4_j_tZQe0L7i7a44Ce_S8H04douMp9B-q2K6pOD0xMzHYQjB8t4Zr6oP840q4lcvRK2SnBXCT=s192-w192-h144-n-k-no)\nWhite Bunnie 4.7 (52)  \nMarketing agency  \nClosed Office No.-203, BSI Business Park, H-160  \nCall[Directions](https://www.google.com/maps/dir//Office+No.-203,+BSI+Business+Park,+H-160,+H+Block,+Sector+63,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce5229b065c81:0xf39234a7e6a0c2cd?entry=s&ved=1t:269504&ictx=111) [Website](https://whitebunnie.com/) A Noida digital agency offering social media marketing, content/copywriting, PPC, branding, and email marketing.[[1]](https://swiftpropel.com/digital-marketing-companies-in-noida/)\n\n---\n\n![](https://lh3.googleusercontent.com/grass-cs/AABkmLdlJ07OFx6io_v552VOS9KW91MVty5QDx9N30kSzaQhxnsfxxRzTI_K3BSgvZVRbUa4viVL2P-haukXWRPzLmLwlI62rT4m5YyfxNljcHqW2KUX8AzPjIozrxPLrfnLaSN61M78u11gt4hU=s192-w192-h144-n-k-no)\nCreative Thinks Media 4.4 (45)  \nAdvertising agency  \nClosed 7th Floor, Tower A2, corporate park, PLOT NO. 7A/1  \nCall[Directions](https://www.google.com/maps/dir//7th+Floor,+Tower+A2,+corporate+park,+PLOT+NO.+7A%2F1,+Sector+142,+Noida,+Uttar+Pradesh+201305/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce45f27594419:0x77b8ce8d435dfbd1?entry=s&ved=1t:269504&ictx=111) [Website](http://www.creativethinksmedia.com/) A long-running full-service agency in Noida with a large client portfolio and case studies across brands.[[1]](https://creativethinksmedia.com/digital-marketing-agency-in-noida/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "FounderPal",
+                  "domain": "founderpal.ai",
+                  "url": "https://founderpal.ai/best-marketing-agencies/noida",
+                  "title": "10 Best Marketing Agencies in Noida [2026 Updated]",
+                  "text": "# Get the #1 spot 7. Webenza Focus: Digital marketing and web development. URL: https://www.webenza.com Overview: Webenza is a Noida-based digital agency offering ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Top SEO Brands",
+                  "domain": "www.topseobrands.com",
+                  "url": "https://www.topseobrands.com/in/noida/digital-marketing-firms",
+                  "title": "Top Digital Marketing Firms in Noida,India | Top SEO Brands",
+                  "text": "BrandBurp Digital Noida - India. 4; 192 Review(s). BrandBurp is a Marketing & Advertising hub leveraging 2000+ Brands to tacticall..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SwiftPropel",
+                  "domain": "swiftpropel.com",
+                  "url": "https://swiftpropel.com/digital-marketing-companies-in-noida/",
+                  "title": "Expert Guidance: Digital Marketing Companies In Noida",
+                  "text": "# List of Best Digital Marketing Agencies in Noida 4. White Bunnie In the tradition of measurable impact, White Bunnie is a digita..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Creative Thinks Media",
+                  "domain": "creativethinksmedia.com",
+                  "url": "https://creativethinksmedia.com/digital-marketing-agency-in-noida/",
+                  "title": "Best Digital Marketing Agency in Noida: 2026 Buyer's Guide",
+                  "text": "Which is the best digital marketing agency in Noida in 2026? The right agency depends entirely on your industry and budget, whether you need full-funnel support or..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "What to check before hiring for a D2C brand",
+              "text": "D2C unit economics: Ask how they optimize for ROAS, CAC, and repeat purchases/retention, not just likes or reach. Creative testing speed: D2C social ads fatigue fast—check if they produce fresh short-form video/UGC concepts weekly. Channel ownership: Confirm whether they handle Meta/Instagram ads, creator seeding/influencer tie-ups, and community management in-house. Relevant case studies: Look for proof with D2C brands at a similar ticket size and category (fashion, beauty, F&B, home, etc.).",
+              "markdown": "- **D2C unit economics:** Ask how they optimize for **ROAS, CAC, and repeat purchases/retention** , not just likes or reach.\n- **Creative testing speed:** D2C social ads fatigue fast—check if they produce fresh short-form video/UGC concepts weekly.\n- **Channel ownership:** Confirm whether they handle Meta/Instagram ads, creator seeding/influencer tie-ups, and community management in-house.\n- **Relevant case studies:** Look for proof with D2C brands at a similar ticket size and category (fashion, beauty, F&B, home, etc.).[[1]](https://peakpilots.in/d2c-marketing-agency)[[2]](https://creativethinksmedia.com/digital-marketing-agency-in-noida/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "peakpilots.in",
+                  "domain": "peakpilots.in",
+                  "url": "https://peakpilots.in/d2c-marketing-agency",
+                  "title": "D2C Marketing Agency in India | Profit-First Growth | PeakPilots",
+                  "text": "What Is a D2C Marketing Agency? A direct-to-consumer marketing agency helps brands sell products online without retail middlemen. ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Creative Thinks Media",
+                  "domain": "creativethinksmedia.com",
+                  "url": "https://creativethinksmedia.com/digital-marketing-agency-in-noida/",
+                  "title": "Best Digital Marketing Agency in Noida: 2026 Buyer's Guide",
+                  "text": "Which is the best digital marketing agency in Noida in 2026? The right agency depends entirely on your industry and budget, whether you need full-funnel support or..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you share your D2C category, monthly marketing budget, and main goal (like paid social sales, influencer growth, or organic brand building ), I can help narrow down what to look for and ask on discovery calls.",
+              "markdown": "If you share your **D2C category**, **monthly marketing budget** , and **main goal** (like **paid social sales**, **influencer growth** , or **organic brand building** ), I can help narrow down what to look for and ask on discovery calls.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Creative Thinks Media",
+              "domain": "creativethinksmedia.com",
+              "url": "https://creativethinksmedia.com/digital-marketing-agency-in-noida/",
+              "title": "Best Digital Marketing Agency in Noida: 2026 Buyer's Guide",
+              "text": "Which is the best digital marketing agency in Noida in 2026? The right agency depends entirely on your industry and budget, whether you need full-funnel support or..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "FounderPal",
+              "domain": "founderpal.ai",
+              "url": "https://founderpal.ai/best-marketing-agencies/noida",
+              "title": "10 Best Marketing Agencies in Noida [2026 Updated]",
+              "text": "# Get the #1 spot 7. Webenza Focus: Digital marketing and web development. URL: https://www.webenza.com Overview: Webenza is a Noida-based digital agency offering ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "peakpilots.in",
+              "domain": "peakpilots.in",
+              "url": "https://peakpilots.in/d2c-marketing-agency",
+              "title": "D2C Marketing Agency in India | Profit-First Growth | PeakPilots",
+              "text": "What Is a D2C Marketing Agency? A direct-to-consumer marketing agency helps brands sell products online without retail middlemen. As a D2C marketing agency, PeakPi..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Top SEO Brands",
+              "domain": "www.topseobrands.com",
+              "url": "https://www.topseobrands.com/in/noida/digital-marketing-firms",
+              "title": "Top Digital Marketing Firms in Noida,India | Top SEO Brands",
+              "text": "BrandBurp Digital Noida - India. 4; 192 Review(s). BrandBurp is a Marketing & Advertising hub leveraging 2000+ Brands to tacticall..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "SwiftPropel",
+              "domain": "swiftpropel.com",
+              "url": "https://swiftpropel.com/digital-marketing-companies-in-noida/",
+              "title": "Expert Guidance: Digital Marketing Companies In Noida",
+              "text": "# List of Best Digital Marketing Agencies in Noida 4. White Bunnie In the tradition of measurable impact, White Bunnie is a digita..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.topseobrands.com",
+          "title": "Top Digital Marketing Firms in Noida,India",
+          "url": "https://www.topseobrands.com/in/noida/digital-marketing-firms",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.topseobrands.com › noida › digital-marketin...",
+          "website_name": "Top SEO Brands",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "14 Nov 2026 — BrandBurp is a Marketing & Advertising hub leveraging 2000+ Brands to tactically market their business and boosting their revenue year... Read more",
+          "pre_snippet": "11/14/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "BrandBurp"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.topseobrands.com/in/noida/digital-marketing-firms#:~:text=BrandBurp%20is%20a%20Marketing%20%26,and%20boosting%20their%20revenue%20year...",
+              "domain": "www.topseobrands.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-14 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "founderpal.ai",
+          "title": "10 Best Marketing Agencies in Noida [2026 Updated]",
+          "url": "https://founderpal.ai/best-marketing-agencies/noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://founderpal.ai › best-marketing-agencies › noida",
+          "website_name": "FounderPal",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Overview: Mindshift Interactive is a Noida-area agency offering web development, SEO, and social media marketing. It serves small to mid-sized clients ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Mindshift Interactive"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://founderpal.ai/best-marketing-agencies/noida#:~:text=Overview%3A%20Mindshift%20Interactive%20is%20a,site%20build%20and%20ongoing%20promotion.",
+              "domain": "founderpal.ai"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "What is a D2C marketing agency?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the 70/20/10 rule for social media?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Who are the big 6 digital marketing agencies?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Who are the top 10 marketers in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "Digital Magma - Digital Marketing Company & AI SEO Agency",
+          "description": "5+ years in business \nOpen 24 hours \n\"... hired Digital Magma for social media marketing and SEO services .\" \n",
+          "domain": "digitalmagma.com",
+          "phone": "079823 19697",
+          "booking_url": null,
+          "url": "https://digitalmagma.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 102,
+            "rating_max": 5
+          },
+          "cid": "15651568334211024724",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "Adsdad Digital",
+          "description": "5+ years in business · C, 119 \nOpen 24 hours \nProvides: Social media marketing \n",
+          "domain": "adsdad.com",
+          "phone": "087895 22578",
+          "booking_url": null,
+          "url": "https://adsdad.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 136,
+            "rating_max": 5
+          },
+          "cid": "7062813157933343778",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Digital Asia : Digital Marketing Company in Noida",
+          "description": "10+ years in business · B-55 \nOpen 24 hours \n\"I had a great experience with Digital Asia for Social Media Marketing !\" \n",
+          "domain": "digitalasiaa.com",
+          "phone": "099115 67766",
+          "booking_url": null,
+          "url": "https://digitalasiaa.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 110,
+            "rating_max": 5
+          },
+          "cid": "16558816191676144229",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "swiftpropel.com",
+          "title": "Expert Guidance: Digital Marketing Companies In Noida",
+          "url": "https://swiftpropel.com/digital-marketing-companies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://swiftpropel.com › digital-marketing-companies-in...",
+          "website_name": "SwiftPropel",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "5 Nov 2025 — Adsdad Digital, is one of the best and fastest-growing digital marketing companies in Noida. Social Media Marketing on various social media ...",
+          "pre_snippet": "11/05/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Adsdad Digital"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-11-05 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "seosandwitch.com",
+          "title": "Top Social Media Marketing Agency in Noida",
+          "url": "https://seosandwitch.com/social-media-marketing-agency-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://seosandwitch.com › Social Media Agencies",
+          "website_name": "SEO Sandwitch",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Digital Retina is a leading social media marketing agency in Noida, delivering customized services aimed at increasing the online presence of brands and ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 1,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Digital Retina is a leading social media marketing agency in Noida"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://seosandwitch.com/social-media-marketing-agency-in-noida/#:~:text=Digital%20Retina%20is%20a%20leading,engagement%20between%20customers%20and%20businesses.",
+              "domain": "seosandwitch.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.justdial.com",
+          "title": "Top Digital Marketing Services in Noida",
+          "url": "https://www.justdial.com/Noida/Digital-Marketing-Services/nct-10948367",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.justdial.com › ... › 19330+ Listings",
+          "website_name": "Justdial",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Meta Reach Marketing Pvt. Ltd. Ecom Advisors India · Excel Range Media Group · Praharx Technologies · Clevora Global Outsourcing Services LLP · NMT Technologies ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Meta Reach Marketing Pvt. Ltd"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.justdial.com/Noida/Digital-Marketing-Services/nct-10948367#:~:text=Meta%20Reach%20Marketing%20Pvt.%20Ltd.,NMT%20Technologies%20Pvt%20Ltd",
+              "domain": "www.justdial.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.quora.com",
+          "title": "Which is the best digital marketing company in Noida that ...",
+          "url": "https://www.quora.com/Which-is-the-best-digital-marketing-company-in-Noida-that-can-provide-the-best-SMO-services",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.quora.com › Which-is-the-best-digital-mar...",
+          "website_name": "Quora",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "25 Apr 2023 — Some of the top digital marketing companies we found in Noida are: * Brandhype * Digipanda * Digitalabs * SorcX Technologies * Blue Digital ... Read more",
+          "pre_snippet": "04/25/2023 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Brandhype"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.quora.com/Which-is-the-best-digital-marketing-company-in-Noida-that-can-provide-the-best-SMO-services#:~:text=Some%20of%20the%20top%20digital,best%20digital%20marketing%2C%20social%20me%E2%80%A6",
+              "domain": "www.quora.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-04-25 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "creativethinksmedia.com",
+          "title": "Best Digital Marketing Agency in Noida: 2026 Buyer's Guide",
+          "url": "https://creativethinksmedia.com/digital-marketing-agency-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://creativethinksmedia.com › digital-marketing-age...",
+          "website_name": "Creative Thinks Media",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Creative Thinks Media, a credentialed, full-service agency with a documented history, has operated out of Noida since 2008, worked with over 2,000 clients ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Creative Thinks Media"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "agencynetwork.org",
+          "title": "Top Rated Digital Marketing Agencies for Social Impact ...",
+          "url": "https://agencynetwork.org/top-rated-digital-marketing-agencies-for-social-impact-organizations-in-noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://agencynetwork.org › top-rated-digital-marketing-...",
+          "website_name": "agencynetwork.org",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Find the best Digital Marketing agencies for Social Impact Organizations in Noida. 6 Agencies found in Noida. Bliss Marcom is a Noida-based best digital  ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Bliss Marcom"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "www.yellowpages.net",
+          "title": "digital marketing agency in Noida National Capital Region ...",
+          "url": "https://www.yellowpages.net/places/IN-Noida-National-Capital-Region-New-Delhi/digital-marketing-agency",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.yellowpages.net › places › digital-marketing...",
+          "website_name": "Yellow Pages Network",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Tecsydney - India's Best Digital Marketing Agency in Noida, Our aim to provide 100% satisfied digital marketing services ( SEO,SEM, SMM, SMO, Email Marketing ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Tecsydney - India's Best Digital Marketing Agency in Noida"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.yellowpages.net/places/IN-Noida-National-Capital-Region-New-Delhi/digital-marketing-agency#:~:text=Tecsydney%20-%20India's%20Best%20Digital,SMM%2C%20SMO%2C%20Email%20Marketing%20etc.",
+              "domain": "www.yellowpages.net"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

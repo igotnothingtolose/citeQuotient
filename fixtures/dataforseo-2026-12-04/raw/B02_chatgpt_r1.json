@@ -1,0 +1,738 @@
+{
+  "id": "12041753-3391-0626-0000-97e5ca7b23fb",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0224 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-97e5ca7b23fb"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "best crm for real estate agents in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B02|chatgpt|1",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for real estate agents in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=best%20crm%20for%20real%20estate%20agents%20in%20india&hints=search",
+      "datetime": "2026-12-04 17:54:21 +00:00",
+      "markdown": "# Best CRM software for real estate agents in India (2026)\n\nAfter comparing the available options, my recommendation is to shortlist **Realatic, Sell.Do, TeleCRM, Zoho CRM and Privyr**\\.\n\nThe best choice depends on whether you're an independent property broker, a real estate agency, a channel partner or a property developer.\n\n## Top 7 real estate CRMs in India\n\n![](https://images.openai.com/static-rsc-4/S4DGFlfNUErhNS5Gks78B11LyrvqC5ZUTzKgT7jS86k_Exzxm9ak6wAMpDuJyv11fxijZX5PAfXeJfUxdetyiZOBAeHPL4ER026zO641eoknHFLNhu5pNbfc9Hggva9EvyQVMuU6emTPivJiTCgxSlmccdDpARwfrRJtK5K77mQmcsFYu5D5falQMk6J1cLK?purpose=fullsize)\n\n**1\\. Realatic**\n\n(Best overall for small agencies)\n\nFree plan; Pro from ₹399/user/month\n\n- Real estate-specific CRM\n- Lead management and WhatsApp\n- Site visit tracking\n- Property inventory management\n- Lead scoring and automation\n\nWebsite: [Realatic](https://realatic.com/)\n\n---\n\n![Real Estate Sales CRM Software | Sell.Do](https://images.openai.com/static-rsc-4/Hxt61bs9YxGADpBhHgEAiscJYJsSCfIKMoFXjQUDZYVo2xdkWIcrp87oItqkthZPw3C5u4crIPnMbZgRtfSAWJOpTYfkooD2ioLYlcPtw0ZBlemU_Xxg4mAMZiWwbpLjttj7-mb6p4x04-tnzxVRzgb_JUo3Z6vsutr3IYHTYs4-QgfjGwYlM_8FQSFZKpZC?purpose=fullsize)\n\n**2\\. Sell.Do**\n\n(Best for large real estate businesses)\n\nCustom pricing\n\n- Automated lead distribution\n- Property marketing automation\n- Site visit management\n- Channel partner management\n- Post-sales management\n\nWebsite: [Sell.Do](https://sell.do/)\n\n---\n\n![](https://images.openai.com/static-rsc-4/pHTJX__LsZft1IZv1YxGjGqacHh5zKEHYogKziy6nL2pU5nsBgHssjggEzJg_0xHQdGBUBvEliFR1ZwB-8P8tRcZ4yoU-RBeO77QuCuVD2X3FpalPo3X6y6aFUOW2nxMDKzjs4QH9S0R4Cc4cid13gyUELbm_TD9W4qYwtAKXDdzlGcF4gScaRCaQzrwtqgA?purpose=fullsize)\n\n**3\\. TeleCRM**\n\n(Best for calling-focused agents)\n\nAround ₹799/user/month\n\n- Auto dialer\n- Call recording\n- Lead management\n- Follow-up reminders\n- Sales team monitoring\n\nWebsite: [TeleCRM](https://telecrm.in/)\n\n---\n\n![Zoho CRM Plus Reviews 2026: Details, Pricing, & Features | G2](https://images.openai.com/static-rsc-4/Pnl9iQnwh7Njvqex4vEZcCBAuyk0GVOWXxw1EojDkZh2GMzlICxdMqJA0z-wZGy_qawLm4OzvQaEE7xqxtPeULrDBIQQEc7QiO_xLHw-idyqtcd_e4VMzbs_8l2KNK9Kxx3vLsFNhd39kbUtjA1q-cB-UfXK-kLduXv8FPFvwqQVZ2ISruQjWgd8F8m2Mchx?purpose=fullsize)\n\n**4\\. Zoho CRM**\n\n(Best for customisation)\n\nFree for up to 3 users; paid from around ₹800/user/month\n\n- Custom property databases\n- Sales pipeline\n- Workflow automation\n- Reports and analytics\n- Integrations with other business tools\n\nWebsite: [Zoho CRM](https://www.zoho.com/crm/)\n\n---\n\n![Privyr - Mobile First CRM](https://images.openai.com/static-rsc-4/oY33Dh_AT7TF0PvXeH2pTGolnTmwRnBfRO5xkL3sCvPFOzGRoi0Vgy8K8aa_F5oVzgwyA5BbGAH-AaqJqk8xCoV9OKR3UM76RQZNv0fRcUvrR3QzE6bI6CZzaPYaM25f0LjxBlzsdboPWE5PFsG_KE8_MhZ2bCD4AKooxIX0Olo22WQIlHpOFmT6NkiQLpVY?purpose=fullsize)\n\n**5\\. Privyr**\n\n(Best for individual brokers)\n\nFree plan available\n\n- Mobile-first lead management\n- Instant lead notifications\n- WhatsApp follow-ups\n- Simple contact management\n- Easy to use for independent agents\n\nWebsite: [Privyr](https://www.privyr.com/)\n\n---\n\n![Marketing Qualified Lead vs Sales Qualified Lead: Everything You Need to Know | Alore](https://images.openai.com/static-rsc-4/2mba3i01FpP9FKMvSQ-uTpyFu8lVmKXfzgYz0AdhpapZq8i9J-cTIA4g9VsEJH5BUWG_40qCxkrQ0OOJrI8uxn8Ku5E4nPVV5MbYHt5lv5RShJr83azbgEzJklmW4hQU0mctDV5_PkdR5s1IPT7AblZGJGYnt6gNw8SjODg4YV3D00OvgBCU7IAMX1SiNCRQ?purpose=fullsize)\n\n**6\\. LeadSquared**\n\n(Best for high-volume sales teams)\n\nCustom pricing\n\n- Lead allocation\n- Automated follow-ups\n- Sales tracking\n- Telecalling integration\n- Field sales management\n\nWebsite: [LeadSquared](https://www.leadsquared.com/)\n\n---\n\n![19 Best CRM Software for 2026 | Research.com](https://images.openai.com/static-rsc-4/ePAf8CKtS8cjFkOpc-TbwAIBvNBMK1IhmnmgaCdPua9nCmtF0bx85vvkNcp_rAyyEvn0mg4eicNJtwsTwN5e10My9ovZrIRVOq-ZoviqTgyUnhgUb1UPHfmog2OFqFhaJMqZbo4k1LxZwlHRHUS9ABPBwQ0jHizgnbCubeeAlZE3h5pEaAjVwt--L6Z7G_og?purpose=fullsize)\n\n**7\\. Kylas CRM**\n\n(Best for growing broker teams)\n\nFree plan; paid pricing varies\n\n- Team lead management\n- Sales pipeline\n- Automation\n- Reporting\n- Unlimited-user pricing option\n\nWebsite: [Kylas](https://kylas.io/)\n\nSources: [itsanay.com](https://itsanay.com/blog/best-crm-software-for-real-estate-india?utm_source=chatgpt.com)[appadvisor.in](https://appadvisor.in/blogs/best-crm-for-real-estate-india?utm_source=chatgpt.com)[realatic.com](https://realatic.com/blog/best-crm-real-estate-india/?utm_source=chatgpt.com)[anquest.in](https://anquest.in/blogs/crm-for-real-estate-agents-in-india?utm_source=chatgpt.com)\n\n## My comparison\n\n| CRM | Ideal customer | Main advantage |\n|--------|--------|--------|\n| Realatic | Small agencies | Real estate features |\n| Sell.Do | Developers | Complete property sales cycle |\n| TeleCRM | Calling teams | Dialer and call tracking |\n| Zoho | Brokerages | Customisation |\n| Privyr | Solo brokers | Mobile simplicity |\n| LeadSquared | Large teams | Lead automation |\n| Kylas | Growing agencies | Team scalability |\n\n\n## Important features to check before buying\n\nFor an Indian real estate agent, I would prioritise\\:\n\n1. Automatic lead capture from 99acres, Magicbricks and Housing.com.\n2. WhatsApp Business integration.\n3. Automatic follow-up reminders.\n4. Buyer and seller database.\n5. Property listing and inventory management.\n6. Site visit scheduling and tracking.\n7. Agent-wise lead allocation.\n8. Commission and deal tracking.\n9. Mobile app.\n10. Reports showing lead-to-site-visit and site-visit-to-booking conversions.\n\nDon't purchase until the vendor demonstrates your actual lead sources and WhatsApp workflow.\n\n---\n\n## Let me narrow this down to the best CRM for your business\n\nI need one important detail first\\:\n\n**What type of real estate business do you operate?**\n\n**1\\. Your business type**\n\nIndependent real estate agent / broker\n\nReal estate agency / brokerage\n\nChannel partner (CP)\n\nProperty developer / builder\n\nReal estate lead generation company\n\n---\n\n**2\\. Number of agents**\n\n---\n\n**3\\. Monthly CRM budget**\n\n---\n\n**4\\. Most important requirement**\n\n[Find my best CRM]\n\nI'll use these details to shortlist the three most suitable CRMs, rather than recommending expensive software you may not need.",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.brosavo.com/best-real-estate-crm-india?utm_source=chatgpt.com",
+          "domain": "www.brosavo.com",
+          "title": "Best Real Estate CRM in India: 10 Platforms Compared",
+          "description": "BEST REAL ESTATE CRM IN INDIA: 10 CRM PLATFORMS COMPARED  Compare the best real estate CRM in India for agents, teams and brokerages. Explore features, pricing, automation and CRM platforms for India...",
+          "breadcrumb": "brosavo.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://itsanay.com/blog/best-crm-software-for-real-estate-india?utm_source=chatgpt.com",
+          "domain": "itsanay.com",
+          "title": "Best CRM Software for Real Estate in India 2026",
+          "description": "BEST CRM SOFTWARE FOR REAL ESTATE IN INDIA (2026): 8 OPTIONS COMPARED  The 8 best CRM options for Indian developers, brokers and channel partners in 2026 — real prices, WhatsApp and site-visit tracki...",
+          "breadcrumb": "itsanay.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://appadvisor.in/blogs/best-crm-for-real-estate-india?utm_source=chatgpt.com",
+          "domain": "appadvisor.in",
+          "title": "Best CRM for Real Estate in India (2026) | App Advisor",
+          "description": "BEST CRM FOR REAL ESTATE IN INDIA (2026)  Best CRM for real estate in India: Sell.Do, LeadSquared, Zoho CRM, TeleCRM and Privyr compared for builders and brokers, with site visits, pricing and FAQs....",
+          "breadcrumb": "appadvisor.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://realatic.com/blog/best-crm-real-estate-india/?utm_source=chatgpt.com",
+          "domain": "realatic.com",
+          "title": "Best Real Estate CRM Software in India: 2026 Comparison",
+          "description": "BEST REAL ESTATE CRM SOFTWARE IN INDIA (2026): TOP PLATFORMS COMPARED FOR BROKERS & BUILDERS  By Neha Tripathi •Published 25 Mar 2026 •Updated 18 Nov 2026 •16 min read  The best real estate CRM softw...",
+          "breadcrumb": "realatic.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.arthaleads.com/blog/best-real-estate-crm-software-india?utm_source=chatgpt.com",
+          "domain": "www.arthaleads.com",
+          "title": "Best Real Estate CRM Software in India: 12 Compared",
+          "description": "HomeBlogBest Real Estate CRM Software in India: 12 Compared (2026)  Real Estate CRM  BEST REAL ESTATE CRM SOFTWARE IN INDIA: 12 COMPARED (2026)  Image: Abhishek Ghadge  Abhishek · Founder, Arthaleads...",
+          "breadcrumb": "arthaleads.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://duedoor.com/resources/sales-meetings/comparison-crm-platforms-real-estate.html?utm_source=chatgpt.com",
+          "domain": "duedoor.com",
+          "title": "Real Estate CRM Comparison India 2026 | DueDoor",
+          "description": "THE 6 CRMS THAT ACTUALLY MATTER IN INDIA (2026)  We deliberately excluded global enterprise SI-built suites that no SMB ever signs and \"free\" tools that can't process WhatsApp Business API. The remain...",
+          "breadcrumb": "duedoor.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://findthatsoftware.com/best/crm-for-real-estate-india?utm_source=chatgpt.com",
+          "domain": "findthatsoftware.com",
+          "title": "Best CRM for Real Estate in India (2026) | FindThatSoftware",
+          "description": "BEST CRM FOR REAL ESTATE IN INDIA (2026)  A ranked shortlist for Indian real-estate developers, brokers and channel partners.  The real-estate CRMs that actually fit how Indian builders, brokers and...",
+          "breadcrumb": "findthatsoftware.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.acemagick.com/blog/best-crm-real-estate-india-comparison/?utm_source=chatgpt.com",
+          "domain": "www.acemagick.com",
+          "title": "Acemagick | Best CRM for Real Estate in India: A Comparison of 6 Options",
+          "description": "BEST CRM FOR REAL ESTATE IN INDIA: A COMPARISON OF 6 OPTIONS  Best CRM for real estate in India comparison: Bitrix24, Zoho, Salesforce, LeadSquared, HubSpot and Sell.Do rated for brokers, builders an...",
+          "breadcrumb": "acemagick.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.sell.do/blog/best-real-estate-crm-software-for-agents-in-india?utm_source=chatgpt.com",
+          "domain": "www.sell.do",
+          "title": "Best Real Estate CRM for Agents in India (2026)",
+          "description": "BEST REAL ESTATE CRM SOFTWARE FOR AGENTS IN INDIA (2026)  Compare the 8 best real estate CRM software options for agents in India in 2026, with features, pricing, and how to choose the right fit.  Se...",
+          "breadcrumb": "sell.do"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://zappio.in/blog/top-5-real-estate-crms-india?utm_source=chatgpt.com",
+          "domain": "zappio.in",
+          "title": "Best Real Estate CRM Software in India 2026 | Zappio",
+          "description": "Blog/Tool Review  Tool Review · Updated Oct 2026  BEST REAL ESTATE CRM SOFTWARE IN INDIA (2026): 10 OPTIONS COMPARED — AND WHAT THEY'RE ALL MISSING  Zappio tops our comparison of the best real estate...",
+          "breadcrumb": "zappio.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://anquest.in/blogs/crm-for-real-estate-agents-in-india?utm_source=chatgpt.com",
+          "domain": "anquest.in",
+          "title": "CRM for Real Estate Agents in India: The Complete 2026 Guide | aNquest CRM",
+          "description": "HomeBlogs & InsightsCRM for Real Estate Agents in India: The Complete 2026 Guide  Real Estate CRM 10 min read  CRM FOR REAL ESTATE AGENTS IN INDIA: THE COMPLETE 2026 GUIDE  Compare CRMs for real esta...",
+          "breadcrumb": "anquest.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://neersoft.com/best-crm-real-estate-india/?utm_source=chatgpt.com",
+          "domain": "neersoft.com",
+          "title": "Top 5 CRMs for Real Estate Agents in India | NeerSoft",
+          "description": "TOP 5 CRMS FOR REAL ESTATE AGENTS IN INDIA (2026)  * July 27, 2026 * CRM  Real estate has a CRM problem that most CRM lists ignore: speed beats everything.  A property enquiry that sits for two hours...",
+          "breadcrumb": "neersoft.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "Realatic",
+          "snippet": null,
+          "domain": "realatic.com",
+          "url": "https://realatic.com/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Realatic](https://realatic.com/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Sell.Do",
+          "snippet": null,
+          "domain": "sell.do",
+          "url": "https://sell.do/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Sell.Do](https://sell.do/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "TeleCRM",
+          "snippet": null,
+          "domain": "telecrm.in",
+          "url": "https://telecrm.in/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[TeleCRM](https://telecrm.in/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Zoho CRM",
+          "snippet": null,
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/crm/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Zoho CRM](https://www.zoho.com/crm/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Privyr",
+          "snippet": null,
+          "domain": "www.privyr.com",
+          "url": "https://www.privyr.com/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Privyr](https://www.privyr.com/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "LeadSquared",
+          "snippet": null,
+          "domain": "www.leadsquared.com",
+          "url": "https://www.leadsquared.com/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[LeadSquared](https://www.leadsquared.com/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Kylas",
+          "snippet": null,
+          "domain": "kylas.io",
+          "url": "https://kylas.io/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Kylas](https://kylas.io/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Best CRM Software for Real Estate in India 2026",
+          "snippet": null,
+          "domain": "itsanay.com",
+          "url": "https://itsanay.com/blog/best-crm-software-for-real-estate-india?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "ANAY IT Solutions",
+          "publication_date": "2026-11-23 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Best CRM for Real Estate in India (2026)",
+          "snippet": null,
+          "domain": "appadvisor.in",
+          "url": "https://appadvisor.in/blogs/best-crm-for-real-estate-india?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "App Advisor",
+          "publication_date": "2026-09-12 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Best Real Estate CRM Software in India: 2026 Comparison",
+          "snippet": null,
+          "domain": "realatic.com",
+          "url": "https://realatic.com/blog/best-crm-real-estate-india/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Realatic",
+          "publication_date": "2026-03-25 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "CRM for Real Estate Agents in India: The Complete 2026 Guide",
+          "snippet": null,
+          "domain": "anquest.in",
+          "url": "https://anquest.in/blogs/crm-for-real-estate-agents-in-india?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "aNquest CRM",
+          "publication_date": "2026-10-13 00:00:00 +00:00",
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "best CRM software for real estate agents in India 2026 pricing features lead management integrations"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Indian real estate CRM platform",
+          "category": "software",
+          "markdown": "Realatic",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Real estate sales and marketing CRM",
+          "category": "software",
+          "markdown": "Sell.Do",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Indian calling and sales CRM",
+          "category": "software",
+          "markdown": "TeleCRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Customer relationship management software",
+          "category": "software",
+          "markdown": "Zoho CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Mobile-first sales CRM",
+          "category": "software",
+          "markdown": "Privyr",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Sales automation and CRM platform",
+          "category": "software",
+          "markdown": "LeadSquared",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Indian sales CRM software",
+          "category": "software",
+          "markdown": "Kylas CRM",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images",
+        "chat_gpt_table"
+      ],
+      "items_count": 17,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "# Best CRM software for real estate agents in India (2026)\n\nAfter comparing the available options, my recommendation is to shortlist **Realatic, Sell.Do, TeleCRM, Zoho CRM and Privyr**\\.\n\nThe best choice depends on whether you're an independent property broker, a real estate agency, a channel partner or a property developer.\n\n## Top 7 real estate CRMs in India\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![](https://images.openai.com/static-rsc-4/S4DGFlfNUErhNS5Gks78B11LyrvqC5ZUTzKgT7jS86k_Exzxm9ak6wAMpDuJyv11fxijZX5PAfXeJfUxdetyiZOBAeHPL4ER026zO641eoknHFLNhu5pNbfc9Hggva9EvyQVMuU6emTPivJiTCgxSlmccdDpARwfrRJtK5K77mQmcsFYu5D5falQMk6J1cLK?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.g2.com/products/buildesk-real-estate-crm/reviews",
+              "alt": null,
+              "image_url": "https://images.openai.com/static-rsc-4/S4DGFlfNUErhNS5Gks78B11LyrvqC5ZUTzKgT7jS86k_Exzxm9ak6wAMpDuJyv11fxijZX5PAfXeJfUxdetyiZOBAeHPL4ER026zO641eoknHFLNhu5pNbfc9Hggva9EvyQVMuU6emTPivJiTCgxSlmccdDpARwfrRJtK5K77mQmcsFYu5D5falQMk6J1cLK?purpose=fullsize",
+              "markdown": "![](https://images.openai.com/static-rsc-4/S4DGFlfNUErhNS5Gks78B11LyrvqC5ZUTzKgT7jS86k_Exzxm9ak6wAMpDuJyv11fxijZX5PAfXeJfUxdetyiZOBAeHPL4ER026zO641eoknHFLNhu5pNbfc9Hggva9EvyQVMuU6emTPivJiTCgxSlmccdDpARwfrRJtK5K77mQmcsFYu5D5falQMk6J1cLK?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**1\\. Realatic**\n\n(Best overall for small agencies)\n\nFree plan; Pro from ₹399/user/month\n\n- Real estate-specific CRM\n- Lead management and WhatsApp\n- Site visit tracking\n- Property inventory management\n- Lead scoring and automation\n\nWebsite: [Realatic](https://realatic.com/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Realatic",
+              "snippet": null,
+              "domain": "realatic.com",
+              "url": "https://realatic.com/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Realatic](https://realatic.com/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Indian real estate CRM platform",
+              "category": "software",
+              "markdown": "Realatic",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": "![Real Estate Sales CRM Software | Sell.Do](https://images.openai.com/static-rsc-4/Hxt61bs9YxGADpBhHgEAiscJYJsSCfIKMoFXjQUDZYVo2xdkWIcrp87oItqkthZPw3C5u4crIPnMbZgRtfSAWJOpTYfkooD2ioLYlcPtw0ZBlemU_Xxg4mAMZiWwbpLjttj7-mb6p4x04-tnzxVRzgb_JUo3Z6vsutr3IYHTYs4-QgfjGwYlM_8FQSFZKpZC?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.sell.do/sales",
+              "alt": "Real Estate Sales CRM Software | Sell.Do",
+              "image_url": "https://images.openai.com/static-rsc-4/Hxt61bs9YxGADpBhHgEAiscJYJsSCfIKMoFXjQUDZYVo2xdkWIcrp87oItqkthZPw3C5u4crIPnMbZgRtfSAWJOpTYfkooD2ioLYlcPtw0ZBlemU_Xxg4mAMZiWwbpLjttj7-mb6p4x04-tnzxVRzgb_JUo3Z6vsutr3IYHTYs4-QgfjGwYlM_8FQSFZKpZC?purpose=fullsize",
+              "markdown": "![Real Estate Sales CRM Software | Sell.Do](https://images.openai.com/static-rsc-4/Hxt61bs9YxGADpBhHgEAiscJYJsSCfIKMoFXjQUDZYVo2xdkWIcrp87oItqkthZPw3C5u4crIPnMbZgRtfSAWJOpTYfkooD2ioLYlcPtw0ZBlemU_Xxg4mAMZiWwbpLjttj7-mb6p4x04-tnzxVRzgb_JUo3Z6vsutr3IYHTYs4-QgfjGwYlM_8FQSFZKpZC?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**2\\. Sell.Do**\n\n(Best for large real estate businesses)\n\nCustom pricing\n\n- Automated lead distribution\n- Property marketing automation\n- Site visit management\n- Channel partner management\n- Post-sales management\n\nWebsite: [Sell.Do](https://sell.do/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Sell.Do",
+              "snippet": null,
+              "domain": "sell.do",
+              "url": "https://sell.do/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Sell.Do](https://sell.do/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Real estate sales and marketing CRM",
+              "category": "software",
+              "markdown": "Sell.Do",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": "![](https://images.openai.com/static-rsc-4/pHTJX__LsZft1IZv1YxGjGqacHh5zKEHYogKziy6nL2pU5nsBgHssjggEzJg_0xHQdGBUBvEliFR1ZwB-8P8tRcZ4yoU-RBeO77QuCuVD2X3FpalPo3X6y6aFUOW2nxMDKzjs4QH9S0R4Cc4cid13gyUELbm_TD9W4qYwtAKXDdzlGcF4gScaRCaQzrwtqgA?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.capterra.in/software/213134/telecrm",
+              "alt": null,
+              "image_url": "https://images.openai.com/static-rsc-4/pHTJX__LsZft1IZv1YxGjGqacHh5zKEHYogKziy6nL2pU5nsBgHssjggEzJg_0xHQdGBUBvEliFR1ZwB-8P8tRcZ4yoU-RBeO77QuCuVD2X3FpalPo3X6y6aFUOW2nxMDKzjs4QH9S0R4Cc4cid13gyUELbm_TD9W4qYwtAKXDdzlGcF4gScaRCaQzrwtqgA?purpose=fullsize",
+              "markdown": "![](https://images.openai.com/static-rsc-4/pHTJX__LsZft1IZv1YxGjGqacHh5zKEHYogKziy6nL2pU5nsBgHssjggEzJg_0xHQdGBUBvEliFR1ZwB-8P8tRcZ4yoU-RBeO77QuCuVD2X3FpalPo3X6y6aFUOW2nxMDKzjs4QH9S0R4Cc4cid13gyUELbm_TD9W4qYwtAKXDdzlGcF4gScaRCaQzrwtqgA?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**3\\. TeleCRM**\n\n(Best for calling-focused agents)\n\nAround ₹799/user/month\n\n- Auto dialer\n- Call recording\n- Lead management\n- Follow-up reminders\n- Sales team monitoring\n\nWebsite: [TeleCRM](https://telecrm.in/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "TeleCRM",
+              "snippet": null,
+              "domain": "telecrm.in",
+              "url": "https://telecrm.in/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[TeleCRM](https://telecrm.in/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Indian calling and sales CRM",
+              "category": "software",
+              "markdown": "TeleCRM",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "markdown": "![Zoho CRM Plus Reviews 2026: Details, Pricing, & Features | G2](https://images.openai.com/static-rsc-4/Pnl9iQnwh7Njvqex4vEZcCBAuyk0GVOWXxw1EojDkZh2GMzlICxdMqJA0z-wZGy_qawLm4OzvQaEE7xqxtPeULrDBIQQEc7QiO_xLHw-idyqtcd_e4VMzbs_8l2KNK9Kxx3vLsFNhd39kbUtjA1q-cB-UfXK-kLduXv8FPFvwqQVZ2ISruQjWgd8F8m2Mchx?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.g2.com/products/zoho-crm-plus-2018-12-06/reviews",
+              "alt": "Zoho CRM Plus Reviews 2026: Details, Pricing, & Features | G2",
+              "image_url": "https://images.openai.com/static-rsc-4/Pnl9iQnwh7Njvqex4vEZcCBAuyk0GVOWXxw1EojDkZh2GMzlICxdMqJA0z-wZGy_qawLm4OzvQaEE7xqxtPeULrDBIQQEc7QiO_xLHw-idyqtcd_e4VMzbs_8l2KNK9Kxx3vLsFNhd39kbUtjA1q-cB-UfXK-kLduXv8FPFvwqQVZ2ISruQjWgd8F8m2Mchx?purpose=fullsize",
+              "markdown": "![Zoho CRM Plus Reviews 2026: Details, Pricing, & Features | G2](https://images.openai.com/static-rsc-4/Pnl9iQnwh7Njvqex4vEZcCBAuyk0GVOWXxw1EojDkZh2GMzlICxdMqJA0z-wZGy_qawLm4OzvQaEE7xqxtPeULrDBIQQEc7QiO_xLHw-idyqtcd_e4VMzbs_8l2KNK9Kxx3vLsFNhd39kbUtjA1q-cB-UfXK-kLduXv8FPFvwqQVZ2ISruQjWgd8F8m2Mchx?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "\n\n**4\\. Zoho CRM**\n\n(Best for customisation)\n\nFree for up to 3 users; paid from around ₹800/user/month\n\n- Custom property databases\n- Sales pipeline\n- Workflow automation\n- Reports and analytics\n- Integrations with other business tools\n\nWebsite: [Zoho CRM](https://www.zoho.com/crm/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Zoho CRM",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Zoho CRM](https://www.zoho.com/crm/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Customer relationship management software",
+              "category": "software",
+              "markdown": "Zoho CRM",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "markdown": "![Privyr - Mobile First CRM](https://images.openai.com/static-rsc-4/oY33Dh_AT7TF0PvXeH2pTGolnTmwRnBfRO5xkL3sCvPFOzGRoi0Vgy8K8aa_F5oVzgwyA5BbGAH-AaqJqk8xCoV9OKR3UM76RQZNv0fRcUvrR3QzE6bI6CZzaPYaM25f0LjxBlzsdboPWE5PFsG_KE8_MhZ2bCD4AKooxIX0Olo22WQIlHpOFmT6NkiQLpVY?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.privyr.com/intro/privyr-vs-desktop-crm/",
+              "alt": "Privyr - Mobile First CRM",
+              "image_url": "https://images.openai.com/static-rsc-4/oY33Dh_AT7TF0PvXeH2pTGolnTmwRnBfRO5xkL3sCvPFOzGRoi0Vgy8K8aa_F5oVzgwyA5BbGAH-AaqJqk8xCoV9OKR3UM76RQZNv0fRcUvrR3QzE6bI6CZzaPYaM25f0LjxBlzsdboPWE5PFsG_KE8_MhZ2bCD4AKooxIX0Olo22WQIlHpOFmT6NkiQLpVY?purpose=fullsize",
+              "markdown": "![Privyr - Mobile First CRM](https://images.openai.com/static-rsc-4/oY33Dh_AT7TF0PvXeH2pTGolnTmwRnBfRO5xkL3sCvPFOzGRoi0Vgy8K8aa_F5oVzgwyA5BbGAH-AaqJqk8xCoV9OKR3UM76RQZNv0fRcUvrR3QzE6bI6CZzaPYaM25f0LjxBlzsdboPWE5PFsG_KE8_MhZ2bCD4AKooxIX0Olo22WQIlHpOFmT6NkiQLpVY?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "markdown": "\n\n**5\\. Privyr**\n\n(Best for individual brokers)\n\nFree plan available\n\n- Mobile-first lead management\n- Instant lead notifications\n- WhatsApp follow-ups\n- Simple contact management\n- Easy to use for independent agents\n\nWebsite: [Privyr](https://www.privyr.com/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Privyr",
+              "snippet": null,
+              "domain": "www.privyr.com",
+              "url": "https://www.privyr.com/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Privyr](https://www.privyr.com/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Mobile-first sales CRM",
+              "category": "software",
+              "markdown": "Privyr",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 6,
+          "rank_absolute": 12,
+          "markdown": "![Marketing Qualified Lead vs Sales Qualified Lead: Everything You Need to Know | Alore](https://images.openai.com/static-rsc-4/2mba3i01FpP9FKMvSQ-uTpyFu8lVmKXfzgYz0AdhpapZq8i9J-cTIA4g9VsEJH5BUWG_40qCxkrQ0OOJrI8uxn8Ku5E4nPVV5MbYHt5lv5RShJr83azbgEzJklmW4hQU0mctDV5_PkdR5s1IPT7AblZGJGYnt6gNw8SjODg4YV3D00OvgBCU7IAMX1SiNCRQ?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.alore.io/blog/marketing-qualified-lead",
+              "alt": "Marketing Qualified Lead vs Sales Qualified Lead: Everything You Need to Know | Alore",
+              "image_url": "https://images.openai.com/static-rsc-4/2mba3i01FpP9FKMvSQ-uTpyFu8lVmKXfzgYz0AdhpapZq8i9J-cTIA4g9VsEJH5BUWG_40qCxkrQ0OOJrI8uxn8Ku5E4nPVV5MbYHt5lv5RShJr83azbgEzJklmW4hQU0mctDV5_PkdR5s1IPT7AblZGJGYnt6gNw8SjODg4YV3D00OvgBCU7IAMX1SiNCRQ?purpose=fullsize",
+              "markdown": "![Marketing Qualified Lead vs Sales Qualified Lead: Everything You Need to Know | Alore](https://images.openai.com/static-rsc-4/2mba3i01FpP9FKMvSQ-uTpyFu8lVmKXfzgYz0AdhpapZq8i9J-cTIA4g9VsEJH5BUWG_40qCxkrQ0OOJrI8uxn8Ku5E4nPVV5MbYHt5lv5RShJr83azbgEzJklmW4hQU0mctDV5_PkdR5s1IPT7AblZGJGYnt6gNw8SjODg4YV3D00OvgBCU7IAMX1SiNCRQ?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 7,
+          "rank_absolute": 13,
+          "markdown": "\n\n**6\\. LeadSquared**\n\n(Best for high-volume sales teams)\n\nCustom pricing\n\n- Lead allocation\n- Automated follow-ups\n- Sales tracking\n- Telecalling integration\n- Field sales management\n\nWebsite: [LeadSquared](https://www.leadsquared.com/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "LeadSquared",
+              "snippet": null,
+              "domain": "www.leadsquared.com",
+              "url": "https://www.leadsquared.com/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[LeadSquared](https://www.leadsquared.com/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Sales automation and CRM platform",
+              "category": "software",
+              "markdown": "LeadSquared",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 7,
+          "rank_absolute": 14,
+          "markdown": "![19 Best CRM Software for 2026 | Research.com](https://images.openai.com/static-rsc-4/ePAf8CKtS8cjFkOpc-TbwAIBvNBMK1IhmnmgaCdPua9nCmtF0bx85vvkNcp_rAyyEvn0mg4eicNJtwsTwN5e10My9ovZrIRVOq-ZoviqTgyUnhgUb1UPHfmog2OFqFhaJMqZbo4k1LxZwlHRHUS9ABPBwQ0jHizgnbCubeeAlZE3h5pEaAjVwt--L6Z7G_og?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://research.com/software/best-crm-software/",
+              "alt": "19 Best CRM Software for 2026 | Research.com",
+              "image_url": "https://images.openai.com/static-rsc-4/ePAf8CKtS8cjFkOpc-TbwAIBvNBMK1IhmnmgaCdPua9nCmtF0bx85vvkNcp_rAyyEvn0mg4eicNJtwsTwN5e10My9ovZrIRVOq-ZoviqTgyUnhgUb1UPHfmog2OFqFhaJMqZbo4k1LxZwlHRHUS9ABPBwQ0jHizgnbCubeeAlZE3h5pEaAjVwt--L6Z7G_og?purpose=fullsize",
+              "markdown": "![19 Best CRM Software for 2026 | Research.com](https://images.openai.com/static-rsc-4/ePAf8CKtS8cjFkOpc-TbwAIBvNBMK1IhmnmgaCdPua9nCmtF0bx85vvkNcp_rAyyEvn0mg4eicNJtwsTwN5e10My9ovZrIRVOq-ZoviqTgyUnhgUb1UPHfmog2OFqFhaJMqZbo4k1LxZwlHRHUS9ABPBwQ0jHizgnbCubeeAlZE3h5pEaAjVwt--L6Z7G_og?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 8,
+          "rank_absolute": 15,
+          "markdown": "\n\n**7\\. Kylas CRM**\n\n(Best for growing broker teams)\n\nFree plan; paid pricing varies\n\n- Team lead management\n- Sales pipeline\n- Automation\n- Reporting\n- Unlimited-user pricing option\n\nWebsite: [Kylas](https://kylas.io/)\n\nSources: [itsanay.com](https://itsanay.com/blog/best-crm-software-for-real-estate-india?utm_source=chatgpt.com)[appadvisor.in](https://appadvisor.in/blogs/best-crm-for-real-estate-india?utm_source=chatgpt.com)[realatic.com](https://realatic.com/blog/best-crm-real-estate-india/?utm_source=chatgpt.com)[anquest.in](https://anquest.in/blogs/crm-for-real-estate-agents-in-india?utm_source=chatgpt.com)\n\n## My comparison\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Kylas",
+              "snippet": null,
+              "domain": "kylas.io",
+              "url": "https://kylas.io/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Kylas](https://kylas.io/)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Best CRM Software for Real Estate in India 2026",
+              "snippet": null,
+              "domain": "itsanay.com",
+              "url": "https://itsanay.com/blog/best-crm-software-for-real-estate-india?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "ANAY IT Solutions",
+              "publication_date": "2026-11-23 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Best CRM for Real Estate in India (2026)",
+              "snippet": null,
+              "domain": "appadvisor.in",
+              "url": "https://appadvisor.in/blogs/best-crm-for-real-estate-india?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "App Advisor",
+              "publication_date": "2026-09-12 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Best Real Estate CRM Software in India: 2026 Comparison",
+              "snippet": null,
+              "domain": "realatic.com",
+              "url": "https://realatic.com/blog/best-crm-real-estate-india/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Realatic",
+              "publication_date": "2026-03-25 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "CRM for Real Estate Agents in India: The Complete 2026 Guide",
+              "snippet": null,
+              "domain": "anquest.in",
+              "url": "https://anquest.in/blogs/crm-for-real-estate-agents-in-india?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "aNquest CRM",
+              "publication_date": "2026-10-13 00:00:00 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Indian sales CRM software",
+              "category": "software",
+              "markdown": "Kylas CRM",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_table",
+          "rank_group": 1,
+          "rank_absolute": 16,
+          "text": null,
+          "markdown": "| CRM | Ideal customer | Main advantage |\n|--------|--------|--------|\n| Realatic | Small agencies | Real estate features |\n| Sell.Do | Developers | Complete property sales cycle |\n| TeleCRM | Calling teams | Dialer and call tracking |\n| Zoho | Brokerages | Customisation |\n| Privyr | Solo brokers | Mobile simplicity |\n| LeadSquared | Large teams | Lead automation |\n| Kylas | Growing agencies | Team scalability |\n\n",
+          "table": {
+            "table_header": [
+              "CRM",
+              "Ideal customer",
+              "Main advantage"
+            ],
+            "table_content": [
+              [
+                "Realatic",
+                "Small agencies",
+                "Real estate features"
+              ],
+              [
+                "Sell.Do",
+                "Developers",
+                "Complete property sales cycle"
+              ],
+              [
+                "TeleCRM",
+                "Calling teams",
+                "Dialer and call tracking"
+              ],
+              [
+                "Zoho",
+                "Brokerages",
+                "Customisation"
+              ],
+              [
+                "Privyr",
+                "Solo brokers",
+                "Mobile simplicity"
+              ],
+              [
+                "LeadSquared",
+                "Large teams",
+                "Lead automation"
+              ],
+              [
+                "Kylas",
+                "Growing agencies",
+                "Team scalability"
+              ]
+            ]
+          },
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 9,
+          "rank_absolute": 17,
+          "markdown": "\n## Important features to check before buying\n\nFor an Indian real estate agent, I would prioritise\\:\n\n1. Automatic lead capture from 99acres, Magicbricks and Housing.com.\n2. WhatsApp Business integration.\n3. Automatic follow-up reminders.\n4. Buyer and seller database.\n5. Property listing and inventory management.\n6. Site visit scheduling and tracking.\n7. Agent-wise lead allocation.\n8. Commission and deal tracking.\n9. Mobile app.\n10. Reports showing lead-to-site-visit and site-visit-to-booking conversions.\n\nDon't purchase until the vendor demonstrates your actual lead sources and WhatsApp workflow.\n\n---\n\n## Let me narrow this down to the best CRM for your business\n\nI need one important detail first\\:\n\n**What type of real estate business do you operate?**\n\n**1\\. Your business type**\n\nIndependent real estate agent / broker\n\nReal estate agency / brokerage\n\nChannel partner (CP)\n\nProperty developer / builder\n\nReal estate lead generation company\n\n---\n\n**2\\. Number of agents**\n\n---\n\n**3\\. Monthly CRM budget**\n\n---\n\n**4\\. Most important requirement**\n\n[Find my best CRM]\n\nI'll use these details to shortlist the three most suitable CRMs, rather than recommending expensive software you may not need.",
+          "sources": null,
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

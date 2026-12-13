@@ -1,0 +1,325 @@
+{
+  "id": "12041753-3391-0626-0000-ca5c90d6819e",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0364 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-ca5c90d6819e"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best free crm for startups in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B06|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best free crm for startups in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:55:35 +00:00",
+      "markdown": "The best free CRM for an Indian startup depends heavily on your team size, primary sales channels (such as email vs. WhatsApp), and how quickly you plan to scale.[pickyassist.com](https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=*%20What%20features%20should%20I%20look%20for,with%20WhatsApp%20or%20other%20messaging%20apps%3F%20Yes.)\n\n### Quick Comparison of Top Free CRMs\n\n| CRM | Free Plan Limits | Best For | Key Advantage in India |\n| :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Up to 3 users, 5,000 records | Early-stage startups & local businesses | INR pricing on upgrades (starts ~₹800/user/mo), GST compliance, and seamless integration with Zoho Books/Mail. |\n| **HubSpot CRM** | Up to 2 users, 1,000 contacts | B2B SaaS & marketing-led startups | Best-in-class UI, built-in email tracking, live chat, and massive app ecosystem. |\n| **Freshsales** | Up to 3 users | Outbound & inside-sales teams | Built-in phone dialer, chat widget, and IST customer support. |\n| **Attio** | Up to 3 users, 50,000 records | Tech/product-led startups | Modern, flexible data model with automatic contact enrichment. |\n| **Bitrix24** | Unlimited users (storage/pipeline caps) | Bootstrapped teams needing an all-in-one tool | Combines CRM with task/project management, internal chat, and drive. |\n| **Odoo CRM** | Free forever for 1 app (unlimited users) | Ops-heavy or D2C startups | Open-source flexibility; scales into inventory, accounting, and ERP later. |\n\n---\n\n### Which One Should You Pick?\n\n* **Best Overall for Indian Startups: Zoho CRM**\nBuilt in India, Zoho is the easiest choice if you plan to stay cost-conscious as you grow.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) Its free tier covers leads, deals, and basic workflows for up to 3 users.[www.reddit.com](https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.) When you eventually upgrade, you pay in INR without USD forex markups, and it connects natively with Zoho Books (for GST invoicing) and Zoho Desk. *(Tip: If you only need a simple visual pipeline without complex settings, try **Bigin by Zoho**, which also has a free tier for a single user).*[www.reddit.com](https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.)\n* **Best for B2B & Inbound Marketing: HubSpot CRM**\nHubSpot offers the cleanest out-of-the-box experience for tracking website visitors, email opens, and deal stages.[www.zite.com](https://www.zite.com/blog/free-crm-for-small-business#:~:text=What%20it%20does%3A%20HubSpot%20offers%20a%20free,you%20set%20up%20based%20on%20your%20goals.) While its free tier is capped at 2 users and 1,000 contacts, it is ideal for founders validating a product.[www.zite.com](https://www.zite.com/blog/free-crm-for-small-business#:~:text=Table_title%3A%207%20best%20free%20CRMs%20for%20small,built-in%20phone%20dialer%2C%20and%20email%20integration%20%7C) **Watch out:** HubSpot’s paid tiers jump significantly in USD, making migrations common once Indian teams scale past 3–4 sales reps.\n* **Best for Cold Calling & Sales Reps: Freshsales (by Freshworks)**\nAnother strong Indian SaaS option, Freshsales gives up to 3 users a visual sales pipeline, 2-way email sync, a website chat widget, and a built-in dialer on the free plan.\n* **Note on WhatsApp-First Sales:**\nIf your startup closes deals primarily over WhatsApp (common in Indian D2C, EdTech, or real estate), traditional CRMs require paid add-ons or third-party connectors for official WhatsApp Business API integration.[pickyassist.com](https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=A%20real%20estate%20agency%20can%20use%20WhatsApp,automate%20client%20follow-ups%20to%20close%20deals%20faster.) Tools like **Zixflow**, **Picky Assist**, or **AiSensy** offer limited free tiers tailored for WhatsApp lead capture, though you still pay Meta’s standard per-conversation fees.[pickyassist.com](https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=Picky%20Assist%20%E2%80%93%20The%20Most%20Scalable%20Choice.,CRM%20automation.%20WATI.%20%E2%82%B92%2C499%E2%80%93%E2%82%B916%2C999%2Fmonth.%20Meta%20conversation-based%20pricing.)\n\nCompare Zoho CRM vs HubSpot for Indian startups -> Compare Zoho CRM vs HubSpot CRM in detail for an early-stage Indian startup, including hidden costs when scaling.\n\nFind the best free CRM with WhatsApp integration -> What are the best free or low-cost CRMs in India with native WhatsApp Business API integration?\n\nCheck startup credit programs for paid CRMs -> Which CRM companies offer free startup credits or 90% discounts for Indian startups?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Free CRM Tools For Every Growing Business in India",
+          "snippet": "* What features should I look for in free CRM tools? Look for contact/lead \nmanagement, automation workflows, reporting, multi-user collaboration, and \nintegratio...",
+          "domain": "pickyassist.com",
+          "url": "https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=*%20What%20features%20should%20I%20look%20for,with%20WhatsApp%20or%20other%20messaging%20apps%3F%20Yes.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQt_9ElIQYR9Epda1hxF5lEgHfLIgHrJ_m0iQkwcX2h-IPo6hHCwSXZh2fXAhOfmd_k6bfD1nImN7SeYzjkb_R6JElu71UR39j5wg",
+          "source_name": "Picky Assist",
+          "publication_date": null,
+          "markdown": "The best free CRM for an Indian startup depends heavily on your team size, primary sales channels (such as email vs. WhatsApp), and how quickly you plan to scale."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+          "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+          "domain": "www.cleomitra.com",
+          "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+          "source_name": "Cleomitra",
+          "publication_date": null,
+          "markdown": "Built in India, Zoho is the easiest choice if you plan to stay cost-conscious as you grow."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Which is the best free/low-cost CRM for Startups - Reddit",
+          "snippet": "It can be free forever, either the open-source Community Edition \n(self-hosted) or the One App Free plan on Odoo Online. * cohesiveparticle. \n• 3mo ago. Try bigin...",
+          "domain": "www.reddit.com",
+          "url": "https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+          "source_name": "Reddit",
+          "publication_date": null,
+          "markdown": "Its free tier covers leads, deals, and basic workflows for up to 3 users."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Which is the best free/low-cost CRM for Startups - Reddit",
+          "snippet": "It can be free forever, either the open-source Community Edition \n(self-hosted) or the One App Free plan on Odoo Online. * cohesiveparticle. \n• 3mo ago. Try bigin...",
+          "domain": "www.reddit.com",
+          "url": "https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+          "source_name": "Reddit",
+          "publication_date": null,
+          "markdown": "*(Tip: If you only need a simple visual pipeline without complex settings, try **Bigin by Zoho**, which also has a free tier for a single user).*"
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Free CRM Software for Small Businesses: 7 Tested in 2026 - Zite",
+          "snippet": "What it does: HubSpot offers a free CRM with contact management, deal \ntracking, email integration, and basic marketing tools in one platform. Who \nit's for: Smal...",
+          "domain": "www.zite.com",
+          "url": "https://www.zite.com/blog/free-crm-for-small-business#:~:text=What%20it%20does%3A%20HubSpot%20offers%20a%20free,you%20set%20up%20based%20on%20your%20goals.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQfTZo2l42QfTy77K6efatOe1TkO7DsXCY8s07Svchd_mXBdk8_Lg7zPRlwwgCHQf5j_d_HaxmNe-aiiqtjtWICOuk65UAbdQ",
+          "source_name": "Zite",
+          "publication_date": null,
+          "markdown": "HubSpot offers the cleanest out-of-the-box experience for tracking website visitors, email opens, and deal stages."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Free CRM Software for Small Businesses: 7 Tested in 2026 - Zite",
+          "snippet": "Table_title: 7 best free CRMs for small businesses: At a glance \nTable_content: | Tool | Best for | Free plan highlights | Key strength | | \n--- | --- | --- | ---...",
+          "domain": "www.zite.com",
+          "url": "https://www.zite.com/blog/free-crm-for-small-business#:~:text=Table_title%3A%207%20best%20free%20CRMs%20for%20small,built-in%20phone%20dialer%2C%20and%20email%20integration%20%7C",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQfTZo2l42QfTy77K6efatOe1TkO7DsXCY8s07Svchd_mXBdk8_Lg7zPRlwwgCHQf5j_d_HaxmNe-aiiqtjtWICOuk65UAbdQ",
+          "source_name": "Zite",
+          "publication_date": null,
+          "markdown": "While its free tier is capped at 2 users and 1,000 contacts, it is ideal for founders validating a product."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Free CRM Tools For Every Growing Business in India",
+          "snippet": " A real estate agency can use WhatsApp automation to nurture buyers with \ninstant property updates. A D2C brand can track customer chats, payment \nconfirmations, ...",
+          "domain": "pickyassist.com",
+          "url": "https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=A%20real%20estate%20agency%20can%20use%20WhatsApp,automate%20client%20follow-ups%20to%20close%20deals%20faster.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQt_9ElIQYR9Epda1hxF5lEgHfLIgHrJ_m0iQkwcX2h-IPo6hHCwSXZh2fXAhOfmd_k6bfD1nImN7SeYzjkb_R6JElu71UR39j5wg",
+          "source_name": "Picky Assist",
+          "publication_date": null,
+          "markdown": "If your startup closes deals primarily over WhatsApp (common in Indian D2C, EdTech, or real estate), traditional CRMs require paid add-ons or third-party connectors for official WhatsApp Business API integration."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Free CRM Tools For Every Growing Business in India",
+          "snippet": "Picky Assist – The Most Scalable Choice. Free Forever Plan with flexible \nadd-ons. As per Meta's official pricing; service messages are free. 24/7 \nno-code chatbo...",
+          "domain": "pickyassist.com",
+          "url": "https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=Picky%20Assist%20%E2%80%93%20The%20Most%20Scalable%20Choice.,CRM%20automation.%20WATI.%20%E2%82%B92%2C499%E2%80%93%E2%82%B916%2C999%2Fmonth.%20Meta%20conversation-based%20pricing.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQt_9ElIQYR9Epda1hxF5lEgHfLIgHrJ_m0iQkwcX2h-IPo6hHCwSXZh2fXAhOfmd_k6bfD1nImN7SeYzjkb_R6JElu71UR39j5wg",
+          "source_name": "Picky Assist",
+          "publication_date": null,
+          "markdown": "Tools like **Zixflow**, **Picky Assist**, or **AiSensy** offer limited free tiers tailored for WhatsApp lead capture, though you still pay Meta’s standard per-conversation fees."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 8,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best free CRM for an Indian startup depends heavily on your team size, primary sales channels (such as email vs. WhatsApp), and how quickly you plan to scale.[pickyassist.com](https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=*%20What%20features%20should%20I%20look%20for,with%20WhatsApp%20or%20other%20messaging%20apps%3F%20Yes.)",
+          "original_text": "The best free CRM for an Indian startup depends heavily on your team size, primary sales channels (such as email vs. WhatsApp), and how quickly you plan to scale.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Free CRM Tools For Every Growing Business in India",
+              "snippet": "* What features should I look for in free CRM tools? Look for contact/lead \nmanagement, automation workflows, reporting, multi-user collaboration, and \nintegratio...",
+              "domain": "pickyassist.com",
+              "url": "https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=*%20What%20features%20should%20I%20look%20for,with%20WhatsApp%20or%20other%20messaging%20apps%3F%20Yes.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQt_9ElIQYR9Epda1hxF5lEgHfLIgHrJ_m0iQkwcX2h-IPo6hHCwSXZh2fXAhOfmd_k6bfD1nImN7SeYzjkb_R6JElu71UR39j5wg",
+              "source_name": "Picky Assist",
+              "publication_date": null,
+              "markdown": "The best free CRM for an Indian startup depends heavily on your team size, primary sales channels (such as email vs. WhatsApp), and how quickly you plan to scale."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Quick Comparison of Top Free CRMs",
+          "original_text": "Quick Comparison of Top Free CRMs",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| CRM | Free Plan Limits | Best For | Key Advantage in India |\n| :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Up to 3 users, 5,000 records | Early-stage startups & local businesses | INR pricing on upgrades (starts ~₹800/user/mo), GST compliance, and seamless integration with Zoho Books/Mail. |\n| **HubSpot CRM** | Up to 2 users, 1,000 contacts | B2B SaaS & marketing-led startups | Best-in-class UI, built-in email tracking, live chat, and massive app ecosystem. |\n| **Freshsales** | Up to 3 users | Outbound & inside-sales teams | Built-in phone dialer, chat widget, and IST customer support. |\n| **Attio** | Up to 3 users, 50,000 records | Tech/product-led startups | Modern, flexible data model with automatic contact enrichment. |\n| **Bitrix24** | Unlimited users (storage/pipeline caps) | Bootstrapped teams needing an all-in-one tool | Combines CRM with task/project management, internal chat, and drive. |\n| **Odoo CRM** | Free forever for 1 app (unlimited users) | Ops-heavy or D2C startups | Open-source flexibility; scales into inventory, accounting, and ERP later. |",
+          "original_text": "CRM\tFree Plan Limits\tBest For\tKey Advantage in India\nZoho CRM\tUp to 3 users, 5,000 records\tEarly-stage startups & local businesses\tINR pricing on upgrades (starts ~₹800/user/mo), GST compliance, and seamless integration with Zoho Books/Mail.\nHubSpot CRM\tUp to 2 users, 1,000 contacts\tB2B SaaS & marketing-led startups\tBest-in-class UI, built-in email tracking, live chat, and massive app ecosystem.\nFreshsales\tUp to 3 users\tOutbound & inside-sales teams\tBuilt-in phone dialer, chat widget, and IST customer support.\nAttio\tUp to 3 users, 50,000 records\tTech/product-led startups\tModern, flexible data model with automatic contact enrichment.\nBitrix24\tUnlimited users (storage/pipeline caps)\tBootstrapped teams needing an all-in-one tool\tCombines CRM with task/project management, internal chat, and drive.\nOdoo CRM\tFree forever for 1 app (unlimited users)\tOps-heavy or D2C startups\tOpen-source flexibility; scales into inventory, accounting, and ERP later.",
+          "table": {
+            "table_header": [
+              "CRM",
+              "Free Plan Limits",
+              "Best For",
+              "Key Advantage in India"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "Up to 3 users, 5,000 records",
+                "Early-stage startups & local businesses",
+                "INR pricing on upgrades (starts ~₹800/user/mo), GST compliance, and seamless integration with Zoho Books/Mail."
+              ],
+              [
+                "HubSpot CRM",
+                "Up to 2 users, 1,000 contacts",
+                "B2B SaaS & marketing-led startups",
+                "Best-in-class UI, built-in email tracking, live chat, and massive app ecosystem."
+              ],
+              [
+                "Freshsales",
+                "Up to 3 users",
+                "Outbound & inside-sales teams",
+                "Built-in phone dialer, chat widget, and IST customer support."
+              ],
+              [
+                "Attio",
+                "Up to 3 users, 50,000 records",
+                "Tech/product-led startups",
+                "Modern, flexible data model with automatic contact enrichment."
+              ],
+              [
+                "Bitrix24",
+                "Unlimited users (storage/pipeline caps)",
+                "Bootstrapped teams needing an all-in-one tool",
+                "Combines CRM with task/project management, internal chat, and drive."
+              ],
+              [
+                "Odoo CRM",
+                "Free forever for 1 app (unlimited users)",
+                "Ops-heavy or D2C startups",
+                "Open-source flexibility; scales into inventory, accounting, and ERP later."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Which One Should You Pick?",
+          "original_text": "Which One Should You Pick?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Best Overall for Indian Startups: Zoho CRM**\nBuilt in India, Zoho is the easiest choice if you plan to stay cost-conscious as you grow.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) Its free tier covers leads, deals, and basic workflows for up to 3 users.[www.reddit.com](https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.) When you eventually upgrade, you pay in INR without USD forex markups, and it connects natively with Zoho Books (for GST invoicing) and Zoho Desk. *(Tip: If you only need a simple visual pipeline without complex settings, try **Bigin by Zoho**, which also has a free tier for a single user).*[www.reddit.com](https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.)\n* **Best for B2B & Inbound Marketing: HubSpot CRM**\nHubSpot offers the cleanest out-of-the-box experience for tracking website visitors, email opens, and deal stages.[www.zite.com](https://www.zite.com/blog/free-crm-for-small-business#:~:text=What%20it%20does%3A%20HubSpot%20offers%20a%20free,you%20set%20up%20based%20on%20your%20goals.) While its free tier is capped at 2 users and 1,000 contacts, it is ideal for founders validating a product.[www.zite.com](https://www.zite.com/blog/free-crm-for-small-business#:~:text=Table_title%3A%207%20best%20free%20CRMs%20for%20small,built-in%20phone%20dialer%2C%20and%20email%20integration%20%7C) **Watch out:** HubSpot’s paid tiers jump significantly in USD, making migrations common once Indian teams scale past 3–4 sales reps.\n* **Best for Cold Calling & Sales Reps: Freshsales (by Freshworks)**\nAnother strong Indian SaaS option, Freshsales gives up to 3 users a visual sales pipeline, 2-way email sync, a website chat widget, and a built-in dialer on the free plan.\n* **Note on WhatsApp-First Sales:**\nIf your startup closes deals primarily over WhatsApp (common in Indian D2C, EdTech, or real estate), traditional CRMs require paid add-ons or third-party connectors for official WhatsApp Business API integration.[pickyassist.com](https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=A%20real%20estate%20agency%20can%20use%20WhatsApp,automate%20client%20follow-ups%20to%20close%20deals%20faster.) Tools like **Zixflow**, **Picky Assist**, or **AiSensy** offer limited free tiers tailored for WhatsApp lead capture, though you still pay Meta’s standard per-conversation fees.[pickyassist.com](https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=Picky%20Assist%20%E2%80%93%20The%20Most%20Scalable%20Choice.,CRM%20automation.%20WATI.%20%E2%82%B92%2C499%E2%80%93%E2%82%B916%2C999%2Fmonth.%20Meta%20conversation-based%20pricing.)",
+          "original_text": "Best Overall for Indian Startups: Zoho CRM\nBuilt in India, Zoho is the easiest choice if you plan to stay cost-conscious as you grow. Its free tier covers leads, deals, and basic workflows for up to 3 users. When you eventually upgrade, you pay in INR without USD forex markups, and it connects natively with Zoho Books (for GST invoicing) and Zoho Desk. (Tip: If you only need a simple visual pipeline without complex settings, try Bigin by Zoho, which also has a free tier for a single user).\nBest for B2B & Inbound Marketing: HubSpot CRM\nHubSpot offers the cleanest out-of-the-box experience for tracking website visitors, email opens, and deal stages. While its free tier is capped at 2 users and 1,000 contacts, it is ideal for founders validating a product. Watch out: HubSpot’s paid tiers jump significantly in USD, making migrations common once Indian teams scale past 3–4 sales reps.\nBest for Cold Calling & Sales Reps: Freshsales (by Freshworks)\nAnother strong Indian SaaS option, Freshsales gives up to 3 users a visual sales pipeline, 2-way email sync, a website chat widget, and a built-in dialer on the free plan.\nNote on WhatsApp-First Sales:\nIf your startup closes deals primarily over WhatsApp (common in Indian D2C, EdTech, or real estate), traditional CRMs require paid add-ons or third-party connectors for official WhatsApp Business API integration. Tools like Zixflow, Picky Assist, or AiSensy offer limited free tiers tailored for WhatsApp lead capture, though you still pay Meta’s standard per-conversation fees.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+              "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+              "domain": "www.cleomitra.com",
+              "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+              "source_name": "Cleomitra",
+              "publication_date": null,
+              "markdown": "Built in India, Zoho is the easiest choice if you plan to stay cost-conscious as you grow."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Which is the best free/low-cost CRM for Startups - Reddit",
+              "snippet": "It can be free forever, either the open-source Community Edition \n(self-hosted) or the One App Free plan on Odoo Online. * cohesiveparticle. \n• 3mo ago. Try bigin...",
+              "domain": "www.reddit.com",
+              "url": "https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+              "source_name": "Reddit",
+              "publication_date": null,
+              "markdown": "Its free tier covers leads, deals, and basic workflows for up to 3 users."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Free CRM Software for Small Businesses: 7 Tested in 2026 - Zite",
+              "snippet": "What it does: HubSpot offers a free CRM with contact management, deal \ntracking, email integration, and basic marketing tools in one platform. Who \nit's for: Smal...",
+              "domain": "www.zite.com",
+              "url": "https://www.zite.com/blog/free-crm-for-small-business#:~:text=What%20it%20does%3A%20HubSpot%20offers%20a%20free,you%20set%20up%20based%20on%20your%20goals.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQfTZo2l42QfTy77K6efatOe1TkO7DsXCY8s07Svchd_mXBdk8_Lg7zPRlwwgCHQf5j_d_HaxmNe-aiiqtjtWICOuk65UAbdQ",
+              "source_name": "Zite",
+              "publication_date": null,
+              "markdown": "HubSpot offers the cleanest out-of-the-box experience for tracking website visitors, email opens, and deal stages."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Free CRM Software for Small Businesses: 7 Tested in 2026 - Zite",
+              "snippet": "Table_title: 7 best free CRMs for small businesses: At a glance \nTable_content: | Tool | Best for | Free plan highlights | Key strength | | \n--- | --- | --- | ---...",
+              "domain": "www.zite.com",
+              "url": "https://www.zite.com/blog/free-crm-for-small-business#:~:text=Table_title%3A%207%20best%20free%20CRMs%20for%20small,built-in%20phone%20dialer%2C%20and%20email%20integration%20%7C",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQfTZo2l42QfTy77K6efatOe1TkO7DsXCY8s07Svchd_mXBdk8_Lg7zPRlwwgCHQf5j_d_HaxmNe-aiiqtjtWICOuk65UAbdQ",
+              "source_name": "Zite",
+              "publication_date": null,
+              "markdown": "While its free tier is capped at 2 users and 1,000 contacts, it is ideal for founders validating a product."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Free CRM Tools For Every Growing Business in India",
+              "snippet": " A real estate agency can use WhatsApp automation to nurture buyers with \ninstant property updates. A D2C brand can track customer chats, payment \nconfirmations, ...",
+              "domain": "pickyassist.com",
+              "url": "https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=A%20real%20estate%20agency%20can%20use%20WhatsApp,automate%20client%20follow-ups%20to%20close%20deals%20faster.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQt_9ElIQYR9Epda1hxF5lEgHfLIgHrJ_m0iQkwcX2h-IPo6hHCwSXZh2fXAhOfmd_k6bfD1nImN7SeYzjkb_R6JElu71UR39j5wg",
+              "source_name": "Picky Assist",
+              "publication_date": null,
+              "markdown": "If your startup closes deals primarily over WhatsApp (common in Indian D2C, EdTech, or real estate), traditional CRMs require paid add-ons or third-party connectors for official WhatsApp Business API integration."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Free CRM Tools For Every Growing Business in India",
+              "snippet": "Picky Assist – The Most Scalable Choice. Free Forever Plan with flexible \nadd-ons. As per Meta's official pricing; service messages are free. 24/7 \nno-code chatbo...",
+              "domain": "pickyassist.com",
+              "url": "https://pickyassist.com/blog/best-free-crm-tools-india/#:~:text=Picky%20Assist%20%E2%80%93%20The%20Most%20Scalable%20Choice.,CRM%20automation.%20WATI.%20%E2%82%B92%2C499%E2%80%93%E2%82%B916%2C999%2Fmonth.%20Meta%20conversation-based%20pricing.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQt_9ElIQYR9Epda1hxF5lEgHfLIgHrJ_m0iQkwcX2h-IPo6hHCwSXZh2fXAhOfmd_k6bfD1nImN7SeYzjkb_R6JElu71UR39j5wg",
+              "source_name": "Picky Assist",
+              "publication_date": null,
+              "markdown": "Tools like **Zixflow**, **Picky Assist**, or **AiSensy** offer limited free tiers tailored for WhatsApp lead capture, though you still pay Meta’s standard per-conversation fees."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Compare Zoho CRM vs HubSpot for Indian startups -> Compare Zoho CRM vs HubSpot CRM in detail for an early-stage Indian startup, including hidden costs when scaling.",
+          "original_text": "Compare Zoho CRM vs HubSpot for Indian startups -> Compare Zoho CRM vs HubSpot CRM in detail for an early-stage Indian startup, including hidden costs when scaling.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Find the best free CRM with WhatsApp integration -> What are the best free or low-cost CRMs in India with native WhatsApp Business API integration?",
+          "original_text": "Find the best free CRM with WhatsApp integration -> What are the best free or low-cost CRMs in India with native WhatsApp Business API integration?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Check startup credit programs for paid CRMs -> Which CRM companies offer free startup credits or 90% discounts for Indian startups?",
+          "original_text": "Check startup credit programs for paid CRMs -> Which CRM companies offer free startup credits or 90% discounts for Indian startups?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

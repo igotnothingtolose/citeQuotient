@@ -1,0 +1,93 @@
+{
+  "id": "12041753-3391-0066-0000-8e4426964ad1",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0203 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-8e4426964ad1"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best indian skincare brands for sensitive skin",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C05|ai_mode|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best indian skincare brands for sensitive skin",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20indian%20skincare%20brands%20for%20sensitive%20skin&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:03 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "If you'd like, let me know:\n\n- What **specific skin concern** you are dealing with (e.g., severe dryness, rosacea, acne-prone sensitivity, or burning)\n- Your **current routine** or products that have irritated your skin in the past\n\nI can help you build a **gentle, step-by-step routine** using suitable local products.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you'd like, let me know:",
+              "markdown": "If you'd like, let me know:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "What specific skin concern you are dealing with (e.g., severe dryness, rosacea, acne-prone sensitivity, or burning) Your current routine or products that have irritated your skin in the past",
+              "markdown": "- What **specific skin concern** you are dealing with (e.g., severe dryness, rosacea, acne-prone sensitivity, or burning)\n- Your **current routine** or products that have irritated your skin in the past",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "I can help you build a gentle, step-by-step routine using suitable local products.",
+              "markdown": "I can help you build a **gentle, step-by-step routine** using suitable local products.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

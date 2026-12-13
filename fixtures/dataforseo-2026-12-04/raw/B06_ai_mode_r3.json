@@ -1,0 +1,212 @@
+{
+  "id": "12041753-3391-0066-0000-b2bf4f7fae15",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0161 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-b2bf4f7fae15"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best free crm for startups in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B06|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best free crm for startups in india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20free%20crm%20for%20startups%20in%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:53 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "For early-stage startups in India, choosing a free CRM  [Highlight start] depends heavily on whether you need **unlimited team members**, **WhatsApp integration** , or **inbound marketing tools** [Highlight end].\n\n#### Top Free CRM Options for Indian Startups\n\n1. **HubSpot CRM** \n\t- **Best for:** Inbound marketing, email tracking, and scalable contact databases.\n\t- **Free Tier Limits:** Generous contact capacity (up to 1 million contacts), free tools for deals, tasks, and basic email marketing.\n\t- **India Context:** Great UI and pipeline management, though native WhatsApp integration requires third-party tools.\n\t- **Explore via:** [HubSpot CRM](https://www.hubspot.com/) [[1]](https://www.flowzo.ai/best-free-crm-software-india)[[2]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n2. **Zoho CRM (Free Edition)** \n\t- **Best for:** Small founding teams needing deep local alignment.\n\t- **Free Tier Limits:** Up to **3 users** and 5,000 records.\n\t- **India Context:** Headquartered in Chennai, Zoho offers native GST-compliant invoicing links and built-in WhatsApp Business connectivity.\n\t- **Explore via:** [Zoho CRM](https://www.zoho.com/crm/) [[1]](https://www.flowzo.ai/best-free-crm-software-india)[[2]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n3. **Freshsales (Free Plan)** \n\t- **Best for:** Clean sales pipelines and AI-assisted lead scoring.\n\t- **Free Tier Limits:** Up to **3 users**.\n\t- **India Context:** Another powerhouse founded in Chennai (Freshworks), providing built-in phone, email, and WhatsApp integration tailored for Indian sales cycles.\n\t- **Explore via:** Freshsales[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n4. **Bitrix24 (Free Plan)** \n\t- **Best for:** Startups wanting an all-in-one workspace (CRM + task management + internal chat).\n\t- **Free Tier Limits:** **Unlimited users** with 5 GB of online storage.\n\t- **India Context:** Ideal if you want to replace separate subscriptions for Slack, Trello, and a basic CRM.\n\t- **Explore via:** Bitrix24[[1]](https://www.flowzo.ai/best-free-crm-software-india)[[2]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n5. **Kylas CRM** \n\t- **Best for:** Growing Indian sales teams that refuse per-user pricing caps.\n\t- **Free Tier Limits:** Unlimited user logins with structured record limits.\n\t- **India Context:** Built natively in India with MSME and local startup workflows in mind.\n\t- **Explore via:** [Kylas](https://www.kylas.io/) [[1]](https://www.flowzo.ai/best-free-crm-software-india)\n\n#### Quick Comparison Summary\n\n| CRM Platform | Max Free Users | Standout Feature for Indian Startups |\n|---|---|---|\n| **HubSpot** | Unlimited users (contact capped) | Inbound marketing & web forms |\n| **Zoho CRM** | 3 users | Native WhatsApp & GST support |\n| **Freshsales** | 3 users | AI lead scoring & clean sales UX |\n| **Bitrix24** | Unlimited users | Built-in project management & chat |\n| **Kylas** | Unlimited users | Localized sales workflows for India |\n\nTo narrow down the best fit, tell me:\n\n- **Team size** (number of people needing access)\n- **Primary channel** (WhatsApp, cold calls, or web inbound leads)\n- **Business type** (B2B SaaS, D2C e-commerce, or service agency)",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "For early-stage startups in India, choosing a free CRM  [Highlight start] depends heavily on whether you need unlimited team members, WhatsApp integration, or inbound marketing tools [Highlight end] .",
+              "markdown": "For early-stage startups in India, choosing a free CRM  [Highlight start] depends heavily on whether you need **unlimited team members**, **WhatsApp integration** , or **inbound marketing tools** [Highlight end].",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Free CRM Options for Indian Startups",
+              "text": "HubSpot CRM Best for: Inbound marketing, email tracking, and scalable contact databases. Free Tier Limits: Generous contact capacity (up to 1 million contacts), free tools for deals, tasks, and basic email marketing. India Context: Great UI and pipeline management, though native WhatsApp integration requires third-party tools. Explore via: HubSpot CRM Zoho CRM (Free Edition) Best for: Small founding teams needing deep local alignment. Free Tier Limits: Up to 3 users and 5,000 records. India Context: Headquartered in Chennai, Zoho offers native GST-compliant invoicing links and built-in WhatsApp Business connectivity. Explore via: Zoho CRM Freshsales (Free Plan) Best for: Clean sales pipelines and AI-assisted lead scoring. Free Tier Limits: Up to 3 users. India Context: Another powerhouse founded in Chennai (Freshworks), providing built-in phone, email, and WhatsApp integration tailored for Indian sales cycles. Explore via: Freshsales Freshsales Bitrix24 (Free Plan) Best for: Startups wanting an all-in-one workspace (CRM + task management + internal chat). Free Tier Limits: Unlimited users with 5 GB of online storage. India Context: Ideal if you want to replace separate subscriptions for Slack, Trello, and a basic CRM. Explore via: Bitrix24 Bitrix24 Kylas CRM Best for: Growing Indian sales teams that refuse per-user pricing caps. Free Tier Limits: Unlimited user logins with structured record limits. India Context: Built natively in India with MSME and local startup workflows in mind. Explore via: Kylas",
+              "markdown": "1. **HubSpot CRM** \n\t- **Best for:** Inbound marketing, email tracking, and scalable contact databases.\n\t- **Free Tier Limits:** Generous contact capacity (up to 1 million contacts), free tools for deals, tasks, and basic email marketing.\n\t- **India Context:** Great UI and pipeline management, though native WhatsApp integration requires third-party tools.\n\t- **Explore via:** [HubSpot CRM](https://www.hubspot.com/) [[1]](https://www.flowzo.ai/best-free-crm-software-india)[[2]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n2. **Zoho CRM (Free Edition)** \n\t- **Best for:** Small founding teams needing deep local alignment.\n\t- **Free Tier Limits:** Up to **3 users** and 5,000 records.\n\t- **India Context:** Headquartered in Chennai, Zoho offers native GST-compliant invoicing links and built-in WhatsApp Business connectivity.\n\t- **Explore via:** [Zoho CRM](https://www.zoho.com/crm/) [[1]](https://www.flowzo.ai/best-free-crm-software-india)[[2]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n3. **Freshsales (Free Plan)** \n\t- **Best for:** Clean sales pipelines and AI-assisted lead scoring.\n\t- **Free Tier Limits:** Up to **3 users**.\n\t- **India Context:** Another powerhouse founded in Chennai (Freshworks), providing built-in phone, email, and WhatsApp integration tailored for Indian sales cycles.\n\t- **Explore via:** Freshsales[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n4. **Bitrix24 (Free Plan)** \n\t- **Best for:** Startups wanting an all-in-one workspace (CRM + task management + internal chat).\n\t- **Free Tier Limits:** **Unlimited users** with 5 GB of online storage.\n\t- **India Context:** Ideal if you want to replace separate subscriptions for Slack, Trello, and a basic CRM.\n\t- **Explore via:** Bitrix24[[1]](https://www.flowzo.ai/best-free-crm-software-india)[[2]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n5. **Kylas CRM** \n\t- **Best for:** Growing Indian sales teams that refuse per-user pricing caps.\n\t- **Free Tier Limits:** Unlimited user logins with structured record limits.\n\t- **India Context:** Built natively in India with MSME and local startup workflows in mind.\n\t- **Explore via:** [Kylas](https://www.kylas.io/) [[1]](https://www.flowzo.ai/best-free-crm-software-india)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "HubSpot CRM",
+                  "description": null,
+                  "url": "https://www.hubspot.com/",
+                  "domain": "www.hubspot.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Zoho CRM",
+                  "description": null,
+                  "url": "https://www.zoho.com/crm/",
+                  "domain": "www.zoho.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Kylas",
+                  "description": null,
+                  "url": "https://www.kylas.io/",
+                  "domain": "www.kylas.io"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "FlowZo",
+                  "domain": "www.flowzo.ai",
+                  "url": "https://www.flowzo.ai/best-free-crm-software-india",
+                  "title": "10 Best Free CRM Software in India for Startups (2027)",
+                  "text": "#4HubSpot | Two-person teams using forms, content and inbound lead generation. | 2 users; 1,000 contacts | No expiry"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nofeck.in",
+                  "domain": "nofeck.in",
+                  "url": "https://nofeck.in/free-crm-india-startups-bitrix24-zoho/",
+                  "title": "Best Free CRM for Indian Startups 2026 - Nofeck Technologies",
+                  "text": "HubSpot Free CRM is widely considered the best free CRM for Indian startups in 2026 due to unlimited users and 1 million contact c..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Comparison Summary",
+              "text": null,
+              "markdown": "#### Quick Comparison Summary",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| CRM Platform | Max Free Users | Standout Feature for Indian Startups |\n|---|---|---|\n| **HubSpot** | Unlimited users (contact capped) | Inbound marketing & web forms |\n| **Zoho CRM** | 3 users | Native WhatsApp & GST support |\n| **Freshsales** | 3 users | AI lead scoring & clean sales UX |\n| **Bitrix24** | Unlimited users | Built-in project management & chat |\n| **Kylas** | Unlimited users | Localized sales workflows for India |",
+              "table": {
+                "table_header": [
+                  "CRM Platform",
+                  "Max Free Users",
+                  "Standout Feature for Indian Startups"
+                ],
+                "table_content": [
+                  [
+                    "HubSpot",
+                    "Unlimited users (contact capped)",
+                    "Inbound marketing & web forms"
+                  ],
+                  [
+                    "Zoho CRM",
+                    "3 users",
+                    "Native WhatsApp & GST support"
+                  ],
+                  [
+                    "Freshsales",
+                    "3 users",
+                    "AI lead scoring & clean sales UX"
+                  ],
+                  [
+                    "Bitrix24",
+                    "Unlimited users",
+                    "Built-in project management & chat"
+                  ],
+                  [
+                    "Kylas",
+                    "Unlimited users",
+                    "Localized sales workflows for India"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow down the best fit, tell me:",
+              "markdown": "To narrow down the best fit, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Team size (number of people needing access) Primary channel (WhatsApp, cold calls, or web inbound leads) Business type (B2B SaaS, D2C e-commerce, or service agency)",
+              "markdown": "- **Team size** (number of people needing access)\n- **Primary channel** (WhatsApp, cold calls, or web inbound leads)\n- **Business type** (B2B SaaS, D2C e-commerce, or service agency)",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "FlowZo",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-free-crm-software-india",
+              "title": "10 Best Free CRM Software in India for Startups (2027)",
+              "text": "#4HubSpot | Two-person teams using forms, content and inbound lead generation. | 2 users; 1,000 contacts | No expiry"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "nofeck.in",
+              "domain": "nofeck.in",
+              "url": "https://nofeck.in/free-crm-india-startups-bitrix24-zoho/",
+              "title": "Best Free CRM for Indian Startups 2026 - Nofeck Technologies",
+              "text": "HubSpot Free CRM is widely considered the best free CRM for Indian startups in 2026 due to unlimited users and 1 million contact capacity."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "12041753-3391-0626-0000-6a301ced8617",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0830 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-6a301ced8617"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best performance marketing agency in delhi ncr",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A04|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best performance marketing agency in delhi ncr",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "3.5 Flash-Lite",
+      "datetime": "2026-12-04 17:54:18 +00:00",
+      "markdown": "Delhi NCR is a major hub for digital marketing, with several agencies specializing in data-driven, ROI-focused performance marketing (paid ads, lead generation, and e-commerce scaling).\n\nSome of the prominent and well-regarded agencies known for performance marketing in the Delhi NCR region include:\n\n### 1. Large-Scale & Global Networks (Best for Enterprise & High-Growth Brands)\n\n* **M+C Saatchi Performance (Gurugram):** Part of the global network, their Gurugram team specializes heavily in performance marketing, paid search, paid social, app marketing, and programmatic campaigns across India's diverse markets.\n* **Performics India / iProspect India / Reprise Media:** Major network-backed performance agencies with a strong corporate presence in Gurugram/Delhi NCR, managing high-budget performance, programmatic media, and advanced data analytics.\n\n### 2. Specialized Performance & Digital Agencies (Best for Mid-Market & Scale-ups)\n\n* **Techmagnate (New Delhi):** Highly regarded for combining organic SEO with robust performance marketing and lead-generation frameworks.\n* **AmsDigital (Okhla, New Delhi):** Known for comprehensive digital strategies, brand building, and performance campaigns spanning multiple sectors.\n* **Addtitans Digital (Jasola, New Delhi):** Frequently cited for performance marketing, influencer partnerships, and app store optimization (ASO).\n* **Creative Thinks Media (Noida/Delhi NCR):** Focuses heavily on data-backed PPC, media planning, and conversion-oriented performance execution.\n\n---\n\n### Tips for Choosing the Right Agency\n\nBecause \"performance marketing\" relies entirely on measurable metrics and ROI, keep these factors in mind when selecting a partner:\n\n1.  **Industry Experience:** An agency that has scaled businesses similar to yours (e.g., D2C e-commerce vs. B2B SaaS lead generation) will understand your customer acquisition cost (CAC) and ROAS benchmarks much faster.\n2.  **Transparency in Reporting:** Ensure they offer real-time dashboard access rather than just monthly vanity-metric summaries.\n3.  **Creative + Media Synergy:** Performance marketing today relies heavily on rapid creative testing (ad variations, video hooks). Look for an agency that handles or actively guides creative optimization alongside media buying.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Performance Marketing Agency Delhi | M+C Saatchi Performance",
+          "snippet": " High‑precision campaigns across search, social, OTT, and programmatic. ",
+          "domain": "www.mcsaatchiperformance.com",
+          "url": "https://www.mcsaatchiperformance.com/delhi/#:~:text=High%E2%80%91precision%20campaigns%20across%20search%2C%20social%2C%20OTT%2C%20and%20programmatic.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRfGj920popZztMxz8xHpurDdjNSJ4Spuro0iOQMD0t2pXPoCxGwgoFSTskfOvtEbt925oMaL4Cw-XjS6S9_hMAg_slNlEADZLRlrMIrBPyT80gE2Gedsg",
+          "source_name": "M C Saatchi Performance",
+          "publication_date": null,
+          "markdown": "Part of the global network, their Gurugram team specializes heavily in performance marketing, paid search, paid social, app marketing, and programmatic campaigns across India's diverse markets."
+        },
+        {
+          "type": "gemini_source",
+          "title": "5 Best Digital Marketing Agencies in Delhi NCR in 2025 - Reddit",
+          "snippet": "Website: https://www.techmagnate.com. Known for: SEO and performance \nmarketing. Techmagnate is one of Delhi's oldest SEO-driven agencies, \nspecializing in organi...",
+          "domain": "www.reddit.com",
+          "url": "https://www.reddit.com/r/Techtrickssworld/comments/1ne0eyk/5_best_digital_marketing_agencies_in_delhi_ncr_in/#:~:text=Website%3A%20https%3A%2F%2Fwww.techmagnate.com.%20Known%20for%3A%20SEO%20and%20performance,Website%3A%20https%3A%2F%2Fgoldenmarkers.com.%20Known%20for%3A%20Student%20lead%20generation.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+          "source_name": "Reddit",
+          "publication_date": null,
+          "markdown": "Highly regarded for combining organic SEO with robust performance marketing and lead-generation frameworks."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Performance Marketing Agencies in Delhi",
+          "snippet": " Their notable clients include Vaamveda, Jupiter, Voot and Dainik Bhas+ \nShow morekar. Website : www.addtitans.com. Address : 204, US Complex, 120, \nNH-19, New, J...",
+          "domain": "www.artattackk.com",
+          "url": "https://www.artattackk.com/directory/top-10-performance-marketing-agencies-in-delhi/#:~:text=Their%20notable%20clients%20include%20Vaamveda%2C%20Jupiter%2C%20Voot,Performance%20Marketing%2C%20App%20Store%20Optimization%2C%20Promotional%20Campaigns.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRSvr5ONYJmma270c5cJ7vY1ln_ArqLOTRnUh6RJbSBe4Ebu-fCAD-Tp9KiXHMvUVIDnhRAtVfrNJMphA6dUPLolz6b74XLFGFEHqVmzA",
+          "source_name": "Art Attackk",
+          "publication_date": null,
+          "markdown": "Frequently cited for performance marketing, influencer partnerships, and app store optimization (ASO)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Performance Marketing Agency in Delhi NCR",
+          "snippet": "The comprehensiveness of the service provided by the agency also assures \nclients of the best services by having a detailed understanding of \ndifferent channels a...",
+          "domain": "creativethinksmedia.com",
+          "url": "https://creativethinksmedia.com/best-performance-marketing-agency-in-delhi-ncr/#:~:text=The%20comprehensiveness%20of%20the%20service%20provided%20by,and%20get%20top%20ROI%20from%20their%20ventures.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTmSTMyUbiiFg8V59n5OcbKhTtwPbNfPxLwfBcXWjfP4aAL1yc9ZyUOVqy4oajmQ_0Knx9quwbisaFj4He61LG0WxhEbD84tBAFAVfKXIhkE3DR",
+          "source_name": "Creative Thinks Media",
+          "publication_date": null,
+          "markdown": "Focuses heavily on data-backed PPC, media planning, and conversion-oriented performance execution."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Delhi NCR is a major hub for digital marketing, with several agencies specializing in data-driven, ROI-focused performance marketing (paid ads, lead generation, and e-commerce scaling).",
+          "original_text": "Delhi NCR is a major hub for digital marketing, with several agencies specializing in data-driven, ROI-focused performance marketing (paid ads, lead generation, and e-commerce scaling).",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Some of the prominent and well-regarded agencies known for performance marketing in the Delhi NCR region include:",
+          "original_text": "Some of the prominent and well-regarded agencies known for performance marketing in the Delhi NCR region include:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### 1. Large-Scale & Global Networks (Best for Enterprise & High-Growth Brands)",
+          "original_text": "1. Large-Scale & Global Networks (Best for Enterprise & High-Growth Brands)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "* **M+C Saatchi Performance (Gurugram):** Part of the global network, their Gurugram team specializes heavily in performance marketing, paid search, paid social, app marketing, and programmatic campaigns across India's diverse markets.\n* **Performics India / iProspect India / Reprise Media:** Major network-backed performance agencies with a strong corporate presence in Gurugram/Delhi NCR, managing high-budget performance, programmatic media, and advanced data analytics.",
+          "original_text": "M+C Saatchi Performance (Gurugram): Part of the global network, their Gurugram team specializes heavily in performance marketing, paid search, paid social, app marketing, and programmatic campaigns across India's diverse markets.\nPerformics India / iProspect India / Reprise Media: Major network-backed performance agencies with a strong corporate presence in Gurugram/Delhi NCR, managing high-budget performance, programmatic media, and advanced data analytics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "### 2. Specialized Performance & Digital Agencies (Best for Mid-Market & Scale-ups)",
+          "original_text": "2. Specialized Performance & Digital Agencies (Best for Mid-Market & Scale-ups)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "* **Techmagnate (New Delhi):** Highly regarded for combining organic SEO with robust performance marketing and lead-generation frameworks.\n* **AmsDigital (Okhla, New Delhi):** Known for comprehensive digital strategies, brand building, and performance campaigns spanning multiple sectors.\n* **Addtitans Digital (Jasola, New Delhi):** Frequently cited for performance marketing, influencer partnerships, and app store optimization (ASO).\n* **Creative Thinks Media (Noida/Delhi NCR):** Focuses heavily on data-backed PPC, media planning, and conversion-oriented performance execution.",
+          "original_text": "Techmagnate (New Delhi): Highly regarded for combining organic SEO with robust performance marketing and lead-generation frameworks.\nAmsDigital (Okhla, New Delhi): Known for comprehensive digital strategies, brand building, and performance campaigns spanning multiple sectors.\nAddtitans Digital (Jasola, New Delhi): Frequently cited for performance marketing, influencer partnerships, and app store optimization (ASO).\nCreative Thinks Media (Noida/Delhi NCR): Focuses heavily on data-backed PPC, media planning, and conversion-oriented performance execution.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "### Tips for Choosing the Right Agency",
+          "original_text": "Tips for Choosing the Right Agency",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "Because \"performance marketing\" relies entirely on measurable metrics and ROI, keep these factors in mind when selecting a partner:",
+          "original_text": "Because \"performance marketing\" relies entirely on measurable metrics and ROI, keep these factors in mind when selecting a partner:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 9,
+          "markdown": "1.  **Industry Experience:** An agency that has scaled businesses similar to yours (e.g., D2C e-commerce vs. B2B SaaS lead generation) will understand your customer acquisition cost (CAC) and ROAS benchmarks much faster.\n2.  **Transparency in Reporting:** Ensure they offer real-time dashboard access rather than just monthly vanity-metric summaries.\n3.  **Creative + Media Synergy:** Performance marketing today relies heavily on rapid creative testing (ad variations, video hooks). Look for an agency that handles or actively guides creative optimization alongside media buying.",
+          "original_text": "Industry Experience: An agency that has scaled businesses similar to yours (e.g., D2C e-commerce vs. B2B SaaS lead generation) will understand your customer acquisition cost (CAC) and ROAS benchmarks much faster.\nTransparency in Reporting: Ensure they offer real-time dashboard access rather than just monthly vanity-metric summaries.\nCreative + Media Synergy: Performance marketing today relies heavily on rapid creative testing (ad variations, video hooks). Look for an agency that handles or actively guides creative optimization alongside media buying.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

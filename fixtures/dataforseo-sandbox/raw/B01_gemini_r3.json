@@ -1,0 +1,137 @@
+{
+  "id": "12041746-3391-0626-2000-4dceac02d647",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-4dceac02d647"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-4dceac02d647"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-01 22:16:52 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who transformed modern science by developing the theory of relativity and making foundational contributions to quantum mechanics. His work reshaped humanity's understanding of space, time, gravity, and energy.\n\n![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2pJ538dPIkoFC1IqKVfa3_p91AzBP83jx6PByOqjo83KOiMTeY5dKpkfv&s=10)\n\n---\n\n### Major Scientific Contributions\n\n* **Special Relativity (1905):** Demonstrated that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant, regardless of the motion of the light source. This established that space and time are interwoven into a single continuum (**spacetime**).\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation proves that mass and energy are interchangeable—a tiny amount of mass can be converted into a massive amount of energy, laying the theoretical groundwork for nuclear power.\n* **General Relativity (1915):** Redefined gravity not as an invisible force pulling objects together, but as the curving of spacetime caused by mass and energy. This predicted phenomena later confirmed by observation, including black holes, gravitational waves, and the bending of light around massive stars.\n* **The Photoelectric Effect (1905):** Showed that light behaves not just as a wave, but as discrete packets of energy (photons). This discovery launched the quantum revolution and earned him the **1921 Nobel Prize in Physics**.\n\n### Key Life Milestones\n\n### Legacy Beyond Physics\n\nBeyond his equations, Einstein was an outspoken pacifist, civil rights advocate, and humanist. In 1939, fearing Nazi Germany might develop atomic weapons, he co-signed a letter to President Franklin D. Roosevelt urging the U.S. to research nuclear fission—a catalyst for the Manhattan Project, though Einstein did not work on the bomb and later campaigned vigorously for nuclear disarmament.\n\n*(If you'd like to save this conversation or easily revisit topics later, signing in to a Google Account keeps your chat history synced across sessions.)*\n\nBreak down E=mc² and relativity in simple terms -> Break down E=mc² and Einstein's theories of special and general relativity in simple, everyday terms.\n\nExplore Einstein's debates with Niels Bohr on quantum mechanics -> Tell me about Albert Einstein's famous debates with Niels Bohr over quantum mechanics and 'God does not play dice'.\n\nRead about his 1905 Miracle Year papers -> Explain the four papers Albert Einstein published during his 1905 Miracle Year and why each mattered.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images"
+      ],
+      "items_count": 11,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who transformed modern science by developing the theory of relativity and making foundational contributions to quantum mechanics. His work reshaped humanity's understanding of space, time, gravity, and energy.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who transformed modern science by developing the theory of relativity and making foundational contributions to quantum mechanics. His work reshaped humanity's understanding of space, time, gravity, and energy.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2pJ538dPIkoFC1IqKVfa3_p91AzBP83jx6PByOqjo83KOiMTeY5dKpkfv&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head.jpg",
+              "alt": "Albert Einstein in 1947",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2pJ538dPIkoFC1IqKVfa3_p91AzBP83jx6PByOqjo83KOiMTeY5dKpkfv&s=10",
+              "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2pJ538dPIkoFC1IqKVfa3_p91AzBP83jx6PByOqjo83KOiMTeY5dKpkfv&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Major Scientific Contributions",
+          "original_text": "Major Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Special Relativity (1905):** Demonstrated that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant, regardless of the motion of the light source. This established that space and time are interwoven into a single continuum (**spacetime**).\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation proves that mass and energy are interchangeable—a tiny amount of mass can be converted into a massive amount of energy, laying the theoretical groundwork for nuclear power.\n* **General Relativity (1915):** Redefined gravity not as an invisible force pulling objects together, but as the curving of spacetime caused by mass and energy. This predicted phenomena later confirmed by observation, including black holes, gravitational waves, and the bending of light around massive stars.\n* **The Photoelectric Effect (1905):** Showed that light behaves not just as a wave, but as discrete packets of energy (photons). This discovery launched the quantum revolution and earned him the **1921 Nobel Prize in Physics**.",
+          "original_text": "Special Relativity (1905): Demonstrated that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant, regardless of the motion of the light source. This established that space and time are interwoven into a single continuum (spacetime).\nMass–Energy Equivalence (E = mc^2): Derived from special relativity, this equation proves that mass and energy are interchangeable—a tiny amount of mass can be converted into a massive amount of energy, laying the theoretical groundwork for nuclear power.\nGeneral Relativity (1915): Redefined gravity not as an invisible force pulling objects together, but as the curving of spacetime caused by mass and energy. This predicted phenomena later confirmed by observation, including black holes, gravitational waves, and the bending of light around massive stars.\nThe Photoelectric Effect (1905): Showed that light behaves not just as a wave, but as discrete packets of energy (photons). This discovery launched the quantum revolution and earned him the 1921 Nobel Prize in Physics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Key Life Milestones",
+          "original_text": "Key Life Milestones",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Legacy Beyond Physics",
+          "original_text": "Legacy Beyond Physics",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Beyond his equations, Einstein was an outspoken pacifist, civil rights advocate, and humanist. In 1939, fearing Nazi Germany might develop atomic weapons, he co-signed a letter to President Franklin D. Roosevelt urging the U.S. to research nuclear fission—a catalyst for the Manhattan Project, though Einstein did not work on the bomb and later campaigned vigorously for nuclear disarmament.",
+          "original_text": "Beyond his equations, Einstein was an outspoken pacifist, civil rights advocate, and humanist. In 1939, fearing Nazi Germany might develop atomic weapons, he co-signed a letter to President Franklin D. Roosevelt urging the U.S. to research nuclear fission—a catalyst for the Manhattan Project, though Einstein did not work on the bomb and later campaigned vigorously for nuclear disarmament.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "*(If you'd like to save this conversation or easily revisit topics later, signing in to a Google Account keeps your chat history synced across sessions.)*",
+          "original_text": "(If you'd like to save this conversation or easily revisit topics later, signing in to a Google Account keeps your chat history synced across sessions.)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Break down E=mc² and relativity in simple terms -> Break down E=mc² and Einstein's theories of special and general relativity in simple, everyday terms.",
+          "original_text": "Break down E=mc² and relativity in simple terms -> Break down E=mc² and Einstein's theories of special and general relativity in simple, everyday terms.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Explore Einstein's debates with Niels Bohr on quantum mechanics -> Tell me about Albert Einstein's famous debates with Niels Bohr over quantum mechanics and 'God does not play dice'.",
+          "original_text": "Explore Einstein's debates with Niels Bohr on quantum mechanics -> Tell me about Albert Einstein's famous debates with Niels Bohr over quantum mechanics and 'God does not play dice'.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 11,
+          "markdown": "Read about his 1905 Miracle Year papers -> Explain the four papers Albert Einstein published during his 1905 Miracle Year and why each mattered.",
+          "original_text": "Read about his 1905 Miracle Year papers -> Explain the four papers Albert Einstein published during his 1905 Miracle Year and why each mattered.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

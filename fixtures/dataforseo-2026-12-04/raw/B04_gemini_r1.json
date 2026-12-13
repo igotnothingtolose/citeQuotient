@@ -1,0 +1,331 @@
+{
+  "id": "12041753-3391-0626-0000-50b20d8c34e3",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0354 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-50b20d8c34e3"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "affordable crm with whatsapp integration india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B04|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable crm with whatsapp integration india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:47 +00:00",
+      "markdown": "The best affordable CRMs with WhatsApp integration in India fall into two categories: **full sales CRMs** with native WhatsApp add-ons, and **WhatsApp-first platforms** with built-in lead pipelines.[zivux.ai](https://zivux.ai/integrations/whatsapp-crm#:~:text=Shared%20inbox%2C%20broadcast%20campaigns%2C%20chatbot%2C%20and%20full,is%20whether%20your%20CRM%20is%20keeping%20up.)\n\n### Top Affordable Options in India\n\n| Platform | Category | Starting Price (INR) | Best For |\n| :--- | :--- | :--- | :--- |\n| **Bigin by Zoho** | Full Sales CRM | **₹0** (Free for 1 user); **₹400/user/mo** (Express) | Small teams wanting a true sales pipeline + native WhatsApp inbox |\n| **AiSensy** | WhatsApp-First CRM | **₹0** (Free Forever); **₹1,350–₹1,500/mo** (Basic) | High-volume broadcasts, Click-to-WhatsApp ads, and unlimited agents |\n| **Zaptick** | WhatsApp-First CRM | **₹1,417/mo** (Starter) | SMBs needing AI chatbots, bulk campaigns, and a free website chat widget |\n| **Interakt** (by Jio Haptik) | Commerce & Sales CRM | **₹2,499/mo** (Sales CRM for 5 agents) | D2C brands and Instagram + WhatsApp sellers |\n| **DoubleTick** | WhatsApp Sales CRM | **₹3,000/mo** (Starter, billed annually) | Mobile-first Indian sales teams needing role permissions and no markup on Meta fees |\n| **ZIVUX.AI** | All-in-One SMB CRM | **₹4,000/mo** (includes 7 users) | B2B teams needing WhatsApp quotes, IndiaMART/JustDial capture, and Tally sync |\n\n---\n\n### Which One Fits Your Workflow?\n\n* **Lowest cost per seat (Sales Pipeline focus):** **Bigin by Zoho** is the most budget-friendly traditional CRM in India. It supports native WhatsApp Business API integration, turning incoming chats into pipeline deals. *Note: Once you connect a number to the API, you can no longer use that same number on the standard WhatsApp mob[zivux.ai](https://zivux.ai/integrations/whatsapp-crm#:~:text=How%20It%20Works%20%E2%80%94%20Live%20in%203,see%20reply%20time%20metrics%20on%20your%20dashboard.)ile app.*[www.bigin.com](https://www.bigin.com/whatsapp-pricing-calculator.html#:~:text=*%20Can%20I%20use%20the%20same%20number,Sign%20Up%20For%20Free%20See%20Our%20Pricing.)\n* **Lowest flat fee for multiple agents (Marketing focus):** **AiSensy** charges per platform tier rather than per user seat, making it cheaper if 5+ reps share one WhatsApp number for broadcasts and ad leads.[linkmodus.com](https://linkmodus.com/compare#:~:text=WhatsApp%20messages%20charged%20per%20message%20on%20top.,Read%20the%20comparison.%20*%20LinkModus%20vs%20Interakt.)\n* **B2B & Indian directory leads:** **ZIVUX.AI** or **DoubleTick** work best if you pull leads directly from IndiaMART, JustDial, or Google Sheets and want reps replying from mobile.[zivux.ai](https://zivux.ai/integrations/whatsapp-crm#:~:text=*%20%F0%9F%A4%96%20Auto-Reply%20Chatbot.%20Respond%20to%20inbound,ZIVUX%20and%20trigger%20the%20first%20follow-up%20message.)\n\n### Hidden Cost to Factor In\n\nEvery platform above charges **Meta's per-message/conversation fees** separately via a prepaid wallet.[linkmodus.com](https://linkmodus.com/compare#:~:text=%7C%20Starter%20%2499%2C%20Growth%20%24199%2C%20Advanced%20%24349,confirm%20with%20Gupshup%3B%20enterprise%20by%20quote.%20%7C) In India, customer-initiated service replies within a 24-hour window are free (up to Meta's free tier), while outbound **marketing templates cost roughly ₹0.88–₹1.09 per message** and **utility templates cost ~₹0.12** plus GST.[www.zoho.com](https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html#:~:text=When%20a%20customer%20messages%20you%2C%20a%2024,learn%20more%20about%20these%20conversations%2C%20click%20here.)\n\nCompare Bigin by Zoho vs AiSensy in detail -> Compare Bigin by Zoho vs AiSensy for an Indian small business, including exact feature limits, WhatsApp API setup, and total monthly cost.\n\nFind CRMs that work without WhatsApp Business API -> Which affordable CRMs in India integrate with a regular WhatsApp Business app number without requiring WhatsApp Business API migration?\n\nEstimate my monthly WhatsApp CRM budget -> Help me calculate my total monthly cost for a WhatsApp CRM in India based on my team size and monthly message volume.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp CRM India from ₹4,000/mo | ZIVUX.AI",
+          "snippet": "Shared inbox, broadcast campaigns, chatbot, and full sales pipeline — all \nconnected to WhatsApp Business API. Starting at ₹4,000/month. Start Free \nTrial — 14 Da...",
+          "domain": "zivux.ai",
+          "url": "https://zivux.ai/integrations/whatsapp-crm#:~:text=Shared%20inbox%2C%20broadcast%20campaigns%2C%20chatbot%2C%20and%20full,is%20whether%20your%20CRM%20is%20keeping%20up.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSCd-aBLszeP1dupxVhUnzZO4LaGOxLoCkcqVbyyDs7aXDkbN5bS4Mt07IGJrzPkxVSna77o_1jsMby1HWtNymShkRk",
+          "source_name": "ZIVUX.AI",
+          "publication_date": null,
+          "markdown": "The best affordable CRMs with WhatsApp integration in India fall into two categories: **full sales CRMs** with native WhatsApp add-ons, and **WhatsApp-first platforms** with built-in lead pipelines."
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp CRM India from ₹4,000/mo | ZIVUX.AI",
+          "snippet": "How It Works — Live in 3 Steps. From sign-up to your first WhatsApp lead \ncaptured — typically under 48 hours. * 1. Connect Your WhatsApp Business \nNumber. Link y...",
+          "domain": "zivux.ai",
+          "url": "https://zivux.ai/integrations/whatsapp-crm#:~:text=How%20It%20Works%20%E2%80%94%20Live%20in%203,see%20reply%20time%20metrics%20on%20your%20dashboard.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSCd-aBLszeP1dupxVhUnzZO4LaGOxLoCkcqVbyyDs7aXDkbN5bS4Mt07IGJrzPkxVSna77o_1jsMby1HWtNymShkRk",
+          "source_name": "ZIVUX.AI",
+          "publication_date": null,
+          "markdown": "It supports native <Expansion term=\"WhatsApp Business API\">Meta's official interface that connects a business phone number to CRM software for automated replies, templates, and multi-agent routing.</Expansion> integration, turning incoming chats into pipeline deals."
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp Pricing Calculator | Bigin by Zoho CRM",
+          "snippet": "* Can I use the same number for both the Bigin-WhatsApp integration and \nWhatsApp mobile app? No, you can't use the same number for both the \nBigin-WhatsApp integ...",
+          "domain": "www.bigin.com",
+          "url": "https://www.bigin.com/whatsapp-pricing-calculator.html#:~:text=*%20Can%20I%20use%20the%20same%20number,Sign%20Up%20For%20Free%20See%20Our%20Pricing.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSB-O9ENi5PBc_H-_Gj-BMTkHKbMNXQxzJ78RcjN2X3qbnwbUQl_TlV38RQrBLqdMaGWJ0B1c9QhsVV5hIZGYsg274mXM09P3g",
+          "source_name": "Bigin",
+          "publication_date": null,
+          "markdown": "*Note: Once you connect a number to the API, you can no longer use that same number on the standard WhatsApp mobile app.*"
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best WhatsApp CRM in India (2026), Compared | LinkModus",
+          "snippet": "WhatsApp messages charged per message on top. Read the comparison. * \nLinkModus vs AiSensy. A low-cost WhatsApp marketing and broadcast platform \nfor India, with ...",
+          "domain": "linkmodus.com",
+          "url": "https://linkmodus.com/compare#:~:text=WhatsApp%20messages%20charged%20per%20message%20on%20top.,Read%20the%20comparison.%20*%20LinkModus%20vs%20Interakt.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSqEE2ZcAY197udaDa80GXqOdGPRSsK644wNXaeBzTmxyQilphkLgDrAT7nz2yugE922_elhhrXpUtHdpN1uwQ6R8xNNoGEq5o",
+          "source_name": "LinkModus",
+          "publication_date": null,
+          "markdown": "**AiSensy** charges per platform tier rather than per user seat, making it cheaper if 5+ reps share one WhatsApp number for broadcasts and ad leads."
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp CRM India from ₹4,000/mo | ZIVUX.AI",
+          "snippet": "* 🤖 Auto-Reply Chatbot. Respond to inbound messages 24/7 with \nkeyword-triggered or menu-driven chatbot flows. Qualify leads before a \nhuman ever reads the chat. ...",
+          "domain": "zivux.ai",
+          "url": "https://zivux.ai/integrations/whatsapp-crm#:~:text=*%20%F0%9F%A4%96%20Auto-Reply%20Chatbot.%20Respond%20to%20inbound,ZIVUX%20and%20trigger%20the%20first%20follow-up%20message.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSCd-aBLszeP1dupxVhUnzZO4LaGOxLoCkcqVbyyDs7aXDkbN5bS4Mt07IGJrzPkxVSna77o_1jsMby1HWtNymShkRk",
+          "source_name": "ZIVUX.AI",
+          "publication_date": null,
+          "markdown": "**ZIVUX.AI** or **DoubleTick** work best if you pull leads directly from IndiaMART, JustDial, or Google Sheets and want reps replying from mobile."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best WhatsApp CRM in India (2026), Compared | LinkModus",
+          "snippet": "| Starter $99, Growth $199, Advanced $349 per month ($79 / $159 / $279 \nbilled yearly), priced by monthly active contacts; WhatsApp fees passed \nthrough with no m...",
+          "domain": "linkmodus.com",
+          "url": "https://linkmodus.com/compare#:~:text=%7C%20Starter%20%2499%2C%20Growth%20%24199%2C%20Advanced%20%24349,confirm%20with%20Gupshup%3B%20enterprise%20by%20quote.%20%7C",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSqEE2ZcAY197udaDa80GXqOdGPRSsK644wNXaeBzTmxyQilphkLgDrAT7nz2yugE922_elhhrXpUtHdpN1uwQ6R8xNNoGEq5o",
+          "source_name": "LinkModus",
+          "publication_date": null,
+          "markdown": "Every platform above charges **Meta's per-message/conversation fees** separately via a prepaid wallet."
+        },
+        {
+          "type": "gemini_source",
+          "title": "WhatsApp pricing & credits - Zoho",
+          "snippet": "When a customer messages you, a 24 hour timer called a customer service \nwindow starts. If you are within the window, you can send free-form \nmessages to your cus...",
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html#:~:text=When%20a%20customer%20messages%20you%2C%20a%2024,learn%20more%20about%20these%20conversations%2C%20click%20here.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTlflfCBBnCmSE3a11I0Yct03XX4Zlay-qrmhCLGBlRgh0Noz3_9cRL4T3LfaIzG_E62Sq-1un5xcWubN817RzxM2s1lkhMyQ",
+          "source_name": "Zoho",
+          "publication_date": null,
+          "markdown": "In India, customer-initiated service replies within a 24-hour window are free (up to Meta's free tier), while outbound **marketing templates cost roughly ₹0.88–₹1.09 per message** and **utility templates cost ~₹0.12** plus GST."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best affordable CRMs with WhatsApp integration in India fall into two categories: **full sales CRMs** with native WhatsApp add-ons, and **WhatsApp-first platforms** with built-in lead pipelines.[zivux.ai](https://zivux.ai/integrations/whatsapp-crm#:~:text=Shared%20inbox%2C%20broadcast%20campaigns%2C%20chatbot%2C%20and%20full,is%20whether%20your%20CRM%20is%20keeping%20up.)",
+          "original_text": "The best affordable CRMs with WhatsApp integration in India fall into two categories: full sales CRMs with native WhatsApp add-ons, and WhatsApp-first platforms with built-in lead pipelines.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp CRM India from ₹4,000/mo | ZIVUX.AI",
+              "snippet": "Shared inbox, broadcast campaigns, chatbot, and full sales pipeline — all \nconnected to WhatsApp Business API. Starting at ₹4,000/month. Start Free \nTrial — 14 Da...",
+              "domain": "zivux.ai",
+              "url": "https://zivux.ai/integrations/whatsapp-crm#:~:text=Shared%20inbox%2C%20broadcast%20campaigns%2C%20chatbot%2C%20and%20full,is%20whether%20your%20CRM%20is%20keeping%20up.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSCd-aBLszeP1dupxVhUnzZO4LaGOxLoCkcqVbyyDs7aXDkbN5bS4Mt07IGJrzPkxVSna77o_1jsMby1HWtNymShkRk",
+              "source_name": "ZIVUX.AI",
+              "publication_date": null,
+              "markdown": "The best affordable CRMs with WhatsApp integration in India fall into two categories: **full sales CRMs** with native WhatsApp add-ons, and **WhatsApp-first platforms** with built-in lead pipelines."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top Affordable Options in India",
+          "original_text": "Top Affordable Options in India",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Platform | Category | Starting Price (INR) | Best For |\n| :--- | :--- | :--- | :--- |\n| **Bigin by Zoho** | Full Sales CRM | **₹0** (Free for 1 user); **₹400/user/mo** (Express) | Small teams wanting a true sales pipeline + native WhatsApp inbox |\n| **AiSensy** | WhatsApp-First CRM | **₹0** (Free Forever); **₹1,350–₹1,500/mo** (Basic) | High-volume broadcasts, Click-to-WhatsApp ads, and unlimited agents |\n| **Zaptick** | WhatsApp-First CRM | **₹1,417/mo** (Starter) | SMBs needing AI chatbots, bulk campaigns, and a free website chat widget |\n| **Interakt** (by Jio Haptik) | Commerce & Sales CRM | **₹2,499/mo** (Sales CRM for 5 agents) | D2C brands and Instagram + WhatsApp sellers |\n| **DoubleTick** | WhatsApp Sales CRM | **₹3,000/mo** (Starter, billed annually) | Mobile-first Indian sales teams needing role permissions and no markup on Meta fees |\n| **ZIVUX.AI** | All-in-One SMB CRM | **₹4,000/mo** (includes 7 users) | B2B teams needing WhatsApp quotes, IndiaMART/JustDial capture, and Tally sync |",
+          "original_text": "Platform\tCategory\tStarting Price (INR)\tBest For\nBigin by Zoho\tFull Sales CRM\t₹0 (Free for 1 user); ₹400/user/mo (Express)\tSmall teams wanting a true sales pipeline + native WhatsApp inbox\nAiSensy\tWhatsApp-First CRM\t₹0 (Free Forever); ₹1,350–₹1,500/mo (Basic)\tHigh-volume broadcasts, Click-to-WhatsApp ads, and unlimited agents\nZaptick\tWhatsApp-First CRM\t₹1,417/mo (Starter)\tSMBs needing AI chatbots, bulk campaigns, and a free website chat widget\nInterakt (by Jio Haptik)\tCommerce & Sales CRM\t₹2,499/mo (Sales CRM for 5 agents)\tD2C brands and Instagram + WhatsApp sellers\nDoubleTick\tWhatsApp Sales CRM\t₹3,000/mo (Starter, billed annually)\tMobile-first Indian sales teams needing role permissions and no markup on Meta fees\nZIVUX.AI\tAll-in-One SMB CRM\t₹4,000/mo (includes 7 users)\tB2B teams needing WhatsApp quotes, IndiaMART/JustDial capture, and Tally sync",
+          "table": {
+            "table_header": [
+              "Platform",
+              "Category",
+              "Starting Price (INR)",
+              "Best For"
+            ],
+            "table_content": [
+              [
+                "Bigin by Zoho",
+                "Full Sales CRM",
+                "₹0 (Free for 1 user); ₹400/user/mo (Express)",
+                "Small teams wanting a true sales pipeline + native WhatsApp inbox"
+              ],
+              [
+                "AiSensy",
+                "WhatsApp-First CRM",
+                "₹0 (Free Forever); ₹1,350–₹1,500/mo (Basic)",
+                "High-volume broadcasts, Click-to-WhatsApp ads, and unlimited agents"
+              ],
+              [
+                "Zaptick",
+                "WhatsApp-First CRM",
+                "₹1,417/mo (Starter)",
+                "SMBs needing AI chatbots, bulk campaigns, and a free website chat widget"
+              ],
+              [
+                "Interakt (by Jio Haptik)",
+                "Commerce & Sales CRM",
+                "₹2,499/mo (Sales CRM for 5 agents)",
+                "D2C brands and Instagram + WhatsApp sellers"
+              ],
+              [
+                "DoubleTick",
+                "WhatsApp Sales CRM",
+                "₹3,000/mo (Starter, billed annually)",
+                "Mobile-first Indian sales teams needing role permissions and no markup on Meta fees"
+              ],
+              [
+                "ZIVUX.AI",
+                "All-in-One SMB CRM",
+                "₹4,000/mo (includes 7 users)",
+                "B2B teams needing WhatsApp quotes, IndiaMART/JustDial capture, and Tally sync"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Which One Fits Your Workflow?",
+          "original_text": "Which One Fits Your Workflow?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Lowest cost per seat (Sales Pipeline focus):** **Bigin by Zoho** is the most budget-friendly traditional CRM in India. It supports native WhatsApp Business API integration, turning incoming chats into pipeline deals. *Note: Once you connect a number to the API, you can no longer use that same number on the standard WhatsApp mob[zivux.ai](https://zivux.ai/integrations/whatsapp-crm#:~:text=How%20It%20Works%20%E2%80%94%20Live%20in%203,see%20reply%20time%20metrics%20on%20your%20dashboard.)ile app.*[www.bigin.com](https://www.bigin.com/whatsapp-pricing-calculator.html#:~:text=*%20Can%20I%20use%20the%20same%20number,Sign%20Up%20For%20Free%20See%20Our%20Pricing.)\n* **Lowest flat fee for multiple agents (Marketing focus):** **AiSensy** charges per platform tier rather than per user seat, making it cheaper if 5+ reps share one WhatsApp number for broadcasts and ad leads.[linkmodus.com](https://linkmodus.com/compare#:~:text=WhatsApp%20messages%20charged%20per%20message%20on%20top.,Read%20the%20comparison.%20*%20LinkModus%20vs%20Interakt.)\n* **B2B & Indian directory leads:** **ZIVUX.AI** or **DoubleTick** work best if you pull leads directly from IndiaMART, JustDial, or Google Sheets and want reps replying from mobile.[zivux.ai](https://zivux.ai/integrations/whatsapp-crm#:~:text=*%20%F0%9F%A4%96%20Auto-Reply%20Chatbot.%20Respond%20to%20inbound,ZIVUX%20and%20trigger%20the%20first%20follow-up%20message.)",
+          "original_text": "Lowest cost per seat (Sales Pipeline focus): Bigin by Zoho is the most budget-friendly traditional CRM in India. It supports native WhatsApp Business API integration, turning incoming chats into pipeline deals. Note: Once you connect a number to the API, you can no longer use that same number on the standard WhatsApp mobile app.\nLowest flat fee for multiple agents (Marketing focus): AiSensy charges per platform tier rather than per user seat, making it cheaper if 5+ reps share one WhatsApp number for broadcasts and ad leads.\nB2B & Indian directory leads: ZIVUX.AI or DoubleTick work best if you pull leads directly from IndiaMART, JustDial, or Google Sheets and want reps replying from mobile.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp CRM India from ₹4,000/mo | ZIVUX.AI",
+              "snippet": "How It Works — Live in 3 Steps. From sign-up to your first WhatsApp lead \ncaptured — typically under 48 hours. * 1. Connect Your WhatsApp Business \nNumber. Link y...",
+              "domain": "zivux.ai",
+              "url": "https://zivux.ai/integrations/whatsapp-crm#:~:text=How%20It%20Works%20%E2%80%94%20Live%20in%203,see%20reply%20time%20metrics%20on%20your%20dashboard.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSCd-aBLszeP1dupxVhUnzZO4LaGOxLoCkcqVbyyDs7aXDkbN5bS4Mt07IGJrzPkxVSna77o_1jsMby1HWtNymShkRk",
+              "source_name": "ZIVUX.AI",
+              "publication_date": null,
+              "markdown": "It supports native <Expansion term=\"WhatsApp Business API\">Meta's official interface that connects a business phone number to CRM software for automated replies, templates, and multi-agent routing.</Expansion> integration, turning incoming chats into pipeline deals."
+            },
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp Pricing Calculator | Bigin by Zoho CRM",
+              "snippet": "* Can I use the same number for both the Bigin-WhatsApp integration and \nWhatsApp mobile app? No, you can't use the same number for both the \nBigin-WhatsApp integ...",
+              "domain": "www.bigin.com",
+              "url": "https://www.bigin.com/whatsapp-pricing-calculator.html#:~:text=*%20Can%20I%20use%20the%20same%20number,Sign%20Up%20For%20Free%20See%20Our%20Pricing.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSB-O9ENi5PBc_H-_Gj-BMTkHKbMNXQxzJ78RcjN2X3qbnwbUQl_TlV38RQrBLqdMaGWJ0B1c9QhsVV5hIZGYsg274mXM09P3g",
+              "source_name": "Bigin",
+              "publication_date": null,
+              "markdown": "*Note: Once you connect a number to the API, you can no longer use that same number on the standard WhatsApp mobile app.*"
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best WhatsApp CRM in India (2026), Compared | LinkModus",
+              "snippet": "WhatsApp messages charged per message on top. Read the comparison. * \nLinkModus vs AiSensy. A low-cost WhatsApp marketing and broadcast platform \nfor India, with ...",
+              "domain": "linkmodus.com",
+              "url": "https://linkmodus.com/compare#:~:text=WhatsApp%20messages%20charged%20per%20message%20on%20top.,Read%20the%20comparison.%20*%20LinkModus%20vs%20Interakt.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSqEE2ZcAY197udaDa80GXqOdGPRSsK644wNXaeBzTmxyQilphkLgDrAT7nz2yugE922_elhhrXpUtHdpN1uwQ6R8xNNoGEq5o",
+              "source_name": "LinkModus",
+              "publication_date": null,
+              "markdown": "**AiSensy** charges per platform tier rather than per user seat, making it cheaper if 5+ reps share one WhatsApp number for broadcasts and ad leads."
+            },
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp CRM India from ₹4,000/mo | ZIVUX.AI",
+              "snippet": "* 🤖 Auto-Reply Chatbot. Respond to inbound messages 24/7 with \nkeyword-triggered or menu-driven chatbot flows. Qualify leads before a \nhuman ever reads the chat. ...",
+              "domain": "zivux.ai",
+              "url": "https://zivux.ai/integrations/whatsapp-crm#:~:text=*%20%F0%9F%A4%96%20Auto-Reply%20Chatbot.%20Respond%20to%20inbound,ZIVUX%20and%20trigger%20the%20first%20follow-up%20message.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSCd-aBLszeP1dupxVhUnzZO4LaGOxLoCkcqVbyyDs7aXDkbN5bS4Mt07IGJrzPkxVSna77o_1jsMby1HWtNymShkRk",
+              "source_name": "ZIVUX.AI",
+              "publication_date": null,
+              "markdown": "**ZIVUX.AI** or **DoubleTick** work best if you pull leads directly from IndiaMART, JustDial, or Google Sheets and want reps replying from mobile."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Hidden Cost to Factor In",
+          "original_text": "Hidden Cost to Factor In",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Every platform above charges **Meta's per-message/conversation fees** separately via a prepaid wallet.[linkmodus.com](https://linkmodus.com/compare#:~:text=%7C%20Starter%20%2499%2C%20Growth%20%24199%2C%20Advanced%20%24349,confirm%20with%20Gupshup%3B%20enterprise%20by%20quote.%20%7C) In India, customer-initiated service replies within a 24-hour window are free (up to Meta's free tier), while outbound **marketing templates cost roughly ₹0.88–₹1.09 per message** and **utility templates cost ~₹0.12** plus GST.[www.zoho.com](https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html#:~:text=When%20a%20customer%20messages%20you%2C%20a%2024,learn%20more%20about%20these%20conversations%2C%20click%20here.)",
+          "original_text": "Every platform above charges Meta's per-message/conversation fees separately via a prepaid wallet. In India, customer-initiated service replies within a 24-hour window are free (up to Meta's free tier), while outbound marketing templates cost roughly ₹0.88–₹1.09 per message and utility templates cost ~₹0.12 plus GST.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best WhatsApp CRM in India (2026), Compared | LinkModus",
+              "snippet": "| Starter $99, Growth $199, Advanced $349 per month ($79 / $159 / $279 \nbilled yearly), priced by monthly active contacts; WhatsApp fees passed \nthrough with no m...",
+              "domain": "linkmodus.com",
+              "url": "https://linkmodus.com/compare#:~:text=%7C%20Starter%20%2499%2C%20Growth%20%24199%2C%20Advanced%20%24349,confirm%20with%20Gupshup%3B%20enterprise%20by%20quote.%20%7C",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSqEE2ZcAY197udaDa80GXqOdGPRSsK644wNXaeBzTmxyQilphkLgDrAT7nz2yugE922_elhhrXpUtHdpN1uwQ6R8xNNoGEq5o",
+              "source_name": "LinkModus",
+              "publication_date": null,
+              "markdown": "Every platform above charges **Meta's per-message/conversation fees** separately via a prepaid wallet."
+            },
+            {
+              "type": "gemini_source",
+              "title": "WhatsApp pricing & credits - Zoho",
+              "snippet": "When a customer messages you, a 24 hour timer called a customer service \nwindow starts. If you are within the window, you can send free-form \nmessages to your cus...",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html#:~:text=When%20a%20customer%20messages%20you%2C%20a%2024,learn%20more%20about%20these%20conversations%2C%20click%20here.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTlflfCBBnCmSE3a11I0Yct03XX4Zlay-qrmhCLGBlRgh0Noz3_9cRL4T3LfaIzG_E62Sq-1un5xcWubN817RzxM2s1lkhMyQ",
+              "source_name": "Zoho",
+              "publication_date": null,
+              "markdown": "In India, customer-initiated service replies within a 24-hour window are free (up to Meta's free tier), while outbound **marketing templates cost roughly ₹0.88–₹1.09 per message** and **utility templates cost ~₹0.12** plus GST."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Compare Bigin by Zoho vs AiSensy in detail -> Compare Bigin by Zoho vs AiSensy for an Indian small business, including exact feature limits, WhatsApp API setup, and total monthly cost.",
+          "original_text": "Compare Bigin by Zoho vs AiSensy in detail -> Compare Bigin by Zoho vs AiSensy for an Indian small business, including exact feature limits, WhatsApp API setup, and total monthly cost.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Find CRMs that work without WhatsApp Business API -> Which affordable CRMs in India integrate with a regular WhatsApp Business app number without requiring WhatsApp Business API migration?",
+          "original_text": "Find CRMs that work without WhatsApp Business API -> Which affordable CRMs in India integrate with a regular WhatsApp Business app number without requiring WhatsApp Business API migration?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Estimate my monthly WhatsApp CRM budget -> Help me calculate my total monthly cost for a WhatsApp CRM in India based on my team size and monthly message volume.",
+          "original_text": "Estimate my monthly WhatsApp CRM budget -> Help me calculate my total monthly cost for a WhatsApp CRM in India based on my team size and monthly message volume.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

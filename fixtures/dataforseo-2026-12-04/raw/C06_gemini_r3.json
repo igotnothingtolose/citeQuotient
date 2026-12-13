@@ -1,0 +1,251 @@
+{
+  "id": "12041753-3391-0626-0000-416cf3744acb",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0891 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-416cf3744acb"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best moisturizer for dry skin in winter india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C06|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best moisturizer for dry skin in winter india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:12 +00:00",
+      "markdown": "For dry skin in an Indian winter, **CeraVe Moisturising Cream** and **Bioderma Atoderm Intensive Baume** are the top dermatologist-recommended choices, while **Dot & Key Barrier Repair Moisturizer** is the best budget-friendly option.[www.dermatocare.com](https://www.dermatocare.com/best-moisturizer-india-dermatologist-picks/#:~:text=If%20your%20skin%20feels%20tight%2C%20it%20is,Co%20Ceramide%20%2B%20HA%20Intense%20Moisturizer%20Cream.)\n\nWinter air—especially in dry North Indian cities—strips moisture fast, so you need a thick cream (not a watery gel or thin lotion) that combines water-pulling humectants with barrier-sealing ceramides.[www.aurellabelle.com](https://www.aurellabelle.com/blogs/skincare/moisturiser-for-dry-skin-winter#:~:text=Quick%20answer%3A%20The%20best%20moisturizer%20for%20dry,a%20lighter%20one%20in%20humid%20coastal%20cities.)\n\n### Top Picks for Dry Skin (Face & Body)\n\n| Product | Best For | Key Ingredients | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **CeraVe Moisturising Cream** | Overall best & barrier repair | 3 Essential Ceramides, Hyaluronic Acid | ₹950 – ₹1,250 (177ml) |\n| **Bioderma Atoderm Intensive Baume** | Severely dry, flaky, or itchy skin | Ceramides, Glycerin, Mineral Oil | ₹700 – ₹850 (75ml) |\n| **Cetaphil Moisturising Cream** | Sensitive, easily irritated skin | Niacinamide, Panthenol (B5), Glycerin | ₹500 – ₹720 (80g–100g) |\n| **Dot & Key Barrier Repair Cream** | Budget-friendly daily face cream | 5 Ceramides, Hyaluronic Acid, Rice Water | ₹350 – ₹395 (100g) |\n| **Venusia Max / Aquasoft Max** | Affordable pharmacy picks (face/body) | Shea Butter, Squalane, Glycerin | ₹450 – ₹650 (150g) |\n\n### How to Make Any Winter Moisturizer Work Better\n\n* **Apply on damp skin:** Put your cream on within 60 seconds of washing your face or stepping out of the shower to trap existing water in your skin.[www.nykaa.com](https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.)\n* **Skip hot water:** Hot showers strip your skin's natural oils; use lukewarm water instead.\n* **Go fragrance-free:** Scented creams and essential oils can sting or trigger redness when your skin barrier is already dry and cracked.[mokahwoman.com](https://mokahwoman.com/blogs/blog/winter-moisturiser-oily-dry-indian-skin#:~:text=*%20Fragrance-free%20if%20your%20skin%20is%20sensitive.,of%20petroleum%20jelly%20for%20the%20roughest%20patches.)\n\nCompare the best budget pharmacy moisturizers under ₹500 -> What are the best dermatologist-recommended pharmacy moisturizers for dry skin in India under ₹500?\n\nBuild a simple winter skincare routine for dry skin -> Give me a simple morning and night winter skincare routine for dry, flaky skin.\n\nFind the best heavy-duty body lotions for Indian winters -> What are the best heavy-duty body moisturizers and lotions for extremely dry skin in an Indian winter?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Moisturizer in India (2026): 15 Dermatologist Picks - Dermatocare",
+          "snippet": " If your skin feels tight, it is asking for more. * Beauty of Joseon \nDynasty Cream. * Bioderma Atoderm Intensive Baume. * CeraVe Moisturising \nCrea...",
+          "domain": "www.dermatocare.com",
+          "url": "https://www.dermatocare.com/best-moisturizer-india-dermatologist-picks/#:~:text=If%20your%20skin%20feels%20tight%2C%20it%20is,Co%20Ceramide%20%2B%20HA%20Intense%20Moisturizer%20Cream.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ6-aD6jsAcZjUgscFGXm0TERwMXWYZI8mAnIYvhoUikZZunPuRd95HttJXL-qQbfYORmgdFw1x71NL7Jyiqt9WOP3HyrtE8qkylcIxvxE",
+          "source_name": "Dermatocare",
+          "publication_date": null,
+          "markdown": "For dry skin in an Indian winter, **CeraVe Moisturising Cream** and **Bioderma Atoderm Intensive Baume** are the top dermatologist-recommended choices, while **Dot & Key Barrier Repair Moisturizer** is the best budget-friendly option."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Moisturizer for Dry Skin in Winter: 10 Types to Try - Aurella Belle",
+          "snippet": "Quick answer: The best moisturizer for dry skin in winter pairs a humectant \nsuch as hyaluronic acid or glycerin, which draws water into the skin, with \nan emolli...",
+          "domain": "www.aurellabelle.com",
+          "url": "https://www.aurellabelle.com/blogs/skincare/moisturiser-for-dry-skin-winter#:~:text=Quick%20answer%3A%20The%20best%20moisturizer%20for%20dry,a%20lighter%20one%20in%20humid%20coastal%20cities.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS00zhX-RT6NU5WhmZlV6NC0Bs3tDzV00OFtXTK-Zushd668ZyUUHC18w5VQK41nFigkH6-56yRhCjBl0xoADEdbQauhSD6MiJ_DCQ-txJq",
+          "source_name": "Aurella Belle",
+          "publication_date": null,
+          "markdown": "Winter air—especially in dry North Indian cities—strips moisture fast, so you need a thick cream (not a watery gel or thin lotion) that combines water-pulling <Expansion term=\"humectants\">Ingredients like glycerin and hyaluronic acid that draw moisture into the skin.</Expansion> with barrier-sealing <Expansion term=\"ceramides\">Natural skin lipids that rebuild the outer barrier and prevent water loss.</Expansion>."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Moisturisers in India 2026 for Skin Longevity: Dermatologist-Backed \nPicks - Nykaa",
+          "snippet": "Applying a moisturiser within 60 seconds of washing your face locks in 2x \nmore hydration.",
+          "domain": "www.nykaa.com",
+          "url": "https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+          "source_name": "Nykaa",
+          "publication_date": null,
+          "markdown": "Put your cream on within 60 seconds of washing your face or stepping out of the shower to trap existing water in your skin."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Moisturiser for Oily or Dry Skin in Winter (India) - Mòkah Woman",
+          "snippet": "* Fragrance-free if your skin is sensitive. * A light sealer such as \ndimethicone, so the water stays in. If your skin is dry: * A cream, not a \nthin ...",
+          "domain": "mokahwoman.com",
+          "url": "https://mokahwoman.com/blogs/blog/winter-moisturiser-oily-dry-indian-skin#:~:text=*%20Fragrance-free%20if%20your%20skin%20is%20sensitive.,of%20petroleum%20jelly%20for%20the%20roughest%20patches.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQEdiFiz5WjG5ZrOqEb7qxe228t_4m9qdLgyzTderbiu22JOD_FuIXPrCcNRR_eOxVIb_uFqobU8hJ5dxJHzyVnHNutINFvUdqP",
+          "source_name": "Mòkah Woman",
+          "publication_date": null,
+          "markdown": "Scented creams and essential oils can sting or trigger redness when your skin barrier is already dry and cracked."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "For dry skin in an Indian winter, **CeraVe Moisturising Cream** and **Bioderma Atoderm Intensive Baume** are the top dermatologist-recommended choices, while **Dot & Key Barrier Repair Moisturizer** is the best budget-friendly option.[www.dermatocare.com](https://www.dermatocare.com/best-moisturizer-india-dermatologist-picks/#:~:text=If%20your%20skin%20feels%20tight%2C%20it%20is,Co%20Ceramide%20%2B%20HA%20Intense%20Moisturizer%20Cream.)",
+          "original_text": "For dry skin in an Indian winter, CeraVe Moisturising Cream and Bioderma Atoderm Intensive Baume are the top dermatologist-recommended choices, while Dot & Key Barrier Repair Moisturizer is the best budget-friendly option.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Moisturizer in India (2026): 15 Dermatologist Picks - Dermatocare",
+              "snippet": " If your skin feels tight, it is asking for more. * Beauty of Joseon \nDynasty Cream. * Bioderma Atoderm Intensive Baume. * CeraVe Moisturising \nCrea...",
+              "domain": "www.dermatocare.com",
+              "url": "https://www.dermatocare.com/best-moisturizer-india-dermatologist-picks/#:~:text=If%20your%20skin%20feels%20tight%2C%20it%20is,Co%20Ceramide%20%2B%20HA%20Intense%20Moisturizer%20Cream.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ6-aD6jsAcZjUgscFGXm0TERwMXWYZI8mAnIYvhoUikZZunPuRd95HttJXL-qQbfYORmgdFw1x71NL7Jyiqt9WOP3HyrtE8qkylcIxvxE",
+              "source_name": "Dermatocare",
+              "publication_date": null,
+              "markdown": "For dry skin in an Indian winter, **CeraVe Moisturising Cream** and **Bioderma Atoderm Intensive Baume** are the top dermatologist-recommended choices, while **Dot & Key Barrier Repair Moisturizer** is the best budget-friendly option."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Winter air—especially in dry North Indian cities—strips moisture fast, so you need a thick cream (not a watery gel or thin lotion) that combines water-pulling humectants with barrier-sealing ceramides.[www.aurellabelle.com](https://www.aurellabelle.com/blogs/skincare/moisturiser-for-dry-skin-winter#:~:text=Quick%20answer%3A%20The%20best%20moisturizer%20for%20dry,a%20lighter%20one%20in%20humid%20coastal%20cities.)",
+          "original_text": "Winter air—especially in dry North Indian cities—strips moisture fast, so you need a thick cream (not a watery gel or thin lotion) that combines water-pulling humectants with barrier-sealing ceramides.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Moisturizer for Dry Skin in Winter: 10 Types to Try - Aurella Belle",
+              "snippet": "Quick answer: The best moisturizer for dry skin in winter pairs a humectant \nsuch as hyaluronic acid or glycerin, which draws water into the skin, with \nan emolli...",
+              "domain": "www.aurellabelle.com",
+              "url": "https://www.aurellabelle.com/blogs/skincare/moisturiser-for-dry-skin-winter#:~:text=Quick%20answer%3A%20The%20best%20moisturizer%20for%20dry,a%20lighter%20one%20in%20humid%20coastal%20cities.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS00zhX-RT6NU5WhmZlV6NC0Bs3tDzV00OFtXTK-Zushd668ZyUUHC18w5VQK41nFigkH6-56yRhCjBl0xoADEdbQauhSD6MiJ_DCQ-txJq",
+              "source_name": "Aurella Belle",
+              "publication_date": null,
+              "markdown": "Winter air—especially in dry North Indian cities—strips moisture fast, so you need a thick cream (not a watery gel or thin lotion) that combines water-pulling <Expansion term=\"humectants\">Ingredients like glycerin and hyaluronic acid that draw moisture into the skin.</Expansion> with barrier-sealing <Expansion term=\"ceramides\">Natural skin lipids that rebuild the outer barrier and prevent water loss.</Expansion>."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### Top Picks for Dry Skin (Face & Body)",
+          "original_text": "Top Picks for Dry Skin (Face & Body)",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "markdown": "| Product | Best For | Key Ingredients | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **CeraVe Moisturising Cream** | Overall best & barrier repair | 3 Essential Ceramides, Hyaluronic Acid | ₹950 – ₹1,250 (177ml) |\n| **Bioderma Atoderm Intensive Baume** | Severely dry, flaky, or itchy skin | Ceramides, Glycerin, Mineral Oil | ₹700 – ₹850 (75ml) |\n| **Cetaphil Moisturising Cream** | Sensitive, easily irritated skin | Niacinamide, Panthenol (B5), Glycerin | ₹500 – ₹720 (80g–100g) |\n| **Dot & Key Barrier Repair Cream** | Budget-friendly daily face cream | 5 Ceramides, Hyaluronic Acid, Rice Water | ₹350 – ₹395 (100g) |\n| **Venusia Max / Aquasoft Max** | Affordable pharmacy picks (face/body) | Shea Butter, Squalane, Glycerin | ₹450 – ₹650 (150g) |",
+          "original_text": "Product\tBest For\tKey Ingredients\tApprox. Price\nCeraVe Moisturising Cream\tOverall best & barrier repair\t3 Essential Ceramides, Hyaluronic Acid\t₹950 – ₹1,250 (177ml)\nBioderma Atoderm Intensive Baume\tSeverely dry, flaky, or itchy skin\tCeramides, Glycerin, Mineral Oil\t₹700 – ₹850 (75ml)\nCetaphil Moisturising Cream\tSensitive, easily irritated skin\tNiacinamide, Panthenol (B5), Glycerin\t₹500 – ₹720 (80g–100g)\nDot & Key Barrier Repair Cream\tBudget-friendly daily face cream\t5 Ceramides, Hyaluronic Acid, Rice Water\t₹350 – ₹395 (100g)\nVenusia Max / Aquasoft Max\tAffordable pharmacy picks (face/body)\tShea Butter, Squalane, Glycerin\t₹450 – ₹650 (150g)",
+          "table": {
+            "table_header": [
+              "Product",
+              "Best For",
+              "Key Ingredients",
+              "Approx. Price"
+            ],
+            "table_content": [
+              [
+                "CeraVe Moisturising Cream",
+                "Overall best & barrier repair",
+                "3 Essential Ceramides, Hyaluronic Acid",
+                "₹950 – ₹1,250 (177ml)"
+              ],
+              [
+                "Bioderma Atoderm Intensive Baume",
+                "Severely dry, flaky, or itchy skin",
+                "Ceramides, Glycerin, Mineral Oil",
+                "₹700 – ₹850 (75ml)"
+              ],
+              [
+                "Cetaphil Moisturising Cream",
+                "Sensitive, easily irritated skin",
+                "Niacinamide, Panthenol (B5), Glycerin",
+                "₹500 – ₹720 (80g–100g)"
+              ],
+              [
+                "Dot & Key Barrier Repair Cream",
+                "Budget-friendly daily face cream",
+                "5 Ceramides, Hyaluronic Acid, Rice Water",
+                "₹350 – ₹395 (100g)"
+              ],
+              [
+                "Venusia Max / Aquasoft Max",
+                "Affordable pharmacy picks (face/body)",
+                "Shea Butter, Squalane, Glycerin",
+                "₹450 – ₹650 (150g)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### How to Make Any Winter Moisturizer Work Better",
+          "original_text": "How to Make Any Winter Moisturizer Work Better",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "* **Apply on damp skin:** Put your cream on within 60 seconds of washing your face or stepping out of the shower to trap existing water in your skin.[www.nykaa.com](https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.)\n* **Skip hot water:** Hot showers strip your skin's natural oils; use lukewarm water instead.\n* **Go fragrance-free:** Scented creams and essential oils can sting or trigger redness when your skin barrier is already dry and cracked.[mokahwoman.com](https://mokahwoman.com/blogs/blog/winter-moisturiser-oily-dry-indian-skin#:~:text=*%20Fragrance-free%20if%20your%20skin%20is%20sensitive.,of%20petroleum%20jelly%20for%20the%20roughest%20patches.)",
+          "original_text": "Apply on damp skin: Put your cream on within 60 seconds of washing your face or stepping out of the shower to trap existing water in your skin.\nSkip hot water: Hot showers strip your skin's natural oils; use lukewarm water instead.\nGo fragrance-free: Scented creams and essential oils can sting or trigger redness when your skin barrier is already dry and cracked.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Moisturisers in India 2026 for Skin Longevity: Dermatologist-Backed \nPicks - Nykaa",
+              "snippet": "Applying a moisturiser within 60 seconds of washing your face locks in 2x \nmore hydration.",
+              "domain": "www.nykaa.com",
+              "url": "https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+              "source_name": "Nykaa",
+              "publication_date": null,
+              "markdown": "Put your cream on within 60 seconds of washing your face or stepping out of the shower to trap existing water in your skin."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Moisturiser for Oily or Dry Skin in Winter (India) - Mòkah Woman",
+              "snippet": "* Fragrance-free if your skin is sensitive. * A light sealer such as \ndimethicone, so the water stays in. If your skin is dry: * A cream, not a \nthin ...",
+              "domain": "mokahwoman.com",
+              "url": "https://mokahwoman.com/blogs/blog/winter-moisturiser-oily-dry-indian-skin#:~:text=*%20Fragrance-free%20if%20your%20skin%20is%20sensitive.,of%20petroleum%20jelly%20for%20the%20roughest%20patches.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQEdiFiz5WjG5ZrOqEb7qxe228t_4m9qdLgyzTderbiu22JOD_FuIXPrCcNRR_eOxVIb_uFqobU8hJ5dxJHzyVnHNutINFvUdqP",
+              "source_name": "Mòkah Woman",
+              "publication_date": null,
+              "markdown": "Scented creams and essential oils can sting or trigger redness when your skin barrier is already dry and cracked."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Compare the best budget pharmacy moisturizers under ₹500 -> What are the best dermatologist-recommended pharmacy moisturizers for dry skin in India under ₹500?",
+          "original_text": "Compare the best budget pharmacy moisturizers under ₹500 -> What are the best dermatologist-recommended pharmacy moisturizers for dry skin in India under ₹500?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Build a simple winter skincare routine for dry skin -> Give me a simple morning and night winter skincare routine for dry, flaky skin.",
+          "original_text": "Build a simple winter skincare routine for dry skin -> Give me a simple morning and night winter skincare routine for dry, flaky skin.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Find the best heavy-duty body lotions for Indian winters -> What are the best heavy-duty body moisturizers and lotions for extremely dry skin in an Indian winter?",
+          "original_text": "Find the best heavy-duty body lotions for Indian winters -> What are the best heavy-duty body moisturizers and lotions for extremely dry skin in an Indian winter?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,859 @@
+{
+  "id": "12041753-3391-0066-0000-eada4843f1c0",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0456 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-eada4843f1c0"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "noida mein best digital marketing agency kaunsi hai",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A07|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "noida mein best digital marketing agency kaunsi hai",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=noida%20mein%20best%20digital%20marketing%20agency%20kaunsi%20hai&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:55:42 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Online appointments",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDiHnkd-ZLs366sPuxUaMRKQHL6Yvg:1796406847581&q=online+appointments+noida+mein+best+digital+marketing+agency+kaunsi+hai&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXuoZyB8v8_GEyU-LBloMfZ0wad7Fty-R8QMSOiHaA7Qufz-khH3Usu567PJapeHd8ChvT-n1FqMpYz_pqK8gG5lBeNxRuPqKQbpjfSIQfVzfCm6BNJN9qfVhFLqIeA7U7LPVJX38A2w0KOcm2OxUW2if2799xq0fiEOEXPedSEJjsjZpzhaVqbQmZ_3SxKCuArfYpR47L1zvkQOJP7hrHeexXww4cP8MwTOE9k7--0o77JCWyYwdhezbtUPiR_tjMWZv5Aq8ihch1KTKkaGRJCCRAhfVZ6LVB2VBR3LRsEVPaJsuG&sa=X&ved=2ahUKEwivlJaAqbqYAxVge_UHHRRaPR0QxKsJKAB6BAgdEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Open now",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDiHnkd-ZLs366sPuxUaMRKQHL6Yvg:1796406847581&q=noida+mein+best+digital+marketing+agency+kaunsi+hai+open+now&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXwD1vUADjI-lfgCnULhcr1ctzPPiM3XOxf5Mf8UbBQMepIz_xjLwIO781HXxdFA6umslcMrr0DwDJyeURXwz2l3-yTSYU5gWO2ZQ67tobEm_uVH-Qbf8PUmZopl6-I20T6kPNKH2KdiJ9mCgQieMXX6B-h7YSgBPg6nYl7PAEd3XMrHtftRUSYb5k21D6T38lNikPcjb1Lwa-WGZut_MrdBE2V7sQ8JrlDJUgfMUXoBZi06ox&sa=X&ved=2ahUKEwivlJaAqbqYAxVge_UHHRRaPR0QxKsJKAF6BAgfEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Top rated",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDiHnkd-ZLs366sPuxUaMRKQHL6Yvg:1796406847581&q=top+rated+noida+mein+best+digital+marketing+agency+kaunsi+hai&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflX9rI-x99mAj6DdQWPcEMKPLRXmbQNbHaCd66AsE3XwNaERKOn4emWJ6dp8sKrpRKUHOQZhcbzRG4LoAclqTnCaSSIgFuMlhid1i9f1XgU67WvHGteygfC1vh8Ho5I9Wsxs5X0itt4azs3Y6dGSCCA_SW2zxen9mTfbebn08-gh43yK9pYRPO-zD6L0hXgPZis1aEsZEg21db8cpd9w5YZRXj-eQzlXZgUG-4BN5KhCkOBPsHo&sa=X&ved=2ahUKEwivlJaAqbqYAxVge_UHHRRaPR0QxKsJKAJ6BAgeEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "local_pack",
+        "people_also_ask",
+        "organic"
+      ],
+      "se_results_count": 96,
+      "pages_count": 1,
+      "items_count": 14,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Noida mein koi ek \"best\" agency har business ke liye alag ho sakti hai, lekin **EZ Rankings**,  [Highlight start] **Techmagnate**, **DigiDir** , aur **Moris Media** [Highlight end] kuch sabse jaani-maani agencies hain.[[1]](https://www.roihunt.in/top-digital-marketing-companies-in-noida/)[[2]](https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida)[[3]](https://agencies.semrush.com/list/web-design/business-professional-services/noida/)[[4]](https://translate.google.com/translate?u=https://www.quora.com/What-is-the-best-digital-marketing-agency-in-Noida-leads-and-growth-experts&hl=en&sl=en&tl=en&client=sge)Aapki zaroorat ke hisaab se kuch top options ye hain:\n\n- **EZ Rankings:** SEO, PPC, aur ORM ke kaam ke liye kaafi popular hai, jinke paas 16+ saal ka experience hai. Aap inki profile [Semrush Agency Directory](https://agencies.semrush.com/list/web-design/business-professional-services/noida/) par dekh sakte hain.[[1]](https://agencies.semrush.com/list/web-design/business-professional-services/noida/)[[2]](https://www.roihunt.in/top-digital-marketing-companies-in-noida/)\n- **Techmagnate:** SEO, paid ads, aur performance marketing ke liye Delhi NCR mein ek jaana-maana naam hai.[[1]](https://translate.google.com/translate?u=https://www.quora.com/What-is-the-best-digital-marketing-agency-in-Noida-leads-and-growth-experts&hl=en&sl=en&tl=en&client=sge)\n- **DigiDir:** E-commerce marketplaces (jaise Amazon, Flipkart) aur performance marketing mein kaafi active hai.[[1]](https://www.linkedin.com/pulse/top-10-digital-marketing-agencies-noida-jay-prajapat-ncm6c)[[2]](https://www.roihunt.in/top-digital-marketing-companies-in-noida/)\n- **Moris Media:** SEO, social media management, aur content marketing ke customized packages ke liye jaani jaati hai. Aap unki [Moris Media Noida Page](https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida) par details check kar sakte hain.[[1]](https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida)[[2]](https://www.morismedia.in/noidas-top-10-marketing-agencies-2025-india-delhi-noida)\n- **Taksh IT Solutions:** Digital marketing aur web development dono services ke liye Noida aur NCR mein kaam karti hai. Aap unka [Taksh IT Solutions Guide](https://blog.takshitsolutions.com/top-10-digital-marketing-companies-in-noida-delhi-ncr-a-complete-guide-for-businesses-in-2026) dekh sakte hain.[[1]](https://blog.takshitsolutions.com/top-10-digital-marketing-companies-in-noida-delhi-ncr-a-complete-guide-for-businesses-in-2026)\n\nAgency select karte waqt unke past case studies, reporting transparency, aur aapke industry experience ko zaroor check karein.Aapke **business ya brand** ke liye kaunsi services sabse zaroori hain (jaise **SEO**, **Google/Meta Ads**, **social media** , ya **e-commerce** ), aur aapka **monthly budget** kitna hai? Iske hisaab se options aur narrow down kiye ja sakte hain.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Noida mein koi ek \"best\" agency har business ke liye alag ho sakti hai, lekin EZ Rankings,  [Highlight start] Techmagnate, DigiDir, aur Moris Media [Highlight end]  kuch sabse jaani-maani agencies hain.",
+              "markdown": "Noida mein koi ek \"best\" agency har business ke liye alag ho sakti hai, lekin **EZ Rankings**,  [Highlight start] **Techmagnate**, **DigiDir** , aur **Moris Media** [Highlight end] kuch sabse jaani-maani agencies hain.[[1]](https://www.roihunt.in/top-digital-marketing-companies-in-noida/)[[2]](https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida)[[3]](https://agencies.semrush.com/list/web-design/business-professional-services/noida/)[[4]](https://translate.google.com/translate?u=https://www.quora.com/What-is-the-best-digital-marketing-agency-in-Noida-leads-and-growth-experts&hl=en&sl=en&tl=en&client=sge)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "ROI Hunt",
+                  "domain": "www.roihunt.in",
+                  "url": "https://www.roihunt.in/top-digital-marketing-companies-in-noida/",
+                  "title": "Top 10 Digital Marketing Companies in Noida (2026) - ROI Hunt",
+                  "text": "Table_title: Quick Comparison of the Best Digital Marketing Companies in Noida Table_content: | # | Agency | Stands Out For | | --"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Moris Media",
+                  "domain": "www.morismedia.in",
+                  "url": "https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida",
+                  "title": "Moris Media: Noida's Top Digital Marketing Agency in 2026",
+                  "text": "# Moris Media: Noida's Top Digital Marketing Agency in 2026 Are you searching for the best digital marketing agency in Noida to ta..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Semrush Agency Partners",
+                  "domain": "agencies.semrush.com",
+                  "url": "https://agencies.semrush.com/list/web-design/business-professional-services/noida/",
+                  "title": "Best B2B Services Web Design Companies in Noida 2026",
+                  "text": "Discover the most skilled marketing agencies from our community to outsource your marketing to. * EZ Rankings Ai-Enabled Digital M..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Quora",
+                  "domain": "translate.google.com",
+                  "url": "https://translate.google.com/translate?u=https://www.quora.com/What-is-the-best-digital-marketing-agency-in-Noida-leads-and-growth-experts&hl=en&sl=en&tl=en&client=sge",
+                  "title": "What is the best digital marketing agency in Noida, leads and ...",
+                  "text": "However, below I'm sharing some of the best reputable digital marketing companies in the Noida and Delhi NCR region in India: * Di..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Aapki zaroorat ke hisaab se kuch top options ye hain:",
+              "markdown": "Aapki zaroorat ke hisaab se kuch top options ye hain:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "EZ Rankings: SEO, PPC, aur ORM ke kaam ke liye kaafi popular hai, jinke paas 16+ saal ka experience hai. Aap inki profile Semrush Agency Directory par dekh sakte hain. Techmagnate: SEO, paid ads, aur performance marketing ke liye Delhi NCR mein ek jaana-maana naam hai. DigiDir: E-commerce marketplaces (jaise Amazon, Flipkart) aur performance marketing mein kaafi active hai. Moris Media: SEO, social media management, aur content marketing ke customized packages ke liye jaani jaati hai. Aap unki Moris Media Noida Page par details check kar sakte hain. Taksh IT Solutions: Digital marketing aur web development dono services ke liye Noida aur NCR mein kaam karti hai. Aap unka Taksh IT Solutions Guide dekh sakte hain.",
+              "markdown": "- **EZ Rankings:** SEO, PPC, aur ORM ke kaam ke liye kaafi popular hai, jinke paas 16+ saal ka experience hai. Aap inki profile [Semrush Agency Directory](https://agencies.semrush.com/list/web-design/business-professional-services/noida/) par dekh sakte hain.[[1]](https://agencies.semrush.com/list/web-design/business-professional-services/noida/)[[2]](https://www.roihunt.in/top-digital-marketing-companies-in-noida/)\n- **Techmagnate:** SEO, paid ads, aur performance marketing ke liye Delhi NCR mein ek jaana-maana naam hai.[[1]](https://translate.google.com/translate?u=https://www.quora.com/What-is-the-best-digital-marketing-agency-in-Noida-leads-and-growth-experts&hl=en&sl=en&tl=en&client=sge)\n- **DigiDir:** E-commerce marketplaces (jaise Amazon, Flipkart) aur performance marketing mein kaafi active hai.[[1]](https://www.linkedin.com/pulse/top-10-digital-marketing-agencies-noida-jay-prajapat-ncm6c)[[2]](https://www.roihunt.in/top-digital-marketing-companies-in-noida/)\n- **Moris Media:** SEO, social media management, aur content marketing ke customized packages ke liye jaani jaati hai. Aap unki [Moris Media Noida Page](https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida) par details check kar sakte hain.[[1]](https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida)[[2]](https://www.morismedia.in/noidas-top-10-marketing-agencies-2025-india-delhi-noida)\n- **Taksh IT Solutions:** Digital marketing aur web development dono services ke liye Noida aur NCR mein kaam karti hai. Aap unka [Taksh IT Solutions Guide](https://blog.takshitsolutions.com/top-10-digital-marketing-companies-in-noida-delhi-ncr-a-complete-guide-for-businesses-in-2026) dekh sakte hain.[[1]](https://blog.takshitsolutions.com/top-10-digital-marketing-companies-in-noida-delhi-ncr-a-complete-guide-for-businesses-in-2026)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Semrush Agency Directory",
+                  "description": null,
+                  "url": "https://agencies.semrush.com/list/web-design/business-professional-services/noida/",
+                  "domain": "agencies.semrush.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Moris Media Noida Page",
+                  "description": null,
+                  "url": "https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida",
+                  "domain": "www.morismedia.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Taksh IT Solutions Guide",
+                  "description": null,
+                  "url": "https://blog.takshitsolutions.com/top-10-digital-marketing-companies-in-noida-delhi-ncr-a-complete-guide-for-businesses-in-2026",
+                  "domain": "blog.takshitsolutions.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Semrush Agency Partners",
+                  "domain": "agencies.semrush.com",
+                  "url": "https://agencies.semrush.com/list/web-design/business-professional-services/noida/",
+                  "title": "Best B2B Services Web Design Companies in Noida 2026",
+                  "text": "Discover the most skilled marketing agencies from our community to outsource your marketing to. * EZ Rankings Ai-Enabled Digital M..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "ROI Hunt",
+                  "domain": "www.roihunt.in",
+                  "url": "https://www.roihunt.in/top-digital-marketing-companies-in-noida/",
+                  "title": "Top 10 Digital Marketing Companies in Noida (2026) - ROI Hunt",
+                  "text": "Table_title: Quick Comparison of the Best Digital Marketing Companies in Noida Table_content: | # | Agency | Stands Out For | | --- | --- | --- | | 3 | EZ Rankings..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Quora",
+                  "domain": "translate.google.com",
+                  "url": "https://translate.google.com/translate?u=https://www.quora.com/What-is-the-best-digital-marketing-agency-in-Noida-leads-and-growth-experts&hl=en&sl=en&tl=en&client=sge",
+                  "title": "What is the best digital marketing agency in Noida, leads and ...",
+                  "text": "However, below I'm sharing some of the best reputable digital marketing companies in the Noida and Delhi NCR region in India: * DigitalBerge: Known for its compreh..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LinkedIn",
+                  "domain": "www.linkedin.com",
+                  "url": "https://www.linkedin.com/pulse/top-10-digital-marketing-agencies-noida-jay-prajapat-ncm6c",
+                  "title": "TOP 10 DIGITAL MARKETING AGENCIES IN NOIDA - LinkedIn",
+                  "text": "4. DigiDir. Digidir is a dynamic digital marketing agency located in Noida, renowned for its creative and analytical approach to o..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Moris Media",
+                  "domain": "www.morismedia.in",
+                  "url": "https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida",
+                  "title": "Moris Media: Noida's Top Digital Marketing Agency in 2026",
+                  "text": "# Moris Media: Noida's Top Digital Marketing Agency in 2026 Are you searching for the best digital marketing agency in Noida to ta..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Moris Media",
+                  "domain": "www.morismedia.in",
+                  "url": "https://www.morismedia.in/noidas-top-10-marketing-agencies-2025-india-delhi-noida",
+                  "title": "Top 10 Marketing Agencies, Firms & Consultancies in Noida ...",
+                  "text": "Trusted by over 500 brands, Moris Media is 2026's No. 1 Digital Marketing Agency in Noida. With over 10 years of experience, 500+ ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Taksh IT Solutions",
+                  "domain": "blog.takshitsolutions.com",
+                  "url": "https://blog.takshitsolutions.com/top-10-digital-marketing-companies-in-noida-delhi-ncr-a-complete-guide-for-businesses-in-2026",
+                  "title": "Top 10 Digital Marketing Companies in Noida, Delhi NCR",
+                  "text": "# 1. Taksh IT Solutions Private Limited Taksh IT Solutions Private Limited is a leading digital marketing and web development comp..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Agency select karte waqt unke past case studies, reporting transparency, aur aapke industry experience ko zaroor check karein.",
+              "markdown": "Agency select karte waqt unke past case studies, reporting transparency, aur aapke industry experience ko zaroor check karein.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Aapke business ya brand ke liye kaunsi services sabse zaroori hain (jaise SEO, Google/Meta Ads, social media, ya e-commerce ), aur aapka monthly budget kitna hai? Iske hisaab se options aur narrow down kiye ja sakte hain.",
+              "markdown": "Aapke **business ya brand** ke liye kaunsi services sabse zaroori hain (jaise **SEO**, **Google/Meta Ads**, **social media** , ya **e-commerce** ), aur aapka **monthly budget** kitna hai? Iske hisaab se options aur narrow down kiye ja sakte hain.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Quora",
+              "domain": "translate.google.com",
+              "url": "https://translate.google.com/translate?u=https://www.quora.com/What-is-the-best-digital-marketing-agency-in-Noida-leads-and-growth-experts&hl=en&sl=en&tl=en&client=sge",
+              "title": "What is the best digital marketing agency in Noida, leads and ...",
+              "text": "However, below I'm sharing some of the best reputable digital marketing companies in the Noida and Delhi NCR region in India: * DigitalBerge: Known for its compreh..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "ROI Hunt",
+              "domain": "www.roihunt.in",
+              "url": "https://www.roihunt.in/top-digital-marketing-companies-in-noida/",
+              "title": "Top 10 Digital Marketing Companies in Noida (2026) - ROI Hunt",
+              "text": "Table_title: Quick Comparison of the Best Digital Marketing Companies in Noida Table_content: | # | Agency | Stands Out For | | --- | --- | --- | | 3 | EZ Rankings..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "LinkedIn",
+              "domain": "www.linkedin.com",
+              "url": "https://www.linkedin.com/pulse/top-10-digital-marketing-agencies-noida-jay-prajapat-ncm6c",
+              "title": "TOP 10 DIGITAL MARKETING AGENCIES IN NOIDA - LinkedIn",
+              "text": "4. DigiDir. Digidir is a dynamic digital marketing agency located in Noida, renowned for its creative and analytical approach to online marketing. The agency focus..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Moris Media",
+              "domain": "www.morismedia.in",
+              "url": "https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida",
+              "title": "Moris Media: Noida's Top Digital Marketing Agency in 2026",
+              "text": "# Moris Media: Noida's Top Digital Marketing Agency in 2026 Are you searching for the best digital marketing agency in Noida to ta..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Semrush Agency Partners",
+              "domain": "agencies.semrush.com",
+              "url": "https://agencies.semrush.com/list/web-design/business-professional-services/noida/",
+              "title": "Best B2B Services Web Design Companies in Noida 2026",
+              "text": "Discover the most skilled marketing agencies from our community to outsource your marketing to. * EZ Rankings Ai-Enabled Digital M..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Moris Media",
+              "domain": "www.morismedia.in",
+              "url": "https://www.morismedia.in/noidas-top-10-marketing-agencies-2025-india-delhi-noida",
+              "title": "Top 10 Marketing Agencies, Firms & Consultancies in Noida ...",
+              "text": "Trusted by over 500 brands, Moris Media is 2026's No. 1 Digital Marketing Agency in Noida. With over 10 years of experience, 500+ ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Taksh IT Solutions",
+              "domain": "blog.takshitsolutions.com",
+              "url": "https://blog.takshitsolutions.com/top-10-digital-marketing-companies-in-noida-delhi-ncr-a-complete-guide-for-businesses-in-2026",
+              "title": "Top 10 Digital Marketing Companies in Noida, Delhi NCR",
+              "text": "# 1. Taksh IT Solutions Private Limited Taksh IT Solutions Private Limited is a leading digital marketing and web development comp..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+          "description": "10+ years in business · S-01, VDS Business Building \nOpen 24 hours \nProvides: Best Digital Marketing Agency Near Me \n",
+          "domain": "praharx.com",
+          "phone": "088028 01381",
+          "booking_url": null,
+          "url": "https://praharx.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 353,
+            "rating_max": 5
+          },
+          "cid": "17364800834406044605",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "Digital Magma - Digital Marketing Company & AI SEO Agency",
+          "description": "5+ years in business \nOpen 24 hours \nOnline appointments \n",
+          "domain": "digitalmagma.com",
+          "phone": "079823 19697",
+          "booking_url": null,
+          "url": "https://digitalmagma.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 102,
+            "rating_max": 5
+          },
+          "cid": "15651568334211024724",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Growstrom | Digital Marketing Agency In Noida",
+          "description": "Block - A, 03 \nOpen 24 hours \nOnline appointments · On-site services not available \n",
+          "domain": "growstrom.com",
+          "phone": "095403 97118",
+          "booking_url": null,
+          "url": "https://growstrom.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 9,
+            "rating_max": 5
+          },
+          "cid": "17287509297138142849",
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "डिजिटल मार्केटिंग के लिए कौन सी कंपनी बेस्ट है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "डिजिटल मार्केटिंग की 1 महीने की सैलरी कितनी होती है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "डिजिटल मार्केटिंग करने के बाद कौन सी नौकरी मिलती है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "डिजिटल मार्केटिंग कौन कर सकता है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "founderpal.ai",
+          "title": "10 Best Marketing Agencies in Noida [2026 Updated]",
+          "url": "https://founderpal.ai/best-marketing-agencies/noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://founderpal.ai › best-marketing-agencies › noida",
+          "website_name": "FounderPal",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "1. Techmagnate. Focus: Performance marketing, SEO, and analytics. · 2. Digital Vidya. Focus: Digital marketing training and consulting. · 3. Brandloom Consulting. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. Techmagnate"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://founderpal.ai/best-marketing-agencies/noida#:~:text=1.%20Techmagnate,Performance%20marketing%2C%20SEO%2C%20and%20analytics.&text=2.%20Digital%20Vidya,Digital%20marketing%20training%20and%20consulting.&text=3.%20Brandloom%20Consulting",
+              "domain": "founderpal.ai"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "getbusiness.co.in",
+          "title": "Digital Marketing Agencies in Noida – 46 Listed",
+          "url": "https://getbusiness.co.in/services/digital-marketing-agencies/uttar-pradesh/noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://getbusiness.co.in › ... › Uttar Pradesh",
+          "website_name": "GetBusiness",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "NOIDA Digital Marketing Agencies. GetBusiness has 46 listings under Digital Marketing Agencies in Noida. Noida Zeltis Infotech is a digital marketing company ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "NOIDA Digital Marketing Agencies",
+            "Digital Marketing Agencies",
+            "Noida",
+            "digital marketing company"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "adrankify.com",
+          "title": "Top Digital Marketing Agency in Noida?",
+          "url": "https://adrankify.com/top-digital-marketing-agency-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://adrankify.com › top-digital...",
+          "website_name": "Adrankify",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "27 Oct 2025 — Top Digital Marketing Agency in Noida? offering SEO, Google Ads, social media, and AI-driven marketing. AdRankify delivers measurable results ...",
+          "pre_snippet": "10/27/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 9671,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "AdRankify"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-10-27 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "catchexperts.com",
+          "title": "Best Social Media Marketing Agencies in Noida, India",
+          "url": "https://catchexperts.com/social-media-marketing/agencies/india/noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://catchexperts.com › ... › Agencies › India",
+          "website_name": "catchexperts.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Social Media Marketing Agencies in Noida · PixelCrayons · Corpzone Services Pvt Ltd · ROI Mantra · DIGITAL FLAVERS PRIVATE LIMITED · Sellryt · Datametricks Consulting ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "PixelCrayons"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://catchexperts.com/social-media-marketing/agencies/india/noida#:~:text=Social%20Media%20Marketing%20Agencies%20in,Noida&text=PixelCrayons&text=Corpzone%20Services%20Pvt%20Ltd&text=ROI%20Mantra&text=DIGITAL%20FLAVERS%20PRIVATE%20LIMITED&text=Sellryt&text=Datametricks%20Consulting%20Private%20Limited",
+              "domain": "catchexperts.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.morismedia.in",
+          "title": "Top 10 Marketing Agencies in Noida 2025",
+          "url": "https://www.morismedia.in/noidas-top-10-marketing-agencies-2025-india-uttar-pradesh-noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.morismedia.in › noidas-top-10-marketing-...",
+          "website_name": "Moris Media",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Top 10 Digital Marketing Agencies in Noida: Moris Media, Kinnect, Schbang, AdLift, FoxyMoron, Webchutney, Dentsu Webchutney, WATConsult, Digital Refresh ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Moris Media"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.innovination.com",
+          "title": "Best Digital Marketing Agencies in Noida for Business ...",
+          "url": "https://www.innovination.com/blog/top-digital-marketing-companies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.innovination.com › ... › Privacy Policy",
+          "website_name": "Innovination",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "28 Oct 2026 — TechCentrica, a premier web designing and digital marketing company based in Noida, offers comprehensive solutions to enhance online presence. Read more",
+          "pre_snippet": "10/28/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "TechCentrica"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.innovination.com/blog/top-digital-marketing-companies-in-noida/#:~:text=TechCentrica%2C%20a%20premier%20web%20designing,solutions%20to%20enhance%20online%20presence.",
+              "domain": "www.innovination.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-10-28 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "agencies.semrush.com",
+          "title": "Best B2B Services Web Design Companies in Noida 2026",
+          "url": "https://agencies.semrush.com/list/web-design/business-professional-services/noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://agencies.semrush.com › list › web-design › noida",
+          "website_name": "Semrush Agency Partners",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Z Rankings is an AI-powered digital marketing agency with 16+ years of experience, serving 16,000+ clients across 28+ countries. We provide SEO, branding, ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Z Rankings"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://agencies.semrush.com/list/web-design/business-professional-services/noida/#:~:text=Z%20Rankings%20is%20an%20AI-powered,to%20help%20businesses%20grow%20online.",
+              "domain": "agencies.semrush.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "whitebunnie.com",
+          "title": "Top 10 Digital Marketing Agencies In Noida (2026)",
+          "url": "https://whitebunnie.com/blog/top-10-digital-marketing-agencies-in-noida-2026/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://whitebunnie.com › Digital Marketing",
+          "website_name": "White Bunnie Digital Marketing Agency",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "10 Jun 2026 — The top 10 digital marketing agencies in Noida · 1. White Bunnie — Best for AI visibility and B2B organic growth · 2. PageTraffic — Best for ... Read more",
+          "pre_snippet": "06/10/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. White Bunnie"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://whitebunnie.com/blog/top-10-digital-marketing-agencies-in-noida-2026/#:~:text=The%20top%2010%20digital%20marketing,agencies%20in%20Noida&text=1.%20White%20Bunnie%20%E2%80%94%20Best,visibility%20and%20B2B%20organic%20growth&text=2.%20PageTraffic%20%E2%80%94%20Best%20for,veteran%2C%20process-driven%20SEO",
+              "domain": "whitebunnie.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-06-10 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "www.morismedia.in",
+          "title": "Moris Media: Noida's Top Digital Marketing Agency in 2026",
+          "url": "https://www.morismedia.in/noidas-top-digital-marketing-company-year-india-uttar-pradesh-noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.morismedia.in › noidas-top-digital-marketi...",
+          "website_name": "Moris Media",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Noida's top 10 marketing agency, Moris Media, excels in delivering innovative strategies for businesses. Contact us today for unmatched results in 2026.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Moris Media"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

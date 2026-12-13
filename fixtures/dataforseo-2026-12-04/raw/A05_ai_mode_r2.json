@@ -1,0 +1,216 @@
+{
+  "id": "12041753-3391-0066-0000-340f57834830",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0271 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-340f57834830"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "which social media marketing agency in noida is good for d2c brands",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A05|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "which social media marketing agency in noida is good for d2c brands",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=which%20social%20media%20marketing%20agency%20in%20noida%20is%20good%20for%20d2c%20brands&hl=en&gl=IN&udm=50&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:54:04 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Choosing the right agency for a Direct-to-Consumer (D2C) brand depends on whether you need heavy **performance/ROAS-driven acquisition** (Meta/Google Ads + Shopify) or **creative storytelling/branding** (` [Highlight start] Instagram, influencer marketing, and viral reels [Highlight end] `).\n\nProminent social media and performance marketing agencies in Noida suited for D2C brands include:\n\n### Top Agencies in Noida\n\n1. **ROI Hunt** (Sector 63)\n\t- **Best for:** Pure performance marketing, Meta/Google ad scaling, and Shopify growth.\n\t- **Why they fit D2C:** They specialize heavily in data-driven campaign optimization, conversion rate tracking, and e-commerce store scaling.\n\t- **Learn more:** Check out [ROI Hunt](https://roihunt.in/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfMXcza21qGAo)\n2. **DigiStreet Media** (Sector 65)\n\t- **Best for:** Full-stack creative branding, social media strategy, and multi-channel amplification.\n\t- **Why they fit D2C:** They have a strong pedigree in crafting memorable brand identities, high-recall campaigns, and organic-plus-paid social synergy.\n\t- **Learn more:** Visit [DigiStreet Media](https://www.digistreetmedia.com/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWxna3NybXhoGAo)\n3. **Bliss Marcom** (Sector 2)\n\t- **Best for:** Growth-stage social media management, Instagram/FB engagement, and lead/inquiry generation.\n\t- **Why they fit D2C:** Known for hands-on handle management, community building, and consistent creative output across Delhi-NCR brands.\n\t- **Learn more:** Explore [Bliss Marcom](https://www.blissmarcom.com/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWNzcmd0MWM3GAo)\n4. **Digital360** (Sector 75)\n\t- **Best for:** Performance-meets-SEO and end-to-end digital presence on a balanced budget.\n\t- **Why they fit D2C:** Good option if you are an emerging or mid-sized D2C label looking for integrated PPC, social media execution, and ORM (Online Reputation Management).\n\t- **Learn more:** Check [Digital360](https://digital360.group/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXgzM2tyZ3pkGAo)\n\nTo narrow down the best fit, tell me a bit about your brand:\n\n- **What category** is your D2C product in (e.g., fashion, beauty, food/beverage, fitness)?\n- **What is your primary goal** right now (scaling ad-spend ROAS, building an organic Instagram brand, or full rebranding)?\n- **What is your monthly or quarterly marketing budget?**",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Choosing the right agency for a Direct-to-Consumer (D2C) brand depends on whether you need heavy performance/ROAS-driven acquisition (Meta/Google Ads + Shopify) or creative storytelling/branding ( [Highlight start] Instagram, influencer marketing, and viral reels [Highlight end] ).",
+              "markdown": "Choosing the right agency for a Direct-to-Consumer (D2C) brand depends on whether you need heavy **performance/ROAS-driven acquisition** (Meta/Google Ads + Shopify) or **creative storytelling/branding** (` [Highlight start] Instagram, influencer marketing, and viral reels [Highlight end] `).",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Prominent social media and performance marketing agencies in Noida suited for D2C brands include:",
+              "markdown": "Prominent social media and performance marketing agencies in Noida suited for D2C brands include:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Agencies in Noida",
+              "text": "ROI Hunt (Sector 63) ROI Hunt ROI Hunt Best for: Pure performance marketing, Meta/Google ad scaling, and Shopify growth. Why they fit D2C: They specialize heavily in data-driven campaign optimization, conversion rate tracking, and e-commerce store scaling. Learn more: Check out ROI Hunt. DigiStreet Media (Sector 65) DigiStreet Media DigiStreet Media Best for: Full-stack creative branding, social media strategy, and multi-channel amplification. Why they fit D2C: They have a strong pedigree in crafting memorable brand identities, high-recall campaigns, and organic-plus-paid social synergy. Learn more: Visit DigiStreet Media. Bliss Marcom (Sector 2) Best for: Growth-stage social media management, Instagram/FB engagement, and lead/inquiry generation. Why they fit D2C: Known for hands-on handle management, community building, and consistent creative output across Delhi-NCR brands. Learn more: Explore Bliss Marcom. Digital360 (Sector 75) Best for: Performance-meets-SEO and end-to-end digital presence on a balanced budget. Why they fit D2C: Good option if you are an emerging or mid-sized D2C label looking for integrated PPC, social media execution, and ORM (Online Reputation Management). Learn more: Check Digital360.",
+              "markdown": "1. **ROI Hunt** (Sector 63)\n\t- **Best for:** Pure performance marketing, Meta/Google ad scaling, and Shopify growth.\n\t- **Why they fit D2C:** They specialize heavily in data-driven campaign optimization, conversion rate tracking, and e-commerce store scaling.\n\t- **Learn more:** Check out [ROI Hunt](https://roihunt.in/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfMXcza21qGAo)\n2. **DigiStreet Media** (Sector 65)\n\t- **Best for:** Full-stack creative branding, social media strategy, and multi-channel amplification.\n\t- **Why they fit D2C:** They have a strong pedigree in crafting memorable brand identities, high-recall campaigns, and organic-plus-paid social synergy.\n\t- **Learn more:** Visit [DigiStreet Media](https://www.digistreetmedia.com/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWxna3NybXhoGAo)\n3. **Bliss Marcom** (Sector 2)\n\t- **Best for:** Growth-stage social media management, Instagram/FB engagement, and lead/inquiry generation.\n\t- **Why they fit D2C:** Known for hands-on handle management, community building, and consistent creative output across Delhi-NCR brands.\n\t- **Learn more:** Explore [Bliss Marcom](https://www.blissmarcom.com/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWNzcmd0MWM3GAo)\n4. **Digital360** (Sector 75)\n\t- **Best for:** Performance-meets-SEO and end-to-end digital presence on a balanced budget.\n\t- **Why they fit D2C:** Good option if you are an emerging or mid-sized D2C label looking for integrated PPC, social media execution, and ORM (Online Reputation Management).\n\t- **Learn more:** Check [Digital360](https://digital360.group/).[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXgzM2tyZ3pkGAo)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "ROI Hunt",
+                  "description": null,
+                  "url": "https://roihunt.in/",
+                  "domain": "roihunt.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "DigiStreet Media",
+                  "description": null,
+                  "url": "https://www.digistreetmedia.com/",
+                  "domain": "www.digistreetmedia.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Bliss Marcom",
+                  "description": null,
+                  "url": "https://www.blissmarcom.com/",
+                  "domain": "www.blissmarcom.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Digital360",
+                  "description": null,
+                  "url": "https://digital360.group/",
+                  "domain": "digital360.group"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfMXcza21qGAo",
+                  "title": "ROI Hunt - Performance Marketing Company",
+                  "text": "Skytex Coworks, A, 64, Sector 63 Rd, A Block, Sector 63, Noida, Uttar Pradesh 201309 · Performance marketing and eCommerce agency ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWxna3NybXhoGAo",
+                  "title": "DigiStreet Media - Creative & Digital Marketing Agency in Noida, Delhi NCR",
+                  "text": "4th Floor, B-130, B Block, Sector 65, Noida, Uttar Pradesh 201301 · DigiStreet Media is a Delhi-based full-service digital marketi..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWNzcmd0MWM3GAo",
+                  "title": "Bliss Marcom",
+                  "text": "B-98, B Block, Sector 2, Noida, Uttar Pradesh 201301 · Digital marketing agency in Noida specializing in SEO, social media marketi..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXgzM2tyZ3pkGAo",
+                  "title": "Digital360: Digital Marketing Company in Noida",
+                  "text": "Spectrum Mall, 1005, Gardenia Gateway, Sector 75, Noida, Uttar Pradesh 201316 · Digital360 is a digital marketing company in Noida..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow down the best fit, tell me a bit about your brand:",
+              "markdown": "To narrow down the best fit, tell me a bit about your brand:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "What category is your D2C product in (e.g., fashion, beauty, food/beverage, fitness)? What is your primary goal right now (scaling ad-spend ROAS, building an organic Instagram brand, or full rebranding)? What is your monthly or quarterly marketing budget?",
+              "markdown": "- **What category** is your D2C product in (e.g., fashion, beauty, food/beverage, fitness)?\n- **What is your primary goal** right now (scaling ad-spend ROAS, building an organic Instagram brand, or full rebranding)?\n- **What is your monthly or quarterly marketing budget?**",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfMXcza21qGAo",
+              "title": "ROI Hunt - Performance Marketing Company",
+              "text": "Skytex Coworks, A, 64, Sector 63 Rd, A Block, Sector 63, Noida, Uttar Pradesh 201309 · Performance marketing and eCommerce agency specializing in Shopify development and digital advertising strategies."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWxna3NybXhoGAo",
+              "title": "DigiStreet Media - Creative & Digital Marketing Agency in Noida, Delhi NCR",
+              "text": "4th Floor, B-130, B Block, Sector 65, Noida, Uttar Pradesh 201301 · DigiStreet Media is a Delhi-based full-service digital marketing agency with 14+ years of experience. Ranked among India's Top 20 agencies, we specialize in SEO, performance marketing, social media, brand strategy, and web development. Serving B2B, healthcare, education, automotive, real estate, and D2C brands across India and globally. 300+ projects delivered. Partner with us to grow your digital footprint."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWNzcmd0MWM3GAo",
+              "title": "Bliss Marcom",
+              "text": "B-98, B Block, Sector 2, Noida, Uttar Pradesh 201301 · Digital marketing agency in Noida specializing in SEO, social media marketing, and website development."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXgzM2tyZ3pkGAo",
+              "title": "Digital360: Digital Marketing Company in Noida",
+              "text": "Spectrum Mall, 1005, Gardenia Gateway, Sector 75, Noida, Uttar Pradesh 201316 · Digital360 is a digital marketing company in Noida..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

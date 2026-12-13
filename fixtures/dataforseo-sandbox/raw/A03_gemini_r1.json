@@ -1,0 +1,176 @@
+{
+  "id": "12041746-3391-0626-2000-02f03e5fd37e",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-02f03e5fd37e"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-02f03e5fd37e"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 10:17:29 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist whose work reshaped modern physics. Best known for developing the **theory of relativity**, he also made foundational contributions to **quantum mechanics** and statistical physics, fundamentally altering humanity's understanding of space, time, gravity, and energy.\n\n![Albert Einstein in later years](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)\n\n---\n\n### Key Scientific Contributions\n\n* **The *Annus Mirabilis* (1905):** While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers in a single year:\n  *   * **Photoelectric Effect:** Demonstrated that light behaves as discrete packets of energy (quanta, later called photons), laying a cornerstone for quantum theory. This specific work earned him the **1921 Nobel Prize in Physics**.\n  * **Brownian Motion:** Provided empirical proof for the existence of atoms and molecules by mathematically explaining the erratic movement of pollen grains suspended in water.\n  * **Special Relativity:** Showed that the speed of light is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**).\n  * **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, proving that mass and energy are interchangeable—a principle that later explained how stars shine and enabled nuclear energy.\n* **General Relativity (1915):** Expanded special relativity to include gravity, describing it not as an invisible force pulling objects together, but as the **curvature of spacetime** caused by mass and energy. Confirmed in 1919 during a solar eclipse when starlight bent around the Sun, it remains our standard model for cosmology, predicting black holes and gravitational waves.\n\n### Life & Legacy\n\nBorn in **Ulm, Germany**, Einstein renounced his German citizenship as a teenager and later studied in Switzerland. As Adolf Hitler rose to power in 1933, Einstein—who was Jewish—emigrated to the United States, taking a permanent position at the **Institute for Advanced Study** in Princeton, New Jersey.\n\nBeyond physics, Einstein was a vocal advocate for **pacifism, civil rights, and Zionism**. Though a lifelong pacifist, he co-signed a 1939 letter to President Franklin D. Roosevelt warning that Nazi Germany might develop atomic weapons—a move that helped spur the Manhattan Project, though Einstein did not work on the bomb and later campaigned vigorously for nuclear disarmament.\n\n| Milestone | Year | Significance |\n| :--- | :--- | :--- |\n| **Born in Ulm, Germany** | 1879 | Raised in Munich; showed early aptitude in math and physics |\n| **Miracle Year Papers** | 1905 | Published special relativity, $E = mc^2$, and photoelectric effect |\n| **General Relativity** | 1915 | Redefined gravity as the geometry of curved spacetime |\n| **Nobel Prize in Physics** | 1921 | Awarded for explaining the photoelectric effect |\n| **Emigrated to the U.S.** | 1933 | Fled Nazi persecution; settled at Princeton |\n| **Died in Princeton, NJ** | 1955 | Left an enduring scientific and cultural legacy |\n\nBreak down Special vs. General Relativity in plain English -> Explain the difference between Albert Einstein's Special Relativity and General Relativity in plain English with everyday examples.\n\nExplore Einstein's debates with Niels Bohr over quantum mechanics -> Summarize the famous debates between Albert Einstein and Niels Bohr over quantum mechanics and what Einstein meant by 'God does not play dice.'\n\nTrace Einstein's civil rights activism and political views -> Detail Albert Einstein's political views, his letter to FDR, and his civil rights activism in the United States.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images",
+        "gemini_table"
+      ],
+      "items_count": 11,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist whose work reshaped modern physics. Best known for developing the **theory of relativity**, he also made foundational contributions to **quantum mechanics** and statistical physics, fundamentally altering humanity's understanding of space, time, gravity, and energy.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist whose work reshaped modern physics. Best known for developing the theory of relativity, he also made foundational contributions to quantum mechanics and statistical physics, fundamentally altering humanity's understanding of space, time, gravity, and energy.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in later years](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "alt": "Albert Einstein in later years",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10",
+              "markdown": "![Albert Einstein in later years](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Key Scientific Contributions",
+          "original_text": "Key Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **The *Annus Mirabilis* (1905):** While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers in a single year:\n  *   * **Photoelectric Effect:** Demonstrated that light behaves as discrete packets of energy (quanta, later called photons), laying a cornerstone for quantum theory. This specific work earned him the **1921 Nobel Prize in Physics**.\n  * **Brownian Motion:** Provided empirical proof for the existence of atoms and molecules by mathematically explaining the erratic movement of pollen grains suspended in water.\n  * **Special Relativity:** Showed that the speed of light is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**).\n  * **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, proving that mass and energy are interchangeable—a principle that later explained how stars shine and enabled nuclear energy.\n* **General Relativity (1915):** Expanded special relativity to include gravity, describing it not as an invisible force pulling objects together, but as the **curvature of spacetime** caused by mass and energy. Confirmed in 1919 during a solar eclipse when starlight bent around the Sun, it remains our standard model for cosmology, predicting black holes and gravitational waves.",
+          "original_text": "The Annus Mirabilis (1905): While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers in a single year:\nPhotoelectric Effect: Demonstrated that light behaves as discrete packets of energy (quanta, later called photons), laying a cornerstone for quantum theory. This specific work earned him the 1921 Nobel Prize in Physics.\nBrownian Motion: Provided empirical proof for the existence of atoms and molecules by mathematically explaining the erratic movement of pollen grains suspended in water.\nSpecial Relativity: Showed that the speed of light is constant for all observers and that space and time are interwoven into a single continuum (spacetime).\nMass–Energy Equivalence (E = mc^2): Derived from special relativity, proving that mass and energy are interchangeable—a principle that later explained how stars shine and enabled nuclear energy.\nGeneral Relativity (1915): Expanded special relativity to include gravity, describing it not as an invisible force pulling objects together, but as the curvature of spacetime caused by mass and energy. Confirmed in 1919 during a solar eclipse when starlight bent around the Sun, it remains our standard model for cosmology, predicting black holes and gravitational waves.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Life & Legacy",
+          "original_text": "Life & Legacy",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Born in **Ulm, Germany**, Einstein renounced his German citizenship as a teenager and later studied in Switzerland. As Adolf Hitler rose to power in 1933, Einstein—who was Jewish—emigrated to the United States, taking a permanent position at the **Institute for Advanced Study** in Princeton, New Jersey.",
+          "original_text": "Born in Ulm, Germany, Einstein renounced his German citizenship as a teenager and later studied in Switzerland. As Adolf Hitler rose to power in 1933, Einstein—who was Jewish—emigrated to the United States, taking a permanent position at the Institute for Advanced Study in Princeton, New Jersey.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Beyond physics, Einstein was a vocal advocate for **pacifism, civil rights, and Zionism**. Though a lifelong pacifist, he co-signed a 1939 letter to President Franklin D. Roosevelt warning that Nazi Germany might develop atomic weapons—a move that helped spur the Manhattan Project, though Einstein did not work on the bomb and later campaigned vigorously for nuclear disarmament.",
+          "original_text": "Beyond physics, Einstein was a vocal advocate for pacifism, civil rights, and Zionism. Though a lifelong pacifist, he co-signed a 1939 letter to President Franklin D. Roosevelt warning that Nazi Germany might develop atomic weapons—a move that helped spur the Manhattan Project, though Einstein did not work on the bomb and later campaigned vigorously for nuclear disarmament.",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 8,
+          "markdown": "| Milestone | Year | Significance |\n| :--- | :--- | :--- |\n| **Born in Ulm, Germany** | 1879 | Raised in Munich; showed early aptitude in math and physics |\n| **Miracle Year Papers** | 1905 | Published special relativity, $E = mc^2$, and photoelectric effect |\n| **General Relativity** | 1915 | Redefined gravity as the geometry of curved spacetime |\n| **Nobel Prize in Physics** | 1921 | Awarded for explaining the photoelectric effect |\n| **Emigrated to the U.S.** | 1933 | Fled Nazi persecution; settled at Princeton |\n| **Died in Princeton, NJ** | 1955 | Left an enduring scientific and cultural legacy |",
+          "original_text": "Milestone\tYear\tSignificance\nBorn in Ulm, Germany\t1879\tRaised in Munich; showed early aptitude in math and physics\nMiracle Year Papers\t1905\tPublished special relativity, E = mc^2, and photoelectric effect\nGeneral Relativity\t1915\tRedefined gravity as the geometry of curved spacetime\nNobel Prize in Physics\t1921\tAwarded for explaining the photoelectric effect\nEmigrated to the U.S.\t1933\tFled Nazi persecution; settled at Princeton\nDied in Princeton, NJ\t1955\tLeft an enduring scientific and cultural legacy",
+          "table": {
+            "table_header": [
+              "Milestone",
+              "Year",
+              "Significance"
+            ],
+            "table_content": [
+              [
+                "Born in Ulm, Germany",
+                "1879",
+                "Raised in Munich; showed early aptitude in math and physics"
+              ],
+              [
+                "Miracle Year Papers",
+                "1905",
+                "Published special relativity, E = mc^2, and photoelectric effect"
+              ],
+              [
+                "General Relativity",
+                "1915",
+                "Redefined gravity as the geometry of curved spacetime"
+              ],
+              [
+                "Nobel Prize in Physics",
+                "1921",
+                "Awarded for explaining the photoelectric effect"
+              ],
+              [
+                "Emigrated to the U.S.",
+                "1933",
+                "Fled Nazi persecution; settled at Princeton"
+              ],
+              [
+                "Died in Princeton, NJ",
+                "1955",
+                "Left an enduring scientific and cultural legacy"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "markdown": "Break down Special vs. General Relativity in plain English -> Explain the difference between Albert Einstein's Special Relativity and General Relativity in plain English with everyday examples.",
+          "original_text": "Break down Special vs. General Relativity in plain English -> Explain the difference between Albert Einstein's Special Relativity and General Relativity in plain English with everyday examples.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "markdown": "Explore Einstein's debates with Niels Bohr over quantum mechanics -> Summarize the famous debates between Albert Einstein and Niels Bohr over quantum mechanics and what Einstein meant by 'God does not play dice.'",
+          "original_text": "Explore Einstein's debates with Niels Bohr over quantum mechanics -> Summarize the famous debates between Albert Einstein and Niels Bohr over quantum mechanics and what Einstein meant by 'God does not play dice.'",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "markdown": "Trace Einstein's civil rights activism and political views -> Detail Albert Einstein's political views, his letter to FDR, and his civil rights activism in the United States.",
+          "original_text": "Trace Einstein's civil rights activism and political views -> Detail Albert Einstein's political views, his letter to FDR, and his civil rights activism in the United States.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

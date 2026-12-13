@@ -1,0 +1,534 @@
+{
+  "id": "12041753-3391-0626-0000-0a62c4b1fe28",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0198 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-0a62c4b1fe28"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "best sunscreen for oily skin in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C01|chatgpt|1",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best sunscreen for oily skin in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=best%20sunscreen%20for%20oily%20skin%20in%20india&hints=search",
+      "datetime": "2026-12-04 17:55:01 +00:00",
+      "markdown": "After comparing available sunscreen options in India for 2026, my top recommendation for oily skin is **Re'equil Ultra Matte Dry Touch SPF 50 PA++++**\\. It offers a matte, dry-touch finish that helps reduce the greasy feeling common with oily skin.\n\nHere are my top picks based on finish, protection, price and skin type.\n\n## Best sunscreens for oily skin in India\n\n\n\n(Best overall for oily skin)\n\n**Re'equil Ultra Matte Dry Touch SPF 50 PA++++**\n\n## ₹580.50\n\nRe'equil + others · ★ 4.6/5 (441 reviews)\n\n- Velvety matte finish.\n- Good for very oily skin.\n- Can feel slightly silicone-heavy.\n\n---\n\n\n\n(Best budget option)\n\n**Deconstruct Gel Sunscreen SPF 50 PA++++**\n\n## ₹399\n\nThe Deconstruct + others · ★ 4.3/5 (2200 reviews)\n\n- Lightweight gel texture.\n- Suitable for oily skin.\n- Good affordable everyday option.\n\n---\n\n\n\n**The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50**\n\n## ₹409\n\nNykaa + others\n\n- Lightweight hydrating gel.\n- Good if your oily skin also gets dehydrated.\n\n---\n\n\n\n**UV Doux Silicone Sunscreen Gel SPF 50**\n\n## ₹802.75\n\nPharmEasy + others · ★ 4.8/5 (294 reviews)\n\n- Smooth silicone-based texture.\n- Matte, primer-like finish.\n- Premium-priced compared with budget gels.\n\n---\n\n\n\n**Dr. Sheth's Centella & Niacinamide Matte Sunscreen SPF 50+**\n\n## ₹439\n\nNykaa Man + others · ★ 4.3/5\n\n- Oil-free matte formula.\n- Particularly interesting for oily, acne-prone skin.\n\nThese choices reflect Indian dermatology guidance favouring gel, aqueous and silicone-based sunscreens for oily skin. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=1)[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=6)[foxtale.in](https://foxtale.in/blogs/acne/sunscreen-for-oily-and-acne-prone-skin?utm_source=chatgpt.com)\n\n## My recommendation\n\n- Very oily skin: Re'equil Ultra Matte.\n- Oily + acne-prone: Dr. Sheth's Centella or Deconstruct.\n- Oily + dehydrated: The Derma Co Aqua Gel.\n- Oily + makeup: UV Doux.\n\n## Let me narrow it down to the best one for you\n\n**1\\. How oily is your skin?**\n\nVery oily skin (shiny within 1–2 hours)\n\nModerately oily skin\n\nCombination skin (oily T-zone)\n\n---\n\n**2\\. Do you have acne or pimples?**\n\nYes\n\nNo\n\nOccasionally\n\n---\n\n**3\\. Your budget?**\n\nUnder ₹300\n\n₹300–₹500\n\n₹500–₹800\n\nNo budget limit\n\n---\n\n**4\\. What finish do you prefer?**\n\nCompletely matte, no shine\n\nNatural finish\n\nLightweight and non-sticky\n\n[Find my best sunscreen]\n\nOne important tip: Choose SPF 50 with PA++++, apply generously (approximately two finger-lengths for face and neck), and reapply every two hours when outdoors. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=1)[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=5)",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://foxtale.in/blogs/acne/sunscreen-for-oily-and-acne-prone-skin?utm_source=chatgpt.com",
+          "domain": "foxtale.in",
+          "title": "Best Sunscreen for Oily Skin in India (2026 Guide)- Dermatologist-Backed SPF",
+          "description": "BEST SUNSCREEN FOR OILY AND ACNE-PRONE SKIN IN INDIA (2026 GUIDE)  Reviewed by Dr. Sanya Kundra, Medical AestheticianWritten By Foxtale Research & Development Team  September 30, 2026  9 min read  Qu...",
+          "breadcrumb": "foxtale.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026?utm_source=chatgpt.com",
+          "domain": "www.nykaa.com",
+          "title": "Dermatologist-Recommended Sunscreens: The Clinical Guide to Indian Skin (2026) | Nykaa's Beauty Book",
+          "description": "Home / Skin / Sun Protection / Dermatologist-Recommended Sunscreens: The Clinical Guide to Indian Skin (2026)  Dermatologist-Recommended Sunscreens: The Clinical Guide to Indian Skin (2026)  by Gaura...",
+          "breadcrumb": "nykaa.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://skinbaat.com/sunscreen/best-sunscreen-for-oily-skin-india/?utm_source=chatgpt.com",
+          "domain": "skinbaat.com",
+          "title": "Best Sunscreens for Oily Skin in India (2026): 6 Picks by Need",
+          "description": "BEST SUNSCREENS FOR OILY SKIN IN INDIA (2026): 6 PICKS BY NEED  Six sunscreens for oily skin compared on finish, SPF and PA, listed ingredients, price and owner ratings, for Indian humidity. Research...",
+          "breadcrumb": "skinbaat.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.hindustantimes.com/lifestyle/best-sunscreen-for-oily-acne-prone-skin-8-top-rated-options-to-prevent-breakouts-101769774060246-amp.html?utm_source=chatgpt.com",
+          "domain": "www.hindustantimes.com",
+          "title": "Best sunscreen for oily, acne-prone skin: 8 top-rated options to prevent breakouts | Lifestyle News",
+          "description": "BEST SUNSCREEN FOR OILY, ACNE-PRONE SKIN: 8 TOP-RATED OPTIONS TO PREVENT BREAKOUTS  SUNSCREEN FOR OILY AND ACNE-PRONE SKIN SHOULD BE LIGHTWEIGHT, NON-COMEDOGENIC, AND OIL-FREE. HERE ARE 8 TOP-RATED S...",
+          "breadcrumb": "hindustantimes.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://fixskin.io/products/sunscreens/oily-skin/?utm_source=chatgpt.com",
+          "domain": "fixskin.io",
+          "title": "3 Best Sunscreens for Oily Skin in India (2026)",
+          "description": "3 BEST SUNSCREENS FOR OILY SKIN IN INDIA (2026)  Shine, large pores and frequent breakouts. Here are the 3 we'd actually buy for oily skin, chosen for their ingredients — with every key active explai...",
+          "breadcrumb": "fixskin.io"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.fundatrendka.com/l/best-sunscreen-for-oily-skin?utm_source=chatgpt.com",
+          "domain": "www.fundatrendka.com",
+          "title": "Best Sunscreen for Oily Skin: 20 SPF 50 Picks (2026)",
+          "description": "BEST SUNSCREEN FOR OILY SKIN IN INDIA: 20 SPF 50 PICKS CHECKED (2026)  Curated by Akash Nishadraj · Updated today · Published 1 Dec 2026 · Prices checked on 29 Nov 2026 · 20 items  We may earn a comm...",
+          "breadcrumb": "fundatrendka.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://samesalt.app/alt/sunscreen-oily-skin?utm_source=chatgpt.com",
+          "domain": "samesalt.app",
+          "title": "Sunscreen for oily skin in India (Dec 2026): 6 SPF 50 gels ranked, from ₹379",
+          "description": "SameSalt › Alternatives › Sunscreen for oily skin  SUNSCREEN FOR OILY SKIN: 6 SPF 50 GELS, RANKED BY LAB TEST, THEN PRICE  6 gel and matte sunscreens their brands sell for oily skin, all SPF 50 PA+++...",
+          "breadcrumb": "samesalt.app"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://uncover.co.in/post/top-sunscreens-in-india-recommended-by-dermatologists?utm_source=chatgpt.com",
+          "domain": "uncover.co.in",
+          "title": "Best Sunscreen in India 2026 | Dermatologist Picks for All Skin Types | Uncover",
+          "description": "BEST SUNSCREEN IN INDIA 2026 | DERMATOLOGIST PICKS FOR ALL SKIN TYPES  Updated 2026 sunscreen guide by Uncover dermatologists. Top picks for oily, acne-prone and Indian skin tones. Includes SPF compa...",
+          "breadcrumb": "uncover.co.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://skinkundli.com/best/sunscreens-for-oily-skin?sort=popular&utm_source=chatgpt.com",
+          "domain": "skinkundli.com",
+          "title": "Best sunscreens for oily skin in India (2026): 13 picks compared · SkinKundli",
+          "description": "BEST SUNSCREENS FOR OILY SKIN IN INDIA  13 sunscreens compared by ingredients and price. Updated December 2026.  Oily skin does best with light, non-greasy formulas that won't clog pores. Below, ever...",
+          "breadcrumb": "skinkundli.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://skinkundli.com/best/sunscreens-for-oily-skin?utm_source=chatgpt.com",
+          "domain": "skinkundli.com",
+          "title": "Best sunscreens for oily skin in India (2026): 13 picks compared · SkinKundli",
+          "description": "BEST SUNSCREENS FOR OILY SKIN IN INDIA  13 sunscreens compared by ingredients and price. Updated December 2026.  Oily skin does best with light, non-greasy formulas that won't clog pores. Below, ever...",
+          "breadcrumb": "skinkundli.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.drsheths.com/products/centella-niacinamide-oil-free-matte-sunscreen-50g?utm_source=chatgpt.com",
+          "domain": "www.drsheths.com",
+          "title": "Dr. Sheth's Centella & Niacinamide Matte Sunscreen 50g",
+          "description": "CENTELLA & NIACINAMIDE OIL-FREE MATTE SUNSCREEN - 50G  4.3  48 Reviews  Dr. Sheth's Centella & Niacinamide Oil-Free Matte Sunscreen SPF 50+ PA++++ protects oily, acne-prone skin and controls oil for...",
+          "breadcrumb": "drsheths.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://dewdleit.com/shelves/sunscreen-for-oily-skin?utm_source=chatgpt.com",
+          "domain": "dewdleit.com",
+          "title": "Sunscreens for oily skin that met the Dewdle Standard",
+          "description": "Shelf · Sunscreens  SUNSCREENS FOR OILY SKIN THAT MET THE DEWDLE STANDARD  We checked 122 sunscreens for oily skin sold in India; 52 met the Dewdle Standard, as of labels read to 2 Dec 2026. Top tier...",
+          "breadcrumb": "dewdleit.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "Practical Recommendations for Indians on Sunscreen Use—A Modified Delphi Consensus by Indian Sunscreen Forum (PRISM‐ISF)",
+          "snippet": null,
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=1",
+          "thumbnail": null,
+          "source_name": "PubMed Central (PMC)",
+          "publication_date": "2025-09-13 04:08:28 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Practical Recommendations for Indians on Sunscreen Use—A Modified Delphi Consensus by Indian Sunscreen Forum (PRISM‐ISF)",
+          "snippet": null,
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=6",
+          "thumbnail": null,
+          "source_name": "PubMed Central (PMC)",
+          "publication_date": "2025-09-13 04:08:28 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Best Sunscreen for Oily Skin in India (2026 Guide)- Dermatologist-Backed SPF",
+          "snippet": null,
+          "domain": "foxtale.in",
+          "url": "https://foxtale.in/blogs/acne/sunscreen-for-oily-and-acne-prone-skin?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Foxtale",
+          "publication_date": "2026-09-30 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Practical Recommendations for Indians on Sunscreen Use—A Modified Delphi Consensus by Indian Sunscreen Forum (PRISM‐ISF)",
+          "snippet": null,
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=5",
+          "thumbnail": null,
+          "source_name": "PubMed Central (PMC)",
+          "publication_date": "2025-09-13 04:08:28 +00:00",
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "best sunscreen oily skin India dermatologist recommendations SPF 50 PA++++ 2026"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Re'equil Ultra Matte Dry Touch SPF 50 PA++++",
+          "category": "product",
+          "markdown": "Re'equil Ultra Matte Dry Touch SPF 50 PA++++",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Deconstruct Gel Sunscreen SPF 50 PA++++",
+          "category": "product",
+          "markdown": "Deconstruct Gel Sunscreen SPF 50 PA++++",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50",
+          "category": "product",
+          "markdown": "The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "UV Doux Silicone Sunscreen Gel SPF 50",
+          "category": "product",
+          "markdown": "UV Doux Silicone Sunscreen Gel SPF 50",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Dr. Sheth's Centella & Niacinamide Matte Sunscreen SPF 50+",
+          "category": "product",
+          "markdown": "Dr. Sheth's Centella & Niacinamide Matte Sunscreen SPF 50+",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images",
+        "chat_gpt_products"
+      ],
+      "items_count": 13,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "After comparing available sunscreen options in India for 2026, my top recommendation for oily skin is **Re'equil Ultra Matte Dry Touch SPF 50 PA++++**\\. It offers a matte, dry-touch finish that helps reduce the greasy feeling common with oily skin.\n\nHere are my top picks based on finish, protection, price and skin type.\n\n## Best sunscreens for oily skin in India\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n(Best overall for oily skin)\n\n**Re'equil Ultra Matte Dry Touch SPF 50 PA++++**\n\n## ₹580.50\n\nRe'equil + others · ★ 4.6/5 (441 reviews)\n\n- Velvety matte finish.\n- Good for very oily skin.\n- Can feel slightly silicone-heavy.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Re'equil Ultra Matte Dry Touch SPF 50 PA++++",
+              "category": "product",
+              "markdown": "Re'equil Ultra Matte Dry Touch SPF 50 PA++++",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n(Best budget option)\n\n**Deconstruct Gel Sunscreen SPF 50 PA++++**\n\n## ₹399\n\nThe Deconstruct + others · ★ 4.3/5 (2200 reviews)\n\n- Lightweight gel texture.\n- Suitable for oily skin.\n- Good affordable everyday option.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Deconstruct Gel Sunscreen SPF 50 PA++++",
+              "category": "product",
+              "markdown": "Deconstruct Gel Sunscreen SPF 50 PA++++",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50**\n\n## ₹409\n\nNykaa + others\n\n- Lightweight hydrating gel.\n- Good if your oily skin also gets dehydrated.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50",
+              "category": "product",
+              "markdown": "The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "\n\n**UV Doux Silicone Sunscreen Gel SPF 50**\n\n## ₹802.75\n\nPharmEasy + others · ★ 4.8/5 (294 reviews)\n\n- Smooth silicone-based texture.\n- Matte, primer-like finish.\n- Premium-priced compared with budget gels.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "UV Doux Silicone Sunscreen Gel SPF 50",
+              "category": "product",
+              "markdown": "UV Doux Silicone Sunscreen Gel SPF 50",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "markdown": "\n\n**Dr. Sheth's Centella & Niacinamide Matte Sunscreen SPF 50+**\n\n## ₹439\n\nNykaa Man + others · ★ 4.3/5\n\n- Oil-free matte formula.\n- Particularly interesting for oily, acne-prone skin.\n\nThese choices reflect Indian dermatology guidance favouring gel, aqueous and silicone-based sunscreens for oily skin. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=1)[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=6)[foxtale.in](https://foxtale.in/blogs/acne/sunscreen-for-oily-and-acne-prone-skin?utm_source=chatgpt.com)\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Practical Recommendations for Indians on Sunscreen Use—A Modified Delphi Consensus by Indian Sunscreen Forum (PRISM‐ISF)",
+              "snippet": null,
+              "domain": "pmc.ncbi.nlm.nih.gov",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=1",
+              "thumbnail": null,
+              "source_name": "PubMed Central (PMC)",
+              "publication_date": "2025-09-13 04:08:28 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Practical Recommendations for Indians on Sunscreen Use—A Modified Delphi Consensus by Indian Sunscreen Forum (PRISM‐ISF)",
+              "snippet": null,
+              "domain": "pmc.ncbi.nlm.nih.gov",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=6",
+              "thumbnail": null,
+              "source_name": "PubMed Central (PMC)",
+              "publication_date": "2025-09-13 04:08:28 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Best Sunscreen for Oily Skin in India (2026 Guide)- Dermatologist-Backed SPF",
+              "snippet": null,
+              "domain": "foxtale.in",
+              "url": "https://foxtale.in/blogs/acne/sunscreen-for-oily-and-acne-prone-skin?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Foxtale",
+              "publication_date": "2026-09-30 00:00:00 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Dr. Sheth's Centella & Niacinamide Matte Sunscreen SPF 50+",
+              "category": "product",
+              "markdown": "Dr. Sheth's Centella & Niacinamide Matte Sunscreen SPF 50+",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_products",
+          "rank_group": 1,
+          "rank_absolute": 12,
+          "items": [
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "11025672868353804453",
+              "merchants": "Re'equil + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:65I5aYW17Yl_zjkgMsJ_0TH_PR6hd0y9umpXBopaXz_8PTdExUCGHSE07UzWCOFo__cIoR728GpbJgaGv7DdW3dhfWBmNyLO4mZbMTnyl_a-Cn9lNEo0MxkSk_x01WFZenzmoNKIQY3QY647fbtsHIDDhyeT1jmbjoyBYZ8mz2LdokZauRtl_QxzUPeg9qukOuMe0KM_H8kqLuyFMg77PyRbn2hvrT-BfXIvdMe59Znwj9ifoZsMYJSkBZbYw-k4oUF1O02c2koOweDNgknrICoVonE-0VcGTfAyrRmdo1Di9Y0uiA5BIvtYG_ib844Fn7c3pao4jTyVtNLoOcsfGDR_oIU9jDQWDr5Oq5xjU8Y2tiHb6LB6J5hkfE9pDIwT-XyT-aq_7sPXgXk9tBcUIUeQR7995OzK_CJh5eMvug6rd9mxbpnExWONoj6uNzO_0hQKKuuTPDTpMQfBV_d9mgF-3rer99kxTNs15C1cqgCSCAm4Sqxhj7BTxiPbNjw6QxFcW8o0nPax4EcazAuJRtzCItq5bTimWKQPvcExgaUwtPwrdwBe-8iZFSJEsy3u6x0-UlisWkNEw5i_uenedljMGN9XphX72I9wzB8_v7HVzVJruuEkZfLBosZ_5GKXoRt14q3JaB8bBtyqdqWsSLYm8_PRNSJM6OjtAdzEWM0q1sh1rDWYpkHOty_8X0q98gUXs5la9-ddeoHn3y36BaMtaBMKGmmT0zssbvvjnpXU35qGVdAPrX7XtriYI3sL-_BzE4qOAaXusz6vNVE6Jcv5sx_311QuvXIeIBfPJkSzJtVb6O7M4pbcswk5y3HJqqm-XBwKQE3asp69axj6IHwaf07NWwYWTZx59-GIilWPEy_FXDeNMck2BIRgLWegKTvAA-4f82yB0mEMLlxr5UUBL2PrQ3DBz1GNibO8dvYQmLqi9jxYPeMAe09sBIiGjf1V24MaLDioYKW2g5e54Z4t8Cudo0qFCszbwruIbPU1PPeK2WMCqR_MMVOjnrNA-bedVwKd4l1ls1QZvRhMY9JMMB2JqFCesIgDLMkBBkUZ0SZGDQ8I10LPwa9b6bzBUR5i5tHSpoRgX3HupgOqhrtkulgNKj0AygOh2WtLtr3AvnyVOnSPYriSS9k_gOWQGlrq8AjXTMlre6S_X4fk2yBddKqYt29PLUAXEQML1mndpjvajhR_g2zba4q58f5KJsnM5G6-nH3u_p99OYXeowFEJrmcDDCfOe9axkxEIrNSkh0b3LK_SOHEgY2O4OCJ6LkNb7t78fQh0xKk3AVK1rVDzi3OwxsldfgkEIT-H_eQuQk0OrMEwubaKKdTdW9na_8NF8sEH5ulJr07Dl_-yaGXyxgAvO1hXkQoy85RwyNBsM11UyzsqEPDOZKRI45tzxZ9zqPFX4JMyANewmT4IzL8Zpy7bAxDxziPx0I8jPCp-1Uo-f7XFrF92BB3EcOEyhpOnD0tMqU97ZjBR8GS02gdoUn355-yFqsXx4ez-3aw2cblC2Pc8JGXz9ftYnpBow1CtphsP4x_Hm0OBMWAePOqms_bILCRIACYtp98Ar8OOVHkJ8xgsCs3zTCmJfHOuhFLL4JBZLbtbedTaGz2nuQ1zUsj92BolaReeLhYQ-Jtbgu6yq81nT_PGyGKMTvjluaolkrF0D7sjDgY8m0Y84BCqNzgEtGaGpdYldUgvrD_dknNP3CBBT9YsZdFDdwd2IBZihsqrSpaZ_OLn6OSdwVphfa4X3OvyaELOr1GHiqsYQtGm8W48iDiwBJUNlnQY5MzBR8aXj-OSq_vcoIhAmMVP9ud9I7HERgvwDkiUMdxHFTZB6vY0GDfI4BmmEOzDFiDrFxTI6eH6cCvyhsL3pFKraW0vF37WOHjV2cOQIN0OzdMFWaTEUxx31IoYU2YeBfzbfNgdzclEJCT0B87S_17cp_p-KUY4Di5PIz97c5OJWRUO0FKdOiv_qOihw8GfKbCKTHZeCyLAvKrfvg7Zz2fnehgvq7aZCU5oT6pAH8CxuWU060gIODTuiC2u4YA33kgK4tAjS5ZfniApCOTUsGYzsXo8SLI1QjNXUoBy3ax-a_zTK8WajzERof4JSy-Th4nCpUZgf3msfccUdBQZ2ao4rSzIb0QUEiW_Wy9OhxptVeAthMw4LGMwHp2_3uL4cEUUjPhgF8bHHEequfzjCOd1JQsOtqZz45FDObdwoTncWI2kxd8Qmf7LD4i5ZNu6Bo_cwUGcxyeWfjMs5uBg6pSlzpB-9qILqP7VQp-mMJXr6pbyad9_RBI_QsMdFqYu6KyZTO8BXuqowdAIMV7Ad0lr9JTW1k0xPgHdR_-yrIDi9Li-lrS2vJZLyDGdluThr7mA5ujcFVQwYCFgUqTP4FuEn09DdQQU_9hgv8fcAs5GBYUEN8Tg3r7gm537zHrgjV950RV3mL8cfklRgbk3HIsucvGS2COqcOFpAKhF-Y98mwQSCCrtm64wavbLzWGkTpyvhlXepADqGKdzxovfNMEImsN35aqxsTpCHXGxFbYKV_aYOOUDfRzAktSkQ2ih374rGAR6I5n7PMLyGNwVaGo3vewYI3nE7ziyAn-7wBEGMr12uCiv-DuGqxee9EKjC2U3PF88yBrbD4DbAer8iR3-CGQuqiXkYi07qS9mggD7kdfVe-9V0B-aCzo43PAEGk3B2vwTLUy8OFrzYj5yzDnlHsK7NQBsNK8TP211v0mtuiQr9CNu_lLaMhJVPbULRF-E4qe_EKemaQ846XW6oHqihnTU7FSy_ba1HYCpgXncM122aAo4dWWJONKIo49SDGCg3kEaJIspEO-uFWZ4PaFjddCxW2wMrZR8JsC_Dbri2i1HmFgo0LQeEnOAQlgbJLrw0nSLjGMX_2t5CASboSPuFHYuFzUPeBGHqL5Uy7nOkXW6Kw_jyVRIXRq2DXG00me5YQ",
+              "title": "Re'equil Ultra Matte Dry Touch SPF 50 PA++++",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 441,
+                "rating_max": 5
+              },
+              "price": 580.5,
+              "currency": "INR",
+              "tag": "Best overall for oily skin",
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/XeDOWHicDcnbCoIwAADQL0pTMlGISEOzyDEK23wRnZdpXqYubf5Vn9Pf1Hk93w_lnI2mLGctGQTjWbriSatIxchjXhKJdI080o6xsi32_e5_5sFPDZfAJoT4vFBdW1QlQ8KAwzzXW4awgxXbK5dCBQwFYGEABdfjxvUCXxfWMwzyXiR-03m5QgAaxAxQfycvzGk1RfGNTvHqAS3VofYb4clR9b5CMKr5Ja3FSUvWPzQHQIQ"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "8406609338783353038",
+              "merchants": "The Deconstruct + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:OTaTNffNK3yfFnuvwFnYRtKO3579QUCyHk4IJz-LkFdGItst5-F5Uq0ZYNMs-tZiHM8DJNM_SvlG-rvbCnjxKscPFRfECRDRsPIfdUXweN3sEnZqIiL2zP8Gd_erQofC2hoU-ZB09kGA1cAZQekhHZmD9238qVKUV612_P4nFnH_T3bJaqiwiqLkvVEswu6AAbrpj0ZvMwqB6fXjJaEFZEaP-JlXA25OpPK4Cz4XRldkMP6GhkMNysAmLcscGs7qeL-XShbfsCVCWSEr7WCZm8GF6Ew3H6boKBAYX-NfovMUHSxSiYznbDUq2Y6Iap2wM_L1qDZ90geEBgWcz2AeU0GRKaNCiw_LCVS8HHpGZw68BG3funRg-lbiZ9b4XgaCW7f6iK2d574Q7G7JyN7V_3uKe1X1-IWZuaP5EV8Xj0woJiuWCOyF8iryaq1IRuX5_djCwNZVJuUWhXtOwD557w24K2CHUvAdbXDPtHr6XRg3bAc4OKPi59D6Iy4oFBEGV-1SI9DHSWG2OAOeawZrgTHhQSIbbN9gmVTZntaBmKAdZlhAee6lToSMWgfD3g8hzjpZ2XTZkMzfn_Ew0xs1KNpDSILtSH8PG_JxxEIHVWhUvA8sn_pWH3a2kamFVilQFUKZncvq67cmG-C8aaNvzVbsyRa_9VSVfJvjM76WPC0KKdDAPYdpSkYQbqeNudF3NcJ3kM86t453S6Rlg1kmOk9WUG7KXrpDL5y6pTg9PVFNMkohUM0gft7Qt3ff3NSxsuZH_N-YPRWEKrv_dmtVjK9-vy-8nuy-S4bSlK0ZbLD6tUW_W9ZY1aOZoc61wt9SwdUPJ2dmE3Apc4CGb6k88dQgaj1yxuW6BcA9b5D4h5-vXwHjrK7klKaS1TzBb2f7vyYYFQ4ETnE4aAKQIrkSh7QLa3ijRQNbz9GAYKBotjNh2L6Khth_O5W1gUr_Tvawj5DuQrSvpBpnTfiMjmRBhbEKgU2UHL3v27W0p_wQZWCorYRMmMdcPxuEJvLKsfrEkcJP9GWxfHkQUj2VaxbWgtBUYqTgrUHGAJEQc9o4MBtIN4BEl-P01kk3-HhSPinP5qYAwgz6zFWCvyboREfKRVkuViLIynaWSJbaAcSTYbt-Nlrsp4JSzqPXNDEkanHA8erWgcJBFGBW2zzbMAdA9kc_M3Z7wbH4szZrqXrHARf_Opj9ZigEJph_GSyqwNAw9YE5ErBiLxWzUz0mUWI4IpXSw-_q0JyItWMVgTpLrweI5sZkXQunYBnuJ0tmrlmVJrozJ8Jme3R54TvQN2AVaHHy4U4HBhhfBy9OwtKWTbiiHUmQ3Ouk7RWkncO87VFEBI55X8iWE3iFHvlVgYtbrethLklUBK-yllqluOAxZTCHwyFipO5FtRva2MQx134wQ67yqIuWrw0cNjNXe7JycDRUpAkmc_uBLbo2SDK-nHulgXk4GsPlUkVyr0y-S27zdU4fQ2ECMtbAJUP7B1jfXynxlKCjoPf1AzkFMRLMGxTerMii5NuAAwb5aQ6YmMDRxXZJ4Y6IRTlmWCw6s3iFoklU1M3PpwodnwzxKUvKLNhOrSibMgv4mf4dpir5nrEN19f1VJqf7dG7COKb8OSBtB6ke3nREQ07vRbh9Y3JpzFI2oxZs-SzpgtQWfDMrySGf-wAZyy_twamsNOTewz6Ed9BWJQOtLvzhCijOpeSPbdDta7e0Qp2IOEfzrhs0GahpCxGBACsD0x7jKfN1ojM2BXS2xNl0UTRkuvet2Dv-yrgKe-DbGWGHv6s_hoaR-WnqAhVHYY0q1AazrdKoFIia1kaXi5BLh_s7ecpZHNROor2rULhepGhPoy0SgPS-cjmpoFJW83GthOSLOVHmxXDiDbO-Q8Iem8BMXxVNRrQtzN-Fq19X_mtPmEmkhASq6OffLH27Ekuw89aUBofqLBxRAouPmdjMv7q7Q6y2bBpeLj-413KjHmD-IAYGHgEVEuFhYkLmj5-L8G9vNFDDVcoXXqUCUXL33-jN6vSG9g-Pie4o0RvxVmJEKHr06vUng46r1VPbD8nYOcUNT8WHMFaSUVVSpVlyFKdJHk6ZslTZ0vxcYfrqgTm6pOSr4mzCruir7Cc04BynPq1vErRp0pjEKbiXBXMYrFUGFTpKly4NvZzfCqXnlCaezOhf1NI7NwWSROzttOloWuRxoRd4nnBHgnnqRZiWdq7DqPk5cQU9sdDv5x25n5_WkE8fqVT6s7fSnG9Ekjdd4bzkCrveMUFegJSuh0_d1Pq4LMJrwh9EI0VsWEvclaVOpdfuPPVkuhO58Ix31Wgwb4_N8MV7ShHs9zqc6KhMMSkulSZBQeMwZFs_ORC2Vu7JsQTV4sqlDutxf2tSsdnR3ICjJftfjJ3HmFU5rqtEjqmpllu6Aj7hLY_654X3MvhB6BZ5lg-nGwP-MMxT40ppc4ykOeFHAWcCrzKSKIv1cn2PFP42sCTaYFbAwb56l3uCuuwJ9SWHmTTf34YeBxvXi2DLDQlBsE5jKPNHSMo0iQtthet1uzKN_HtFuggGKecO_0Igslc4NcarjI4QJYXBDweksKMuZiFb7AETbRRJoKNJnDfHg6al8hMR4Eej7HTNHg9YRr7Le2Jg4IxnVrBFrRXuSL8i0gLppZD53KDMIih10aTdUbiZ0uT3K8I8zuQ0-UtKxWG3Ui1wX5VM7x4b2lU8pGQJ-ryKV8OKVRRT5x1Z-2v0OkyEuPz9GWwOXnvUbcsueFdfiQjRH8WxI3mkhltxwYxiL83yzRAB0btrFPoGATMbX5ZLfmYQgPKR4DH5elwCt1rA4r2Wcz0tO8RL7nH0ZnM1Vu8ehsEn-nsVSXHzIR4tex0E2PP_1EFflcBQjYxpZKmCUQpmWbzctlthoVWNZUmtrUAR8M3y8m7qK1U8c5rndoqRaFU79pwsGhAQM_XohiCyNU157ZfbAi60w-0r4RN5tYREuI",
+              "title": "Deconstruct Gel Sunscreen SPF 50 PA++++",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 2200,
+                "rating_max": 5
+              },
+              "price": 399,
+              "currency": "INR",
+              "tag": "Best budget option",
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/lHF_DnicDcndCoIwGADQJ0rNIFGIWK4paaPS4MMbqc2faerKtX6eqtfpbercnu-nVkqOnmkWPbu9pCr4RJ1726hGdVKCGWzozLEepBR9tbwu_uchyt2AHaborQWkdJto7PqdI_T-MgBzJ89DbIV3kkd2IHgay3pbtbs0jVDSMXJ9YezohLOGWu16lkEW5kD2ZQQCgD9bba_CwmdHh-cjIgQjcGug9LgaNn7XzMvHD50pPmw"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "16409031590321849716",
+              "merchants": "Nykaa + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:1j4KBf_-VMwfcAY7dy9hfdjkEuMq8tGAxhj5Cqk7LUvKzCIuH2aorFa80AMy7XofxEuR_miyo0AjdaPxMqM1GwCtPs2S_dh2RIcWVuF4UPUQ8s7ijdcweFvEYg5U-98PqkKZ8jwgi1CF3gS01HxfZ9unLK0hGda-MbUmBh2Cpzfp0548-98lWsNd6ToohDuwVqTNTFKcD2qJQm8F4VPASkmEFgh715BfSHLMGPJwrM1yAa7-OxQWdNwZMLLEHd2A4ubyFsrHJ2opY_Nc-JurJ3yBU0lkcoxPF_0Lci8n_7jYWfLFX7IntHu3tsvmZWskMP77D_4rCBj8jyugZRL8-Fj0Ij4oKT6MAGGp5TKWNXmNs6BU7tQLNp23iK6nZsFJytcYrMoEstT8vFSDXZNID6mY8GTMVhdbjvQDWgEeNaOpfYn74j9-zLjpHdh6qTKBydxofydBmKlGJYPwCvKX2-v80dgBXNJrZQ80tWfH_2tWhVBWfPdleQKxKD540ez4lzgzVa-ejpkymA1OcI7nc4FzEycrHL3CS7l5K9tdzdgAZDRCfl4bDO-biDVfcsfTlQmdQZgva2I0raue_0UV6VNVuAfLbzAJG3_MMFgwOz3fXUv9iNWl3sL6uVHYoO857dl0vOVAtGLAvwzu7hhSFXp9XhQtGtQ2gZek_o0AldXhAGt8VWV8KeBm0FNcXA3MxLLP5hvcKc3dRZqN6gAwM2fwLnIhL_4L-F1HzEoPNHy9unub_ij0rrKrEBjCTw16KAhVcijm61crt_9kIVkar-YoK_Plbrd6sbOYaxu1byQKQIT0plPhvpifVzd0zRDnTi0KH_JDl0hRHmqooIrAfMbouwmPT7FZI90z6G1xxwFYkcdlK4qEW51PER4x9X52EqJoCLLcKMXZrYeqnqEGV9ITXepSeWSB1kr20MCqIP0rJo7GKeSsaEang85mwEzr9p5x4kV4uosjTYROO3nqxeMlBBegoY0zZZoJy5-o9pS6JKFxw5SX5m3R5gu6-2tHgPCcDjW0vHNagBh9xrvVkVDK4MY2A4yHxyWcK4Sb2o016J9XQjX7lr6wY5tITPs8-ATIfe87HOl40fXUKwRg1IFj1ODYM1biVWewlYfqoKYNH6xp553rGvFnLfjZK4DinL8RDWTpUHhKh8gaga70auqOtyVtpIFIvOoqJjR8ot1PEwZCzjITFUatxAFNP0XUzJHoFbkQpbYBP7vis9WrthefhB-MijQyh3F6vNtqCNtExQGZZO_ZdLOtO1aLSLYytXQM42uF5yHNbfW7wfSKJQ18AfzDmWO_cZWYUmuBErxcwC5Mr_C82oKknYl_Cifh9zKFyBkTBUZVmDi79hxi3RALuNc98JTv2vH1s1gIG8974GB8d9NPjMD9645QL3foBxvuOa4f9ipUy2wOU8TNG83HUl_zBwg-oj4UQxPlkZLxKd4GfpRz-EMCTwC9okabVd25hWhtWMSq6Q5Sr_U7_OJo4306lBOM7ccv-0P1QVphX7R9ZLxARLSNkSscum8Sj30J1sjYAp-xGIwBxokzV3fyKSRFTH6oOsmW8OzJL89dM8mGAjyAti6vPvgmYo4Hh5f0TdLkiRMZSyeVpudIWH3FWlQQUFxN9kyWhrDRS1qDpQYBTpl93Be0jFeisc-MaasZapj7LBmhJ2mG3qcNH7R3FE4tKdh5ag1XLE-yVo40_tTw9Hm0Jlbxx-WuWU43pA4LfPdDEyV-A0i4YBAvbk8PRofi-hagGzQmbz_6TKR9-M0wtfYeq42D6WkLef0NcxEG3pj1kGLQDOyqMzIbI-5xTby9fGL3ITkSm36WWcTJOoN41sQkfhJLcVHLN72jhGteOftE9sl50VrPC_FbLn5x6iFcVV88P9re0EOj-qZ0NaOFXGzBHznl9mU7ed3DlUv8bFnpFZPDoVQaEhMeXj3IiE84CeIK7lkxVZ_w-lnptDokyyFCd975BXtLPdl8TX00yPTfNRSbgK6NmtCBXcceXf0UxHaF0bFD2fKM_S_nbn4neVOeR2COKWzNWDFrkxSgWKxwt_e4wZNCIUwrqPrPUN_vRBOOFhyhUHbiFzRSZ3QjUPSbxmhB9bdr2YikpN5V55AtCTq7pw7DkBQDykDIbllpYRLmYLp-Fi-goSov6js344_3HE4SbGKkhhB935SLoE-bfnF3AmF_fpDODzqZ2PxwqiA9ijcezVI_rEJ-3MQHaKc37OnkhAirJfT4m2XX86ChEOi9h48XWe5uCzpDh3J9OYAxi2l2bhlKaspHxRpjiY8yej4FPmlUb-O2WwPazbFSqBXCrn1T9UNvm0zYdtiKAMvMOoWajMf__MdQGIVur2lhhH2i97Rhf0JG6mQVI3cEKUCytSleVKX35WXbkuFIOE6FOYDs1qeTXJ2Oa66fGya3-NlyJ3hsW3CvTT59exvBFYY7DXnWEF5y7eDxl3km3RYZmtpTTDkIU8zSnRkKjTZd4sevVQbbqS89TiwhBBNQXqOnWMP3DLCR5rhx4YOGjCwgKi_-az9jAHXw1ZOjuOFV5RvGw9b8BR25TcmLWGBIcOQ7_2oTJ0fZOMpJqmJZ28-MTFLRF0HvcXwhsiRmXNQURb-60ajngZt4SCF2ajG6A5oNOsEE9gYl7VWM5zBlPbkBAjK2d22IQjewZKcxi5OHKTztKxwU-Zkq5lPC0VzfDevz-Fp9sCaUhwU3Rnb2dbegdpFxCpQpa7M96oUDxYnzW8sAv8K2fqwRQu-kuk3vB9ZIuERv_CAHqzOcxwr_RgA8eQfBX2M",
+              "title": "The Derma Co 1% Hyaluronic Sunscreen Aqua Gel SPF 50",
+              "rating": null,
+              "price": 409,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/YNNQV3icDclRDoIgAADQE6W5XKVbaybFUuewwrQfh2CiFVKwSg_VfbpNvd_3_XCtpXJNsxL00UtdsZEuhWXUShPdUIN2N1PxTspG1Mv74n-uFzMH0uSkJMTwVAD2uvdkC4aksyByeBDxaFDCyf13Rvc2IRCgaSMOOfWnzzU540ePGMp3KbevE3-cpLMaZeDJd0HEbKvzLhhvqvA4BGz-BrHXhmlU4BaWq31ZeT9K-j39"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "5421363559311445440",
+              "merchants": "PharmEasy + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:X_woH3tOlrMTIgcgZT6OZ5jk7Jws7sGii176OlTCdbVOEM-7CizsYoCx54TXpeykXJXvAMvHaYnyJbIr0h-oXuWyZy-s7VqQ6Fx3GsY6BuBW8-FYJWzvh1p92XmbuJFz_lqQYN6gd5QIlXc_bBc0JExZc0PMgK8pSOEfalWw_vJyKOs7WuzfAdCXOmX9IlHobV9z3-OXvSwBM6uAErZxi3DJ3yJMkNPG1S19o0A_-KlqWCAdL7Ut9I9VfdZWDYr4R2SO0aoMBXz-gFY2-P-D_CuPidtwXRXg91VWpPoS-skcYZ37BzND331DKXS7yz39Pr9f8SfhWDijlFPV8FWwHNfAX5nUiasybRvudlArjJmyJuFLoXkxXNlPwP9SFXDLPp8hX97lxB62cUOtKfP_8v3QH1Q7TAXHoHAA11mEYjb13C_H4adLSNxGYutqXMBZriq-Yg9-GPrtGZErJeUZ9P6Nd0fTGrE6GcIC8F5ga2gMFNiHqyw-mlYU9LY-WK17zeLpRGuTC4J2zWoEs-JjPSKeRuUQIQSxtlN5THFXJaPVvAFOHCeTL9s9n76PlSEUuul6Y48_ZNMUt4ECwn6g3aG91AsA4rx8nsHbeD8u14h7CvaU2a5WxmcmRkFmsuS8EMXqMpeEhKhXZXRX8uKz6RXc9t6AfiqSabqGTzs1ZUAYCc7q8oR-A-4PC7q7tgP9prIfUFYXSCWEk_rzhn3psx0eNOYWN3oFPDURb08d7DG04MQNgFuesLt5uIgeEfJFN4vUGt0s0IhIAq7uNX5whIyNybHiS5Puhs9bf-XAaL-PIE-5DQOyYkW5z_SDzelbcC6RCyxfOYSyYja_xNOcdijjtjBuqHx-J66JAl8p-CojzGMRr_yFqqQEIzSm2UiROYTJkB8MXH4pk-RyOD4tGcJIxWdtCJp2O547KZrA9MG-5JpiDdiMciiRbrUxXVOy5pLR_GUPnmJe_LRl3yPXnkkyN5oEowVMR45LpLwnVnJ4SemB1_cibUHt0EmrzAbxLxRR1_pDSjg7yJSByjWCmE092OLVnzWfiC-sRFzQHWnHUjm2upsi8B-jjY-nD9Lnh40y7D_EGhRZnwS-12CUxv5W262BGEOBKFxBNQchb3n_nhWGv3Tzdgons6alt0Picw_mWETQukvmH8yzN-jw3ntaPITBYv6rk9Q_TLbL6QqJrC5w7MXN-QOb97oco3NSfJ3xQhI_FyOEoFpIUXU7AXNQsLirJbCwSktfX6wDe4lOEAkXq0G3IeCGb91wyDLmhOKqnJ4CBzmtq2A_xP5xnLA79IPtdWPm381ETVNQ1-KVZz5BoAgJY9c7cWCZE0sDrMLIQgOwrB7dIojxxPTh1izuWYkDX3C1-kID__UqbSCFfuMsA_OIPSziFC2sjEp9dl3ICNDyiHLXWP_alIP2A4aJ9g9mQueV2MRDSirpxW5dvQUpNNPPgtd1meTREiMJNjg-2-mCDW3TQKo3tR_CrHSdBY7zvZWIHRv7SHi412ubyk3NdcrmyE5Z7bd6yKJpDjjmgqMupwTgBbY20yfUjvzABtlDKAMGXT7lAoOT-tCOIWpxxLuoimNlNFx7Hcm63gsK4htKebTSQRVE_jpgDOLkdfxq2yw0dhQGN7sb8kVlLSg7rhSfgKiFk6sO3cxfrZoaX_bCRDRfDTtiExid91TYp4jRdUeXKpYXyjZ-6pRQumoP5lUIgLA_Cjn6NXbjSgJaVnvhoZ87FOpju_hWnrXzAisgrmm2P6rnF0tHwFbfTqKMLIWuAw0ySmqBYmUhsfeIK5DCWRSuzfK8oqaY1hHdL6RUAl0MGT31gstAFHZb4npDyRzcTjZBzu1r6kuOaY1KJk0Ph1n_2-O7d9362utZPfiSefWuj4Uzid5evJ_3iMsErHqCykx1SJoE0IrnKaEs-XKTxLJdbrhXuEnKOzA5RUt9wBYaNdHZvdf1EfT3itXc2nUc-63l2BpMiXtUTrK80N8R19bdlMeN-Ait2U-P6B68EX-dvMFZde7IZs_nPGYuHsjwhXo-2xt0J2PyJS2iBBKuKtMTIVcnLSmE2f9ilSLIawC_g9GyzSVn5-LLQAge0-Y5MfPeUNKAdr69qISexoPj_uPxxhy2XTuhwF-W6NQizlLvB_e-qwtVNngkqZqTEWcg0htFwckUh4GDnfe9qNGNWu27rkGqdAwYJHinrUO-JMbEhrlmuktdfBhp60iy5kvrAFKSTbQBBZshbsdxQabXBsz3R3eoA_B_EB7Y2ehqTLA1sBnutnfZoW7nsgzfZNBi9g8gIh6_Nc9w1nzy9Wcb1h2BuZ0JYhua9epMVakTxQQdeHKHVRn1kaEp209srOdVb0O9n_npC5YSP54K8WknnSwB4UVf6zv5Dc1UIoOSE5vpQ-OYgQBU7fK4lvUfARsdCt2-aINfoWN-xbAiHg9jKz88uLwaDXohav9YB_upc4SUmc-g0UtMmJ3lrmPVwJGutZyC12VYn7EEMg6HjPP1TwzTm4KWrLgcqWkZ8iG6_BK_Ojd9d4XMXavRG_Usmo6xqsQwV8m1jUuntTHsZpQ4RUw0VG_0feDL5Ujn0kCc6P0BJ0rotXXHlmLbE2tzvL16OVcop-CWnkjSpm0NfRNEDcp6g8qIjWotSGIRdTUYZOvER7NIuE7kVhVo8RqHuv2dwk0lAkDOF7Z3x1A_Vgr2yrZk_3qoKtw4_mkkvO3AAnfwkSdERiGdWvu0abkP7KtEgNeQYKAqAlSYT1v7UN6cymOw3YOGnGEGWmtVUz1uLiavERIOkTSXJrndbp679tNNRWRofNel_Rqy8_WHfRd0GBvC8X7bhygQZvSIjTbaOevJSbhk2-yRZhO9fGek48mcGQP3FiuqPtJOXwag2c4MRw6HduaKcxEhdT22psl13nvoj38A7KYDfugKiSZ-W-7p4iCIkX-voLKFDQ",
+              "title": "UV Doux Silicone Sunscreen Gel SPF 50",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.8,
+                "votes_count": 294,
+                "rating_max": 5
+              },
+              "price": 802.75,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/m2JOqXicDcndEoFAGADQJ1KRVGaMWUkjlPznxtSWrUy7m_1Mm6fyOt6Gc3u-nwKAi7Gq5hQ_Ow551oOU6goRkECJFcxqVRSM85KSaTP53xgFme3h6DUjhD0WhygIi5xQ05CW80QO1DAsK20dnVOtxb57EvZR36_m2607EG_9upZGnImNN7olfIUau7OjS2LGjjxvusqCY7jLZL8wLMT8e0pbVmk1XVq4pS5rvCBsf6anPw8"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "12554740614117454755",
+              "merchants": "Nykaa Man + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:ewd3X8uvNTp1vQNxhRyo3M9nR2ksCfVUczwQbUTY6Rpej4TYt7_TvkQTcQ0mPfpSOvaMJ5WNyAimHEG-1PTMVEot5XhwBjEekMYFLcX8mnoqIaOhJ2UvX8mpaakytS000vsVNN_82Dtjl5vKdew-bpTU42klWsGCT3OdGDzbbhi67tPxyBTj7nSBdZ4RBZ6aevJd2vzPsGbi6Ahu1U7VcN-_HKFHRDHCZ8Q5LOfC6DFd1WNS3FEG_icG4zfe4J5BYhLT3_Anx_6Ka41hAOvcRDGYgWQzjm3Y0TEWxay0dyKUhyrpd_0WaraPjzAED4cWpUAgFcwyId_hFS1rWtTd_sfcBk0vkjfDTsuPXJxGeH85ZNesn9fKQ9nu3Nm15x7znJsBYWMtPle6m4j5EDLDjBUNVin4NyrpAf3tPuA47GefRReIFqYoMybAxMHtqrVksGM0i08mKtT2_tPRhWPmgXOfm4z9QKiwm1SLP310wqFu1k_EuFGadirkKLrGsD09o-9clCeWV2a0nNsBtjzkke8eBsoLZG-FfqnJDTDSboEIClu-tYo0rftMi6RPJM5h2XKYV_zxZPmbyVnnMayF84a0i9njY-OOfgFMw020amhNk1VSjtyyauWHDz178OZhLc_diOjkpw-W_6kRKbOnBOHjbdubcfUc7iXvybBUyNAqhzWveowSQtatF4XqO7GMS2r5kSW3y3F103VU78J9uvy5i9nvTfNSredfZkn2-341InMinP662u2fICV9Uay53lFH8whPqcKvhkDS9ITtUBysUguTbfW60bf0bSVXHc0y1ysY6CvvjwuhvxG0avCQOtBtgwpn3ZiYvriG8lQmXCLLuZB3SibC7HXPs8isYOmsSFCr_3V25CXh7gEIjtAUm_J0wByHVycLseyXRplGQ-dj33HKjH-8ckVswj6gjAihQUFxrG_qfuLObwQPRkxPytNuDiTZDZYbPm-E8873f5LqQAW4vkVAmgElGsYmS9oL49Pn1nwIaDbztmiPSWI7cIEX4GownvrJnmQxHTK7NmkX0yG2_inxYJN9ylFBrq53tJM0sYhLL_bM50MKu4Uv9CRlhqGrSV2BP98VHdX08Bq_UMrei4_vA7vd84SZ7c09w91aDblQUDxvtZM2ywhOoXIuI0dpqlDKx54n5BsT8zAF_gxBFz1ioOGw4IMWKgBzmZH3gMxim074a6sEDsz5t2kDHLoXY99GVfLsZMVxt5TUvEtVQCW6kq6g_bAH8UaH9rXXxkGpXOQ_JshEmy7W2mTqbb76wnjRak0TGJDJoXkkfa56tzShkTGXtEA6tIOpF-UFcWBbWuMa_Sy2P1YgJYoZxUW_RBF5pgEdRppEpv6mKgab6Szmqvn8F-LJM3uRdEjcmEVuNRoTRXocC5ma7gZtsCt_xvL40hm01e45R4LHGn7_B2eAR1pHdf8Dl57O8_UhGEpTIiJguPFRAE79tqHTBsQysqowNmN1D1ybWhFrYSHsErbNmFTJdANOxASoGn0YtiXRrLP-FErmCDYj_5HmVWBdgjGBB4hCCK2o9X1p2EKAXhxcIDn9NyMUsHePJv_C1zESAEM4cvo50a1dnWcVRFiua02gEH5kQLDB7Kn0Yx3DukQynUTcZqj74wJYsK-o_YNTvHa2HqQem9UcNYrkbxiwadd78O1QmdB234YpjOToTEM_eyfOedQdwYbe2ewEQwvqwE3u37QAeJdRFJeUevWaQxZbqlG8SQ0SE-lOpWIecGPtplIn0kQ0d6utuzz4pGfdBd2CSedb_kv61KkeV13KV7qYug3AhY5ahMaJdRWoyH7Nb0nRH0Kt-_kUlZfDRf2PRznvt03uae20E85Ef0y64JkQkcYX-4XMOMIn_LHyvrKA_k3XcoY-FBBZG8HdWI7okLSrr-gsyRSgHQscGzHks4e7oF208DG9x2-NeW3xtGs7JdaE18Ty84hXJq89fJCOeY_Zde1vUde4y2Iy1XaRLeR433BDW5iifStPqAxG4oAiSSVeXxPU7ygYYZYRfDyohWL-Rb7Wve4vOOzVBIWrGjz6wgNVICuGA_B1D6Bln3xAZswmMTtajyCj1SmgzbTznlQokq14Q4gf_De9VJzrjGtqOdNGxZ-N8wzpfBcHAfQGcED84tBkWtq3ZT4jdCZx_VyP1sn91LMfaqLUhMRg14isQV2ptctvN8Ey1jg0XrbRpc--scY3FiOpVKRqEUVoRb6DQrmkBmNqq60JBEYrmXtUeZ32mbxzces047sB6KUWhgessCdbxooFpVw-S9uRIoCuXrgi8ARev6nipcegIfg9CmIZN8ydTMGuIt72aqxwJByyzWP2c3VdWkbndQbjqGhpXjBDamYRjLfg9QeczwPH4Cx1c0sSI5VjVPAn7e_grQfK1P1j2AwCYSfLowERBuNR37eZ2_c8yFV0rJ_ncNEb6GtWDnPSPpjErb1Zad5gjgu4xZlsCReEFTdVu2HE8Q6Nrcf8BTboiOILi1nUaIcAfqZ1M9mbdV-WZa01u-Cge8r08HWL53UUSS7gc2CZdYfca5PMFwC__L8Ct7sKhtG7vi60l30c3dmFKJYD8TYy-hPCW7LHZX338wIPeoguHyipYGpfqIM9Mt4oHWuRMTNNwKblqtxZuoEa2HMQFAqDswTaIS8zrZeWm3HOh_iap-Kr0iePcUAwKNep8Svnf67OApUWhHZyG0wmlitPcznPH7QoIqvPxgGwQhq1JlbvKJ1vfjv6rUYZln8LUlb8RKsmQkU7mHsRNvyQJ8Ksq8Dvu2uCYEer51niPQVtIXY6agC9n9UeLO48fgZtH7hXyLpgUMaMiyHjoiO4NNIBOdTPuLJVzMTBzXxWMTrL4xpD4bHqdf4EozjGeiEjlaQCjz76JQVUnsEZCTovOyD-cB46-Ah8K8xkpI36VmFL31bQp4Yj5_Pkyekrzc5j6z78AMwC-9REgqIICgk",
+              "title": "Dr. Sheth's Centella & Niacinamide Matte Sunscreen SPF 50+",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 48,
+                "rating_max": 5
+              },
+              "price": 439,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/y6Zpl3icDclJDoIwFADQEwklEaUkxgAizqXOYWNoyxTpIPxovJT38Tb6tu_7qQFM79t2oXj3NlCIATCFrKqHHBpucS3tvtbGNKqaPib_84OdwAmnm0sWOjyOqNgiSiMsl09PHqJzidvXIBh21Tol3B2V-ug6qk8JObzi0ODVftboi5ObJ6vHotqXZypmN3BPAJt2juhVPEhLmBwNx8grmddm6X2xg3lCIandH8YwPNg"
+              ],
+              "product_ids": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 7,
+          "rank_absolute": 13,
+          "markdown": "## My recommendation\n\n- Very oily skin: Re'equil Ultra Matte.\n- Oily + acne-prone: Dr. Sheth's Centella or Deconstruct.\n- Oily + dehydrated: The Derma Co Aqua Gel.\n- Oily + makeup: UV Doux.\n\n## Let me narrow it down to the best one for you\n\n**1\\. How oily is your skin?**\n\nVery oily skin (shiny within 1–2 hours)\n\nModerately oily skin\n\nCombination skin (oily T-zone)\n\n---\n\n**2\\. Do you have acne or pimples?**\n\nYes\n\nNo\n\nOccasionally\n\n---\n\n**3\\. Your budget?**\n\nUnder ₹300\n\n₹300–₹500\n\n₹500–₹800\n\nNo budget limit\n\n---\n\n**4\\. What finish do you prefer?**\n\nCompletely matte, no shine\n\nNatural finish\n\nLightweight and non-sticky\n\n[Find my best sunscreen]\n\nOne important tip: Choose SPF 50 with PA++++, apply generously (approximately two finger-lengths for face and neck), and reapply every two hours when outdoors. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=1)[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=5)",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Practical Recommendations for Indians on Sunscreen Use—A Modified Delphi Consensus by Indian Sunscreen Forum (PRISM‐ISF)",
+              "snippet": null,
+              "domain": "pmc.ncbi.nlm.nih.gov",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=1",
+              "thumbnail": null,
+              "source_name": "PubMed Central (PMC)",
+              "publication_date": "2025-09-13 04:08:28 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Practical Recommendations for Indians on Sunscreen Use—A Modified Delphi Consensus by Indian Sunscreen Forum (PRISM‐ISF)",
+              "snippet": null,
+              "domain": "pmc.ncbi.nlm.nih.gov",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439021/pdf/?utm_source=chatgpt.com#page=5",
+              "thumbnail": null,
+              "source_name": "PubMed Central (PMC)",
+              "publication_date": "2025-09-13 04:08:28 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

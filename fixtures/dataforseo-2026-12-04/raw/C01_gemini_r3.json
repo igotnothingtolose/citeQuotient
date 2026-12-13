@@ -1,0 +1,281 @@
+{
+  "id": "12041753-3391-0626-0000-bb3d30919b4b",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0551 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-bb3d30919b4b"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best sunscreen for oily skin in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C01|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best sunscreen for oily skin in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:55:19 +00:00",
+      "markdown": "The best sunscreens for oily skin in India rely on **silicone gel**, **water-light fluid**, or **oil-free aqua gel** bases to resist humidity without clogging pores.[www.nykaa.com](https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=UV%20Doux%20Silicone%20Sunscreen%20Gel%20%28SPF%2050%2C,ideal%20for%20those%20who%20wear%20makeup%20daily.) For Indian weather, look for broad-spectrum **SPF 50 PA++++** (or at least PA+++) and non-comedogenic labels.[ibacosmetics.com](https://ibacosmetics.com/blogs/iba-blogs/dermatologist-recommended-sunscreen-india-best-picks#:~:text=*%20Which%20sunscreen%20do%20dermatologists%20recommend%20in,is%20the%20recommended%20daily%20standard%20in%20India.)\n\n### Top Recommended Picks by Finish & Need\n\n| Sunscreen | Texture & Finish | Best For | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **Re'equil Ultra Matte Dry Touch (SPF 50 PA++++)** | Silicone gel; velvety, ultra-matte finish | Extreme oil control, humid weather, and acting as a makeup primer | ₹650–₹780 (50g) |\n| **UV Doux Silicone Sunscreen Gel (SPF 50 PA+++)** | Anhydrous silicone gel; completely matte, sweat-resistant | Dermatologist-favorite for active acne, outdoor sports, and heavy sweating | ₹700–₹850 (50g) |\n| **The Derma Co 1% Hyaluronic Sunscreen Aqua Gel (SPF 50 PA++++)** | Water-light gel; natural, non-greasy finish with zero white cast | Dehydrated-oily skin that hates heavy silicones | ₹450–₹500 (50g) |\n| **Fixderma Shadow SPF 50+ Gel** | Lightweight transparent gel; quick-absorbing | Budget-friendly daily indoor/commute wear for acne-prone skin | ₹320–₹380 (75g) |\n| **La Shield Fisico Matte Sunscreen Gel (SPF 50+ PA++++)** | 100% mineral (Zinc Oxide) silicone base; matte | Oily skin that is also highly sensitive, rosacea-prone, or post-peel | ₹650–₹750 (50g) |\n| **Minimalist Light Fluid SPF 50 PA++++** | Runny fluid; satin-matte, sweat-resistant | Zero white cast on deeper Indian skin tones without feeling heavy | ₹450–₹500 (50ml) |\n\n---\n\n### How to Choose & Apply on Oily Skin\n\n* **Pick the right base for your routine:** Silicone gels (*Re'equil*, *UV Doux*) blur pores and hold back sebum for hours, though they require a gentle double cleanse (micellar water or cleansing balm before face wash) at night to prevent clogged pores. If you prefer washing off with just a regular cleanser, stick to water/aqua gels (*The Derma Co*, *Fixderma*).\n* **Skip heavy morning moisturizers:** In humid Indian cities, most gel sunscreens provide enough slip on their own.[www.buywow.in](https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=It%20suits%20oily%20faces%20that%20want%20strong,moisturiser%20only%20if%20your%20skin%20feels%20tight.) Apply directly after cleansing (or over a lightweight niacinamide/hyaluronic serum) to avoid mid-day grease.[www.buywow.in](https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=It%20suits%20oily%20faces%20that%20want%20strong,moisturiser%20only%20if%20your%20skin%20feels%20tight.)\n* **Stick to the two-finger rule:** Squeeze two strips along your index and middle fingers for your face and neck.[thefaceshop.in](https://thefaceshop.in/blogs/skincare/future-proof-your-skin-top-sunscreen-trends-ingredients-for-oily-skin-in-india-by-2026#:~:text=Using%20a%20Deep%20cleansing%20oil%20ensures%20all,sunscreen%20on%20your%20index%20and%20middle%20fingers.) Dot it across your face and blend in thin layers so it sets properly without pilling.[www.buywow.in](https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=Wash%20with%20a%20gentle%20face%20wash%2C%20pat,air%20already%20keeps%20oily%20skin%20feeling%20hydrated.)\n\nCompare pharmacy silicone gels vs. everyday aqua gels -> Compare pharmacy silicone gel sunscreens like UV Doux and Re'equil against everyday aqua gels like The Derma Co and Minimalist for oily acne-prone skin.\n\nBuild a simple morning skincare routine for oily skin -> Build a minimal, non-greasy morning skincare routine for oily skin in humid Indian weather.\n\nFind the best tinted sunscreens for oily Indian skin tones -> What are the best matte tinted sunscreens for oily skin in India that prevent white cast?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Dermatologist-Recommended Sunscreens: The Clinical Guide to",
+          "snippet": " UV Doux Silicone Sunscreen Gel (SPF 50, PA+++): Frequently prescribed by \nIndian doctors, this silicone-based gel provides a matte finish that \nresists sweat and...",
+          "domain": "www.nykaa.com",
+          "url": "https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=UV%20Doux%20Silicone%20Sunscreen%20Gel%20(SPF%2050%2C,ideal%20for%20those%20who%20wear%20makeup%20daily.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+          "source_name": "Nykaa",
+          "publication_date": null,
+          "markdown": "The best sunscreens for oily skin in India rely on **silicone gel**, **water-light fluid**, or **oil-free aqua gel** bases to resist humidity without clogging pores."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Dermatologist-Recommended Sunscreen in India 2026",
+          "snippet": "* Which sunscreen do dermatologists recommend in India? Broad-spectrum \nsunscreens with SPF 50 and PA++++ in non-comedogenic formulas free from \nparabens, alcohol...",
+          "domain": "ibacosmetics.com",
+          "url": "https://ibacosmetics.com/blogs/iba-blogs/dermatologist-recommended-sunscreen-india-best-picks#:~:text=*%20Which%20sunscreen%20do%20dermatologists%20recommend%20in,is%20the%20recommended%20daily%20standard%20in%20India.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQIgxYQLmJxTfxceeIxzUDESGaHcHu9SKG2FrANcVfJ6F71y0bHsU6Uqt3RJ4djq3tgNJBK0BgiwShJ6xfmx88wNs7D_9ZF5o_nbE8",
+          "source_name": "Iba Cosmetics",
+          "publication_date": null,
+          "markdown": "For Indian weather, look for broad-spectrum **SPF 50 PA++++** (or at least PA+++) and non-comedogenic labels."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Sunscreen for Oily Face in India: Gel & Matte Picks | Buywow",
+          "snippet": "It suits oily faces that want strong sun protection without a heavy cream \nlayer, especially during errands, travel and long daytime plans. Wow Skin \nScience · 80...",
+          "domain": "www.buywow.in",
+          "url": "https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=It%20suits%20oily%20faces%20that%20want%20strong,moisturiser%20only%20if%20your%20skin%20feels%20tight.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSxPgSxNxrquLn4_2lrsvHfo4HXxg4hNt-W7rzm3kMHX3sB03PyiFmmiaSw4DdvaKK7XD7cOiG7CN6SWke_vGgNO6Vr3YmNC6M",
+          "source_name": "WOW Skin Science",
+          "publication_date": null,
+          "markdown": "In humid Indian cities, most gel sunscreens provide enough slip on their own."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Sunscreen for Oily Face in India: Gel & Matte Picks | Buywow",
+          "snippet": "It suits oily faces that want strong sun protection without a heavy cream \nlayer, especially during errands, travel and long daytime plans. Wow Skin \nScience · 80...",
+          "domain": "www.buywow.in",
+          "url": "https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=It%20suits%20oily%20faces%20that%20want%20strong,moisturiser%20only%20if%20your%20skin%20feels%20tight.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSxPgSxNxrquLn4_2lrsvHfo4HXxg4hNt-W7rzm3kMHX3sB03PyiFmmiaSw4DdvaKK7XD7cOiG7CN6SWke_vGgNO6Vr3YmNC6M",
+          "source_name": "WOW Skin Science",
+          "publication_date": null,
+          "markdown": "Apply directly after cleansing (or over a lightweight niacinamide/hyaluronic serum) to avoid mid-day grease."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Sunscreen for Oily Skin in India: 2026 Trends & Reviews",
+          "snippet": "Using a Deep cleansing oil ensures all traces of SPF and sebum are removed \nat night, preventing clogged pores. * A: Not necessarily. The oiliness \ndepends on the...",
+          "domain": "thefaceshop.in",
+          "url": "https://thefaceshop.in/blogs/skincare/future-proof-your-skin-top-sunscreen-trends-ingredients-for-oily-skin-in-india-by-2026#:~:text=Using%20a%20Deep%20cleansing%20oil%20ensures%20all,sunscreen%20on%20your%20index%20and%20middle%20fingers.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTSqFZtiqmhArscZRSqRTPRjEXCJBZJYAieIXZCKVdBuhdCMF7WpYfjLOeenPcyq0foWftOZvhziSW3cfi1SKG7Gqf59XGQ_Mh0",
+          "source_name": "The Face Shop",
+          "publication_date": null,
+          "markdown": "Squeeze two strips along your index and middle fingers for your face and neck."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Sunscreen for Oily Face in India: Gel & Matte Picks | Buywow",
+          "snippet": "Wash with a gentle face wash, pat dry, and use a light gel moisturiser only \nif your skin feels tight. Dot a gel sunscreen across the forehead, cheeks, \nnose and ...",
+          "domain": "www.buywow.in",
+          "url": "https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=Wash%20with%20a%20gentle%20face%20wash%2C%20pat,air%20already%20keeps%20oily%20skin%20feeling%20hydrated.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSxPgSxNxrquLn4_2lrsvHfo4HXxg4hNt-W7rzm3kMHX3sB03PyiFmmiaSw4DdvaKK7XD7cOiG7CN6SWke_vGgNO6Vr3YmNC6M",
+          "source_name": "WOW Skin Science",
+          "publication_date": null,
+          "markdown": "Dot it across your face and blend in thin layers so it sets properly without pilling."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 8,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best sunscreens for oily skin in India rely on **silicone gel**, **water-light fluid**, or **oil-free aqua gel** bases to resist humidity without clogging pores.[www.nykaa.com](https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=UV%20Doux%20Silicone%20Sunscreen%20Gel%20%28SPF%2050%2C,ideal%20for%20those%20who%20wear%20makeup%20daily.) For Indian weather, look for broad-spectrum **SPF 50 PA++++** (or at least PA+++) and non-comedogenic labels.[ibacosmetics.com](https://ibacosmetics.com/blogs/iba-blogs/dermatologist-recommended-sunscreen-india-best-picks#:~:text=*%20Which%20sunscreen%20do%20dermatologists%20recommend%20in,is%20the%20recommended%20daily%20standard%20in%20India.)",
+          "original_text": "The best sunscreens for oily skin in India rely on silicone gel, water-light fluid, or oil-free aqua gel bases to resist humidity without clogging pores. For Indian weather, look for broad-spectrum SPF 50 PA++++ (or at least PA+++) and non-comedogenic labels.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Dermatologist-Recommended Sunscreens: The Clinical Guide to",
+              "snippet": " UV Doux Silicone Sunscreen Gel (SPF 50, PA+++): Frequently prescribed by \nIndian doctors, this silicone-based gel provides a matte finish that \nresists sweat and...",
+              "domain": "www.nykaa.com",
+              "url": "https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=UV%20Doux%20Silicone%20Sunscreen%20Gel%20(SPF%2050%2C,ideal%20for%20those%20who%20wear%20makeup%20daily.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+              "source_name": "Nykaa",
+              "publication_date": null,
+              "markdown": "The best sunscreens for oily skin in India rely on **silicone gel**, **water-light fluid**, or **oil-free aqua gel** bases to resist humidity without clogging pores."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Dermatologist-Recommended Sunscreen in India 2026",
+              "snippet": "* Which sunscreen do dermatologists recommend in India? Broad-spectrum \nsunscreens with SPF 50 and PA++++ in non-comedogenic formulas free from \nparabens, alcohol...",
+              "domain": "ibacosmetics.com",
+              "url": "https://ibacosmetics.com/blogs/iba-blogs/dermatologist-recommended-sunscreen-india-best-picks#:~:text=*%20Which%20sunscreen%20do%20dermatologists%20recommend%20in,is%20the%20recommended%20daily%20standard%20in%20India.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQIgxYQLmJxTfxceeIxzUDESGaHcHu9SKG2FrANcVfJ6F71y0bHsU6Uqt3RJ4djq3tgNJBK0BgiwShJ6xfmx88wNs7D_9ZF5o_nbE8",
+              "source_name": "Iba Cosmetics",
+              "publication_date": null,
+              "markdown": "For Indian weather, look for broad-spectrum **SPF 50 PA++++** (or at least PA+++) and non-comedogenic labels."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top Recommended Picks by Finish & Need",
+          "original_text": "Top Recommended Picks by Finish & Need",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Sunscreen | Texture & Finish | Best For | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **Re'equil Ultra Matte Dry Touch (SPF 50 PA++++)** | Silicone gel; velvety, ultra-matte finish | Extreme oil control, humid weather, and acting as a makeup primer | ₹650–₹780 (50g) |\n| **UV Doux Silicone Sunscreen Gel (SPF 50 PA+++)** | Anhydrous silicone gel; completely matte, sweat-resistant | Dermatologist-favorite for active acne, outdoor sports, and heavy sweating | ₹700–₹850 (50g) |\n| **The Derma Co 1% Hyaluronic Sunscreen Aqua Gel (SPF 50 PA++++)** | Water-light gel; natural, non-greasy finish with zero white cast | Dehydrated-oily skin that hates heavy silicones | ₹450–₹500 (50g) |\n| **Fixderma Shadow SPF 50+ Gel** | Lightweight transparent gel; quick-absorbing | Budget-friendly daily indoor/commute wear for acne-prone skin | ₹320–₹380 (75g) |\n| **La Shield Fisico Matte Sunscreen Gel (SPF 50+ PA++++)** | 100% mineral (Zinc Oxide) silicone base; matte | Oily skin that is also highly sensitive, rosacea-prone, or post-peel | ₹650–₹750 (50g) |\n| **Minimalist Light Fluid SPF 50 PA++++** | Runny fluid; satin-matte, sweat-resistant | Zero white cast on deeper Indian skin tones without feeling heavy | ₹450–₹500 (50ml) |",
+          "original_text": "Sunscreen\tTexture & Finish\tBest For\tApprox. Price\nRe'equil Ultra Matte Dry Touch (SPF 50 PA++++)\tSilicone gel; velvety, ultra-matte finish\tExtreme oil control, humid weather, and acting as a makeup primer\t₹650–₹780 (50g)\nUV Doux Silicone Sunscreen Gel (SPF 50 PA+++)\tAnhydrous silicone gel; completely matte, sweat-resistant\tDermatologist-favorite for active acne, outdoor sports, and heavy sweating\t₹700–₹850 (50g)\nThe Derma Co 1% Hyaluronic Sunscreen Aqua Gel (SPF 50 PA++++)\tWater-light gel; natural, non-greasy finish with zero white cast\tDehydrated-oily skin that hates heavy silicones\t₹450–₹500 (50g)\nFixderma Shadow SPF 50+ Gel\tLightweight transparent gel; quick-absorbing\tBudget-friendly daily indoor/commute wear for acne-prone skin\t₹320–₹380 (75g)\nLa Shield Fisico Matte Sunscreen Gel (SPF 50+ PA++++)\t100% mineral (Zinc Oxide) silicone base; matte\tOily skin that is also highly sensitive, rosacea-prone, or post-peel\t₹650–₹750 (50g)\nMinimalist Light Fluid SPF 50 PA++++\tRunny fluid; satin-matte, sweat-resistant\tZero white cast on deeper Indian skin tones without feeling heavy\t₹450–₹500 (50ml)",
+          "table": {
+            "table_header": [
+              "Sunscreen",
+              "Texture & Finish",
+              "Best For",
+              "Approx. Price"
+            ],
+            "table_content": [
+              [
+                "Re'equil Ultra Matte Dry Touch (SPF 50 PA++++)",
+                "Silicone gel; velvety, ultra-matte finish",
+                "Extreme oil control, humid weather, and acting as a makeup primer",
+                "₹650–₹780 (50g)"
+              ],
+              [
+                "UV Doux Silicone Sunscreen Gel (SPF 50 PA+++)",
+                "Anhydrous silicone gel; completely matte, sweat-resistant",
+                "Dermatologist-favorite for active acne, outdoor sports, and heavy sweating",
+                "₹700–₹850 (50g)"
+              ],
+              [
+                "The Derma Co 1% Hyaluronic Sunscreen Aqua Gel (SPF 50 PA++++)",
+                "Water-light gel; natural, non-greasy finish with zero white cast",
+                "Dehydrated-oily skin that hates heavy silicones",
+                "₹450–₹500 (50g)"
+              ],
+              [
+                "Fixderma Shadow SPF 50+ Gel",
+                "Lightweight transparent gel; quick-absorbing",
+                "Budget-friendly daily indoor/commute wear for acne-prone skin",
+                "₹320–₹380 (75g)"
+              ],
+              [
+                "La Shield Fisico Matte Sunscreen Gel (SPF 50+ PA++++)",
+                "100% mineral (Zinc Oxide) silicone base; matte",
+                "Oily skin that is also highly sensitive, rosacea-prone, or post-peel",
+                "₹650–₹750 (50g)"
+              ],
+              [
+                "Minimalist Light Fluid SPF 50 PA++++",
+                "Runny fluid; satin-matte, sweat-resistant",
+                "Zero white cast on deeper Indian skin tones without feeling heavy",
+                "₹450–₹500 (50ml)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Choose & Apply on Oily Skin",
+          "original_text": "How to Choose & Apply on Oily Skin",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Pick the right base for your routine:** Silicone gels (*Re'equil*, *UV Doux*) blur pores and hold back sebum for hours, though they require a gentle double cleanse (micellar water or cleansing balm before face wash) at night to prevent clogged pores. If you prefer washing off with just a regular cleanser, stick to water/aqua gels (*The Derma Co*, *Fixderma*).\n* **Skip heavy morning moisturizers:** In humid Indian cities, most gel sunscreens provide enough slip on their own.[www.buywow.in](https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=It%20suits%20oily%20faces%20that%20want%20strong,moisturiser%20only%20if%20your%20skin%20feels%20tight.) Apply directly after cleansing (or over a lightweight niacinamide/hyaluronic serum) to avoid mid-day grease.[www.buywow.in](https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=It%20suits%20oily%20faces%20that%20want%20strong,moisturiser%20only%20if%20your%20skin%20feels%20tight.)\n* **Stick to the two-finger rule:** Squeeze two strips along your index and middle fingers for your face and neck.[thefaceshop.in](https://thefaceshop.in/blogs/skincare/future-proof-your-skin-top-sunscreen-trends-ingredients-for-oily-skin-in-india-by-2026#:~:text=Using%20a%20Deep%20cleansing%20oil%20ensures%20all,sunscreen%20on%20your%20index%20and%20middle%20fingers.) Dot it across your face and blend in thin layers so it sets properly without pilling.[www.buywow.in](https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=Wash%20with%20a%20gentle%20face%20wash%2C%20pat,air%20already%20keeps%20oily%20skin%20feeling%20hydrated.)",
+          "original_text": "Pick the right base for your routine: Silicone gels (Re'equil, UV Doux) blur pores and hold back sebum for hours, though they require a gentle double cleanse (micellar water or cleansing balm before face wash) at night to prevent clogged pores. If you prefer washing off with just a regular cleanser, stick to water/aqua gels (The Derma Co, Fixderma).\nSkip heavy morning moisturizers: In humid Indian cities, most gel sunscreens provide enough slip on their own. Apply directly after cleansing (or over a lightweight niacinamide/hyaluronic serum) to avoid mid-day grease.\nStick to the two-finger rule: Squeeze two strips along your index and middle fingers for your face and neck. Dot it across your face and blend in thin layers so it sets properly without pilling.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Sunscreen for Oily Face in India: Gel & Matte Picks | Buywow",
+              "snippet": "It suits oily faces that want strong sun protection without a heavy cream \nlayer, especially during errands, travel and long daytime plans. Wow Skin \nScience · 80...",
+              "domain": "www.buywow.in",
+              "url": "https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=It%20suits%20oily%20faces%20that%20want%20strong,moisturiser%20only%20if%20your%20skin%20feels%20tight.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSxPgSxNxrquLn4_2lrsvHfo4HXxg4hNt-W7rzm3kMHX3sB03PyiFmmiaSw4DdvaKK7XD7cOiG7CN6SWke_vGgNO6Vr3YmNC6M",
+              "source_name": "WOW Skin Science",
+              "publication_date": null,
+              "markdown": "In humid Indian cities, most gel sunscreens provide enough slip on their own."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Sunscreen for Oily Skin in India: 2026 Trends & Reviews",
+              "snippet": "Using a Deep cleansing oil ensures all traces of SPF and sebum are removed \nat night, preventing clogged pores. * A: Not necessarily. The oiliness \ndepends on the...",
+              "domain": "thefaceshop.in",
+              "url": "https://thefaceshop.in/blogs/skincare/future-proof-your-skin-top-sunscreen-trends-ingredients-for-oily-skin-in-india-by-2026#:~:text=Using%20a%20Deep%20cleansing%20oil%20ensures%20all,sunscreen%20on%20your%20index%20and%20middle%20fingers.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTSqFZtiqmhArscZRSqRTPRjEXCJBZJYAieIXZCKVdBuhdCMF7WpYfjLOeenPcyq0foWftOZvhziSW3cfi1SKG7Gqf59XGQ_Mh0",
+              "source_name": "The Face Shop",
+              "publication_date": null,
+              "markdown": "Squeeze two strips along your index and middle fingers for your face and neck."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Sunscreen for Oily Face in India: Gel & Matte Picks | Buywow",
+              "snippet": "Wash with a gentle face wash, pat dry, and use a light gel moisturiser only \nif your skin feels tight. Dot a gel sunscreen across the forehead, cheeks, \nnose and ...",
+              "domain": "www.buywow.in",
+              "url": "https://www.buywow.in/blog/best-sunscreen-oily-face-8-picks-by-skin#:~:text=Wash%20with%20a%20gentle%20face%20wash%2C%20pat,air%20already%20keeps%20oily%20skin%20feeling%20hydrated.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSxPgSxNxrquLn4_2lrsvHfo4HXxg4hNt-W7rzm3kMHX3sB03PyiFmmiaSw4DdvaKK7XD7cOiG7CN6SWke_vGgNO6Vr3YmNC6M",
+              "source_name": "WOW Skin Science",
+              "publication_date": null,
+              "markdown": "Dot it across your face and blend in thin layers so it sets properly without pilling."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Compare pharmacy silicone gels vs. everyday aqua gels -> Compare pharmacy silicone gel sunscreens like UV Doux and Re'equil against everyday aqua gels like The Derma Co and Minimalist for oily acne-prone skin.",
+          "original_text": "Compare pharmacy silicone gels vs. everyday aqua gels -> Compare pharmacy silicone gel sunscreens like UV Doux and Re'equil against everyday aqua gels like The Derma Co and Minimalist for oily acne-prone skin.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Build a simple morning skincare routine for oily skin -> Build a minimal, non-greasy morning skincare routine for oily skin in humid Indian weather.",
+          "original_text": "Build a simple morning skincare routine for oily skin -> Build a minimal, non-greasy morning skincare routine for oily skin in humid Indian weather.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Find the best tinted sunscreens for oily Indian skin tones -> What are the best matte tinted sunscreens for oily skin in India that prevent white cast?",
+          "original_text": "Find the best tinted sunscreens for oily Indian skin tones -> What are the best matte tinted sunscreens for oily skin in India that prevent white cast?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

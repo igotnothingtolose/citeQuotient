@@ -1,0 +1,15 @@
+#!/bin/sh
+# Scans staged changes for secrets before every commit (SP-32).
+# Installed by `pnpm install` (the root "prepare" script sets core.hooksPath=.githooks).
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed, so the commit was stopped." >&2
+  echo "Install it with 'brew install gitleaks' (macOS) or from https://github.com/gitleaks/gitleaks/releases." >&2
+  exit 1
+fi
+
+if ! gitleaks git --pre-commit --staged --redact --no-banner --verbose; then
+  echo "" >&2
+  echo "pre-commit: gitleaks found what looks like a secret in the staged changes." >&2
+  echo "Remove it, keep real secrets only in Vercel, Railway or GitHub settings, and commit again." >&2
+  exit 1
+fi

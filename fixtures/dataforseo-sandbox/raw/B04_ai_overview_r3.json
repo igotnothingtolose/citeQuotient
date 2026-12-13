@@ -1,0 +1,772 @@
+{
+  "id": "12041746-3391-0066-2000-3959a2c4008c",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-3959a2c4008c"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic"
+  },
+  "result": [
+    {
+      "keyword": "pizza",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1006886,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=pizza&hl=en&gl=GB&ie=UTF-8&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS",
+      "datetime": "2026-12-01 00:18:53 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "find_results_on",
+        "local_pack",
+        "organic",
+        "people_also_ask",
+        "knowledge_graph"
+      ],
+      "se_results_count": 100,
+      "pages_count": 1,
+      "items_count": 16,
+      "items": [
+        {
+          "type": "find_results_on",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "find_results_on_element",
+              "title": "THE BEST Pizza Places Delivery in Watford",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESmAEBxCJF1_0LO96nLYXM2JVTIpB2QbuH7PbqpLZtvKYe9j9OY5nKUmATrticmpUmEp1Yj2wICzKy_0Iw25fYDCezmVNmC_Ihc2qt_OTyq5DXmDdRrV2aosUnL9wjp_ea3Xi46Qoj6O4Ft3LKLcwQRrodepxr9Gn5LRM2nACbBa7MV7zBzwTGcSdBNRKp7Ck9RhltK9GRqLVuew&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "source": "Tripadvisor"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESegHEIkXXukS5uN_HDgClqQ-ZMzBValCOZGrDKyShZCSsbIabr4KLIJchaaaRV-Lpuvpz6Iqi83Bu5o3MaqXx1cf53HK8bJ8ew31-OlSKx4oJUCorT6nr7R0pNXiAbsrs3BcHwWXOpEmZfbGnTOYVDeoE1bCKOcskrXGP&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "source": "Yelp"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "Pizza in Rotherham",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESawHEIkXXBQW6WsTW20DvN_9pPehTU45y52UVodf1xN6KJvSTHMn4-Jg72mZ6O7O-sQfFYB69e0U5LWJNmODVjX3_hUW_v2FEeIp9jyS74QSZ_xzqWRL4Oha-W5OeXtRKuUPfwDEuOW5hvBwf&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "source": "infoisinfo"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "THE 10 BEST Pizza Takeaway in Sheffield 2026 - Order Pizza ...",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESdAHEIkXXvb0Pb4SFTjSsAQzgOTdrZp82QKp3UMHwHUgeA59S5K-CiVrI0SGD8PvTL7d2MCrYOWhn42t8dX7isDP2wkuM21nm4NE34zmP38CxGfldtleDQkIDLOquWqrOur0WzJ1Uzhp6V82fUczNz5TD3FbO&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "source": "ubereats"
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/c-wiz[1]/div[1]",
+          "title": "Crust Bros Pizza Covent Garden",
+          "description": "4.7 (1.7k) · £20–30 · Pizza \nClosed · 29 Bedford St \n⁦\"Really light ⁩ ⁦pizza⁩ ⁦ dough and tasty toppings - very generous.\"⁩ \n",
+          "domain": "www.crustbros.co.uk",
+          "phone": null,
+          "booking_url": null,
+          "url": "https://www.crustbros.co.uk/find-your-restaurant/covent-garden?utm_source=GMB&utm_medium=website_click&utm_campaign=crust-bros-covent-garden&utm_id=GMB",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 1700,
+            "rating_max": 5
+          },
+          "cid": "17820353906423378423",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/c-wiz[2]/div[1]",
+          "title": "50 Kalò di Ciro Salvo Pizzeria London🍕",
+          "description": "4.5 (6.3k) · £20–30 · Pizza \nClosed · 7 Northumberland Ave \n⁦\"Incredibly well cooked Italian ⁩ ⁦pizza⁩ ⁦, not too mushy, not too thick.\"⁩ \n",
+          "domain": "www.50kalo.it",
+          "phone": null,
+          "booking_url": null,
+          "url": "https://www.50kalo.it/ciro__salvo.php",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.5,
+            "votes_count": 6300,
+            "rating_max": 5
+          },
+          "cid": "11155775820805353957",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/c-wiz[3]/div[1]",
+          "title": "Fatto a Mano Covent Garden",
+          "description": "4.7 (2.1k) · £20–30 · Pizza \nClosed · 30 St Martin's Ln \n⁦\"The ⁩ ⁦pizza⁩ ⁦ was  absolutely delicious ,authentic Neapolitan style.\"⁩ \n",
+          "domain": "www.fattoamanopizza.com",
+          "phone": null,
+          "booking_url": null,
+          "url": "https://www.fattoamanopizza.com/locations/covent-garden-london/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 2100,
+            "rating_max": 5
+          },
+          "cid": "13311743875956888497",
+          "rectangle": null
+        },
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": null,
+          "items": null,
+          "references": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST Pizza Places Delivery in Watford",
+          "url": "https://google.com/goto?url=CAESmAEBxCJF159AMa6CbkA5dTZLFwFYVTH8j1GkhmxUc5x963I4-M_qiuzsZRo0_BEBWTbuasAKl5bsjTvAlQgAoOBz8gqYyuhboRsRY67HxKaVPTjuleD0qPLBXVZsrh3bVHP48qrLBx2plKC_7zyg5hS5JuWVFYnhNN3w3GL1HKhcFeZzIQ7pADf2Y8_Bk7DQzwlVZyrRUFF2dw&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › ... › Watford",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Pizza in Watford, Hertfordshire : Find Tripadvisor traveller reviews of Watford Pizza places and search by price, location, and more.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.com",
+              "url": "https://google.com/goto?url=CAESmAEBxCJF1_0LO96nLYXM2JVTIpB2QbuH7PbqpLZtvKYe9j9OY5nKUmATrticmpUmEp1Yj2wICzKy_0Iw25fYDCezmVNmC_Ihc2qt_OTyq5DXmDdRrV2aosUnL9wjp_ea3Xi46Qoj6O4Ft3LKLcwQRrodepxr9Gn5LRM2nACbBa7MV7zBzwTGcSdBNRKp7Ck9RhltK9GRqLVuew&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:0"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best Pizza in Watford, Hertfordshire"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST Pizza Places for Families in Watford",
+          "url": "https://google.com/goto?url=CAESlwEBxCJF1_xaeUgGFyYDNyXjfo7iT0SNkPMn8dTcUBrYDQiT6UxjMgbjimuOxujneZdpJxohSUVnvH07VkNYwAXoCbYqiCCXxsDLhHInN83r6_VmekAXlS1Fsgu34jweULR_kEjfwwaljXGn5d4vIkTXoPwU_DimO8jzG_02YMSOZ3ZIyBggmbJRp1PSeRvem_TkCXohdow4&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › ... › Watford",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Pizza in Watford, Hertfordshire : Find Tripadvisor traveller reviews of Watford Pizza places and search by price, location, and more.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.com",
+              "url": "https://google.com/goto?url=CAESlwEBxCJF1-lDjMFuyZMMaBqniv-HcTSeMmK_5TFNG9vHzFXbvm2Ui7lywXN20jVMQxTuxPy4FqIJu7WmnU5BqhbWTKIuR-ZA8u6hR3c8nY6Zcc31MWaoSXHbU6NxKPDILJOi-Qs-Bd2yug8rwTW11aMVDv5OFML898t13BbN0Kd5xEQG7JDZoXNoh8qIkf77qvn0TD1IVsTO&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:1"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best Pizza in Watford, Hertfordshire"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "How do you reheat pizza?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which pizza is so delicious?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Why are pizza slices so expensive?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "How do you say pizza in British?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE 10 BEST Pizza Places in Northampton (Updated 2026)",
+          "url": "https://google.com/goto?url=CAESmQEBxCJF16oSpB0pRGxyOfoVUmqL2lSzzqFuWKFHW4dvxKqFYnMH3oPwMPLi7PkrWhLXI-REPa7QASUTM1DoJkuG95iwDgcxq96POroj1SjQF7wM1ClDWPJThzuC7yZxnmuS6G804t0Dq2NiD7JCEhbbNJ9DfRKr2RAtLfpMYTG65cw13tFZZuFH6OYQSkrWblc5B2YXJsvxgOo&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › Restaurants-g186349-c3...",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Pizza in Northampton, 1. Bella Italia Northampton 3.9 ・ 2. The Gorilla 5.0 ・ 4. The Artizan 4.2",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.com",
+              "url": "https://google.com/goto?url=CAESmQEBxCJF18LGBTsLYIjs_psLgD3c02ONqNO7k3VGGfVd1uf78Z2pOY0ANVlkTKCofVjjdM8fb019NGVmMrRct97UmhHpO3j-PxjxtJthTVAzpkGWQXZRPlYAK2OnOYaM5G9bIDl491xEvzXqJLv4nGhScWrfjdRsTsSvByMi3P4nfQy1Gix_97aESL1AZcXJMkJmNkK9kk7ymiU&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3YGmJR-mFDdTUyxEzmC-WQ9nJMhL3TYPIgrQyhXbcjQtGEUFY_zcz&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Bella Italia Northampton 3.9"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Got 2 Eat",
+          "url": "https://google.com/goto?url=CAESjQEBxCJF15IgGRuTZtHc9vq52KB-UUfM_gSzB4tv5fbjlC7uls2POVCvNl44UKuQJx_jS0AKHumfvo3dLoeRo7J6zk-s3NnmjwP06lfmkRXKVeOu8-tqqrLujnVzFd5c6GViDgRe0-vaR_p3OaJFyKpiSeZdBDHpxHflhBO9OdnU_hNnvcaqgnB2UCWA3GI&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://gottoeat.co.uk › directory › category=pizza",
+          "website_name": "gottoeat.co.uk",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST Pizza Places Delivery in Basildon",
+          "url": "https://google.com/goto?url=CAESkQEBxCJF16cFGDKj4Nnz8CRm_pAev9AppUgc_YE2ingRTGpyskV6Avb3HhWFHWzQwsJTem08SF6JqfpbhHyHzPCd2C60hUoX4K9_ufK2Nlvg5u2C5Y5ZoLpf8BWPvJCPDxoznORjpyKywECFSquDdYf3WwUtdYt7LOffCqY-NIeIQFGsF9zSH-f6DGGGklV2IeeT&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › ... › Essex › Basildon",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Pizza in Basildon, Essex: 1. Tim's Wood Fired Pizza 5.0. Best pizza in town Order online 2. Farm Pizza 2.8",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.com",
+              "url": "https://google.com/goto?url=CAESkQEBxCJF11O2oYxNJ6b2y6wmsqxCtGbFSn4pAh6Y31SUBwK1LQIQQARuh6mLiOMwiIJrAokl-jfXdgjEBDIOtPl2vNLscLUotv5ylGuF4d-LSywCew6QTCeNmiZNxN0415sJkyt5SE7HGt9J_Gsz39keWdZH7b4GuFWynJH0PAHWQnt5giFvpOm81Wi-RPmBfK5G&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS0kiDb-TvL2MyuQdnYk9u1H1tIUk_u0OvmT9GvvTEcQpWNR8m163j&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Pizza",
+            "pizza"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST Pizza Places Delivery in Luton",
+          "url": "https://google.com/goto?url=CAESlQEBxCJF1wQbd4wPGtiPZsUVFBV0EXYNIcZVnYLurrxntb2Vo4kX7duyrF3bETXY9nbTdPm0UOM1a2VsW94EAcdbU38OdzYBgx2hJkOc55icsHdBDrILxG-kn4IwO55MOI7KetkRP77MyyFhg9Lj0Q2RnKysNjoZXTAmwCJALf0zqbO1sZMP0_vWQuk-fj6vlONEeBq5mw&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › ... › Bedfordshire › Luton",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Pizza in Luton, Bedfordshire: 1. Fireaway Pizza Luton 4.6. Old Moat House Stonehouse Pizza & Carvery … 3. The Olive Garden Luton 3.8. ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.com",
+              "url": "https://google.com/goto?url=CAESlQEBxCJF1zwetaJfUhsocPra4-5I3ocPhzY1XC0y0Xoqu_25z35l3b3vBQ0COISlYh1LoFUngRVhzhovYokB98iWfR1vgLMTWntbjQn5YQyeFQwkaSU0to007r3vR3RusB6bMmaD6FXErGqYfoxsmIqQ9zwxXAmrV18oFwKxcNPVTjbPBx0RhLxk43sXZMjbW76rkuWHEQ&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOgxi2V_BsNsj13vFDDL9qx5kO5FZJdW2mbUgMseBIZKlZibawgr47&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Fireaway Pizza Luton 4.6"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Pizza (64) - Got 2 Eat",
+          "url": "https://google.com/goto?url=CAEShAEBxCJF16-nbKYR7En7xZ1x1-U3azK9d-P2Fnig_iBYYHwQyJv_G-x6px5Al3pXpcYy99L-qGkAQGAh_NHX4M_y6eMj_2OL_fA8k4FGpjog3moIzhgkZsxZUU6xWWIVUBcUw80U4Q7sWRrWAox9VHlrjc0_O4ScRoexHZbV5-379eEbE5Q&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://got2eat.co.uk › directory › category=pizza",
+          "website_name": "got2eat.co.uk",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Pizza in Rotherham - Infoisinfo",
+          "url": "https://google.com/goto?url=CAESawHEIkXXknLA3GSR3-ylR6C_ERz_CEI9K_TsGGS2nLE6fd_2-bNp_nG4KgYa208H553FDxfMOKntxcCILptI_6bgXK1oEjO_Idz3ny0G2SdWPzW-_28oAa5DKk4v1qom0uHMuUXuo3btpGji&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://rotherham.infoisinfo.co.uk › search › pizza",
+          "website_name": "infoisinfo.co.uk",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "We have a variety of pizza crusts including Pan crust, Tasty Pizza - Rotherham 23 Station Street, Swinton, Swinton.Rotherham.South",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "pizza",
+            "Pizza"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 15,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[25]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST Pizza Places Delivery in Aylesbury",
+          "url": "https://google.com/goto?url=CAESqwEBxCJF1493IkWEZ0i_YRpwAw15uIIGuMTTWfrkRUuS8rTNZ8w48mBno0sH_Nv1P7zZEdxR5h7tBBMkbflNFScEEFhc9brX3cHcx8SzkLrf-FgBnPeIhAGqb_82knf6GIbI3akwJl35KQDXn4A7h4yMXS7j4KktmQM4plwO-4DzNWV-x3OZbGW60ZBik1eok_xV4sKLr-i-n7lUgbLzCI3Ov7kx043aTdYRHOY&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › ... › Aylesbury",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "1. Iannelli's A Taste Of Italy 4.8 ・ 2. Fireway Pizza Aylesbury 5.0 ・ 3. Domino's Pizza 3.0. Aylesbury Pizza 3.5 … 5. Caprinos Pizza 3.1. ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.com",
+              "url": "https://google.com/goto?url=CAESqwEBxCJF1wH-89SI9zfoOiSHo84KmnWjGf3BWaG0yoUgAZiUDegsQrG3y562jY09tlPacjf5ptlLPw5v3ZL4oHpzSVl0Bb-HhNHZQtYG4YqWo9Kb0j8bksvcPMoEFCqWyZ2EqzrOz67xd7yVLoEiGpryoemT5vwZr3DTC2-gcK_eXKJbyxPSoVI7wlAGRQHEn0IVUycUKu1RV4FCUehvbCnq7eiwnBcyhflUAls&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFb-DTBZMRFFZfCAePBJsTM235ji_u2almb0iss5xOrRlK-0_w8ZfZ&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. Iannelli's A Taste Of Italy 4.8"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "knowledge_graph",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "right",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]",
+          "title": "Pizza",
+          "subtitle": "Dish",
+          "description": "Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high temperature, traditionally in a wood-fired oven. Source: More Less Description",
+          "card_id": null,
+          "url": null,
+          "image_url": null,
+          "logo_url": null,
+          "cid": null,
+          "items": [
+            {
+              "type": "knowledge_graph_images_item",
+              "rank_group": 0,
+              "rank_absolute": 0,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+              "link": null,
+              "items": [
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Easy Homemade Pizza Recipe | Schwartz",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:2",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Pizza - Wikipedia",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:3",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]"
+                },
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Easy Roasted Veggie Pizza (With Eggplant & Zucchini) | Live ...",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:4",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]"
+                },
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Pepperoni pizza",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:5",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]"
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "knowledge_graph_description_item",
+              "rank_group": 0,
+              "rank_absolute": 0,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]",
+              "text": "Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high temperature, traditionally in a wood-fired oven. Source: Wikipedia Wikipedia More Less Description",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Wikipedia",
+                  "url": "https://www.google.com/goto?url=CAESXwHEIkXXETLf6saluyyO0H5dp57ulbuuC93tRVqnkc9WBsK3Tv7gBjSzyoBwPiV2kmsbcV1MkPnOVSzqUrAzSRrLdP-VebDUWSMpGXyADYu-tJ7chU27gl4NgbwDb1w9&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+                  "domain": "www.google.com",
+                  "description": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/visd-inline-description[1]/div[1]/div[1]/a[1]"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Wikipedia",
+                  "url": "https://www.google.com/goto?url=CAESXwHEIkXXETLf6saluyyO0H5dp57ulbuuC93tRVqnkc9WBsK3Tv7gBjSzyoBwPiV2kmsbcV1MkPnOVSzqUrAzSRrLdP-VebDUWSMpGXyADYu-tJ7chU27gl4NgbwDb1w9&gsessionid=pMrj7FGiOlMFxymXhWid0jUbPLXDIV_TmHTJazBy_WQwJczDBEX0JQ",
+                  "domain": "www.google.com",
+                  "description": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/visd-inline-description[1]/div[1]/span[2]/span[1]/span[1]/a[1]"
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "knowledge_graph_carousel_item",
+              "rank_group": 0,
+              "rank_absolute": 0,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]",
+              "title": "People also search for",
+              "data_attrid": null,
+              "link": null,
+              "items": [
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Vegetable",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=ebfd91360bf80141&hl=en&gl=GB&sxsrf=AKL5yDgNZ5B1eQcjg4mULapuXMcnJ11V_Q:1796084332524&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU0ovNR4eJGNeWsXd81P8HSwf0kYVu7FfTqh3ZkTC3GhioYgqmGuESSlTFp0fz8vrJlvgwNtXKYHXGqLrzzoi_YD6UYIrw9bJ5yPy78B7uSHfQSLUv3B_6DZxoagsgBPmjzhLdiuh7q7WMob_Ez6bNbs-0UEB&q=Vegetable&sa=X&ved=2ahUKEwj6qoHF97CYAxUVAxAIHVpWKIQQs9oBKAB6BAgTEAY",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:6",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Coffee",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=ebfd91360bf80141&hl=en&gl=GB&sxsrf=AKL5yDgNZ5B1eQcjg4mULapuXMcnJ11V_Q:1796084332524&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU-1AksEdMy4OkH4N0t4XJiHdHcZ1--HOJBin6SrwnqM2CIjRFih926biyH39Dk8tM6MBkUui165LatQusdSfRvcdZPzLlTYDo9n1xd_7MXMSZEQ2HXAahrmWrQG8NvCQZYyFF89-R6-FFCXIHEr-JeuJO3W_&q=Coffee&sa=X&ved=2ahUKEwj6qoHF97CYAxUVAxAIHVpWKIQQs9oBKAB6BAgTEAo",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:7",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Tea",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=ebfd91360bf80141&hl=en&gl=GB&sxsrf=AKL5yDgNZ5B1eQcjg4mULapuXMcnJ11V_Q:1796084332524&si=AE1YtOokWSHJBSjaFAVuHrKvdUXDnt4IC6FbHBKzd9pU_Dnj_D_pc1-KFuLXtFQ_rawR3PTqQY6poqVBb2UX_oskt_MdP_TzFJ5FnwjAkAufUOM7sNQP55VYXb09n7XELc8JDsWEYX6NlQZTRKJ4bTb0h8R_taaG84XWzwcd5cCMLPo1rhfqZWdcBy7D2LIJmN8iqyhFIGz-&q=Tea&sa=X&ved=2ahUKEwj6qoHF97CYAxUVAxAIHVpWKIQQs9oBKAB6BAgTEA4",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:8",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Fast food",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=ebfd91360bf80141&hl=en&gl=GB&sxsrf=AKL5yDgNZ5B1eQcjg4mULapuXMcnJ11V_Q:1796084332524&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU6iAgXXL8QapEuKY0k_DBsxUrsKeTKAE1BHT2EAlM5gnBSM8PIvk8951XCKQUYgS2VK8ifsTrSjtWynXkRg0mSvS2aasn7oXn34lbZVqvpA5u6-yEoCcaP-iLWGP5aSC4IXQfwD9ZKXQy1V4zYUjHIE8xG5i&q=Fast+food&sa=X&ved=2ahUKEwj6qoHF97CYAxUVAxAIHVpWKIQQs9oBKAB6BAgTEBI",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12010018-0001-0139-0000-c948ce0ab6a4:9",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]"
+                }
+              ],
+              "rectangle": null
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

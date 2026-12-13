@@ -1,0 +1,177 @@
+{
+  "id": "12041746-3391-0626-2000-43c0091aa77c",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-43c0091aa77c"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-43c0091aa77c"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 11:11:02 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who developed the theory of relativity, one of the two pillars of modern physics alongside quantum mechanics.\n\n![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)\n\n---\n\n## Major Scientific Contributions\n\n* **Special Relativity (1905):** Replaced Newtonian ideas of absolute space and time by showing that the speed of light in a vacuum is constant for all observers. This led to mass-energy equivalence, expressed as $E = mc^2$.\n* **Photoelectric Effect (1905):** Demonstrated that light behaves as discrete packets of energy (quanta, later called photons) rather than solely as a continuous wave. This work founded quantum theory and earned him the **1921 Nobel Prize in Physics**.\n* **Brownian Motion (1905):** Provided mathematical proof of the existence of atoms and molecules by explaining the erratic movement of microscopic particles suspended in fluid.\n* **General Relativity (1915):** Redefined gravity not as an invisible pulling force, but as the curvature of four-dimensional spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse when starlight bent around the Sun.\n\n## Life & Legacy\n\n| Milestone | Details |\n| :--- | :--- |\n| **Early Career** | Born in Ulm, Germany; struggled to find an academic post after graduating in Zurich and worked as a patent clerk in Bern, Switzerland, during his 1905 \"miracle year.\" |\n| **Emigration to the U.S.** | Targeted by the Nazi regime in 1933 while visiting the United States; renounced his German citizenship and joined the Institute for Advanced Study in Princeton, New Jersey. |\n| **World War II & Pacifism** | Signed a 1939 letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons, prompting the Manhattan Project, though Einstein did not work on the bomb and later campaigned for nuclear disarmament. |\n| **Later Work** | Spent his final decades searching unsuccessfully for a unified field theory and debating the probabilistic nature of quantum mechanics. |\n\nThe short documentary videos below offer visual summaries of Einstein's life and how his theories reshaped physics.\n\n[Time Dilation - Einstein's Theory Of Relativity Explained!](https://www.youtube.com/watch?v=yuD34tEpRFw) - Science ABC (8:06)\n\n[Einstein and the Theory of Relativity | HD |](https://www.youtube.com/watch?v=g8ZO5XvHORI) - SpaceRip (49:45)\n\n[General Relativity Explained simply & visually](https://www.youtube.com/watch?v=tzQC3uYL67U) - Arvin Ash (14:04)\n\nExplain Special vs. General Relativity simply -> Explain the difference between Special Relativity and General Relativity in simple terms with everyday analogies.\n\nExplore Einstein's 1905 Miracle Year papers -> What were the four papers Albert Einstein published during his 1905 Miracle Year, and why was each revolutionary?\n\nLearn about Einstein's debates with Niels Bohr -> Tell me about the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images",
+        "gemini_table"
+      ],
+      "items_count": 13,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who developed the theory of relativity, one of the two pillars of modern physics alongside quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who developed the theory of relativity, one of the two pillars of modern physics alongside quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+              "alt": "Albert Einstein in 1947",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10",
+              "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "## Major Scientific Contributions",
+          "original_text": "Major Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Special Relativity (1905):** Replaced Newtonian ideas of absolute space and time by showing that the speed of light in a vacuum is constant for all observers. This led to mass-energy equivalence, expressed as $E = mc^2$.\n* **Photoelectric Effect (1905):** Demonstrated that light behaves as discrete packets of energy (quanta, later called photons) rather than solely as a continuous wave. This work founded quantum theory and earned him the **1921 Nobel Prize in Physics**.\n* **Brownian Motion (1905):** Provided mathematical proof of the existence of atoms and molecules by explaining the erratic movement of microscopic particles suspended in fluid.\n* **General Relativity (1915):** Redefined gravity not as an invisible pulling force, but as the curvature of four-dimensional spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse when starlight bent around the Sun.",
+          "original_text": "Special Relativity (1905): Replaced Newtonian ideas of absolute space and time by showing that the speed of light in a vacuum is constant for all observers. This led to mass-energy equivalence, expressed as E = mc^2.\nPhotoelectric Effect (1905): Demonstrated that light behaves as discrete packets of energy (quanta, later called photons) rather than solely as a continuous wave. This work founded quantum theory and earned him the 1921 Nobel Prize in Physics.\nBrownian Motion (1905): Provided mathematical proof of the existence of atoms and molecules by explaining the erratic movement of microscopic particles suspended in fluid.\nGeneral Relativity (1915): Redefined gravity not as an invisible pulling force, but as the curvature of four-dimensional spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse when starlight bent around the Sun.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "## Life & Legacy",
+          "original_text": "Life & Legacy",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "markdown": "| Milestone | Details |\n| :--- | :--- |\n| **Early Career** | Born in Ulm, Germany; struggled to find an academic post after graduating in Zurich and worked as a patent clerk in Bern, Switzerland, during his 1905 \"miracle year.\" |\n| **Emigration to the U.S.** | Targeted by the Nazi regime in 1933 while visiting the United States; renounced his German citizenship and joined the Institute for Advanced Study in Princeton, New Jersey. |\n| **World War II & Pacifism** | Signed a 1939 letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons, prompting the Manhattan Project, though Einstein did not work on the bomb and later campaigned for nuclear disarmament. |\n| **Later Work** | Spent his final decades searching unsuccessfully for a unified field theory and debating the probabilistic nature of quantum mechanics. |",
+          "original_text": "Milestone\tDetails\nEarly Career\tBorn in Ulm, Germany; struggled to find an academic post after graduating in Zurich and worked as a patent clerk in Bern, Switzerland, during his 1905 \"miracle year.\"\nEmigration to the U.S.\tTargeted by the Nazi regime in 1933 while visiting the United States; renounced his German citizenship and joined the Institute for Advanced Study in Princeton, New Jersey.\nWorld War II & Pacifism\tSigned a 1939 letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons, prompting the Manhattan Project, though Einstein did not work on the bomb and later campaigned for nuclear disarmament.\nLater Work\tSpent his final decades searching unsuccessfully for a unified field theory and debating the probabilistic nature of quantum mechanics.",
+          "table": {
+            "table_header": [
+              "Milestone",
+              "Details"
+            ],
+            "table_content": [
+              [
+                "Early Career",
+                "Born in Ulm, Germany; struggled to find an academic post after graduating in Zurich and worked as a patent clerk in Bern, Switzerland, during his 1905 \"miracle year.\""
+              ],
+              [
+                "Emigration to the U.S.",
+                "Targeted by the Nazi regime in 1933 while visiting the United States; renounced his German citizenship and joined the Institute for Advanced Study in Princeton, New Jersey."
+              ],
+              [
+                "World War II & Pacifism",
+                "Signed a 1939 letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons, prompting the Manhattan Project, though Einstein did not work on the bomb and later campaigned for nuclear disarmament."
+              ],
+              [
+                "Later Work",
+                "Spent his final decades searching unsuccessfully for a unified field theory and debating the probabilistic nature of quantum mechanics."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "markdown": "The short documentary videos below offer visual summaries of Einstein's life and how his theories reshaped physics.",
+          "original_text": "The short documentary videos below offer visual summaries of Einstein's life and how his theories reshaped physics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "markdown": "[Time Dilation - Einstein's Theory Of Relativity Explained!](https://www.youtube.com/watch?v=yuD34tEpRFw) - Science ABC (8:06)",
+          "original_text": "Time Dilation - Einstein's Theory Of Relativity Explained! - Science ABC (8:06)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "markdown": "[Einstein and the Theory of Relativity | HD |](https://www.youtube.com/watch?v=g8ZO5XvHORI) - SpaceRip (49:45)",
+          "original_text": "Einstein and the Theory of Relativity | HD | - SpaceRip (49:45)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "markdown": "[General Relativity Explained simply & visually](https://www.youtube.com/watch?v=tzQC3uYL67U) - Arvin Ash (14:04)",
+          "original_text": "General Relativity Explained simply & visually - Arvin Ash (14:04)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "markdown": "Explain Special vs. General Relativity simply -> Explain the difference between Special Relativity and General Relativity in simple terms with everyday analogies.",
+          "original_text": "Explain Special vs. General Relativity simply -> Explain the difference between Special Relativity and General Relativity in simple terms with everyday analogies.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 12,
+          "markdown": "Explore Einstein's 1905 Miracle Year papers -> What were the four papers Albert Einstein published during his 1905 Miracle Year, and why was each revolutionary?",
+          "original_text": "Explore Einstein's 1905 Miracle Year papers -> What were the four papers Albert Einstein published during his 1905 Miracle Year, and why was each revolutionary?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 11,
+          "rank_absolute": 13,
+          "markdown": "Learn about Einstein's debates with Niels Bohr -> Tell me about the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "original_text": "Learn about Einstein's debates with Niels Bohr -> Tell me about the famous scientific debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

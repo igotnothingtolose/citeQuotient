@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Captured test data and the original script stay byte for byte (the checksum manifest
+# guards them): no line-ending conversion. The CSVs were written by Python with CRLF.
+# linguist-generated collapses them in GitHub diffs; gitleaks still scans them.
+fixtures/**/*.json -text linguist-generated=true
+fixtures/**/*.csv -text linguist-generated=true
+tools/run_test/run_test.py -text

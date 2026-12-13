@@ -1,0 +1,134 @@
+{
+  "id": "12041753-3391-0626-0000-df14833d9c7b",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0633 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-df14833d9c7b"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "top digital marketing companies in noida for small businesses",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A02|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "top digital marketing companies in noida for small businesses",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:29 +00:00",
+      "markdown": "For small businesses in Noida, the right agency depends on whether your priority is organic search growth, immediate paid leads, or an affordable all-in-one setup.\n\n| Agency | Primary Strength | Best Fit For |\n| :--- | :--- | :--- |\n| **EZ Rankings** | Search engine optimization, pay-per-click ads, and online reputation management | Small businesses seeking structured, scalable search packages from a long-standing local team |\n| **eSearch Logix** | Organic search, link building, and website design | Service businesses needing a clean website paired with steady organic search traffic |\n| **DigitalOye** | Performance marketing, social media, and content marketing | Small businesses looking for personalized attention from a boutique team (10–49 specialists) |\n| **Probey Services** | Paid search ads, social media, and web development | Startups and local brands wanting bundled website and lead-generation execution |\n| **Brandconn Digital** | Web design, AEO, and digital transformation | Growing small-to-midsize firms modernizing both their site and search visibility |\n| **Digiwin Media Solutions** | Revenue-focused search marketing and web development | Indian small and mid-sized businesses focused on direct sales and lead ROI |\n\n### How to Vet a Small-Business Agency in Noida\n\n* **Ask for niche case studies:** Request 2–3 examples of results achieved for businesses with a similar monthly budget and industry rather than relying on enterprise client logos.\n* **Verify account ownership:** Confirm that you retain direct admin access to your Google Ads, Meta Business Manager, and Google Analytics accounts from day one.\n* **Separate retainer from ad spend:** Ensure proposals clearly split the agency's management fee from the actual budget going to Google or Meta.\n\nCompare typical monthly pricing for small business packages -> What are typical monthly retainer prices for digital marketing agencies in Noida for small businesses?\n\nBuild a checklist of questions to ask on discovery calls -> Give me a checklist of questions to ask a digital marketing agency before signing a contract.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "For small businesses in Noida, the right agency depends on whether your priority is organic search growth, immediate paid leads, or an affordable all-in-one setup.",
+          "original_text": "For small businesses in Noida, the right agency depends on whether your priority is organic search growth, immediate paid leads, or an affordable all-in-one setup.",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| Agency | Primary Strength | Best Fit For |\n| :--- | :--- | :--- |\n| **EZ Rankings** | Search engine optimization, pay-per-click ads, and online reputation management | Small businesses seeking structured, scalable search packages from a long-standing local team |\n| **eSearch Logix** | Organic search, link building, and website design | Service businesses needing a clean website paired with steady organic search traffic |\n| **DigitalOye** | Performance marketing, social media, and content marketing | Small businesses looking for personalized attention from a boutique team (10–49 specialists) |\n| **Probey Services** | Paid search ads, social media, and web development | Startups and local brands wanting bundled website and lead-generation execution |\n| **Brandconn Digital** | Web design, AEO, and digital transformation | Growing small-to-midsize firms modernizing both their site and search visibility |\n| **Digiwin Media Solutions** | Revenue-focused search marketing and web development | Indian small and mid-sized businesses focused on direct sales and lead ROI |",
+          "original_text": "Agency\tPrimary Strength\tBest Fit For\nEZ Rankings\tSearch engine optimization, pay-per-click ads, and online reputation management\tSmall businesses seeking structured, scalable search packages from a long-standing local team\neSearch Logix\tOrganic search, link building, and website design\tService businesses needing a clean website paired with steady organic search traffic\nDigitalOye\tPerformance marketing, social media, and content marketing\tSmall businesses looking for personalized attention from a boutique team (10–49 specialists)\nProbey Services\tPaid search ads, social media, and web development\tStartups and local brands wanting bundled website and lead-generation execution\nBrandconn Digital\tWeb design, AEO, and digital transformation\tGrowing small-to-midsize firms modernizing both their site and search visibility\nDigiwin Media Solutions\tRevenue-focused search marketing and web development\tIndian small and mid-sized businesses focused on direct sales and lead ROI",
+          "table": {
+            "table_header": [
+              "Agency",
+              "Primary Strength",
+              "Best Fit For"
+            ],
+            "table_content": [
+              [
+                "EZ Rankings",
+                "Search engine optimization, pay-per-click ads, and online reputation management",
+                "Small businesses seeking structured, scalable search packages from a long-standing local team"
+              ],
+              [
+                "eSearch Logix",
+                "Organic search, link building, and website design",
+                "Service businesses needing a clean website paired with steady organic search traffic"
+              ],
+              [
+                "DigitalOye",
+                "Performance marketing, social media, and content marketing",
+                "Small businesses looking for personalized attention from a boutique team (10–49 specialists)"
+              ],
+              [
+                "Probey Services",
+                "Paid search ads, social media, and web development",
+                "Startups and local brands wanting bundled website and lead-generation execution"
+              ],
+              [
+                "Brandconn Digital",
+                "Web design, AEO, and digital transformation",
+                "Growing small-to-midsize firms modernizing both their site and search visibility"
+              ],
+              [
+                "Digiwin Media Solutions",
+                "Revenue-focused search marketing and web development",
+                "Indian small and mid-sized businesses focused on direct sales and lead ROI"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### How to Vet a Small-Business Agency in Noida",
+          "original_text": "How to Vet a Small-Business Agency in Noida",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Ask for niche case studies:** Request 2–3 examples of results achieved for businesses with a similar monthly budget and industry rather than relying on enterprise client logos.\n* **Verify account ownership:** Confirm that you retain direct admin access to your Google Ads, Meta Business Manager, and Google Analytics accounts from day one.\n* **Separate retainer from ad spend:** Ensure proposals clearly split the agency's management fee from the actual budget going to Google or Meta.",
+          "original_text": "Ask for niche case studies: Request 2–3 examples of results achieved for businesses with a similar monthly budget and industry rather than relying on enterprise client logos.\nVerify account ownership: Confirm that you retain direct admin access to your Google Ads, Meta Business Manager, and Google Analytics accounts from day one.\nSeparate retainer from ad spend: Ensure proposals clearly split the agency's management fee from the actual budget going to Google or Meta.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "Compare typical monthly pricing for small business packages -> What are typical monthly retainer prices for digital marketing agencies in Noida for small businesses?",
+          "original_text": "Compare typical monthly pricing for small business packages -> What are typical monthly retainer prices for digital marketing agencies in Noida for small businesses?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Build a checklist of questions to ask on discovery calls -> Give me a checklist of questions to ask a digital marketing agency before signing a contract.",
+          "original_text": "Build a checklist of questions to ask on discovery calls -> Give me a checklist of questions to ask a digital marketing agency before signing a contract.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

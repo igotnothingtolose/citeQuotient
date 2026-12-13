@@ -1,0 +1,398 @@
+{
+  "id": "12041753-3391-0626-0000-081323c1a1e2",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0649 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-081323c1a1e2"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best crm for b2b sales teams in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B03|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for b2b sales teams in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:29 +00:00",
+      "markdown": "The best CRM for a B2B sales team in India depends on your sales motion (inside sales, field sales, or inbound marketing), team size, and billing preferences.[erino.io](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Which%20is%20the%20best%20CRM%20for%20B2B,Use%20the%20decision%20framework%20above%20to%20pick.) **Zoho CRM** and **Freshsales** lead for most Indian B2B teams due to local INR billing with GST compliance, strong WhatsApp/telephony ecosystems, and scalable pricing.[closingfox.com](https://closingfox.com/crm-comparisons/crm-for-b2b-sales/#:~:text=%233%20Freshsales%20%E2%80%94%20best%20India-native%20B2B%20CRM.)\n\n### Top B2B CRMs in India Compared\n\n| CRM | Best For | Starting Price (Approx.) | Billing & Local Fit | Key Trade-off |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Overall value & ecosystem integration | Free (up to 3 users); Paid from ₹800/user/mo | INR + GST; deep ties to Zoho Books & IndiaMART | Dense UI; requires setup time |\n| **Freshsales** | Fast-moving inside sales & calling teams | Free (up to 3 users); Paid from ₹749–₹999/user/mo | INR + GST; built-in cloud telephony & WhatsApp | Steep price jump to Pro tiers for custom reports |\n| **HubSpot CRM** | Inbound & marketing-led B2B startups | Free tier; Paid from ~$15/seat/mo | Billed in USD (no local GST invoice) | Paid tiers scale aggressively in cost |\n| **LeadSquared** | High-volume lead operations & field sales | ~₹2,500/user/mo (quote-based) | INR + GST; strong mobile geo-tracking & routing | Overkill for small, low-volume B2B teams |\n| **Kylas** | Growing Indian SMEs wanting flat pricing | ~₹12,999/mo flat (unlimited users) | INR + GST; native IndiaMART & Justdial capture | Expensive if your team has fewer than 5–8 reps |\n| **Salesforce** | Large enterprises with complex approval chains | Custom / Enterprise USD pricing | Billed in USD; unmatched customization & forecasting | High total cost; requires dedicated admin support |\n\n---\n\n### How to Choose Based on Your Sales Motion\n\n* **All-Rounder & Accounting Sync (Zoho CRM):** Ideal if you already use or plan to use Zoho Books for GST invoicing, need deep workflow automation, and want affordable INR pricing.[elitemindz.co](https://elitemindz.co/blog/best-crm-software-b2b-sales-in-india-2025#:~:text=*%202.%20Zoho%20CRM%20%E2%80%93%20Overall%20Best,Extremely%20customizable%20pipelines%20and%20modules.%20GST-friendly%20invoicing.)\n* **Phone & Inside Sales Velocity (Freshsales):** Built by Chennai-based Freshworks, it offers the cleanest interface for teams that live on calls and emails, featuring built-in Indian virtual numbers and Freddy AI lead scoring.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=*%20Freshsales%20%E2%80%94%20best%20for%20AI-assisted%20selling.,%E2%80%94%20best%20for%20feature%20depth.%20From%20%E2%82%B9800%2Fuser%2Fmonth.)\n* **Inbound & Content-Driven B2B (HubSpot):** Best when marketing generates leads via web forms, content, and automated email sequences.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=Check%20before%20choosing%3A%20Confirm%20the%20live%20record,needs%20that%20engagement%20history%20before%20following%20up.) Be mindful that USD billing adds forex charges and lacks Indian GST input credit.\n* **Field Sales & High Lead Volume (LeadSquared):** Designed for teams managing thousands of inbound inquiries (common in BFSI, EdTech, and distribution) with strict lead distribution rules and field-rep mobile tracking.\n* **Rapidly Scaling Headcount (Kylas):** Because it charges a flat monthly fee rather than per-seat licensing, it prevents costs from ballooning as you add sales, ops, and management users.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Trade-off%3A%20the%20volume%20of%20settings%20can%20overwhelm,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.)\n* **Pure Outbound Deal Tracking (Pipedrive):** If you run a transactional outbound pipeline and prioritize a simple visual board over native Indian integrations (like GST or native WhatsApp), Pipedrive offers fast rep adoption.[erino.io](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Pipedrive%20and%20Bitrix24%3A%20best%20for%20simplicity%20and,cluttered%2C%20and%20it%20takes%20discipline%20to%20configure.)\n\n---\n\n### Checklist for Indian B2B Teams\n\nBefore finalizing a subscription, verify three local operational details:\n\n1.  **WhatsApp Business API:** Most Indian B2B buyers respond faster on WhatsApp than email.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=For%20Indian%20teams%2C%20add%20two%20more%3A%20WhatsApp,Or%20compare%20plans%20and%20explore%20the%20features.) Check whether WhatsApp messaging is native or requires paid third-party connectors (like Wati or Interakt).\n2.  **Lead Source Connectors:** If you rely on **IndiaMART, TradeIndia, or Justdial**, ensure out-of-the-box webhook integration so leads route to reps within minutes.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Kylas%20charges%20one%20flat%20fee%20for%20unlimited,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.)\n3.  **INR & GST Invoicing:** Choosing a vendor that bills locally in INR lets your company claim GST input tax credit and avoid international card forex markups.\n\n*(Tip: If you'd like to save this comparison or revisit your shortlist later, signing in to your Google Account keeps your chat history accessible across sessions.)*\n\nCompare Zoho CRM vs Freshsales in detail -> Compare Zoho CRM vs Freshsales for an Indian B2B sales team across pricing tiers, WhatsApp integration, telephony, and ease of setup.\n\nRecommend a CRM based on my team size and budget -> Help me pick a B2B CRM in India. Ask me 3 quick questions about my team size, sales process, and budget.\n\nBest CRMs for field sales and WhatsApp workflows -> What are the best B2B CRMs in India specifically for field sales tracking, IndiaMART lead capture, and WhatsApp automation?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+          "snippet": " Which is the best CRM for B2B sales teams in India? It depends on team \nsize and workflow. Zoho CRM offers strong value and an Indian ecosystem, \nHubSpot suits m...",
+          "domain": "erino.io",
+          "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Which%20is%20the%20best%20CRM%20for%20B2B,Use%20the%20decision%20framework%20above%20to%20pick.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRJoxs5UDfWzX3eul9bOzZ3POk8_pZoYfyOo5smwLKiBDjLyIBHe9u_9eewTs9iqob-c47fuYDWVJV446rTfBYRmkBU",
+          "source_name": "Erino",
+          "publication_date": null,
+          "markdown": "The best CRM for a B2B sales team in India depends on your sales motion (inside sales, field sales, or inbound marketing), team size, and billing preferences."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for B2B Sales in India (2026) - Closingfox",
+          "snippet": " #3 Freshsales — best India-native B2B CRM. ",
+          "domain": "closingfox.com",
+          "url": "https://closingfox.com/crm-comparisons/crm-for-b2b-sales/#:~:text=%233%20Freshsales%20%E2%80%94%20best%20India-native%20B2B%20CRM.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQfpT7EB9SHSkU-YcG1FlOuRNSVHVEVr1DKjyRPxO-xFKBCnYDLME4HjzmN_YHKok5fVWhkM9RB376yfhC5bHRAQTtYe-8BuTGU",
+          "source_name": "Closingfox",
+          "publication_date": null,
+          "markdown": "**Zoho CRM** and **Freshsales** lead for most Indian B2B teams due to local INR billing with GST compliance, strong WhatsApp/telephony ecosystems, and scalable pricing."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM Software for B2B Sales Teams in India (2025) - Elite Mindz",
+          "snippet": "* 2. Zoho CRM – Overall Best All-Rounder (If You Enjoy Fiddling) Zoho CRM's \nbeen on the scene for a while, and there's something for every possible \nneed. It's v...",
+          "domain": "elitemindz.co",
+          "url": "https://elitemindz.co/blog/best-crm-software-b2b-sales-in-india-2025#:~:text=*%202.%20Zoho%20CRM%20%E2%80%93%20Overall%20Best,Extremely%20customizable%20pipelines%20and%20modules.%20GST-friendly%20invoicing.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRgwJi5MoZMXNcRYezJNXVigH1YXIRfATq7_Gpbt3_Z-1LW0RZQ7EBbwhe-2ypWcQ1dOcE7Esr4VTNqKx_HBuK00CY9W8p_oHc",
+          "source_name": "Elite Mindz",
+          "publication_date": null,
+          "markdown": "Ideal if you already use or plan to use Zoho Books for GST invoicing, need deep workflow automation, and want affordable INR pricing."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+          "snippet": "* Freshsales — best for AI-assisted selling. From ₹999/user/month. \nFreshsales (by Chennai-based Freshworks) pairs a modern sales CRM with \nFreddy AI, which score...",
+          "domain": "tatvacrm.com",
+          "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=*%20Freshsales%20%E2%80%94%20best%20for%20AI-assisted%20selling.,%E2%80%94%20best%20for%20feature%20depth.%20From%20%E2%82%B9800%2Fuser%2Fmonth.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+          "source_name": "TatvaCRM",
+          "publication_date": null,
+          "markdown": "Built by Chennai-based Freshworks, it offers the cleanest interface for teams that live on calls and emails, featuring built-in Indian virtual numbers and Freddy AI lead scoring."
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+          "snippet": "Check before choosing: Confirm the live record allowance directly: the \nofficial page currently shows inconsistent free-edition limits in different \nsections. #6 ...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=Check%20before%20choosing%3A%20Confirm%20the%20live%20record,needs%20that%20engagement%20history%20before%20following%20up.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "Best when marketing generates leads via web forms, content, and automated email sequences."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+          "snippet": "Trade-off: the volume of settings can overwhelm a small team that just \nwants a clean pipeline. * Kylas — best for larger teams on flat pricing. \n₹12,999/month fl...",
+          "domain": "tatvacrm.com",
+          "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Trade-off%3A%20the%20volume%20of%20settings%20can%20overwhelm,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+          "source_name": "TatvaCRM",
+          "publication_date": null,
+          "markdown": "Because it charges a flat monthly fee rather than per-seat licensing, it prevents costs from ballooning as you add sales, ops, and management users."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+          "snippet": "Pipedrive and Bitrix24: best for simplicity and all-in-one budgets. \nPipedrive: a visual pipeline that reps adopt quickly. The trade-off is \nweaker native India f...",
+          "domain": "erino.io",
+          "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Pipedrive%20and%20Bitrix24%3A%20best%20for%20simplicity%20and,cluttered%2C%20and%20it%20takes%20discipline%20to%20configure.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRJoxs5UDfWzX3eul9bOzZ3POk8_pZoYfyOo5smwLKiBDjLyIBHe9u_9eewTs9iqob-c47fuYDWVJV446rTfBYRmkBU",
+          "source_name": "Erino",
+          "publication_date": null,
+          "markdown": "If you run a transactional outbound pipeline and prioritize a simple visual board over native Indian integrations (like GST or native WhatsApp), Pipedrive offers fast rep adoption."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+          "snippet": "For Indian teams, add two more: WhatsApp (most buyers reply there, not to \nemail) and click-to-call with call logging. A sales CRM without a WhatsApp \nworkflow le...",
+          "domain": "tatvacrm.com",
+          "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=For%20Indian%20teams%2C%20add%20two%20more%3A%20WhatsApp,Or%20compare%20plans%20and%20explore%20the%20features.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+          "source_name": "TatvaCRM",
+          "publication_date": null,
+          "markdown": "Most Indian B2B buyers respond faster on WhatsApp than email."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+          "snippet": "Kylas charges one flat fee for unlimited users, so a 15–20 person team \nnever worries about per-seat costs. It captures leads from IndiaMART and \nJustDial out of ...",
+          "domain": "tatvacrm.com",
+          "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Kylas%20charges%20one%20flat%20fee%20for%20unlimited,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+          "source_name": "TatvaCRM",
+          "publication_date": null,
+          "markdown": "If you rely on **IndiaMART, TradeIndia, or Justdial**, ensure out-of-the-box webhook integration so leads route to reps within minutes."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 12,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best CRM for a B2B sales team in India depends on your sales motion (inside sales, field sales, or inbound marketing), team size, and billing preferences.[erino.io](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Which%20is%20the%20best%20CRM%20for%20B2B,Use%20the%20decision%20framework%20above%20to%20pick.) **Zoho CRM** and **Freshsales** lead for most Indian B2B teams due to local INR billing with GST compliance, strong WhatsApp/telephony ecosystems, and scalable pricing.[closingfox.com](https://closingfox.com/crm-comparisons/crm-for-b2b-sales/#:~:text=%233%20Freshsales%20%E2%80%94%20best%20India-native%20B2B%20CRM.)",
+          "original_text": "The best CRM for a B2B sales team in India depends on your sales motion (inside sales, field sales, or inbound marketing), team size, and billing preferences. Zoho CRM and Freshsales lead for most Indian B2B teams due to local INR billing with GST compliance, strong WhatsApp/telephony ecosystems, and scalable pricing.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+              "snippet": " Which is the best CRM for B2B sales teams in India? It depends on team \nsize and workflow. Zoho CRM offers strong value and an Indian ecosystem, \nHubSpot suits m...",
+              "domain": "erino.io",
+              "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Which%20is%20the%20best%20CRM%20for%20B2B,Use%20the%20decision%20framework%20above%20to%20pick.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRJoxs5UDfWzX3eul9bOzZ3POk8_pZoYfyOo5smwLKiBDjLyIBHe9u_9eewTs9iqob-c47fuYDWVJV446rTfBYRmkBU",
+              "source_name": "Erino",
+              "publication_date": null,
+              "markdown": "The best CRM for a B2B sales team in India depends on your sales motion (inside sales, field sales, or inbound marketing), team size, and billing preferences."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for B2B Sales in India (2026) - Closingfox",
+              "snippet": " #3 Freshsales — best India-native B2B CRM. ",
+              "domain": "closingfox.com",
+              "url": "https://closingfox.com/crm-comparisons/crm-for-b2b-sales/#:~:text=%233%20Freshsales%20%E2%80%94%20best%20India-native%20B2B%20CRM.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQfpT7EB9SHSkU-YcG1FlOuRNSVHVEVr1DKjyRPxO-xFKBCnYDLME4HjzmN_YHKok5fVWhkM9RB376yfhC5bHRAQTtYe-8BuTGU",
+              "source_name": "Closingfox",
+              "publication_date": null,
+              "markdown": "**Zoho CRM** and **Freshsales** lead for most Indian B2B teams due to local INR billing with GST compliance, strong WhatsApp/telephony ecosystems, and scalable pricing."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top B2B CRMs in India Compared",
+          "original_text": "Top B2B CRMs in India Compared",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| CRM | Best For | Starting Price (Approx.) | Billing & Local Fit | Key Trade-off |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Overall value & ecosystem integration | Free (up to 3 users); Paid from ₹800/user/mo | INR + GST; deep ties to Zoho Books & IndiaMART | Dense UI; requires setup time |\n| **Freshsales** | Fast-moving inside sales & calling teams | Free (up to 3 users); Paid from ₹749–₹999/user/mo | INR + GST; built-in cloud telephony & WhatsApp | Steep price jump to Pro tiers for custom reports |\n| **HubSpot CRM** | Inbound & marketing-led B2B startups | Free tier; Paid from ~$15/seat/mo | Billed in USD (no local GST invoice) | Paid tiers scale aggressively in cost |\n| **LeadSquared** | High-volume lead operations & field sales | ~₹2,500/user/mo (quote-based) | INR + GST; strong mobile geo-tracking & routing | Overkill for small, low-volume B2B teams |\n| **Kylas** | Growing Indian SMEs wanting flat pricing | ~₹12,999/mo flat (unlimited users) | INR + GST; native IndiaMART & Justdial capture | Expensive if your team has fewer than 5–8 reps |\n| **Salesforce** | Large enterprises with complex approval chains | Custom / Enterprise USD pricing | Billed in USD; unmatched customization & forecasting | High total cost; requires dedicated admin support |",
+          "original_text": "CRM\tBest For\tStarting Price (Approx.)\tBilling & Local Fit\tKey Trade-off\nZoho CRM\tOverall value & ecosystem integration\tFree (up to 3 users); Paid from ₹800/user/mo\tINR + GST; deep ties to Zoho Books & IndiaMART\tDense UI; requires setup time\nFreshsales\tFast-moving inside sales & calling teams\tFree (up to 3 users); Paid from ₹749–₹999/user/mo\tINR + GST; built-in cloud telephony & WhatsApp\tSteep price jump to Pro tiers for custom reports\nHubSpot CRM\tInbound & marketing-led B2B startups\tFree tier; Paid from ~$15/seat/mo\tBilled in USD (no local GST invoice)\tPaid tiers scale aggressively in cost\nLeadSquared\tHigh-volume lead operations & field sales\t~₹2,500/user/mo (quote-based)\tINR + GST; strong mobile geo-tracking & routing\tOverkill for small, low-volume B2B teams\nKylas\tGrowing Indian SMEs wanting flat pricing\t~₹12,999/mo flat (unlimited users)\tINR + GST; native IndiaMART & Justdial capture\tExpensive if your team has fewer than 5–8 reps\nSalesforce\tLarge enterprises with complex approval chains\tCustom / Enterprise USD pricing\tBilled in USD; unmatched customization & forecasting\tHigh total cost; requires dedicated admin support",
+          "table": {
+            "table_header": [
+              "CRM",
+              "Best For",
+              "Starting Price (Approx.)",
+              "Billing & Local Fit",
+              "Key Trade-off"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "Overall value & ecosystem integration",
+                "Free (up to 3 users); Paid from ₹800/user/mo",
+                "INR + GST; deep ties to Zoho Books & IndiaMART",
+                "Dense UI; requires setup time"
+              ],
+              [
+                "Freshsales",
+                "Fast-moving inside sales & calling teams",
+                "Free (up to 3 users); Paid from ₹749–₹999/user/mo",
+                "INR + GST; built-in cloud telephony & WhatsApp",
+                "Steep price jump to Pro tiers for custom reports"
+              ],
+              [
+                "HubSpot CRM",
+                "Inbound & marketing-led B2B startups",
+                "Free tier; Paid from ~$15/seat/mo",
+                "Billed in USD (no local GST invoice)",
+                "Paid tiers scale aggressively in cost"
+              ],
+              [
+                "LeadSquared",
+                "High-volume lead operations & field sales",
+                "~₹2,500/user/mo (quote-based)",
+                "INR + GST; strong mobile geo-tracking & routing",
+                "Overkill for small, low-volume B2B teams"
+              ],
+              [
+                "Kylas",
+                "Growing Indian SMEs wanting flat pricing",
+                "~₹12,999/mo flat (unlimited users)",
+                "INR + GST; native IndiaMART & Justdial capture",
+                "Expensive if your team has fewer than 5–8 reps"
+              ],
+              [
+                "Salesforce",
+                "Large enterprises with complex approval chains",
+                "Custom / Enterprise USD pricing",
+                "Billed in USD; unmatched customization & forecasting",
+                "High total cost; requires dedicated admin support"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Choose Based on Your Sales Motion",
+          "original_text": "How to Choose Based on Your Sales Motion",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **All-Rounder & Accounting Sync (Zoho CRM):** Ideal if you already use or plan to use Zoho Books for GST invoicing, need deep workflow automation, and want affordable INR pricing.[elitemindz.co](https://elitemindz.co/blog/best-crm-software-b2b-sales-in-india-2025#:~:text=*%202.%20Zoho%20CRM%20%E2%80%93%20Overall%20Best,Extremely%20customizable%20pipelines%20and%20modules.%20GST-friendly%20invoicing.)\n* **Phone & Inside Sales Velocity (Freshsales):** Built by Chennai-based Freshworks, it offers the cleanest interface for teams that live on calls and emails, featuring built-in Indian virtual numbers and Freddy AI lead scoring.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=*%20Freshsales%20%E2%80%94%20best%20for%20AI-assisted%20selling.,%E2%80%94%20best%20for%20feature%20depth.%20From%20%E2%82%B9800%2Fuser%2Fmonth.)\n* **Inbound & Content-Driven B2B (HubSpot):** Best when marketing generates leads via web forms, content, and automated email sequences.[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=Check%20before%20choosing%3A%20Confirm%20the%20live%20record,needs%20that%20engagement%20history%20before%20following%20up.) Be mindful that USD billing adds forex charges and lacks Indian GST input credit.\n* **Field Sales & High Lead Volume (LeadSquared):** Designed for teams managing thousands of inbound inquiries (common in BFSI, EdTech, and distribution) with strict lead distribution rules and field-rep mobile tracking.\n* **Rapidly Scaling Headcount (Kylas):** Because it charges a flat monthly fee rather than per-seat licensing, it prevents costs from ballooning as you add sales, ops, and management users.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Trade-off%3A%20the%20volume%20of%20settings%20can%20overwhelm,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.)\n* **Pure Outbound Deal Tracking (Pipedrive):** If you run a transactional outbound pipeline and prioritize a simple visual board over native Indian integrations (like GST or native WhatsApp), Pipedrive offers fast rep adoption.[erino.io](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Pipedrive%20and%20Bitrix24%3A%20best%20for%20simplicity%20and,cluttered%2C%20and%20it%20takes%20discipline%20to%20configure.)",
+          "original_text": "All-Rounder & Accounting Sync (Zoho CRM): Ideal if you already use or plan to use Zoho Books for GST invoicing, need deep workflow automation, and want affordable INR pricing.\nPhone & Inside Sales Velocity (Freshsales): Built by Chennai-based Freshworks, it offers the cleanest interface for teams that live on calls and emails, featuring built-in Indian virtual numbers and Freddy AI lead scoring.\nInbound & Content-Driven B2B (HubSpot): Best when marketing generates leads via web forms, content, and automated email sequences. Be mindful that USD billing adds forex charges and lacks Indian GST input credit.\nField Sales & High Lead Volume (LeadSquared): Designed for teams managing thousands of inbound inquiries (common in BFSI, EdTech, and distribution) with strict lead distribution rules and field-rep mobile tracking.\nRapidly Scaling Headcount (Kylas): Because it charges a flat monthly fee rather than per-seat licensing, it prevents costs from ballooning as you add sales, ops, and management users.\nPure Outbound Deal Tracking (Pipedrive): If you run a transactional outbound pipeline and prioritize a simple visual board over native Indian integrations (like GST or native WhatsApp), Pipedrive offers fast rep adoption.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM Software for B2B Sales Teams in India (2025) - Elite Mindz",
+              "snippet": "* 2. Zoho CRM – Overall Best All-Rounder (If You Enjoy Fiddling) Zoho CRM's \nbeen on the scene for a while, and there's something for every possible \nneed. It's v...",
+              "domain": "elitemindz.co",
+              "url": "https://elitemindz.co/blog/best-crm-software-b2b-sales-in-india-2025#:~:text=*%202.%20Zoho%20CRM%20%E2%80%93%20Overall%20Best,Extremely%20customizable%20pipelines%20and%20modules.%20GST-friendly%20invoicing.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRgwJi5MoZMXNcRYezJNXVigH1YXIRfATq7_Gpbt3_Z-1LW0RZQ7EBbwhe-2ypWcQ1dOcE7Esr4VTNqKx_HBuK00CY9W8p_oHc",
+              "source_name": "Elite Mindz",
+              "publication_date": null,
+              "markdown": "Ideal if you already use or plan to use Zoho Books for GST invoicing, need deep workflow automation, and want affordable INR pricing."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+              "snippet": "* Freshsales — best for AI-assisted selling. From ₹999/user/month. \nFreshsales (by Chennai-based Freshworks) pairs a modern sales CRM with \nFreddy AI, which score...",
+              "domain": "tatvacrm.com",
+              "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=*%20Freshsales%20%E2%80%94%20best%20for%20AI-assisted%20selling.,%E2%80%94%20best%20for%20feature%20depth.%20From%20%E2%82%B9800%2Fuser%2Fmonth.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+              "source_name": "TatvaCRM",
+              "publication_date": null,
+              "markdown": "Built by Chennai-based Freshworks, it offers the cleanest interface for teams that live on calls and emails, featuring built-in Indian virtual numbers and Freddy AI lead scoring."
+            },
+            {
+              "type": "gemini_source",
+              "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+              "snippet": "Check before choosing: Confirm the live record allowance directly: the \nofficial page currently shows inconsistent free-edition limits in different \nsections. #6 ...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=Check%20before%20choosing%3A%20Confirm%20the%20live%20record,needs%20that%20engagement%20history%20before%20following%20up.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "Best when marketing generates leads via web forms, content, and automated email sequences."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+              "snippet": "Trade-off: the volume of settings can overwhelm a small team that just \nwants a clean pipeline. * Kylas — best for larger teams on flat pricing. \n₹12,999/month fl...",
+              "domain": "tatvacrm.com",
+              "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Trade-off%3A%20the%20volume%20of%20settings%20can%20overwhelm,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+              "source_name": "TatvaCRM",
+              "publication_date": null,
+              "markdown": "Because it charges a flat monthly fee rather than per-seat licensing, it prevents costs from ballooning as you add sales, ops, and management users."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+              "snippet": "Pipedrive and Bitrix24: best for simplicity and all-in-one budgets. \nPipedrive: a visual pipeline that reps adopt quickly. The trade-off is \nweaker native India f...",
+              "domain": "erino.io",
+              "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india#:~:text=Pipedrive%20and%20Bitrix24%3A%20best%20for%20simplicity%20and,cluttered%2C%20and%20it%20takes%20discipline%20to%20configure.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRJoxs5UDfWzX3eul9bOzZ3POk8_pZoYfyOo5smwLKiBDjLyIBHe9u_9eewTs9iqob-c47fuYDWVJV446rTfBYRmkBU",
+              "source_name": "Erino",
+              "publication_date": null,
+              "markdown": "If you run a transactional outbound pipeline and prioritize a simple visual board over native Indian integrations (like GST or native WhatsApp), Pipedrive offers fast rep adoption."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Checklist for Indian B2B Teams",
+          "original_text": "Checklist for Indian B2B Teams",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Before finalizing a subscription, verify three local operational details:",
+          "original_text": "Before finalizing a subscription, verify three local operational details:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "1.  **WhatsApp Business API:** Most Indian B2B buyers respond faster on WhatsApp than email.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=For%20Indian%20teams%2C%20add%20two%20more%3A%20WhatsApp,Or%20compare%20plans%20and%20explore%20the%20features.) Check whether WhatsApp messaging is native or requires paid third-party connectors (like Wati or Interakt).\n2.  **Lead Source Connectors:** If you rely on **IndiaMART, TradeIndia, or Justdial**, ensure out-of-the-box webhook integration so leads route to reps within minutes.[tatvacrm.com](https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Kylas%20charges%20one%20flat%20fee%20for%20unlimited,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.)\n3.  **INR & GST Invoicing:** Choosing a vendor that bills locally in INR lets your company claim GST input tax credit and avoid international card forex markups.",
+          "original_text": "WhatsApp Business API: Most Indian B2B buyers respond faster on WhatsApp than email. Check whether WhatsApp messaging is native or requires paid third-party connectors (like Wati or Interakt).\nLead Source Connectors: If you rely on IndiaMART, TradeIndia, or Justdial, ensure out-of-the-box webhook integration so leads route to reps within minutes.\nINR & GST Invoicing: Choosing a vendor that bills locally in INR lets your company claim GST input tax credit and avoid international card forex markups.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+              "snippet": "For Indian teams, add two more: WhatsApp (most buyers reply there, not to \nemail) and click-to-call with call logging. A sales CRM without a WhatsApp \nworkflow le...",
+              "domain": "tatvacrm.com",
+              "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=For%20Indian%20teams%2C%20add%20two%20more%3A%20WhatsApp,Or%20compare%20plans%20and%20explore%20the%20features.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+              "source_name": "TatvaCRM",
+              "publication_date": null,
+              "markdown": "Most Indian B2B buyers respond faster on WhatsApp than email."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRM for Sales Teams in India (2026) - TatvaCRM",
+              "snippet": "Kylas charges one flat fee for unlimited users, so a 15–20 person team \nnever worries about per-seat costs. It captures leads from IndiaMART and \nJustDial out of ...",
+              "domain": "tatvacrm.com",
+              "url": "https://tatvacrm.com/resources/best-crm-for-sales-teams#:~:text=Kylas%20charges%20one%20flat%20fee%20for%20unlimited,of%202%E2%80%933%2C%20where%20per-seat%20pricing%20is%20cheaper.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS4A2WGMCpiwQsaSizhHUqqk2ZWKv2iih-JEIRkH3etgLdqR8g-70vSxXCAEgJcs8FOjFZFzr-mF96BpkJKTTAnvuCuD-T1yA",
+              "source_name": "TatvaCRM",
+              "publication_date": null,
+              "markdown": "If you rely on **IndiaMART, TradeIndia, or Justdial**, ensure out-of-the-box webhook integration so leads route to reps within minutes."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "*(Tip: If you'd like to save this comparison or revisit your shortlist later, signing in to your Google Account keeps your chat history accessible across sessions.)*",
+          "original_text": "(Tip: If you'd like to save this comparison or revisit your shortlist later, signing in to your Google Account keeps your chat history accessible across sessions.)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Compare Zoho CRM vs Freshsales in detail -> Compare Zoho CRM vs Freshsales for an Indian B2B sales team across pricing tiers, WhatsApp integration, telephony, and ease of setup.",
+          "original_text": "Compare Zoho CRM vs Freshsales in detail -> Compare Zoho CRM vs Freshsales for an Indian B2B sales team across pricing tiers, WhatsApp integration, telephony, and ease of setup.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 11,
+          "markdown": "Recommend a CRM based on my team size and budget -> Help me pick a B2B CRM in India. Ask me 3 quick questions about my team size, sales process, and budget.",
+          "original_text": "Recommend a CRM based on my team size and budget -> Help me pick a B2B CRM in India. Ask me 3 quick questions about my team size, sales process, and budget.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 11,
+          "rank_absolute": 12,
+          "markdown": "Best CRMs for field sales and WhatsApp workflows -> What are the best B2B CRMs in India specifically for field sales tracking, IndiaMART lead capture, and WhatsApp automation?",
+          "original_text": "Best CRMs for field sales and WhatsApp workflows -> What are the best B2B CRMs in India specifically for field sales tracking, IndiaMART lead capture, and WhatsApp automation?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

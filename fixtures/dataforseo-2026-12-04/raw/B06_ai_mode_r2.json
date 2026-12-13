@@ -1,0 +1,190 @@
+{
+  "id": "12041753-3391-0066-0000-cca77552c460",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1093 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-cca77552c460"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best free crm for startups in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B06|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best free crm for startups in india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20free%20crm%20for%20startups%20in%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:07 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Here are the top free CRM options tailored for startups in India, balancing ease of use, local business relevance (like ` [Highlight start] WhatsApp and GST alignment), and zero-cost scaling [Highlight end] `.[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n\n### Top Free CRM Contenders\n\n1. **HubSpot Free CRM** \n\t- **Best For:** Scale and contact capacity\n\t- **Free Tier Highlights:** Unlimited users and up to 1 million contacts. Includes contact management, deal tracking, email marketing, and a mobile app.\n\t- **India Factor:** Great general-purpose UI and reporting, though WhatsApp integration requires third-party connectors.\n\t- **Get Started:** [HubSpot Free CRM](https://www.hubspot.com/products/crm) [[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n2. **Zoho CRM (Free Edition)** \n\t- **Best For:** Small founding teams & local integration\n\t- **Free Tier Highlights:** Supports up to 3 users, standard lead management, custom dashboards, and task management.\n\t- **India Factor:** Headquartered in India, offering native GST-compliant invoicing integrations and out-of-the-box WhatsApp Business connectivity.\n\t- **Get Started:** Explore plans via Nofeck Technologies Overview[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n3. **Bitrix24 (Free Plan)** \n\t- **Best For:** Startups needing all-in-one operations\n\t- **Free Tier Highlights:** Unlimited users (with limited storage/features), bundled with built-in chat, task tracking, and basic project management.\n\t- **India Factor:** Good for remote or hybrid Indian teams managing internal tasks alongside customer pipelines.\n\t- **Get Started:** Explore via Nofeck Technologies Overview[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n4. **Freshsales (Free Edition)** \n\t- **Best For:** Sales-heavy outreach & WhatsApp workflows\n\t- **Free Tier Highlights:** Built-in contact lifecycle management, chat, email, and native WhatsApp Business integration options.\n\t- **India Factor:** Strong local presence (Chennai-born) with lightweight interfaces tailored for fast-moving sales teams.\n\t- **Get Started:** Explore via Nofeck Technologies Overview[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n\n### Quick Comparison at a Glance\n\n| CRM | User Limit | Contact Limit | Best Advantage in India |\n|---|---|---|---|\n| **HubSpot** | Unlimited | 1 Million | Massive contact scaling & tracking |\n| **Zoho CRM** | Up to 3 users | Standard tier | Native GST & WhatsApp Business support |\n| **Bitrix24** | Unlimited | Storage capped | Built-in project & task management |\n| **Freshsales** | Small team focus | Standard tier | Clean sales pipelines & chat tools |\n\nTo help narrow down the right pick, tell me:\n\n- **How many team members** need access right now?\n- What is your **primary channel** for reaching clients (WhatsApp, cold calling, email)?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Here are the top free CRM options tailored for startups in India, balancing ease of use, local business relevance (like  [Highlight start] WhatsApp and GST alignment), and zero-cost scaling [Highlight end] .",
+              "markdown": "Here are the top free CRM options tailored for startups in India, balancing ease of use, local business relevance (like ` [Highlight start] WhatsApp and GST alignment), and zero-cost scaling [Highlight end] `.[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nofeck.in",
+                  "domain": "nofeck.in",
+                  "url": "https://nofeck.in/free-crm-india-startups-bitrix24-zoho/",
+                  "title": "Best Free CRM for Indian Startups 2026 - Nofeck Technologies",
+                  "text": "HubSpot Free CRM is widely considered the best free CRM for Indian startups. HubSpot, Zoho, Bitrix24, Freshsales, and Apptivo offe..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Free CRM Contenders",
+              "text": "HubSpot Free CRM Best For: Scale and contact capacity Free Tier Highlights: Unlimited users and up to 1 million contacts. Includes contact management, deal tracking, email marketing, and a mobile app. India Factor: Great general-purpose UI and reporting, though WhatsApp integration requires third-party connectors. Get Started: HubSpot Free CRM Zoho CRM (Free Edition) Best For: Small founding teams & local integration Free Tier Highlights: Supports up to 3 users, standard lead management, custom dashboards, and task management. India Factor: Headquartered in India, offering native GST-compliant invoicing integrations and out-of-the-box WhatsApp Business connectivity. Get Started: Explore plans via Nofeck Technologies Overview Nofeck Technologies Overview Bitrix24 (Free Plan) Best For: Startups needing all-in-one operations Free Tier Highlights: Unlimited users (with limited storage/features), bundled with built-in chat, task tracking, and basic project management. India Factor: Good for remote or hybrid Indian teams managing internal tasks alongside customer pipelines. Get Started: Explore via Nofeck Technologies Overview Nofeck Technologies Overview Freshsales (Free Edition) Best For: Sales-heavy outreach & WhatsApp workflows Free Tier Highlights: Built-in contact lifecycle management, chat, email, and native WhatsApp Business integration options. India Factor: Strong local presence (Chennai-born) with lightweight interfaces tailored for fast-moving sales teams. Get Started: Explore via Nofeck Technologies Overview Nofeck Technologies Overview",
+              "markdown": "1. **HubSpot Free CRM** \n\t- **Best For:** Scale and contact capacity\n\t- **Free Tier Highlights:** Unlimited users and up to 1 million contacts. Includes contact management, deal tracking, email marketing, and a mobile app.\n\t- **India Factor:** Great general-purpose UI and reporting, though WhatsApp integration requires third-party connectors.\n\t- **Get Started:** [HubSpot Free CRM](https://www.hubspot.com/products/crm) [[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n2. **Zoho CRM (Free Edition)** \n\t- **Best For:** Small founding teams & local integration\n\t- **Free Tier Highlights:** Supports up to 3 users, standard lead management, custom dashboards, and task management.\n\t- **India Factor:** Headquartered in India, offering native GST-compliant invoicing integrations and out-of-the-box WhatsApp Business connectivity.\n\t- **Get Started:** Explore plans via Nofeck Technologies Overview[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n3. **Bitrix24 (Free Plan)** \n\t- **Best For:** Startups needing all-in-one operations\n\t- **Free Tier Highlights:** Unlimited users (with limited storage/features), bundled with built-in chat, task tracking, and basic project management.\n\t- **India Factor:** Good for remote or hybrid Indian teams managing internal tasks alongside customer pipelines.\n\t- **Get Started:** Explore via Nofeck Technologies Overview[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)\n4. **Freshsales (Free Edition)** \n\t- **Best For:** Sales-heavy outreach & WhatsApp workflows\n\t- **Free Tier Highlights:** Built-in contact lifecycle management, chat, email, and native WhatsApp Business integration options.\n\t- **India Factor:** Strong local presence (Chennai-born) with lightweight interfaces tailored for fast-moving sales teams.\n\t- **Get Started:** Explore via Nofeck Technologies Overview[[1]](https://nofeck.in/free-crm-india-startups-bitrix24-zoho/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "HubSpot Free CRM",
+                  "description": null,
+                  "url": "https://www.hubspot.com/products/crm",
+                  "domain": "www.hubspot.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nofeck.in",
+                  "domain": "nofeck.in",
+                  "url": "https://nofeck.in/free-crm-india-startups-bitrix24-zoho/",
+                  "title": "Best Free CRM for Indian Startups 2026 - Nofeck Technologies",
+                  "text": "HubSpot Free CRM is widely considered the best free CRM for Indian startups in 2026 due to unlimited users and 1 million contact capacity. Freshsales, and Apptivo ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Comparison at a Glance",
+              "text": null,
+              "markdown": "### Quick Comparison at a Glance",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| CRM | User Limit | Contact Limit | Best Advantage in India |\n|---|---|---|---|\n| **HubSpot** | Unlimited | 1 Million | Massive contact scaling & tracking |\n| **Zoho CRM** | Up to 3 users | Standard tier | Native GST & WhatsApp Business support |\n| **Bitrix24** | Unlimited | Storage capped | Built-in project & task management |\n| **Freshsales** | Small team focus | Standard tier | Clean sales pipelines & chat tools |",
+              "table": {
+                "table_header": [
+                  "CRM",
+                  "User Limit",
+                  "Contact Limit",
+                  "Best Advantage in India"
+                ],
+                "table_content": [
+                  [
+                    "HubSpot",
+                    "Unlimited",
+                    "1 Million",
+                    "Massive contact scaling & tracking"
+                  ],
+                  [
+                    "Zoho CRM",
+                    "Up to 3 users",
+                    "Standard tier",
+                    "Native GST & WhatsApp Business support"
+                  ],
+                  [
+                    "Bitrix24",
+                    "Unlimited",
+                    "Storage capped",
+                    "Built-in project & task management"
+                  ],
+                  [
+                    "Freshsales",
+                    "Small team focus",
+                    "Standard tier",
+                    "Clean sales pipelines & chat tools"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow down the right pick, tell me:",
+              "markdown": "To help narrow down the right pick, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "How many team members need access right now? What is your primary channel for reaching clients (WhatsApp, cold calling, email)?",
+              "markdown": "- **How many team members** need access right now?\n- What is your **primary channel** for reaching clients (WhatsApp, cold calling, email)?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "nofeck.in",
+              "domain": "nofeck.in",
+              "url": "https://nofeck.in/free-crm-india-startups-bitrix24-zoho/",
+              "title": "Best Free CRM for Indian Startups 2026 - Nofeck Technologies",
+              "text": "HubSpot Free CRM is widely considered the best free CRM for Indian startups in 2026 due to unlimited users and 1 million contact capacity. Freshsales, and Apptivo ..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "12041753-3391-0626-0000-2f2aab26da99",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0238 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-2f2aab26da99"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "google ads ke liye best agency noida mein",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A08|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "google ads ke liye best agency noida mein",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:12 +00:00",
+      "markdown": "Noida mein Google Ads (PPC) ke liye kuch reputed aur certified agencies hain jo alag-alag business needs ke hisaab se best maani jaati hain:\n\n| Agency Name | Location (Noida) | Specialty & Strengths | Best For |\n| :--- | :--- | :--- | :--- |\n| **EZ Rankings** | Sector 63 | 16+ saal ka experience, AI-enabled PPC, aur strong global track record. | Mid-to-large businesses aur multi-channel growth |\n| **Brandconn Digital** | Sector 63 | PPC, Display Ads, aur conversion-focused digital transformation. | B2B companies aur service-based brands |\n| **DigitalOye** | Sector 63 | 21+ saal ka experience, Google Shopping Ads, aur e-commerce PPC. | E-commerce stores aur D2C brands |\n| **Techfinad** | Sector 78 | Google Partner agency; free campaign audit, lead generation, aur Performance Max campaigns. | Startups aur local lead-generation businesses |\n| **MetaReach Marketing** | Techzone-IV (Greater Noida West) | Real estate aur education sectors mein strong ROI aur dedicated account management. | Real estate developers, coaching institutes, aur local NCR businesses |\n| **FedoAds** | Sector 63 | 12+ saal ka PPC experience, ad spend optimization, aur remarketing. | Small-to-medium businesses (SMBs) |\n\n### Agency Chunte Waqt Kin Baaton Ka Dhyan Rakhein:\n\n1.  **Google Partner Badge:** Confirm karein ki agency ke paas official **Google Partner** ya **Premier Partner** certification hai ya nahi.\n2.  **Ad Account Ownership:** Hamesha apni email ID se Google Ads account banwayein aur billing direct Google ko karein, taaki data aur control aapke paas rahe.[metareachmarketing.com](https://metareachmarketing.com/google-meta-ads.php#:~:text=From%20onboarding%20to%20live%20campaigns%20in%20under,-%20reachable%20on%20WhatsApp%2C%20phone%2C%20and%20email.)\n3.  **Conversion Tracking Setup:** Unse puchein ki kya wo Google Tag Manager (GTM) aur GA4 ke through proper conversion tracking (calls, form fills, purchases) set up karenge.\n4.  **Pricing Model:** Zyadatar Noida agencies monthly ad spend ka **10%–15%** management fee leti hain ya ek fixed monthly retainer charge karti hain.\n\nAapka business kis industry (jaise e-commerce, real estate, education, ya B2B) mein hai aur aapka monthly ad budget kitna hai? Isse main aapko sabse suitable agency shortlist karne mein madad kar sakta hoon.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Google Ads & Meta Ads Management | ROI-Focused Campaigns - MetaReach",
+          "snippet": "From onboarding to live campaigns in under a week. No month-long \"strategy \ndelays\" - we get you in front of your audience fast without cutting corners \non setu...",
+          "domain": "metareachmarketing.com",
+          "url": "https://metareachmarketing.com/google-meta-ads.php#:~:text=From%20onboarding%20to%20live%20campaigns%20in%20under,-%20reachable%20on%20WhatsApp%2C%20phone%2C%20and%20email.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ0X_7SPJX6M3kps1yjpGxF2cZEkI-UTGJjeoxikdB8ue-RVmGBQZHi0mQA0jjWx6zt3G1A2pcYsiRxFCFhUwJWZVLH5u3Rg4DsU318YHFVmCw",
+          "source_name": "MetaReach",
+          "publication_date": null,
+          "markdown": "Hamesha apni email ID se Google Ads account banwayein aur billing direct Google ko karein, taaki data aur control aapke paas rahe."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 5,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Noida mein Google Ads (PPC) ke liye kuch reputed aur certified agencies hain jo alag-alag business needs ke hisaab se best maani jaati hain:",
+          "original_text": "Noida mein Google Ads (PPC) ke liye kuch reputed aur certified agencies hain jo alag-alag business needs ke hisaab se best maani jaati hain:",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| Agency Name | Location (Noida) | Specialty & Strengths | Best For |\n| :--- | :--- | :--- | :--- |\n| **EZ Rankings** | Sector 63 | 16+ saal ka experience, AI-enabled PPC, aur strong global track record. | Mid-to-large businesses aur multi-channel growth |\n| **Brandconn Digital** | Sector 63 | PPC, Display Ads, aur conversion-focused digital transformation. | B2B companies aur service-based brands |\n| **DigitalOye** | Sector 63 | 21+ saal ka experience, Google Shopping Ads, aur e-commerce PPC. | E-commerce stores aur D2C brands |\n| **Techfinad** | Sector 78 | Google Partner agency; free campaign audit, lead generation, aur Performance Max campaigns. | Startups aur local lead-generation businesses |\n| **MetaReach Marketing** | Techzone-IV (Greater Noida West) | Real estate aur education sectors mein strong ROI aur dedicated account management. | Real estate developers, coaching institutes, aur local NCR businesses |\n| **FedoAds** | Sector 63 | 12+ saal ka PPC experience, ad spend optimization, aur remarketing. | Small-to-medium businesses (SMBs) |",
+          "original_text": "Agency Name\tLocation (Noida)\tSpecialty & Strengths\tBest For\nEZ Rankings\tSector 63\t16+ saal ka experience, AI-enabled PPC, aur strong global track record.\tMid-to-large businesses aur multi-channel growth\nBrandconn Digital\tSector 63\tPPC, Display Ads, aur conversion-focused digital transformation.\tB2B companies aur service-based brands\nDigitalOye\tSector 63\t21+ saal ka experience, Google Shopping Ads, aur e-commerce PPC.\tE-commerce stores aur D2C brands\nTechfinad\tSector 78\tGoogle Partner agency; free campaign audit, lead generation, aur Performance Max campaigns.\tStartups aur local lead-generation businesses\nMetaReach Marketing\tTechzone-IV (Greater Noida West)\tReal estate aur education sectors mein strong ROI aur dedicated account management.\tReal estate developers, coaching institutes, aur local NCR businesses\nFedoAds\tSector 63\t12+ saal ka PPC experience, ad spend optimization, aur remarketing.\tSmall-to-medium businesses (SMBs)",
+          "table": {
+            "table_header": [
+              "Agency Name",
+              "Location (Noida)",
+              "Specialty & Strengths",
+              "Best For"
+            ],
+            "table_content": [
+              [
+                "EZ Rankings",
+                "Sector 63",
+                "16+ saal ka experience, AI-enabled PPC, aur strong global track record.",
+                "Mid-to-large businesses aur multi-channel growth"
+              ],
+              [
+                "Brandconn Digital",
+                "Sector 63",
+                "PPC, Display Ads, aur conversion-focused digital transformation.",
+                "B2B companies aur service-based brands"
+              ],
+              [
+                "DigitalOye",
+                "Sector 63",
+                "21+ saal ka experience, Google Shopping Ads, aur e-commerce PPC.",
+                "E-commerce stores aur D2C brands"
+              ],
+              [
+                "Techfinad",
+                "Sector 78",
+                "Google Partner agency; free campaign audit, lead generation, aur Performance Max campaigns.",
+                "Startups aur local lead-generation businesses"
+              ],
+              [
+                "MetaReach Marketing",
+                "Techzone-IV (Greater Noida West)",
+                "Real estate aur education sectors mein strong ROI aur dedicated account management.",
+                "Real estate developers, coaching institutes, aur local NCR businesses"
+              ],
+              [
+                "FedoAds",
+                "Sector 63",
+                "12+ saal ka PPC experience, ad spend optimization, aur remarketing.",
+                "Small-to-medium businesses (SMBs)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Agency Chunte Waqt Kin Baaton Ka Dhyan Rakhein:",
+          "original_text": "Agency Chunte Waqt Kin Baaton Ka Dhyan Rakhein:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "1.  **Google Partner Badge:** Confirm karein ki agency ke paas official **Google Partner** ya **Premier Partner** certification hai ya nahi.\n2.  **Ad Account Ownership:** Hamesha apni email ID se Google Ads account banwayein aur billing direct Google ko karein, taaki data aur control aapke paas rahe.[metareachmarketing.com](https://metareachmarketing.com/google-meta-ads.php#:~:text=From%20onboarding%20to%20live%20campaigns%20in%20under,-%20reachable%20on%20WhatsApp%2C%20phone%2C%20and%20email.)\n3.  **Conversion Tracking Setup:** Unse puchein ki kya wo Google Tag Manager (GTM) aur GA4 ke through proper conversion tracking (calls, form fills, purchases) set up karenge.\n4.  **Pricing Model:** Zyadatar Noida agencies monthly ad spend ka **10%–15%** management fee leti hain ya ek fixed monthly retainer charge karti hain.",
+          "original_text": "Google Partner Badge: Confirm karein ki agency ke paas official Google Partner ya Premier Partner certification hai ya nahi.\nAd Account Ownership: Hamesha apni email ID se Google Ads account banwayein aur billing direct Google ko karein, taaki data aur control aapke paas rahe.\nConversion Tracking Setup: Unse puchein ki kya wo Google Tag Manager (GTM) aur GA4 ke through proper conversion tracking (calls, form fills, purchases) set up karenge.\nPricing Model: Zyadatar Noida agencies monthly ad spend ka 10%–15% management fee leti hain ya ek fixed monthly retainer charge karti hain.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Google Ads & Meta Ads Management | ROI-Focused Campaigns - MetaReach",
+              "snippet": "From onboarding to live campaigns in under a week. No month-long \"strategy \ndelays\" - we get you in front of your audience fast without cutting corners \non setu...",
+              "domain": "metareachmarketing.com",
+              "url": "https://metareachmarketing.com/google-meta-ads.php#:~:text=From%20onboarding%20to%20live%20campaigns%20in%20under,-%20reachable%20on%20WhatsApp%2C%20phone%2C%20and%20email.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ0X_7SPJX6M3kps1yjpGxF2cZEkI-UTGJjeoxikdB8ue-RVmGBQZHi0mQA0jjWx6zt3G1A2pcYsiRxFCFhUwJWZVLH5u3Rg4DsU318YHFVmCw",
+              "source_name": "MetaReach",
+              "publication_date": null,
+              "markdown": "Hamesha apni email ID se Google Ads account banwayein aur billing direct Google ko karein, taaki data aur control aapke paas rahe."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "Aapka business kis industry (jaise e-commerce, real estate, education, ya B2B) mein hai aur aapka monthly ad budget kitna hai? Isse main aapko sabse suitable agency shortlist karne mein madad kar sakta hoon.",
+          "original_text": "Aapka business kis industry (jaise e-commerce, real estate, education, ya B2B) mein hai aur aapka monthly ad budget kitna hai? Isse main aapko sabse suitable agency shortlist karne mein madad kar sakta hoon.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

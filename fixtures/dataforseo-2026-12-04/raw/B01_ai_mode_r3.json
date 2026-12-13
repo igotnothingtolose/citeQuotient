@@ -1,0 +1,244 @@
+{
+  "id": "12041753-3391-0066-0000-e58bebe45cda",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0175 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-e58bebe45cda"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best crm software for small business in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B01|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm software for small business in india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20software%20for%20small%20business%20in%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:15 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Choosing the right CRM for a small business in India comes down to how your team actually sells—whether you rely heavily on ` [Highlight start] WhatsApp, cold calling, email sequences, or visual deal boards [Highlight end] `.[[1]](https://vscrm.in/best-crm-for-small-business-in-india)[[2]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n\n### Top CRM Software Options for Indian Small Businesses\n\n- **Bigin by Zoho CRM** *(Best for moving off messy spreadsheets)* \n\t- **Why it fits:** Designed specifically for micro-businesses and small sales teams, Bigin offers a lightweight, super-affordable pipeline management tool without the heavy complexity of enterprise software.\n\t- **Key Strengths:** Very low learning curve, built-in telephony integration, native WhatsApp/email tracking, and smooth upgrade paths if you eventually move to full Zoho CRM.[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **Freshsales (Freshworks)** *(Best for phone-heavy and email-driven sales)* \n\t- **Why it fits:** Built by Freshworks (with deep roots in India), Freshsales excels if your reps make frequent outbound calls or need integrated email outreach.\n\t- **Key Strengths:** Built-in phone/caller ID features, AI-based lead scoring, contextual communication logs, and competitive local pricing.[[1]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **HubSpot CRM (Sales Hub)** *(Best for inbound marketing & automation)* \n\t- **Why it fits:** If your small business generates leads via website forms, social media, or content, HubSpot ties your marketing and sales pipeline together seamlessly.\n\t- **Key Strengths:** Generous free tier to start, visual deal pipelines, email tracking, meeting scheduling links, and easy-to-use task automation.[[1]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **Pipedrive** *(Best for visual deal-closing teams)* \n\t- **Why it fits:** A classic sales-first CRM built around a clean, drag-and-drop Kanban deal board.\n\t- **Key Strengths:** Forces high activity discipline (next-step reminders, call logs), clean interface, and strong third-party app integrations.[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **Salesforce Starter Suite** *(Best for long-term scalability)* \n\t- **Why it fits:** If you plan to scale rapidly and want an enterprise-grade ecosystem from day one, [Salesforce Starter Suite](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/) packages core sales and service tools into a simplified interface.\n\t- **Key Strengths:** Out-of-the-box AI summaries, vast app exchange, and zero data migration pain later down the road as you expand.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n\n### Quick Comparison: Which should you pick?\n\n| CRM | Best Suited For | Starting Price Point (Approx.) |\n|---|---|---|\n| **Bigin by Zoho** | First-time CRM users & tight budgets | Very affordable / Freemium available |\n| **Freshsales** | Teams doing high-volume calls/emails | Budget-friendly tiers |\n| **HubSpot** | Inbound leads & marketing-sales alignment | Free tier available / Paid scales up |\n| **Pipedrive** | Pure sales reps living in a deal pipeline | Mid-range per user/month |\n| **Salesforce Starter** | Fast-growing companies planning big expansion | Scale-ready pricing |\n\nTo narrow this down to the single best fit, tell me:\n\n- **How many people** are on your sales/support team?\n- **How do your leads come in** (WhatsApp, phone calls, website forms, or cold outreach)?\n- What is your **approximate monthly/annual budget** per user?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Choosing the right CRM for a small business in India comes down to how your team actually sells—whether you rely heavily on  [Highlight start] WhatsApp, cold calling, email sequences, or visual deal boards [Highlight end] .",
+              "markdown": "Choosing the right CRM for a small business in India comes down to how your team actually sells—whether you rely heavily on ` [Highlight start] WhatsApp, cold calling, email sequences, or visual deal boards [Highlight end] `.[[1]](https://vscrm.in/best-crm-for-small-business-in-india)[[2]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "VSCRM",
+                  "domain": "vscrm.in",
+                  "url": "https://vscrm.in/best-crm-for-small-business-in-india",
+                  "title": "Best CRM for Small Business in India (2026) - VSCRM",
+                  "text": "VSCRM is designed around common Indian sales workflows like WhatsApp, calls, quick follow-ups and owner visibility. At minimum: le..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LinkedIn",
+                  "domain": "www.linkedin.com",
+                  "url": "https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf",
+                  "title": "Best CRM Software for Small Businesses in India: 5 Plans Com",
+                  "text": "A sales sequence can combine personalised emails with rep tasks and can stop when a prospect replies or books a meeting. That help..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top CRM Software Options for Indian Small Businesses",
+              "text": "Bigin by Zoho CRM (Best for moving off messy spreadsheets) Why it fits: Designed specifically for micro-businesses and small sales teams, Bigin offers a lightweight, super-affordable pipeline management tool without the heavy complexity of enterprise software. Bigin Key Strengths: Very low learning curve, built-in telephony integration, native WhatsApp/email tracking, and smooth upgrade paths if you eventually move to full Zoho CRM. Freshsales (Freshworks) (Best for phone-heavy and email-driven sales) Why it fits: Built by Freshworks (with deep roots in India), Freshsales excels if your reps make frequent outbound calls or need integrated email outreach. Freshsales Key Strengths: Built-in phone/caller ID features, AI-based lead scoring, contextual communication logs, and competitive local pricing. HubSpot CRM (Sales Hub) (Best for inbound marketing & automation) Why it fits: If your small business generates leads via website forms, social media, or content, HubSpot ties your marketing and sales pipeline together seamlessly. HubSpot Key Strengths: Generous free tier to start, visual deal pipelines, email tracking, meeting scheduling links, and easy-to-use task automation. Pipedrive (Best for visual deal-closing teams) Why it fits: A classic sales-first CRM built around a clean, drag-and-drop Kanban deal board. Key Strengths: Forces high activity discipline (next-step reminders, call logs), clean interface, and strong third-party app integrations. Salesforce Starter Suite (Best for long-term scalability) Why it fits: If you plan to scale rapidly and want an enterprise-grade ecosystem from day one, Salesforce Starter Suite packages core sales and service tools into a simplified interface. Key Strengths: Out-of-the-box AI summaries, vast app exchange, and zero data migration pain later down the road as you expand.",
+              "markdown": "- **Bigin by Zoho CRM** *(Best for moving off messy spreadsheets)* \n\t- **Why it fits:** Designed specifically for micro-businesses and small sales teams, Bigin offers a lightweight, super-affordable pipeline management tool without the heavy complexity of enterprise software.\n\t- **Key Strengths:** Very low learning curve, built-in telephony integration, native WhatsApp/email tracking, and smooth upgrade paths if you eventually move to full Zoho CRM.[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **Freshsales (Freshworks)** *(Best for phone-heavy and email-driven sales)* \n\t- **Why it fits:** Built by Freshworks (with deep roots in India), Freshsales excels if your reps make frequent outbound calls or need integrated email outreach.\n\t- **Key Strengths:** Built-in phone/caller ID features, AI-based lead scoring, contextual communication logs, and competitive local pricing.[[1]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **HubSpot CRM (Sales Hub)** *(Best for inbound marketing & automation)* \n\t- **Why it fits:** If your small business generates leads via website forms, social media, or content, HubSpot ties your marketing and sales pipeline together seamlessly.\n\t- **Key Strengths:** Generous free tier to start, visual deal pipelines, email tracking, meeting scheduling links, and easy-to-use task automation.[[1]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **Pipedrive** *(Best for visual deal-closing teams)* \n\t- **Why it fits:** A classic sales-first CRM built around a clean, drag-and-drop Kanban deal board.\n\t- **Key Strengths:** Forces high activity discipline (next-step reminders, call logs), clean interface, and strong third-party app integrations.[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf)\n- **Salesforce Starter Suite** *(Best for long-term scalability)* \n\t- **Why it fits:** If you plan to scale rapidly and want an enterprise-grade ecosystem from day one, [Salesforce Starter Suite](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/) packages core sales and service tools into a simplified interface.\n\t- **Key Strengths:** Out-of-the-box AI summaries, vast app exchange, and zero data migration pain later down the road as you expand.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Salesforce Starter Suite",
+                  "description": null,
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "domain": "www.salesforce.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/crm/small-business-crm-software/",
+                  "title": "Best CRM for Small Businesses | Zoho CRM",
+                  "text": "Zoho CRM is a cloud-based customer relationship management (CRM) tool that can help small businesses: * **Organize contacts, leads..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LinkedIn",
+                  "domain": "www.linkedin.com",
+                  "url": "https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf",
+                  "title": "Best CRM Software for Small Businesses in India: 5 Plans Com",
+                  "text": "A sales sequence can combine personalised emails with rep tasks and can stop when a prospect replies or books a meeting. That help..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "Salesforce Starter Suite provides smaller teams with a powerful platform, simplified into a ready-to-use solution that takes minut..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Comparison: Which should you pick?",
+              "text": null,
+              "markdown": "### Quick Comparison: Which should you pick?",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| CRM | Best Suited For | Starting Price Point (Approx.) |\n|---|---|---|\n| **Bigin by Zoho** | First-time CRM users & tight budgets | Very affordable / Freemium available |\n| **Freshsales** | Teams doing high-volume calls/emails | Budget-friendly tiers |\n| **HubSpot** | Inbound leads & marketing-sales alignment | Free tier available / Paid scales up |\n| **Pipedrive** | Pure sales reps living in a deal pipeline | Mid-range per user/month |\n| **Salesforce Starter** | Fast-growing companies planning big expansion | Scale-ready pricing |",
+              "table": {
+                "table_header": [
+                  "CRM",
+                  "Best Suited For",
+                  "Starting Price Point (Approx.)"
+                ],
+                "table_content": [
+                  [
+                    "Bigin by Zoho",
+                    "First-time CRM users & tight budgets",
+                    "Very affordable / Freemium available"
+                  ],
+                  [
+                    "Freshsales",
+                    "Teams doing high-volume calls/emails",
+                    "Budget-friendly tiers"
+                  ],
+                  [
+                    "HubSpot",
+                    "Inbound leads & marketing-sales alignment",
+                    "Free tier available / Paid scales up"
+                  ],
+                  [
+                    "Pipedrive",
+                    "Pure sales reps living in a deal pipeline",
+                    "Mid-range per user/month"
+                  ],
+                  [
+                    "Salesforce Starter",
+                    "Fast-growing companies planning big expansion",
+                    "Scale-ready pricing"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow this down to the single best fit, tell me:",
+              "markdown": "To narrow this down to the single best fit, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "How many people are on your sales/support team? How do your leads come in (WhatsApp, phone calls, website forms, or cold outreach)? What is your approximate monthly/annual budget per user?",
+              "markdown": "- **How many people** are on your sales/support team?\n- **How do your leads come in** (WhatsApp, phone calls, website forms, or cold outreach)?\n- What is your **approximate monthly/annual budget** per user?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/small-business-crm-software/",
+              "title": "Best CRM for Small Businesses | Zoho CRM",
+              "text": "Zoho CRM comes with a streamlined, easy-to-use interface that can help you start selling in no time. without coding knowledge. Twilio, Slack, and Zapier."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Salesforce",
+              "domain": "www.salesforce.com",
+              "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+              "title": "Best CRM for Small Business in India | Salesforce IN",
+              "text": "Salesforce Starter Suite provides smaller teams with a powerful platform, simplified into a ready-to-use solution that takes minutes to set up."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "VSCRM",
+              "domain": "vscrm.in",
+              "url": "https://vscrm.in/best-crm-for-small-business-in-india",
+              "title": "Best CRM for Small Business in India (2026) - VSCRM",
+              "text": "VSCRM is designed around common Indian sales workflows like WhatsApp, calls, quick follow-ups and owner visibility. At minimum: lead source, owner, status/stage, l..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "LinkedIn",
+              "domain": "www.linkedin.com",
+              "url": "https://www.linkedin.com/pulse/best-crm-software-small-businesses-india-5-options-your-first-kcyqf",
+              "title": "Best CRM Software for Small Businesses in India: 5 Plans Com",
+              "text": "A sales sequence can combine personalised emails with rep tasks and can stop when a prospect replies or books a meeting. That help..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

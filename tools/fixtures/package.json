@@ -1,0 +1,22 @@
+{
+  "name": "@cq/fixture-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Guards the committed test data: checksum manifest, CSV reader and the step 01 smoke test.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "verify": "tsx src/verify.ts",
+    "manifest": "tsx src/write-manifest.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

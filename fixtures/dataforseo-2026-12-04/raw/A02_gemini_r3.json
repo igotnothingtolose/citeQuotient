@@ -1,0 +1,193 @@
+{
+  "id": "12041753-3391-0626-0000-2b366ddac1ee",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0785 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-2b366ddac1ee"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "top digital marketing companies in noida for small businesses",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A02|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "top digital marketing companies in noida for small businesses",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "3.5 Flash-Lite",
+      "datetime": "2026-12-04 17:55:04 +00:00",
+      "markdown": "Noida is a major hub for digital marketing agencies, offering a wide range of services tailored to startups and small-to-medium businesses (SMBs) looking to scale cost-effectively.\n\nDepending on your specific goals (local lead generation, e-commerce sales, or brand awareness), several notable agencies in Noida are frequently recognized for working well with smaller budgets and localized campaigns:\n\n### 1. Prominent Agencies for Small Businesses in Noida\n\n* **Drona Infotech** (Sector 62)\n  *   * *Best for:* ROI-driven performance marketing, Google/Meta Ads, and comprehensive SEO.[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=With%20a%20strong%20focus%20on%20performance%20and,execution%2C%20and%20performance%20reporting.%20*%20Global%20Coverage.)\n  * *Why SMBs choose them:* They focus heavily on lead generation and structured campaign management tailored to tighter advertising budgets.\n* **White Bunnie**\n  *   * *Best for:* Local SEO, Google Business Profile (GBP) optimization, and social media marketing.[whitebunnie.com](https://whitebunnie.com/digital-marketing-agency-in-noida/)\n  * *Why SMBs choose them:* Highly recommended for local businesses (like retail, clinics, and local service providers) trying to capture \"near me\" searches.\n* **EZ Rankings**\n  *   * *Best for:* Affordable SEO packages, AI-enabled digital marketing, and global or domestic reach.[agencies.semrush.com](https://agencies.semrush.com/list/noida/small-business/#:~:text=EZ%20Rankings.%20Ai-Enabled%20Digital%20Marketing%20Partner.%20223,experience%2C%20serving%2016%2C000%2B%20clients%20across%2028%2B%20countries.)\n  * *Why SMBs choose them:* With over 15 years in the industry, they offer scalable packages that fit smaller, growing company timelines.\n* **DigitalOye**\n  *   * *Best for:* E-commerce advertising, PPC, and organic search growth.[agencies.semrush.com](https://agencies.semrush.com/list/noida/small-business/#:~:text=DigitalOye.%20Your%20AI-Powered%20SEO%20Partner%20for%20Digital,India.%20*%20AI%20Search%20Optimization%2C%20Advertising%20%2B7.)\n  * *Why SMBs choose them:* Long-standing presence in the Delhi-NCR market with dedicated teams for small business marketing execution.\n* **Youthtech Solutions**\n  *   * *Best for:* Integrated web design and digital marketing combo packages.\n  * *Why SMBs choose them:* Ideal if you are a very small business starting from scratch and need a website built alongside your initial marketing setup.\n\n---\n\n### What to Look for When Choosing an Agency as a Small Business\n\n1.  **Transparent Pricing & Scope:** Small businesses cannot afford vague retainers. Look for agencies that offer clear, modular pricing (e.g., specific tiers for local SEO or basic social media handling). Many Noida-bound boutique agencies offer entry-level services starting under smaller monthly thresholds.\n2.  **Focus on Performance, Not Vanity Metrics:** Ensure the agency talks about metrics that matter to your bottom line—such as **Cost Per Acquisition (CPA), qualified leads, and phone inquiries**—rather than just \"impressions\" or \"likes.\"\n3.  **Local SEO Expertise:** If your small business relies on local customers in NCR or a specific target city, prioritize agencies that explicitly highlight **Google Business Profile optimization** and map-pack rankings.\n\n*Tip: Before locking into a long-term contract, ask for case studies or references from other small businesses they have worked with in your specific industry.*",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency - Drona Infotech",
+          "snippet": "With a strong focus on performance and brand growth, the company offers a \ncomplete suite of services including SEO, social media marketing, Google \nAds, website ...",
+          "domain": "www.dronainfotech.com",
+          "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=With%20a%20strong%20focus%20on%20performance%20and,execution%2C%20and%20performance%20reporting.%20*%20Global%20Coverage.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+          "source_name": "Drona Infotech",
+          "publication_date": null,
+          "markdown": "*Best for:* ROI-driven performance marketing, Google/Meta Ads, and comprehensive SEO."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Digital Marketing Agency In Noida - White Bunnie",
+          "snippet": "White Bunnie is a premier digital marketing agency in Noida, India, \ndelivering result-driven SEO, PPC, Google Business Profile (GBP) & local \noptimization and so...",
+          "domain": "whitebunnie.com",
+          "url": "https://whitebunnie.com/digital-marketing-agency-in-noida/",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRAKcAHcZJNk7ta_CFCVEYdG6wWX79iEl3oX9vCW7o9ngKaB7N0eVst7XHsXtogaWChYdruj6bNAjo9anQaxgBT7GOVhXgoTp0oyA",
+          "source_name": "White Bunnie Digital Marketing Agency",
+          "publication_date": null,
+          "markdown": "*Best for:* Local SEO, Google Business Profile (GBP) optimization, and social media marketing."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Digital Marketing Agencies for Small Business in Noida 2026 | Semrush",
+          "snippet": " EZ Rankings. Ai-Enabled Digital Marketing Partner. 223 reviews. 4.7. Z \nRankings is an AI-powered digital marketing agency with 16+ years of \nexperience, serving...",
+          "domain": "agencies.semrush.com",
+          "url": "https://agencies.semrush.com/list/noida/small-business/#:~:text=EZ%20Rankings.%20Ai-Enabled%20Digital%20Marketing%20Partner.%20223,experience%2C%20serving%2016%2C000%2B%20clients%20across%2028%2B%20countries.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTzWMVl714a_Vk_8pu1k_V-X6jGXBpMESDe8DyIo_56U91V1IQFRN3-VwfWqMXmO6bbmN0mU1-HOT8MV_-2gfehnlXfacYzG2gFmGrUBb5Y",
+          "source_name": "Semrush Agency Partners",
+          "publication_date": null,
+          "markdown": "*Best for:* Affordable SEO packages, AI-enabled digital marketing, and global or domestic reach."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Digital Marketing Agencies for Small Business in Noida 2026 | Semrush",
+          "snippet": " DigitalOye. Your AI-Powered SEO Partner for Digital Growth. 41 reviews. \n4.7. DigitalOye is a digital marketing agency with 21+ years of experience \nand 1,000+ h...",
+          "domain": "agencies.semrush.com",
+          "url": "https://agencies.semrush.com/list/noida/small-business/#:~:text=DigitalOye.%20Your%20AI-Powered%20SEO%20Partner%20for%20Digital,India.%20*%20AI%20Search%20Optimization%2C%20Advertising%20%2B7.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTzWMVl714a_Vk_8pu1k_V-X6jGXBpMESDe8DyIo_56U91V1IQFRN3-VwfWqMXmO6bbmN0mU1-HOT8MV_-2gfehnlXfacYzG2gFmGrUBb5Y",
+          "source_name": "Semrush Agency Partners",
+          "publication_date": null,
+          "markdown": "*Best for:* E-commerce advertising, PPC, and organic search growth."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Noida is a major hub for digital marketing agencies, offering a wide range of services tailored to startups and small-to-medium businesses (SMBs) looking to scale cost-effectively.",
+          "original_text": "Noida is a major hub for digital marketing agencies, offering a wide range of services tailored to startups and small-to-medium businesses (SMBs) looking to scale cost-effectively.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Depending on your specific goals (local lead generation, e-commerce sales, or brand awareness), several notable agencies in Noida are frequently recognized for working well with smaller budgets and localized campaigns:",
+          "original_text": "Depending on your specific goals (local lead generation, e-commerce sales, or brand awareness), several notable agencies in Noida are frequently recognized for working well with smaller budgets and localized campaigns:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### 1. Prominent Agencies for Small Businesses in Noida",
+          "original_text": "1. Prominent Agencies for Small Businesses in Noida",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "* **Drona Infotech** (Sector 62)\n  *   * *Best for:* ROI-driven performance marketing, Google/Meta Ads, and comprehensive SEO.[www.dronainfotech.com](https://www.dronainfotech.com/digital-marketing/#:~:text=With%20a%20strong%20focus%20on%20performance%20and,execution%2C%20and%20performance%20reporting.%20*%20Global%20Coverage.)\n  * *Why SMBs choose them:* They focus heavily on lead generation and structured campaign management tailored to tighter advertising budgets.\n* **White Bunnie**\n  *   * *Best for:* Local SEO, Google Business Profile (GBP) optimization, and social media marketing.[whitebunnie.com](https://whitebunnie.com/digital-marketing-agency-in-noida/)\n  * *Why SMBs choose them:* Highly recommended for local businesses (like retail, clinics, and local service providers) trying to capture \"near me\" searches.\n* **EZ Rankings**\n  *   * *Best for:* Affordable SEO packages, AI-enabled digital marketing, and global or domestic reach.[agencies.semrush.com](https://agencies.semrush.com/list/noida/small-business/#:~:text=EZ%20Rankings.%20Ai-Enabled%20Digital%20Marketing%20Partner.%20223,experience%2C%20serving%2016%2C000%2B%20clients%20across%2028%2B%20countries.)\n  * *Why SMBs choose them:* With over 15 years in the industry, they offer scalable packages that fit smaller, growing company timelines.\n* **DigitalOye**\n  *   * *Best for:* E-commerce advertising, PPC, and organic search growth.[agencies.semrush.com](https://agencies.semrush.com/list/noida/small-business/#:~:text=DigitalOye.%20Your%20AI-Powered%20SEO%20Partner%20for%20Digital,India.%20*%20AI%20Search%20Optimization%2C%20Advertising%20%2B7.)\n  * *Why SMBs choose them:* Long-standing presence in the Delhi-NCR market with dedicated teams for small business marketing execution.\n* **Youthtech Solutions**\n  *   * *Best for:* Integrated web design and digital marketing combo packages.\n  * *Why SMBs choose them:* Ideal if you are a very small business starting from scratch and need a website built alongside your initial marketing setup.",
+          "original_text": "Drona Infotech (Sector 62)\nBest for: ROI-driven performance marketing, Google/Meta Ads, and comprehensive SEO.\nWhy SMBs choose them: They focus heavily on lead generation and structured campaign management tailored to tighter advertising budgets.\nWhite Bunnie\nBest for: Local SEO, Google Business Profile (GBP) optimization, and social media marketing.\nWhy SMBs choose them: Highly recommended for local businesses (like retail, clinics, and local service providers) trying to capture \"near me\" searches.\nEZ Rankings\nBest for: Affordable SEO packages, AI-enabled digital marketing, and global or domestic reach.\nWhy SMBs choose them: With over 15 years in the industry, they offer scalable packages that fit smaller, growing company timelines.\nDigitalOye\nBest for: E-commerce advertising, PPC, and organic search growth.\nWhy SMBs choose them: Long-standing presence in the Delhi-NCR market with dedicated teams for small business marketing execution.\nYouthtech Solutions\nBest for: Integrated web design and digital marketing combo packages.\nWhy SMBs choose them: Ideal if you are a very small business starting from scratch and need a website built alongside your initial marketing setup.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Digital Marketing Company in Noida | ROI-Driven Agency - Drona Infotech",
+              "snippet": "With a strong focus on performance and brand growth, the company offers a \ncomplete suite of services including SEO, social media marketing, Google \nAds, website ...",
+              "domain": "www.dronainfotech.com",
+              "url": "https://www.dronainfotech.com/digital-marketing/#:~:text=With%20a%20strong%20focus%20on%20performance%20and,execution%2C%20and%20performance%20reporting.%20*%20Global%20Coverage.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTH6LHWKimKQOjmo0woqQwkWsEjKf0iTAgn8M4vPprBKjhDZLmypy5s5RsxEVdZ1dHlZsB3S2Fmz-NqZrRx8lsFo05NiDVcspAevveYPwIsfw",
+              "source_name": "Drona Infotech",
+              "publication_date": null,
+              "markdown": "*Best for:* ROI-driven performance marketing, Google/Meta Ads, and comprehensive SEO."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Digital Marketing Agency In Noida - White Bunnie",
+              "snippet": "White Bunnie is a premier digital marketing agency in Noida, India, \ndelivering result-driven SEO, PPC, Google Business Profile (GBP) & local \noptimization and so...",
+              "domain": "whitebunnie.com",
+              "url": "https://whitebunnie.com/digital-marketing-agency-in-noida/",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRAKcAHcZJNk7ta_CFCVEYdG6wWX79iEl3oX9vCW7o9ngKaB7N0eVst7XHsXtogaWChYdruj6bNAjo9anQaxgBT7GOVhXgoTp0oyA",
+              "source_name": "White Bunnie Digital Marketing Agency",
+              "publication_date": null,
+              "markdown": "*Best for:* Local SEO, Google Business Profile (GBP) optimization, and social media marketing."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Digital Marketing Agencies for Small Business in Noida 2026 | Semrush",
+              "snippet": " EZ Rankings. Ai-Enabled Digital Marketing Partner. 223 reviews. 4.7. Z \nRankings is an AI-powered digital marketing agency with 16+ years of \nexperience, serving...",
+              "domain": "agencies.semrush.com",
+              "url": "https://agencies.semrush.com/list/noida/small-business/#:~:text=EZ%20Rankings.%20Ai-Enabled%20Digital%20Marketing%20Partner.%20223,experience%2C%20serving%2016%2C000%2B%20clients%20across%2028%2B%20countries.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTzWMVl714a_Vk_8pu1k_V-X6jGXBpMESDe8DyIo_56U91V1IQFRN3-VwfWqMXmO6bbmN0mU1-HOT8MV_-2gfehnlXfacYzG2gFmGrUBb5Y",
+              "source_name": "Semrush Agency Partners",
+              "publication_date": null,
+              "markdown": "*Best for:* Affordable SEO packages, AI-enabled digital marketing, and global or domestic reach."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Digital Marketing Agencies for Small Business in Noida 2026 | Semrush",
+              "snippet": " DigitalOye. Your AI-Powered SEO Partner for Digital Growth. 41 reviews. \n4.7. DigitalOye is a digital marketing agency with 21+ years of experience \nand 1,000+ h...",
+              "domain": "agencies.semrush.com",
+              "url": "https://agencies.semrush.com/list/noida/small-business/#:~:text=DigitalOye.%20Your%20AI-Powered%20SEO%20Partner%20for%20Digital,India.%20*%20AI%20Search%20Optimization%2C%20Advertising%20%2B7.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTzWMVl714a_Vk_8pu1k_V-X6jGXBpMESDe8DyIo_56U91V1IQFRN3-VwfWqMXmO6bbmN0mU1-HOT8MV_-2gfehnlXfacYzG2gFmGrUBb5Y",
+              "source_name": "Semrush Agency Partners",
+              "publication_date": null,
+              "markdown": "*Best for:* E-commerce advertising, PPC, and organic search growth."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "### What to Look for When Choosing an Agency as a Small Business",
+          "original_text": "What to Look for When Choosing an Agency as a Small Business",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "1.  **Transparent Pricing & Scope:** Small businesses cannot afford vague retainers. Look for agencies that offer clear, modular pricing (e.g., specific tiers for local SEO or basic social media handling). Many Noida-bound boutique agencies offer entry-level services starting under smaller monthly thresholds.\n2.  **Focus on Performance, Not Vanity Metrics:** Ensure the agency talks about metrics that matter to your bottom line—such as **Cost Per Acquisition (CPA), qualified leads, and phone inquiries**—rather than just \"impressions\" or \"likes.\"\n3.  **Local SEO Expertise:** If your small business relies on local customers in NCR or a specific target city, prioritize agencies that explicitly highlight **Google Business Profile optimization** and map-pack rankings.",
+          "original_text": "Transparent Pricing & Scope: Small businesses cannot afford vague retainers. Look for agencies that offer clear, modular pricing (e.g., specific tiers for local SEO or basic social media handling). Many Noida-bound boutique agencies offer entry-level services starting under smaller monthly thresholds.\nFocus on Performance, Not Vanity Metrics: Ensure the agency talks about metrics that matter to your bottom line—such as Cost Per Acquisition (CPA), qualified leads, and phone inquiries—rather than just \"impressions\" or \"likes.\"\nLocal SEO Expertise: If your small business relies on local customers in NCR or a specific target city, prioritize agencies that explicitly highlight Google Business Profile optimization and map-pack rankings.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "*Tip: Before locking into a long-term contract, ask for case studies or references from other small businesses they have worked with in your specific industry.*",
+          "original_text": "Tip: Before locking into a long-term contract, ask for case studies or references from other small businesses they have worked with in your specific industry.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

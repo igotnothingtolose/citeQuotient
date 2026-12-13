@@ -1,0 +1,5 @@
+﻿surface,tasks,collected,failed,answer_present_pct,answers_with_sources_pct,avg_brands_per_answer,avg_brand_consistency,models_seen,cost_usd
+chatgpt,90,90,0,100%,91%,4.3,0.65,gpt-6,0.1080
+gemini,90,90,0,100%,76%,4.1,0.57,3.5 Flash-Lite; 4 Hydrogen,0.1080
+ai_overview,90,90,0,100%,98%,3.4,0.54,,0.1080
+ai_mode,90,90,0,100%,99%,3.3,0.49,,0.1080
