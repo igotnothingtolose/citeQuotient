@@ -1,0 +1,711 @@
+{
+  "id": "12041753-3391-0066-0000-141728952766",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0246 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-141728952766"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "affordable crm with whatsapp integration india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B04|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable crm with whatsapp integration india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=affordable%20crm%20with%20whatsapp%20integration%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:16 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic"
+      ],
+      "se_results_count": 91,
+      "pages_count": 1,
+      "items_count": 10,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Affordable WhatsApp CRMs in India generally start from around  [Highlight start] **₹500 to ₹2,999/month** [Highlight end] , with official WhatsApp Business API message fees billed separately by Meta and your provider.[[1]](https://nexmediatech.com/blog/top-crm-software-india-small-business)[[2]](https://nlcaller.com/best-whatsapp-crm-india/)[[3]](https://saascrmreview.com/best-whatsapp-crm/)\n\n### Top Options for Indian Businesses\n\n- **Crimbox** : Built for Indian small businesses with plans starting at ₹999/month + GST, combining a CRM pipeline, official WhatsApp API, shared inbox, GST invoicing, and automation.[[1]](https://crimbox.com/blog/best-crm-for-small-business-in-india)\n- **Nexmedia Tech** : Starts around ₹2,999/month with flat INR pricing, unlimited contacts, and WhatsApp automation rather than per-user seat fees.[[1]](https://nexmediatech.com/blog/top-crm-software-india-small-business)\n- **NLCaller** : Offers a free basic dialer with after-call WhatsApp and low-cost full seats (listed at ₹1,944/year per user + GST in October 2026) for call-heavy teams.[[1]](https://nlcaller.com/best-whatsapp-crm-india/)\n- **Zoho CRM** : Supports WhatsApp integration across paid editions with workflow-triggered templates on a budget-friendly per-seat model, according to SaaS CRM Review.[[1]](https://saascrmreview.com/best-whatsapp-crm/)\n- **Gallabox** : Focuses on WhatsApp-first sales with a shared team inbox, broadcast campaigns, and chat widget integrations, as outlined on [Gallabox](https://gallabox.com/blog/whatsapp-crm-providers).[[1]](https://gallabox.com/blog/whatsapp-crm-providers)\n- **TeleCRM** : Highlighted as a native WhatsApp CRM option in India for tracking chats alongside calls and lead pipelines, per Appzur's [CRM guide](https://appzur.com/blog/best-crm-small-business-india-2026.html).[[1]](https://appzur.com/blog/best-crm-small-business-india-2026.html)\n\n### What to Watch Out For in Pricing\n\n- **Meta API charges** : Subscription fees usually cover the CRM/inbox software, while marketing and utility messages incur separate per-message charges.\n- **Seat vs. flat pricing** : Per-user plans get pricey as your team grows, whereas flat-rate or higher-tier plans fit higher-volume teams.\n- **Opt-in compliance** : Make sure you collect explicit customer opt-ins and follow Meta and TRAI rules before sending outbound campaigns.[[1]](https://myoperator.com/blog/whatsapp-business-api-pricing-india-2026)[[2]](https://nlcaller.com/best-whatsapp-crm-india/)[[3]](https://saascrmreview.com/best-whatsapp-crm/)[[4]](https://nexmediatech.com/blog/top-crm-software-india-small-business)[[5]](https://ozonetel.com/whatsapp-for-marketing/)\n\nShare your **monthly budget**, **team size** , and whether you need **broadcast marketing** or **lead/call tracking** so I can narrow down the best fit.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Affordable WhatsApp CRMs in India generally start from around  [Highlight start] ₹500 to ₹2,999/month [Highlight end] , with official WhatsApp Business API message fees billed separately by Meta and your provider.",
+              "markdown": "Affordable WhatsApp CRMs in India generally start from around  [Highlight start] **₹500 to ₹2,999/month** [Highlight end] , with official WhatsApp Business API message fees billed separately by Meta and your provider.[[1]](https://nexmediatech.com/blog/top-crm-software-india-small-business)[[2]](https://nlcaller.com/best-whatsapp-crm-india/)[[3]](https://saascrmreview.com/best-whatsapp-crm/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nexmediatech.com",
+                  "domain": "nexmediatech.com",
+                  "url": "https://nexmediatech.com/blog/top-crm-software-india-small-business",
+                  "title": "Top CRM Software in India for Small Businesses (2026 Edition)",
+                  "text": "Which CRM is best in India? For small businesses, Nexmedia Tech offers the best value with unlimited contacts, WhatsApp automation..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nlcaller.com",
+                  "domain": "nlcaller.com",
+                  "url": "https://nlcaller.com/best-whatsapp-crm-india/",
+                  "title": "Best WhatsApp CRM India: How to Choose",
+                  "text": "# What is the best WhatsApp CRM in India? On 3 October 2026, NLCaller's Basic Dialer with after-call WhatsApp was free, and a full..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "saascrmreview.com",
+                  "domain": "saascrmreview.com",
+                  "url": "https://saascrmreview.com/best-whatsapp-crm/",
+                  "title": "Best WhatsApp CRM 2026: 11 Picks, Plan Gates and Real Costs",
+                  "text": "The trade-off: the seat fee is fixed, while Meta's message fee grows with the templates you send outside a free window. * Kommo Be..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Options for Indian Businesses",
+              "text": "Crimbox : Built for Indian small businesses with plans starting at ₹999/month + GST, combining a CRM pipeline, official WhatsApp API, shared inbox, GST invoicing, and automation. Nexmedia Tech : Starts around ₹2,999/month with flat INR pricing, unlimited contacts, and WhatsApp automation rather than per-user seat fees. NLCaller : Offers a free basic dialer with after-call WhatsApp and low-cost full seats (listed at ₹1,944/year per user + GST in October 2026) for call-heavy teams. Zoho CRM : Supports WhatsApp integration across paid editions with workflow-triggered templates on a budget-friendly per-seat model, according to SaaS CRM Review. Gallabox : Focuses on WhatsApp-first sales with a shared team inbox, broadcast campaigns, and chat widget integrations, as outlined on Gallabox. TeleCRM : Highlighted as a native WhatsApp CRM option in India for tracking chats alongside calls and lead pipelines, per Appzur's CRM guide.",
+              "markdown": "- **Crimbox** : Built for Indian small businesses with plans starting at ₹999/month + GST, combining a CRM pipeline, official WhatsApp API, shared inbox, GST invoicing, and automation.[[1]](https://crimbox.com/blog/best-crm-for-small-business-in-india)\n- **Nexmedia Tech** : Starts around ₹2,999/month with flat INR pricing, unlimited contacts, and WhatsApp automation rather than per-user seat fees.[[1]](https://nexmediatech.com/blog/top-crm-software-india-small-business)\n- **NLCaller** : Offers a free basic dialer with after-call WhatsApp and low-cost full seats (listed at ₹1,944/year per user + GST in October 2026) for call-heavy teams.[[1]](https://nlcaller.com/best-whatsapp-crm-india/)\n- **Zoho CRM** : Supports WhatsApp integration across paid editions with workflow-triggered templates on a budget-friendly per-seat model, according to SaaS CRM Review.[[1]](https://saascrmreview.com/best-whatsapp-crm/)\n- **Gallabox** : Focuses on WhatsApp-first sales with a shared team inbox, broadcast campaigns, and chat widget integrations, as outlined on [Gallabox](https://gallabox.com/blog/whatsapp-crm-providers).[[1]](https://gallabox.com/blog/whatsapp-crm-providers)\n- **TeleCRM** : Highlighted as a native WhatsApp CRM option in India for tracking chats alongside calls and lead pipelines, per Appzur's [CRM guide](https://appzur.com/blog/best-crm-small-business-india-2026.html).[[1]](https://appzur.com/blog/best-crm-small-business-india-2026.html)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Gallabox",
+                  "description": null,
+                  "url": "https://gallabox.com/blog/whatsapp-crm-providers",
+                  "domain": "gallabox.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "CRM guide",
+                  "description": null,
+                  "url": "https://appzur.com/blog/best-crm-small-business-india-2026.html",
+                  "domain": "appzur.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "crimbox.com",
+                  "domain": "crimbox.com",
+                  "url": "https://crimbox.com/blog/best-crm-for-small-business-in-india",
+                  "title": "Best CRM for Small Business in India (2026 Buyer's Guide)",
+                  "text": "Crimbox was built in India for exactly this kind of business. It combines a CRM and pipeline, the official WhatsApp API, an omnich..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nexmediatech.com",
+                  "domain": "nexmediatech.com",
+                  "url": "https://nexmediatech.com/blog/top-crm-software-india-small-business",
+                  "title": "Top CRM Software in India for Small Businesses (2026 Edition)",
+                  "text": "Which CRM is best in India? For small businesses, Nexmedia Tech offers the best value with unlimited contacts, WhatsApp automation, and flat INR pricing without pe..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nlcaller.com",
+                  "domain": "nlcaller.com",
+                  "url": "https://nlcaller.com/best-whatsapp-crm-india/",
+                  "title": "Best WhatsApp CRM India: How to Choose",
+                  "text": "# What is the best WhatsApp CRM in India? On 3 October 2026, NLCaller's Basic Dialer with after-call WhatsApp was free, and a full seat was ₹1,944 a year per user ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "saascrmreview.com",
+                  "domain": "saascrmreview.com",
+                  "url": "https://saascrmreview.com/best-whatsapp-crm/",
+                  "title": "Best WhatsApp CRM 2026: 11 Picks, Plan Gates and Real Costs",
+                  "text": "The trade-off: the seat fee is fixed, while Meta's message fee grows with the templates you send outside a free window. * Kommo Best for: WhatsApp-led sales teams ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Gallabox",
+                  "domain": "gallabox.com",
+                  "url": "https://gallabox.com/blog/whatsapp-crm-providers",
+                  "title": "Top WhatsApp CRM Providers in India: Features & Guide",
+                  "text": "# Your WhatsApp CRM journey starts here; make it count A powerful tool simplifies workflows, sharpens targeting, and speeds up sal..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "appzur.com",
+                  "domain": "appzur.com",
+                  "url": "https://appzur.com/blog/best-crm-small-business-india-2026.html",
+                  "title": "Best CRM Software for Small Business in India 2026",
+                  "text": "# 3. The WhatsApp CRM Factor: Which Tools Offer Native WhatsApp Integration More than 80% of customer conversations in Indian smal..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "What to Watch Out For in Pricing",
+              "text": "Meta API charges : Subscription fees usually cover the CRM/inbox software, while marketing and utility messages incur separate per-message charges. Seat vs. flat pricing : Per-user plans get pricey as your team grows, whereas flat-rate or higher-tier plans fit higher-volume teams. Opt-in compliance : Make sure you collect explicit customer opt-ins and follow Meta and TRAI rules before sending outbound campaigns.",
+              "markdown": "- **Meta API charges** : Subscription fees usually cover the CRM/inbox software, while marketing and utility messages incur separate per-message charges.\n- **Seat vs. flat pricing** : Per-user plans get pricey as your team grows, whereas flat-rate or higher-tier plans fit higher-volume teams.\n- **Opt-in compliance** : Make sure you collect explicit customer opt-ins and follow Meta and TRAI rules before sending outbound campaigns.[[1]](https://myoperator.com/blog/whatsapp-business-api-pricing-india-2026)[[2]](https://nlcaller.com/best-whatsapp-crm-india/)[[3]](https://saascrmreview.com/best-whatsapp-crm/)[[4]](https://nexmediatech.com/blog/top-crm-software-india-small-business)[[5]](https://ozonetel.com/whatsapp-for-marketing/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "MyOperator",
+                  "domain": "myoperator.com",
+                  "url": "https://myoperator.com/blog/whatsapp-business-api-pricing-india-2026",
+                  "title": "WhatsApp Business API Pricing in India: What You're Actually Paying ...",
+                  "text": "Table_title: Growing Business (Scaling Stage) — 25,000 WhatsApp messages/month Table_content: | Component | Volume | Cost | | --- ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nlcaller.com",
+                  "domain": "nlcaller.com",
+                  "url": "https://nlcaller.com/best-whatsapp-crm-india/",
+                  "title": "Best WhatsApp CRM India: How to Choose",
+                  "text": "# What is the best WhatsApp CRM in India? On 3 October 2026, NLCaller's Basic Dialer with after-call WhatsApp was free, and a full seat was ₹1,944 a year per user ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "saascrmreview.com",
+                  "domain": "saascrmreview.com",
+                  "url": "https://saascrmreview.com/best-whatsapp-crm/",
+                  "title": "Best WhatsApp CRM 2026: 11 Picks, Plan Gates and Real Costs",
+                  "text": "The trade-off: the seat fee is fixed, while Meta's message fee grows with the templates you send outside a free window. * Kommo Best for: WhatsApp-led sales teams ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "nexmediatech.com",
+                  "domain": "nexmediatech.com",
+                  "url": "https://nexmediatech.com/blog/top-crm-software-india-small-business",
+                  "title": "Top CRM Software in India for Small Businesses (2026 Edition)",
+                  "text": "Which CRM is best in India? For small businesses, Nexmedia Tech offers the best value with unlimited contacts, WhatsApp automation, and flat INR pricing without pe..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "ozonetel.com",
+                  "domain": "ozonetel.com",
+                  "url": "https://ozonetel.com/whatsapp-for-marketing/",
+                  "title": "WhatsApp Marketing for Indian Businesses: Complete Guide (2026)",
+                  "text": "Yes — when done correctly. WhatsApp marketing is legal in India provided you have explicit opt-in consent from every recipient bef..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Share your monthly budget, team size, and whether you need broadcast marketing or lead/call tracking so I can narrow down the best fit.",
+              "markdown": "Share your **monthly budget**, **team size** , and whether you need **broadcast marketing** or **lead/call tracking** so I can narrow down the best fit.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "nlcaller.com",
+              "domain": "nlcaller.com",
+              "url": "https://nlcaller.com/best-whatsapp-crm-india/",
+              "title": "Best WhatsApp CRM India: How to Choose",
+              "text": "# What is the best WhatsApp CRM in India? On 3 October 2026, NLCaller's Basic Dialer with after-call WhatsApp was free, and a full seat was ₹1,944 a year per user ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "nexmediatech.com",
+              "domain": "nexmediatech.com",
+              "url": "https://nexmediatech.com/blog/top-crm-software-india-small-business",
+              "title": "Top CRM Software in India for Small Businesses (2026 Edition)",
+              "text": "Which CRM is best in India? For small businesses, Nexmedia Tech offers the best value with unlimited contacts, WhatsApp automation, and flat INR pricing without pe..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "saascrmreview.com",
+              "domain": "saascrmreview.com",
+              "url": "https://saascrmreview.com/best-whatsapp-crm/",
+              "title": "Best WhatsApp CRM 2026: 11 Picks, Plan Gates and Real Costs",
+              "text": "The trade-off: the seat fee is fixed, while Meta's message fee grows with the templates you send outside a free window. * Kommo Best for: WhatsApp-led sales teams ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "crimbox.com",
+              "domain": "crimbox.com",
+              "url": "https://crimbox.com/blog/best-crm-for-small-business-in-india",
+              "title": "Best CRM for Small Business in India (2026 Buyer's Guide)",
+              "text": "Crimbox was built in India for exactly this kind of business. It combines a CRM and pipeline, the official WhatsApp API, an omnich..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Gallabox",
+              "domain": "gallabox.com",
+              "url": "https://gallabox.com/blog/whatsapp-crm-providers",
+              "title": "Top WhatsApp CRM Providers in India: Features & Guide",
+              "text": "# Your WhatsApp CRM journey starts here; make it count A powerful tool simplifies workflows, sharpens targeting, and speeds up sal..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "appzur.com",
+              "domain": "appzur.com",
+              "url": "https://appzur.com/blog/best-crm-small-business-india-2026.html",
+              "title": "Best CRM Software for Small Business in India 2026",
+              "text": "# 3. The WhatsApp CRM Factor: Which Tools Offer Native WhatsApp Integration More than 80% of customer conversations in Indian smal..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "MyOperator",
+              "domain": "myoperator.com",
+              "url": "https://myoperator.com/blog/whatsapp-business-api-pricing-india-2026",
+              "title": "WhatsApp Business API Pricing in India: What You're Actually Paying ...",
+              "text": "Table_title: Growing Business (Scaling Stage) — 25,000 WhatsApp messages/month Table_content: | Component | Volume | Cost | | --- ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "ozonetel.com",
+              "domain": "ozonetel.com",
+              "url": "https://ozonetel.com/whatsapp-for-marketing/",
+              "title": "WhatsApp Marketing for Indian Businesses: Complete Guide (2026)",
+              "text": "Yes — when done correctly. WhatsApp marketing is legal in India provided you have explicit opt-in consent from every recipient bef..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "nexmediatech.com",
+          "title": "Top CRM Software in India for Small Businesses (2026 Edition)",
+          "url": "https://nexmediatech.com/blog/top-crm-software-india-small-business",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://nexmediatech.com › Blog",
+          "website_name": "nexmediatech.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Basic CRM starts from ₹500/month, but all-in-one platforms like Nexmedia Tech start at ₹2,999/month with unlimited features. Affordable entry-level pricing  ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Basic CRM starts from ₹500/month"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "www.comparebiztech.com",
+          "title": "9 Best WhatsApp CRM Software for Indian Businesses in 2026",
+          "url": "https://www.comparebiztech.com/best-whatsapp-crm-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.comparebiztech.com › Blog › Tools",
+          "website_name": "comparebiztech.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "24 Sept 2026 — Compare the best WhatsApp CRM platforms for Indian businesses. Best For CRM Depth AiSensy ₹1,500. Lite CRM Zoko ₹3,499-9,699/month. CRM ₹800/ ...",
+          "pre_snippet": "09/24/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best For CRM Depth AiSensy ₹1,500"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-09-24 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "agent24.in",
+          "title": "Best WhatsApp CRM for small businesses in India (2026)",
+          "url": "https://agent24.in/blog/best-whatsapp-crm-for-small-businesses-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://agent24.in › Blog",
+          "website_name": "agent24.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "4 Nov 2026 — The tools compared · Agent24 · DoubleTick · WATI · Interakt · AiSensy · Gallabox · Respond.io. Read more",
+          "pre_snippet": "11/04/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Agent24"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://agent24.in/blog/best-whatsapp-crm-for-small-businesses-india#:~:text=The%20tools%20compared&text=Agent24&text=DoubleTick&text=WATI&text=Interakt&text=AiSensy&text=Gallabox&text=Respond.io",
+              "domain": "agent24.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-04 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "nlcaller.com",
+          "title": "Best WhatsApp CRM India: How to Choose - NLCaller",
+          "url": "https://nlcaller.com/best-whatsapp-crm-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://nlcaller.com › Compare",
+          "website_name": "nlcaller.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "3 Oct 2026 — NLCaller fits Indian teams that sell on calls and WhatsApp together; chat-only teams may prefer an API inbox tool, as this shortlist explains. Read more",
+          "pre_snippet": "10/03/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "NLCaller fits Indian teams that sell on calls and WhatsApp together"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://nlcaller.com/best-whatsapp-crm-india/#:~:text=NLCaller%20fits%20Indian%20teams%20that,tool%2C%20as%20this%20shortlist%20explains.",
+              "domain": "nlcaller.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-10-03 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "wabo.in",
+          "title": "WhatsApp CRM Software in India for Small Business - Wabo",
+          "url": "https://wabo.in/solutions/whatsapp-crm-software-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://wabo.in › Solutions",
+          "website_name": "wabo.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Organize WhatsApp contacts, conversation history, lead details and follow-up with Wabo CRM tools for customer-facing teams in India.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Wabo CRM tools"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "blog.campaignhq.co",
+          "title": "WhatsApp CRM in India: 6 Best Options and How to Integrate",
+          "url": "https://blog.campaignhq.co/whatsapp-crm-integration-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://blog.campaignhq.co › whatsapp-crm-integration...",
+          "website_name": "CampaignHQ",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "15 Sept 2026 — Zoho CRM, HubSpot and LeadSquared each offer a way to chat on WhatsApp from the CRM record. That suits reps who message customers one to one. Read more",
+          "pre_snippet": "09/15/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho CRM, HubSpot and LeadSquared"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://blog.campaignhq.co/whatsapp-crm-integration-india/#:~:text=Zoho%20CRM%2C%20HubSpot%20and%20LeadSquared,message%20customers%20one%20to%20one.",
+              "domain": "blog.campaignhq.co"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-09-15 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "gallabox.com",
+          "title": "Top WhatsApp CRM Providers in India: Features & Guide",
+          "url": "https://gallabox.com/blog/whatsapp-crm-providers",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://gallabox.com › blog › whatsapp-crm-providers",
+          "website_name": "Gallabox",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "20 Jun 2025 — Seamless CRM integration with HubSpot, Zoho, Google Sheets and more Pricing: Starts at $45 per month for 3000 contacts ・ affordable, scalable ...",
+          "pre_snippet": "06/20/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Starts at $45 per month for 3000 contacts"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-06-20 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "appzur.com",
+          "title": "Best CRM Software for Small Business in India 2026 - Appzur",
+          "url": "https://appzur.com/blog/best-crm-small-business-india-2026.html",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://appzur.com › blog › best-crm-small-business-ind...",
+          "website_name": "appzur.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Top 10 CRM software for Indian small businesses 2026. Compare Zoho, HubSpot, TeleCRM with WhatsApp integration. Custom CRM from ₹25000 by Appzur.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Custom CRM from ₹25000"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "crimbox.com",
+          "title": "Best CRM for Small Business in India (2026 Buyer's Guide)",
+          "url": "https://crimbox.com/blog/best-crm-for-small-business-in-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://crimbox.com › Blog",
+          "website_name": "crimbox.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "7 days ago — Crimbox was built in India for exactly this kind of business. It combines a CRM and pipeline, the official WhatsApp API, an omnichannel inbox, ... Read more",
+          "pre_snippet": "7 days ago",
+          "extended_snippet": "4.9(7,678)  · ₹999.00 · ‎Business/Productivity",
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 7678,
+            "rating_max": 5
+          },
+          "price": {
+            "current": 4.9,
+            "regular": 999,
+            "max_value": null,
+            "currency": "INR",
+            "is_price_range": false,
+            "displayed_price": "4.9 (7,678) · ₹999.00 · ‎Business/Productivity"
+          },
+          "highlighted": [
+            "Crimbox"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://crimbox.com/blog/best-crm-for-small-business-in-india#:~:text=Crimbox%20was%20built%20in%20India,40%20apps%20under%20one%20login.",
+              "domain": "crimbox.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-27 17:54:14 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

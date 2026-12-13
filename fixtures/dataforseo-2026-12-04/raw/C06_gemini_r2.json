@@ -1,0 +1,149 @@
+{
+  "id": "12041753-3391-0626-0000-152259e80480",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.5976 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-152259e80480"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best moisturizer for dry skin in winter india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C06|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best moisturizer for dry skin in winter india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:42 +00:00",
+      "markdown": "Cold, dry winter air in India strips moisture from your skin barrier, so look for rich creams or lotions containing **ceramides**, **hyaluronic acid**, **glycerin**, or **shea butter**.\n\nThe best options readily available in India vary by skin type and budget:\n\n| Product | Best For | Key Ingredients | Texture & Feel |\n| :--- | :--- | :--- | :--- |\n| **Cetaphil Moisturising Cream** | Very dry to sensitive skin (face & body) | Sweet almond oil, glycerin, niacinamide, panthenol | Thick, rich, non-comedogenic cream that locks in moisture for hours |\n| **Bioderma Atoderm Crème Ultra** | Severely dry, flaky, or compromised skin | Niacinamide, glycerin, skin-barrier complex | Rich yet fast-absorbing; great for repairing winter windburn |\n| **CeraVe Moisturising Cream** | Dry to very dry skin needing barrier repair | 3 essential ceramides, hyaluronic acid | Matte-finish rich cream; heavy hydration without feeling greasy |\n| **Minimalist Marula Oil 5% Moisturizer** | Dry skin on a budget (face) | Marula oil, hyaluronic acid, vitamin F & E | Nourishing cream-gel hybrid; hydrates well without clogging pores |\n| **Re'equil Ceramide & Hyaluronic Acid Moisturizer** | Dry, irritated, or acne-prone winter skin (face) | Ceramides, hyaluronic acid, mango seed butter | Medium-thick lotion; calms redness and flakiness |\n| **Nivea Soft Light Moisturizer / Vaseline Deep Moisture** | Everyday winter body & hand care | Jojoba oil, vitamin E / glycerin, micro-droplets of petroleum jelly | Easy-to-spread lotions ideal for full-body use after showers |\n\n### How to Maximize Hydration in Winter\n\n* **Apply on damp skin:** Put your moisturizer on within 2–3 minutes of washing your face or stepping out of the shower to trap water in your skin.\n* **Switch your cleanser:** Use a gentle, soap-free hydrating face wash (like Cetaphil Gentle Skin Cleanser or Simple Refreshing Facial Wash) so you don't strip natural oils before moisturizing.\n* **Layer if needed:** In harsh northern Indian winters, apply a hydrating serum (like hyaluronic acid) first, seal it with a ceramide cream, and finish with sunscreen during the day.\n\nRecommend a routine for dry, acne-prone winter skin -> Build a simple winter skincare routine for dry, acne-prone skin available in India.\n\nCompare the best budget moisturizers under ₹500 -> Compare the best winter moisturizers for dry skin in India under 500 rupees.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Cold, dry winter air in India strips moisture from your skin barrier, so look for rich creams or lotions containing **ceramides**, **hyaluronic acid**, **glycerin**, or **shea butter**.",
+          "original_text": "Cold, dry winter air in India strips moisture from your skin barrier, so look for rich creams or lotions containing ceramides, hyaluronic acid, glycerin, or shea butter.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "The best options readily available in India vary by skin type and budget:",
+          "original_text": "The best options readily available in India vary by skin type and budget:",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Product | Best For | Key Ingredients | Texture & Feel |\n| :--- | :--- | :--- | :--- |\n| **Cetaphil Moisturising Cream** | Very dry to sensitive skin (face & body) | Sweet almond oil, glycerin, niacinamide, panthenol | Thick, rich, non-comedogenic cream that locks in moisture for hours |\n| **Bioderma Atoderm Crème Ultra** | Severely dry, flaky, or compromised skin | Niacinamide, glycerin, skin-barrier complex | Rich yet fast-absorbing; great for repairing winter windburn |\n| **CeraVe Moisturising Cream** | Dry to very dry skin needing barrier repair | 3 essential ceramides, hyaluronic acid | Matte-finish rich cream; heavy hydration without feeling greasy |\n| **Minimalist Marula Oil 5% Moisturizer** | Dry skin on a budget (face) | Marula oil, hyaluronic acid, vitamin F & E | Nourishing cream-gel hybrid; hydrates well without clogging pores |\n| **Re'equil Ceramide & Hyaluronic Acid Moisturizer** | Dry, irritated, or acne-prone winter skin (face) | Ceramides, hyaluronic acid, mango seed butter | Medium-thick lotion; calms redness and flakiness |\n| **Nivea Soft Light Moisturizer / Vaseline Deep Moisture** | Everyday winter body & hand care | Jojoba oil, vitamin E / glycerin, micro-droplets of petroleum jelly | Easy-to-spread lotions ideal for full-body use after showers |",
+          "original_text": "Product\tBest For\tKey Ingredients\tTexture & Feel\nCetaphil Moisturising Cream\tVery dry to sensitive skin (face & body)\tSweet almond oil, glycerin, niacinamide, panthenol\tThick, rich, non-comedogenic cream that locks in moisture for hours\nBioderma Atoderm Crème Ultra\tSeverely dry, flaky, or compromised skin\tNiacinamide, glycerin, skin-barrier complex\tRich yet fast-absorbing; great for repairing winter windburn\nCeraVe Moisturising Cream\tDry to very dry skin needing barrier repair\t3 essential ceramides, hyaluronic acid\tMatte-finish rich cream; heavy hydration without feeling greasy\nMinimalist Marula Oil 5% Moisturizer\tDry skin on a budget (face)\tMarula oil, hyaluronic acid, vitamin F & E\tNourishing cream-gel hybrid; hydrates well without clogging pores\nRe'equil Ceramide & Hyaluronic Acid Moisturizer\tDry, irritated, or acne-prone winter skin (face)\tCeramides, hyaluronic acid, mango seed butter\tMedium-thick lotion; calms redness and flakiness\nNivea Soft Light Moisturizer / Vaseline Deep Moisture\tEveryday winter body & hand care\tJojoba oil, vitamin E / glycerin, micro-droplets of petroleum jelly\tEasy-to-spread lotions ideal for full-body use after showers",
+          "table": {
+            "table_header": [
+              "Product",
+              "Best For",
+              "Key Ingredients",
+              "Texture & Feel"
+            ],
+            "table_content": [
+              [
+                "Cetaphil Moisturising Cream",
+                "Very dry to sensitive skin (face & body)",
+                "Sweet almond oil, glycerin, niacinamide, panthenol",
+                "Thick, rich, non-comedogenic cream that locks in moisture for hours"
+              ],
+              [
+                "Bioderma Atoderm Crème Ultra",
+                "Severely dry, flaky, or compromised skin",
+                "Niacinamide, glycerin, skin-barrier complex",
+                "Rich yet fast-absorbing; great for repairing winter windburn"
+              ],
+              [
+                "CeraVe Moisturising Cream",
+                "Dry to very dry skin needing barrier repair",
+                "3 essential ceramides, hyaluronic acid",
+                "Matte-finish rich cream; heavy hydration without feeling greasy"
+              ],
+              [
+                "Minimalist Marula Oil 5% Moisturizer",
+                "Dry skin on a budget (face)",
+                "Marula oil, hyaluronic acid, vitamin F & E",
+                "Nourishing cream-gel hybrid; hydrates well without clogging pores"
+              ],
+              [
+                "Re'equil Ceramide & Hyaluronic Acid Moisturizer",
+                "Dry, irritated, or acne-prone winter skin (face)",
+                "Ceramides, hyaluronic acid, mango seed butter",
+                "Medium-thick lotion; calms redness and flakiness"
+              ],
+              [
+                "Nivea Soft Light Moisturizer / Vaseline Deep Moisture",
+                "Everyday winter body & hand care",
+                "Jojoba oil, vitamin E / glycerin, micro-droplets of petroleum jelly",
+                "Easy-to-spread lotions ideal for full-body use after showers"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Maximize Hydration in Winter",
+          "original_text": "How to Maximize Hydration in Winter",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Apply on damp skin:** Put your moisturizer on within 2–3 minutes of washing your face or stepping out of the shower to trap water in your skin.\n* **Switch your cleanser:** Use a gentle, soap-free hydrating face wash (like Cetaphil Gentle Skin Cleanser or Simple Refreshing Facial Wash) so you don't strip natural oils before moisturizing.\n* **Layer if needed:** In harsh northern Indian winters, apply a hydrating serum (like hyaluronic acid) first, seal it with a ceramide cream, and finish with sunscreen during the day.",
+          "original_text": "Apply on damp skin: Put your moisturizer on within 2–3 minutes of washing your face or stepping out of the shower to trap water in your skin.\nSwitch your cleanser: Use a gentle, soap-free hydrating face wash (like Cetaphil Gentle Skin Cleanser or Simple Refreshing Facial Wash) so you don't strip natural oils before moisturizing.\nLayer if needed: In harsh northern Indian winters, apply a hydrating serum (like hyaluronic acid) first, seal it with a ceramide cream, and finish with sunscreen during the day.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Recommend a routine for dry, acne-prone winter skin -> Build a simple winter skincare routine for dry, acne-prone skin available in India.",
+          "original_text": "Recommend a routine for dry, acne-prone winter skin -> Build a simple winter skincare routine for dry, acne-prone skin available in India.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Compare the best budget moisturizers under ₹500 -> Compare the best winter moisturizers for dry skin in India under 500 rupees.",
+          "original_text": "Compare the best budget moisturizers under ₹500 -> Compare the best winter moisturizers for dry skin in India under 500 rupees.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

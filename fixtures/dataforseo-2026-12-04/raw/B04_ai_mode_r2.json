@@ -1,0 +1,169 @@
+{
+  "id": "12041753-3391-0066-0000-60f95481a790",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0196 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-60f95481a790"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "affordable crm with whatsapp integration india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B04|ai_mode|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable crm with whatsapp integration india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=affordable%20crm%20with%20whatsapp%20integration%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:06 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[7]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "When looking for an affordable CRM with native or official WhatsApp Business API integration in India, the best choices depend on whether you need a  [Highlight start] **sales-heavy telecalling CRM** , an **all-in-one suite** , or a **lightweight team inbox** [Highlight end].\n\n#### Top Affordable CRMs with WhatsApp Integration\n\n1. **Telecrm** \n\t- **Best for:** Indian sales and telecalling teams, coaching, real estate, and service agencies.\n\t- **Why it fits:** Built specifically for Indian SMBs with heavy calling and WhatsApp workflows. Supports shared team inboxes, automated drip campaigns, and call recording.\n\t- **Approx. Pricing:** Starts around ₹799 ₹799₹7 9 9⁠ to ₹1,099 ₹1,099₹1,0 9 9⁠ per user/month (billed annually or quarterly) via the [Telecrm Pricing Page](https://telecrm.in/pricing) , plus small setup/chat-sync add-ons.[[1]](https://telecrm.in/pricing)[[2]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n2. **Zoho CRM** \n\t- **Best for:** Businesses already using (or wanting) a broader ecosystem of accounting, email, and marketing tools.\n\t- **Why it fits:** Deep customisation, workflow automation, and connection to WhatsApp via official messaging integrations and marketplace extensions.\n\t- **Approx. Pricing:** Standard/Professional tiers are budget-friendly for small teams, though costs scale as you add custom modules or extra seats. Check current tiers on the Zoho CRM Pricing page.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n3. **Freshsales (by Freshworks)** \n\t- **Best for:** Clean, intuitive UI with built-in phone, email, and chat channels.\n\t- **Why it fits:** Very low learning curve for small sales teams. Handles WhatsApp routing and multi-agent visibility through the Freshworks messaging layer.\n\t- **Approx. Pricing:** Has a free-forever tier for very basic needs, with paid growth tiers starting affordably per user/month. Explore options on Freshsales Pricing.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n4. **HubSpot CRM (Starter Suite)** \n\t- **Best for:** Inbound-heavy businesses where marketing and content drive the pipeline.\n\t- **Why it fits:** World-class free CRM tier, though connecting official WhatsApp automation and shared inboxes typically requires stepping up to their Starter/Growth plans.\n\t- **Approx. Pricing:** Free tier available; Starter plans scale reasonably per seat, though watch out for contact-volume jumps.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n\n#### Key Things to Keep in Mind (The Hidden Cost Layer)\n\n- **Official API vs. QR Code Hacks:** Avoid cheap/unofficial \"WhatsApp sender\" tools that require scanning a QR code with a personal or regular business app. Meta bans these accounts frequently, risking your primary business number. Always use an **Official WhatsApp Business API** provider.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n- **Meta Conversation Charges:** Remember that CRM subscription fees *do not* cover Meta’s conversation-based pricing. Meta charges separately per utility, marketing, or service conversation initiated or replied to. Always ask your CRM vendor for a breakdown combining:\n\t1. The CRM per-user license cost\n\t2. Any WhatsApp BSP (Business Solution Provider) platform/connector fee\n\t3. Direct Meta conversation tariffs[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n\nTo narrow this down to the exact right fit, tell me:\n\n- **How many team members** will be using WhatsApp simultaneously?\n- **What industry** are you in (e.g., real estate, e-commerce, coaching, B2B services)?\n- Do you mostly **receive incoming leads** or run **outbound WhatsApp blasts**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "When looking for an affordable CRM with native or official WhatsApp Business API integration in India, the best choices depend on whether you need a  [Highlight start] sales-heavy telecalling CRM, an all-in-one suite, or a lightweight team inbox [Highlight end] .",
+              "markdown": "When looking for an affordable CRM with native or official WhatsApp Business API integration in India, the best choices depend on whether you need a  [Highlight start] **sales-heavy telecalling CRM** , an **all-in-one suite** , or a **lightweight team inbox** [Highlight end].",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Affordable CRMs with WhatsApp Integration",
+              "text": "Telecrm Best for: Indian sales and telecalling teams, coaching, real estate, and service agencies. Why it fits: Built specifically for Indian SMBs with heavy calling and WhatsApp workflows. Supports shared team inboxes, automated drip campaigns, and call recording. Approx. Pricing: Starts around ₹799 ₹799 ₹ 7 9 9 ⁠ to ₹1,099 ₹1,099 ₹ 1, 0 9 9 ⁠ per user/month (billed annually or quarterly) via the Telecrm Pricing Page, plus small setup/chat-sync add-ons. Zoho CRM Best for: Businesses already using (or wanting) a broader ecosystem of accounting, email, and marketing tools. Why it fits: Deep customisation, workflow automation, and connection to WhatsApp via official messaging integrations and marketplace extensions. Approx. Pricing: Standard/Professional tiers are budget-friendly for small teams, though costs scale as you add custom modules or extra seats. Check current tiers on the Zoho CRM Pricing page. Zoho CRM Pricing Freshsales (by Freshworks) Best for: Clean, intuitive UI with built-in phone, email, and chat channels. Why it fits: Very low learning curve for small sales teams. Handles WhatsApp routing and multi-agent visibility through the Freshworks messaging layer. Approx. Pricing: Has a free-forever tier for very basic needs, with paid growth tiers starting affordably per user/month. Explore options on Freshsales Pricing. Freshsales Pricing HubSpot CRM (Starter Suite) Best for: Inbound-heavy businesses where marketing and content drive the pipeline. Why it fits: World-class free CRM tier, though connecting official WhatsApp automation and shared inboxes typically requires stepping up to their Starter/Growth plans. Approx. Pricing: Free tier available; Starter plans scale reasonably per seat, though watch out for contact-volume jumps.",
+              "markdown": "1. **Telecrm** \n\t- **Best for:** Indian sales and telecalling teams, coaching, real estate, and service agencies.\n\t- **Why it fits:** Built specifically for Indian SMBs with heavy calling and WhatsApp workflows. Supports shared team inboxes, automated drip campaigns, and call recording.\n\t- **Approx. Pricing:** Starts around ₹799 ₹799₹7 9 9⁠ to ₹1,099 ₹1,099₹1,0 9 9⁠ per user/month (billed annually or quarterly) via the [Telecrm Pricing Page](https://telecrm.in/pricing) , plus small setup/chat-sync add-ons.[[1]](https://telecrm.in/pricing)[[2]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n2. **Zoho CRM** \n\t- **Best for:** Businesses already using (or wanting) a broader ecosystem of accounting, email, and marketing tools.\n\t- **Why it fits:** Deep customisation, workflow automation, and connection to WhatsApp via official messaging integrations and marketplace extensions.\n\t- **Approx. Pricing:** Standard/Professional tiers are budget-friendly for small teams, though costs scale as you add custom modules or extra seats. Check current tiers on the Zoho CRM Pricing page.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n3. **Freshsales (by Freshworks)** \n\t- **Best for:** Clean, intuitive UI with built-in phone, email, and chat channels.\n\t- **Why it fits:** Very low learning curve for small sales teams. Handles WhatsApp routing and multi-agent visibility through the Freshworks messaging layer.\n\t- **Approx. Pricing:** Has a free-forever tier for very basic needs, with paid growth tiers starting affordably per user/month. Explore options on Freshsales Pricing.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n4. **HubSpot CRM (Starter Suite)** \n\t- **Best for:** Inbound-heavy businesses where marketing and content drive the pipeline.\n\t- **Why it fits:** World-class free CRM tier, though connecting official WhatsApp automation and shared inboxes typically requires stepping up to their Starter/Growth plans.\n\t- **Approx. Pricing:** Free tier available; Starter plans scale reasonably per seat, though watch out for contact-volume jumps.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Telecrm Pricing Page",
+                  "description": null,
+                  "url": "https://telecrm.in/pricing",
+                  "domain": "telecrm.in"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "telecrm.in",
+                  "domain": "telecrm.in",
+                  "url": "https://telecrm.in/pricing",
+                  "title": "Best CRM Pricing Plans for Indian SMEs | telecrm Pricing",
+                  "text": "Telecrm is a sales CRM that helps you automate your sales process. It offers a variety of features, including: * **Call recording*"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+                  "title": "Best CRM With WhatsApp Integration in India (2026 Guide) - Erino",
+                  "text": "Built-in calling and email make it appealing for small teams. It tends to fit teams with defined processes"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Things to Keep in Mind (The Hidden Cost Layer)",
+              "text": "Official API vs. QR Code Hacks: Avoid cheap/unofficial \"WhatsApp sender\" tools that require scanning a QR code with a personal or regular business app. Meta bans these accounts frequently, risking your primary business number. Always use an Official WhatsApp Business API provider. Meta Conversation Charges: Remember that CRM subscription fees do not cover Meta’s conversation-based pricing. Meta charges separately per utility, marketing, or service conversation initiated or replied to. Always ask your CRM vendor for a breakdown combining: The CRM per-user license cost Any WhatsApp BSP (Business Solution Provider) platform/connector fee Direct Meta conversation tariffs",
+              "markdown": "- **Official API vs. QR Code Hacks:** Avoid cheap/unofficial \"WhatsApp sender\" tools that require scanning a QR code with a personal or regular business app. Meta bans these accounts frequently, risking your primary business number. Always use an **Official WhatsApp Business API** provider.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n- **Meta Conversation Charges:** Remember that CRM subscription fees *do not* cover Meta’s conversation-based pricing. Meta charges separately per utility, marketing, or service conversation initiated or replied to. Always ask your CRM vendor for a breakdown combining:\n\t1. The CRM per-user license cost\n\t2. Any WhatsApp BSP (Business Solution Provider) platform/connector fee\n\t3. Direct Meta conversation tariffs[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+                  "title": "Best CRM With WhatsApp Integration in India (2026 Guide) - Erino",
+                  "text": "Built-in calling and email make it appealing for small teams. It tends to fit teams with defined processes"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow this down to the exact right fit, tell me:",
+              "markdown": "To narrow this down to the exact right fit, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "How many team members will be using WhatsApp simultaneously? What industry are you in (e.g., real estate, e-commerce, coaching, B2B services)? Do you mostly receive incoming leads or run outbound WhatsApp blasts ?",
+              "markdown": "- **How many team members** will be using WhatsApp simultaneously?\n- **What industry** are you in (e.g., real estate, e-commerce, coaching, B2B services)?\n- Do you mostly **receive incoming leads** or run **outbound WhatsApp blasts**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "telecrm.in",
+              "domain": "telecrm.in",
+              "url": "https://telecrm.in/pricing",
+              "title": "Best CRM Pricing Plans for Indian SMEs | telecrm Pricing",
+              "text": "Telecrm is a sales CRM that helps you automate your sales process. It offers a variety of features, including: * **Call recording** * **Follow-ups** * **Reports an..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Erino",
+              "domain": "erino.io",
+              "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+              "title": "Best CRM With WhatsApp Integration in India (2026 Guide) - Erino",
+              "text": "Built-in calling and email make it appealing for small teams. It tends to fit teams with defined processes"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

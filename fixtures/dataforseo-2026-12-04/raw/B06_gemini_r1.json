@@ -1,0 +1,262 @@
+{
+  "id": "12041753-3391-0626-0000-552da4b49394",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0413 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-552da4b49394"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best free crm for startups in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B06|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best free crm for startups in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:19 +00:00",
+      "markdown": "**Zoho CRM** and **HubSpot CRM** are the two strongest free options for startups in India, with the better choice depending on your team size and upgrade budget.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) Zoho offers up to 3 free users and much cheaper paid upgrades in INR, while HubSpot provides a cleaner out-of-the-box interface with built-in email tracking and meeting schedulers.[creditforstartups.com](https://creditforstartups.com/resources/free-crm-for-startups#:~:text=Practical%20rule%3A%20Choose%20HubSpot%20if%20the%20team,small%20team%20gets%20real%20value%20before%20paying.)\n\n### Quick Comparison\n\n| CRM | Free User Limit | Key Free Features | Biggest Free Limitation | Paid Upgrade Starting Price (India) |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Up to 3 users | Leads, deals, basic workflow rules, mobile app | Capped at 5,000 records; dated UI | ~₹800/user/month |\n| **HubSpot CRM** | Up to 2 users | Deal pipelines, email tracking, meeting links, live chat | Capped at 1,000 contacts; HubSpot branding on forms/emails | ~₹1,150–₹1,500/user/month (steep jump on higher tiers) |\n| **Freshsales** | Up to 3 users | Contact & deal management, basic AI insights, clean UI | No automated email sequences or phone integration | ~₹999/user/month |\n| **Bigin by Zoho** | 1 user | Simple pipeline-only view, telephony integration | Single-user cap on the free plan; no separate \"Leads\" module | ~₹400/user/month |\n| **Odoo CRM** | Unlimited (One App Free) | Visual Kanban pipeline, lead scoring, activity scheduling | Free only if you use *exclusively* the CRM app (adding Invoicing/Inventory triggers paid plan) | ~₹600–₹900/user/month |\n\n---\n\n### Which One Should You Pick?\n\n* **Pick Zoho CRM if you want affordable Indian scaling:** Built in Chennai, Zoho integrates cleanly with Indian ecosystems (Zoho Books for GST invoicing, local telephony providers, and WhatsApp plugins). When you outgrow the free tier, its paid plans remain budget-friendly in INR. *(Note: Also check out **Zoho for Startups**, which gives eligible early-stage Indian startups wallet credits to use Zoho One/CRM paid plans for free).*\n* **Pick HubSpot CRM if you want speed and founder-led sales:** If you are a 1–2 person founding team doing outbound/inbound sales, HubSpot requires almost zero setup.[creditforstartups.com](https://creditforstartups.com/resources/free-crm-for-startups#:~:text=HubSpot%20is%20a%20strong%20fit%20for%20startups,duplicate%20records%20and%20vague%20pipeline%20stages%20fast.) Its free meeting scheduler (similar to Calendly) and email open tracking save you from buying extra tools early on.[creditforstartups.com](https://creditforstartups.com/resources/free-crm-for-startups#:~:text=It%20gives%20one%20place%20to%20track%20contacts%2C,the%20actual%20problem%20is%20loose%20operating%20discipline.) Just watch out for steep pricing jumps once you need automation.\n* **Pick Freshsales if you run an inside-sales team:** Built by Freshworks, it offers a much cleaner, modern interface than Zoho while keeping INR billing and strong phone/email workflow support as you grow.\n* **Pick Odoo if you plan to expand into an ERP:** Using Odoo's \"One App Free\" plan gives you unlimited users on the CRM module forever, making it great for larger volunteer or intern-heavy teams—provided you don't turn on other Odoo apps until you are ready to pay.[www.reddit.com](https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.)\n\nCompare Zoho CRM vs HubSpot for a B2B SaaS startup -> Compare Zoho CRM vs HubSpot CRM free plans specifically for an early-stage B2B SaaS startup in India.\n\nFind free CRMs with WhatsApp integration in India -> Which free or low-cost CRMs in India offer the best WhatsApp Business integration for lead tracking?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+          "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+          "domain": "www.cleomitra.com",
+          "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+          "source_name": "Cleomitra",
+          "publication_date": null,
+          "markdown": "**Zoho CRM** and **HubSpot CRM** are the two strongest free options for startups in India, with the better choice depending on your team size and upgrade budget."
+        },
+        {
+          "type": "gemini_source",
+          "title": "8 Best Free CRM for Startups in 2026",
+          "snippet": "Practical rule: Choose HubSpot if the team needs a fast default system and \nexpects to outgrow spreadsheets soon, but assign one person to own setup \nfrom day one...",
+          "domain": "creditforstartups.com",
+          "url": "https://creditforstartups.com/resources/free-crm-for-startups#:~:text=Practical%20rule%3A%20Choose%20HubSpot%20if%20the%20team,small%20team%20gets%20real%20value%20before%20paying.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTXAN6Tdfr77J_Csm9E4qjsJgVfPmmz3rMf37_iGwp77zqaSR816daW5dzjhImY2pk7yw1V9Ymh_a52CVsL8rgTJDISM-tEfSWtiEn0xMR4wQ",
+          "source_name": "Credit for Startups",
+          "publication_date": null,
+          "markdown": "Zoho offers up to 3 free users and much cheaper paid upgrades in INR, while HubSpot provides a cleaner out-of-the-box interface with built-in email tracking and meeting schedulers."
+        },
+        {
+          "type": "gemini_source",
+          "title": "8 Best Free CRM for Startups in 2026",
+          "snippet": "HubSpot is a strong fit for startups with messy inbound, founder-led sales, \nor a small team sharing responsibility for follow-up. It gives one place to \ntrack co...",
+          "domain": "creditforstartups.com",
+          "url": "https://creditforstartups.com/resources/free-crm-for-startups#:~:text=HubSpot%20is%20a%20strong%20fit%20for%20startups,duplicate%20records%20and%20vague%20pipeline%20stages%20fast.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTXAN6Tdfr77J_Csm9E4qjsJgVfPmmz3rMf37_iGwp77zqaSR816daW5dzjhImY2pk7yw1V9Ymh_a52CVsL8rgTJDISM-tEfSWtiEn0xMR4wQ",
+          "source_name": "Credit for Startups",
+          "publication_date": null,
+          "markdown": "If you are a 1–2 person founding team doing outbound/inbound sales, HubSpot requires almost zero setup."
+        },
+        {
+          "type": "gemini_source",
+          "title": "8 Best Free CRM for Startups in 2026",
+          "snippet": "It gives one place to track contacts, companies, deals, meetings, and email \nactivity without asking the team to piece together several separate tools \nfirst. Tha...",
+          "domain": "creditforstartups.com",
+          "url": "https://creditforstartups.com/resources/free-crm-for-startups#:~:text=It%20gives%20one%20place%20to%20track%20contacts%2C,the%20actual%20problem%20is%20loose%20operating%20discipline.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTXAN6Tdfr77J_Csm9E4qjsJgVfPmmz3rMf37_iGwp77zqaSR816daW5dzjhImY2pk7yw1V9Ymh_a52CVsL8rgTJDISM-tEfSWtiEn0xMR4wQ",
+          "source_name": "Credit for Startups",
+          "publication_date": null,
+          "markdown": "Its free meeting scheduler (similar to Calendly) and email open tracking save you from buying extra tools early on."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Which is the best free/low-cost CRM for Startups - Reddit",
+          "snippet": "It can be free forever, either the open-source Community Edition \n(self-hosted) or the One App Free plan on Odoo Online. * cohesiveparticle. \n• 3mo ago. Try bigin...",
+          "domain": "www.reddit.com",
+          "url": "https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+          "source_name": "Reddit",
+          "publication_date": null,
+          "markdown": "Using Odoo's \"One App Free\" plan gives you unlimited users on the CRM module forever, making it great for larger volunteer or intern-heavy teams—provided you don't turn on other Odoo apps until you are ready to pay."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Zoho CRM** and **HubSpot CRM** are the two strongest free options for startups in India, with the better choice depending on your team size and upgrade budget.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) Zoho offers up to 3 free users and much cheaper paid upgrades in INR, while HubSpot provides a cleaner out-of-the-box interface with built-in email tracking and meeting schedulers.[creditforstartups.com](https://creditforstartups.com/resources/free-crm-for-startups#:~:text=Practical%20rule%3A%20Choose%20HubSpot%20if%20the%20team,small%20team%20gets%20real%20value%20before%20paying.)",
+          "original_text": "Zoho CRM and HubSpot CRM are the two strongest free options for startups in India, with the better choice depending on your team size and upgrade budget. Zoho offers up to 3 free users and much cheaper paid upgrades in INR, while HubSpot provides a cleaner out-of-the-box interface with built-in email tracking and meeting schedulers.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+              "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+              "domain": "www.cleomitra.com",
+              "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+              "source_name": "Cleomitra",
+              "publication_date": null,
+              "markdown": "**Zoho CRM** and **HubSpot CRM** are the two strongest free options for startups in India, with the better choice depending on your team size and upgrade budget."
+            },
+            {
+              "type": "gemini_source",
+              "title": "8 Best Free CRM for Startups in 2026",
+              "snippet": "Practical rule: Choose HubSpot if the team needs a fast default system and \nexpects to outgrow spreadsheets soon, but assign one person to own setup \nfrom day one...",
+              "domain": "creditforstartups.com",
+              "url": "https://creditforstartups.com/resources/free-crm-for-startups#:~:text=Practical%20rule%3A%20Choose%20HubSpot%20if%20the%20team,small%20team%20gets%20real%20value%20before%20paying.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTXAN6Tdfr77J_Csm9E4qjsJgVfPmmz3rMf37_iGwp77zqaSR816daW5dzjhImY2pk7yw1V9Ymh_a52CVsL8rgTJDISM-tEfSWtiEn0xMR4wQ",
+              "source_name": "Credit for Startups",
+              "publication_date": null,
+              "markdown": "Zoho offers up to 3 free users and much cheaper paid upgrades in INR, while HubSpot provides a cleaner out-of-the-box interface with built-in email tracking and meeting schedulers."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Quick Comparison",
+          "original_text": "Quick Comparison",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| CRM | Free User Limit | Key Free Features | Biggest Free Limitation | Paid Upgrade Starting Price (India) |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Up to 3 users | Leads, deals, basic workflow rules, mobile app | Capped at 5,000 records; dated UI | ~₹800/user/month |\n| **HubSpot CRM** | Up to 2 users | Deal pipelines, email tracking, meeting links, live chat | Capped at 1,000 contacts; HubSpot branding on forms/emails | ~₹1,150–₹1,500/user/month (steep jump on higher tiers) |\n| **Freshsales** | Up to 3 users | Contact & deal management, basic AI insights, clean UI | No automated email sequences or phone integration | ~₹999/user/month |\n| **Bigin by Zoho** | 1 user | Simple pipeline-only view, telephony integration | Single-user cap on the free plan; no separate \"Leads\" module | ~₹400/user/month |\n| **Odoo CRM** | Unlimited (One App Free) | Visual Kanban pipeline, lead scoring, activity scheduling | Free only if you use *exclusively* the CRM app (adding Invoicing/Inventory triggers paid plan) | ~₹600–₹900/user/month |",
+          "original_text": "CRM\tFree User Limit\tKey Free Features\tBiggest Free Limitation\tPaid Upgrade Starting Price (India)\nZoho CRM\tUp to 3 users\tLeads, deals, basic workflow rules, mobile app\tCapped at 5,000 records; dated UI\t~₹800/user/month\nHubSpot CRM\tUp to 2 users\tDeal pipelines, email tracking, meeting links, live chat\tCapped at 1,000 contacts; HubSpot branding on forms/emails\t~₹1,150–₹1,500/user/month (steep jump on higher tiers)\nFreshsales\tUp to 3 users\tContact & deal management, basic AI insights, clean UI\tNo automated email sequences or phone integration\t~₹999/user/month\nBigin by Zoho\t1 user\tSimple pipeline-only view, telephony integration\tSingle-user cap on the free plan; no separate \"Leads\" module\t~₹400/user/month\nOdoo CRM\tUnlimited (One App Free)\tVisual Kanban pipeline, lead scoring, activity scheduling\tFree only if you use exclusively the CRM app (adding Invoicing/Inventory triggers paid plan)\t~₹600–₹900/user/month",
+          "table": {
+            "table_header": [
+              "CRM",
+              "Free User Limit",
+              "Key Free Features",
+              "Biggest Free Limitation",
+              "Paid Upgrade Starting Price (India)"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "Up to 3 users",
+                "Leads, deals, basic workflow rules, mobile app",
+                "Capped at 5,000 records; dated UI",
+                "~₹800/user/month"
+              ],
+              [
+                "HubSpot CRM",
+                "Up to 2 users",
+                "Deal pipelines, email tracking, meeting links, live chat",
+                "Capped at 1,000 contacts; HubSpot branding on forms/emails",
+                "~₹1,150–₹1,500/user/month (steep jump on higher tiers)"
+              ],
+              [
+                "Freshsales",
+                "Up to 3 users",
+                "Contact & deal management, basic AI insights, clean UI",
+                "No automated email sequences or phone integration",
+                "~₹999/user/month"
+              ],
+              [
+                "Bigin by Zoho",
+                "1 user",
+                "Simple pipeline-only view, telephony integration",
+                "Single-user cap on the free plan; no separate \"Leads\" module",
+                "~₹400/user/month"
+              ],
+              [
+                "Odoo CRM",
+                "Unlimited (One App Free)",
+                "Visual Kanban pipeline, lead scoring, activity scheduling",
+                "Free only if you use exclusively the CRM app (adding Invoicing/Inventory triggers paid plan)",
+                "~₹600–₹900/user/month"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Which One Should You Pick?",
+          "original_text": "Which One Should You Pick?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Pick Zoho CRM if you want affordable Indian scaling:** Built in Chennai, Zoho integrates cleanly with Indian ecosystems (Zoho Books for GST invoicing, local telephony providers, and WhatsApp plugins). When you outgrow the free tier, its paid plans remain budget-friendly in INR. *(Note: Also check out **Zoho for Startups**, which gives eligible early-stage Indian startups wallet credits to use Zoho One/CRM paid plans for free).*\n* **Pick HubSpot CRM if you want speed and founder-led sales:** If you are a 1–2 person founding team doing outbound/inbound sales, HubSpot requires almost zero setup.[creditforstartups.com](https://creditforstartups.com/resources/free-crm-for-startups#:~:text=HubSpot%20is%20a%20strong%20fit%20for%20startups,duplicate%20records%20and%20vague%20pipeline%20stages%20fast.) Its free meeting scheduler (similar to Calendly) and email open tracking save you from buying extra tools early on.[creditforstartups.com](https://creditforstartups.com/resources/free-crm-for-startups#:~:text=It%20gives%20one%20place%20to%20track%20contacts%2C,the%20actual%20problem%20is%20loose%20operating%20discipline.) Just watch out for steep pricing jumps once you need automation.\n* **Pick Freshsales if you run an inside-sales team:** Built by Freshworks, it offers a much cleaner, modern interface than Zoho while keeping INR billing and strong phone/email workflow support as you grow.\n* **Pick Odoo if you plan to expand into an ERP:** Using Odoo's \"One App Free\" plan gives you unlimited users on the CRM module forever, making it great for larger volunteer or intern-heavy teams—provided you don't turn on other Odoo apps until you are ready to pay.[www.reddit.com](https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.)",
+          "original_text": "Pick Zoho CRM if you want affordable Indian scaling: Built in Chennai, Zoho integrates cleanly with Indian ecosystems (Zoho Books for GST invoicing, local telephony providers, and WhatsApp plugins). When you outgrow the free tier, its paid plans remain budget-friendly in INR. (Note: Also check out Zoho for Startups, which gives eligible early-stage Indian startups wallet credits to use Zoho One/CRM paid plans for free).\nPick HubSpot CRM if you want speed and founder-led sales: If you are a 1–2 person founding team doing outbound/inbound sales, HubSpot requires almost zero setup. Its free meeting scheduler (similar to Calendly) and email open tracking save you from buying extra tools early on. Just watch out for steep pricing jumps once you need automation.\nPick Freshsales if you run an inside-sales team: Built by Freshworks, it offers a much cleaner, modern interface than Zoho while keeping INR billing and strong phone/email workflow support as you grow.\nPick Odoo if you plan to expand into an ERP: Using Odoo's \"One App Free\" plan gives you unlimited users on the CRM module forever, making it great for larger volunteer or intern-heavy teams—provided you don't turn on other Odoo apps until you are ready to pay.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "8 Best Free CRM for Startups in 2026",
+              "snippet": "HubSpot is a strong fit for startups with messy inbound, founder-led sales, \nor a small team sharing responsibility for follow-up. It gives one place to \ntrack co...",
+              "domain": "creditforstartups.com",
+              "url": "https://creditforstartups.com/resources/free-crm-for-startups#:~:text=HubSpot%20is%20a%20strong%20fit%20for%20startups,duplicate%20records%20and%20vague%20pipeline%20stages%20fast.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTXAN6Tdfr77J_Csm9E4qjsJgVfPmmz3rMf37_iGwp77zqaSR816daW5dzjhImY2pk7yw1V9Ymh_a52CVsL8rgTJDISM-tEfSWtiEn0xMR4wQ",
+              "source_name": "Credit for Startups",
+              "publication_date": null,
+              "markdown": "If you are a 1–2 person founding team doing outbound/inbound sales, HubSpot requires almost zero setup."
+            },
+            {
+              "type": "gemini_source",
+              "title": "8 Best Free CRM for Startups in 2026",
+              "snippet": "It gives one place to track contacts, companies, deals, meetings, and email \nactivity without asking the team to piece together several separate tools \nfirst. Tha...",
+              "domain": "creditforstartups.com",
+              "url": "https://creditforstartups.com/resources/free-crm-for-startups#:~:text=It%20gives%20one%20place%20to%20track%20contacts%2C,the%20actual%20problem%20is%20loose%20operating%20discipline.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTXAN6Tdfr77J_Csm9E4qjsJgVfPmmz3rMf37_iGwp77zqaSR816daW5dzjhImY2pk7yw1V9Ymh_a52CVsL8rgTJDISM-tEfSWtiEn0xMR4wQ",
+              "source_name": "Credit for Startups",
+              "publication_date": null,
+              "markdown": "Its free meeting scheduler (similar to Calendly) and email open tracking save you from buying extra tools early on."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Which is the best free/low-cost CRM for Startups - Reddit",
+              "snippet": "It can be free forever, either the open-source Community Edition \n(self-hosted) or the One App Free plan on Odoo Online. * cohesiveparticle. \n• 3mo ago. Try bigin...",
+              "domain": "www.reddit.com",
+              "url": "https://www.reddit.com/r/StartUpIndia/comments/1vuejue/which_is_the_best_freelowcost_crm_for_startups/#:~:text=It%20can%20be%20free%20forever%2C%20either%20the,is%20the%20usual%20account%20and%20contact%20management.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+              "source_name": "Reddit",
+              "publication_date": null,
+              "markdown": "Using Odoo's \"One App Free\" plan gives you unlimited users on the CRM module forever, making it great for larger volunteer or intern-heavy teams—provided you don't turn on other Odoo apps until you are ready to pay."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Compare Zoho CRM vs HubSpot for a B2B SaaS startup -> Compare Zoho CRM vs HubSpot CRM free plans specifically for an early-stage B2B SaaS startup in India.",
+          "original_text": "Compare Zoho CRM vs HubSpot for a B2B SaaS startup -> Compare Zoho CRM vs HubSpot CRM free plans specifically for an early-stage B2B SaaS startup in India.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Find free CRMs with WhatsApp integration in India -> Which free or low-cost CRMs in India offer the best WhatsApp Business integration for lead tracking?",
+          "original_text": "Find free CRMs with WhatsApp integration in India -> Which free or low-cost CRMs in India offer the best WhatsApp Business integration for lead tracking?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

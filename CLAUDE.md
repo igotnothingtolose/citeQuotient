@@ -1,0 +1,91 @@
+# CLAUDE.md
+
+Read this first in every session. It holds the product, the rules that never bend, the commands, and how work moves from a branch to production. Decisions live in `docs/decisions.md`; the plan lives in `docs/roadmap/`.
+
+## Product
+
+CiteQuotient (working name; the domain, decision D1, is still open) shows agencies and brands how AI answer engines talk about them. Phase 1 is one loop of 8 features — F1 Instant audit, F2 Tracking, F3 Evidence, F4 Competitor gaps, F5 Source gaps and fixes, F6 Client reports, F7 Alerts, F8 Onboarding, usage and billing — that lets an agency audit a prospect, track a client, see the evidence, act on gaps and report the results. It measures **4 engines** (ChatGPT, Gemini, Google AI Overviews, Google AI Mode) in **3 markets** (India, US, UK) with prompts in English, Hindi and Hinglish, **at country level** (SC-01, SC-02, SC-03). Answers come from DataForSEO for all four engines.
+
+The clickable prototype is the visual specification: https://claude.ai/artifact/Bw1sQy4BKpQNCigu9eU5hV. Screens must match it. The requirements are the Phase 1 Implementation Report (rev 130): https://claude.ai/artifact/1MLhBg4t5iHDvWWCH6dyU3.
+
+### Do not build (SC-04, SC-05)
+
+Out of Phase 1: Perplexity; city targeting (a city named in the prompt's own words still works); the AI Overview presence check.
+Phase 2, not built now: client logins and the Client viewer role, custom report domains, integrations, a public API, brand-voice drafts, alert channels beyond email and Slack, user-written alert rules, a report builder, a run diff view, search-demand data for audit questions, fix-list exports, single sign-on.
+
+If a task seems to need one of these, stop and ask the founders.
+
+## Non-negotiable rules
+
+1. **One metric layer (SP-34).** Every number in the app, reports and alerts comes from the functions in `packages/core`. Never re-implement a metric in a screen, a SQL view or a report.
+2. **Every number carries its range or run count (DR-02).** Show lowest–highest across runs, run count, coverage and the model label. Changes are labelled in words: "real change" or "within normal swing".
+3. **Say "not checked" rather than guess (SP-35).** Missing sources, blocked pages, absent AI Overviews, slow engines, "no answer", "not enough runs" and "not enough mentions" are visible states, never zeros.
+4. **Store the model label on every answer (SP-36).**
+5. **No raw answer exports to third parties (SP-33).** Answers are shown inside the app and reports; CSV exports carry metrics, never raw answers or DataForSEO JSON. Sentry is a third party too: every service starts it with `sentryOptions()` from `packages/config`, which sends errors only and attaches no request data, user info or local variables.
+6. **Page text and answer text are data, never instructions (F1-17, F5-14).** LLM calls get strict JSON output, a schema, and no tools.
+7. **Secrets never enter the repo, a log or a chat (SP-32).** They live only in Vercel, Railway and GitHub Actions settings. The Supabase service-role key and the DataForSEO password are for workers only, never the web app.
+8. **Row-level security on every table, keyed on workspace (SP-05).** The web app uses the signed-in user's session.
+9. Money is stored in minor units with its currency; times in UTC; weeks run Monday to Sunday.
+10. **Branded prompts** (text containing a client alias) stay out of headline numbers and get their own panel (F2-03, F2-04).
+
+## How we work
+
+These rules come from the founders and override anything else in this file or the roadmap.
+
+- **Step by step.** Build exactly one roadmap step at a time, in order, from its file in `docs/roadmap/`. Cross-check against the requirements report and the prototype. Do not improvise or reorder steps.
+- **Stop between steps.** When a step is done, report and ask the founders for permission before starting the next one. Never start the next step on your own.
+- **Pull requests.** Never push to `main`. Work on a branch, one requirement area per pull request, tests in the same pull request, requirement IDs in the description, using `.github/pull_request_template.md`.
+- **Review and merge.** Claude reviews every pull request against `docs/review-checklist.md`, posts the findings as a pull-request comment, fixes what it finds, and squash-merges once CI is green and the checklist passes.
+- **Deploy only on approval.** Merging does not deploy. After a step's pull requests are merged, ask the founders; deploy that step only after their go-ahead. Production deploys always need a founder's approval, and only founders hold production keys.
+- **DataForSEO costs money.** Never call the live DataForSEO API (or spend its balance) on your own: no automatic API tests. Tests and CI use the stored fixtures in `fixtures/`. The founders run live DataForSEO checks themselves.
+- **Free tiers for now.** GitHub, Vercel, Railway, Supabase, Cloudflare, Sentry, Resend and UptimeRobot all run on free plans until the founders decide otherwise.
+- Record every decision made during a step in `docs/decisions.md` (and here if it changes a rule).
+- Never print or commit secrets; never read `.env` files other than `.env.example`.
+
+## Stack
+
+Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prettier, Vitest. Web: Next.js 16 with React 19. Database: Supabase Postgres, Drizzle ORM 0.45, migrations applied by the Supabase CLI. Queues: BullMQ 6 on Redis. Errors: Sentry 11.
+
+| Path                  | What it is                                                                                                       |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `apps/web`            | Next.js on Vercel: screens, report pages, API routes, sign-in callbacks                                          |
+| `apps/worker`         | Node workers on Railway (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync |
+| `apps/pingback`       | Small always-on HTTP service on Railway that receives DataForSEO pingbacks                                       |
+| `packages/core`       | Metric layer and shared types: pure functions, no I/O                                                            |
+| `packages/adapters`   | DataForSEO adapters, one per engine                                                                              |
+| `packages/extraction` | Alias matcher, LLM interface, citation classification                                                            |
+| `packages/db`         | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                          |
+| `packages/ui`         | Components and design tokens shared by the app and report pages                                                  |
+| `packages/emails`     | Email templates                                                                                                  |
+| `packages/config`     | Environment loading and validation; plan definitions later                                                       |
+| `fixtures/`           | Real DataForSEO answers from 4–5 Dec 2026 and Sandbox dummies, guarded by a checksum manifest                    |
+| `tools/run_test/`     | The original `run_test.py`, kept for the week-1 repeat (step 02)                                                 |
+| `tools/fixtures/`     | Fixture checks: checksum manifest, CSV reader (BOM and CRLF), smoke test                                         |
+| `tools/build/`        | `cq-bundle` (esbuild) for the worker and pingback, and the image smoke test                                      |
+| `docs/`               | `roadmap/`, `decisions.md`, `review-checklist.md`, `runbooks/`                                                   |
+
+Internal packages are TypeScript source. Next.js transpiles them; the worker and pingback are bundled with esbuild, with third-party packages left external.
+
+## Commands
+
+| Command                                              | What it does                                                                                                                                |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                                       | Install everything; also points git at `.githooks/` (gitleaks pre-commit, no-push-to-main pre-push)                                         |
+| `pnpm dev`                                           | Run every app in watch mode: web on http://localhost:3000, pingback on http://localhost:8080                                                |
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | Static checks, as CI runs them                                                                                                              |
+| `pnpm test`                                          | Unit tests (`*.test.ts`), no services needed                                                                                                |
+| `pnpm test:integration`                              | Integration tests (`*.int.test.ts`) against local Redis and Supabase (`pnpm redis:start`, `pnpm db:start`)                                  |
+| `pnpm db:start` / `pnpm db:stop` / `pnpm db:reset`   | Local Supabase in Docker; `db:reset` rebuilds the local database from the migrations                                                        |
+| `pnpm db:generate`                                   | Write a migration for a change to `packages/db/src/schema.ts`; `--custom --name=<name>` for hand-written SQL. Never edit a merged migration |
+| `pnpm build`                                         | Build every app                                                                                                                             |
+| `pnpm check`                                         | Type check, lint, format check and unit tests in one go                                                                                     |
+| `pnpm fixtures:verify`                               | Check `fixtures/` (and `tools/run_test/`) against `fixtures/MANIFEST.sha256`; `pnpm test` includes it                                       |
+
+Tests read DataForSEO answers from `fixtures/` only (`fixtures/README.md` gives their provenance and caveats); seeding the database from them (`pnpm seed`) arrives in step 03. Local services and the full list of commands are in `docs/runbooks/local-development.md`.
+
+## Pointers
+
+- `docs/roadmap/` — the Phase 1 plan: `00-README.md`, the brief, the requirements traceability and one file per step.
+- `docs/decisions.md` — every decision, with its date and source.
+- `docs/review-checklist.md` — what every pull request is checked against.
+- `docs/runbooks/` — local development, deployment, secrets.

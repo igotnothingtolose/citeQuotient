@@ -1,0 +1,792 @@
+{
+  "id": "12041753-3391-0066-0000-79f895de7fbe",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1345 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-79f895de7fbe"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "startup ke liye sasti aur achhi marketing agency delhi ncr",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A09|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "startup ke liye sasti aur achhi marketing agency delhi ncr",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=startup%20ke%20liye%20sasti%20aur%20achhi%20marketing%20agency%20delhi%20ncr&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 18:06:11 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Online appointments",
+            "url": "https://www.google.com/search?sca_esv=521aa091e893c671&hl=en&gl=IN&sxsrf=AKL5yDggBTpObh4l6OO-EDowI6laP-XdfQ:1796407460787&q=online+appointments+startup+ke+liye+sasti+aur+achhi+marketing+agency+delhi+ncr&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXtT21k9MN2P5t1-0NnM8Prg3sQh6S4vHVyyozEIpZEb7rkNQHP0h63tRzaI5t16bwARaBBbLzj69nUE79R5YtXJyBZ-m3-esa8BEDmr2NjZSmKL74NXOEA8nANMVR8nr1K-wlBzDXQcGeqRobwxAZFVJnk7ohAyCSv5zLQFHANaUdg6BEFsPu3S-H9T36vpXgGrIIETrE3guRgrPAdleGzxjVLoSTi75TVBo91ma2kEfX5BW8cwRUNA6dU65KedWe3hjG15u4xnecr-weqvuZwB6FuflS_LPptggUwVPqRdQQ6Hm-&sa=X&ved=2ahUKEwiGscmkq7qYAxVRzjgGHRCsFTQQxKsJKAB6BAgbEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Open now",
+            "url": "https://www.google.com/search?sca_esv=521aa091e893c671&hl=en&gl=IN&sxsrf=AKL5yDggBTpObh4l6OO-EDowI6laP-XdfQ:1796407460787&q=startup+ke+liye+sasti+aur+achhi+marketing+agency+delhi+ncr+open+now&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXQmbIasRmHMGNXPONN21Ixndhb2BmRH7_9m99kEJlvlcGCdcp0WUNrkqV6-yfi-FcnmeTfcx0G9f7tj_QNL0lowyuLNunHizvo4PRWBs1cWfrLIgL8R4k1QbRzdnwAP9qQAVg2EhlDf68LMl7I0hmAFTrmAQ2VbHnAH-jd77sg9PuaUJ-SBfkcFOkw7JbViewC4r5RxoPUQ4Wcu85un5cL9Ec6hw42aG0k2UtvkYE0VSQjG3Q&sa=X&ved=2ahUKEwiGscmkq7qYAxVRzjgGHRCsFTQQxKsJKAF6BAgcEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Top rated",
+            "url": "https://www.google.com/search?sca_esv=521aa091e893c671&hl=en&gl=IN&sxsrf=AKL5yDggBTpObh4l6OO-EDowI6laP-XdfQ:1796407460787&q=top+rated+startup+ke+liye+sasti+aur+achhi+marketing+agency+delhi+ncr&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXRU3jocsBTugYFoW2G7hwnXum4id20TVnyit6VoaMdytQi4zxKmaHXNZokv-XftDxQMv4k7pNB5V7sKefZLp7kFCtTm9A2TKFifOvGV7iWPUHOTuqLyNvnDPbnb3DVColaAkHqRvYyZIhICcTvKJOOw4Mwwm-PSvjaic0mcmJQz3UXmabdsPZShVODsdilJTm0cJ-F3Phaw30Kvt5XWqyPcu8sldO3Mtjw27ftx44_Uui-LKv&sa=X&ved=2ahUKEwiGscmkq7qYAxVRzjgGHRCsFTQQxKsJKAJ6BAgdEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask",
+        "local_pack"
+      ],
+      "se_results_count": 66,
+      "pages_count": 1,
+      "items_count": 14,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Delhi NCR mein startups ke liye budget-friendly aur kaam ki marketing agencies mein  [Highlight start] **Digital Refresh Networks**, **Brandent**, **Sociapa** , aur **Adiansh Media** (B2B/SaaS ke liye) achhe options hain [Highlight end] . Early-stage startups ke liye chhote retainers ya 1–2 channels (jaise performance ads ya SEO) par focus karna zyada faydemand rehta hai.[[1]](https://hdidigital.in/top-10-creative-agencies-in-delhi-ncr-for-growing-businesses/)[[2]](https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr)[[3]](https://adianshmedia.co.in/new-delhi/industries/startups-saas/)[[4]](https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/)[[5]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n\n### Budget-Friendly Options (Delhi NCR)\n\n- **Digital Refresh Networks:** Brand identity, content strategy, aur digital presence ke liye affordable option mana jata hai.[[1]](https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr)\n- **Brandent:** Startups ke liye SEO, social media management, content, aur website/video kaam budget aur scale ke hisab se customize karta hai.[[1]](https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/)\n- **Sociapa (Noida):** Results-driven digital growth aur social/performance kaam ke liye ek option hai.[[1]](https://hdidigital.in/top-10-creative-agencies-in-delhi-ncr-for-growing-businesses/)\n- **Adiansh Media (Green Park, New Delhi):** Agar aapka startup B2B ya SaaS space mein hai, toh positioning, conversion website, aur pipeline-focused growth par kaam karta hai.[[1]](https://adianshmedia.co.in/new-delhi/industries/startups-saas/)\n- **Local / Small Retainer Agencies:** Rajender Nagar, South Delhi, ya Noida/Gurugram ki chhoti agencies (jaise Brain Point Digital ya chhote independent retainers) aksar low-budget startups ke liye flexible packages deti hain.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)[[2]](https://www.justdial.com/Delhi/Marketing-Agencies-in-Rajender-Nagar/nct-10312406)[[3]](https://sitekaro.com/blog/affordable-digital-marketing-services-in-delhi)\n\n### Budget & Selection Tips\n\n- **Pricing Idea:** Single ya do channels ke liye chhote retainers aksar tens of thousands of rupees per month se shuru hote hain, jabki full-service agencies lakhs mein jaati hain.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n- **Ad Spend Alag Rakhein:** Agency retainer fee, ad spend (Meta/Google ads), aur GST ko quotation mein alag-alag line items mein check karein.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n- **Pehle 1–2 Channels Chunein:** Shuruat mein har jagah ek saath paisa lagane ke bajay apne product ke hisab se sirf ek ya do channels par focus karein.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n- **Reporting & Ownership:** Pehle hi clear kar lein ki kaun aapka account handle karega aur ad accounts/analytics ka access kiske paas rahega.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n\nAgar aap batayein ki aapka startup kis **category** (D2C, B2B/SaaS, local service, etc.) mein hai, **monthly marketing budget** kitna hai, aur aapko **leads, sales, ya brand awareness** mein se kya chahiye, toh main zyada specific options shortlist kar sakta hoon.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Delhi NCR mein startups ke liye budget-friendly aur kaam ki marketing agencies mein  [Highlight start] Digital Refresh Networks, Brandent, Sociapa, aur Adiansh Media (B2B/SaaS ke liye) achhe options hain [Highlight end] . Early-stage startups ke liye chhote retainers ya 1–2 channels (jaise performance ads ya SEO) par focus karna zyada faydemand rehta hai.",
+              "markdown": "Delhi NCR mein startups ke liye budget-friendly aur kaam ki marketing agencies mein  [Highlight start] **Digital Refresh Networks**, **Brandent**, **Sociapa** , aur **Adiansh Media** (B2B/SaaS ke liye) achhe options hain [Highlight end] . Early-stage startups ke liye chhote retainers ya 1–2 channels (jaise performance ads ya SEO) par focus karna zyada faydemand rehta hai.[[1]](https://hdidigital.in/top-10-creative-agencies-in-delhi-ncr-for-growing-businesses/)[[2]](https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr)[[3]](https://adianshmedia.co.in/new-delhi/industries/startups-saas/)[[4]](https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/)[[5]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "hdidigital.in",
+                  "domain": "hdidigital.in",
+                  "url": "https://hdidigital.in/top-10-creative-agencies-in-delhi-ncr-for-growing-businesses/",
+                  "title": "Top 10 Creative Agencies in Delhi NCR for Growing Businesses",
+                  "text": "Table_title: Quick Comparison of Best Creative Agencies Table_content: | Agency Name | Location | Best For | | --- | --- | --- | |"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.morispr.com",
+                  "domain": "www.morispr.com",
+                  "url": "https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr",
+                  "title": "Top 10 Digital Marketing Agencies in Delhi NCR for 2026 - Moris",
+                  "text": "- WATConsult WATConsult stands out for its comprehensive digital strategy offerings, from branding to lead generation. Their exper..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "AdiAnsh Media",
+                  "domain": "adianshmedia.co.in",
+                  "url": "https://adianshmedia.co.in/new-delhi/industries/startups-saas/",
+                  "title": "Startup & SaaS Marketing Agency in New Delhi | B2B Growth",
+                  "text": "Startup & SaaS Marketing Agency in New Delhi | B2B Growth New Year 2027 offer: 24-hour audits at ₹599 ₹1,999, and service packages..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Brandent",
+                  "domain": "brandent.in",
+                  "url": "https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/",
+                  "title": "Best Marketing Agency Delhi for Business Growth - Brandent",
+                  "text": "Best Marketing Agency in Delhi for Startups and Growing Businesses This is where Brandent stands out as a trusted partner for busi..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "appryze.in",
+                  "domain": "appryze.in",
+                  "url": "https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi",
+                  "title": "Best Marketing Agencies in Delhi NCR: 8 Checked - Appryze",
+                  "text": "- Which are the best marketing agencies in Delhi? It depends on what you need. Delhi NCR has SEO-led agencies such as Techmagnate ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Budget-Friendly Options (Delhi NCR)",
+              "text": "Digital Refresh Networks: Brand identity, content strategy, aur digital presence ke liye affordable option mana jata hai. Brandent: Startups ke liye SEO, social media management, content, aur website/video kaam budget aur scale ke hisab se customize karta hai. Sociapa (Noida): Results-driven digital growth aur social/performance kaam ke liye ek option hai. Sociapa (Noida): Adiansh Media (Green Park, New Delhi): Agar aapka startup B2B ya SaaS space mein hai, toh positioning, conversion website, aur pipeline-focused growth par kaam karta hai. Adiansh Media (Green Park, New Delhi): Local / Small Retainer Agencies: Rajender Nagar, South Delhi, ya Noida/Gurugram ki chhoti agencies (jaise Brain Point Digital ya chhote independent retainers) aksar low-budget startups ke liye flexible packages deti hain.",
+              "markdown": "- **Digital Refresh Networks:** Brand identity, content strategy, aur digital presence ke liye affordable option mana jata hai.[[1]](https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr)\n- **Brandent:** Startups ke liye SEO, social media management, content, aur website/video kaam budget aur scale ke hisab se customize karta hai.[[1]](https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/)\n- **Sociapa (Noida):** Results-driven digital growth aur social/performance kaam ke liye ek option hai.[[1]](https://hdidigital.in/top-10-creative-agencies-in-delhi-ncr-for-growing-businesses/)\n- **Adiansh Media (Green Park, New Delhi):** Agar aapka startup B2B ya SaaS space mein hai, toh positioning, conversion website, aur pipeline-focused growth par kaam karta hai.[[1]](https://adianshmedia.co.in/new-delhi/industries/startups-saas/)\n- **Local / Small Retainer Agencies:** Rajender Nagar, South Delhi, ya Noida/Gurugram ki chhoti agencies (jaise Brain Point Digital ya chhote independent retainers) aksar low-budget startups ke liye flexible packages deti hain.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)[[2]](https://www.justdial.com/Delhi/Marketing-Agencies-in-Rajender-Nagar/nct-10312406)[[3]](https://sitekaro.com/blog/affordable-digital-marketing-services-in-delhi)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.morispr.com",
+                  "domain": "www.morispr.com",
+                  "url": "https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr",
+                  "title": "Top 10 Digital Marketing Agencies in Delhi NCR for 2026 - Moris",
+                  "text": "- WATConsult WATConsult stands out for its comprehensive digital strategy offerings, from branding to lead generation. Their exper..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Brandent",
+                  "domain": "brandent.in",
+                  "url": "https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/",
+                  "title": "Best Marketing Agency Delhi for Business Growth - Brandent",
+                  "text": "Best Marketing Agency in Delhi for Startups and Growing Businesses This is where Brandent stands out as a trusted partner for busi..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "hdidigital.in",
+                  "domain": "hdidigital.in",
+                  "url": "https://hdidigital.in/top-10-creative-agencies-in-delhi-ncr-for-growing-businesses/",
+                  "title": "Top 10 Creative Agencies in Delhi NCR for Growing Businesses",
+                  "text": "Table_title: Quick Comparison of Best Creative Agencies Table_content: | Agency Name | Location | Best For | | --- | --- | --- | | Ogilvy India | Delhi | National/"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "AdiAnsh Media",
+                  "domain": "adianshmedia.co.in",
+                  "url": "https://adianshmedia.co.in/new-delhi/industries/startups-saas/",
+                  "title": "Startup & SaaS Marketing Agency in New Delhi | B2B Growth",
+                  "text": "Startup & SaaS Marketing Agency in New Delhi | B2B Growth New Year 2027 offer: 24-hour audits at ₹599 ₹1,999, and service packages up to 33% off — ends 15 January ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "appryze.in",
+                  "domain": "appryze.in",
+                  "url": "https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi",
+                  "title": "Best Marketing Agencies in Delhi NCR: 8 Checked - Appryze",
+                  "text": "- Which are the best marketing agencies in Delhi? It depends on what you need. Delhi NCR has SEO-led agencies such as Techmagnate and PageTraffic, integrated agenc..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Justdial",
+                  "domain": "www.justdial.com",
+                  "url": "https://www.justdial.com/Delhi/Marketing-Agencies-in-Rajender-Nagar/nct-10312406",
+                  "title": "Top Marketing Agencies in Rajender Nagar - Delhi",
+                  "text": "# Popular Marketing Agencies in Rajender Nagar, Delhi * 2 Yrs in Business Daworld 4.449 Ratings Delhi - 13.74 km Ask for Price Cal..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "sitekaro.com",
+                  "domain": "sitekaro.com",
+                  "url": "https://sitekaro.com/blog/affordable-digital-marketing-services-in-delhi",
+                  "title": "Affordable Digital Marketing Services in Delhi for Small ...",
+                  "text": "Affordable Digital Marketing Services in Delhi for Small Businesses – WebDesino: Your Growth Partner | Sitekaro Blog Affordable Di..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Budget & Selection Tips",
+              "text": "Pricing Idea: Single ya do channels ke liye chhote retainers aksar tens of thousands of rupees per month se shuru hote hain, jabki full-service agencies lakhs mein jaati hain. Ad Spend Alag Rakhein: Agency retainer fee, ad spend (Meta/Google ads), aur GST ko quotation mein alag-alag line items mein check karein. Pehle 1–2 Channels Chunein: Shuruat mein har jagah ek saath paisa lagane ke bajay apne product ke hisab se sirf ek ya do channels par focus karein. Reporting & Ownership: Pehle hi clear kar lein ki kaun aapka account handle karega aur ad accounts/analytics ka access kiske paas rahega.",
+              "markdown": "- **Pricing Idea:** Single ya do channels ke liye chhote retainers aksar tens of thousands of rupees per month se shuru hote hain, jabki full-service agencies lakhs mein jaati hain.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n- **Ad Spend Alag Rakhein:** Agency retainer fee, ad spend (Meta/Google ads), aur GST ko quotation mein alag-alag line items mein check karein.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n- **Pehle 1–2 Channels Chunein:** Shuruat mein har jagah ek saath paisa lagane ke bajay apne product ke hisab se sirf ek ya do channels par focus karein.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)\n- **Reporting & Ownership:** Pehle hi clear kar lein ki kaun aapka account handle karega aur ad accounts/analytics ka access kiske paas rahega.[[1]](https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "appryze.in",
+                  "domain": "appryze.in",
+                  "url": "https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi",
+                  "title": "Best Marketing Agencies in Delhi NCR: 8 Checked - Appryze",
+                  "text": "- Which are the best marketing agencies in Delhi? It depends on what you need. Delhi NCR has SEO-led agencies such as Techmagnate and PageTraffic, integrated agenc..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Agar aap batayein ki aapka startup kis category (D2C, B2B/SaaS, local service, etc.) mein hai, monthly marketing budget kitna hai, aur aapko leads, sales, ya brand awareness mein se kya chahiye, toh main zyada specific options shortlist kar sakta hoon.",
+              "markdown": "Agar aap batayein ki aapka startup kis **category** (D2C, B2B/SaaS, local service, etc.) mein hai, **monthly marketing budget** kitna hai, aur aapko **leads, sales, ya brand awareness** mein se kya chahiye, toh main zyada specific options shortlist kar sakta hoon.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "appryze.in",
+              "domain": "appryze.in",
+              "url": "https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi",
+              "title": "Best Marketing Agencies in Delhi NCR: 8 Checked - Appryze",
+              "text": "- Which are the best marketing agencies in Delhi? It depends on what you need. Delhi NCR has SEO-led agencies such as Techmagnate and PageTraffic, integrated agenc..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "hdidigital.in",
+              "domain": "hdidigital.in",
+              "url": "https://hdidigital.in/top-10-creative-agencies-in-delhi-ncr-for-growing-businesses/",
+              "title": "Top 10 Creative Agencies in Delhi NCR for Growing Businesses",
+              "text": "Table_title: Quick Comparison of Best Creative Agencies Table_content: | Agency Name | Location | Best For | | --- | --- | --- | | Ogilvy India | Delhi | National/"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "AdiAnsh Media",
+              "domain": "adianshmedia.co.in",
+              "url": "https://adianshmedia.co.in/new-delhi/industries/startups-saas/",
+              "title": "Startup & SaaS Marketing Agency in New Delhi | B2B Growth",
+              "text": "Startup & SaaS Marketing Agency in New Delhi | B2B Growth New Year 2027 offer: 24-hour audits at ₹599 ₹1,999, and service packages up to 33% off — ends 15 January ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.morispr.com",
+              "domain": "www.morispr.com",
+              "url": "https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr",
+              "title": "Top 10 Digital Marketing Agencies in Delhi NCR for 2026 - Moris",
+              "text": "- WATConsult WATConsult stands out for its comprehensive digital strategy offerings, from branding to lead generation. Their exper..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Brandent",
+              "domain": "brandent.in",
+              "url": "https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/",
+              "title": "Best Marketing Agency Delhi for Business Growth - Brandent",
+              "text": "Best Marketing Agency in Delhi for Startups and Growing Businesses This is where Brandent stands out as a trusted partner for busi..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Justdial",
+              "domain": "www.justdial.com",
+              "url": "https://www.justdial.com/Delhi/Marketing-Agencies-in-Rajender-Nagar/nct-10312406",
+              "title": "Top Marketing Agencies in Rajender Nagar - Delhi",
+              "text": "# Popular Marketing Agencies in Rajender Nagar, Delhi * 2 Yrs in Business Daworld 4.449 Ratings Delhi - 13.74 km Ask for Price Cal..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "sitekaro.com",
+              "domain": "sitekaro.com",
+              "url": "https://sitekaro.com/blog/affordable-digital-marketing-services-in-delhi",
+              "title": "Affordable Digital Marketing Services in Delhi for Small ...",
+              "text": "Affordable Digital Marketing Services in Delhi for Small Businesses – WebDesino: Your Growth Partner | Sitekaro Blog Affordable Di..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.morispr.com",
+          "title": "Top 10 Digital Marketing Agencies in Delhi NCR for 2026 - Moris",
+          "url": "https://www.morispr.com/delhi-ncrs-top-digital-marketing-agency-year-india-delhi-delhi-ncr",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.morispr.com › delhi-ncrs-top-digital-marke...",
+          "website_name": "morispr.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Delhi NCR's top 10 marketing agencies for 2026. Moris Media leads the pack with innovative strategies and proven results. Trust the experts for your ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Delhi NCR's",
+            "marketing",
+            "for"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "डिजिटल मार्केटिंग के लिए कौन सी कंपनी बेस्ट है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "मार्केटिंग कैसे स्टार्ट करें?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "dir.indiamart.com",
+          "title": "Marketing Services, Media Budgeting in New Delhi",
+          "url": "https://dir.indiamart.com/new-delhi/marketing-services.html",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://dir.indiamart.com › ... › Marketing Services",
+          "website_name": "IndiaMART",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Our digital marketing experts create customized influencer marketing strategies that help businesses build trust, reach more customers, and increase brand value ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "marketing"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://dir.indiamart.com/new-delhi/marketing-services.html#:~:text=Our%20digital%20marketing%20experts%20create,customers%2C%20and%20increase%20brand%20value.",
+              "domain": "dir.indiamart.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "Digital Agency Delhi",
+          "description": "5+ years in business · New Delhi, Delhi \nOpen 24 hours \nProvides: Business to Business \n",
+          "domain": "digitalagencydelhi.com",
+          "phone": "098705 93623",
+          "booking_url": null,
+          "url": "https://digitalagencydelhi.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 112,
+            "rating_max": 5
+          },
+          "cid": "2560809450098842267",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+          "description": "10+ years in business · Noida, Uttar Pradesh \nOpen 24 hours \nProvides: Best Digital Marketing Agency Near Me \n",
+          "domain": "praharx.com",
+          "phone": "088028 01381",
+          "booking_url": null,
+          "url": "https://praharx.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 353,
+            "rating_max": 5
+          },
+          "cid": "17364800834406044605",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "MATEBIZ PVT. LTD.",
+          "description": "10+ years in business · New Delhi, Delhi \nClosed · Opens 10 AM Mon \nProvides: Business to Business \n",
+          "domain": "www.matebiz.com",
+          "phone": "088605 22244",
+          "booking_url": null,
+          "url": "https://www.matebiz.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 264,
+            "rating_max": 5
+          },
+          "cid": "6663108688645424336",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "www.justdial.com",
+          "title": "Top Marketing Agencies in Rajender Nagar - Delhi",
+          "url": "https://www.justdial.com/Delhi/Marketing-Agencies-in-Rajender-Nagar/nct-10312406",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.justdial.com › ... › 18351+ Listings",
+          "website_name": "Justdial",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "18351 Marketing Agencies in Rajender Nagar, Delhi. Find ✓Digital Marketing Services, ✓Internet Website Developers, ✓Advertising Agencies, ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "18351 Marketing Agencies in Rajender Nagar, Delhi"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "agencies.semrush.com",
+          "title": "Best IT Digital Marketing Agencies for Enterprise Business ...",
+          "url": "https://agencies.semrush.com/list/information-technology/new-delhi/enterprise-business/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://agencies.semrush.com › list › new-delhi › enterp...",
+          "website_name": "Semrush Agency Partners",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "List of TOP 3 IT Digital Marketing Agencies for Enterprise Business in New Delhi 2026. Starting from $1,000 e intelligence. Rankings $41,762,176+ Revenue ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Marketing",
+            "for",
+            "Delhi"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "sitekaro.com",
+          "title": "Affordable Digital Marketing Services in Delhi for Small ...",
+          "url": "https://sitekaro.com/blog/affordable-digital-marketing-services-in-delhi",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://sitekaro.com › blog › affordable-digital-marketi...",
+          "website_name": "sitekaro.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "10 Nov 2025 — Affordable Digital Marketing Services in Delhi for Small Businesses. We Serve All Across Delhi NCR. Company in Delhi/NCR for Local BusinessBest ...",
+          "pre_snippet": "11/10/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Affordable Digital Marketing Services in Delhi for Small Businesses"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-11-10 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "adianshmedia.co.in",
+          "title": "Startup & SaaS Marketing Agency in New Delhi | B2B Growth",
+          "url": "https://adianshmedia.co.in/new-delhi/industries/startups-saas/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://adianshmedia.co.in › New Delhi › Industries",
+          "website_name": "AdiAnsh Media",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Marketing for startups and SaaS companies in New Delhi : positioning and branding, websites, SEO and AI-search visibility, LinkedIn and performance campaigns ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Marketing for startups and SaaS companies in New Delhi"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "appryze.in",
+          "title": "Best Marketing Agencies in Delhi NCR: 8 Checked - Appryze",
+          "url": "https://appryze.in/blog/digital-marketing-agencies-delhi/best-agencies-delhi",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://appryze.in › blog › best-agencies-delhi",
+          "website_name": "appryze.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "3 Nov 2026 — Eight marketing agencies in Delhi NCR, checked on their own websites, plus a scorecard, a stage-by-stage fit guide, rupee fee structures and ...",
+          "pre_snippet": "11/03/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Eight marketing agencies in Delhi NCR"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-03 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "brandent.in",
+          "title": "Best Marketing Agency Delhi for Business Growth",
+          "url": "https://brandent.in/best-marketing-agency-in-delhi-for-startups-and-growing-businesses/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://brandent.in › Blogs",
+          "website_name": "Brandent",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "2 May 2026 — Need the best marketing agency Delhi? Brandent provides SEO, Graphic, Video editing, and digital marketing services to drive traffic, leads, ...",
+          "pre_snippet": "05/02/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Brandent provides SEO, Graphic, Video editing, and digital marketing services"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-05-02 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "www.ryukify.com",
+          "title": "Best & Trusted Digital Marketing Agency in Delhi NCR Near Me",
+          "url": "https://www.ryukify.com/digital-marketing-agency-in-delhi",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.ryukify.com › digital-marketing-agency-in-...",
+          "website_name": "ryukify.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Our digital marketing services for small businesses, offer affordable solutions which enable startups and local brands to achieve fast business development. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "marketing",
+            "for",
+            "startups"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.ryukify.com/digital-marketing-agency-in-delhi#:~:text=How%20soon%20can%20I%20see",
+              "domain": "www.ryukify.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

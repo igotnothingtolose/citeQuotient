@@ -1,0 +1,282 @@
+{
+  "id": "12041753-3391-0626-0000-54d956823548",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0249 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-54d956823548"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best niacinamide serum brands in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C02|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best niacinamide serum brands in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:20 +00:00",
+      "markdown": "The best niacinamide serum brands in India depend on your skin type and the concentration your skin can tolerate.[theelement.skin](https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=How%20to%20choose%20your%20niacinamide%20serum.%20Match,starting%20point.%20Oily%2C%20acne-prone%20or%20pigmented%20skin%3F) For beginners or sensitive skin, a 5% formula works best, whereas oily skin and stubborn dark spots respond well to 10%.[theelement.skin](https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=Table_title%3A%20Which%20niacinamide%20strength%20for%20which%20skin%3F,%28often%20with%20bakuchiol%2Falpha%20arbutin%29%20%7C%20Stronger%20tone-evening%3B)\n\n| Brand & Product | Concentration | Best For | Key Supporting Actives |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** (10% Niacinamide Face Serum) | 10% | Oily skin & overall clarity | Zinc PCA (for sebum control), Matmarine |\n| **The Ordinary** (Niacinamide 10% + Zinc 1%) | 10% | Very oily, acne-prone skin & congestion | 1% Zinc PCA |\n| **Deconstruct** (Clearing Serum) | 5% | Beginners, sensitive skin & dark spots | 2% Alpha Arbutin (fades marks gently) |\n| **The Derma Co** (5% or 10% Niacinamide Serum) | 5% or 10% | Budget-friendly daily oil control | Zinc PCA (in the 10% variant) |\n| **Plum** (10% Niacinamide & Rice Water Serum) | 10% | Dullness, uneven tone & lightweight hydration | Fermented Rice Water, Squalane |\n| **Paula’s Choice** (10% Niacinamide Booster) | 10% | Normal to dry skin & anti-aging (Premium) | Vitamin C (Ascorbyl Glucoside), Licorice Root |\n| **La Roche-Posay** (Mela B3 Serum) | 10% | Stubborn hyperpigmentation (Clinical-grade) | Melasyl, LHA |\n\n### Quick Buying Tips\n\n* **Start low:** If you have never used active serums before, choose a **5% concentration** (like Deconstruct or The Derma Co 5%).[www.pingmedoc.com](https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=The%20main%20decision%20is%20strength%2C%20and%20how,Texture%3A%20a%20water-light%20serum%20suits%20Indian%20humidity.) Jumping straight to 10% can sometimes cause temporary flushing or irritation on sensitive skin.[www.pingmedoc.com](https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=Best%20Niacinamide%20Serum%20in%20India.%20Niacinamide%20%28vitamin,sensitive%20skin.%20Higher%20is%20not%20always%20better.)\n* **Check the pairings:** Look for **Zinc PCA** if excess oil and open pores are your main issues, or **Alpha Arbutin** if you want to fade post-acne marks faster.[thedeconstruct.in](https://thedeconstruct.in/blogs/niacinamide/best-niacinamide-serums-in-india#:~:text=Table_content%3A%20%7C%20Formula%20%7C%20Key%20Benefits%20%7C,barrier%20repair%20%7C%20Dry%20%26%20sensitive%20%7C)\n* **Always use sunscreen:** Niacinamide helps fade dark spots, but daily broad-spectrum sunscreen is mandatory to stop UV rays from creating new pigmentation.[indiantelevision.com](https://indiantelevision.com/mam/best-niacinamide-serums-in-india-for-hyperpigmentation-dark-spots/#:~:text=When%20paired%20with%20a%20gentle%20papaya%20face,a%20broad-spectrum%20SPF%2050%20sunscreen%20is%20essential.)\n\nHelp me pick one based on my skin type -> Help me choose the right niacinamide serum based on my skin type and main skin concerns.\n\nShow how to layer niacinamide in a routine -> Explain how to properly layer a niacinamide serum in a morning and night skincare routine, and what ingredients to avoid mixing.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum for Indian Skin (2026) - The Element",
+          "snippet": "How to choose your niacinamide serum. Match the strength to your concern \n(see the table above). Look for a supporting active — zinc for oil, \nbakuchiol or alpha ...",
+          "domain": "theelement.skin",
+          "url": "https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=How%20to%20choose%20your%20niacinamide%20serum.%20Match,starting%20point.%20Oily%2C%20acne-prone%20or%20pigmented%20skin%3F",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTYjlN9TZiD67noZl-B2mln8Bb8ieK9EKNey-y3hcy2BLaZhM1rmSgZ44KPvDGS3Bam54_A0ItXWjpGmo_OptL8_eG2R4szQSLr9Q",
+          "source_name": "The Element",
+          "publication_date": null,
+          "markdown": "The best niacinamide serum brands in India depend on your skin type and the concentration your skin can tolerate."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum for Indian Skin (2026) - The Element",
+          "snippet": "Table_title: Which niacinamide strength for which skin? Table_content: | \nYour skin | Strength to look for | Why | | --- | --- | --- | | Sensitive / \nfirst-time /...",
+          "domain": "theelement.skin",
+          "url": "https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=Table_title%3A%20Which%20niacinamide%20strength%20for%20which%20skin%3F,(often%20with%20bakuchiol%2Falpha%20arbutin)%20%7C%20Stronger%20tone-evening%3B",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTYjlN9TZiD67noZl-B2mln8Bb8ieK9EKNey-y3hcy2BLaZhM1rmSgZ44KPvDGS3Bam54_A0ItXWjpGmo_OptL8_eG2R4szQSLr9Q",
+          "source_name": "The Element",
+          "publication_date": null,
+          "markdown": "For beginners or sensitive skin, a 5% formula works best, whereas oily skin and stubborn dark spots respond well to 10%."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum in India 2026 — 5% vs 10% Picks",
+          "snippet": "The main decision is strength, and how gently to start. How to choose. \nStrength: 5% is the sensible starting point for most people, and enough for \nmany; 10% is ...",
+          "domain": "www.pingmedoc.com",
+          "url": "https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=The%20main%20decision%20is%20strength%2C%20and%20how,Texture%3A%20a%20water-light%20serum%20suits%20Indian%20humidity.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-5Mt0FIVY4Zgvu1eGutAs0ccpPUkb4Ih5LhSqQcu_ydXFqxvHehg5LCOfpd-ipHNvCojsbtqqPnloaQpBmANSEkDjr-U4nwdUIPjG",
+          "source_name": "PingMeDoc",
+          "publication_date": null,
+          "markdown": "If you have never used active serums before, choose a **5% concentration** (like Deconstruct or The Derma Co 5%)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serum in India 2026 — 5% vs 10% Picks",
+          "snippet": "Best Niacinamide Serum in India. Niacinamide (vitamin B3) is one of the \nbetter-tolerated skincare actives. It helps regulate oil, supports the skin \nbarrier and ...",
+          "domain": "www.pingmedoc.com",
+          "url": "https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=Best%20Niacinamide%20Serum%20in%20India.%20Niacinamide%20(vitamin,sensitive%20skin.%20Higher%20is%20not%20always%20better.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-5Mt0FIVY4Zgvu1eGutAs0ccpPUkb4Ih5LhSqQcu_ydXFqxvHehg5LCOfpd-ipHNvCojsbtqqPnloaQpBmANSEkDjr-U4nwdUIPjG",
+          "source_name": "PingMeDoc",
+          "publication_date": null,
+          "markdown": "Jumping straight to 10% can sometimes cause temporary flushing or irritation on sensitive skin."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serums in India for Men & Women - Deconstruct",
+          "snippet": "Table_content: | Formula | Key Benefits | Best For | Suitable Skin Type | | \n--- | --- | --- | --- | | 5% Niacinamide + 2% Alpha Arbutin | Brightens, \nreduces pig...",
+          "domain": "thedeconstruct.in",
+          "url": "https://thedeconstruct.in/blogs/niacinamide/best-niacinamide-serums-in-india#:~:text=Table_content%3A%20%7C%20Formula%20%7C%20Key%20Benefits%20%7C,barrier%20repair%20%7C%20Dry%20%26%20sensitive%20%7C",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS5EM3_vwVrNv1t-whMfM6S9ZT7YU4oxWnkeNZ5TL5lOuECKbNG3crgw8k27LLj81lL4WzJhrpqde4LO2cgIzkjkVJbYiAyHIpKjvt0",
+          "source_name": "Deconstruct",
+          "publication_date": null,
+          "markdown": "Look for **Zinc PCA** if excess oil and open pores are your main issues, or **Alpha Arbutin** if you want to fade post-acne marks faster."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Niacinamide Serums in India for Hyperpigmentation & Dark Spots",
+          "snippet": "When paired with a gentle papaya face wash, this process can help reduce \nvisible pigmentation while keeping the skin fresh and cleansed. Did You \nKnow? Niacinami...",
+          "domain": "indiantelevision.com",
+          "url": "https://indiantelevision.com/mam/best-niacinamide-serums-in-india-for-hyperpigmentation-dark-spots/#:~:text=When%20paired%20with%20a%20gentle%20papaya%20face,a%20broad-spectrum%20SPF%2050%20sunscreen%20is%20essential.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQlxM9jsV97MZXTpoRqz750CK1QGCZqw-v85FU_xoJzXI7k9gnW1WBxiEXxkaygS1Wz2L_hu8yi4iq_UjWLrBCCrlieobcHg9PNarw_au-E",
+          "source_name": "Indian Television",
+          "publication_date": null,
+          "markdown": "Niacinamide helps fade dark spots, but daily broad-spectrum sunscreen is mandatory to stop UV rays from creating new pigmentation."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best niacinamide serum brands in India depend on your skin type and the concentration your skin can tolerate.[theelement.skin](https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=How%20to%20choose%20your%20niacinamide%20serum.%20Match,starting%20point.%20Oily%2C%20acne-prone%20or%20pigmented%20skin%3F) For beginners or sensitive skin, a 5% formula works best, whereas oily skin and stubborn dark spots respond well to 10%.[theelement.skin](https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=Table_title%3A%20Which%20niacinamide%20strength%20for%20which%20skin%3F,%28often%20with%20bakuchiol%2Falpha%20arbutin%29%20%7C%20Stronger%20tone-evening%3B)",
+          "original_text": "The best niacinamide serum brands in India depend on your skin type and the concentration your skin can tolerate. For beginners or sensitive skin, a 5% formula works best, whereas oily skin and stubborn dark spots respond well to 10%.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serum for Indian Skin (2026) - The Element",
+              "snippet": "How to choose your niacinamide serum. Match the strength to your concern \n(see the table above). Look for a supporting active — zinc for oil, \nbakuchiol or alpha ...",
+              "domain": "theelement.skin",
+              "url": "https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=How%20to%20choose%20your%20niacinamide%20serum.%20Match,starting%20point.%20Oily%2C%20acne-prone%20or%20pigmented%20skin%3F",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTYjlN9TZiD67noZl-B2mln8Bb8ieK9EKNey-y3hcy2BLaZhM1rmSgZ44KPvDGS3Bam54_A0ItXWjpGmo_OptL8_eG2R4szQSLr9Q",
+              "source_name": "The Element",
+              "publication_date": null,
+              "markdown": "The best niacinamide serum brands in India depend on your skin type and the concentration your skin can tolerate."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serum for Indian Skin (2026) - The Element",
+              "snippet": "Table_title: Which niacinamide strength for which skin? Table_content: | \nYour skin | Strength to look for | Why | | --- | --- | --- | | Sensitive / \nfirst-time /...",
+              "domain": "theelement.skin",
+              "url": "https://theelement.skin/blogs/protect/best-niacinamide-serum-for-indian-skin-2026-how-to-choose-the-right#:~:text=Table_title%3A%20Which%20niacinamide%20strength%20for%20which%20skin%3F,(often%20with%20bakuchiol%2Falpha%20arbutin)%20%7C%20Stronger%20tone-evening%3B",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTYjlN9TZiD67noZl-B2mln8Bb8ieK9EKNey-y3hcy2BLaZhM1rmSgZ44KPvDGS3Bam54_A0ItXWjpGmo_OptL8_eG2R4szQSLr9Q",
+              "source_name": "The Element",
+              "publication_date": null,
+              "markdown": "For beginners or sensitive skin, a 5% formula works best, whereas oily skin and stubborn dark spots respond well to 10%."
+            }
+          ]
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| Brand & Product | Concentration | Best For | Key Supporting Actives |\n| :--- | :--- | :--- | :--- |\n| **Minimalist** (10% Niacinamide Face Serum) | 10% | Oily skin & overall clarity | Zinc PCA (for sebum control), Matmarine |\n| **The Ordinary** (Niacinamide 10% + Zinc 1%) | 10% | Very oily, acne-prone skin & congestion | 1% Zinc PCA |\n| **Deconstruct** (Clearing Serum) | 5% | Beginners, sensitive skin & dark spots | 2% Alpha Arbutin (fades marks gently) |\n| **The Derma Co** (5% or 10% Niacinamide Serum) | 5% or 10% | Budget-friendly daily oil control | Zinc PCA (in the 10% variant) |\n| **Plum** (10% Niacinamide & Rice Water Serum) | 10% | Dullness, uneven tone & lightweight hydration | Fermented Rice Water, Squalane |\n| **Paula’s Choice** (10% Niacinamide Booster) | 10% | Normal to dry skin & anti-aging (Premium) | Vitamin C (Ascorbyl Glucoside), Licorice Root |\n| **La Roche-Posay** (Mela B3 Serum) | 10% | Stubborn hyperpigmentation (Clinical-grade) | Melasyl, LHA |",
+          "original_text": "Brand & Product\tConcentration\tBest For\tKey Supporting Actives\nMinimalist (10% Niacinamide Face Serum)\t10%\tOily skin & overall clarity\tZinc PCA (for sebum control), Matmarine\nThe Ordinary (Niacinamide 10% + Zinc 1%)\t10%\tVery oily, acne-prone skin & congestion\t1% Zinc PCA\nDeconstruct (Clearing Serum)\t5%\tBeginners, sensitive skin & dark spots\t2% Alpha Arbutin (fades marks gently)\nThe Derma Co (5% or 10% Niacinamide Serum)\t5% or 10%\tBudget-friendly daily oil control\tZinc PCA (in the 10% variant)\nPlum (10% Niacinamide & Rice Water Serum)\t10%\tDullness, uneven tone & lightweight hydration\tFermented Rice Water, Squalane\nPaula’s Choice (10% Niacinamide Booster)\t10%\tNormal to dry skin & anti-aging (Premium)\tVitamin C (Ascorbyl Glucoside), Licorice Root\nLa Roche-Posay (Mela B3 Serum)\t10%\tStubborn hyperpigmentation (Clinical-grade)\tMelasyl, LHA",
+          "table": {
+            "table_header": [
+              "Brand & Product",
+              "Concentration",
+              "Best For",
+              "Key Supporting Actives"
+            ],
+            "table_content": [
+              [
+                "Minimalist (10% Niacinamide Face Serum)",
+                "10%",
+                "Oily skin & overall clarity",
+                "Zinc PCA (for sebum control), Matmarine"
+              ],
+              [
+                "The Ordinary (Niacinamide 10% + Zinc 1%)",
+                "10%",
+                "Very oily, acne-prone skin & congestion",
+                "1% Zinc PCA"
+              ],
+              [
+                "Deconstruct (Clearing Serum)",
+                "5%",
+                "Beginners, sensitive skin & dark spots",
+                "2% Alpha Arbutin (fades marks gently)"
+              ],
+              [
+                "The Derma Co (5% or 10% Niacinamide Serum)",
+                "5% or 10%",
+                "Budget-friendly daily oil control",
+                "Zinc PCA (in the 10% variant)"
+              ],
+              [
+                "Plum (10% Niacinamide & Rice Water Serum)",
+                "10%",
+                "Dullness, uneven tone & lightweight hydration",
+                "Fermented Rice Water, Squalane"
+              ],
+              [
+                "Paula’s Choice (10% Niacinamide Booster)",
+                "10%",
+                "Normal to dry skin & anti-aging (Premium)",
+                "Vitamin C (Ascorbyl Glucoside), Licorice Root"
+              ],
+              [
+                "La Roche-Posay (Mela B3 Serum)",
+                "10%",
+                "Stubborn hyperpigmentation (Clinical-grade)",
+                "Melasyl, LHA"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Quick Buying Tips",
+          "original_text": "Quick Buying Tips",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Start low:** If you have never used active serums before, choose a **5% concentration** (like Deconstruct or The Derma Co 5%).[www.pingmedoc.com](https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=The%20main%20decision%20is%20strength%2C%20and%20how,Texture%3A%20a%20water-light%20serum%20suits%20Indian%20humidity.) Jumping straight to 10% can sometimes cause temporary flushing or irritation on sensitive skin.[www.pingmedoc.com](https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=Best%20Niacinamide%20Serum%20in%20India.%20Niacinamide%20%28vitamin,sensitive%20skin.%20Higher%20is%20not%20always%20better.)\n* **Check the pairings:** Look for **Zinc PCA** if excess oil and open pores are your main issues, or **Alpha Arbutin** if you want to fade post-acne marks faster.[thedeconstruct.in](https://thedeconstruct.in/blogs/niacinamide/best-niacinamide-serums-in-india#:~:text=Table_content%3A%20%7C%20Formula%20%7C%20Key%20Benefits%20%7C,barrier%20repair%20%7C%20Dry%20%26%20sensitive%20%7C)\n* **Always use sunscreen:** Niacinamide helps fade dark spots, but daily broad-spectrum sunscreen is mandatory to stop UV rays from creating new pigmentation.[indiantelevision.com](https://indiantelevision.com/mam/best-niacinamide-serums-in-india-for-hyperpigmentation-dark-spots/#:~:text=When%20paired%20with%20a%20gentle%20papaya%20face,a%20broad-spectrum%20SPF%2050%20sunscreen%20is%20essential.)",
+          "original_text": "Start low: If you have never used active serums before, choose a 5% concentration (like Deconstruct or The Derma Co 5%). Jumping straight to 10% can sometimes cause temporary flushing or irritation on sensitive skin.\nCheck the pairings: Look for Zinc PCA if excess oil and open pores are your main issues, or Alpha Arbutin if you want to fade post-acne marks faster.\nAlways use sunscreen: Niacinamide helps fade dark spots, but daily broad-spectrum sunscreen is mandatory to stop UV rays from creating new pigmentation.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serum in India 2026 — 5% vs 10% Picks",
+              "snippet": "The main decision is strength, and how gently to start. How to choose. \nStrength: 5% is the sensible starting point for most people, and enough for \nmany; 10% is ...",
+              "domain": "www.pingmedoc.com",
+              "url": "https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=The%20main%20decision%20is%20strength%2C%20and%20how,Texture%3A%20a%20water-light%20serum%20suits%20Indian%20humidity.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-5Mt0FIVY4Zgvu1eGutAs0ccpPUkb4Ih5LhSqQcu_ydXFqxvHehg5LCOfpd-ipHNvCojsbtqqPnloaQpBmANSEkDjr-U4nwdUIPjG",
+              "source_name": "PingMeDoc",
+              "publication_date": null,
+              "markdown": "If you have never used active serums before, choose a **5% concentration** (like Deconstruct or The Derma Co 5%)."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serum in India 2026 — 5% vs 10% Picks",
+              "snippet": "Best Niacinamide Serum in India. Niacinamide (vitamin B3) is one of the \nbetter-tolerated skincare actives. It helps regulate oil, supports the skin \nbarrier and ...",
+              "domain": "www.pingmedoc.com",
+              "url": "https://www.pingmedoc.com/pharmacy/buying-guides/best-niacinamide-serum#:~:text=Best%20Niacinamide%20Serum%20in%20India.%20Niacinamide%20(vitamin,sensitive%20skin.%20Higher%20is%20not%20always%20better.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-5Mt0FIVY4Zgvu1eGutAs0ccpPUkb4Ih5LhSqQcu_ydXFqxvHehg5LCOfpd-ipHNvCojsbtqqPnloaQpBmANSEkDjr-U4nwdUIPjG",
+              "source_name": "PingMeDoc",
+              "publication_date": null,
+              "markdown": "Jumping straight to 10% can sometimes cause temporary flushing or irritation on sensitive skin."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serums in India for Men & Women - Deconstruct",
+              "snippet": "Table_content: | Formula | Key Benefits | Best For | Suitable Skin Type | | \n--- | --- | --- | --- | | 5% Niacinamide + 2% Alpha Arbutin | Brightens, \nreduces pig...",
+              "domain": "thedeconstruct.in",
+              "url": "https://thedeconstruct.in/blogs/niacinamide/best-niacinamide-serums-in-india#:~:text=Table_content%3A%20%7C%20Formula%20%7C%20Key%20Benefits%20%7C,barrier%20repair%20%7C%20Dry%20%26%20sensitive%20%7C",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcS5EM3_vwVrNv1t-whMfM6S9ZT7YU4oxWnkeNZ5TL5lOuECKbNG3crgw8k27LLj81lL4WzJhrpqde4LO2cgIzkjkVJbYiAyHIpKjvt0",
+              "source_name": "Deconstruct",
+              "publication_date": null,
+              "markdown": "Look for **Zinc PCA** if excess oil and open pores are your main issues, or **Alpha Arbutin** if you want to fade post-acne marks faster."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Niacinamide Serums in India for Hyperpigmentation & Dark Spots",
+              "snippet": "When paired with a gentle papaya face wash, this process can help reduce \nvisible pigmentation while keeping the skin fresh and cleansed. Did You \nKnow? Niacinami...",
+              "domain": "indiantelevision.com",
+              "url": "https://indiantelevision.com/mam/best-niacinamide-serums-in-india-for-hyperpigmentation-dark-spots/#:~:text=When%20paired%20with%20a%20gentle%20papaya%20face,a%20broad-spectrum%20SPF%2050%20sunscreen%20is%20essential.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQlxM9jsV97MZXTpoRqz750CK1QGCZqw-v85FU_xoJzXI7k9gnW1WBxiEXxkaygS1Wz2L_hu8yi4iq_UjWLrBCCrlieobcHg9PNarw_au-E",
+              "source_name": "Indian Television",
+              "publication_date": null,
+              "markdown": "Niacinamide helps fade dark spots, but daily broad-spectrum sunscreen is mandatory to stop UV rays from creating new pigmentation."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "Help me pick one based on my skin type -> Help me choose the right niacinamide serum based on my skin type and main skin concerns.",
+          "original_text": "Help me pick one based on my skin type -> Help me choose the right niacinamide serum based on my skin type and main skin concerns.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Show how to layer niacinamide in a routine -> Explain how to properly layer a niacinamide serum in a morning and night skincare routine, and what ingredients to avoid mixing.",
+          "original_text": "Show how to layer niacinamide in a routine -> Explain how to properly layer a niacinamide serum in a morning and night skincare routine, and what ingredients to avoid mixing.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

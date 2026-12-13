@@ -1,0 +1,46 @@
+{
+  "name": "citequotient",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CiteQuotient: AI visibility (AEO) platform for agencies and brands. Phase 1 monorepo.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint . --cache --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "redis:start": "docker start cq-redis >/dev/null 2>&1 || docker run -d --name cq-redis -p 127.0.0.1:6379:6379 redis:8-alpine",
+    "redis:stop": "docker stop cq-redis",
+    "db:start": "supabase start --workdir packages/db",
+    "db:stop": "supabase stop --workdir packages/db",
+    "db:status": "supabase status --workdir packages/db",
+    "db:reset": "supabase db reset --workdir packages/db",
+    "db:generate": "pnpm --filter @cq/db generate",
+    "fixtures:verify": "pnpm --filter @cq/fixture-tools verify",
+    "fixtures:manifest": "pnpm --filter @cq/fixture-tools manifest"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-next": "catalog:",
+    "globals": "catalog:",
+    "prettier": "catalog:",
+    "tsx": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}

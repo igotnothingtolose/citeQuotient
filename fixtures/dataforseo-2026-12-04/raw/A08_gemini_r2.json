@@ -1,0 +1,184 @@
+{
+  "id": "12041753-3391-0626-0000-17b927ebb9f6",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0276 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-17b927ebb9f6"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "google ads ke liye best agency noida mein",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A08|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "google ads ke liye best agency noida mein",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:36 +00:00",
+      "markdown": "Noida mein Google Ads (PPC) ke liye kai achhi agencies hain, jinmein se aap apne business size aur budget ke hisaab se chun sakte hain:[rdswebtech.com](https://rdswebtech.com/google-ads-agency-noida#:~:text=We%20understand%20the%20market%20and%20competition%20in,your%20needs.%20%F0%9F%93%8A%20Our%20Google%20Ads%20Services.)\n\n### Top Google Ads Agencies in Noida\n\n| Agency Name | Location | Best For / Speciality |\n| :--- | :--- | :--- |\n| **EZ Rankings** | Sector 63, Noida | Mid-to-large businesses, data-driven PPC, aur full-funnel digital marketing (16+ saal ka anubhav). |\n| **Brandconn Digital** | Sector 63, Noida | B2B lead generation, Display Ads, aur performance marketing. |\n| **DigitalOye** | Noida | E-commerce ads, Search campaigns, aur ROI-focused strategies. |\n| **RDS Web & IT Solutions** | Sector 2, Noida | Small businesses, local lead generation, aur real estate/interior campaigns. |\n| **Brandinning** | Sector 18, Noida | Startups aur small businesses ke liye customized PPC aur landing page optimization. |\n\n---\n\n### Agency Chunte Samay In Baaton Ka Dhyan Rakhein\n\n* **Google Partner Badge:** Check karein ki agency **Google Certified Partner** hai ya nahi.[rdswebtech.com](https://rdswebtech.com/google-ads-agency-noida#:~:text=%F0%9F%92%A1%20Why%20Choose%20Us%20for%20Your%20Google,exactly%20how%20your%20budget%20is%20being%20used.)\n* **Account Ownership:** Hamesha sunishchit karein ki Google Ads account aapki apni email ID par bane aur billing direct Google ko ho, agency sirf management fee le.\n* **Conversion Tracking:** Agency se poochein ki kya woh Google Tag Manager aur GA4 ke zariye proper conversion tracking setup karegi.\n* **Case Studies:** Unse aapki industry (jaise Real Estate, E-commerce, ya B2B) se judi purani campaign reports ya case studies zaroor maangein.\n\nApne business ke liye monthly ad budget calculate karein -> Mujhe apne business ke liye Google Ads ka monthly budget aur expected leads estimate karna hai.\n\nAgency se poochne ke liye zaroori sawalon ki list dekhein -> Google Ads agency hire karne se pehle unse kaun-kaun se zaroori sawal poochne chahiye?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Google Ads Agency in Noida | PPC Experts - RDS Web & IT Solutions",
+          "snippet": "We understand the market and competition in Noida, Sector 18, Sector 62, \nand other areas—so we help you target smart. ✅ Performance-Driven Strategy. \nNo guesswor...",
+          "domain": "rdswebtech.com",
+          "url": "https://rdswebtech.com/google-ads-agency-noida#:~:text=We%20understand%20the%20market%20and%20competition%20in,your%20needs.%20%F0%9F%93%8A%20Our%20Google%20Ads%20Services.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8gEQDy_BPSzMcnwIgExoKZn5eOGBL23r_n-QV8zqTysco9E5LVw38XkTEpjvwtaV5h8Cf6x3s6TWOG2LqFtoNbiWidW0sFJ8x",
+          "source_name": "RDS Web & IT Solutions",
+          "publication_date": null,
+          "markdown": "Noida mein Google Ads (PPC) ke liye kai achhi agencies hain, jinmein se aap apne business size aur budget ke hisaab se chun sakte hain:"
+        },
+        {
+          "type": "gemini_source",
+          "title": "Google Ads Agency in Noida | PPC Experts - RDS Web & IT Solutions",
+          "snippet": "💡 Why Choose Us for Your Google Ads Campaign? ✅ Google-Certified \nProfessionals. Our team is trained and certified to manage high-performing \nGoogle Ads campaigns...",
+          "domain": "rdswebtech.com",
+          "url": "https://rdswebtech.com/google-ads-agency-noida#:~:text=%F0%9F%92%A1%20Why%20Choose%20Us%20for%20Your%20Google,exactly%20how%20your%20budget%20is%20being%20used.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8gEQDy_BPSzMcnwIgExoKZn5eOGBL23r_n-QV8zqTysco9E5LVw38XkTEpjvwtaV5h8Cf6x3s6TWOG2LqFtoNbiWidW0sFJ8x",
+          "source_name": "RDS Web & IT Solutions",
+          "publication_date": null,
+          "markdown": "Check karein ki agency **Google Certified Partner** hai ya nahi."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Noida mein Google Ads (PPC) ke liye kai achhi agencies hain, jinmein se aap apne business size aur budget ke hisaab se chun sakte hain:[rdswebtech.com](https://rdswebtech.com/google-ads-agency-noida#:~:text=We%20understand%20the%20market%20and%20competition%20in,your%20needs.%20%F0%9F%93%8A%20Our%20Google%20Ads%20Services.)",
+          "original_text": "Noida mein Google Ads (PPC) ke liye kai achhi agencies hain, jinmein se aap apne business size aur budget ke hisaab se chun sakte hain:",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Google Ads Agency in Noida | PPC Experts - RDS Web & IT Solutions",
+              "snippet": "We understand the market and competition in Noida, Sector 18, Sector 62, \nand other areas—so we help you target smart. ✅ Performance-Driven Strategy. \nNo guesswor...",
+              "domain": "rdswebtech.com",
+              "url": "https://rdswebtech.com/google-ads-agency-noida#:~:text=We%20understand%20the%20market%20and%20competition%20in,your%20needs.%20%F0%9F%93%8A%20Our%20Google%20Ads%20Services.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8gEQDy_BPSzMcnwIgExoKZn5eOGBL23r_n-QV8zqTysco9E5LVw38XkTEpjvwtaV5h8Cf6x3s6TWOG2LqFtoNbiWidW0sFJ8x",
+              "source_name": "RDS Web & IT Solutions",
+              "publication_date": null,
+              "markdown": "Noida mein Google Ads (PPC) ke liye kai achhi agencies hain, jinmein se aap apne business size aur budget ke hisaab se chun sakte hain:"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top Google Ads Agencies in Noida",
+          "original_text": "Top Google Ads Agencies in Noida",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Agency Name | Location | Best For / Speciality |\n| :--- | :--- | :--- |\n| **EZ Rankings** | Sector 63, Noida | Mid-to-large businesses, data-driven PPC, aur full-funnel digital marketing (16+ saal ka anubhav). |\n| **Brandconn Digital** | Sector 63, Noida | B2B lead generation, Display Ads, aur performance marketing. |\n| **DigitalOye** | Noida | E-commerce ads, Search campaigns, aur ROI-focused strategies. |\n| **RDS Web & IT Solutions** | Sector 2, Noida | Small businesses, local lead generation, aur real estate/interior campaigns. |\n| **Brandinning** | Sector 18, Noida | Startups aur small businesses ke liye customized PPC aur landing page optimization. |",
+          "original_text": "Agency Name\tLocation\tBest For / Speciality\nEZ Rankings\tSector 63, Noida\tMid-to-large businesses, data-driven PPC, aur full-funnel digital marketing (16+ saal ka anubhav).\nBrandconn Digital\tSector 63, Noida\tB2B lead generation, Display Ads, aur performance marketing.\nDigitalOye\tNoida\tE-commerce ads, Search campaigns, aur ROI-focused strategies.\nRDS Web & IT Solutions\tSector 2, Noida\tSmall businesses, local lead generation, aur real estate/interior campaigns.\nBrandinning\tSector 18, Noida\tStartups aur small businesses ke liye customized PPC aur landing page optimization.",
+          "table": {
+            "table_header": [
+              "Agency Name",
+              "Location",
+              "Best For / Speciality"
+            ],
+            "table_content": [
+              [
+                "EZ Rankings",
+                "Sector 63, Noida",
+                "Mid-to-large businesses, data-driven PPC, aur full-funnel digital marketing (16+ saal ka anubhav)."
+              ],
+              [
+                "Brandconn Digital",
+                "Sector 63, Noida",
+                "B2B lead generation, Display Ads, aur performance marketing."
+              ],
+              [
+                "DigitalOye",
+                "Noida",
+                "E-commerce ads, Search campaigns, aur ROI-focused strategies."
+              ],
+              [
+                "RDS Web & IT Solutions",
+                "Sector 2, Noida",
+                "Small businesses, local lead generation, aur real estate/interior campaigns."
+              ],
+              [
+                "Brandinning",
+                "Sector 18, Noida",
+                "Startups aur small businesses ke liye customized PPC aur landing page optimization."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Agency Chunte Samay In Baaton Ka Dhyan Rakhein",
+          "original_text": "Agency Chunte Samay In Baaton Ka Dhyan Rakhein",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Google Partner Badge:** Check karein ki agency **Google Certified Partner** hai ya nahi.[rdswebtech.com](https://rdswebtech.com/google-ads-agency-noida#:~:text=%F0%9F%92%A1%20Why%20Choose%20Us%20for%20Your%20Google,exactly%20how%20your%20budget%20is%20being%20used.)\n* **Account Ownership:** Hamesha sunishchit karein ki Google Ads account aapki apni email ID par bane aur billing direct Google ko ho, agency sirf management fee le.\n* **Conversion Tracking:** Agency se poochein ki kya woh Google Tag Manager aur GA4 ke zariye proper conversion tracking setup karegi.\n* **Case Studies:** Unse aapki industry (jaise Real Estate, E-commerce, ya B2B) se judi purani campaign reports ya case studies zaroor maangein.",
+          "original_text": "Google Partner Badge: Check karein ki agency Google Certified Partner hai ya nahi.\nAccount Ownership: Hamesha sunishchit karein ki Google Ads account aapki apni email ID par bane aur billing direct Google ko ho, agency sirf management fee le.\nConversion Tracking: Agency se poochein ki kya woh Google Tag Manager aur GA4 ke zariye proper conversion tracking setup karegi.\nCase Studies: Unse aapki industry (jaise Real Estate, E-commerce, ya B2B) se judi purani campaign reports ya case studies zaroor maangein.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Google Ads Agency in Noida | PPC Experts - RDS Web & IT Solutions",
+              "snippet": "💡 Why Choose Us for Your Google Ads Campaign? ✅ Google-Certified \nProfessionals. Our team is trained and certified to manage high-performing \nGoogle Ads campaigns...",
+              "domain": "rdswebtech.com",
+              "url": "https://rdswebtech.com/google-ads-agency-noida#:~:text=%F0%9F%92%A1%20Why%20Choose%20Us%20for%20Your%20Google,exactly%20how%20your%20budget%20is%20being%20used.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8gEQDy_BPSzMcnwIgExoKZn5eOGBL23r_n-QV8zqTysco9E5LVw38XkTEpjvwtaV5h8Cf6x3s6TWOG2LqFtoNbiWidW0sFJ8x",
+              "source_name": "RDS Web & IT Solutions",
+              "publication_date": null,
+              "markdown": "Check karein ki agency **Google Certified Partner** hai ya nahi."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Apne business ke liye monthly ad budget calculate karein -> Mujhe apne business ke liye Google Ads ka monthly budget aur expected leads estimate karna hai.",
+          "original_text": "Apne business ke liye monthly ad budget calculate karein -> Mujhe apne business ke liye Google Ads ka monthly budget aur expected leads estimate karna hai.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Agency se poochne ke liye zaroori sawalon ki list dekhein -> Google Ads agency hire karne se pehle unse kaun-kaun se zaroori sawal poochne chahiye?",
+          "original_text": "Agency se poochne ke liye zaroori sawalon ki list dekhein -> Google Ads agency hire karne se pehle unse kaun-kaun se zaroori sawal poochne chahiye?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

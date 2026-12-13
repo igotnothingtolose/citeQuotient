@@ -1,0 +1,24 @@
+{
+  "name": "@cq/config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Environment loading and validation for every service (step 01 section 4.6); plan definitions later.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sentry": "./src/sentry.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@sentry/core": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

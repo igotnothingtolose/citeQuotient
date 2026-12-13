@@ -1,0 +1,129 @@
+{
+  "id": "12041746-3391-0626-2000-4ade8af84d59",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-4ade8af84d59"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-4ade8af84d59"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-01 16:17:57 +00:00",
+      "markdown": "Albert Einstein (1879–1955) was a German-born theoretical physicist who developed the theory of relativity, one of the two pillars of modern physics alongside quantum mechanics.\n\n![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)\n\n---\n\n### Major Contributions\n\n* **Special Relativity (1905):** Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is independent of the motion of all observers. This introduced the famous mass-energy equivalence formula, $E = mc^2$.\n* **Photoelectric Effect (1905):** Demonstrated that light consists of discrete packets of energy (photons). This work was pivotal in establishing quantum theory and earned him the **1921 Nobel Prize in Physics**.\n* **Brownian Motion (1905):** Provided empirical evidence for the existence of atoms by mathematically explaining the random movement of particles suspended in a fluid.\n* **General Relativity (1915):** Redefined gravity not as an invisible force, but as a curvature of spacetime caused by mass and energy. This predicted phenomena like black holes and gravitational waves.\n\n### Key Milestones\n\n### Beyond Physics\n\nEinstein was an outspoken pacifist, civil rights advocate, and humanitarian. In 1939, he co-signed a letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons—a catalyst for the Manhattan Project—though he later became a vocal critic of nuclear proliferation.\n\nExplain the theory of relativity in simple terms -> Explain Albert Einstein's theories of special and general relativity in simple terms.\n\nExplore Einstein's 1905 Miracle Year papers -> What were the four papers Albert Einstein published in 1905 and why were they important?\n\nLearn about Einstein's views on quantum mechanics -> Why was Albert Einstein skeptical of quantum mechanics and what were his debates with Niels Bohr?",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Albert Einstein (1879–1955) was a German-born theoretical physicist who developed the theory of relativity, one of the two pillars of modern physics alongside quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who developed the theory of relativity, one of the two pillars of modern physics alongside quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "alt": "Albert Einstein in 1947",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10",
+              "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Major Contributions",
+          "original_text": "Major Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Special Relativity (1905):** Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is independent of the motion of all observers. This introduced the famous mass-energy equivalence formula, $E = mc^2$.\n* **Photoelectric Effect (1905):** Demonstrated that light consists of discrete packets of energy (photons). This work was pivotal in establishing quantum theory and earned him the **1921 Nobel Prize in Physics**.\n* **Brownian Motion (1905):** Provided empirical evidence for the existence of atoms by mathematically explaining the random movement of particles suspended in a fluid.\n* **General Relativity (1915):** Redefined gravity not as an invisible force, but as a curvature of spacetime caused by mass and energy. This predicted phenomena like black holes and gravitational waves.",
+          "original_text": "Special Relativity (1905): Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is independent of the motion of all observers. This introduced the famous mass-energy equivalence formula, E = mc^2.\nPhotoelectric Effect (1905): Demonstrated that light consists of discrete packets of energy (photons). This work was pivotal in establishing quantum theory and earned him the 1921 Nobel Prize in Physics.\nBrownian Motion (1905): Provided empirical evidence for the existence of atoms by mathematically explaining the random movement of particles suspended in a fluid.\nGeneral Relativity (1915): Redefined gravity not as an invisible force, but as a curvature of spacetime caused by mass and energy. This predicted phenomena like black holes and gravitational waves.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Key Milestones",
+          "original_text": "Key Milestones",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Beyond Physics",
+          "original_text": "Beyond Physics",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Einstein was an outspoken pacifist, civil rights advocate, and humanitarian. In 1939, he co-signed a letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons—a catalyst for the Manhattan Project—though he later became a vocal critic of nuclear proliferation.",
+          "original_text": "Einstein was an outspoken pacifist, civil rights advocate, and humanitarian. In 1939, he co-signed a letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons—a catalyst for the Manhattan Project—though he later became a vocal critic of nuclear proliferation.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Explain the theory of relativity in simple terms -> Explain Albert Einstein's theories of special and general relativity in simple terms.",
+          "original_text": "Explain the theory of relativity in simple terms -> Explain Albert Einstein's theories of special and general relativity in simple terms.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Explore Einstein's 1905 Miracle Year papers -> What were the four papers Albert Einstein published in 1905 and why were they important?",
+          "original_text": "Explore Einstein's 1905 Miracle Year papers -> What were the four papers Albert Einstein published in 1905 and why were they important?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Learn about Einstein's views on quantum mechanics -> Why was Albert Einstein skeptical of quantum mechanics and what were his debates with Niels Bohr?",
+          "original_text": "Learn about Einstein's views on quantum mechanics -> Why was Albert Einstein skeptical of quantum mechanics and what were his debates with Niels Bohr?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

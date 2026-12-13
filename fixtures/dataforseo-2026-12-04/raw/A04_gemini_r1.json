@@ -1,0 +1,167 @@
+{
+  "id": "12041753-3391-0626-0000-9242e4881a31",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0211 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-9242e4881a31"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best performance marketing agency in delhi ncr",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A04|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best performance marketing agency in delhi ncr",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "3.5 Flash-Lite",
+      "datetime": "2026-12-04 17:54:17 +00:00",
+      "markdown": "Choosing the \"best\" performance marketing agency in Delhi NCR depends heavily on your industry (e.g., E-commerce/D2C, B2B lead generation, or enterprise brand scaling) and your monthly ad budget.Here are some of the top performance marketing agencies in the Delhi NCR region known for delivering data-driven campaigns, ROI-focused strategies, and growth for brands:\n\n### 1. WatConsult (Dentsu)\n\n* **Overview:** A globally recognized digital and performance marketing agency with a major presence in Gurugram/Delhi NCR. They specialize in integrated digital marketing, ROI-driven performance campaigns, and programmatic advertising.\n* **Best for:** Large-scale enterprises and brands looking for comprehensive, multi-channel performance marketing.\n\n### 2. echoVME Digital\n\n* **Overview:** While headquartered in Chennai, they operate extensively across India, including Delhi NCR, offering ROI-focused digital marketing and performance-driven lead generation services.\n* **Best for:** E-commerce, B2B lead generation, and educational institutions.\n\n### 3. arm Worldwide\n\n* **Overview:** Based in Gurugram, arm Worldwide is a digital marketing and technology-led agency that heavily focuses on performance marketing, SEO, and paid media acquisition.\n* **Best for:** Performance campaigns backed by strong analytical tracking and martech integration.\n\n### 4. Techmagnate\n\n* **Overview:** Based in New Delhi, Techmagnate is well-known for combining SEO with high-converting paid search and performance marketing campaigns to drive organic and paid growth simultaneously.\n* **Best for:** Growth-stage startups and mid-market companies wanting to scale customer acquisition.\n\n### 5. Digidaya / Local Performance Specialists\n\n* **Overview:** There are several boutique and specialized performance marketing agencies in Noida and Gurugram focusing specifically on D2C (Direct-to-Consumer) brands, utilizing Meta and Google Ads to scale revenue profitably.\n* **Best for:** D2C brands looking for nimble, media-buying focused partners.\n\n---\n\n### Key Questions to Ask Before Choosing an Agency:\n\n* **Attribution Model:** How do they attribute conversions and track ROI (e.g., using Google Analytics 4, Shopify attribution, or third-party tools)?\n* **Platform Expertise:** Do they have certified specialists for the specific channels you want to scale (Google Ads, Meta, LinkedIn, Amazon/Flipkart ads)?\n* **Pricing Structure:** Are they working on a retainer fee, a percentage of ad spend, or a performance-linked model?\n\nWant to know what questions to ask when interviewing a performance marketing agency?\n\nWhat specific questions should I ask a performance marketing agency during an initial pitch or interview to ensure they are the right fit?",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 15,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Choosing the \"best\" performance marketing agency in Delhi NCR depends heavily on your industry (e.g., E-commerce/D2C, B2B lead generation, or enterprise brand scaling) and your monthly ad budget.Here are some of the top performance marketing agencies in the Delhi NCR region known for delivering data-driven campaigns, ROI-focused strategies, and growth for brands:",
+          "original_text": "Choosing the \"best\" performance marketing agency in Delhi NCR depends heavily on your industry (e.g., E-commerce/D2C, B2B lead generation, or enterprise brand scaling) and your monthly ad budget.Here are some of the top performance marketing agencies in the Delhi NCR region known for delivering data-driven campaigns, ROI-focused strategies, and growth for brands:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### 1. WatConsult (Dentsu)",
+          "original_text": "1. WatConsult (Dentsu)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Overview:** A globally recognized digital and performance marketing agency with a major presence in Gurugram/Delhi NCR. They specialize in integrated digital marketing, ROI-driven performance campaigns, and programmatic advertising.\n* **Best for:** Large-scale enterprises and brands looking for comprehensive, multi-channel performance marketing.",
+          "original_text": "Overview: A globally recognized digital and performance marketing agency with a major presence in Gurugram/Delhi NCR. They specialize in integrated digital marketing, ROI-driven performance campaigns, and programmatic advertising.\nBest for: Large-scale enterprises and brands looking for comprehensive, multi-channel performance marketing.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### 2. echoVME Digital",
+          "original_text": "2. echoVME Digital",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "* **Overview:** While headquartered in Chennai, they operate extensively across India, including Delhi NCR, offering ROI-focused digital marketing and performance-driven lead generation services.\n* **Best for:** E-commerce, B2B lead generation, and educational institutions.",
+          "original_text": "Overview: While headquartered in Chennai, they operate extensively across India, including Delhi NCR, offering ROI-focused digital marketing and performance-driven lead generation services.\nBest for: E-commerce, B2B lead generation, and educational institutions.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "### 3. arm Worldwide",
+          "original_text": "3. arm Worldwide",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "* **Overview:** Based in Gurugram, arm Worldwide is a digital marketing and technology-led agency that heavily focuses on performance marketing, SEO, and paid media acquisition.\n* **Best for:** Performance campaigns backed by strong analytical tracking and martech integration.",
+          "original_text": "Overview: Based in Gurugram, arm Worldwide is a digital marketing and technology-led agency that heavily focuses on performance marketing, SEO, and paid media acquisition.\nBest for: Performance campaigns backed by strong analytical tracking and martech integration.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "### 4. Techmagnate",
+          "original_text": "4. Techmagnate",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 9,
+          "markdown": "* **Overview:** Based in New Delhi, Techmagnate is well-known for combining SEO with high-converting paid search and performance marketing campaigns to drive organic and paid growth simultaneously.\n* **Best for:** Growth-stage startups and mid-market companies wanting to scale customer acquisition.",
+          "original_text": "Overview: Based in New Delhi, Techmagnate is well-known for combining SEO with high-converting paid search and performance marketing campaigns to drive organic and paid growth simultaneously.\nBest for: Growth-stage startups and mid-market companies wanting to scale customer acquisition.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 10,
+          "markdown": "### 5. Digidaya / Local Performance Specialists",
+          "original_text": "5. Digidaya / Local Performance Specialists",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 11,
+          "rank_absolute": 11,
+          "markdown": "* **Overview:** There are several boutique and specialized performance marketing agencies in Noida and Gurugram focusing specifically on D2C (Direct-to-Consumer) brands, utilizing Meta and Google Ads to scale revenue profitably.\n* **Best for:** D2C brands looking for nimble, media-buying focused partners.",
+          "original_text": "Overview: There are several boutique and specialized performance marketing agencies in Noida and Gurugram focusing specifically on D2C (Direct-to-Consumer) brands, utilizing Meta and Google Ads to scale revenue profitably.\nBest for: D2C brands looking for nimble, media-buying focused partners.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 12,
+          "rank_absolute": 12,
+          "markdown": "### Key Questions to Ask Before Choosing an Agency:",
+          "original_text": "Key Questions to Ask Before Choosing an Agency:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 13,
+          "rank_absolute": 13,
+          "markdown": "* **Attribution Model:** How do they attribute conversions and track ROI (e.g., using Google Analytics 4, Shopify attribution, or third-party tools)?\n* **Platform Expertise:** Do they have certified specialists for the specific channels you want to scale (Google Ads, Meta, LinkedIn, Amazon/Flipkart ads)?\n* **Pricing Structure:** Are they working on a retainer fee, a percentage of ad spend, or a performance-linked model?",
+          "original_text": "Attribution Model: How do they attribute conversions and track ROI (e.g., using Google Analytics 4, Shopify attribution, or third-party tools)?\nPlatform Expertise: Do they have certified specialists for the specific channels you want to scale (Google Ads, Meta, LinkedIn, Amazon/Flipkart ads)?\nPricing Structure: Are they working on a retainer fee, a percentage of ad spend, or a performance-linked model?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 14,
+          "rank_absolute": 14,
+          "markdown": "Want to know what questions to ask when interviewing a performance marketing agency?",
+          "original_text": "Want to know what questions to ask when interviewing a performance marketing agency?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 15,
+          "rank_absolute": 15,
+          "markdown": "What specific questions should I ask a performance marketing agency during an initial pitch or interview to ensure they are the right fit?",
+          "original_text": "What specific questions should I ask a performance marketing agency during an initial pitch or interview to ensure they are the right fit?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

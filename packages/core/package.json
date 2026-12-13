@@ -1,0 +1,18 @@
+{
+  "name": "@cq/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Metric layer and shared types: pure functions, no I/O (SP-34).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "id": "12041753-3391-0626-0000-e746535dedea",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1056 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-e746535dedea"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B10|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:57 +00:00",
+      "markdown": "छोटे व्यवसाय के लिए सबसे अच्छा CRM (Customer Relationship Management) सॉफ्टवेयर आपकी टीम के आकार, बजट और काम करने के तरीके पर निर्भर करता है।[attio.com](https://attio.com/f/best-crm-for-small-business#:~:text=Pricing%3A%20Free%20for%20up%20to%20two%20users%3B,the%20board%20shows%20what%20needs%20attention%20today.) भारत के छोटे व्यवसायों के लिए सबसे बेहतरीन विकल्प नीचे दिए गए हैं:[weekmate.in](https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.)\n\n| CRM सॉफ्टवेयर | किसके लिए सबसे अच्छा | मुख्य विशेषताएं | शुरुआती कीमत (लगभग) |\n| :--- | :--- | :--- | :--- |\n| **Zoho CRM** | भारतीय छोटे व्यवसायों और बजट-अनुकूल टीमों के लिए | GST बिलिंग सपोर्ट, WhatsApp इंटीग्रेशन, लीड मैनेजमेंट और आसान ऑटोमेशन। | फ्री (3 यूज़र्स तक); पेड ₹800/यूज़र/माह से शुरू |\n| **HubSpot CRM** | स्टार्टअप्स और मार्केटिंग-केंद्रित व्यवसायों के लिए | इस्तेमाल में बेहद आसान, ईमेल ट्रैकिंग, लाइव चैट और शानदार फ्री प्लान। | फ्री प्लान उपलब्ध; पेड ₹1,150/यूज़र/माह से शुरू |\n| **Freshsales** | सेल्स टीमों और AI ऑटोमेशन के लिए | इन-बिल्ट फोन और ईमेल, Freddy AI लीड स्कोरिंग, और WhatsApp इंटीग्रेशन। | फ्री (3 यूज़र्स तक); पेड ₹999/यूज़र/माह से शुरू |\n| **Pipedrive** | तेज़ सेल्स और डील ट्रैकिंग करने वाली टीमों के लिए | विजुअल सेल्स पाइपलाइन, आसान ड्रैग-एंड-ड्रॉप इंटरफ़ेस और एक्टिविटी रिमाइंडर। | 14-दिन का फ्री ट्रायल; पेड ₹1,250/यूज़र/माह से शुरू |\n| **Bigin (by Zoho)** | पहली बार CRM इस्तेमाल करने वाले बहुत छोटे व्यवसायों के लिए | सरल इंटरफ़ेस, बेसिक पाइपलाइन ट्रैकिंग और बेहद कम कीमत। | फ्री (1 यूज़र); पेड ₹400/यूज़र/माह से शुरू |\n\n### सही CRM कैसे चुनें?\n\n* **अगर आपका बजट कम है या आप भारतीय सपोर्ट चाहते हैं:** **Zoho CRM** या **Bigin** सबसे अच्छे विकल्प हैं क्योंकि ये रुपये (INR) में बिलिंग और भारतीय समय के अनुसार कस्टमर सपोर्ट देते हैं।[weekmate.in](https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.)\n* **अगर आपको बिना पैसे खर्च किए शुरुआत करनी है:[www.forbes.com](https://www.forbes.com/advisor/business/software/best-crm-small-business/#:~:text=Agile%20CRM%20offers%20one%20of%20the%20best,is%20also%20affordable.%20View%20More.%20*%20Freshsales.)** **HubSpot** का फ्री प्लान सबसे ज्यादा फीचर्स देता है।[attio.com](https://attio.com/f/best-crm-for-small-business#:~:text=HubSpot's%20free%20CRM%20is%20one%20of%20the,companies%2C%20deals%2C%20and%20tickets%20with%20email%20tracking.)\n* **अगर आपकी टीम का मुख्य काम WhatsApp और फोन कॉल पर है:[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=%E2%80%9CThe%20CRM%20is%20highly%20user-friendly%2C%20easy%20to,on%20the%20Android%20devices%20representatives%20actually%20use.)** **Zoho CRM** या **Freshsales** का चुनाव करें।[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.)\n\nZoho CRM और HubSpot की विस्तृत तुलना देखें -> Zoho CRM और HubSpot CRM के फीचर्स और कीमतों की विस्तृत तुलना करें\n\nमेरे व्यवसाय के प्रकार के अनुसार CRM सुझाएं -> मेरे छोटे व्यवसाय के लिए सही CRM चुनने में मेरी मदद करें",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best CRMs for small business in 2026 - Attio",
+          "snippet": "Pricing: Free for up to two users; Starter from $20/seat/month, up to ten \nusers; Professional from $90/seat/month (annual). Learn more: hubspot.com. \n* 3. Pipedr...",
+          "domain": "attio.com",
+          "url": "https://attio.com/f/best-crm-for-small-business#:~:text=Pricing%3A%20Free%20for%20up%20to%20two%20users%3B,the%20board%20shows%20what%20needs%20attention%20today.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQR1uz22jp07i_XgEtsYzhus55gp5i9rcTO3Nimf1O_blikOn7AeCzsDVvU63R9kG6CkzQtbl611Edr6q5zgxCqvbWFBw",
+          "source_name": "Attio",
+          "publication_date": null,
+          "markdown": "छोटे व्यवसाय के लिए सबसे अच्छा CRM (Customer Relationship Management) सॉफ्टवेयर आपकी टीम के आकार, बजट और काम करने के तरीके पर निर्भर करता है।"
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top 8 CRM Software for Small Businesses (2026 Comparison)",
+          "snippet": "Best For. Ease of Use. WeekMate CRM. ₹400/user/month. Small & growing \nIndian businesses. ⭐⭐⭐⭐⭐ Zoho CRM. $8.38/user/month. SMBs needing a \nfeature-rich CRM. ⭐⭐⭐⭐...",
+          "domain": "weekmate.in",
+          "url": "https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSumQS49MAcZJ-RjrCaRR3v4jYrwbrPWoffmvuPQ0Rlbj8PrewCuWLhwH6xQQsKKKqdDW_NxH9Qs5-yyjZPt4YhagNnq2vO",
+          "source_name": "WeekMate",
+          "publication_date": null,
+          "markdown": "भारत के छोटे व्यवसायों के लिए सबसे बेहतरीन विकल्प नीचे दिए गए हैं:"
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top 8 CRM Software for Small Businesses (2026 Comparison)",
+          "snippet": "Best For. Ease of Use. WeekMate CRM. ₹400/user/month. Small & growing \nIndian businesses. ⭐⭐⭐⭐⭐ Zoho CRM. $8.38/user/month. SMBs needing a \nfeature-rich CRM. ⭐⭐⭐⭐...",
+          "domain": "weekmate.in",
+          "url": "https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSumQS49MAcZJ-RjrCaRR3v4jYrwbrPWoffmvuPQ0Rlbj8PrewCuWLhwH6xQQsKKKqdDW_NxH9Qs5-yyjZPt4YhagNnq2vO",
+          "source_name": "WeekMate",
+          "publication_date": null,
+          "markdown": "**Zoho CRM** या **Bigin** सबसे अच्छे विकल्प हैं क्योंकि ये रुपये (INR) में बिलिंग और भारतीय समय के अनुसार कस्टमर सपोर्ट देते हैं।"
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best Small Business CRM Software Of 2026 - Forbes",
+          "snippet": "Agile CRM offers one of the best free plans you'll find. With support for \n10 users and myriad tools, you can generate leads, manage pipelines and \ntake care of b...",
+          "domain": "www.forbes.com",
+          "url": "https://www.forbes.com/advisor/business/software/best-crm-small-business/#:~:text=Agile%20CRM%20offers%20one%20of%20the%20best,is%20also%20affordable.%20View%20More.%20*%20Freshsales.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTIB8lp7VOfIVIydUMc2f37BPNAumpfnP5dK3z6otv84KY1VieFYAm4yY4Y5QYDDovhYVY7TCd4W-Hz3J0IbXTOlVsQWoc5IK6O",
+          "source_name": "Forbes",
+          "publication_date": null,
+          "markdown": "**अगर आपको बिना पैसे खर्च किए शुरुआत करनी है:**"
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRMs for small business in 2026 - Attio",
+          "snippet": "HubSpot's free CRM is one of the strongest starting points in the category, \nwith contact and deal tracking, email tracking, and a meeting scheduler at \nno cost. ...",
+          "domain": "attio.com",
+          "url": "https://attio.com/f/best-crm-for-small-business#:~:text=HubSpot's%20free%20CRM%20is%20one%20of%20the,companies%2C%20deals%2C%20and%20tickets%20with%20email%20tracking.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQR1uz22jp07i_XgEtsYzhus55gp5i9rcTO3Nimf1O_blikOn7AeCzsDVvU63R9kG6CkzQtbl611Edr6q5zgxCqvbWFBw",
+          "source_name": "Attio",
+          "publication_date": null,
+          "markdown": "**HubSpot** का फ्री प्लान सबसे ज्यादा फीचर्स देता है।"
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+          "snippet": "“The CRM is highly user-friendly, easy to navigate, and backed by \noutstanding customer support.” — Logaprasath Shanmugam, verified Google \nreviewer and FlowZo cu...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=%E2%80%9CThe%20CRM%20is%20highly%20user-friendly%2C%20easy%20to,on%20the%20Android%20devices%20representatives%20actually%20use.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "**अगर आपकी टीम का मुख्य काम WhatsApp और फोन कॉल पर है:**"
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+          "snippet": "Its wider ecosystem can connect sales with finance, service, campaigns and \nanalytics as the business becomes more structured. Best for: Professional \nservices, B...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "**Zoho CRM** या **Freshsales** का चुनाव करें।"
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "छोटे व्यवसाय के लिए सबसे अच्छा CRM (Customer Relationship Management) सॉफ्टवेयर आपकी टीम के आकार, बजट और काम करने के तरीके पर निर्भर करता है।[attio.com](https://attio.com/f/best-crm-for-small-business#:~:text=Pricing%3A%20Free%20for%20up%20to%20two%20users%3B,the%20board%20shows%20what%20needs%20attention%20today.) भारत के छोटे व्यवसायों के लिए सबसे बेहतरीन विकल्प नीचे दिए गए हैं:[weekmate.in](https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.)",
+          "original_text": "छोटे व्यवसाय के लिए सबसे अच्छा CRM (Customer Relationship Management) सॉफ्टवेयर आपकी टीम के आकार, बजट और काम करने के तरीके पर निर्भर करता है। भारत के छोटे व्यवसायों के लिए सबसे बेहतरीन विकल्प नीचे दिए गए हैं:",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRMs for small business in 2026 - Attio",
+              "snippet": "Pricing: Free for up to two users; Starter from $20/seat/month, up to ten \nusers; Professional from $90/seat/month (annual). Learn more: hubspot.com. \n* 3. Pipedr...",
+              "domain": "attio.com",
+              "url": "https://attio.com/f/best-crm-for-small-business#:~:text=Pricing%3A%20Free%20for%20up%20to%20two%20users%3B,the%20board%20shows%20what%20needs%20attention%20today.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQR1uz22jp07i_XgEtsYzhus55gp5i9rcTO3Nimf1O_blikOn7AeCzsDVvU63R9kG6CkzQtbl611Edr6q5zgxCqvbWFBw",
+              "source_name": "Attio",
+              "publication_date": null,
+              "markdown": "छोटे व्यवसाय के लिए सबसे अच्छा CRM (Customer Relationship Management) सॉफ्टवेयर आपकी टीम के आकार, बजट और काम करने के तरीके पर निर्भर करता है।"
+            },
+            {
+              "type": "gemini_source",
+              "title": "Top 8 CRM Software for Small Businesses (2026 Comparison)",
+              "snippet": "Best For. Ease of Use. WeekMate CRM. ₹400/user/month. Small & growing \nIndian businesses. ⭐⭐⭐⭐⭐ Zoho CRM. $8.38/user/month. SMBs needing a \nfeature-rich CRM. ⭐⭐⭐⭐...",
+              "domain": "weekmate.in",
+              "url": "https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSumQS49MAcZJ-RjrCaRR3v4jYrwbrPWoffmvuPQ0Rlbj8PrewCuWLhwH6xQQsKKKqdDW_NxH9Qs5-yyjZPt4YhagNnq2vO",
+              "source_name": "WeekMate",
+              "publication_date": null,
+              "markdown": "भारत के छोटे व्यवसायों के लिए सबसे बेहतरीन विकल्प नीचे दिए गए हैं:"
+            }
+          ]
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| CRM सॉफ्टवेयर | किसके लिए सबसे अच्छा | मुख्य विशेषताएं | शुरुआती कीमत (लगभग) |\n| :--- | :--- | :--- | :--- |\n| **Zoho CRM** | भारतीय छोटे व्यवसायों और बजट-अनुकूल टीमों के लिए | GST बिलिंग सपोर्ट, WhatsApp इंटीग्रेशन, लीड मैनेजमेंट और आसान ऑटोमेशन। | फ्री (3 यूज़र्स तक); पेड ₹800/यूज़र/माह से शुरू |\n| **HubSpot CRM** | स्टार्टअप्स और मार्केटिंग-केंद्रित व्यवसायों के लिए | इस्तेमाल में बेहद आसान, ईमेल ट्रैकिंग, लाइव चैट और शानदार फ्री प्लान। | फ्री प्लान उपलब्ध; पेड ₹1,150/यूज़र/माह से शुरू |\n| **Freshsales** | सेल्स टीमों और AI ऑटोमेशन के लिए | इन-बिल्ट फोन और ईमेल, Freddy AI लीड स्कोरिंग, और WhatsApp इंटीग्रेशन। | फ्री (3 यूज़र्स तक); पेड ₹999/यूज़र/माह से शुरू |\n| **Pipedrive** | तेज़ सेल्स और डील ट्रैकिंग करने वाली टीमों के लिए | विजुअल सेल्स पाइपलाइन, आसान ड्रैग-एंड-ड्रॉप इंटरफ़ेस और एक्टिविटी रिमाइंडर। | 14-दिन का फ्री ट्रायल; पेड ₹1,250/यूज़र/माह से शुरू |\n| **Bigin (by Zoho)** | पहली बार CRM इस्तेमाल करने वाले बहुत छोटे व्यवसायों के लिए | सरल इंटरफ़ेस, बेसिक पाइपलाइन ट्रैकिंग और बेहद कम कीमत। | फ्री (1 यूज़र); पेड ₹400/यूज़र/माह से शुरू |",
+          "original_text": "CRM सॉफ्टवेयर\tकिसके लिए सबसे अच्छा\tमुख्य विशेषताएं\tशुरुआती कीमत (लगभग)\nZoho CRM\tभारतीय छोटे व्यवसायों और बजट-अनुकूल टीमों के लिए\tGST बिलिंग सपोर्ट, WhatsApp इंटीग्रेशन, लीड मैनेजमेंट और आसान ऑटोमेशन।\tफ्री (3 यूज़र्स तक); पेड ₹800/यूज़र/माह से शुरू\nHubSpot CRM\tस्टार्टअप्स और मार्केटिंग-केंद्रित व्यवसायों के लिए\tइस्तेमाल में बेहद आसान, ईमेल ट्रैकिंग, लाइव चैट और शानदार फ्री प्लान।\tफ्री प्लान उपलब्ध; पेड ₹1,150/यूज़र/माह से शुरू\nFreshsales\tसेल्स टीमों और AI ऑटोमेशन के लिए\tइन-बिल्ट फोन और ईमेल, Freddy AI लीड स्कोरिंग, और WhatsApp इंटीग्रेशन।\tफ्री (3 यूज़र्स तक); पेड ₹999/यूज़र/माह से शुरू\nPipedrive\tतेज़ सेल्स और डील ट्रैकिंग करने वाली टीमों के लिए\tविजुअल सेल्स पाइपलाइन, आसान ड्रैग-एंड-ड्रॉप इंटरफ़ेस और एक्टिविटी रिमाइंडर।\t14-दिन का फ्री ट्रायल; पेड ₹1,250/यूज़र/माह से शुरू\nBigin (by Zoho)\tपहली बार CRM इस्तेमाल करने वाले बहुत छोटे व्यवसायों के लिए\tसरल इंटरफ़ेस, बेसिक पाइपलाइन ट्रैकिंग और बेहद कम कीमत।\tफ्री (1 यूज़र); पेड ₹400/यूज़र/माह से शुरू",
+          "table": {
+            "table_header": [
+              "CRM सॉफ्टवेयर",
+              "किसके लिए सबसे अच्छा",
+              "मुख्य विशेषताएं",
+              "शुरुआती कीमत (लगभग)"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "भारतीय छोटे व्यवसायों और बजट-अनुकूल टीमों के लिए",
+                "GST बिलिंग सपोर्ट, WhatsApp इंटीग्रेशन, लीड मैनेजमेंट और आसान ऑटोमेशन।",
+                "फ्री (3 यूज़र्स तक); पेड ₹800/यूज़र/माह से शुरू"
+              ],
+              [
+                "HubSpot CRM",
+                "स्टार्टअप्स और मार्केटिंग-केंद्रित व्यवसायों के लिए",
+                "इस्तेमाल में बेहद आसान, ईमेल ट्रैकिंग, लाइव चैट और शानदार फ्री प्लान।",
+                "फ्री प्लान उपलब्ध; पेड ₹1,150/यूज़र/माह से शुरू"
+              ],
+              [
+                "Freshsales",
+                "सेल्स टीमों और AI ऑटोमेशन के लिए",
+                "इन-बिल्ट फोन और ईमेल, Freddy AI लीड स्कोरिंग, और WhatsApp इंटीग्रेशन।",
+                "फ्री (3 यूज़र्स तक); पेड ₹999/यूज़र/माह से शुरू"
+              ],
+              [
+                "Pipedrive",
+                "तेज़ सेल्स और डील ट्रैकिंग करने वाली टीमों के लिए",
+                "विजुअल सेल्स पाइपलाइन, आसान ड्रैग-एंड-ड्रॉप इंटरफ़ेस और एक्टिविटी रिमाइंडर।",
+                "14-दिन का फ्री ट्रायल; पेड ₹1,250/यूज़र/माह से शुरू"
+              ],
+              [
+                "Bigin (by Zoho)",
+                "पहली बार CRM इस्तेमाल करने वाले बहुत छोटे व्यवसायों के लिए",
+                "सरल इंटरफ़ेस, बेसिक पाइपलाइन ट्रैकिंग और बेहद कम कीमत।",
+                "फ्री (1 यूज़र); पेड ₹400/यूज़र/माह से शुरू"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### सही CRM कैसे चुनें?",
+          "original_text": "सही CRM कैसे चुनें?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **अगर आपका बजट कम है या आप भारतीय सपोर्ट चाहते हैं:** **Zoho CRM** या **Bigin** सबसे अच्छे विकल्प हैं क्योंकि ये रुपये (INR) में बिलिंग और भारतीय समय के अनुसार कस्टमर सपोर्ट देते हैं।[weekmate.in](https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.)\n* **अगर आपको बिना पैसे खर्च किए शुरुआत करनी है:[www.forbes.com](https://www.forbes.com/advisor/business/software/best-crm-small-business/#:~:text=Agile%20CRM%20offers%20one%20of%20the%20best,is%20also%20affordable.%20View%20More.%20*%20Freshsales.)** **HubSpot** का फ्री प्लान सबसे ज्यादा फीचर्स देता है।[attio.com](https://attio.com/f/best-crm-for-small-business#:~:text=HubSpot's%20free%20CRM%20is%20one%20of%20the,companies%2C%20deals%2C%20and%20tickets%20with%20email%20tracking.)\n* **अगर आपकी टीम का मुख्य काम WhatsApp और फोन कॉल पर है:[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=%E2%80%9CThe%20CRM%20is%20highly%20user-friendly%2C%20easy%20to,on%20the%20Android%20devices%20representatives%20actually%20use.)** **Zoho CRM** या **Freshsales** का चुनाव करें।[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.)",
+          "original_text": "अगर आपका बजट कम है या आप भारतीय सपोर्ट चाहते हैं: Zoho CRM या Bigin सबसे अच्छे विकल्प हैं क्योंकि ये रुपये (INR) में बिलिंग और भारतीय समय के अनुसार कस्टमर सपोर्ट देते हैं।\nअगर आपको बिना पैसे खर्च किए शुरुआत करनी है: HubSpot का फ्री प्लान सबसे ज्यादा फीचर्स देता है।\nअगर आपकी टीम का मुख्य काम WhatsApp और फोन कॉल पर है: Zoho CRM या Freshsales का चुनाव करें।",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 8 CRM Software for Small Businesses (2026 Comparison)",
+              "snippet": "Best For. Ease of Use. WeekMate CRM. ₹400/user/month. Small & growing \nIndian businesses. ⭐⭐⭐⭐⭐ Zoho CRM. $8.38/user/month. SMBs needing a \nfeature-rich CRM. ⭐⭐⭐⭐...",
+              "domain": "weekmate.in",
+              "url": "https://weekmate.in/blog/best-crm-software-for-small-businesses/#:~:text=Best%20For.%20Ease%20of%20Use.%20WeekMate%20CRM.,%E2%AD%90%E2%AD%90%E2%AD%90%E2%98%86%E2%98%86%20LeadSquared.%20Custom%20Pricing.%20High-volume%20lead%20management.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSumQS49MAcZJ-RjrCaRR3v4jYrwbrPWoffmvuPQ0Rlbj8PrewCuWLhwH6xQQsKKKqdDW_NxH9Qs5-yyjZPt4YhagNnq2vO",
+              "source_name": "WeekMate",
+              "publication_date": null,
+              "markdown": "**Zoho CRM** या **Bigin** सबसे अच्छे विकल्प हैं क्योंकि ये रुपये (INR) में बिलिंग और भारतीय समय के अनुसार कस्टमर सपोर्ट देते हैं।"
+            },
+            {
+              "type": "gemini_source",
+              "title": "10 Best Small Business CRM Software Of 2026 - Forbes",
+              "snippet": "Agile CRM offers one of the best free plans you'll find. With support for \n10 users and myriad tools, you can generate leads, manage pipelines and \ntake care of b...",
+              "domain": "www.forbes.com",
+              "url": "https://www.forbes.com/advisor/business/software/best-crm-small-business/#:~:text=Agile%20CRM%20offers%20one%20of%20the%20best,is%20also%20affordable.%20View%20More.%20*%20Freshsales.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTIB8lp7VOfIVIydUMc2f37BPNAumpfnP5dK3z6otv84KY1VieFYAm4yY4Y5QYDDovhYVY7TCd4W-Hz3J0IbXTOlVsQWoc5IK6O",
+              "source_name": "Forbes",
+              "publication_date": null,
+              "markdown": "**अगर आपको बिना पैसे खर्च किए शुरुआत करनी है:**"
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRMs for small business in 2026 - Attio",
+              "snippet": "HubSpot's free CRM is one of the strongest starting points in the category, \nwith contact and deal tracking, email tracking, and a meeting scheduler at \nno cost. ...",
+              "domain": "attio.com",
+              "url": "https://attio.com/f/best-crm-for-small-business#:~:text=HubSpot's%20free%20CRM%20is%20one%20of%20the,companies%2C%20deals%2C%20and%20tickets%20with%20email%20tracking.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQR1uz22jp07i_XgEtsYzhus55gp5i9rcTO3Nimf1O_blikOn7AeCzsDVvU63R9kG6CkzQtbl611Edr6q5zgxCqvbWFBw",
+              "source_name": "Attio",
+              "publication_date": null,
+              "markdown": "**HubSpot** का फ्री प्लान सबसे ज्यादा फीचर्स देता है।"
+            },
+            {
+              "type": "gemini_source",
+              "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+              "snippet": "“The CRM is highly user-friendly, easy to navigate, and backed by \noutstanding customer support.” — Logaprasath Shanmugam, verified Google \nreviewer and FlowZo cu...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=%E2%80%9CThe%20CRM%20is%20highly%20user-friendly%2C%20easy%20to,on%20the%20Android%20devices%20representatives%20actually%20use.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "**अगर आपकी टीम का मुख्य काम WhatsApp और फोन कॉल पर है:**"
+            },
+            {
+              "type": "gemini_source",
+              "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+              "snippet": "Its wider ecosystem can connect sales with finance, service, campaigns and \nanalytics as the business becomes more structured. Best for: Professional \nservices, B...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "**Zoho CRM** या **Freshsales** का चुनाव करें।"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "Zoho CRM और HubSpot की विस्तृत तुलना देखें -> Zoho CRM और HubSpot CRM के फीचर्स और कीमतों की विस्तृत तुलना करें",
+          "original_text": "Zoho CRM और HubSpot की विस्तृत तुलना देखें -> Zoho CRM और HubSpot CRM के फीचर्स और कीमतों की विस्तृत तुलना करें",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "मेरे व्यवसाय के प्रकार के अनुसार CRM सुझाएं -> मेरे छोटे व्यवसाय के लिए सही CRM चुनने में मेरी मदद करें",
+          "original_text": "मेरे व्यवसाय के प्रकार के अनुसार CRM सुझाएं -> मेरे छोटे व्यवसाय के लिए सही CRM चुनने में मेरी मदद करें",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

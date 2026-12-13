@@ -1,0 +1,291 @@
+{
+  "id": "12041753-3391-0626-0000-ca34e745dd26",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0559 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-ca34e745dd26"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best crm for education institutes in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B05|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for education institutes in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:20 +00:00",
+      "markdown": "The best CRM for an educational institute in India depends on your scale, admission volume, and whether you run a university, K–12 school, coaching center, or EdTech platform.\n\nIn India, top performers fall into two categories: **purpose-built education CRMs** (designed around admission cycles, publisher leads, and WhatsApp/telephony) and **customizable general CRMs**.\n\n### Top Education CRMs in India\n\n| CRM Platform | Best For | Key Strengths in the Indian Context | Pricing Model |\n| :--- | :--- | :--- | :--- |\n| **Meritto** *(formerly NoPaperForms)* | Universities, large colleges, K–12 chains, & EdTech | End-to-end enrollment OS; native WhatsApp Business API, publisher lead deduplication, merit list/document verification, and integrated fee collection (*Collexo*). | Custom (Quote-based) |\n| **ExtraaEdge** | Colleges, coaching centers, & study abroad consultancies | Purpose-built for admissions; strong automated counselor routing, built-in cloud telephony/IVR, 2-way WhatsApp, and 150+ marketing ROI reports. | Custom (Quote-based) |\n| **LeadSquared** | High-volume EdTech, test prep, & large multi-campus institutes | High-velocity lead capture, automated drip campaigns, strong mobile CRM with geo-tracking for field teams, and voice AI integration. | Starts ~₹2,500/user/mo |\n| **Zoho CRM** | Budget-conscious schools, training centers, & small institutes | Highly customizable modules, strong Indian data compliance/support, and deep integration with Zoho Books, Forms, and Campaigns. | Starts ~₹800/user/mo |\n| **Telecrm / Runo** | Small-to-mid coaching institutes & phone-heavy counseling teams | Mobile-first SIM/cloud calling, auto-dialers, call recording, and instant WhatsApp follow-ups without complex setup. | Starts ~₹799–₹1,099/user/mo |\n| **Salesforce Education Cloud** | Tier-1 private universities with dedicated IT teams | Enterprise-grade lifecycle management (admissions through alumni relations), deep analytics, and unmatched customization. | Custom (Enterprise pricing) |\n\n---\n\n### How to Choose Based on Institute Type\n\n* **Universities & Multi-Course Colleges:** Choose **Meritto** or **ExtraaEdge**.[www.eduvycrm.com](https://www.eduvycrm.com/meritto-alternatives#:~:text=If%20your%20team%20still%20calls%20it%20NoPaperForms%2C,and%20overseas%20teams%2C%20with%20pricing%20on%20request.) Indian universities deal with heavy seasonal spikes, third-party lead publishers (like Shiksha or Collegedunia), and multi-step application forms. Purpose-built tools handle lead deduplication and application fee payments out of the box.\n* **Coaching Centers & Test Prep (JEE/NEET/UPSC):** Choose **LeadSquared**, **Telecrm**, or **Runo**.[runo.ai](https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=Deliver%20personalised%20communication%20at%20scale.%20Increase%20enrollment,real%20time.%20Improve%20follow-up%20consistency%20across%20teams.) Speed-to-lead is critical here—you need instant lead assignment from Meta/Google ads and auto-dialers so counselors can call prospects within minutes.[runo.ai](https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.)\n* **K–12 Schools:** If you only need inquiry tracking, **Zoho CRM** or **Meritto (K–12 edition)** works well. However, if you also need attendance, timetable, and fee management, consider an all-in-one School ERP with a built-in admissions CRM (such as **Fedena** or **Entab**).\n* **Study Abroad Consultancies:** **ExtraaEdge** or **Meritto** are strong fits because they support multi-stage document collection, application tracking across multiple universities, and automated WhatsApp follow-ups.[www.eduvycrm.com](https://www.eduvycrm.com/meritto-alternatives#:~:text=If%20your%20team%20still%20calls%20it%20NoPaperForms%2C,and%20overseas%20teams%2C%20with%20pricing%20on%20request.)\n\n---\n\n### Must-Have Features for India\n\nBefore finalizing a vendor, verify that the platform supports:\n\n1.  **DLT & WhatsApp Business API Integration:** Crucial in India, as students and parents respond far more to WhatsApp than email.\n2.  **Lead Deduplication & Publisher Attribution:** Ensures you don't pay twice for the same student lead coming from Google Ads, walk-ins, and education portals.\n3.  **Cloud Telephony / SIM-Based Call Tracking:** Automatically logs counselor call durations, recordings, and missed-call callbacks.[runo.ai](https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.)\n4.  **Payment Gateway Integration:** Allows applicants to pay registration or token fees directly via UPI/cards inside the admission portal.\n\nCompare Meritto vs. ExtraaEdge in detail -> Compare Meritto and ExtraaEdge for an Indian educational institute across features, implementation time, and ideal use cases.\n\nFind the best CRM for a coaching center -> What is the best CRM and calling setup for a coaching center in India with 5 to 15 counselors?\n\nChecklist of questions for CRM demos -> Give me a checklist of questions to ask education CRM vendors during a product demo in India.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Meritto (NoPaperForms) Alternatives for Indian Colleges, 2026",
+          "snippet": "If your team still calls it NoPaperForms, every alternative and check on \nthis page applies unchanged. * What is the closest direct alternative to \nMeritto in Ind...",
+          "domain": "www.eduvycrm.com",
+          "url": "https://www.eduvycrm.com/meritto-alternatives#:~:text=If%20your%20team%20still%20calls%20it%20NoPaperForms%2C,and%20overseas%20teams%2C%20with%20pricing%20on%20request.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRM0RoXfCxnFQ3-MhfBixD0FZdarXQ28E0kifAiaGq1h2NdgO46AaFkl39bEFD16aVfG5oPRSNeZryrFN60-X1F7gte_ILNTymdYSc",
+          "source_name": "Admissions CRM for Colleges in India | Eduvy CRM (Ava)",
+          "publication_date": null,
+          "markdown": "Choose **Meritto** or **ExtraaEdge**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "6 Best CRM for Educational Institutions in 2026 - Runo",
+          "snippet": "Deliver personalised communication at scale. Increase enrollment team \nefficiency. Create a better student experience throughout the admission \njourney. * 5. Lead...",
+          "domain": "runo.ai",
+          "url": "https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=Deliver%20personalised%20communication%20at%20scale.%20Increase%20enrollment,real%20time.%20Improve%20follow-up%20consistency%20across%20teams.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTWuWT2DabQILEJSCUcJWcE12d6BM_aLB2XadUqqLFA7yFUyXXhYv8Pe3fwbj28W7hPyWwItmkt0o93GkEsV5oTrwo",
+          "source_name": "Runo",
+          "publication_date": null,
+          "markdown": "Choose **LeadSquared**, **Telecrm**, or **Runo**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "6 Best CRM for Educational Institutions in 2026 - Runo",
+          "snippet": "It combines lead management, AI-powered call tracking, WhatsApp \ncommunication, and follow-up automation on a single platform, helping teams \nconvert more inquiri...",
+          "domain": "runo.ai",
+          "url": "https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTWuWT2DabQILEJSCUcJWcE12d6BM_aLB2XadUqqLFA7yFUyXXhYv8Pe3fwbj28W7hPyWwItmkt0o93GkEsV5oTrwo",
+          "source_name": "Runo",
+          "publication_date": null,
+          "markdown": "Speed-to-lead is critical here—you need instant lead assignment from Meta/Google ads and auto-dialers so counselors can call prospects within minutes."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Meritto (NoPaperForms) Alternatives for Indian Colleges, 2026",
+          "snippet": "If your team still calls it NoPaperForms, every alternative and check on \nthis page applies unchanged. * What is the closest direct alternative to \nMeritto in Ind...",
+          "domain": "www.eduvycrm.com",
+          "url": "https://www.eduvycrm.com/meritto-alternatives#:~:text=If%20your%20team%20still%20calls%20it%20NoPaperForms%2C,and%20overseas%20teams%2C%20with%20pricing%20on%20request.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRM0RoXfCxnFQ3-MhfBixD0FZdarXQ28E0kifAiaGq1h2NdgO46AaFkl39bEFD16aVfG5oPRSNeZryrFN60-X1F7gte_ILNTymdYSc",
+          "source_name": "Admissions CRM for Colleges in India | Eduvy CRM (Ava)",
+          "publication_date": null,
+          "markdown": "**ExtraaEdge** or **Meritto** are strong fits because they support multi-stage document collection, application tracking across multiple universities, and automated WhatsApp follow-ups."
+        },
+        {
+          "type": "gemini_source",
+          "title": "6 Best CRM for Educational Institutions in 2026 - Runo",
+          "snippet": "It combines lead management, AI-powered call tracking, WhatsApp \ncommunication, and follow-up automation on a single platform, helping teams \nconvert more inquiri...",
+          "domain": "runo.ai",
+          "url": "https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTWuWT2DabQILEJSCUcJWcE12d6BM_aLB2XadUqqLFA7yFUyXXhYv8Pe3fwbj28W7hPyWwItmkt0o93GkEsV5oTrwo",
+          "source_name": "Runo",
+          "publication_date": null,
+          "markdown": "Automatically logs counselor call durations, recordings, and missed-call callbacks."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 12,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best CRM for an educational institute in India depends on your scale, admission volume, and whether you run a university, K–12 school, coaching center, or EdTech platform.",
+          "original_text": "The best CRM for an educational institute in India depends on your scale, admission volume, and whether you run a university, K–12 school, coaching center, or EdTech platform.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "In India, top performers fall into two categories: **purpose-built education CRMs** (designed around admission cycles, publisher leads, and WhatsApp/telephony) and **customizable general CRMs**.",
+          "original_text": "In India, top performers fall into two categories: purpose-built education CRMs (designed around admission cycles, publisher leads, and WhatsApp/telephony) and customizable general CRMs.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### Top Education CRMs in India",
+          "original_text": "Top Education CRMs in India",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "markdown": "| CRM Platform | Best For | Key Strengths in the Indian Context | Pricing Model |\n| :--- | :--- | :--- | :--- |\n| **Meritto** *(formerly NoPaperForms)* | Universities, large colleges, K–12 chains, & EdTech | End-to-end enrollment OS; native WhatsApp Business API, publisher lead deduplication, merit list/document verification, and integrated fee collection (*Collexo*). | Custom (Quote-based) |\n| **ExtraaEdge** | Colleges, coaching centers, & study abroad consultancies | Purpose-built for admissions; strong automated counselor routing, built-in cloud telephony/IVR, 2-way WhatsApp, and 150+ marketing ROI reports. | Custom (Quote-based) |\n| **LeadSquared** | High-volume EdTech, test prep, & large multi-campus institutes | High-velocity lead capture, automated drip campaigns, strong mobile CRM with geo-tracking for field teams, and voice AI integration. | Starts ~₹2,500/user/mo |\n| **Zoho CRM** | Budget-conscious schools, training centers, & small institutes | Highly customizable modules, strong Indian data compliance/support, and deep integration with Zoho Books, Forms, and Campaigns. | Starts ~₹800/user/mo |\n| **Telecrm / Runo** | Small-to-mid coaching institutes & phone-heavy counseling teams | Mobile-first SIM/cloud calling, auto-dialers, call recording, and instant WhatsApp follow-ups without complex setup. | Starts ~₹799–₹1,099/user/mo |\n| **Salesforce Education Cloud** | Tier-1 private universities with dedicated IT teams | Enterprise-grade lifecycle management (admissions through alumni relations), deep analytics, and unmatched customization. | Custom (Enterprise pricing) |",
+          "original_text": "CRM Platform\tBest For\tKey Strengths in the Indian Context\tPricing Model\nMeritto (formerly NoPaperForms)\tUniversities, large colleges, K–12 chains, & EdTech\tEnd-to-end enrollment OS; native WhatsApp Business API, publisher lead deduplication, merit list/document verification, and integrated fee collection (Collexo).\tCustom (Quote-based)\nExtraaEdge\tColleges, coaching centers, & study abroad consultancies\tPurpose-built for admissions; strong automated counselor routing, built-in cloud telephony/IVR, 2-way WhatsApp, and 150+ marketing ROI reports.\tCustom (Quote-based)\nLeadSquared\tHigh-volume EdTech, test prep, & large multi-campus institutes\tHigh-velocity lead capture, automated drip campaigns, strong mobile CRM with geo-tracking for field teams, and voice AI integration.\tStarts ~₹2,500/user/mo\nZoho CRM\tBudget-conscious schools, training centers, & small institutes\tHighly customizable modules, strong Indian data compliance/support, and deep integration with Zoho Books, Forms, and Campaigns.\tStarts ~₹800/user/mo\nTelecrm / Runo\tSmall-to-mid coaching institutes & phone-heavy counseling teams\tMobile-first SIM/cloud calling, auto-dialers, call recording, and instant WhatsApp follow-ups without complex setup.\tStarts ~₹799–₹1,099/user/mo\nSalesforce Education Cloud\tTier-1 private universities with dedicated IT teams\tEnterprise-grade lifecycle management (admissions through alumni relations), deep analytics, and unmatched customization.\tCustom (Enterprise pricing)",
+          "table": {
+            "table_header": [
+              "CRM Platform",
+              "Best For",
+              "Key Strengths in the Indian Context",
+              "Pricing Model"
+            ],
+            "table_content": [
+              [
+                "Meritto (formerly NoPaperForms)",
+                "Universities, large colleges, K–12 chains, & EdTech",
+                "End-to-end enrollment OS; native WhatsApp Business API, publisher lead deduplication, merit list/document verification, and integrated fee collection (Collexo).",
+                "Custom (Quote-based)"
+              ],
+              [
+                "ExtraaEdge",
+                "Colleges, coaching centers, & study abroad consultancies",
+                "Purpose-built for admissions; strong automated counselor routing, built-in cloud telephony/IVR, 2-way WhatsApp, and 150+ marketing ROI reports.",
+                "Custom (Quote-based)"
+              ],
+              [
+                "LeadSquared",
+                "High-volume EdTech, test prep, & large multi-campus institutes",
+                "High-velocity lead capture, automated drip campaigns, strong mobile CRM with geo-tracking for field teams, and voice AI integration.",
+                "Starts ~₹2,500/user/mo"
+              ],
+              [
+                "Zoho CRM",
+                "Budget-conscious schools, training centers, & small institutes",
+                "Highly customizable modules, strong Indian data compliance/support, and deep integration with Zoho Books, Forms, and Campaigns.",
+                "Starts ~₹800/user/mo"
+              ],
+              [
+                "Telecrm / Runo",
+                "Small-to-mid coaching institutes & phone-heavy counseling teams",
+                "Mobile-first SIM/cloud calling, auto-dialers, call recording, and instant WhatsApp follow-ups without complex setup.",
+                "Starts ~₹799–₹1,099/user/mo"
+              ],
+              [
+                "Salesforce Education Cloud",
+                "Tier-1 private universities with dedicated IT teams",
+                "Enterprise-grade lifecycle management (admissions through alumni relations), deep analytics, and unmatched customization.",
+                "Custom (Enterprise pricing)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### How to Choose Based on Institute Type",
+          "original_text": "How to Choose Based on Institute Type",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "* **Universities & Multi-Course Colleges:** Choose **Meritto** or **ExtraaEdge**.[www.eduvycrm.com](https://www.eduvycrm.com/meritto-alternatives#:~:text=If%20your%20team%20still%20calls%20it%20NoPaperForms%2C,and%20overseas%20teams%2C%20with%20pricing%20on%20request.) Indian universities deal with heavy seasonal spikes, third-party lead publishers (like Shiksha or Collegedunia), and multi-step application forms. Purpose-built tools handle lead deduplication and application fee payments out of the box.\n* **Coaching Centers & Test Prep (JEE/NEET/UPSC):** Choose **LeadSquared**, **Telecrm**, or **Runo**.[runo.ai](https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=Deliver%20personalised%20communication%20at%20scale.%20Increase%20enrollment,real%20time.%20Improve%20follow-up%20consistency%20across%20teams.) Speed-to-lead is critical here—you need instant lead assignment from Meta/Google ads and auto-dialers so counselors can call prospects within minutes.[runo.ai](https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.)\n* **K–12 Schools:** If you only need inquiry tracking, **Zoho CRM** or **Meritto (K–12 edition)** works well. However, if you also need attendance, timetable, and fee management, consider an all-in-one School ERP with a built-in admissions CRM (such as **Fedena** or **Entab**).\n* **Study Abroad Consultancies:** **ExtraaEdge** or **Meritto** are strong fits because they support multi-stage document collection, application tracking across multiple universities, and automated WhatsApp follow-ups.[www.eduvycrm.com](https://www.eduvycrm.com/meritto-alternatives#:~:text=If%20your%20team%20still%20calls%20it%20NoPaperForms%2C,and%20overseas%20teams%2C%20with%20pricing%20on%20request.)",
+          "original_text": "Universities & Multi-Course Colleges: Choose Meritto or ExtraaEdge. Indian universities deal with heavy seasonal spikes, third-party lead publishers (like Shiksha or Collegedunia), and multi-step application forms. Purpose-built tools handle lead deduplication and application fee payments out of the box.\nCoaching Centers & Test Prep (JEE/NEET/UPSC): Choose LeadSquared, Telecrm, or Runo. Speed-to-lead is critical here—you need instant lead assignment from Meta/Google ads and auto-dialers so counselors can call prospects within minutes.\nK–12 Schools: If you only need inquiry tracking, Zoho CRM or Meritto (K–12 edition) works well. However, if you also need attendance, timetable, and fee management, consider an all-in-one School ERP with a built-in admissions CRM (such as Fedena or Entab).\nStudy Abroad Consultancies: ExtraaEdge or Meritto are strong fits because they support multi-stage document collection, application tracking across multiple universities, and automated WhatsApp follow-ups.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Meritto (NoPaperForms) Alternatives for Indian Colleges, 2026",
+              "snippet": "If your team still calls it NoPaperForms, every alternative and check on \nthis page applies unchanged. * What is the closest direct alternative to \nMeritto in Ind...",
+              "domain": "www.eduvycrm.com",
+              "url": "https://www.eduvycrm.com/meritto-alternatives#:~:text=If%20your%20team%20still%20calls%20it%20NoPaperForms%2C,and%20overseas%20teams%2C%20with%20pricing%20on%20request.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRM0RoXfCxnFQ3-MhfBixD0FZdarXQ28E0kifAiaGq1h2NdgO46AaFkl39bEFD16aVfG5oPRSNeZryrFN60-X1F7gte_ILNTymdYSc",
+              "source_name": "Admissions CRM for Colleges in India | Eduvy CRM (Ava)",
+              "publication_date": null,
+              "markdown": "Choose **Meritto** or **ExtraaEdge**."
+            },
+            {
+              "type": "gemini_source",
+              "title": "6 Best CRM for Educational Institutions in 2026 - Runo",
+              "snippet": "Deliver personalised communication at scale. Increase enrollment team \nefficiency. Create a better student experience throughout the admission \njourney. * 5. Lead...",
+              "domain": "runo.ai",
+              "url": "https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=Deliver%20personalised%20communication%20at%20scale.%20Increase%20enrollment,real%20time.%20Improve%20follow-up%20consistency%20across%20teams.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTWuWT2DabQILEJSCUcJWcE12d6BM_aLB2XadUqqLFA7yFUyXXhYv8Pe3fwbj28W7hPyWwItmkt0o93GkEsV5oTrwo",
+              "source_name": "Runo",
+              "publication_date": null,
+              "markdown": "Choose **LeadSquared**, **Telecrm**, or **Runo**."
+            },
+            {
+              "type": "gemini_source",
+              "title": "6 Best CRM for Educational Institutions in 2026 - Runo",
+              "snippet": "It combines lead management, AI-powered call tracking, WhatsApp \ncommunication, and follow-up automation on a single platform, helping teams \nconvert more inquiri...",
+              "domain": "runo.ai",
+              "url": "https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTWuWT2DabQILEJSCUcJWcE12d6BM_aLB2XadUqqLFA7yFUyXXhYv8Pe3fwbj28W7hPyWwItmkt0o93GkEsV5oTrwo",
+              "source_name": "Runo",
+              "publication_date": null,
+              "markdown": "Speed-to-lead is critical here—you need instant lead assignment from Meta/Google ads and auto-dialers so counselors can call prospects within minutes."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "### Must-Have Features for India",
+          "original_text": "Must-Have Features for India",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Before finalizing a vendor, verify that the platform supports:",
+          "original_text": "Before finalizing a vendor, verify that the platform supports:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "1.  **DLT & WhatsApp Business API Integration:** Crucial in India, as students and parents respond far more to WhatsApp than email.\n2.  **Lead Deduplication & Publisher Attribution:** Ensures you don't pay twice for the same student lead coming from Google Ads, walk-ins, and education portals.\n3.  **Cloud Telephony / SIM-Based Call Tracking:** Automatically logs counselor call durations, recordings, and missed-call callbacks.[runo.ai](https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.)\n4.  **Payment Gateway Integration:** Allows applicants to pay registration or token fees directly via UPI/cards inside the admission portal.",
+          "original_text": "DLT & WhatsApp Business API Integration: Crucial in India, as students and parents respond far more to WhatsApp than email.\nLead Deduplication & Publisher Attribution: Ensures you don't pay twice for the same student lead coming from Google Ads, walk-ins, and education portals.\nCloud Telephony / SIM-Based Call Tracking: Automatically logs counselor call durations, recordings, and missed-call callbacks.\nPayment Gateway Integration: Allows applicants to pay registration or token fees directly via UPI/cards inside the admission portal.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "6 Best CRM for Educational Institutions in 2026 - Runo",
+              "snippet": "It combines lead management, AI-powered call tracking, WhatsApp \ncommunication, and follow-up automation on a single platform, helping teams \nconvert more inquiri...",
+              "domain": "runo.ai",
+              "url": "https://runo.ai/blog/best-crm-for-educational-institutions#:~:text=It%20combines%20lead%20management%2C%20AI-powered%20call%20tracking%2C,.%20Respond%20faster%20and%20increase%20admission%20conversions.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTWuWT2DabQILEJSCUcJWcE12d6BM_aLB2XadUqqLFA7yFUyXXhYv8Pe3fwbj28W7hPyWwItmkt0o93GkEsV5oTrwo",
+              "source_name": "Runo",
+              "publication_date": null,
+              "markdown": "Automatically logs counselor call durations, recordings, and missed-call callbacks."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Compare Meritto vs. ExtraaEdge in detail -> Compare Meritto and ExtraaEdge for an Indian educational institute across features, implementation time, and ideal use cases.",
+          "original_text": "Compare Meritto vs. ExtraaEdge in detail -> Compare Meritto and ExtraaEdge for an Indian educational institute across features, implementation time, and ideal use cases.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 11,
+          "markdown": "Find the best CRM for a coaching center -> What is the best CRM and calling setup for a coaching center in India with 5 to 15 counselors?",
+          "original_text": "Find the best CRM for a coaching center -> What is the best CRM and calling setup for a coaching center in India with 5 to 15 counselors?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 11,
+          "rank_absolute": 12,
+          "markdown": "Checklist of questions for CRM demos -> Give me a checklist of questions to ask education CRM vendors during a product demo in India.",
+          "original_text": "Checklist of questions for CRM demos -> Give me a checklist of questions to ask education CRM vendors during a product demo in India.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

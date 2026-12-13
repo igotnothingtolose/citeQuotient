@@ -1,0 +1,286 @@
+{
+  "id": "12041753-3391-0626-0000-117361e5eee8",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0322 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-117361e5eee8"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "top digital marketing companies in noida for small businesses",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A02|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "top digital marketing companies in noida for small businesses",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:35 +00:00",
+      "markdown": "Noida has a dense hub of digital marketing agencies (particularly around Sectors 2, 16, 62, 63, and 64) that cater well to small and mid-sized businesses without Delhi/Gurugram agency overheads.\n\nThe best fit depends on whether you need long-term organic search rankings, immediate paid leads, or budget-friendly social media management.\n\n---\n\n### Top Noida Digital Marketing Agencies for Small Businesses\n\n| Agency | Location | Core Strengths | Best Fit For |\n| :--- | :--- | :--- | :--- |\n| **EZ Rankings** | Sector 63 | Technical & Local SEO, Google Ads, ORM, AI search optimization | Small businesses wanting structured, transparent SEO and PPC packages |\n| **eSearch Logix** | Sector 63 | SEO, GEO, link building, web development | Service businesses and B2B firms focused on organic traffic growth |\n| **DigiDir** | Sector 63 | Full-funnel digital strategy, PPC, social media, web design | Growing SMBs needing a single partner for website + lead generation |\n| **Bliss Marcom** | Sector 2 | SEO, content marketing, web development, social media | Startups and local brands looking for budget-conscious retainers |\n| **DigiStreet Media** | Sector 64 | Branding, creative campaigns, social media, web & SEO | Consumer-facing businesses prioritizing brand storytelling and design |\n| **Brandconn Digital** | Noida | SEO, AI-powered search, paid ads, web transformation | Small businesses modernizing an outdated site alongside search marketing |\n| **Wildnet Technologies** | Sector 63 | Enterprise-grade SEO, paid media, custom web/app dev | Funded startups or fast-scaling SMEs ready for aggressive growth |\n\n---\n\n### Expected Pricing in Noida / NCR\n\nAgency fees are separate from your actual ad spend (money paid directly to Google or Meta) and typically attract 18% GST.[blog.owntechnologies.in](https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Your%20ad%20budget%2C%20the%20money%20paid%20to,outsourced%20work%20with%20little%20strategy%20behind%20them.)\n\n* **Starter Retainer (₹15,000 – ₹25,000/month):** Covers basic social media posting (8–12 posts/month) and Google Business Profile optimization. Best for local clinics, cafes, and single-location stores.\n* **Growth Retainer (₹25,000 – ₹60,000/month):** The sweet spot for most small businesses.[growthpartnerco.in](https://growthpartnerco.in/blog/digital-marketing-cost-india.html#:~:text=No%20strategy%2C%20no%20creative%20production%2C%20no%20reporting%2C,WhatsApp%20setup%2C%20monthly%20reporting%2C%20and%20lead%20tracking.) Includes active SEO (on-page fixes, keyword targeting, blog content) *or* management of one paid ad channel (Google or Meta), plus lead tracking.\n* **Performance / Multi-Channel (₹60,000 – ₹1,20,000+/month):** Combines SEO, Google Ads, Meta Ads, landing page optimization, and conversion tracking.[blog.owntechnologies.in](https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20The%20short%20answer%20Table_content%3A%20%7C%20Package,%7C%20Rs%201.5%20lakh%20and%20up%20%7C)\n* **Recommended Ad Spend:** Plan an additional **₹15,000 – ₹40,000/month** for local service leads, or **₹30,000 – ₹1,00,000+/month** for e-commerce and B2B.[blog.owntechnologies.in](https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20Ad%20budget%20comes%20on%20top%20Table_content%3A,once%20the%20cost%20per%20lead%20is%20clear.)\n\n---\n\n### How to Vet Before Signing\n\n1.  **Check Ad Account Ownership:** Insist that your Google Ads, Meta Business Manager, and Google Analytics accounts are created under *your* email/ownership so you retain all data if you switch agencies.\n2.  **Avoid \"Guaranteed Ranking\" Promises:** No legitimate agency can guarantee #1 Google rankings or exact lead volumes; look for clear monthly deliverables (number of pages optimized, backlinks built, ad experiments run) instead.\n3.  **Ask for Same-Tier Case Studies:** Request examples from businesses with a similar monthly budget to yours—results from a ₹5 lakh/month client will not translate to a ₹30,000/month retainer.\n\nRecommend agencies based on my industry and monthly budget -> Help me pick the best Noida digital marketing agency for my specific industry and monthly budget.\n\nCreate a checklist of questions to ask on agency discovery calls -> Create a checklist of red flags and key questions to ask Noida digital marketing agencies during discovery calls.\n\nCompare SEO vs. Google Ads for a small business budget -> Compare SEO vs. Google Ads for a small business in India with a ₹30,000 to ₹50,000 monthly marketing budget.",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Digital Marketing Agency in India: Packages and Prices 2026",
+          "snippet": " Your ad budget, the money paid to Google or Meta, is separate from the \nagency fee. Agencies also add 18 percent GST to the fee. Packages under \nabout Rs 8,000 a...",
+          "domain": "blog.owntechnologies.in",
+          "url": "https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Your%20ad%20budget%2C%20the%20money%20paid%20to,outsourced%20work%20with%20little%20strategy%20behind%20them.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8gflynEo-Lb6SFL_6yjCUblR5EOEqVOw8omngnZM9lmy0GU5wZ1F2wPUg4KeoSy_pzscf9HpnbeudF4hLTUS3xL5hzO1IX_M0kkl9-Z-yLC5P",
+          "source_name": "Owntechnologies",
+          "publication_date": null,
+          "markdown": "Agency fees are separate from your actual ad spend (money paid directly to Google or Meta) and typically attract 18% GST."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Digital Marketing Cost in India: Agency Pricing Guide (2026)",
+          "snippet": "No strategy, no creative production, no reporting, no website, no \nautomation. Suitable only if you already have everything else in place and \njust need someone t...",
+          "domain": "growthpartnerco.in",
+          "url": "https://growthpartnerco.in/blog/digital-marketing-cost-india.html#:~:text=No%20strategy%2C%20no%20creative%20production%2C%20no%20reporting%2C,WhatsApp%20setup%2C%20monthly%20reporting%2C%20and%20lead%20tracking.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ96HZk2iI4OCdhoXI_x-7dCzPhUfXeBafVIZRVjUBm39y0IVS9CpbFitkjnRL1GnC0WYecwwcLDwXvYCOt7NEHs7p8JqDmNEgwbrsb3g",
+          "source_name": "Growth Partner Co",
+          "publication_date": null,
+          "markdown": "The sweet spot for most small businesses."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Digital Marketing Agency in India: Packages and Prices 2026",
+          "snippet": "Table_title: The short answer Table_content: | Package level | Usually \nincludes | Monthly fee | | --- | --- | --- | | Performance | SEO plus \nGoogle and Meta ads...",
+          "domain": "blog.owntechnologies.in",
+          "url": "https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20The%20short%20answer%20Table_content%3A%20%7C%20Package,%7C%20Rs%201.5%20lakh%20and%20up%20%7C",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8gflynEo-Lb6SFL_6yjCUblR5EOEqVOw8omngnZM9lmy0GU5wZ1F2wPUg4KeoSy_pzscf9HpnbeudF4hLTUS3xL5hzO1IX_M0kkl9-Z-yLC5P",
+          "source_name": "Owntechnologies",
+          "publication_date": null,
+          "markdown": "Combines SEO, Google Ads, Meta Ads, landing page optimization, and conversion tracking."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Digital Marketing Agency in India: Packages and Prices 2026",
+          "snippet": "Table_title: Ad budget comes on top Table_content: | Business type | \nTypical starting ad budget per month | | --- | --- | | Local service \nbusiness | Rs 15,000 t...",
+          "domain": "blog.owntechnologies.in",
+          "url": "https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20Ad%20budget%20comes%20on%20top%20Table_content%3A,once%20the%20cost%20per%20lead%20is%20clear.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8gflynEo-Lb6SFL_6yjCUblR5EOEqVOw8omngnZM9lmy0GU5wZ1F2wPUg4KeoSy_pzscf9HpnbeudF4hLTUS3xL5hzO1IX_M0kkl9-Z-yLC5P",
+          "source_name": "Owntechnologies",
+          "publication_date": null,
+          "markdown": "Plan an additional **₹15,000 – ₹40,000/month** for local service leads, or **₹30,000 – ₹1,00,000+/month** for e-commerce and B2B."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 12,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Noida has a dense hub of digital marketing agencies (particularly around Sectors 2, 16, 62, 63, and 64) that cater well to small and mid-sized businesses without Delhi/Gurugram agency overheads.",
+          "original_text": "Noida has a dense hub of digital marketing agencies (particularly around Sectors 2, 16, 62, 63, and 64) that cater well to small and mid-sized businesses without Delhi/Gurugram agency overheads.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "The best fit depends on whether you need long-term organic search rankings, immediate paid leads, or budget-friendly social media management.",
+          "original_text": "The best fit depends on whether you need long-term organic search rankings, immediate paid leads, or budget-friendly social media management.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### Top Noida Digital Marketing Agencies for Small Businesses",
+          "original_text": "Top Noida Digital Marketing Agencies for Small Businesses",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "markdown": "| Agency | Location | Core Strengths | Best Fit For |\n| :--- | :--- | :--- | :--- |\n| **EZ Rankings** | Sector 63 | Technical & Local SEO, Google Ads, ORM, AI search optimization | Small businesses wanting structured, transparent SEO and PPC packages |\n| **eSearch Logix** | Sector 63 | SEO, GEO, link building, web development | Service businesses and B2B firms focused on organic traffic growth |\n| **DigiDir** | Sector 63 | Full-funnel digital strategy, PPC, social media, web design | Growing SMBs needing a single partner for website + lead generation |\n| **Bliss Marcom** | Sector 2 | SEO, content marketing, web development, social media | Startups and local brands looking for budget-conscious retainers |\n| **DigiStreet Media** | Sector 64 | Branding, creative campaigns, social media, web & SEO | Consumer-facing businesses prioritizing brand storytelling and design |\n| **Brandconn Digital** | Noida | SEO, AI-powered search, paid ads, web transformation | Small businesses modernizing an outdated site alongside search marketing |\n| **Wildnet Technologies** | Sector 63 | Enterprise-grade SEO, paid media, custom web/app dev | Funded startups or fast-scaling SMEs ready for aggressive growth |",
+          "original_text": "Agency\tLocation\tCore Strengths\tBest Fit For\nEZ Rankings\tSector 63\tTechnical & Local SEO, Google Ads, ORM, AI search optimization\tSmall businesses wanting structured, transparent SEO and PPC packages\neSearch Logix\tSector 63\tSEO, GEO, link building, web development\tService businesses and B2B firms focused on organic traffic growth\nDigiDir\tSector 63\tFull-funnel digital strategy, PPC, social media, web design\tGrowing SMBs needing a single partner for website + lead generation\nBliss Marcom\tSector 2\tSEO, content marketing, web development, social media\tStartups and local brands looking for budget-conscious retainers\nDigiStreet Media\tSector 64\tBranding, creative campaigns, social media, web & SEO\tConsumer-facing businesses prioritizing brand storytelling and design\nBrandconn Digital\tNoida\tSEO, AI-powered search, paid ads, web transformation\tSmall businesses modernizing an outdated site alongside search marketing\nWildnet Technologies\tSector 63\tEnterprise-grade SEO, paid media, custom web/app dev\tFunded startups or fast-scaling SMEs ready for aggressive growth",
+          "table": {
+            "table_header": [
+              "Agency",
+              "Location",
+              "Core Strengths",
+              "Best Fit For"
+            ],
+            "table_content": [
+              [
+                "EZ Rankings",
+                "Sector 63",
+                "Technical & Local SEO, Google Ads, ORM, AI search optimization",
+                "Small businesses wanting structured, transparent SEO and PPC packages"
+              ],
+              [
+                "eSearch Logix",
+                "Sector 63",
+                "SEO, GEO, link building, web development",
+                "Service businesses and B2B firms focused on organic traffic growth"
+              ],
+              [
+                "DigiDir",
+                "Sector 63",
+                "Full-funnel digital strategy, PPC, social media, web design",
+                "Growing SMBs needing a single partner for website + lead generation"
+              ],
+              [
+                "Bliss Marcom",
+                "Sector 2",
+                "SEO, content marketing, web development, social media",
+                "Startups and local brands looking for budget-conscious retainers"
+              ],
+              [
+                "DigiStreet Media",
+                "Sector 64",
+                "Branding, creative campaigns, social media, web & SEO",
+                "Consumer-facing businesses prioritizing brand storytelling and design"
+              ],
+              [
+                "Brandconn Digital",
+                "Noida",
+                "SEO, AI-powered search, paid ads, web transformation",
+                "Small businesses modernizing an outdated site alongside search marketing"
+              ],
+              [
+                "Wildnet Technologies",
+                "Sector 63",
+                "Enterprise-grade SEO, paid media, custom web/app dev",
+                "Funded startups or fast-scaling SMEs ready for aggressive growth"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Expected Pricing in Noida / NCR",
+          "original_text": "Expected Pricing in Noida / NCR",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Agency fees are separate from your actual ad spend (money paid directly to Google or Meta) and typically attract 18% GST.[blog.owntechnologies.in](https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Your%20ad%20budget%2C%20the%20money%20paid%20to,outsourced%20work%20with%20little%20strategy%20behind%20them.)",
+          "original_text": "Agency fees are separate from your actual ad spend (money paid directly to Google or Meta) and typically attract 18% GST.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Digital Marketing Agency in India: Packages and Prices 2026",
+              "snippet": " Your ad budget, the money paid to Google or Meta, is separate from the \nagency fee. Agencies also add 18 percent GST to the fee. Packages under \nabout Rs 8,000 a...",
+              "domain": "blog.owntechnologies.in",
+              "url": "https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Your%20ad%20budget%2C%20the%20money%20paid%20to,outsourced%20work%20with%20little%20strategy%20behind%20them.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8gflynEo-Lb6SFL_6yjCUblR5EOEqVOw8omngnZM9lmy0GU5wZ1F2wPUg4KeoSy_pzscf9HpnbeudF4hLTUS3xL5hzO1IX_M0kkl9-Z-yLC5P",
+              "source_name": "Owntechnologies",
+              "publication_date": null,
+              "markdown": "Agency fees are separate from your actual ad spend (money paid directly to Google or Meta) and typically attract 18% GST."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "* **Starter Retainer (₹15,000 – ₹25,000/month):** Covers basic social media posting (8–12 posts/month) and Google Business Profile optimization. Best for local clinics, cafes, and single-location stores.\n* **Growth Retainer (₹25,000 – ₹60,000/month):** The sweet spot for most small businesses.[growthpartnerco.in](https://growthpartnerco.in/blog/digital-marketing-cost-india.html#:~:text=No%20strategy%2C%20no%20creative%20production%2C%20no%20reporting%2C,WhatsApp%20setup%2C%20monthly%20reporting%2C%20and%20lead%20tracking.) Includes active SEO (on-page fixes, keyword targeting, blog content) *or* management of one paid ad channel (Google or Meta), plus lead tracking.\n* **Performance / Multi-Channel (₹60,000 – ₹1,20,000+/month):** Combines SEO, Google Ads, Meta Ads, landing page optimization, and conversion tracking.[blog.owntechnologies.in](https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20The%20short%20answer%20Table_content%3A%20%7C%20Package,%7C%20Rs%201.5%20lakh%20and%20up%20%7C)\n* **Recommended Ad Spend:** Plan an additional **₹15,000 – ₹40,000/month** for local service leads, or **₹30,000 – ₹1,00,000+/month** for e-commerce and B2B.[blog.owntechnologies.in](https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20Ad%20budget%20comes%20on%20top%20Table_content%3A,once%20the%20cost%20per%20lead%20is%20clear.)",
+          "original_text": "Starter Retainer (₹15,000 – ₹25,000/month): Covers basic social media posting (8–12 posts/month) and Google Business Profile optimization. Best for local clinics, cafes, and single-location stores.\nGrowth Retainer (₹25,000 – ₹60,000/month): The sweet spot for most small businesses. Includes active SEO (on-page fixes, keyword targeting, blog content) or management of one paid ad channel (Google or Meta), plus lead tracking.\nPerformance / Multi-Channel (₹60,000 – ₹1,20,000+/month): Combines SEO, Google Ads, Meta Ads, landing page optimization, and conversion tracking.\nRecommended Ad Spend: Plan an additional ₹15,000 – ₹40,000/month for local service leads, or ₹30,000 – ₹1,00,000+/month for e-commerce and B2B.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Digital Marketing Cost in India: Agency Pricing Guide (2026)",
+              "snippet": "No strategy, no creative production, no reporting, no website, no \nautomation. Suitable only if you already have everything else in place and \njust need someone t...",
+              "domain": "growthpartnerco.in",
+              "url": "https://growthpartnerco.in/blog/digital-marketing-cost-india.html#:~:text=No%20strategy%2C%20no%20creative%20production%2C%20no%20reporting%2C,WhatsApp%20setup%2C%20monthly%20reporting%2C%20and%20lead%20tracking.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ96HZk2iI4OCdhoXI_x-7dCzPhUfXeBafVIZRVjUBm39y0IVS9CpbFitkjnRL1GnC0WYecwwcLDwXvYCOt7NEHs7p8JqDmNEgwbrsb3g",
+              "source_name": "Growth Partner Co",
+              "publication_date": null,
+              "markdown": "The sweet spot for most small businesses."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Digital Marketing Agency in India: Packages and Prices 2026",
+              "snippet": "Table_title: The short answer Table_content: | Package level | Usually \nincludes | Monthly fee | | --- | --- | --- | | Performance | SEO plus \nGoogle and Meta ads...",
+              "domain": "blog.owntechnologies.in",
+              "url": "https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20The%20short%20answer%20Table_content%3A%20%7C%20Package,%7C%20Rs%201.5%20lakh%20and%20up%20%7C",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8gflynEo-Lb6SFL_6yjCUblR5EOEqVOw8omngnZM9lmy0GU5wZ1F2wPUg4KeoSy_pzscf9HpnbeudF4hLTUS3xL5hzO1IX_M0kkl9-Z-yLC5P",
+              "source_name": "Owntechnologies",
+              "publication_date": null,
+              "markdown": "Combines SEO, Google Ads, Meta Ads, landing page optimization, and conversion tracking."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Digital Marketing Agency in India: Packages and Prices 2026",
+              "snippet": "Table_title: Ad budget comes on top Table_content: | Business type | \nTypical starting ad budget per month | | --- | --- | | Local service \nbusiness | Rs 15,000 t...",
+              "domain": "blog.owntechnologies.in",
+              "url": "https://blog.owntechnologies.in/digital-marketing-agency-india-packages/#:~:text=Table_title%3A%20Ad%20budget%20comes%20on%20top%20Table_content%3A,once%20the%20cost%20per%20lead%20is%20clear.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQ8gflynEo-Lb6SFL_6yjCUblR5EOEqVOw8omngnZM9lmy0GU5wZ1F2wPUg4KeoSy_pzscf9HpnbeudF4hLTUS3xL5hzO1IX_M0kkl9-Z-yLC5P",
+              "source_name": "Owntechnologies",
+              "publication_date": null,
+              "markdown": "Plan an additional **₹15,000 – ₹40,000/month** for local service leads, or **₹30,000 – ₹1,00,000+/month** for e-commerce and B2B."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "### How to Vet Before Signing",
+          "original_text": "How to Vet Before Signing",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "1.  **Check Ad Account Ownership:** Insist that your Google Ads, Meta Business Manager, and Google Analytics accounts are created under *your* email/ownership so you retain all data if you switch agencies.\n2.  **Avoid \"Guaranteed Ranking\" Promises:** No legitimate agency can guarantee #1 Google rankings or exact lead volumes; look for clear monthly deliverables (number of pages optimized, backlinks built, ad experiments run) instead.\n3.  **Ask for Same-Tier Case Studies:** Request examples from businesses with a similar monthly budget to yours—results from a ₹5 lakh/month client will not translate to a ₹30,000/month retainer.",
+          "original_text": "Check Ad Account Ownership: Insist that your Google Ads, Meta Business Manager, and Google Analytics accounts are created under your email/ownership so you retain all data if you switch agencies.\nAvoid \"Guaranteed Ranking\" Promises: No legitimate agency can guarantee #1 Google rankings or exact lead volumes; look for clear monthly deliverables (number of pages optimized, backlinks built, ad experiments run) instead.\nAsk for Same-Tier Case Studies: Request examples from businesses with a similar monthly budget to yours—results from a ₹5 lakh/month client will not translate to a ₹30,000/month retainer.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Recommend agencies based on my industry and monthly budget -> Help me pick the best Noida digital marketing agency for my specific industry and monthly budget.",
+          "original_text": "Recommend agencies based on my industry and monthly budget -> Help me pick the best Noida digital marketing agency for my specific industry and monthly budget.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 11,
+          "markdown": "Create a checklist of questions to ask on agency discovery calls -> Create a checklist of red flags and key questions to ask Noida digital marketing agencies during discovery calls.",
+          "original_text": "Create a checklist of questions to ask on agency discovery calls -> Create a checklist of red flags and key questions to ask Noida digital marketing agencies during discovery calls.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 11,
+          "rank_absolute": 12,
+          "markdown": "Compare SEO vs. Google Ads for a small business budget -> Compare SEO vs. Google Ads for a small business in India with a ₹30,000 to ₹50,000 monthly marketing budget.",
+          "original_text": "Compare SEO vs. Google Ads for a small business budget -> Compare SEO vs. Google Ads for a small business in India with a ₹30,000 to ₹50,000 monthly marketing budget.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

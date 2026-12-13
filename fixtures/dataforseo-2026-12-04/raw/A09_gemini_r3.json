@@ -1,0 +1,175 @@
+{
+  "id": "12041753-3391-0626-0000-d1e5d2a00861",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0303 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-d1e5d2a00861"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "startup ke liye sasti aur achhi marketing agency delhi ncr",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A09|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "startup ke liye sasti aur achhi marketing agency delhi ncr",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:20 +00:00",
+      "markdown": "Delhi NCR mein startups ke liye sasti (budget-friendly) aur result-oriented marketing agencies dhundhte waqt aisi boutique agencies chunna behtar hota hai jo flexible monthly retainers offer karein aur vanity metrics ke bajay leads ya sales (ROI) par focus karein.[www.stsdigitalsolutions.com](https://www.stsdigitalsolutions.com/en-in/digital-marketing-agency-in-delhi/#:~:text=We%20stand%20out%20as%20a%20top%20digital,Flexible%20packages%20that%20match%20your%20business%20size.)\n\nAapke startup ki zaroorat ke hisaab se Delhi NCR ki kuch behtareen aur budget-friendly options neeche di gayi hain:\n\n| Agency Name | Location | Best For | Key Services |\n| :--- | :--- | :--- | :--- |\n| **Finesse Interactive** | New Delhi | D2C & E-commerce Startups | Performance Marketing, SEO, Conversion Optimization |\n| **STS Digital Solutions** | Delhi | Early-Stage & B2B Startups | Flexible Packages, Google/Meta Ads, WhatsApp Lead Funnels |\n| **Studio Mosaic** | Delhi NCR | App-based Startups | App Store Optimization (ASO), Mobile App Growth & User Acquisition |\n| **SathiLab** | Delhi | Local & Bootstrapped Startups | Low-cost Facebook/Google Ads, Basic Web Design & SEO |\n| **Innovative Digital Marketing** | Delhi | Service & Local Businesses | Local SEO, Google My Business, Lead Generation |\n\n---\n\n### Startup ke liye Budget aur Selection Guide\n\n* **Estimated Budget (Delhi NCR):** Early-stage startups ke liye boutique agencies ka monthly retainer aam taur par **₹15,000 se ₹45,000/month** (ad spend alag se) ke beech rehta hai. Bade retainer mein phansne ke bajay 1–2 month ke trial par kaam shuru karein.\n* **Agency vs. Freelancer:** Agar aapka monthly budget ₹15,000 se kam hai, toh agency ke bajay **LinkedIn ya Upwork** se ek dedicated performance marketer (freelancer) hire karna zyada sasta aur effective padega. Agency mein itne kam budget par aksar junior interns aapka account handle karte hain.\n* **Red Flags se Bachein:** Jo agency pehle hi mahine mein SEO se #1 rank ya viral growth ka jhootha vaada kare, usse door rahein. Hamesha unse unke pichhle startup clients ka **ROAS (Return on Ad Spend)** ya **CPL (Cost Per Lead)** data maangein.\n\nB2B aur SaaS startups ke liye best marketing strategy -> B2B aur SaaS startups ke liye kam budget mein best digital marketing strategy kya honi chahiye?\n\nAgency hire karne se pehle poochhne wale zaroori sawal -> Digital marketing agency hire karne se pehle unse kaun se zaroori sawal poochhne chahiye?\n\n₹20,000/month budget mein startup marketing plan -> Agar mera monthly budget ₹20,000 hai, toh mujhe apne startup ki marketing kaise plan karni chahiye?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Digital Marketing Agency In Delhi | STS Digital Solutions",
+          "snippet": " We stand out as a top digital marketing company in Delhi because: * 360° \nSpecialization. SEO, PPC, SMM, material and more under one roof. * \nCustomized Campaign...",
+          "domain": "www.stsdigitalsolutions.com",
+          "url": "https://www.stsdigitalsolutions.com/en-in/digital-marketing-agency-in-delhi/#:~:text=We%20stand%20out%20as%20a%20top%20digital,Flexible%20packages%20that%20match%20your%20business%20size.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcR2dFROStaPpJHa9lwu7s03JMSZ4fBiawPK4yET-Hc8h08iSZfe35d-X855tc66OhYZQbz94_omZrBcin4MBAP5Me52LNq_kVqlFPWPl9P-J3N1_RfHsg",
+          "source_name": "STS Digital Solutions",
+          "publication_date": null,
+          "markdown": "Delhi NCR mein startups ke liye sasti (budget-friendly) aur result-oriented marketing agencies dhundhte waqt aisi boutique agencies chunna behtar hota hai jo flexible monthly retainers offer karein aur vanity metrics ke bajay leads ya sales (ROI) par focus karein."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 8,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Delhi NCR mein startups ke liye sasti (budget-friendly) aur result-oriented marketing agencies dhundhte waqt aisi boutique agencies chunna behtar hota hai jo flexible monthly retainers offer karein aur vanity metrics ke bajay leads ya sales (ROI) par focus karein.[www.stsdigitalsolutions.com](https://www.stsdigitalsolutions.com/en-in/digital-marketing-agency-in-delhi/#:~:text=We%20stand%20out%20as%20a%20top%20digital,Flexible%20packages%20that%20match%20your%20business%20size.)",
+          "original_text": "Delhi NCR mein startups ke liye sasti (budget-friendly) aur result-oriented marketing agencies dhundhte waqt aisi boutique agencies chunna behtar hota hai jo flexible monthly retainers offer karein aur vanity metrics ke bajay leads ya sales (ROI) par focus karein.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Digital Marketing Agency In Delhi | STS Digital Solutions",
+              "snippet": " We stand out as a top digital marketing company in Delhi because: * 360° \nSpecialization. SEO, PPC, SMM, material and more under one roof. * \nCustomized Campaign...",
+              "domain": "www.stsdigitalsolutions.com",
+              "url": "https://www.stsdigitalsolutions.com/en-in/digital-marketing-agency-in-delhi/#:~:text=We%20stand%20out%20as%20a%20top%20digital,Flexible%20packages%20that%20match%20your%20business%20size.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcR2dFROStaPpJHa9lwu7s03JMSZ4fBiawPK4yET-Hc8h08iSZfe35d-X855tc66OhYZQbz94_omZrBcin4MBAP5Me52LNq_kVqlFPWPl9P-J3N1_RfHsg",
+              "source_name": "STS Digital Solutions",
+              "publication_date": null,
+              "markdown": "Delhi NCR mein startups ke liye sasti (budget-friendly) aur result-oriented marketing agencies dhundhte waqt aisi boutique agencies chunna behtar hota hai jo flexible monthly retainers offer karein aur vanity metrics ke bajay leads ya sales (ROI) par focus karein."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Aapke startup ki zaroorat ke hisaab se Delhi NCR ki kuch behtareen aur budget-friendly options neeche di gayi hain:",
+          "original_text": "Aapke startup ki zaroorat ke hisaab se Delhi NCR ki kuch behtareen aur budget-friendly options neeche di gayi hain:",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Agency Name | Location | Best For | Key Services |\n| :--- | :--- | :--- | :--- |\n| **Finesse Interactive** | New Delhi | D2C & E-commerce Startups | Performance Marketing, SEO, Conversion Optimization |\n| **STS Digital Solutions** | Delhi | Early-Stage & B2B Startups | Flexible Packages, Google/Meta Ads, WhatsApp Lead Funnels |\n| **Studio Mosaic** | Delhi NCR | App-based Startups | App Store Optimization (ASO), Mobile App Growth & User Acquisition |\n| **SathiLab** | Delhi | Local & Bootstrapped Startups | Low-cost Facebook/Google Ads, Basic Web Design & SEO |\n| **Innovative Digital Marketing** | Delhi | Service & Local Businesses | Local SEO, Google My Business, Lead Generation |",
+          "original_text": "Agency Name\tLocation\tBest For\tKey Services\nFinesse Interactive\tNew Delhi\tD2C & E-commerce Startups\tPerformance Marketing, SEO, Conversion Optimization\nSTS Digital Solutions\tDelhi\tEarly-Stage & B2B Startups\tFlexible Packages, Google/Meta Ads, WhatsApp Lead Funnels\nStudio Mosaic\tDelhi NCR\tApp-based Startups\tApp Store Optimization (ASO), Mobile App Growth & User Acquisition\nSathiLab\tDelhi\tLocal & Bootstrapped Startups\tLow-cost Facebook/Google Ads, Basic Web Design & SEO\nInnovative Digital Marketing\tDelhi\tService & Local Businesses\tLocal SEO, Google My Business, Lead Generation",
+          "table": {
+            "table_header": [
+              "Agency Name",
+              "Location",
+              "Best For",
+              "Key Services"
+            ],
+            "table_content": [
+              [
+                "Finesse Interactive",
+                "New Delhi",
+                "D2C & E-commerce Startups",
+                "Performance Marketing, SEO, Conversion Optimization"
+              ],
+              [
+                "STS Digital Solutions",
+                "Delhi",
+                "Early-Stage & B2B Startups",
+                "Flexible Packages, Google/Meta Ads, WhatsApp Lead Funnels"
+              ],
+              [
+                "Studio Mosaic",
+                "Delhi NCR",
+                "App-based Startups",
+                "App Store Optimization (ASO), Mobile App Growth & User Acquisition"
+              ],
+              [
+                "SathiLab",
+                "Delhi",
+                "Local & Bootstrapped Startups",
+                "Low-cost Facebook/Google Ads, Basic Web Design & SEO"
+              ],
+              [
+                "Innovative Digital Marketing",
+                "Delhi",
+                "Service & Local Businesses",
+                "Local SEO, Google My Business, Lead Generation"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Startup ke liye Budget aur Selection Guide",
+          "original_text": "Startup ke liye Budget aur Selection Guide",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Estimated Budget (Delhi NCR):** Early-stage startups ke liye boutique agencies ka monthly retainer aam taur par **₹15,000 se ₹45,000/month** (ad spend alag se) ke beech rehta hai. Bade retainer mein phansne ke bajay 1–2 month ke trial par kaam shuru karein.\n* **Agency vs. Freelancer:** Agar aapka monthly budget ₹15,000 se kam hai, toh agency ke bajay **LinkedIn ya Upwork** se ek dedicated performance marketer (freelancer) hire karna zyada sasta aur effective padega. Agency mein itne kam budget par aksar junior interns aapka account handle karte hain.\n* **Red Flags se Bachein:** Jo agency pehle hi mahine mein SEO se #1 rank ya viral growth ka jhootha vaada kare, usse door rahein. Hamesha unse unke pichhle startup clients ka **ROAS (Return on Ad Spend)** ya **CPL (Cost Per Lead)** data maangein.",
+          "original_text": "Estimated Budget (Delhi NCR): Early-stage startups ke liye boutique agencies ka monthly retainer aam taur par ₹15,000 se ₹45,000/month (ad spend alag se) ke beech rehta hai. Bade retainer mein phansne ke bajay 1–2 month ke trial par kaam shuru karein.\nAgency vs. Freelancer: Agar aapka monthly budget ₹15,000 se kam hai, toh agency ke bajay LinkedIn ya Upwork se ek dedicated performance marketer (freelancer) hire karna zyada sasta aur effective padega. Agency mein itne kam budget par aksar junior interns aapka account handle karte hain.\nRed Flags se Bachein: Jo agency pehle hi mahine mein SEO se #1 rank ya viral growth ka jhootha vaada kare, usse door rahein. Hamesha unse unke pichhle startup clients ka ROAS (Return on Ad Spend) ya CPL (Cost Per Lead) data maangein.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "B2B aur SaaS startups ke liye best marketing strategy -> B2B aur SaaS startups ke liye kam budget mein best digital marketing strategy kya honi chahiye?",
+          "original_text": "B2B aur SaaS startups ke liye best marketing strategy -> B2B aur SaaS startups ke liye kam budget mein best digital marketing strategy kya honi chahiye?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Agency hire karne se pehle poochhne wale zaroori sawal -> Digital marketing agency hire karne se pehle unse kaun se zaroori sawal poochhne chahiye?",
+          "original_text": "Agency hire karne se pehle poochhne wale zaroori sawal -> Digital marketing agency hire karne se pehle unse kaun se zaroori sawal poochhne chahiye?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "₹20,000/month budget mein startup marketing plan -> Agar mera monthly budget ₹20,000 hai, toh mujhe apne startup ki marketing kaise plan karni chahiye?",
+          "original_text": "₹20,000/month budget mein startup marketing plan -> Agar mera monthly budget ₹20,000 hai, toh mujhe apne startup ki marketing kaise plan karni chahiye?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

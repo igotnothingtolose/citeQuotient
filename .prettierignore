@@ -1,0 +1,21 @@
+# Generated or vendored
+pnpm-lock.yaml
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/coverage
+**/next-env.d.ts
+
+# Test data and the original script are kept byte for byte (checksum manifest); the fixtures
+# README is ours, so Prettier checks it.
+fixtures/**
+!fixtures/README.md
+tools/run_test/
+
+# The roadmap is the founders' plan, copied verbatim
+docs/roadmap/
+phase1-roadmap_1/
+
+# Supabase CLI files
+packages/db/supabase/

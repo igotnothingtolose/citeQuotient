@@ -1,0 +1,16 @@
+{
+  "name": "@cq/extraction",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Alias matcher, LLM interface and citation classification (SP-18 to SP-20).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

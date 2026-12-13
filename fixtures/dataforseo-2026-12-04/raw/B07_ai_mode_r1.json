@@ -1,0 +1,214 @@
+{
+  "id": "12041753-3391-0066-0000-22cd952c6343",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1040 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-22cd952c6343"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "chhote business ke liye best crm software kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B07|ai_mode|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "chhote business ke liye best crm software kaunsa hai",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=chhote%20business%20ke%20liye%20best%20crm%20software%20kaunsa%20hai&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:47 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "छोटे व्यवसाय (Small Business) के लिए सबसे अच्छा CRM आपके काम के तरीके, बजट और टीम के आकार पर निर्भर करता है। विभिन्न तकनीकी और व्यापार विश्लेषकों (जैसे  [Highlight start] [The Chat Quotient](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/) और [CRMLead Pro](https://crmleadpro.in/blog/best-crm-small-business-india) [Highlight end] ) के अनुसार, भारतीय छोटे व्यवसायों के लिए कुछ बेहतरीन CRM सॉफ्टवेयर नीचे दिए गए हैं:[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n\n### छोटे व्यवसायों के लिए टॉप 5 CRM सॉफ्टवेयर\n\n1. **Zoho CRM** (भारतीय व्यवसायों के लिए सबसे लोकप्रिय विकल्प)\n\t- **ख़ासियत:** यह भारत में सबसे ज्यादा इस्तेमाल होने वाला CRM है क्योंकि इसका इंटरफेस शानदार है और यह कम लागत में काफी फीचर्स देता है।\n\t- **फ्री प्लान:** 3 उपयोगकर्ताओं (Users) के लिए मुफ्त प्लान उपलब्ध है।\n\t- **पेड प्लान:** इसका स्टैंडर्ड वर्जन लगभग ₹800 प्रति यूजर/महीने से शुरू होता है।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n2. **HubSpot CRM** (मुफ्त और आसान शुरुआत के लिए)\n\t- **ख़ासियत:** इसका फ्री वर्जन काफी प्रसिद्ध है, जिसमें कॉन्टैक्ट्स की कोई सख्त लिमिट नहीं होती। यह ईमेल ट्रैकिंग और पाइपलाइन मैनेजमेंट के लिए बेहतरीन है।\n\t- **फ्री प्लान:** 2 या उससे अधिक उपयोगकर्ताओं के लिए बेसिक फ्री टियर मौजूद है।\n\t- **पेड प्लान:** ऑटोमेशन और एडवांस फीचर्स वाले प्लान ₹3,500 प्रति महीने से ऊपर शुरू होते हैं।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n3. **Freshsales (Freshworks)** (आसान यूज़र इंटरफेस के लिए)\n\t- **ख़ासियत:** इसकी सेल्स पाइपलाइन और इनबिल्ट कॉलिंग/ईमेल फीचर्स बहुत साफ-सुथरे और इस्तेमाल में आसान हैं।\n\t- **पेड प्लान:** लगभग ₹999 प्रति यूजर/महीने से शुरू होता है।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)\n4. **CRMLead Pro** (भारतीय कामकाज के हिसाब से)\n\t- **ख़ासियत:** यह विशेष रूप से भारतीय स्मॉल बिजनेस और WhatsApp-फर्स्ट सेल्स टीमों को ध्यान में रखकर बनाया गया है।\n\t- **कीमत:** फ्री प्लान के साथ पेड प्लान लगभग ₹999 प्रति महीने से शुरू होते हैं।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)\n5. **LeadSquared** (हाई-वॉल्यूम लीड्स और एजुकेशन/फाइनेंस के लिए)\n\t- **ख़ासियत:** अगर आपके पास बहुत ज्यादा लीड्स आती हैं और ऑटोमैटिक डिस्ट्रीब्यूशन चाहिए, तो यह अच्छा है।\n\t- **कीमत:** थोड़ा महंगा है, शुरुआती प्लान लगभग ₹2,500+ प्रति यूजर/महीने से शुरू होते हैं।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)\n\n### आपके बिजनेस के लिए सही चुनाव कैसे करें?\n\n- **अगर बजट शून्य है और टीम छोटी है:** **Zoho CRM** (3 यूजर तक फ्री) या **HubSpot CRM** चुनें।[[1]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n- **अगर आपको सीधे WhatsApp इंटीग्रेशन और आसान हिंदी/लोकल सपोर्ट चाहिए:** **CRMLead Pro** या Zoho का उपयोग करें।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)\n- **अगर आपकी टीम तेजी से बढ़ने वाली है और ऑटोमेशन चाहिए:** **Freshsales** या **Zoho Standard** एक संतुलित विकल्प है।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n\nक्या आप बता सकते हैं कि:\n\n- आपकी **टीम में कितने लोग** काम करते हैं?\n- आपको मुख्य रूप से किस काम के लिए CRM चाहिए (जैसे **WhatsApp चैट संभालना**, **सेल्स लीड ट्रैक करना** , या **इन्वेंट्री/कस्टमर फॉलो-अप**)?\n\nइसके आधार पर मैं आपके बिजनेस के लिए सबसे सही सॉफ्टवेयर सुझा सकता हूँ।",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "छोटे व्यवसाय (Small Business) के लिए सबसे अच्छा CRM आपके काम के तरीके, बजट और टीम के आकार पर निर्भर करता है। विभिन्न तकनीकी और व्यापार विश्लेषकों (जैसे  [Highlight start] The Chat Quotient और CRMLead Pro [Highlight end] ) के अनुसार, भारतीय छोटे व्यवसायों के लिए कुछ बेहतरीन CRM सॉफ्टवेयर नीचे दिए गए हैं:",
+              "markdown": "छोटे व्यवसाय (Small Business) के लिए सबसे अच्छा CRM आपके काम के तरीके, बजट और टीम के आकार पर निर्भर करता है। विभिन्न तकनीकी और व्यापार विश्लेषकों (जैसे  [Highlight start] [The Chat Quotient](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/) और [CRMLead Pro](https://crmleadpro.in/blog/best-crm-small-business-india) [Highlight end] ) के अनुसार, भारतीय छोटे व्यवसायों के लिए कुछ बेहतरीन CRM सॉफ्टवेयर नीचे दिए गए हैं:[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "The Chat Quotient",
+                  "description": null,
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "domain": "www.thechatquotient.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "CRMLead Pro",
+                  "description": null,
+                  "url": "https://crmleadpro.in/blog/best-crm-small-business-india",
+                  "domain": "crmleadpro.in"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "crmleadpro.in",
+                  "domain": "crmleadpro.in",
+                  "url": "https://crmleadpro.in/blog/best-crm-small-business-india",
+                  "title": "Best CRM for Small Business India 2026",
+                  "text": "Side-by-Side Comparison | CRM | Price | WhatsApp |. CRMLead Pro | Free / ₹999/mo | ✓ Built-in | 30 min. Best Overall | | Zoho CRM ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.thechatquotient.com",
+                  "domain": "www.thechatquotient.com",
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+                  "text": "HubSpot, Zoho CRM और Salesforce यहां हैं। वे संपर्क, सौदे, ईमेल, रिपोर्टिंग, ऑटोमेशन और अक्सर मार्केटिंग"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "छोटे व्यवसायों के लिए टॉप 5 CRM सॉफ्टवेयर",
+              "text": "Zoho CRM (भारतीय व्यवसायों के लिए सबसे लोकप्रिय विकल्प) ख़ासियत: यह भारत में सबसे ज्यादा इस्तेमाल होने वाला CRM है क्योंकि इसका इंटरफेस शानदार है और यह कम लागत में काफी फीचर्स देता है। फ्री प्लान: 3 उपयोगकर्ताओं (Users) के लिए मुफ्त प्लान उपलब्ध है। पेड प्लान: इसका स्टैंडर्ड वर्जन लगभग ₹800 प्रति यूजर/महीने से शुरू होता है। HubSpot CRM (मुफ्त और आसान शुरुआत के लिए) ख़ासियत: इसका फ्री वर्जन काफी प्रसिद्ध है, जिसमें कॉन्टैक्ट्स की कोई सख्त लिमिट नहीं होती। यह ईमेल ट्रैकिंग और पाइपलाइन मैनेजमेंट के लिए बेहतरीन है। फ्री प्लान: 2 या उससे अधिक उपयोगकर्ताओं के लिए बेसिक फ्री टियर मौजूद है। पेड प्लान: ऑटोमेशन और एडवांस फीचर्स वाले प्लान ₹3,500 प्रति महीने से ऊपर शुरू होते हैं। Freshsales (Freshworks) (आसान यूज़र इंटरफेस के लिए) ख़ासियत: इसकी सेल्स पाइपलाइन और इनबिल्ट कॉलिंग/ईमेल फीचर्स बहुत साफ-सुथरे और इस्तेमाल में आसान हैं। पेड प्लान: लगभग ₹999 प्रति यूजर/महीने से शुरू होता है। CRMLead Pro (भारतीय कामकाज के हिसाब से) ख़ासियत: यह विशेष रूप से भारतीय स्मॉल बिजनेस और WhatsApp-फर्स्ट सेल्स टीमों को ध्यान में रखकर बनाया गया है। कीमत: फ्री प्लान के साथ पेड प्लान लगभग ₹999 प्रति महीने से शुरू होते हैं। LeadSquared (हाई-वॉल्यूम लीड्स और एजुकेशन/फाइनेंस के लिए) ख़ासियत: अगर आपके पास बहुत ज्यादा लीड्स आती हैं और ऑटोमैटिक डिस्ट्रीब्यूशन चाहिए, तो यह अच्छा है। कीमत: थोड़ा महंगा है, शुरुआती प्लान लगभग ₹2,500+ प्रति यूजर/महीने से शुरू होते हैं।",
+              "markdown": "1. **Zoho CRM** (भारतीय व्यवसायों के लिए सबसे लोकप्रिय विकल्प)\n\t- **ख़ासियत:** यह भारत में सबसे ज्यादा इस्तेमाल होने वाला CRM है क्योंकि इसका इंटरफेस शानदार है और यह कम लागत में काफी फीचर्स देता है।\n\t- **फ्री प्लान:** 3 उपयोगकर्ताओं (Users) के लिए मुफ्त प्लान उपलब्ध है।\n\t- **पेड प्लान:** इसका स्टैंडर्ड वर्जन लगभग ₹800 प्रति यूजर/महीने से शुरू होता है।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n2. **HubSpot CRM** (मुफ्त और आसान शुरुआत के लिए)\n\t- **ख़ासियत:** इसका फ्री वर्जन काफी प्रसिद्ध है, जिसमें कॉन्टैक्ट्स की कोई सख्त लिमिट नहीं होती। यह ईमेल ट्रैकिंग और पाइपलाइन मैनेजमेंट के लिए बेहतरीन है।\n\t- **फ्री प्लान:** 2 या उससे अधिक उपयोगकर्ताओं के लिए बेसिक फ्री टियर मौजूद है।\n\t- **पेड प्लान:** ऑटोमेशन और एडवांस फीचर्स वाले प्लान ₹3,500 प्रति महीने से ऊपर शुरू होते हैं।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n3. **Freshsales (Freshworks)** (आसान यूज़र इंटरफेस के लिए)\n\t- **ख़ासियत:** इसकी सेल्स पाइपलाइन और इनबिल्ट कॉलिंग/ईमेल फीचर्स बहुत साफ-सुथरे और इस्तेमाल में आसान हैं।\n\t- **पेड प्लान:** लगभग ₹999 प्रति यूजर/महीने से शुरू होता है।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)\n4. **CRMLead Pro** (भारतीय कामकाज के हिसाब से)\n\t- **ख़ासियत:** यह विशेष रूप से भारतीय स्मॉल बिजनेस और WhatsApp-फर्स्ट सेल्स टीमों को ध्यान में रखकर बनाया गया है।\n\t- **कीमत:** फ्री प्लान के साथ पेड प्लान लगभग ₹999 प्रति महीने से शुरू होते हैं।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)\n5. **LeadSquared** (हाई-वॉल्यूम लीड्स और एजुकेशन/फाइनेंस के लिए)\n\t- **ख़ासियत:** अगर आपके पास बहुत ज्यादा लीड्स आती हैं और ऑटोमैटिक डिस्ट्रीब्यूशन चाहिए, तो यह अच्छा है।\n\t- **कीमत:** थोड़ा महंगा है, शुरुआती प्लान लगभग ₹2,500+ प्रति यूजर/महीने से शुरू होते हैं।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "crmleadpro.in",
+                  "domain": "crmleadpro.in",
+                  "url": "https://crmleadpro.in/blog/best-crm-small-business-india",
+                  "title": "Best CRM for Small Business India 2026",
+                  "text": "Side-by-Side Comparison | CRM | Price | WhatsApp |. CRMLead Pro | Free / ₹999/mo | ✓ Built-in | 30 min. Best Overall | | Zoho CRM | ₹800/user/mo"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.thechatquotient.com",
+                  "domain": "www.thechatquotient.com",
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+                  "text": "HubSpot, Zoho CRM और Salesforce यहां हैं। वे संपर्क, सौदे, ईमेल, रिपोर्टिंग, ऑटोमेशन और अक्सर मार्केटिंग"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "आपके बिजनेस के लिए सही चुनाव कैसे करें?",
+              "text": "अगर बजट शून्य है और टीम छोटी है: Zoho CRM (3 यूजर तक फ्री) या HubSpot CRM चुनें। अगर आपको सीधे WhatsApp इंटीग्रेशन और आसान हिंदी/लोकल सपोर्ट चाहिए: CRMLead Pro या Zoho का उपयोग करें। अगर आपकी टीम तेजी से बढ़ने वाली है और ऑटोमेशन चाहिए: Freshsales या Zoho Standard एक संतुलित विकल्प है।",
+              "markdown": "- **अगर बजट शून्य है और टीम छोटी है:** **Zoho CRM** (3 यूजर तक फ्री) या **HubSpot CRM** चुनें।[[1]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)\n- **अगर आपको सीधे WhatsApp इंटीग्रेशन और आसान हिंदी/लोकल सपोर्ट चाहिए:** **CRMLead Pro** या Zoho का उपयोग करें।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)\n- **अगर आपकी टीम तेजी से बढ़ने वाली है और ऑटोमेशन चाहिए:** **Freshsales** या **Zoho Standard** एक संतुलित विकल्प है।[[1]](https://crmleadpro.in/blog/best-crm-small-business-india)[[2]](https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.thechatquotient.com",
+                  "domain": "www.thechatquotient.com",
+                  "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+                  "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+                  "text": "HubSpot, Zoho CRM और Salesforce यहां हैं। वे संपर्क, सौदे, ईमेल, रिपोर्टिंग, ऑटोमेशन और अक्सर मार्केटिंग"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "crmleadpro.in",
+                  "domain": "crmleadpro.in",
+                  "url": "https://crmleadpro.in/blog/best-crm-small-business-india",
+                  "title": "Best CRM for Small Business India 2026",
+                  "text": "Side-by-Side Comparison | CRM | Price | WhatsApp |. CRMLead Pro | Free / ₹999/mo | ✓ Built-in | 30 min. Best Overall | | Zoho CRM | ₹800/user/mo"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "क्या आप बता सकते हैं कि:",
+              "markdown": "क्या आप बता सकते हैं कि:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "आपकी टीम में कितने लोग काम करते हैं? आपको मुख्य रूप से किस काम के लिए CRM चाहिए (जैसे WhatsApp चैट संभालना, सेल्स लीड ट्रैक करना, या इन्वेंट्री/कस्टमर फॉलो-अप )?",
+              "markdown": "- आपकी **टीम में कितने लोग** काम करते हैं?\n- आपको मुख्य रूप से किस काम के लिए CRM चाहिए (जैसे **WhatsApp चैट संभालना**, **सेल्स लीड ट्रैक करना** , या **इन्वेंट्री/कस्टमर फॉलो-अप**)?",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "इसके आधार पर मैं आपके बिजनेस के लिए सबसे सही सॉफ्टवेयर सुझा सकता हूँ।",
+              "markdown": "इसके आधार पर मैं आपके बिजनेस के लिए सबसे सही सॉफ्टवेयर सुझा सकता हूँ।",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "crmleadpro.in",
+              "domain": "crmleadpro.in",
+              "url": "https://crmleadpro.in/blog/best-crm-small-business-india",
+              "title": "Best CRM for Small Business India 2026",
+              "text": "Side-by-Side Comparison | CRM | Price | WhatsApp |. CRMLead Pro | Free / ₹999/mo | ✓ Built-in | 30 min. Best Overall | | Zoho CRM | ₹800/user/mo"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.thechatquotient.com",
+              "domain": "www.thechatquotient.com",
+              "url": "https://www.thechatquotient.com/hi/blog/best-crm-for-small-business/",
+              "title": "छोटे व्यवसाय के लिए सर्वश्रेष्ठ CRM: 2026 में सही प्रकार कैसे चुनें",
+              "text": "HubSpot, Zoho CRM और Salesforce यहां हैं। वे संपर्क, सौदे, ईमेल, रिपोर्टिंग, ऑटोमेशन और अक्सर मार्केटिंग"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

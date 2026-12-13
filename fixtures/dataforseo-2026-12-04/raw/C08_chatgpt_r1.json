@@ -1,0 +1,443 @@
+{
+  "id": "12041753-3391-0626-0000-5ee987f17935",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1325 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-5ee987f17935"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "acne ke liye best face wash konsa hai india mein",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C08|chatgpt|1",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "acne ke liye best face wash konsa hai india mein",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=acne%20ke%20liye%20best%20face%20wash%20konsa%20hai%20india%20mein&hints=search",
+      "datetime": "2026-12-04 17:54:17 +00:00",
+      "markdown": "India mein acne/pimples ke liye **Salicylic Acid 1–2% face wash** ek achha starting option hai, especially agar skin oily hai aur blackheads/whiteheads bhi hain.\n\nMaine India mein available options check kiye hain. Meri shortlist\\:\n\n## Best acne face washes in India\n\n\n\n**1\\. Fixderma Salyzap Face Cleanser**\n\n(My pick)\n\n## ₹182\n\n1mg\n\n- Oily and acne-prone skin ke liye.\n- Salicylic acid based cleanser.\n\n---\n\n\n\n**2\\. Plum 1% Salicylic Acid Foaming Face Wash**\n\n## ₹345\n\nPlum\n\n- Oily skin aur clogged pores ke liye.\n- Daily cleansing option.\n\n---\n\n\n\n**3\\. WishCare 2% Salicylic Acid Face Wash**\n\n## ₹287\n\nAmazon · 4.2/5 (417 reviews)\n\n- Stronger salicylic acid concentration.\n- Oily skin aur blackheads ke liye.\n\n---\n\n\n\n**4\\. Freeskin 2.5% Benzoyl Gel Face Wash**\n\n## ₹215\n\nMyntra\n\n- Red, inflamed pimples ke liye alternative.\n- Dryness aur irritation ho sakti hai.\n\nSalicylic acid pores unclog karne mein helpful hai, jabki benzoyl peroxide inflamed pimples ke liye useful hai. [www.aad.org](https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment?utm_source=chatgpt.com)[health.clevelandclinic.org](https://health.clevelandclinic.org/best-acne-face-wash?utm_source=chatgpt.com)[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com)\n\n## Ek baat batao, taaki main tumhare liye best face wash choose kar sakun\\:\n\n**1\\. Tumhari skin type kya hai?**\n\nOily (bahut oil aata hai)\n\nDry\n\nCombination\n\nNormal\n\n---\n\n**2\\. Kis type ke acne hain?**\n\nLaal pimples\n\nChhote-chhote dane\n\nBlackheads / Whiteheads\n\nBade, painful pimples\n\nSabhi tarah ke\n\n---\n\n**3\\. Skin sensitive hai?**\n\nNahi\n\nHaan, jaldi redness ya irritation hoti hai\n\nPata nahi\n\n[Submit]\n\nTumhare answers ke basis par main ek best face wash aur simple skincare routine recommend karunga.",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.siamdermatology.com/en/post/acne-face-wash-salicylic-acid-benzoyl-peroxide-guide?utm_source=chatgpt.com",
+          "domain": "www.siamdermatology.com",
+          "title": "Acne Face Wash: Salicylic 2% or BPO 4%? | Siam Dermatology",
+          "description": "ACNE FACE WASH: HOW TO CHOOSE, EXPLAINED BY A DERMATOLOGIST (SALICYLIC ACID AND BENZOYL PEROXIDE FOR YOUR ACNE TYPE)  Nov 5  17 min read  Updated: 3 days ago  Written by Dr. Patara Voravutinon, Derma...",
+          "breadcrumb": "siamdermatology.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment?utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "Adult acne treatment dermatologists recommend",
+          "description": "ADULT ACNE TREATMENT DERMATOLOGISTS RECOMMEND  * * *  Are you 25 or older and seeing pimples, whiteheads, or blackheads when you look in the mirror? You’re not alone. An increasing number of adults,...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/diseases/acne/derm-treat/treat?utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "Acne: Diagnosis and treatment",
+          "description": "DERMATOLOGISTS' TIPS FOR USING A RETINOID  * * *  If you’ve used a retinoid in the past and found that it irritated your skin, let your dermatologist know. This happens to some people. Developing irri...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://health.clevelandclinic.org/best-acne-face-wash?utm_source=chatgpt.com",
+          "domain": "health.clevelandclinic.org",
+          "title": "How to Choose the Best Acne Face Wash",
+          "description": "June 15, 2023/Health Conditions/Skin Care & Beauty  BEST FACE FORWARD: HOW TO CHOOSE AN ACNE FACE WASH  Look for a formula with either benzoyl peroxide or salicylic acid  Right along with brushing yo...",
+          "breadcrumb": "clevelandclinic.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.mayoclinic.org/diseases-conditions/acne/diagnosis-treatment/drc-20368048?METHOD=print&p=1&utm_source=chatgpt.com",
+          "domain": "www.mayoclinic.org",
+          "title": "Diagnosis and treatment",
+          "description": "SELF-CARE  You can try to avoid or control mild or moderate acne with nonprescription products, good basic skin care and other self-care techniques:  * Wash problem areas with a gentle cleanser. Twic...",
+          "breadcrumb": "mayoclinic.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.mayoclinic.org/diseases-conditions/acne/diagnosis-treatment/drc-20368048?p=1&utm_source=chatgpt.com",
+          "domain": "www.mayoclinic.org",
+          "title": "Diagnosis and treatment",
+          "description": "For the first few months of treatment, you may use both a retinoid and an antibiotic, with the antibiotic applied in the morning and the retinoid in the evening. The antibiotics are often combined wit...",
+          "breadcrumb": "mayoclinic.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.apollo247.com/health-topics/general-medical-consultation/10-best-face-washes-for-pimples-acne?utm_source=chatgpt.com",
+          "domain": "www.apollo247.com",
+          "title": "10 Best Face Washes for Pimples and Acne",
+          "description": "10 BEST FACE WASHES FOR PIMPLES AND ACNE  Top 10 acne face washes, picks with dermatologist-backed ingredients. Compare skincare products, and learn how to choose and use them safely.  Written by Dr....",
+          "breadcrumb": "apollo247.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.apollo247.com/health-queries/which-face-wash-best-pimples_hqu?utm_source=chatgpt.com",
+          "domain": "www.apollo247.com",
+          "title": "Which face wash is best for pimples? | Apollo",
+          "description": "* female * 15 Years * 06/03/2021  WHICH FACE WASH IS BEST FOR PIMPLES?  Answered by 1 Apollo Doctors  Dr Ranjith Darla General Practitioner MBBS 3+ YrsConsult Now  Face wash with either salicylic aci...",
+          "breadcrumb": "apollo247.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "title": "PRACT-India: Practical Recommendations on Acne Care and Medical Treatment in India—A Modified Delphi Consensus",
+          "description": "3.2. SUPPORTIVE CARE AND LIFESTYLE MANAGEMENT IN ACNE VULGARIS  Recommendations 6–9 emphasize the role of supportive and adjunctive strategies in the management of acne, including patient education. G...",
+          "breadcrumb": "nih.gov"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000750.htm?utm_source=chatgpt.com",
+          "domain": "medlineplus.gov",
+          "title": "Acne - self-care: MedlinePlus Medical Encyclopedia",
+          "description": "ACNE - SELF-CARE  To use the sharing features on this page, please enable JavaScript.  Acne is a skin condition that causes pimples or \"zits.\" Whiteheads (closed comedones), blackheads (open comedone...",
+          "breadcrumb": "medlineplus.gov"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://doi.org/10.1016/j.jaad.2015.12.037?utm_source=chatgpt.com",
+          "domain": "doi.org",
+          "title": "Guidelines of care for the management of acne vulgaris",
+          "description": "APPENDIX  Indication  | Topical treatment of mild to moderate acne vulgaris Dosing  | 2.5%, 5%, or 10% in gel, wash, or cream Duration of dosing  | Continuing use of the drug is normally required to m...",
+          "breadcrumb": "doi.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.pingmedoc.com/pharmacy/buying-guides/best-face-wash-acne?utm_source=chatgpt.com",
+          "domain": "www.pingmedoc.com",
+          "title": "Best Face Wash for Acne in India 2026 — Dermatologist Picks | PingMeDoc",
+          "description": "Buying guide  BEST FACE WASH FOR ACNE IN INDIA  Acne face washes don't replace prescription treatment, but the right one supports it — gently removing oil and unclogging pores twice a day. The wrong...",
+          "breadcrumb": "pingmedoc.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "Adult acne treatment dermatologists recommend",
+          "snippet": null,
+          "domain": "www.aad.org",
+          "url": "https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "AAD",
+          "publication_date": "2023-01-10 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "How to Choose the Best Acne Face Wash",
+          "snippet": null,
+          "domain": "health.clevelandclinic.org",
+          "url": "https://health.clevelandclinic.org/best-acne-face-wash?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Cleveland Clinic",
+          "publication_date": "2023-06-15 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "PRACT-India: Practical Recommendations on Acne Care and Medical Treatment in India—A Modified Delphi Consensus",
+          "snippet": null,
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "PubMed Central (PMC)",
+          "publication_date": "2025-08-20 00:00:00 +00:00",
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "acne face wash ingredients salicylic acid benzoyl peroxide dermatologist guidance India"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Fixderma Salyzap Face Cleanser",
+          "category": "product",
+          "markdown": "Fixderma Salyzap Face Cleanser",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Plum 1% Salicylic Acid Foaming Face Wash",
+          "category": "product",
+          "markdown": "Plum 1% Salicylic Acid Foaming Face Wash",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "WishCare 2% Salicylic Acid Face Wash",
+          "category": "product",
+          "markdown": "WishCare 2% Salicylic Acid Face Wash",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Freeskin 2.5% Benzoyl Gel Face Wash",
+          "category": "product",
+          "markdown": "Freeskin 2.5% Benzoyl Gel Face Wash",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images",
+        "chat_gpt_products"
+      ],
+      "items_count": 11,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "India mein acne/pimples ke liye **Salicylic Acid 1–2% face wash** ek achha starting option hai, especially agar skin oily hai aur blackheads/whiteheads bhi hain.\n\nMaine India mein available options check kiye hain. Meri shortlist\\:\n\n## Best acne face washes in India\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**1\\. Fixderma Salyzap Face Cleanser**\n\n(My pick)\n\n## ₹182\n\n1mg\n\n- Oily and acne-prone skin ke liye.\n- Salicylic acid based cleanser.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Fixderma Salyzap Face Cleanser",
+              "category": "product",
+              "markdown": "Fixderma Salyzap Face Cleanser",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**2\\. Plum 1% Salicylic Acid Foaming Face Wash**\n\n## ₹345\n\nPlum\n\n- Oily skin aur clogged pores ke liye.\n- Daily cleansing option.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Plum 1% Salicylic Acid Foaming Face Wash",
+              "category": "product",
+              "markdown": "Plum 1% Salicylic Acid Foaming Face Wash",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**3\\. WishCare 2% Salicylic Acid Face Wash**\n\n## ₹287\n\nAmazon · 4.2/5 (417 reviews)\n\n- Stronger salicylic acid concentration.\n- Oily skin aur blackheads ke liye.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "WishCare 2% Salicylic Acid Face Wash",
+              "category": "product",
+              "markdown": "WishCare 2% Salicylic Acid Face Wash",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "\n\n**4\\. Freeskin 2.5% Benzoyl Gel Face Wash**\n\n## ₹215\n\nMyntra\n\n- Red, inflamed pimples ke liye alternative.\n- Dryness aur irritation ho sakti hai.\n\nSalicylic acid pores unclog karne mein helpful hai, jabki benzoyl peroxide inflamed pimples ke liye useful hai. [www.aad.org](https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment?utm_source=chatgpt.com)[health.clevelandclinic.org](https://health.clevelandclinic.org/best-acne-face-wash?utm_source=chatgpt.com)[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com)\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Adult acne treatment dermatologists recommend",
+              "snippet": null,
+              "domain": "www.aad.org",
+              "url": "https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "AAD",
+              "publication_date": "2023-01-10 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "How to Choose the Best Acne Face Wash",
+              "snippet": null,
+              "domain": "health.clevelandclinic.org",
+              "url": "https://health.clevelandclinic.org/best-acne-face-wash?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Cleveland Clinic",
+              "publication_date": "2023-06-15 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "PRACT-India: Practical Recommendations on Acne Care and Medical Treatment in India—A Modified Delphi Consensus",
+              "snippet": null,
+              "domain": "pmc.ncbi.nlm.nih.gov",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382837/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "PubMed Central (PMC)",
+              "publication_date": "2025-08-20 00:00:00 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Freeskin 2.5% Benzoyl Gel Face Wash",
+              "category": "product",
+              "markdown": "Freeskin 2.5% Benzoyl Gel Face Wash",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_products",
+          "rank_group": 1,
+          "rank_absolute": 10,
+          "items": [
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "17918989067294736757",
+              "merchants": "1mg",
+              "id_to_token_map": "oai-shopping-id:v1:detail:07XPlE0D7aj32PvhStxtOMEPO09ZI5qn74KA2limbjG_Oos213L6HTY9bTXn07DKp4eYvIj6PH1Z5l5MCvpIdv7RVC_5VUKtT0OUR8iRV4BIj9oGVHnsmCyCfLXREfWAHd2PtmeZQHgrXBZAqWRkC8Sk1DOApyEvVZlNxxxCmWbTyYiOPnl34y-D8VWAd0aOR-cnpVjnM0LgT4JZ57MC-rag6-hHd8AbFnwdRAmHLiTxEn4ybwr2N9CMvoQoRsrTWyocb3fpECmt3dfvDsgbQ7fF0ip2eeiAs8salk8pMsAD6omezmv3yyhVKpZEllvUA_sZRh073a8qL_LZwP5-Oz7LgFtb5k1OZ9CC2Q8LMbLDpg7LRRH1W4WnsX5_sFwdQgkaWqweZT99hYMAwBodwXH6wRdaUSSoUJPZNjO-3JhNCG7PNbHd3yMYCAaqbYRgXFxcw4JZ4syz3cp82VklhRwDu2vJch88Qd62ZU_BqNcJC7lwOi2lysRAaxJybbx_QclAtWoVw7qXPtAzhZdXLzt6y84gQQofQvLoGYjJ4ugb0X1yn8Aetol2AqdfwX_mjubEDs7o0wmSzts3uRdQjcwwaecj9JcyolhDG2Kvr7igJ7OoVMeqa0cpqzQENnnVXoDiWQqPHvRQz18E9ftalkLwa8Yf2Y50fSwqZ1b_954QG65RIw0TKdhikkSt6_mJ9rtTayO2c-eXC7vLuNGmTG-LnwDZVVQn2J3xr7SgOTOdf1YtKn2OVWzz5kTEIPSgBtwWROC7TAoQ4VrFRj0sKabWgWybPBGtmbQesTVwkZzY3aWCKig0sHM0EjcFnTDvmD9hWzI--yzwPBr4IWs8whcLol74XascUZMBE1CrWrKNBdtlj6ysyJSbTW7E8PQQAjNNscFaxr26FiWAQ_ODGPpyoEvlIGqqrRtc8fyemY-iR0Fa4w4AmS976JRAqYRScOLChTufa_XlNhGnunWnOVY3GIO2quLfc5C-jarBdGcjhSfn5hkdOxn98vUbVWpdoGxdFpkblDZf_RtMlfJ_Oy8LCNPgIL1JEK2qBX3dgbum_WZRH-i1OwGiXLMHSQF_V8iUMXLD2TjRsunNqKCU-icYk4WY74kYIG0F8S3cmQlGHe-dSruANhUBPNCensSMTxiyRucmkoJYnWBLJEW1BcTVKgzaNDGcC7BRubC54622hEINGILJjjfV9tI-6pM-E99Jic4gCkYq0Ho9LtXvABR2ikXv0wkei777oVVEHy_GSoOjNwt41ThhONcPnNWWFMWg6YZhyCUmoNmAXrSEVBTxMU1tq3K6TfIY82GuJrguAN1ywB18e96_T4FOOE-t3e_t53lsI26yjy9fy-MLFHRYFdAUMP3Jm5AS_C6la3V3h3g_mzswmjtMb6LgilXUnmilKnQcOescgjGCRbL_C1oKHdoWOUlSjf1dBDhlSrGcKperqSSu5xz493gRF6xSsxTrqBucCDzlkgayXRpDRwdpHhd-kSr-njWrc7nG0kJpT0Frpy1tHUulckYgV0YGQUGdI1XZqwfM4aPkiqPcBY1yKHPnNo6FPECfu_0wsgQzF6KBUHokmIaetdmBsUrzVrpklPDpB-e0z6SIFiTydqsZwdrIKWgmznN_iBPgnqCUa6Go0IFIAcmmre2BuB_DX3nLVZnZamD6wgmjLR96-V3lucFFzFadbd45-57xSmW2cPRT5i9bIQneoVOydrNM-dCemrs96RDoOMTHuCnsCt02KRrZeUKu9QEq2Pa4TL5PzLS46q25Vj3u1eMsGR37YjltCjARu44FpHWVUf6J1mG6tNXl9IUqtcdsSY-Wuo8dXVxRc0ASCNU-fthDZZR1iMKj4VLPVmki2N3ODNjxqTChez_fyA1tnJLi5w1anRpXrtBgFf-qTd9nqdCS05bwhLwCWMNF5WOg6sJOLA9lZrxPcgzQhCwvJEZuNzj5P-0p9sJTZpwDx5LIALKYuCJxBp1TZWYfpEkhh58qQnYqmdhQI9l8zmLLmUO3uT99zg1GM50qzviXEsoKKkdCA0dgmGkuycTLq4Fu7zj8x2s98ZsH8QSvB3l2jauj87FAQJvDkAR6FWGIyOqsjCJIk5ytGuXlBuuoVy1582P4FpFVvMBBtVsYM__eafjR-pzwl976dw-YjsI3A9jdAtls5dqGTQ0EeKnSlMxNeFQ5gyMkNXMrWLUp2HbahDmyZsAqD2zbfotTTLZZP0E4EKiPMqeEFWM-3AGySy3LnyGWScXLftOuka9-WRF81b1ROGO0ftu2ggSGNztIqnOieUFrJSroOW29C-uiC4E_VHtNWXa4yvtKcnefCW3fr_F4kOhISB-FK0MsHkIRIF2BIKPOYKuS3GlBNvDjJpFql63ZEKSRh8VnI4i18slHpUIr5ccLs5XXj82w31QYWVhLknSavdWLykLcyV-o0PNYPtKISTVyBaIl19toO5TOTVR1lcXJ0cC_Ual4TYw",
+              "title": "Fixderma Salyzap Face Cleanser",
+              "rating": null,
+              "price": 182,
+              "currency": "INR",
+              "tag": "My pick",
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/PDsiznicDclJDoIwAADAFwGlIbIkxiiySFgSUINcjIVCQaAFKiqP8j_-Ruc63w_hnE2GJOE-H9-M40LgqIdiNfEbr3Mxp500EcpY3VebYf0_YxsWupPHuNTO5HQBLX-NBArJo4J7C2yP8NnMjKJZjkAMIpPaRap4HQL1FQWlkoK4qUMtuy9jMPquzBolMLHjrcyDr2WtpyYDLCpXBqpmRmRJbTXuUSmoy05vLMZ-6zQ8dQ"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "1111207068894384318",
+              "merchants": "Plum + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:Et1VNmocQcKBnkHGYeaLUECSykZ5aJuB86XPO-5c4bv-tna_FOPoP-5TX9aWMcgXFGdZg2NZcNJVa5EJbozkXqox9YzUaQEDq1jKhto1Gs6FV_pTXcebotbJm8-mF6P3AYpnGC74CgyPLFWjMcZuSwK8tbvImQLkXEmXrf7d0Rb3MZQD6W64UtokeeS3jbDaZLD60mNDyceok-xvPET5eF7W_eB1nfuViEAxWzx1EJgIdxOPfnpG4yZ05ke-G9TvRp5HY_s_hk1pgAxQnhzhi6MT8XPUUmdBmXiKJ1VNiw-6X1ReOW8RlB4ySf-mgxovzJAVA_54WmJHTUTKDDOzFqOxrsmkhOyfItZ2uij5lFdtQje_5-05KLxhiamHDlIyUvCrznwttIOFo2fXW5W7AAPrXU8M-1mVTADyVu8pS0AwM_ilQ1OXQm7y_CSludDjl555gslAU1L9sO9VEUB9HIIRO71XZGQhViHQ09YnbQGRu7GrCTZyT-h02f5WNk1biNKO-_v0jErz2hGIWCx4RB5SokIR9PzGyvwlvX-4xzItdeKuSaQiE9rQ-TdMnq0QC7sreT2CStQd5gLcac5_OJxGSXo1XetLJuaxr4FMG_c0BYpHrssV2DIDlfQioo9mzGfeeiB1CJ62psJ0S3HNtM9urUqwM3JtRTmZVIEFtBTvbos5HpJer1a9VkspAPK_NyrXGZGOs3elUlzVKGQyX4u1RGa191PxXDDqHe3fz8ny13nW5K3sOdI2YUws-8y_HzPRn-NOGU5U9wrAgpad7g8kuMAzLK-PdNT5sKJvJEHScA-wb5T9qMqFxkD9EL8zAQ72Dqo55de8M9v-_6oeqRUI7P6jRMfPjsQM7TirxaptLWm3z88SbcML7w_KPLHdkl1uKWuYJLkVqbUpSYAeo_Y25Eonl-8BnifVQj-SGR5GmV7-j-E-tLOFN0UhK8-9uBwFweQsOH73c1EkqxfFCENrcYeav1FjS_pgOd2CqtHGGpdL4Ej8Qx82g0uOkGw2EDvRcr-A32RZC5b8WpG1aAoYR7t0PKfkT0kDjgXc3YaQPM_O7WZ9pfC-QPE78IM9rUPwld2kcHzbq-HC-bXMP26D0EtJ6Zvg65-PwIcAdRTKgDKtzX22MJ6lAUXC-QmhrZPFywTQnn2AAs0eRUmJz5QakJzdXkJ5lZHXsVdap03lspjtKWo7E2kOz0UIN9_HQ2DTmhqOvCIIt-KlcNHMP2u5HptMwtd0DctKZbu5ugWw8R9lJy_18PdXlKyG7dqrR2TC9ENafMdlzVwYA1sPuDNw-Y7K357OVfmEG4qkqhpUREDs_SnhEgru5MiZN-jWTgbQqn7FQ93ybBvaDynBjeJb_VkUqPjOjYw6kmiIyq8xqZRH829vaGmYJ-Ckl645v0UMdQQTnoQB-PQDJ2nGxBLbGA5c1l8lyXZ6xAreRRF2VO2bGW3z_is-TKyjF7-PsZFDU-rskVofak-khgJa4N319Pd5JmsmfBtTXeIXxCJQdFt-n4rs1xwVUNAD1lG3iDlvc2yAbDyY8YkdXi3iGT7eGXSHug67pkJw5HYXd1pUAhsbOLS3t1fjKWNDV2HqFpcQPGYCRnFzs9eZvlh2LMcQRXZU7Qn-LC8mFeN3XPJAey8Zr8O34UXqfVMYLdPxroA-_rZrKSDbQ292FhWX9DUF7SJ0Ntv9W8sYuNmjp9mykVoo9Jspu_idNKic-xOUd8Pp5poOgEweeWZj5wnXOFt4xUSSTTG16FokK9Di-dKAcP7-YpyY-HFCxaQ-hxucCJJF45vZ-MVQUZthTY0tI2m-0wpW0dkWeEzyJLKzeRfuNmSSepMJlhcV0K3joJgl3MMnFtrSQH26_MvcEYpqL9gTrYCJm-oGlznR8HEhodYXgixTDyr7SzNf0i6_F0FPWcLc24-dvgbnbiS5oLZcVKY8JxYjuiwZl9xXXcPn-E-mhnbhaSmjBk27ModE2XBXXikDOJsJYO51gdx5Zbc1meuRo-vDzf6Gcv-6RpaUCTbZ8FhK7dVPvduBEBa670ba9dfDad5y7hgziYafk-mV5JwFC7ZYiqo6sPDo34VpV3yvYXRZFoLELOaY0ZJ5Ctjo0-UBL_YxvV9E70ZH_5XTtTykPdWmJJGuPyV53qgBgrCOTDXVUKEr5JN47Zm3iG0pdNJ8oVSgA4YPsFB0woKgjguviW9azxn1FfeDhCFjyZztTEsTvtr73-BwNB6-oAbErMN4-k7pFgbrR4wPSYQp0O50x6h1Q_FDcddvDCYjm7aVTjZYvdTIfF47ZEWPf_nyI76xX6px5sm28U06DqFGovuyLHA9IfB_YRO7wsk7UjJGlY-exgawjSUPLwGBiXv4ANXrZMs2aQil9LBvD4RcpZLllgtq7J57ICtc-MC-4AHfeWQIo3psGbHzmVs_4Nf9hZP3jaPBhAL5QTEsZlsAnS5EywjjJyMfSnpnSMXjbMSxvuGaJV28C9Y-fbxjaDnGGxmlMrp3-smB3eq5XwjOrSZc0JXvpcTE2CHfe6B3AMb7-xpjrJHMfkSGGN_wVlzEkXarnGpEmRrUc0x6T3PW_ZAK7AVwm34RR5MYpCMS6srTI6HOezzsq_KlskgnFxIn7HqpauFDDjWqViocpO-8s-KSOpNwA5WbINVxA_TN_GuqGHeh2gWwggvGcSfG8IKO-l3aHAUhNcpWLk1IaBm3C3JcW_LUGSQaI1hNfQMv15ru7ftDIXbVA03jZrNYhZwQqR9kzg",
+              "title": "Plum 1% Salicylic Acid Foaming Face Wash",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 985,
+                "rating_max": 5
+              },
+              "price": 345,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/35518nicDcnbCoIwAADQL1IrQzchQiLECyNlpfgybF5m6dzmEvud_qq_qfN6vh-mtZg9y2o4VW-hm9rQd74xu1lXuqcmnUZrZpMQPe-O8vA_z0c1DGhG_NGo4o4p9wkDe9eGj6XM9RiRbiq3HOMoQ6czUQhLPKRr7rSGO8jcQcutqCAb7TS4DkWY7G3WKB0D5yVcsCpIZR3ZIElKRC8zAWBdfkXmOa0"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "2416858882817254008",
+              "merchants": "Amazon.in + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:bYectLkzv2pvt6t7RvYj2VBsTjvHIxYgvmXLsug-OKPf6BcPaW--pVXc-jJvm9DdMwo4-oTI5y0FYRimTuE2bbDCGMXtD1W-vqwx-Z__6n4b40qMtC21ys-YqKhOLGHMkQepeDPHMAEgIQu-RD9XU0O6nP1FOF6Bb0BVfWmmKZvDL8L0VmLYGsQVXCWTDRPfB2pMn4ONsuOLUhugbEpsDUw5vkbxgqJDLyHvYz_8cHCqnEG9fUAfqEGpOenEMHPTfAQMAkCoE2Tvo9lxnxvj1gVbo2Q7K9qvQd6eSvKDGsO8rHXzJ8uAkrbGQ5LExAt39yUedDL01qQHWG-_EPh3wHhVseboRSL3bxA8lou5VYfW4-4-LTlq2z2JRq1Rqsnr04v_AyWMGDDxC2BrecZzgsPCORjyLPQsrpQR1mRh0ydruZTtzrRjSt0W6bmAFgxkFIUnn6gQYVbBytDVXo16BF9R4DhtR4BYwV1gFSJaNO-nL2Aj4V2vRyIXkjxqmFEUhoXzLowWbxmfdOWoYJeushVkXD4k1BTK_uwcDAMFWdI748KQvZVNQpZ3aWvhYxoYFxG03tQywoD6azFqWklhpYoY9IkdAv0XgveqC45eH0hZa1pv4DD5PcUt6O4mzocHeC9rKyRRgYsuq3GG8eJSaC2xOTAXKuH4WyGPyLLv3NnTdIFRwFB0XREld_lES_m8YAlhCvWoUL54MztQZHmn9rpNqpo1LKWOyajoX7_z9YfFhVzdWihojx4EOyO81GX5_hyAtcRAKG4YmvdlhE6I5b92UZDlN6xVR0pi2pO-RkBucdMmo1j5PjgLncmefX-DJcDfqYrNNrfwbtdGCrU3D8li_LTlT8JWPgDYKgmig1H5S2ujA5ifDH2L_icZoofnk9H7oztQr175bbQLj1QsqA8WX7buHEwapHYBhCcPoNwmy7K3N2v3Iw0VaNjm97DDRmeHVro7Z5MK_FH4dx5d-esfl3l-kJ1yDwjK0YCMFev3mPXTuNu9rIHSkbwWAb3MSOO8a_PLlq2GVL3t0Ocaq5bCn1aemVUo2BfrESnFcn6E2vtuYIOKz9oMjCBT--tGH42-ozrtHekJb7j0S9YxTZ27eyBARLaf2wsDwjc4x-kGseBYZA_bmGg3OrXyGce0zOy4a6E-ASO0p8wBFG-lHEKpSNyTk8kkWWrWc8JVPHWWoSGAZmq8BwHc_2uGAaZ7zJDGoI_933AUoDvS0w8fNvp-fW2y6uc0e6JloJQW_lBMpU0Oc4uY4MJp95ZcEpuD1JV-a1Za3Dv8umzSAYpoTktnY_US_YsNd2_WXb6ueGpRkvxAtKPm0ipiaIONcUeY6QgpozZD8mZDPfWn6eMLy8OcUCnxf5R8K0gKvcqNljJi1QYVQNd_Xg5Y967wRgF3j_EKHhX3cCJuupGeOpChm6twhsJjShUZC5SVMCWaCKW6V0QSsUkupEjiDq5t-1olgjvuG1msID68Bx8DkhMzEQ52n_aCAs3D9LmeK78uJiHHvUf0Wqg8GQHvDrQwtZd9MqPi8ZnGuCI-yZWwZtrNJEsATqHrd4IXezFHSS4NzdqfJd15JEKxikRFz7aHsWy5WL26I-ChSx2c7SxomUoGSJeoNYs8ppBaLtjSV53EKuaywDHMJk9paRN5HD0vVBupsfXkgYBx-bUneIIuA8qKHd7lqTklbKocaYQY0xVGuEFDlxK5343ewMrLz8BKoH3Ze7eaSfRTVkKCW7yBkiXOF2Nddk6xe_Tf_LqrEQPoMPY5K1SQ3m2Uiv9cpUVEbBH-e6RZoqxENVLEx1akgfG3l3mZ377TIYxARpdhDGhT0fXfLDUcsEGR9eRqwlS0hHqCQkDL1GxhJwVr93vwDFJWVLl_20l1Uji4MrSpDNBnrRUpDaSvGqMppfyRXBrta8eyk9CqnjqKlrOY-sxUB2B7Fv5uckbYktvARpiKbD9rWkqoY7Lgz_vCedYsiY8bQVXE4Ea5VAY4aor2DFBWqmiByouIrCF2g1Uu5xm7KVwZbjV9pA7ZwmVZ0bn8IVx9VQ8jaEp82SIoak61-puk0JCcsnJ_tigBc057t1VL31N9NnJ_FN9uHgos8YI9nD6McbJNewPzj4gidVOWXitdzcDewDrfRe-fsihB_6fwai2tFfs5stAGxafivAy05SoLeG7NpJ7DFSQkhw66bVg6HPP07l5-7GYsjAo3KCPZ9OODAZcjrGp2Y7vFLana5LUcgwGver64LgVLnq7TY5mSkocRbwWia2LNiL3Ho0SefCRVYgISyXU1hDJRBXMyvhnqTwq-7Dbq1KMaC1Ki-K4i5cXaKTVd9Bt75C4YssTwUqOSnPXTSARaRIaM_PNp1WtDZlR4Aub78CCuwXLbdXuR9zpWhuIh9TYGeFTEFRSar4vreuVhD9I7ick2YXUM0RZ-_9XfiPhOq2jD0nEeCmAyxKEx8_F4wkig5vfqwGAfkArfvKdkkQJLLfQNi5dKKCC7xrX1FoXIfSt5HxxvYoUklw3A1bMnvnIFkPuo4BdOZa2f650uc40n5JalR_k2ysoIT5WZuEj8gnf8Vr4rtHO2JvUJozzqXdbAaORENA7pwmnzS_0KmIYqDHYCu_aOF0b1OmJAk_I6gfoDRNybvazNgwMbFDkdLHg60Ph28aBH0cHVvji_yR9H0kyOGE1dXw8lXAFcprbaLq8fEL2jXYc63bo6LR2z64_4vFB2Tsnq0DgXmDzJPAZw6eamGykJ6NYP_Kg3jlSiuGZ8phb2fAdxn19H9Uqi12re03e7YGXyM4VpEY895uDJPnSsasn5HZPcgV27",
+              "title": "WishCare 2% Salicylic Acid Face Wash",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.2,
+                "votes_count": 417,
+                "rating_max": 5
+              },
+              "price": 287,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/UChHonicDcndCoIwGADQJ_I3kQwi0krIKMWl5Y3UN3_DbblZzofqfXqbOrfn-6mFYHyhaQWBXjJRYEXcyUytuLiJBlSgncZrylhDqtVz-b_F-ogdH1A5DbYnz6fg4Q_Zxgbohj457I1ZG71o0bxsJwd942IFeW4v9OhNDKKPTTjEXWT5DMFDZhOMgtNdKnEb0uQaWD5V6nd17vF2jhLKTfOSjnmqx969tBAJzR97AT8d"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "3371700313462861328",
+              "merchants": "Myntra + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:W9oVOD0Tc03h6PaF8SJoyHF6D7SKDj0Dt_UX8jup3FqKzCqRHCnMNPidT37CjgtQALtNpjBCnCeZ489bZB7Dc8lY8pkxkipYRxmGwUayCfgpO55SK_5IWxuDCL9tsefMsWMBaHVXzpUnqp5Mestnj02qrpc_5liXiSBEXJ8QkQ_nbuwZfx9kprzTm96Ab5UtNsBUCFNciMi1M6aPJaPRqJD9DEjw4A8ulXrXSV3JWwCrzhc1vr3T0_GQVr6Y8aBGgnywqbKVoLAqPEusaxk78hEcDBHFtFHsVKmn7H9zGu6oNSUoon3ZdevL2v4wp6rMNTuRi7KXNzo-cf4xZwhepVwcxnxulBmQXkg_hxHwYCgXw7-ANufOOYnzZjBDDSF-iDK4rv5Ung0JTpbLKIffIMzXUmFhC03jQ3A0noCI7uC8kutSgQEYUtqsB6-5kvFwT_chY5kETx656bT_vXY1AiJWEibGur6OC4NV73I2qg9AU5opl2PymZWvwKK1CqKARFdZ_EJ73XApn1pHOBQhp4bvkWzMh6yIFnla9j3s161iFYxfzHqwKDRWoXUfkHeldD6xHCDJ-Nmkjw92rkGkT5ANx0DL3omgMsWmh5pYslSq2H1iCjSH_nTzFrJhuXl3FBDn1UpKBX--rMdSBKopQSdgm27q0FXTlZ4rBv53cqUlG8ZD0MUZE_jEdZ_TZnV969drINvZbBkkoqF_aqTkJCguhx_4yWCCK33OObV76dhTb3MPvyLvm2IPrIkHZT7sgXmtLKNaH4fKjscUyQX48yg0seEWKwVXo6o6pypYwjbMb4RYIabBbHZRVIUVzlCU9y89p6wzVsG1Q0K0zzTjz9nlg6n3M5p1HMMhXddoN0IODtoZPdydJDztKadglgUhPyDRtihPW4zm_Y_paPnfixncc_ANit4QIcEqkpndHUxicRFDuL1ytCEgZKQp1Z7Ep9iMZK93UvSc6SnmWpr6fGsUWQl3TO7qa-DYP-b_RezRDS5-MSSCRfICnM0_LaAcWqiDtUeAFE3HTKe6bNpE03KEq35kP1f3NoaimeN1KO_UgT1eaq82rhvAxe1Cv22qB8Q5oXuSKQcHrAMLF3KfJBWDljvGh0C3h_UaY63kbLSeMj0Gq9WCFcdfvz1yEyfOzs2di9AzBHmaR5MulFm2q2dy3cHJshdvBGmJ5XIk_gSSxhzfSrQz6uDXEo0aLSDKDnfmpA1B71fMdl8eR7hxyv_b2VtYDVGGfb2kGcymRwRNWndQVo1np_Mek2OObe1_MI1FHxlXAqnWf8RXHx0FzZH4u5VedNLAh7MzJJrWygteXkozfRIBHUZLXlNck4uqquqmu3F0fQEVdeuB93G1RKW-lAF3j-lganda7wSmgpuYd5L0_x7had0NXfBK97VKBCcNWwH_Ca1ot-cqqiVfYoaU6TmqVJuuiZHULXH39qaExIDm5ayjelZNq72p2rrMJAD8YqtP3iKAH2dst-w3YUi9eDaoRq53xx4l7nFtRTjrFBjikby9HpOKs1MOLwccNG40ZH50VKcvkstnC4doqvK6kqiQDLlp4dDA_GxcNnSga15QOPRlayMah1G7u1q2Jbyvzs8USkvn8i7GmNieWLdxiwYU_96cku4g3e72LinSQR1RqMPNxCZ_SZCdZtIk6PG4CFbLgkSgPj_urYF8GoqzSqICCxxOcBcLe8Tv07v1HhNWrgxZfVtl11RjdlQLeNs4Gnt8zMIgrZ69kmkit0QGzASu_fEgYipaK39E3g5Uoqfl2ckjNRxzriBn0s6ZhdF8WmLIH9rsVeAB5kzQDqWbgiC9CGXgR6L4ayONRut6Ve_p9qGFY5MnV7dcXguTGhERRG-pcPROOZo3QJUy911h6N51dN0hmKLP0EzQwQLoSto6tEXD5icgyvYCclSMo0fCbdAz7QdguT_ZqLsZ4F4H4_pVVqySbddEfKi86fzKMt0RMXq0yI3NGiC8KaoemvkGM4loaAoDnTCzMMBU6M7pv1EUyGnhFjSC3QkeuEpDki3FZOXE_QLp15uPBNz9YnRhZDSrhUeleqleiUHncoRboV3flzD3ELexIyARMm17wJC6RjKiQ13sT2cWSd--J3hooNhmrWzLG-J78DdsVAobd-dFev9RP8wB4t2lgZ6u_qYkzwIog1rjj4KavuWnXJa6r-K1oz3JnXedRQn8cZRgbjqXGOSMJPOmUc0C9UvBHDOI8txX1oUVAznGILaQ_97NSZLohypVocZ31jn7k19ECFX3i2M1-Z65pev8ntDywFZBBobiOAadentVowj8YFecX5JkY9Avdv-8aLUhFfPk45JxMwQhUYHiVZkgRGzzcxpLoLL39t5yrZjC23NhJCyhJBn76G5iYnACSzHB59G16ehfU3_T6DAF3TEaNuxuH1gAM3pEnl5WC-7Jpeln-c3V_9IUVoAY0x6rjKLkM-ygnUIwLfrC_ldFHs0KxVH1073_89CNM4oc381B9UwtZYDB30UTF5p-7qQgsKIAu2shB0Pix7zMAgfPyBSwM6JT9G63Z0w8i-zDppe0lEnLM415OiYItdXXo1yxUCgrrJrA9LMTnHQD2FQ7V6mtF2yG",
+              "title": "Freeskin 2.5% Benzoyl Gel Face Wash",
+              "rating": null,
+              "price": 215,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/4Djt53icDcndDoIgGADQJyLNdERba1bOCxvWliO9aYoKtCkUH_09VO_T29S5Pd-PBDB24XndyG8vA12LoBlnE2GhBsUnXA-eldoYNYrVdfm_RUxbkvKjIKg--yV7Nqf9LBfsBYkFxNfPS1AchmlP8yqN_WvCbMErcg4av7vL-VSG_UFjGrnYBVW0iRDHu_KtKcq2LcePvgA1Lwl7Z3mpiRJrOCXgQqil08ED_wDpgT1f"
+              ],
+              "product_ids": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "markdown": "## Ek baat batao, taaki main tumhare liye best face wash choose kar sakun\\:\n\n**1\\. Tumhari skin type kya hai?**\n\nOily (bahut oil aata hai)\n\nDry\n\nCombination\n\nNormal\n\n---\n\n**2\\. Kis type ke acne hain?**\n\nLaal pimples\n\nChhote-chhote dane\n\nBlackheads / Whiteheads\n\nBade, painful pimples\n\nSabhi tarah ke\n\n---\n\n**3\\. Skin sensitive hai?**\n\nNahi\n\nHaan, jaldi redness ya irritation hoti hai\n\nPata nahi\n\n[Submit]\n\nTumhare answers ke basis par main ek best face wash aur simple skincare routine recommend karunga.",
+          "sources": null,
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

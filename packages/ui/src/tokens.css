@@ -1,0 +1,47 @@
+/*
+ * Design tokens, copied from the prototype (https://claude.ai/artifact/Bw1sQy4BKpQNCigu9eU5hV).
+ * Light and dark come from light-dark(); data-theme on <html> forces one.
+ * Font families point at the next/font variables first, so the app self-hosts its fonts.
+ */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #07130d);
+  --side: light-dark(#f4f7f5, #0a1811);
+  --panel: light-dark(#fff, #0d1d15);
+  --sunk: light-dark(#f6f8f7, #0a1712);
+  --ink: light-dark(#0b0b10, #e8f1ec);
+  --ink2: light-dark(#373c47, #c4d0ca);
+  --mute: light-dark(#5a616e, #97a69f);
+  --faint: light-dark(#6b7280, #7f8f87);
+  --line: light-dark(#e2e5e9, #1f3329);
+  --line2: light-dark(#eef0f2, #172a21);
+  --hover: light-dark(#f0f4f2, #12281d);
+  --acc: #00a862;
+  --acc-ink: light-dark(#00733f, #43dd96);
+  --mist: light-dark(#e7f8ef, #0f2b1f);
+  --acc-line: light-dark(#9fdcbc, #1f6b47);
+  --warn: light-dark(#b04305, #f4a76f);
+  --warn-bg: light-dark(#fff3e8, #2c1b0e);
+  --warn-line: light-dark(#f5c9a3, #6b3a16);
+  --bad: light-dark(#b42318, #f49d93);
+  --bad-bg: light-dark(#fdeceb, #2d1513);
+  --info: light-dark(#3347b8, #a9b6ff);
+  --info-bg: light-dark(#eef1fd, #161d3b);
+  --r1: light-dark(#4f5664, #a3b0aa);
+  --r2: light-dark(#848b97, #74847c);
+  --r3: light-dark(#b3b9c3, #4d5e56);
+  --r4: light-dark(#d4d8de, #33433b);
+  --nl: #3a49b8;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 28px rgb(0 0 0 / 0.09);
+  --f: var(--font-inter, 'Inter'), 'Helvetica Neue', Arial, sans-serif;
+  --fd: var(--font-space-grotesk, 'Space Grotesk'), var(--font-inter, 'Inter'), Arial, sans-serif;
+  --deva: var(--font-noto-sans-devanagari, 'Noto Sans Devanagari'), var(--font-inter, 'Inter'), sans-serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,278 @@
+{
+  "id": "12041753-3391-0626-0000-eb82bd1c509d",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1402 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-eb82bd1c509d"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best crm software for small business in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B01|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm software for small business in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:55:08 +00:00",
+      "markdown": "For most small businesses in India, **Zoho CRM** (or **Zoho Bigin** for simpler pipelines) offers the strongest balance of INR pricing, local data centers, GST-compliant billing, and native WhatsApp/telephony integrations.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) However, the right choice depends heavily on whether your sales process runs on WhatsApp, high-volume B2C leads, or inbound marketing.\n\n### Top CRM Software for Indian Small Businesses\n\n| CRM Tool | Best For | Free Plan | Starting Paid Price (Billed Annually) | Key India-Specific Advantage |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Overall value & customization | Up to 3 users | ₹800 / user / month | Indian data centers, local support, native WhatsApp & Indian telephony connectors. |\n| **Zoho Bigin** | Micro-businesses & solo founders | 1 user (500 records) | ₹400 / user / month | Strip-down, easy-to-learn pipeline tool without enterprise bloat. |\n| **Freshsales** | Outbound sales & built-in calling | Up to 3 users | ~₹750–₹999 / user / month | Built-in cloud telephony (Freshcaller) and AI lead scoring (Freddy AI). |\n| **HubSpot CRM** | Startups & inbound marketing | Generous free tier | ~₹1,150–₹1,650 / user / month | Best user interface and free marketing/email tools; gets expensive as you scale. |\n| **Kylas CRM** | Growing teams watching seat costs | 15-day trial | ₹1,999 / month (flat rate) | Flat pricing for **unlimited users**, making it economical for larger small-business teams. |\n| **LeadSquared** | High-volume B2C & field sales | Demo only | ₹2,500 / user / month | Tailored for Indian EdTech, real estate, and BFSI with GPS field-sales tracking. |\n| **Pipedrive** | Pure B2B deal tracking | 14-day trial | ~₹1,250 / user / month | Visual Kanban sales pipelines that force disciplined follow-ups. |\n\n---\n\n### How to Pick Based on Your Workflow\n\n* **If you sell primarily on WhatsApp and phone calls:** Choose **Zoho CRM** or **Freshsales**. Both offer native integrations with Indian cloud telephony providers (like Exotel, MyOperator, and Knowlarity) and official WhatsApp Business APIs so call recordings and chats log automatically under each lead.[bullcrm.io](https://bullcrm.io/crm/best-crm-software-india#:~:text=demo%20on%20request%20%7C%2021%20days%20%7C,Native%2C%20through%20BullCRM%20Bellow%20%7C%20Native%20channel%3B)\n* **If you are a 1–5 person team wanting zero friction:** Start with **Zoho Bigin** or **HubSpot's Free Tier**.[www.reddit.com](https://www.reddit.com/r/CRMSoftware/comments/1yb14ib/any_good_free_or_affordable_crm_software_for/#:~:text=*%20Zoho%20CRM%3A%20Worth%20considering%20if%20you,only%20when%20you%20identify%20a%20real%20limitation.) Avoid heavy platforms like Salesforce or full Zoho CRM until your spreadsheet or basic pipeline actually breaks.\n* **If you have 10+ employees who need CRM access:** Look at **Kylas CRM**. Per-user pricing on global CRMs adds up quickly in INR; Kylas's flat-fee model lets your whole team collaborate without worrying about seat licenses.\n* **If you run a field sales team or B2C admissions/real estate:** Go with **LeadSquared**. It handles high-velocity lead capture from portals (like IndiaMART, Justdial, MagicBricks, and Meta Ads) and tracks field agents via mobile GPS check-ins.[bullcrm.io](https://bullcrm.io/crm/best-crm-software-india#:~:text=Many%20pipelines%2C%20custom%20fields%20and%20custom%20reports,and%20route%20tools%20in%20its%20mobile%20app.)\n\n### What to Check Before Buying in India\n\n1.  **GST & INR Billing:** Verify whether the vendor bills in INR with a valid GST invoice (Zoho, Freshworks, Kylas, and LeadSquared do; tools like Pipedrive and HubSpot often bill in USD, triggering foreign transaction markups and reverse-charge GST compliance).\n2.  **Hidden WhatsApp/Call Credits:** Almost no CRM includes free unlimited WhatsApp messages or calling minutes—budget extra for Meta's per-conversation WhatsApp charges and telephony credits.\n\nCompare Zoho CRM vs Freshsales for Indian teams -> Compare Zoho CRM vs Freshsales in detail for a small business in India, including INR pricing, WhatsApp integration, and cloud telephony.\n\nRecommend a CRM for my specific business type -> Help me choose the best CRM for my small business in India. Ask me about my team size, industry, and sales channels first.\n\nSee the best WhatsApp-first CRMs in India -> What are the best WhatsApp-first CRM tools for small businesses in India, and how do their Meta API costs work?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+          "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+          "domain": "www.cleomitra.com",
+          "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+          "source_name": "Cleomitra",
+          "publication_date": null,
+          "markdown": "For most small businesses in India, **Zoho CRM** (or **Zoho Bigin** for simpler pipelines) offers the strongest balance of INR pricing, local data centers, GST-compliant billing, and native WhatsApp/telephony integrations."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM Software in India 2026: Compared - BullCRM",
+          "snippet": "demo on request | 21 days | | Leads, deals and pipeline | Lead to \nopportunity to deal; list views | Multiple pipelines on paid editions | \nLeads, accounts and op...",
+          "domain": "bullcrm.io",
+          "url": "https://bullcrm.io/crm/best-crm-software-india#:~:text=demo%20on%20request%20%7C%2021%20days%20%7C,Native%2C%20through%20BullCRM%20Bellow%20%7C%20Native%20channel%3B",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-9ove7bVOABVj914_i362VkW3joPClE_46L2rKi7gKOPOfk1qitfbCmMlwvjWXfJaaXrw7-OBud2vyaZzdS3wWepe0ag",
+          "source_name": "BullCRM",
+          "publication_date": null,
+          "markdown": "Both offer native integrations with Indian cloud telephony providers (like Exotel, MyOperator, and Knowlarity) and official WhatsApp Business APIs so call recordings and chats log automatically under each lead."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Any good free or affordable CRM software for small businesses?",
+          "snippet": "* Zoho CRM: Worth considering if you need more flexibility and want to \nstart with a free plan for up to three users. * Custom CRM with Zite: Makes \nsense if your...",
+          "domain": "www.reddit.com",
+          "url": "https://www.reddit.com/r/CRMSoftware/comments/1yb14ib/any_good_free_or_affordable_crm_software_for/#:~:text=*%20Zoho%20CRM%3A%20Worth%20considering%20if%20you,only%20when%20you%20identify%20a%20real%20limitation.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+          "source_name": "Reddit",
+          "publication_date": null,
+          "markdown": "Start with **Zoho Bigin** or **HubSpot's Free Tier**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM Software in India 2026: Compared - BullCRM",
+          "snippet": "Many pipelines, custom fields and custom reports on its higher editions, \nplus a free edition for three users. * Field sales at scale: LeadSquared. \nBuilt for hig...",
+          "domain": "bullcrm.io",
+          "url": "https://bullcrm.io/crm/best-crm-software-india#:~:text=Many%20pipelines%2C%20custom%20fields%20and%20custom%20reports,and%20route%20tools%20in%20its%20mobile%20app.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-9ove7bVOABVj914_i362VkW3joPClE_46L2rKi7gKOPOfk1qitfbCmMlwvjWXfJaaXrw7-OBud2vyaZzdS3wWepe0ag",
+          "source_name": "BullCRM",
+          "publication_date": null,
+          "markdown": "It handles high-velocity lead capture from portals (like IndiaMART, Justdial, MagicBricks, and Meta Ads) and tracks field agents via mobile GPS check-ins."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "For most small businesses in India, **Zoho CRM** (or **Zoho Bigin** for simpler pipelines) offers the strongest balance of INR pricing, local data centers, GST-compliant billing, and native WhatsApp/telephony integrations.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) However, the right choice depends heavily on whether your sales process runs on WhatsApp, high-volume B2C leads, or inbound marketing.",
+          "original_text": "For most small businesses in India, Zoho CRM (or Zoho Bigin for simpler pipelines) offers the strongest balance of INR pricing, local data centers, GST-compliant billing, and native WhatsApp/telephony integrations. However, the right choice depends heavily on whether your sales process runs on WhatsApp, high-volume B2C leads, or inbound marketing.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+              "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+              "domain": "www.cleomitra.com",
+              "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+              "source_name": "Cleomitra",
+              "publication_date": null,
+              "markdown": "For most small businesses in India, **Zoho CRM** (or **Zoho Bigin** for simpler pipelines) offers the strongest balance of INR pricing, local data centers, GST-compliant billing, and native WhatsApp/telephony integrations."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top CRM Software for Indian Small Businesses",
+          "original_text": "Top CRM Software for Indian Small Businesses",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| CRM Tool | Best For | Free Plan | Starting Paid Price (Billed Annually) | Key India-Specific Advantage |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Overall value & customization | Up to 3 users | ₹800 / user / month | Indian data centers, local support, native WhatsApp & Indian telephony connectors. |\n| **Zoho Bigin** | Micro-businesses & solo founders | 1 user (500 records) | ₹400 / user / month | Strip-down, easy-to-learn pipeline tool without enterprise bloat. |\n| **Freshsales** | Outbound sales & built-in calling | Up to 3 users | ~₹750–₹999 / user / month | Built-in cloud telephony (Freshcaller) and AI lead scoring (Freddy AI). |\n| **HubSpot CRM** | Startups & inbound marketing | Generous free tier | ~₹1,150–₹1,650 / user / month | Best user interface and free marketing/email tools; gets expensive as you scale. |\n| **Kylas CRM** | Growing teams watching seat costs | 15-day trial | ₹1,999 / month (flat rate) | Flat pricing for **unlimited users**, making it economical for larger small-business teams. |\n| **LeadSquared** | High-volume B2C & field sales | Demo only | ₹2,500 / user / month | Tailored for Indian EdTech, real estate, and BFSI with GPS field-sales tracking. |\n| **Pipedrive** | Pure B2B deal tracking | 14-day trial | ~₹1,250 / user / month | Visual Kanban sales pipelines that force disciplined follow-ups. |",
+          "original_text": "CRM Tool\tBest For\tFree Plan\tStarting Paid Price (Billed Annually)\tKey India-Specific Advantage\nZoho CRM\tOverall value & customization\tUp to 3 users\t₹800 / user / month\tIndian data centers, local support, native WhatsApp & Indian telephony connectors.\nZoho Bigin\tMicro-businesses & solo founders\t1 user (500 records)\t₹400 / user / month\tStrip-down, easy-to-learn pipeline tool without enterprise bloat.\nFreshsales\tOutbound sales & built-in calling\tUp to 3 users\t~₹750–₹999 / user / month\tBuilt-in cloud telephony (Freshcaller) and AI lead scoring (Freddy AI).\nHubSpot CRM\tStartups & inbound marketing\tGenerous free tier\t~₹1,150–₹1,650 / user / month\tBest user interface and free marketing/email tools; gets expensive as you scale.\nKylas CRM\tGrowing teams watching seat costs\t15-day trial\t₹1,999 / month (flat rate)\tFlat pricing for unlimited users, making it economical for larger small-business teams.\nLeadSquared\tHigh-volume B2C & field sales\tDemo only\t₹2,500 / user / month\tTailored for Indian EdTech, real estate, and BFSI with GPS field-sales tracking.\nPipedrive\tPure B2B deal tracking\t14-day trial\t~₹1,250 / user / month\tVisual Kanban sales pipelines that force disciplined follow-ups.",
+          "table": {
+            "table_header": [
+              "CRM Tool",
+              "Best For",
+              "Free Plan",
+              "Starting Paid Price (Billed Annually)",
+              "Key India-Specific Advantage"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "Overall value & customization",
+                "Up to 3 users",
+                "₹800 / user / month",
+                "Indian data centers, local support, native WhatsApp & Indian telephony connectors."
+              ],
+              [
+                "Zoho Bigin",
+                "Micro-businesses & solo founders",
+                "1 user (500 records)",
+                "₹400 / user / month",
+                "Strip-down, easy-to-learn pipeline tool without enterprise bloat."
+              ],
+              [
+                "Freshsales",
+                "Outbound sales & built-in calling",
+                "Up to 3 users",
+                "~₹750–₹999 / user / month",
+                "Built-in cloud telephony (Freshcaller) and AI lead scoring (Freddy AI)."
+              ],
+              [
+                "HubSpot CRM",
+                "Startups & inbound marketing",
+                "Generous free tier",
+                "~₹1,150–₹1,650 / user / month",
+                "Best user interface and free marketing/email tools; gets expensive as you scale."
+              ],
+              [
+                "Kylas CRM",
+                "Growing teams watching seat costs",
+                "15-day trial",
+                "₹1,999 / month (flat rate)",
+                "Flat pricing for unlimited users, making it economical for larger small-business teams."
+              ],
+              [
+                "LeadSquared",
+                "High-volume B2C & field sales",
+                "Demo only",
+                "₹2,500 / user / month",
+                "Tailored for Indian EdTech, real estate, and BFSI with GPS field-sales tracking."
+              ],
+              [
+                "Pipedrive",
+                "Pure B2B deal tracking",
+                "14-day trial",
+                "~₹1,250 / user / month",
+                "Visual Kanban sales pipelines that force disciplined follow-ups."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Pick Based on Your Workflow",
+          "original_text": "How to Pick Based on Your Workflow",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **If you sell primarily on WhatsApp and phone calls:** Choose **Zoho CRM** or **Freshsales**. Both offer native integrations with Indian cloud telephony providers (like Exotel, MyOperator, and Knowlarity) and official WhatsApp Business APIs so call recordings and chats log automatically under each lead.[bullcrm.io](https://bullcrm.io/crm/best-crm-software-india#:~:text=demo%20on%20request%20%7C%2021%20days%20%7C,Native%2C%20through%20BullCRM%20Bellow%20%7C%20Native%20channel%3B)\n* **If you are a 1–5 person team wanting zero friction:** Start with **Zoho Bigin** or **HubSpot's Free Tier**.[www.reddit.com](https://www.reddit.com/r/CRMSoftware/comments/1yb14ib/any_good_free_or_affordable_crm_software_for/#:~:text=*%20Zoho%20CRM%3A%20Worth%20considering%20if%20you,only%20when%20you%20identify%20a%20real%20limitation.) Avoid heavy platforms like Salesforce or full Zoho CRM until your spreadsheet or basic pipeline actually breaks.\n* **If you have 10+ employees who need CRM access:** Look at **Kylas CRM**. Per-user pricing on global CRMs adds up quickly in INR; Kylas's flat-fee model lets your whole team collaborate without worrying about seat licenses.\n* **If you run a field sales team or B2C admissions/real estate:** Go with **LeadSquared**. It handles high-velocity lead capture from portals (like IndiaMART, Justdial, MagicBricks, and Meta Ads) and tracks field agents via mobile GPS check-ins.[bullcrm.io](https://bullcrm.io/crm/best-crm-software-india#:~:text=Many%20pipelines%2C%20custom%20fields%20and%20custom%20reports,and%20route%20tools%20in%20its%20mobile%20app.)",
+          "original_text": "If you sell primarily on WhatsApp and phone calls: Choose Zoho CRM or Freshsales. Both offer native integrations with Indian cloud telephony providers (like Exotel, MyOperator, and Knowlarity) and official WhatsApp Business APIs so call recordings and chats log automatically under each lead.\nIf you are a 1–5 person team wanting zero friction: Start with Zoho Bigin or HubSpot's Free Tier. Avoid heavy platforms like Salesforce or full Zoho CRM until your spreadsheet or basic pipeline actually breaks.\nIf you have 10+ employees who need CRM access: Look at Kylas CRM. Per-user pricing on global CRMs adds up quickly in INR; Kylas's flat-fee model lets your whole team collaborate without worrying about seat licenses.\nIf you run a field sales team or B2C admissions/real estate: Go with LeadSquared. It handles high-velocity lead capture from portals (like IndiaMART, Justdial, MagicBricks, and Meta Ads) and tracks field agents via mobile GPS check-ins.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM Software in India 2026: Compared - BullCRM",
+              "snippet": "demo on request | 21 days | | Leads, deals and pipeline | Lead to \nopportunity to deal; list views | Multiple pipelines on paid editions | \nLeads, accounts and op...",
+              "domain": "bullcrm.io",
+              "url": "https://bullcrm.io/crm/best-crm-software-india#:~:text=demo%20on%20request%20%7C%2021%20days%20%7C,Native%2C%20through%20BullCRM%20Bellow%20%7C%20Native%20channel%3B",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-9ove7bVOABVj914_i362VkW3joPClE_46L2rKi7gKOPOfk1qitfbCmMlwvjWXfJaaXrw7-OBud2vyaZzdS3wWepe0ag",
+              "source_name": "BullCRM",
+              "publication_date": null,
+              "markdown": "Both offer native integrations with Indian cloud telephony providers (like Exotel, MyOperator, and Knowlarity) and official WhatsApp Business APIs so call recordings and chats log automatically under each lead."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Any good free or affordable CRM software for small businesses?",
+              "snippet": "* Zoho CRM: Worth considering if you need more flexibility and want to \nstart with a free plan for up to three users. * Custom CRM with Zite: Makes \nsense if your...",
+              "domain": "www.reddit.com",
+              "url": "https://www.reddit.com/r/CRMSoftware/comments/1yb14ib/any_good_free_or_affordable_crm_software_for/#:~:text=*%20Zoho%20CRM%3A%20Worth%20considering%20if%20you,only%20when%20you%20identify%20a%20real%20limitation.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRlv2YGNPMRwoLknlViQL65F5cXWZI1wxyTPl30jz9qVImXj7JDW-DpqnjYEBQWhM21QaqBIDCnOOAE2ENqUACZvJeaQsqT6mq3",
+              "source_name": "Reddit",
+              "publication_date": null,
+              "markdown": "Start with **Zoho Bigin** or **HubSpot's Free Tier**."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRM Software in India 2026: Compared - BullCRM",
+              "snippet": "Many pipelines, custom fields and custom reports on its higher editions, \nplus a free edition for three users. * Field sales at scale: LeadSquared. \nBuilt for hig...",
+              "domain": "bullcrm.io",
+              "url": "https://bullcrm.io/crm/best-crm-software-india#:~:text=Many%20pipelines%2C%20custom%20fields%20and%20custom%20reports,and%20route%20tools%20in%20its%20mobile%20app.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT-9ove7bVOABVj914_i362VkW3joPClE_46L2rKi7gKOPOfk1qitfbCmMlwvjWXfJaaXrw7-OBud2vyaZzdS3wWepe0ag",
+              "source_name": "BullCRM",
+              "publication_date": null,
+              "markdown": "It handles high-velocity lead capture from portals (like IndiaMART, Justdial, MagicBricks, and Meta Ads) and tracks field agents via mobile GPS check-ins."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### What to Check Before Buying in India",
+          "original_text": "What to Check Before Buying in India",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "1.  **GST & INR Billing:** Verify whether the vendor bills in INR with a valid GST invoice (Zoho, Freshworks, Kylas, and LeadSquared do; tools like Pipedrive and HubSpot often bill in USD, triggering foreign transaction markups and reverse-charge GST compliance).\n2.  **Hidden WhatsApp/Call Credits:** Almost no CRM includes free unlimited WhatsApp messages or calling minutes—budget extra for Meta's per-conversation WhatsApp charges and telephony credits.",
+          "original_text": "GST & INR Billing: Verify whether the vendor bills in INR with a valid GST invoice (Zoho, Freshworks, Kylas, and LeadSquared do; tools like Pipedrive and HubSpot often bill in USD, triggering foreign transaction markups and reverse-charge GST compliance).\nHidden WhatsApp/Call Credits: Almost no CRM includes free unlimited WhatsApp messages or calling minutes—budget extra for Meta's per-conversation WhatsApp charges and telephony credits.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Compare Zoho CRM vs Freshsales for Indian teams -> Compare Zoho CRM vs Freshsales in detail for a small business in India, including INR pricing, WhatsApp integration, and cloud telephony.",
+          "original_text": "Compare Zoho CRM vs Freshsales for Indian teams -> Compare Zoho CRM vs Freshsales in detail for a small business in India, including INR pricing, WhatsApp integration, and cloud telephony.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Recommend a CRM for my specific business type -> Help me choose the best CRM for my small business in India. Ask me about my team size, industry, and sales channels first.",
+          "original_text": "Recommend a CRM for my specific business type -> Help me choose the best CRM for my small business in India. Ask me about my team size, industry, and sales channels first.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "See the best WhatsApp-first CRMs in India -> What are the best WhatsApp-first CRM tools for small businesses in India, and how do their Meta API costs work?",
+          "original_text": "See the best WhatsApp-first CRMs in India -> What are the best WhatsApp-first CRM tools for small businesses in India, and how do their Meta API costs work?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

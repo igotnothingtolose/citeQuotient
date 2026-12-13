@@ -1,0 +1,309 @@
+{
+  "id": "12041753-3391-0626-0000-3a84e1169c12",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0706 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-3a84e1169c12"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best moisturizer for dry skin in winter india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C06|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best moisturizer for dry skin in winter india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:57 +00:00",
+      "markdown": "For dry skin in Indian winters, cream-based formulas rich in **ceramides, hyaluronic acid, glycerin, and panthenol** work best to prevent moisture loss and repair the skin barrier.[thedermaco.com](https://thedermaco.com/blogs/skin-care/top-dermatologist-recommended-moisturizers-for-dry-skin-in-india#:~:text=This%20is%20best%20for%20dry%20skin%20that,hydration.%20Price%20%26%20Quantity%3A%20%E2%82%B9349%20for%20100g.)\n\n### Top Moisturizers by Skin Need & Budget\n\n| Product | Best For | Key Ingredients | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **CeraVe Moisturising Cream** | Very dry skin (face & body) | 3 Essential Ceramides, Hyaluronic Acid | ₹940 – ₹1,260 (177ml) |\n| **Cetaphil Moisturising Cream** | Sensitive, easily irritated dry skin | Glycerin, Panthenol (B5), Niacinamide | ₹500 – ₹720 (80g–100g) |\n| **Re'equil Ceramide & HA Moisturiser** | Budget-friendly barrier repair | Ceramides, Hyaluronic Acid, Squalane | ₹295 (100g) |\n| **Dot & Key Barrier Repair Cream** | Everyday dry to normal skin | Ceramides, Hyaluronic Acid, Peptides | ₹335 – ₹395 (100g) |\n| **Minimalist Marula Oil 5% Moisturiser** | Flaky, severely dry skin (great for night) | 5% Marula Oil, Hyaluronic Acid, Vitamin E | ₹299 (50g) |\n| **The Derma Co Ceramide + HA Intense** | Damaged or compromised skin barriers | 3 Ceramides, Hyaluronic Acid, Panthenol | ₹349 (50g) |\n\n### Quick Selection Guide\n\n* **For harsh North Indian winters (Delhi, Punjab, Rajasthan):** Go for thicker, occlusive creams like **CeraVe Moisturising Cream** or **Cetaphil Moisturising Cream**.[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=Key%20ingredients%3A%20three%20essential%20ceramides%20%28NP%2C%20AP,for%3A%20Dry%20to%20normal%20and%20sensitive%20skin.) Both are fragrance-free, non-comedogenic, and double as body creams.[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=the%20brand%20claims%2024-hour%20hydration.%20Keep%20in,your%20skin%20turns%20red%20or%20itchy%20easily.)\n* **For mild winters or combination skin:** **Dot & Key Barrier Repair** or **Re'equil Ceramide & HA** absorb quickly without feeling overly greasy during the day. *(Note: Re'equil contains mild fragrance, so patch-test if you are sensitive.)*[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=One%20of%20the%20most%20affordable%20ceramide%20moisturisers,sensitive.%20Check%20price%20of%20Re'equil%20Ceramide%20Moisturiser.)\n* **For flaky patches and night recovery:** **Minimalist Marula Oil 5%** uses fatty-acid-rich marula oil to soften rough, peeling skin overnight.[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=This%20is%20a%20heavy%20cream%20designed%20for,*%205.%20Minimalist%20Vitamin%20B5%2010%25%20Moisturiser.)\n\n### Winter Application Tips\n\n1.  **Apply on damp skin:** Put your moisturizer on within 60 seconds of washing your face to trap surface water and double hydration.[www.nykaa.com](https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.)\n2.  **Avoid hot water:** Wash your face with lukewarm water; hot water strips natural lipids and worsens winter tightness.\n3.  **Layer if needed:** If your skin still feels tight midday, layer a basic hyaluronic acid serum underneath your cream.\n\nBuild a simple winter skincare routine for dry skin -> Build a simple morning and night winter skincare routine for dry skin in India.\n\nCompare CeraVe vs Cetaphil Moisturising Cream -> Compare CeraVe Moisturising Cream vs Cetaphil Moisturising Cream for Indian winters.\n\nBest body lotions for extremely dry winter skin -> What are the best body lotions for extremely dry skin in winter in India?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Top Dermatologist-Recommended Moisturizers for Dry Skin in India",
+          "snippet": "This is best for dry skin that also wants a lightweight, non-greasy formula \nrather than a heavy cream. Its effectiveness comes from hyaluronic acid and \nceramide...",
+          "domain": "thedermaco.com",
+          "url": "https://thedermaco.com/blogs/skin-care/top-dermatologist-recommended-moisturizers-for-dry-skin-in-india#:~:text=This%20is%20best%20for%20dry%20skin%20that,hydration.%20Price%20%26%20Quantity%3A%20%E2%82%B9349%20for%20100g.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRQb-guYrZ_mEb-OhPqWqd3L1y6J6AJVN9a73q1Qhs8bJI5Ip8REUDhm57exQAut8AHQXtYq4p1BaLDA1C4qQjarI_vB4JmtSQu",
+          "source_name": "The Derma Co",
+          "publication_date": null,
+          "markdown": "For dry skin in Indian winters, cream-based formulas rich in **ceramides, hyaluronic acid, glycerin, and panthenol** work best to prevent moisture loss and repair the skin barrier."
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+          "snippet": "Key ingredients: three essential ceramides (NP, AP and EOP) and hyaluronic \nacid, with the brand's MVE delivery technology. Why it works in winter: \nceramides sup...",
+          "domain": "mahilstyle.com",
+          "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=Key%20ingredients%3A%20three%20essential%20ceramides%20(NP%2C%20AP,for%3A%20Dry%20to%20normal%20and%20sensitive%20skin.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+          "source_name": "Mahil Style",
+          "publication_date": null,
+          "markdown": "Go for thicker, occlusive creams like **CeraVe Moisturising Cream** or **Cetaphil Moisturising Cream**."
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+          "snippet": "the brand claims 24-hour hydration. Keep in mind: the rich texture may feel \nheavy on oily skin, especially during the day. Check price of CeraVe \nMoisturising Cr...",
+          "domain": "mahilstyle.com",
+          "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=the%20brand%20claims%2024-hour%20hydration.%20Keep%20in,your%20skin%20turns%20red%20or%20itchy%20easily.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+          "source_name": "Mahil Style",
+          "publication_date": null,
+          "markdown": "Both are fragrance-free, non-comedogenic, and double as body creams."
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+          "snippet": "One of the most affordable ceramide moisturisers in India. The 100g pack is \nlisted at ₹295 on the brand site at the time of writing. Key ingredients: \nceramides ...",
+          "domain": "mahilstyle.com",
+          "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=One%20of%20the%20most%20affordable%20ceramide%20moisturisers,sensitive.%20Check%20price%20of%20Re'equil%20Ceramide%20Moisturiser.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+          "source_name": "Mahil Style",
+          "publication_date": null,
+          "markdown": "*(Note: Re'equil contains mild fragrance, so patch-test if you are sensitive.)*"
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+          "snippet": "This is a heavy cream designed for dry skin that needs serious nourishment, \nand it works well as a night cream in peak winter. Key ingredients: 5% \nmarula oil, v...",
+          "domain": "mahilstyle.com",
+          "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=This%20is%20a%20heavy%20cream%20designed%20for,*%205.%20Minimalist%20Vitamin%20B5%2010%25%20Moisturiser.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+          "source_name": "Mahil Style",
+          "publication_date": null,
+          "markdown": "**Minimalist Marula Oil 5%** uses fatty-acid-rich marula oil to soften rough, peeling skin overnight."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Moisturisers in India 2026 for Skin Longevity - Nykaa",
+          "snippet": "Applying a moisturiser within 60 seconds of washing your face locks in 2x \nmore hydration.",
+          "domain": "www.nykaa.com",
+          "url": "https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+          "source_name": "Nykaa",
+          "publication_date": null,
+          "markdown": "Put your moisturizer on within 60 seconds of washing your face to trap surface water and double hydration."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "For dry skin in Indian winters, cream-based formulas rich in **ceramides, hyaluronic acid, glycerin, and panthenol** work best to prevent moisture loss and repair the skin barrier.[thedermaco.com](https://thedermaco.com/blogs/skin-care/top-dermatologist-recommended-moisturizers-for-dry-skin-in-india#:~:text=This%20is%20best%20for%20dry%20skin%20that,hydration.%20Price%20%26%20Quantity%3A%20%E2%82%B9349%20for%20100g.)",
+          "original_text": "For dry skin in Indian winters, cream-based formulas rich in ceramides, hyaluronic acid, glycerin, and panthenol work best to prevent moisture loss and repair the skin barrier.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top Dermatologist-Recommended Moisturizers for Dry Skin in India",
+              "snippet": "This is best for dry skin that also wants a lightweight, non-greasy formula \nrather than a heavy cream. Its effectiveness comes from hyaluronic acid and \nceramide...",
+              "domain": "thedermaco.com",
+              "url": "https://thedermaco.com/blogs/skin-care/top-dermatologist-recommended-moisturizers-for-dry-skin-in-india#:~:text=This%20is%20best%20for%20dry%20skin%20that,hydration.%20Price%20%26%20Quantity%3A%20%E2%82%B9349%20for%20100g.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRQb-guYrZ_mEb-OhPqWqd3L1y6J6AJVN9a73q1Qhs8bJI5Ip8REUDhm57exQAut8AHQXtYq4p1BaLDA1C4qQjarI_vB4JmtSQu",
+              "source_name": "The Derma Co",
+              "publication_date": null,
+              "markdown": "For dry skin in Indian winters, cream-based formulas rich in **ceramides, hyaluronic acid, glycerin, and panthenol** work best to prevent moisture loss and repair the skin barrier."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top Moisturizers by Skin Need & Budget",
+          "original_text": "Top Moisturizers by Skin Need & Budget",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Product | Best For | Key Ingredients | Approx. Price |\n| :--- | :--- | :--- | :--- |\n| **CeraVe Moisturising Cream** | Very dry skin (face & body) | 3 Essential Ceramides, Hyaluronic Acid | ₹940 – ₹1,260 (177ml) |\n| **Cetaphil Moisturising Cream** | Sensitive, easily irritated dry skin | Glycerin, Panthenol (B5), Niacinamide | ₹500 – ₹720 (80g–100g) |\n| **Re'equil Ceramide & HA Moisturiser** | Budget-friendly barrier repair | Ceramides, Hyaluronic Acid, Squalane | ₹295 (100g) |\n| **Dot & Key Barrier Repair Cream** | Everyday dry to normal skin | Ceramides, Hyaluronic Acid, Peptides | ₹335 – ₹395 (100g) |\n| **Minimalist Marula Oil 5% Moisturiser** | Flaky, severely dry skin (great for night) | 5% Marula Oil, Hyaluronic Acid, Vitamin E | ₹299 (50g) |\n| **The Derma Co Ceramide + HA Intense** | Damaged or compromised skin barriers | 3 Ceramides, Hyaluronic Acid, Panthenol | ₹349 (50g) |",
+          "original_text": "Product\tBest For\tKey Ingredients\tApprox. Price\nCeraVe Moisturising Cream\tVery dry skin (face & body)\t3 Essential Ceramides, Hyaluronic Acid\t₹940 – ₹1,260 (177ml)\nCetaphil Moisturising Cream\tSensitive, easily irritated dry skin\tGlycerin, Panthenol (B5), Niacinamide\t₹500 – ₹720 (80g–100g)\nRe'equil Ceramide & HA Moisturiser\tBudget-friendly barrier repair\tCeramides, Hyaluronic Acid, Squalane\t₹295 (100g)\nDot & Key Barrier Repair Cream\tEveryday dry to normal skin\tCeramides, Hyaluronic Acid, Peptides\t₹335 – ₹395 (100g)\nMinimalist Marula Oil 5% Moisturiser\tFlaky, severely dry skin (great for night)\t5% Marula Oil, Hyaluronic Acid, Vitamin E\t₹299 (50g)\nThe Derma Co Ceramide + HA Intense\tDamaged or compromised skin barriers\t3 Ceramides, Hyaluronic Acid, Panthenol\t₹349 (50g)",
+          "table": {
+            "table_header": [
+              "Product",
+              "Best For",
+              "Key Ingredients",
+              "Approx. Price"
+            ],
+            "table_content": [
+              [
+                "CeraVe Moisturising Cream",
+                "Very dry skin (face & body)",
+                "3 Essential Ceramides, Hyaluronic Acid",
+                "₹940 – ₹1,260 (177ml)"
+              ],
+              [
+                "Cetaphil Moisturising Cream",
+                "Sensitive, easily irritated dry skin",
+                "Glycerin, Panthenol (B5), Niacinamide",
+                "₹500 – ₹720 (80g–100g)"
+              ],
+              [
+                "Re'equil Ceramide & HA Moisturiser",
+                "Budget-friendly barrier repair",
+                "Ceramides, Hyaluronic Acid, Squalane",
+                "₹295 (100g)"
+              ],
+              [
+                "Dot & Key Barrier Repair Cream",
+                "Everyday dry to normal skin",
+                "Ceramides, Hyaluronic Acid, Peptides",
+                "₹335 – ₹395 (100g)"
+              ],
+              [
+                "Minimalist Marula Oil 5% Moisturiser",
+                "Flaky, severely dry skin (great for night)",
+                "5% Marula Oil, Hyaluronic Acid, Vitamin E",
+                "₹299 (50g)"
+              ],
+              [
+                "The Derma Co Ceramide + HA Intense",
+                "Damaged or compromised skin barriers",
+                "3 Ceramides, Hyaluronic Acid, Panthenol",
+                "₹349 (50g)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Quick Selection Guide",
+          "original_text": "Quick Selection Guide",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **For harsh North Indian winters (Delhi, Punjab, Rajasthan):** Go for thicker, occlusive creams like **CeraVe Moisturising Cream** or **Cetaphil Moisturising Cream**.[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=Key%20ingredients%3A%20three%20essential%20ceramides%20%28NP%2C%20AP,for%3A%20Dry%20to%20normal%20and%20sensitive%20skin.) Both are fragrance-free, non-comedogenic, and double as body creams.[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=the%20brand%20claims%2024-hour%20hydration.%20Keep%20in,your%20skin%20turns%20red%20or%20itchy%20easily.)\n* **For mild winters or combination skin:** **Dot & Key Barrier Repair** or **Re'equil Ceramide & HA** absorb quickly without feeling overly greasy during the day. *(Note: Re'equil contains mild fragrance, so patch-test if you are sensitive.)*[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=One%20of%20the%20most%20affordable%20ceramide%20moisturisers,sensitive.%20Check%20price%20of%20Re'equil%20Ceramide%20Moisturiser.)\n* **For flaky patches and night recovery:** **Minimalist Marula Oil 5%** uses fatty-acid-rich marula oil to soften rough, peeling skin overnight.[mahilstyle.com](https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=This%20is%20a%20heavy%20cream%20designed%20for,*%205.%20Minimalist%20Vitamin%20B5%2010%25%20Moisturiser.)",
+          "original_text": "For harsh North Indian winters (Delhi, Punjab, Rajasthan): Go for thicker, occlusive creams like CeraVe Moisturising Cream or Cetaphil Moisturising Cream. Both are fragrance-free, non-comedogenic, and double as body creams.\nFor mild winters or combination skin: Dot & Key Barrier Repair or Re'equil Ceramide & HA absorb quickly without feeling overly greasy during the day. (Note: Re'equil contains mild fragrance, so patch-test if you are sensitive.)\nFor flaky patches and night recovery: Minimalist Marula Oil 5% uses fatty-acid-rich marula oil to soften rough, peeling skin overnight.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+              "snippet": "Key ingredients: three essential ceramides (NP, AP and EOP) and hyaluronic \nacid, with the brand's MVE delivery technology. Why it works in winter: \nceramides sup...",
+              "domain": "mahilstyle.com",
+              "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=Key%20ingredients%3A%20three%20essential%20ceramides%20(NP%2C%20AP,for%3A%20Dry%20to%20normal%20and%20sensitive%20skin.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+              "source_name": "Mahil Style",
+              "publication_date": null,
+              "markdown": "Go for thicker, occlusive creams like **CeraVe Moisturising Cream** or **Cetaphil Moisturising Cream**."
+            },
+            {
+              "type": "gemini_source",
+              "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+              "snippet": "the brand claims 24-hour hydration. Keep in mind: the rich texture may feel \nheavy on oily skin, especially during the day. Check price of CeraVe \nMoisturising Cr...",
+              "domain": "mahilstyle.com",
+              "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=the%20brand%20claims%2024-hour%20hydration.%20Keep%20in,your%20skin%20turns%20red%20or%20itchy%20easily.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+              "source_name": "Mahil Style",
+              "publication_date": null,
+              "markdown": "Both are fragrance-free, non-comedogenic, and double as body creams."
+            },
+            {
+              "type": "gemini_source",
+              "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+              "snippet": "One of the most affordable ceramide moisturisers in India. The 100g pack is \nlisted at ₹295 on the brand site at the time of writing. Key ingredients: \nceramides ...",
+              "domain": "mahilstyle.com",
+              "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=One%20of%20the%20most%20affordable%20ceramide%20moisturisers,sensitive.%20Check%20price%20of%20Re'equil%20Ceramide%20Moisturiser.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+              "source_name": "Mahil Style",
+              "publication_date": null,
+              "markdown": "*(Note: Re'equil contains mild fragrance, so patch-test if you are sensitive.)*"
+            },
+            {
+              "type": "gemini_source",
+              "title": "7 Best Moisturizers for Winter in India (2026) - Mahil Style",
+              "snippet": "This is a heavy cream designed for dry skin that needs serious nourishment, \nand it works well as a night cream in peak winter. Key ingredients: 5% \nmarula oil, v...",
+              "domain": "mahilstyle.com",
+              "url": "https://mahilstyle.com/best-moisturizers-for-winter-india/#:~:text=This%20is%20a%20heavy%20cream%20designed%20for,*%205.%20Minimalist%20Vitamin%20B5%2010%25%20Moisturiser.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQUhIk_wrZ1OV2WWYHwGpJYwJvy0_FbzGJt4Tma2uj-QNDeBMUK0dWOGYPHIcANV1wHZFo2scFNAi5Sq3zkeDOJzaz7pHNl7YVQ",
+              "source_name": "Mahil Style",
+              "publication_date": null,
+              "markdown": "**Minimalist Marula Oil 5%** uses fatty-acid-rich marula oil to soften rough, peeling skin overnight."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Winter Application Tips",
+          "original_text": "Winter Application Tips",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "1.  **Apply on damp skin:** Put your moisturizer on within 60 seconds of washing your face to trap surface water and double hydration.[www.nykaa.com](https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.)\n2.  **Avoid hot water:** Wash your face with lukewarm water; hot water strips natural lipids and worsens winter tightness.\n3.  **Layer if needed:** If your skin still feels tight midday, layer a basic hyaluronic acid serum underneath your cream.",
+          "original_text": "Apply on damp skin: Put your moisturizer on within 60 seconds of washing your face to trap surface water and double hydration.\nAvoid hot water: Wash your face with lukewarm water; hot water strips natural lipids and worsens winter tightness.\nLayer if needed: If your skin still feels tight midday, layer a basic hyaluronic acid serum underneath your cream.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Moisturisers in India 2026 for Skin Longevity - Nykaa",
+              "snippet": "Applying a moisturiser within 60 seconds of washing your face locks in 2x \nmore hydration.",
+              "domain": "www.nykaa.com",
+              "url": "https://www.nykaa.com/beauty-blog/top-10-moisturizer-in-india-2026#:~:text=Applying%20a%20moisturiser%20within%2060%20seconds%20of,your%20face%20locks%20in%202x%20more%20hydration.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+              "source_name": "Nykaa",
+              "publication_date": null,
+              "markdown": "Put your moisturizer on within 60 seconds of washing your face to trap surface water and double hydration."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Build a simple winter skincare routine for dry skin -> Build a simple morning and night winter skincare routine for dry skin in India.",
+          "original_text": "Build a simple winter skincare routine for dry skin -> Build a simple morning and night winter skincare routine for dry skin in India.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Compare CeraVe vs Cetaphil Moisturising Cream -> Compare CeraVe Moisturising Cream vs Cetaphil Moisturising Cream for Indian winters.",
+          "original_text": "Compare CeraVe vs Cetaphil Moisturising Cream -> Compare CeraVe Moisturising Cream vs Cetaphil Moisturising Cream for Indian winters.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Best body lotions for extremely dry winter skin -> What are the best body lotions for extremely dry skin in winter in India?",
+          "original_text": "Best body lotions for extremely dry winter skin -> What are the best body lotions for extremely dry skin in winter in India?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

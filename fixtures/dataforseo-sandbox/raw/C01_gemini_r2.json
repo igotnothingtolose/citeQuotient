@@ -1,0 +1,24 @@
+{
+  "id": "12041746-3391-0626-2000-16f6fb2dfa2b",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 0,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-16f6fb2dfa2b"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-16f6fb2dfa2b"
+  },
+  "result": null
+}

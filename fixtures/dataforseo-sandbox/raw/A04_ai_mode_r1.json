@@ -1,0 +1,171 @@
+{
+  "id": "12041746-3391-0066-2000-f642b26c6ace",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-f642b26c6ace"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-02 06:57:31 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[7]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12020657-0001-0139-0000-847df75fbd11:4)\nAlbert Einstein (1879–1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely ranked as one of the most influential scientists in human history. He revolutionized our understanding of space, time, gravity, and energy.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Major Scientific Breakthroughs\n\n- **The Theory of Special Relativity (1905)** : Introduced the concept that the laws of physics are the same for all non-accelerating observers, and showed that space and time are inextricably linked into a single continuum (\"spacetime\"). It also gave rise to the world's most famous equation, E = mc².[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **The Photoelectric Effect (1905)** : Proved that light can behave as a stream of particles (photons), laying a foundational cornerstone for quantum theory. This work earned him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **The Theory of General Relativity (1915)** : Redefined gravity not as an invisible pull, but as the warping of spacetime caused by mass and energy (visualized as heavy objects sinking into a rubber sheet).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Brownian Motion (1905)** : Provided empirical evidence for the existence of atoms and molecules by explaining the random motion of particles suspended in a fluid.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Key Life Milestones\n\n- **Birth & Early Life** : Born on March 14, 1879, in Ulm, Kingdom of Württemberg, German Empire. Fascinated early on by a pocket compass and a geometry book.\n- **The Miracle Year (Annus Mirabilis) [1905]** : While working as a patent clerk in Bern, Switzerland, he published four groundbreaking research papers that transformed modern physics.\n- **Emigration to the U.S. (1933)** : Renouncing his German citizenship with the rise of the Nazi regime, he moved to the United States and accepted a position at the **Institute for Advanced Study** in Princeton, New Jersey, where he lived until his death.\n- **Legacy & Activism** : Beyond physics, Einstein was a vocal advocate for civil rights, pacifism, Zionism, and nuclear disarmament (co-signing the famous Russell-Einstein Manifesto).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nRead a more detailed breakdown of his life and timeline on [Britannica's Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nWould you like to dive deeper into a specific aspect of Einstein's life—such as **how E = mc² works** , his **letters regarding the atomic bomb** , or his **thought experiments**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (1879–1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely ranked as one of the most influential scientists in human history. He revolutionized our understanding of space, time, gravity, and energy.",
+              "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12020657-0001-0139-0000-847df75fbd11:2)\nAlbert Einstein (1879–1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely ranked as one of the most influential scientists in human history. He revolutionized our understanding of space, time, gravity, and energy.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12020657-0001-0139-0000-847df75fbd11:3"
+                }
+              ],
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+                  "text": "Born: March 14, 1879, Ulm, Württemberg … explained the photoelectric effect and Brownian motion. Honors: Nobel Prize for Physics ("
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Breakthroughs",
+              "text": "The Theory of Special Relativity (1905) : Introduced the concept that the laws of physics are the same for all non-accelerating observers, and showed that space and time are inextricably linked into a single continuum (\"spacetime\"). It also gave rise to the world's most famous equation, E = mc². The Photoelectric Effect (1905) : Proved that light can behave as a stream of particles (photons), laying a foundational cornerstone for quantum theory. This work earned him the 1921 Nobel Prize in Physics. The Theory of General Relativity (1915) : Redefined gravity not as an invisible pull, but as the warping of spacetime caused by mass and energy (visualized as heavy objects sinking into a rubber sheet). Brownian Motion (1905) : Provided empirical evidence for the existence of atoms and molecules by explaining the random motion of particles suspended in a fluid.",
+              "markdown": "- **The Theory of Special Relativity (1905)** : Introduced the concept that the laws of physics are the same for all non-accelerating observers, and showed that space and time are inextricably linked into a single continuum (\"spacetime\"). It also gave rise to the world's most famous equation, E = mc².[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **The Photoelectric Effect (1905)** : Proved that light can behave as a stream of particles (photons), laying a foundational cornerstone for quantum theory. This work earned him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **The Theory of General Relativity (1915)** : Redefined gravity not as an invisible pull, but as the warping of spacetime caused by mass and energy (visualized as heavy objects sinking into a rubber sheet).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Brownian Motion (1905)** : Provided empirical evidence for the existence of atoms and molecules by explaining the random motion of particles suspended in a fluid.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+                  "text": "Einstein would write that two “wonders” deeply affected his early years. The first was his encounter with a compass at age five. He was mystified that invisible fo..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Life Milestones",
+              "text": "Birth & Early Life : Born on March 14, 1879, in Ulm, Kingdom of Württemberg, German Empire. Fascinated early on by a pocket compass and a geometry book. The Miracle Year (Annus Mirabilis) [1905] : While working as a patent clerk in Bern, Switzerland, he published four groundbreaking research papers that transformed modern physics. Emigration to the U.S. (1933) : Renouncing his German citizenship with the rise of the Nazi regime, he moved to the United States and accepted a position at the Institute for Advanced Study in Princeton, New Jersey, where he lived until his death. Legacy & Activism : Beyond physics, Einstein was a vocal advocate for civil rights, pacifism, Zionism, and nuclear disarmament (co-signing the famous Russell-Einstein Manifesto).",
+              "markdown": "- **Birth & Early Life** : Born on March 14, 1879, in Ulm, Kingdom of Württemberg, German Empire. Fascinated early on by a pocket compass and a geometry book.\n- **The Miracle Year (Annus Mirabilis) [1905]** : While working as a patent clerk in Bern, Switzerland, he published four groundbreaking research papers that transformed modern physics.\n- **Emigration to the U.S. (1933)** : Renouncing his German citizenship with the rise of the Nazi regime, he moved to the United States and accepted a position at the **Institute for Advanced Study** in Princeton, New Jersey, where he lived until his death.\n- **Legacy & Activism** : Beyond physics, Einstein was a vocal advocate for civil rights, pacifism, Zionism, and nuclear disarmament (co-signing the famous Russell-Einstein Manifesto).[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+                  "text": "Einstein would write that two “wonders” deeply affected his early years. The first was his encounter with a compass at age five. He was mystified that invisible fo..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Read a more detailed breakdown of his life and timeline on Britannica's Albert Einstein Biography.",
+              "markdown": "Read a more detailed breakdown of his life and timeline on [Britannica's Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Britannica's Albert Einstein Biography",
+                  "description": null,
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "domain": "www.britannica.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+                  "text": "Einstein would write that two “wonders” deeply affected his early years. The first was his encounter with a compass at age five. He was mystified that invisible fo..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to dive deeper into a specific aspect of Einstein's life—such as how E = mc² works, his letters regarding the atomic bomb, or his thought experiments ?",
+              "markdown": "Would you like to dive deeper into a specific aspect of Einstein's life—such as **how E = mc² works** , his **letters regarding the atomic bomb** , or his **thought experiments**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Britannica",
+              "domain": "www.britannica.com",
+              "url": "https://www.britannica.com/biography/Albert-Einstein",
+              "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+              "text": "Einstein would write that two “wonders” deeply affected his early years. The first was his encounter with a compass at age five. He was mystified that invisible fo..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

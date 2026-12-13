@@ -1,0 +1,817 @@
+{
+  "id": "12041753-3391-0066-0000-1aa90794a525",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0426 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-1aa90794a525"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "which social media marketing agency in noida is good for d2c brands",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A05|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "which social media marketing agency in noida is good for d2c brands",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=which%20social%20media%20marketing%20agency%20in%20noida%20is%20good%20for%20d2c%20brands&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:56:18 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Online appointments",
+            "url": "https://www.google.com/search?sca_esv=521aa091e893c671&hl=en&gl=IN&sxsrf=AKL5yDiDdgfWx4lE5qfEk-wXgXmhdW-jnA:1796406871051&q=online+appointments+which+social+media+marketing+agency+in+noida+is+good+for+d2c+brands&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXFeoug-YRZEkQnjEfYgaraUIydGUZHr9u_nxLHX6INIzGcsWf4OVrasGy4_s8p5upocDXdwb1IW33KQfZjfYCo5qonzOkBkkBqBVHJyIuoHLEJK4C_R3GthtH6Gs71HrLj0tPZwTkMV7U1Km82eGkUaOMqrnj0kOGrp46EZjU_hfy6SaWSkRbPGxf5otPISh-k4JAp4dPltphJJx8PKnooGpmBE9eW4y6ThDS506P-ZoTgyfFnkwInjnyn6aZ_NVvxyGlXb44mwQTRbBaooAgclxy2TfUfiamwlkZC92Y_ZshJM8YJf0a4g_welzUdUKZUey5gg&sa=X&ved=2ahUKEwjr5K6LqbqYAxUGSGcHHQ5XGlkQxKsJKAB6BAgeEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Open now",
+            "url": "https://www.google.com/search?sca_esv=521aa091e893c671&hl=en&gl=IN&sxsrf=AKL5yDiDdgfWx4lE5qfEk-wXgXmhdW-jnA:1796406871051&q=which+social+media+marketing+agency+in+noida+is+good+for+d2c+brands+open+now&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflX_nmFOr-zgaaOf_7WyvZsTEOpq08KO-TshHIVnrdQfThmjZUW_mD6vY9Gtf1tQuXDeQd1h_Wa-mXAw6eAxRs9XOFtttHFN0MxX670oWjRbHrVVsl7CxO9czpXiE5nNsVU_8Pck97LCujVjTrTaNwN0KSDL3UfOtpERPISRHdJPySB3LzYEInLSz2R2g4VXANTzq6jj1g7ykBHnsxboyBh19lkhCfA29TmeseITXhmoSRGLHq5oK05ncJ5AZU4Aa7-Ci0Esg&sa=X&ved=2ahUKEwjr5K6LqbqYAxUGSGcHHQ5XGlkQxKsJKAF6BAgfEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Top rated",
+            "url": "https://www.google.com/search?sca_esv=521aa091e893c671&hl=en&gl=IN&sxsrf=AKL5yDiDdgfWx4lE5qfEk-wXgXmhdW-jnA:1796406871051&q=top+rated+which+social+media+marketing+agency+in+noida+is+good+for+d2c+brands&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflX2WT-BXjLwEmLqitkUPbv4TQH6cSTDsiOGFHa9iyKkn2E3fnASzRuhz-uVZYMYY9HvJWQCpNxdL-G3z-Kgk8O9MzxBXLcJxOZIrZvPgozEv4X3g-wd7hm4gcTYmFmL9p3zpjMp4YEbpVMf860vGzVcAfVNvBaewIFKUeLJTC1VudpALKSFar17pZaTJPyoZ16D9Zl0UjiS9GbRRykHcbmeonA_oNoQ-Mltc2IT66A2TJclgnXQH-ZJqRKtHP7hJ5nnMaazg&sa=X&ved=2ahUKEwjr5K6LqbqYAxUGSGcHHQ5XGlkQxKsJKAJ6BAggEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "local_pack",
+        "people_also_ask",
+        "organic"
+      ],
+      "se_results_count": 59,
+      "pages_count": 1,
+      "items_count": 14,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "For D2C (direct-to-consumer) brands in Noida, look for ` [Highlight start] agencies that pair social media content with paid social ads, conversion tracking, and e-commerce growth rather than vanity engagement alone [Highlight end] `.Noida-based and NCR-active options that come up across local agency listings include:\n\n- **Six Soft Media:** Offers social media marketing alongside performance marketing (PPC), content, and SEO with a data-driven approach suited for growing startups and online businesses.[[1]](https://swiftpropel.com/digital-marketing-companies-noida/)\n- **Social Cults:** Provides social media management and advertising across Instagram, Facebook, and other channels, paired with branding and web/CRO support.[[1]](https://www.innovination.com/blog/top-digital-marketing-companies-in-noida/)\n- **DigiDir:** Based in Sector 63, Noida, focusing on ROI-driven campaigns, social media optimization, paid ads, and web/app development, with packages often cited starting around ₹30,000/month.[[1]](https://24by7web.com/blog/top-10-digital-marketing-agencies-in-noida-2026)\n- **Anirup Technologies LLP:** Highlights e-commerce sales alongside Facebook/Meta ads, YouTube ads, and Google Ads.[[1]](https://www.dsim.in/blog/digital-marketing-agencies-in-noida/)\n\nYou can also browse broader Noida agency directories like [TopDevelopers](https://www.topdevelopers.co/directory/social-media-marketing-companies-in-noida) or [DSIM](https://www.dsim.in/blog/digital-marketing-agencies-in-noida/) to compare teams, and ask any agency you shortlist for **D2C case studies**, **ROAS/CAC benchmarks** , and clarity on whether they handle **creative production and Meta/Instagram ad buying** under one roof.[[1]](https://www.topdevelopers.co/directory/social-media-marketing-companies-in-noida)[[2]](https://www.dsim.in/blog/digital-marketing-agencies-in-noida/)If you share your **D2C category** (like fashion, beauty, food, or home), **monthly ad spend** , and **whether you need paid ads, organic content, or both** , I can help narrow down what to prioritize.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "For D2C (direct-to-consumer) brands in Noida, look for  [Highlight start] agencies that pair social media content with paid social ads, conversion tracking, and e-commerce growth rather than vanity engagement alone [Highlight end] .",
+              "markdown": "For D2C (direct-to-consumer) brands in Noida, look for ` [Highlight start] agencies that pair social media content with paid social ads, conversion tracking, and e-commerce growth rather than vanity engagement alone [Highlight end] `.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Noida-based and NCR-active options that come up across local agency listings include:",
+              "markdown": "Noida-based and NCR-active options that come up across local agency listings include:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Six Soft Media: Offers social media marketing alongside performance marketing (PPC), content, and SEO with a data-driven approach suited for growing startups and online businesses. Social Cults: Provides social media management and advertising across Instagram, Facebook, and other channels, paired with branding and web/CRO support. DigiDir: Based in Sector 63, Noida, focusing on ROI-driven campaigns, social media optimization, paid ads, and web/app development, with packages often cited starting around ₹30,000/month. Anirup Technologies LLP: Highlights e-commerce sales alongside Facebook/Meta ads, YouTube ads, and Google Ads.",
+              "markdown": "- **Six Soft Media:** Offers social media marketing alongside performance marketing (PPC), content, and SEO with a data-driven approach suited for growing startups and online businesses.[[1]](https://swiftpropel.com/digital-marketing-companies-noida/)\n- **Social Cults:** Provides social media management and advertising across Instagram, Facebook, and other channels, paired with branding and web/CRO support.[[1]](https://www.innovination.com/blog/top-digital-marketing-companies-in-noida/)\n- **DigiDir:** Based in Sector 63, Noida, focusing on ROI-driven campaigns, social media optimization, paid ads, and web/app development, with packages often cited starting around ₹30,000/month.[[1]](https://24by7web.com/blog/top-10-digital-marketing-agencies-in-noida-2026)\n- **Anirup Technologies LLP:** Highlights e-commerce sales alongside Facebook/Meta ads, YouTube ads, and Google Ads.[[1]](https://www.dsim.in/blog/digital-marketing-agencies-in-noida/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SwiftPropel",
+                  "domain": "swiftpropel.com",
+                  "url": "https://swiftpropel.com/digital-marketing-companies-noida/",
+                  "title": "Top 10 Digital Marketing Companies Noida",
+                  "text": "# 4. Six Soft Media Established in 2012, Six Soft Media started out with the intent of providing comprehensive digital marketing s..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Innovination",
+                  "domain": "www.innovination.com",
+                  "url": "https://www.innovination.com/blog/top-digital-marketing-companies-in-noida/",
+                  "title": "Best Digital Marketing Agencies in Noida for Business Growth",
+                  "text": "# 6. Social Cults Social Cults, a prominent digital marketing agency in Noida, boasts award-winning social media management servic..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "24By7 Web Solution",
+                  "domain": "24by7web.com",
+                  "url": "https://24by7web.com/blog/top-10-digital-marketing-agencies-in-noida-2026",
+                  "title": "Top 10 Digital Marketing Agencies in Noida 2026",
+                  "text": "About: DigiDir is a “cutting-edge” digital marketing and development agency in Noida. Founded around 2018, it emphasizes ROI and m..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Delhi School of Internet Marketing",
+                  "domain": "www.dsim.in",
+                  "url": "https://www.dsim.in/blog/digital-marketing-agencies-in-noida/",
+                  "title": "5 Best Digital Marketing Agencies In Noida DSIM - Blog",
+                  "text": "5 Best Digital Marketing Agencies in Noida. DSIM Editorial Team September 5, 2026 8 mins read. Top 5 Digital Marketing Agencies in..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "You can also browse broader Noida agency directories like TopDevelopers or DSIM to compare teams, and ask any agency you shortlist for D2C case studies, ROAS/CAC benchmarks, and clarity on whether they handle creative production and Meta/Instagram ad buying under one roof.",
+              "markdown": "You can also browse broader Noida agency directories like [TopDevelopers](https://www.topdevelopers.co/directory/social-media-marketing-companies-in-noida) or [DSIM](https://www.dsim.in/blog/digital-marketing-agencies-in-noida/) to compare teams, and ask any agency you shortlist for **D2C case studies**, **ROAS/CAC benchmarks** , and clarity on whether they handle **creative production and Meta/Instagram ad buying** under one roof.[[1]](https://www.topdevelopers.co/directory/social-media-marketing-companies-in-noida)[[2]](https://www.dsim.in/blog/digital-marketing-agencies-in-noida/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "TopDevelopers",
+                  "description": null,
+                  "url": "https://www.topdevelopers.co/directory/social-media-marketing-companies-in-noida",
+                  "domain": "www.topdevelopers.co"
+                },
+                {
+                  "type": "link_element",
+                  "title": "DSIM",
+                  "description": null,
+                  "url": "https://www.dsim.in/blog/digital-marketing-agencies-in-noida/",
+                  "domain": "www.dsim.in"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "TopDevelopers.co",
+                  "domain": "www.topdevelopers.co",
+                  "url": "https://www.topdevelopers.co/directory/social-media-marketing-companies-in-noida",
+                  "title": "Top Social Media Marketing Companies in Noida",
+                  "text": "# List of Best Social Media Marketing Companies in Noida * Sprintdigitech Sprintdigitech | Company in Noida The Sprint Digitech me..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Delhi School of Internet Marketing",
+                  "domain": "www.dsim.in",
+                  "url": "https://www.dsim.in/blog/digital-marketing-agencies-in-noida/",
+                  "title": "5 Best Digital Marketing Agencies In Noida DSIM - Blog",
+                  "text": "5 Best Digital Marketing Agencies in Noida. DSIM Editorial Team September 5, 2026 8 mins read. Top 5 Digital Marketing Agencies in Noida. In the bustling city of N..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you share your D2C category (like fashion, beauty, food, or home), monthly ad spend, and whether you need paid ads, organic content, or both, I can help narrow down what to prioritize.",
+              "markdown": "If you share your **D2C category** (like fashion, beauty, food, or home), **monthly ad spend** , and **whether you need paid ads, organic content, or both** , I can help narrow down what to prioritize.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Delhi School of Internet Marketing",
+              "domain": "www.dsim.in",
+              "url": "https://www.dsim.in/blog/digital-marketing-agencies-in-noida/",
+              "title": "5 Best Digital Marketing Agencies In Noida DSIM - Blog",
+              "text": "5 Best Digital Marketing Agencies in Noida. DSIM Editorial Team September 5, 2026 8 mins read. Top 5 Digital Marketing Agencies in Noida. In the bustling city of N..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "TopDevelopers.co",
+              "domain": "www.topdevelopers.co",
+              "url": "https://www.topdevelopers.co/directory/social-media-marketing-companies-in-noida",
+              "title": "Top Social Media Marketing Companies in Noida",
+              "text": "# List of Best Social Media Marketing Companies in Noida * Sprintdigitech Sprintdigitech | Company in Noida The Sprint Digitech media agency is situated in Noida, ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "24By7 Web Solution",
+              "domain": "24by7web.com",
+              "url": "https://24by7web.com/blog/top-10-digital-marketing-agencies-in-noida-2026",
+              "title": "Top 10 Digital Marketing Agencies in Noida 2026",
+              "text": "About: DigiDir is a “cutting-edge” digital marketing and development agency in Noida. Founded around 2018, it emphasizes ROI and modern digital strategies. Service..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "SwiftPropel",
+              "domain": "swiftpropel.com",
+              "url": "https://swiftpropel.com/digital-marketing-companies-noida/",
+              "title": "Top 10 Digital Marketing Companies Noida",
+              "text": "# 4. Six Soft Media Established in 2012, Six Soft Media started out with the intent of providing comprehensive digital marketing s..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Innovination",
+              "domain": "www.innovination.com",
+              "url": "https://www.innovination.com/blog/top-digital-marketing-companies-in-noida/",
+              "title": "Best Digital Marketing Agencies in Noida for Business Growth",
+              "text": "# 6. Social Cults Social Cults, a prominent digital marketing agency in Noida, boasts award-winning social media management servic..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "Digital Magma - Digital Marketing Company & AI SEO Agency",
+          "description": "5+ years in business \nOpen 24 hours \n\"... hired Digital Magma for social media marketing and SEO services .\" \n",
+          "domain": "digitalmagma.com",
+          "phone": "079823 19697",
+          "booking_url": null,
+          "url": "https://digitalmagma.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 102,
+            "rating_max": 5
+          },
+          "cid": "15651568334211024724",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "Adsdad Digital",
+          "description": "5+ years in business · C, 119 \nOpen 24 hours \nProvides: Social media marketing \n",
+          "domain": "adsdad.com",
+          "phone": "087895 22578",
+          "booking_url": null,
+          "url": "https://adsdad.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 136,
+            "rating_max": 5
+          },
+          "cid": "7062813157933343778",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Digital Asia : Digital Marketing Company in Noida",
+          "description": "10+ years in business · B-55 \nOpen 24 hours \n\"I had a great experience with Digital Asia for Social Media Marketing !\" \n",
+          "domain": "digitalasiaa.com",
+          "phone": "099115 67766",
+          "booking_url": null,
+          "url": "https://digitalasiaa.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 110,
+            "rating_max": 5
+          },
+          "cid": "16558816191676144229",
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "What is a D2C marketing agency?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Who are the big 6 digital marketing agencies?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Who are the top 10 marketers in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Can I earn 1 lakh per month from digital marketing?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "newtraffictail.com",
+          "title": "12+ Best Digital Marketing Companies in Noida",
+          "url": "https://newtraffictail.com/digital-marketing-companies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://newtraffictail.com › digital-marketing-companies...",
+          "website_name": "New Traffic Tail",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "16 Sept 2024 — 12+ top-notch digital marketing companies in Noida. New Traffic Tail 2. Glomm Digital 3. RDM 4. Expert support. Services provided by TIS: SEO  ...",
+          "pre_snippet": "09/16/2024 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "12+ top-notch digital marketing companies in Noida"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "How Can You Find the Best...",
+              "description": null,
+              "url": "https://newtraffictail.com/digital-marketing-companies-in-noida/#elementor-toc__heading-anchor-0",
+              "domain": "newtraffictail.com"
+            },
+            {
+              "type": "link_element",
+              "title": "12+ Best Digital Marketing...",
+              "description": null,
+              "url": "https://newtraffictail.com/digital-marketing-companies-in-noida/#elementor-toc__heading-anchor-4",
+              "domain": "newtraffictail.com"
+            },
+            {
+              "type": "link_element",
+              "title": "Ranks Digital Media",
+              "description": null,
+              "url": "https://newtraffictail.com/digital-marketing-companies-in-noida/#elementor-toc__heading-anchor-7",
+              "domain": "newtraffictail.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2024-09-16 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "founderpal.ai",
+          "title": "10 Best Marketing Agencies in Noida [2026 Updated]",
+          "url": "https://founderpal.ai/best-marketing-agencies/noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://founderpal.ai › best-marketing-agencies › noida",
+          "website_name": "FounderPal",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Overview: Mindshift Interactive is a Noida-area agency offering web development, SEO, and social media marketing. It serves small to mid-sized clients ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Mindshift Interactive"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://founderpal.ai/best-marketing-agencies/noida#:~:text=Overview%3A%20Mindshift%20Interactive%20is%20a,site%20build%20and%20ongoing%20promotion.",
+              "domain": "founderpal.ai"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "swiftpropel.com",
+          "title": "Top 10 Digital Marketing Companies Noida",
+          "url": "https://swiftpropel.com/digital-marketing-companies-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://swiftpropel.com › digital-marketing-companies-n...",
+          "website_name": "SwiftPropel",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "25 Jul 2025 — Top 10 Social Media Marketing Agencies in Noida · 1. SwiftPropel · 2. Buzzz Booster · 3. Bliss Marcom · 4. Six Soft Media · 5. Nimbus IT Solutions · 6 ... Read more",
+          "pre_snippet": "07/25/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. SwiftPropel"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://swiftpropel.com/digital-marketing-companies-noida/#:~:text=Top%2010%20Social%20Media%20Marketing,Agencies%20in%20Noida&text=1.%20SwiftPropel&text=2.%20Buzzz%20Booster&text=3.%20Bliss%20Marcom&text=4.%20Six%20Soft%20Media&text=5.%20Nimbus%20IT%20Solutions&text=6.%20AP%20Web%20World",
+              "domain": "swiftpropel.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-07-25 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.promozseo.com",
+          "title": "List of Top 10 Best Social Media Agencies in Noida, India",
+          "url": "https://www.promozseo.com/blog/social-media-agencies-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.promozseo.com › blog › social-media-agenc...",
+          "website_name": "PromozSEO",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "4 May 2020 — Top 10 Best Social Media Agencies in Noida · PNJ SharpTech · New Vision Digital · SEO Tech Experts · DigiStreet Media · Six Soft Media · InfiniteCube ... Read more",
+          "pre_snippet": "05/04/2020 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "PNJ SharpTech"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.promozseo.com/blog/social-media-agencies-noida/#:~:text=Top%2010%20Best%20Social%20Media,Agencies%20in%20Noida&text=PNJ%20SharpTech&text=New%20Vision%20Digital&text=SEO%20Tech%20Experts&text=DigiStreet%20Media&text=Six%20Soft%20Media&text=InfiniteCube%20Services",
+              "domain": "www.promozseo.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2020-05-04 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "blog.ekaasha.com",
+          "title": "Top 10 Digital Marketing Agencies in Noida",
+          "url": "https://blog.ekaasha.com/top-digital-marketing-agencies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://blog.ekaasha.com › Digital Marketing",
+          "website_name": "Ekaasha Technologies",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "20 Jul 2024 — Based in Noida, Digital Chaabi is a well-known digital marketing agency that specializes in providing a broad range of online marketing ... Read more",
+          "pre_snippet": "07/20/2024 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Digital Chaabi"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://blog.ekaasha.com/top-digital-marketing-agencies-in-noida/#:~:text=Based%20in%20Noida%2C%20Digital%20Chaabi,improve%20business%20growth%20and%20visibility.",
+              "domain": "blog.ekaasha.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2024-07-20 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "g.co",
+          "title": "https://g.co/kgs/VU4PDuT",
+          "url": "https://g.co/kgs/VU4PDuT",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://g.co › kgs",
+          "website_name": "g.co",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "gtechs.in",
+          "title": "top 13 digital marketing companies in noida",
+          "url": "https://gtechs.in/top-13-digital-marketing-companies-in-noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://gtechs.in › top-13-digital-marketing-companies-i...",
+          "website_name": "Gautam Technologies",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Techmagnate is one of India's leading digital marketing agencies with a strong presence in Noida. Known for enterprise-level SEO and performance marketing, they ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Techmagnate"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://gtechs.in/top-13-digital-marketing-companies-in-noida#:~:text=Techmagnate%20is%20one%20of%20India's,they%20work%20with%20top%20brands.",
+              "domain": "gtechs.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "www.dsim.in",
+          "title": "5 Best Digital Marketing Agencies In Noida DSIM - Blog",
+          "url": "https://www.dsim.in/blog/digital-marketing-agencies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.dsim.in › Blog › Blogging",
+          "website_name": "Delhi School of Internet Marketing",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "5 Sept 2026 — 5 Best Digital Marketing Agencies in Noida ; Anirup Technologies LLP. Lead Generation; Google Ads Management; Facebook Ads Services; YouTube ... Read more",
+          "pre_snippet": "09/05/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Anirup Technologies LLP"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.dsim.in/blog/digital-marketing-agencies-in-noida/#:~:text=5%20Best%20Digital%20Marketing%20Agencies,in%20Noida&text=Anirup%20Technologies%20LLP,YouTube%20Advertising",
+              "domain": "www.dsim.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-09-05 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "wafflebytes.com",
+          "title": "Top 7 Digital Marketing Companies in Noida",
+          "url": "https://wafflebytes.com/blog/top-7-digital-marketing-companies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://wafflebytes.com › Home › Digital Marketing",
+          "website_name": "Waffle Bytes",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "6 Feb 2024 — 1. Waffle Bytes 2. Remote Stacx Solutions Pvt Ltd: 3. Foreignerds INC. 4. Invoidea 5. Webpulse Solution 6. Digital marketing sparrows 7. ...",
+          "pre_snippet": "02/06/2024 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. Waffle Bytes"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2024-02-06 00:00:00 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,851 @@
+{
+  "id": "12041746-3391-0066-2000-9de9b020eba9",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-9de9b020eba9"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic"
+  },
+  "result": [
+    {
+      "keyword": "pizza",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1006886,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=pizza&hl=en&gl=GB&ie=UTF-8&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS",
+      "datetime": "2026-12-01 16:19:21 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "find_results_on",
+        "local_pack",
+        "people_also_ask",
+        "organic",
+        "related_searches",
+        "google_reviews",
+        "knowledge_graph"
+      ],
+      "se_results_count": 1150000000,
+      "pages_count": 1,
+      "items_count": 18,
+      "items": [
+        {
+          "type": "find_results_on",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "find_results_on_element",
+              "title": "THE 10 BEST Pizza Places in London (Updated 2026)",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAEShAEBxCJF1x2Ff4O5fvCe0neuteMJxylIWec7k9TGdgYFSaKy_OHMR6rB1KUDnUDhS0fHaB-FEvo2EC4HDF8Ny2u0fURcdn2kTJ1Kx0gLEcOF7GBNdaOQwomcDrtjgPwehWs8mlmH1a4zvWgv4lUzvNxvAjKRAVebkm9Nwbl7j07bMsvMAlE&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "source": "Tripadvisor"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "The 10 Best Pizza in London | TheFork",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESegHEIkXXUSL_ONWwCIeCmO8Whev9_yAafho1e9Zj33edMS1rOdQD2r1aEa4gQ7x4NwJe4Dv90q2mqkLjtF7dYhthDBfusEc4jh77-ATlXQCAFuQLWA8Jz0VDJ_5rVTC4F2t54dj7x4ByqL40XjV2C_7yZvMRS29DclQI&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "source": "TheFork"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "Best pizza in London: 23 places to grab a slice of the action",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAEShgEBxCJF1-fEmIqAMoqI9R5snu3NXhvb0DY_LLibS9x_hMNgJwxp9XKPT3U9MKz-1JO-5HqVoDKfGin_4ZAPDcgXftXcldMczhqqRjNyJGo5fYE9jCd6tmle4njP5h3SGmWBvfkzYCX4DCaIGx379C0SgWKIZchtSfUBMRRJc9awRZIIHmWFGA&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "source": "squaremeal"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "THE 10 BEST Pizza Takeaway in London 2026 - Order Pizza ...",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAEScAHEIkXXAJXnHBESmyBVtIiu1CSMyWzUxOUPswKqMH6tOdvJuyBoSgez_0byRDyiOVc6WMsDCLNI7ofrXepfdJWon_1gMhVVi2zYMhc4NCfA_4A-vSfb9CbdTvySie0BQBLipJ89Rw5VNQPDO4Do4ME&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "source": "ubereats"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "Pizza Takeaway and Delivery in London",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAEScQHEIkXXUEpBz1fBSCAZlBkw-_UO_BMcO-qYBLChExVaorPMtj7P0dmp8f66d0OKyX0N-NNDFo5IrKBBhCfXatzQpE9iRqf_Ko5UqAW8Igvp6DcMVVfZStj-ulIeL2HA1g4Yduh1rRw50MWuDSZcQoyc&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "source": "deliveroo"
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "Crust Bros Pizza Covent Garden",
+          "description": "29 Bedford St \n\"Really light pizza dough and tasty toppings - very generous.\" \n",
+          "domain": "www.crustbros.co.uk",
+          "phone": "020 3034 0421",
+          "booking_url": null,
+          "url": "https://www.crustbros.co.uk/find-your-restaurant/covent-garden?utm_source=GMB&utm_medium=website_click&utm_campaign=crust-bros-covent-garden&utm_id=GMB",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 1700,
+            "rating_max": 5
+          },
+          "cid": "17820353906423378423",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "Fatto a Mano Covent Garden",
+          "description": "30 St Martin's Ln \n\"The pizza was  absolutely delicious ,authentic Neapolitan style.\" \n",
+          "domain": "www.fattoamanopizza.com",
+          "phone": "020 3345 0003",
+          "booking_url": null,
+          "url": "https://www.fattoamanopizza.com/locations/covent-garden-london/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 2100,
+            "rating_max": 5
+          },
+          "cid": "13311743875956888497",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Breadstall Pizza",
+          "description": "92 Berwick St \n\"Crispy, fresh hot pizza , for a reasonable price and delicious flavours!\" \n",
+          "domain": "www.breadstall.com",
+          "phone": null,
+          "booking_url": null,
+          "url": "https://www.breadstall.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 1700,
+            "rating_max": 5
+          },
+          "cid": "2140288112563615677",
+          "rectangle": null
+        },
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": null,
+          "items": null,
+          "references": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the 2 hour rule for pizza?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Who has the best pizza in the UK?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What are the 10 most popular pizzas?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Is KFC making pizza?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Pizza Pilgrims - Pizza Pilgrims",
+          "url": "https://google.com/goto?url=CAESWwHEIkXXxkQXECP3id-7n7g1-QPqJYSdUgngSb-t2Bt5bYjL4Eni8qvwno_4kcD6_4DFAp_JqPkz4TZ54JGFoozwq9BTnHlRFQtmIyLVedtzvygA9mx6lTJJOh0&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.pizzapilgrims.co.uk",
+          "website_name": "Pizza Pilgrims",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Pilgrims serve slow proved Neapolitan pizza in our pizzerias, and at events across the UK. All our dough is made fresh, daily, sourcing the best ingredients ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.pizzapilgrims.co.uk",
+              "url": "https://google.com/goto?url=CAESWwHEIkXXeyoW_yin-iE6z5Qxqp1qutQQqZXbL-AFarlzUoKHWVX5FhfHSRgZF3DbpXfCFScD-gtxUNIBF4BlBX8DJL_cWuVXOw_ZH0tVNpGISgUN9iySHnlLHyc&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:0"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "slow proved Neapolitan pizza"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "The 10 Best Pizza in London | TheFork",
+          "url": "https://google.com/goto?url=CAESegHEIkXX8RbvOPp_opoBEh5M19O75F4ZzAxjHoazuZtH3RqpyHCI9RoEEo5i1CIJ3G-K45eNGoUX4pL6M2JPc8E5H_ZGm5WftvI2_b9zonKaJP6A6WcpeudPDkhgMQEXtK35CEqzNXyP-aYs3a37XS4JRN4SIK6FpoqO&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.thefork.co.uk › London restaurants",
+          "website_name": "thefork.co.uk",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Spin the pizza wheel of fortune and choose between classic Neapolitan and American deep-dish, wood-fired and Sicilian square-cut varieties,",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.thefork.co.uk",
+              "url": "https://google.com/goto?url=CAESegHEIkXXUSL_ONWwCIeCmO8Whev9_yAafho1e9Zj33edMS1rOdQD2r1aEa4gQ7x4NwJe4Dv90q2mqkLjtF7dYhthDBfusEc4jh77-ATlXQCAFuQLWA8Jz0VDJ_5rVTC4F2t54dj7x4ByqL40XjV2C_7yZvMRS29DclQI&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQrNBMexA5w2Ey8dy7jO3rx6aQ5F8btc9RzngJqKDULRlKZFmJjMtn&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "classic Neapolitan and American deep-dish"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE 10 BEST Pizza Places in London (Updated 2026)",
+          "url": "https://google.com/goto?url=CAEShAEBxCJF11C3OO9kepEqeSu9Kyg8EgvESJbccokbUF_miZ4yzhcyjYUx4FJZU5VLpVTgBBKz5DqOdFlGB5OfhsQO8SPnjXqFYLc_815p_AEyyAFJGTIoIu7o8xwlW6ylg--1Yd94c9aB0aQ1J8b6W0oLc00lokzEehSt_Vxju0UahnRX2Oo&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.co.uk › ... › London Restaurants",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Pizza in London, England: Find Tripadvisor traveller reviews of London Pizza places and search by price, location, and more.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.co.uk",
+              "url": "https://google.com/goto?url=CAEShAEBxCJF1x2Ff4O5fvCe0neuteMJxylIWec7k9TGdgYFSaKy_OHMR6rB1KUDnUDhS0fHaB-FEvo2EC4HDF8Ny2u0fURcdn2kTJ1Kx0gLEcOF7GBNdaOQwomcDrtjgPwehWs8mlmH1a4zvWgv4lUzvNxvAjKRAVebkm9Nwbl7j07bMsvMAlE&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkvYBAPj_16P3txjG1IKLzwFLFnQ_fbhffj6DWgD1QeMCgNyDvdqni&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "London Pizza places"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Pizza",
+          "url": "https://google.com/goto?url=CAESXgHEIkXXuNwibM4V8GvSk0jYD9r1kL_E_j_KaGwWXH_Hnd8-59uLYWwq0kZpYb6GvtmOOBd2FoyxbDK4zOhKVb2BFlnH7m9FfoNesJPM6Gbgyf_GqZZu8VA1oqEJwjM&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://en.wikipedia.org › wiki › Pizza",
+          "website_name": "Wikipedia",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from en.wikipedia.org",
+              "url": "https://google.com/goto?url=CAESXgHEIkXXhinmeIGC5hEnghU1kQSBvNM1f7uJM2OH0J_s6T_MuPT3etP-lYYSun3VuHY3rBT8MVgyocBCSlzDn5v1xW9IdOF8nk8iRMsqsm9FijkRX4cqAl4dPGTMikw&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjk45MLWoU4trlej877fBX_j2Gk91ZSYV_RnDav4_NirIypPha56rZ&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "an Italian dish typically consisting of a flat base of leavened wheat-based dough"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://google.com/goto?url=CAESuAEBxCJF1xrf_kUXDV8eWJgTkNwHiq8rXj1sG8HsM0XlWpQdm55q9Lbi6DtW1Rh9mc3TPeGkK8XSjtkfbaFJUmrNMUHfiGW7QilktubDMm-yjeZmObHSLB2acYBUIB8ph-tucdeje17CmQS6_jWLW3hiA_DbmyaWUbd8FMxrD8d2Fu61kev3axYh5Jz7q6gaBrNTq1z2XIaiB56IG_lueCDh8-ywbv7z3Q7kjedEzTGe5iDWPs8PYECa&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "domain": "google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Pizza Hut | Pizza Delivery",
+          "url": "https://google.com/goto?url=CAESVgHEIkXXEt40Ce2SfTgulo3IlbnSqoYAFAdcrSO-nSnauTe2OjacM5qNTote3QrHtu98o_pWSNUIIo4s1NJajcu60ejghVPnytXdV3EUlrXX9LmGyKlZ&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.pizzahut.co.uk",
+          "website_name": "Pizza Hut",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Our food is prepared in store, in one kitchen, Start your order Deliver Collect Dine-in Delivery",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.pizzahut.co.uk",
+              "url": "https://google.com/goto?url=CAESVgHEIkXXlhVqyyhTD0YJ8g2Fxb2Epn9Zx0o5mBiAZlT84at3kzyyLk-xXsflXbPIFjhbkvpfKQ-rgqOEK8KdsLnONlzeWPjY1TnpBnfQVLRoPfWeFqRB&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUkcZKlYllp7S6edIpxWo32a7lRbIYBE-TEZeiF2fyEINnhj9lrspp&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Start your order Deliver Collect"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Where To Eat World-Class Pizza In London",
+          "url": "https://google.com/goto?url=CAESbAHEIkXXyU99ZZqwqbJcEX_GocpCk7N6kpYdQtPv8sgqzQIFqABwdLTb0YJQN20edkgE4Aybnt_yBEIoYS5GFpAPQtGJetB_PMdmy-0GXo9-4ZkCSlQ9_T_Z6perkCrB7rATdgxarUGJJPaizw&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.vogue.co.uk › ... › Arts & Lifestyle",
+          "website_name": "Vogue",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "1 day ago — Searching for the best pizza in London? Whether you're after traditional Neapolitan margheritas or avant-garde LA-inspired pies, ...",
+          "pre_snippet": "1 day ago",
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.vogue.co.uk",
+              "url": "https://google.com/goto?url=CAESbAHEIkXX7y6_bSNeQ6zQebXSvac-DvHAToqA8Blrhcl0vATJ2w2OuZawc5HoDep_7slC3ynyHpsHw9wNWRDwyW_kL2eahUz3FZzWO_zHF0jASgDGgkGfnFs8NpD0EhhE89mE1F-6KXbO53Eczg&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtmajAjoRPGIo6aUrrJNlusPx2qt0hxMWGG6H1sADHyBfs1mAnJM-1&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Searching for the best pizza in London"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-30 16:19:21 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Franco Manca | Sourdough Pizza | As It Should Be - London",
+          "url": "https://google.com/goto?url=CAESWQHEIkXXA2iZJc9IKrLIoRe2X0D91x09RCr_R31gKLEmCidP21vt3hRTmcBYS94Ssg0UUJLNoJAEqlHGmb2OK3AKNW9-CAibryS17Jc41ovpBRboDuY3i5cB&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.francomanca.co.uk",
+          "website_name": "Franco Manca",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Franco Manca have been pioneering sourdough pizza in the UK since 2008, made fresh on site every day with seasonal ingredients.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.francomanca.co.uk",
+              "url": "https://google.com/goto?url=CAESWQHEIkXXdldktye9yE-ngl_A4UGjqkkMXTNymx2m8XEvY4ZNVjQtlRR9RRUatDkqU7IJJTtnD9h9gpiODJLNdOgQ1yEtFkxBrEW0k027jpfz89BPXVpMlDuM&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3-QEQk4cg1NYT77OO3MFI5FO0hzSqw1BRoswK0jXCE5GiEJ3JB5wb&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "made fresh on site every day with seasonal ingredients"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Best pizza in London: 23 places to grab a slice of the action",
+          "url": "https://google.com/goto?url=CAEShgEBxCJF10dJeX5RijIY_CqF_weCVLBJBngQMyueYhzw0DIKFjyrR1vp1D845Buw9AaqcXbrXVZbJpdKKcvwE-_FqJau0d4a0LxQ4NYi0CSiL_9HQnyWgVOtzEqcHwzHdrfhRdkHOAEyGz9eqxjeshtxsXO6o8vpRPUYhJ0EDH889_R96dlBmQ&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.squaremeal.co.uk › Restaurants › Best for",
+          "website_name": "SquareMeal",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "12 Aug 2026 — Raise a glass, grab a slice, and make your way through the city's finest pizzerias, all dishing up some of the best pizza in London.",
+          "pre_snippet": "08/12/2026 00:00:00",
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.squaremeal.co.uk",
+              "url": "https://google.com/goto?url=CAEShgEBxCJF1-fEmIqAMoqI9R5snu3NXhvb0DY_LLibS9x_hMNgJwxp9XKPT3U9MKz-1JO-5HqVoDKfGin_4ZAPDcgXftXcldMczhqqRjNyJGo5fYE9jCd6tmle4njP5h3SGmWBvfkzYCX4DCaIGx379C0SgWKIZchtSfUBMRRJc9awRZIIHmWFGA&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTADURcNHJkjtbvDj4pbFrmg9mmbwdfgDiebj2wzwlRYHsZcRYMBMAb&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "make your way through the city's finest pizzerias"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-08-12 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 15,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[25]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Domino's Pizza: Order Pizza Delivery & Takeaway Near You",
+          "url": "https://google.com/goto?url=CAESVQHEIkXXYq5uMhyHKS8rTR5neZnHRYpr6bKOkeEwXQcwX5uZmdo5QDm9Yp-pWynAWRPFXGK-7ZKRVwUP2wJh4MveNCZvkP_2jQA46e_IDLoj8tkqnYQ&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.dominos.co.uk",
+          "website_name": "Domino's",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Order delicious Domino's Pizza near you for speedy delivery or collection. Find your best deal online for hot, fresh pizza and sides.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.dominos.co.uk",
+              "url": "https://google.com/goto?url=CAESVQHEIkXXAjlmWIu0BkCuvixtUNVtyM85cM6sRCP3dmcjMf_NRr66GHwNWS303IvSr40N-fx6MYypmGc_slJTSZ_GTyhZvD9QDDaHBGS1YcS6tBBr8Aw&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCk16307u1cr-8c4TuV2TshHZ6ctYyOPg18JhSSlc5pMftIvsi7STY&usqp=CAE&s"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Order delicious Domino's Pizza near you"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "related_searches",
+          "rank_group": 1,
+          "rank_absolute": 16,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[3]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[2]",
+          "items": [
+            "Pizza - tesco",
+            "Pizza Wiki",
+            "Pizza Holloway",
+            "Pizza Pilgrims menu",
+            "Pizza picture",
+            "Pizza near Me takeaway",
+            "Pizza recipe",
+            "Pizza Catford"
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "knowledge_graph",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "right",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]",
+          "title": "Pizza",
+          "subtitle": "Dish",
+          "description": "Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high temperature, traditionally in a wood-fired oven. Source: More Less Description",
+          "card_id": null,
+          "url": null,
+          "image_url": null,
+          "logo_url": null,
+          "cid": "17820353906423378423",
+          "items": [
+            {
+              "type": "knowledge_graph_images_item",
+              "rank_group": 0,
+              "rank_absolute": 0,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+              "link": null,
+              "items": [
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Easy Homemade Pizza Recipe | Schwartz",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:1",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Pizza - Wikipedia",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:2",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]"
+                },
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Easy Roasted Veggie Pizza (With Eggplant & Zucchini) | Live ...",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:3",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]"
+                },
+                {
+                  "type": "knowledge_graph_images_element",
+                  "url": null,
+                  "domain": null,
+                  "alt": "Image of Garlic cheese pizza - RecipeTin Eats",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:4",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]"
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "knowledge_graph_description_item",
+              "rank_group": 0,
+              "rank_absolute": 0,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]",
+              "text": "Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high temperature, traditionally in a wood-fired oven. Source: Wikipedia Wikipedia More Less Description",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Wikipedia",
+                  "url": "https://www.google.com/goto?url=CAESXgHEIkXXhinmeIGC5hEnghU1kQSBvNM1f7uJM2OH0J_s6T_MuPT3etP-lYYSun3VuHY3rBT8MVgyocBCSlzDn5v1xW9IdOF8nk8iRMsqsm9FijkRX4cqAl4dPGTMikw&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+                  "domain": "www.google.com",
+                  "description": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/visd-inline-description[1]/div[1]/div[1]/a[1]"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Wikipedia",
+                  "url": "https://www.google.com/goto?url=CAESXgHEIkXXhinmeIGC5hEnghU1kQSBvNM1f7uJM2OH0J_s6T_MuPT3etP-lYYSun3VuHY3rBT8MVgyocBCSlzDn5v1xW9IdOF8nk8iRMsqsm9FijkRX4cqAl4dPGTMikw&gsessionid=Kl-aYzSWh7WkbHDVh4wqMAobYLyunpTOJVEMH1_Jc7vO6h_D4kSUOg",
+                  "domain": "www.google.com",
+                  "description": null,
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/visd-inline-description[1]/div[1]/span[2]/span[1]/span[1]/a[1]"
+                }
+              ],
+              "rectangle": null
+            },
+            {
+              "type": "knowledge_graph_carousel_item",
+              "rank_group": 0,
+              "rank_absolute": 0,
+              "page": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]",
+              "title": "People also search for",
+              "data_attrid": null,
+              "link": null,
+              "items": [
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Vegetable",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=59d01230fc9b0921&hl=en&gl=GB&sxsrf=AKL5yDg2v9F4wihmv8u-ZBXSMrI9Bzv_Hw:1796141959154&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU0ovNR4eJGNeWsXd81P8HSwf0kYVu7FfTqh3ZkTC3GhioYgqmGuESSlTFp0fz8vrJlvgwNtXKYHXGqLrzzoi_YD6UYIrw9bJ5yPy78B7uSHfQSLUv3B_6DZxoagsgBPmjzhLdiuh7q7WMob_Ez6bNbs-0UEB&q=Vegetable&sa=X&ved=2ahUKEwiwxMObzrKYAxXZJjQIHSkDArkQs9oBKAB6BAgUEAY",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:5",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Coffee",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=59d01230fc9b0921&hl=en&gl=GB&sxsrf=AKL5yDg2v9F4wihmv8u-ZBXSMrI9Bzv_Hw:1796141959154&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU-1AksEdMy4OkH4N0t4XJiHdHcZ1--HOJBin6SrwnqM2CIjRFih926biyH39Dk8tM6MBkUui165LatQusdSfRvcdZPzLlTYDo9n1xd_7MXMSZEQ2HXAahrmWrQG8NvCQZYyFF89-R6-FFCXIHEr-JeuJO3W_&q=Coffee&sa=X&ved=2ahUKEwiwxMObzrKYAxXZJjQIHSkDArkQs9oBKAB6BAgUEAo",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:6",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Tea",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=59d01230fc9b0921&hl=en&gl=GB&sxsrf=AKL5yDg2v9F4wihmv8u-ZBXSMrI9Bzv_Hw:1796141959154&si=AE1YtOokWSHJBSjaFAVuHrKvdUXDnt4IC6FbHBKzd9pU_Dnj_D_pc1-KFuLXtFQ_rawR3PTqQY6poqVBb2UX_oskt_MdP_TzFJ5FnwjAkAufUOM7sNQP55VYXb09n7XELc8JDsWEYX6NlQZTRKJ4bTb0h8R_taaG84XWzwcd5cCMLPo1rhfqZWdcBy7D2LIJmN8iqyhFIGz-&q=Tea&sa=X&ved=2ahUKEwiwxMObzrKYAxXZJjQIHSkDArkQs9oBKAB6BAgUEA4",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:7",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]"
+                },
+                {
+                  "type": "knowledge_graph_carousel_element",
+                  "title": "Fast food",
+                  "subtitle": null,
+                  "url": "https://www.google.com/search?sca_esv=59d01230fc9b0921&hl=en&gl=GB&sxsrf=AKL5yDg2v9F4wihmv8u-ZBXSMrI9Bzv_Hw:1796141959154&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU6iAgXXL8QapEuKY0k_DBsxUrsKeTKAE1BHT2EAlM5gnBSM8PIvk8951XCKQUYgS2VK8ifsTrSjtWynXkRg0mSvS2aasn7oXn34lbZVqvpA5u6-yEoCcaP-iLWGP5aSC4IXQfwD9ZKXQy1V4zYUjHIE8xG5i&q=Fast+food&sa=X&ved=2ahUKEwiwxMObzrKYAxXZJjQIHSkDArkQs9oBKAB6BAgUEBI",
+                  "domain": "www.google.com",
+                  "image_url": "https://api.dataforseo.com/cdn/i/12011619-0001-0066-0000-4928208745d5:8",
+                  "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]"
+                }
+              ],
+              "rectangle": null
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "google_reviews",
+          "rank_group": 1,
+          "rank_absolute": 17,
+          "page": 1,
+          "position": "left",
+          "xpath": "/#document",
+          "reviews_count": 0,
+          "rating": null,
+          "place_id": "ChIJY6Il8TIFdkgR9zEcLHadTvc",
+          "feature": "0x48760532f125a263:0xf74e9d762c1c31f7",
+          "cid": "17820353906423378423",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

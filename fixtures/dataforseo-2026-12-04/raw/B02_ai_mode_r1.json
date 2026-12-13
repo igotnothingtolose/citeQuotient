@@ -1,0 +1,161 @@
+{
+  "id": "12041753-3391-0066-0000-f41abca5a671",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0700 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-f41abca5a671"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best crm for real estate agents in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B02|ai_mode|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for real estate agents in india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20for%20real%20estate%20agents%20in%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:35 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[7]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Choosing the right CRM for real estate in India ` [Highlight start] depends heavily on whether you are an independent broker, a growing agency, or a large developer managing project inventories [Highlight end] `.\n\nThe top real estate CRMs available in India are compared below based on features, pricing, and suitability:\n\n#### Top Real Estate & Sales CRMs in India\n\n1. **Antoc** \n\t- **Best for:** Indian property brokers, channel partners, and developers (5–200+ seats).\n\t- **Key Highlights:** Built strictly for real estate workflows rather than generic sales. Features native integration with Indian portals like **99acres, Magicbricks, and Housing.com** , alongside built-in **WhatsApp automation and 1-click dialers**.\n\t- **Pricing:** Transparent INR-based tiers (Basic, Prime, Developer).\n\t- **Trade-off:** Exclusively designed for property—unsuitable if you manage non-real estate side businesses.\n\t- **Source:** Detailed via [Antoc Real Estate CRM Guide](https://www.antoc.ai/guides/best-real-estate-crm-india).[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n2. **LeadSquared** \n\t- **Best for:** High-volume marketing agencies and aggressive inside-sales teams.\n\t- **Key Highlights:** Exceptional lead distribution, automated follow-ups, and heavy-duty workflow rules. Great if you run massive digital ad campaigns on Meta or Google.\n\t- **Pricing:** Starts around ₹2,500+/user/month (billed annually).\n\t- **Trade-off:** It is a horizontal CRM; you will need custom configuration to map out flat/unit-level inventory.\n\t- **Source:** Evaluated on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n3. **PropFlo** \n\t- **Best for:** Mid-size builders and dedicated channel partner firms.\n\t- **Key Highlights:** Built-in portal lead capture, native WhatsApp communication workflows, and structured property-hunting pipelines.\n\t- **Pricing:** Custom quotes tailored per project or team size.\n\t- **Trade-off:** A smaller overall third-party ecosystem compared to legacy giants.\n\t- **Source:** Outlined in Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n4. **Sell.do** \n\t- **Best for:** Large enterprise builders and multi-city real estate developers.\n\t- **Key Highlights:** End-to-end lifecycle management from digital campaign tracking to site visit scheduling and post-booking client care.\n\t- **Pricing:** Custom enterprise contracts.\n\t- **Trade-off:** Longer implementation/onboarding cycles; typically overkill for small independent brokerages.\n\t- **Source:** Reviewed on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n5. **Zoho CRM** \n\t- **Best for:** Brokerages already embedded in the Zoho ecosystem (Zoho One, Zoho Books).\n\t- **Key Highlights:** Affordable, deeply customizable, and strong mobile app support.\n\t- **Pricing:** Starts around ₹800 – ₹2,600/user/month.\n\t- **Trade-off:** Out of the box, it features a generic sales pipeline; you will spend significant time configuring unit inventories, channel payouts, and portal webhooks.\n\t- **Source:** Compared on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n6. **Kylas** \n\t- **Best for:** Small sales teams transitioning away from messy Excel spreadsheets.\n\t- **Key Highlights:** Simple flat-fee pricing model that doesn't penalize you per user as harshly as tiered global software.\n\t- **Pricing:** Flat team tiers starting around ₹12,999/month base.\n\t- **Trade-off:** Not real-estate native—lacks built-in visual unit/property inventory mapping.\n\t- **Source:** Featured on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n\n#### Quick Selection Checklist\n\n- **Independent Broker / Small Team (< 5 people):** Look at **Kylas** or entry tiers of **Zoho CRM** if you want low cost, or **Antoc** if you want zero-setup property features.\n- **Mid-Sized Agency running digital ads & site visits:** **LeadSquared** or **Antoc**.\n- **Large Builder / Developer with multi-project inventory:** **Sell.do** or **PropFlo**.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n\nTo help narrow this down, tell me:\n\n- **How large is your team** (number of sales agents/brokers)?\n- Do you **resell/lease secondary properties** , or are you **marketing primary developer projects**?\n- Are you heavily reliant on **WhatsApp and Indian property portals** (99acres/Magicbricks) for leads?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Choosing the right CRM for real estate in India  [Highlight start] depends heavily on whether you are an independent broker, a growing agency, or a large developer managing project inventories [Highlight end] .",
+              "markdown": "Choosing the right CRM for real estate in India ` [Highlight start] depends heavily on whether you are an independent broker, a growing agency, or a large developer managing project inventories [Highlight end] `.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The top real estate CRMs available in India are compared below based on features, pricing, and suitability:",
+              "markdown": "The top real estate CRMs available in India are compared below based on features, pricing, and suitability:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Real Estate & Sales CRMs in India",
+              "text": "Antoc Best for: Indian property brokers, channel partners, and developers (5–200+ seats). Key Highlights: Built strictly for real estate workflows rather than generic sales. Features native integration with Indian portals like 99acres, Magicbricks, and Housing.com, alongside built-in WhatsApp automation and 1-click dialers. Pricing: Transparent INR-based tiers (Basic, Prime, Developer). Trade-off: Exclusively designed for property—unsuitable if you manage non-real estate side businesses. Source: Detailed via Antoc Real Estate CRM Guide. LeadSquared Best for: High-volume marketing agencies and aggressive inside-sales teams. Key Highlights: Exceptional lead distribution, automated follow-ups, and heavy-duty workflow rules. Great if you run massive digital ad campaigns on Meta or Google. Pricing: Starts around ₹2,500+/user/month (billed annually). Trade-off: It is a horizontal CRM; you will need custom configuration to map out flat/unit-level inventory. Source: Evaluated on Antoc Real Estate CRM Guide. Antoc Real Estate CRM Guide PropFlo Best for: Mid-size builders and dedicated channel partner firms. Key Highlights: Built-in portal lead capture, native WhatsApp communication workflows, and structured property-hunting pipelines. Pricing: Custom quotes tailored per project or team size. Trade-off: A smaller overall third-party ecosystem compared to legacy giants. Source: Outlined in Antoc Real Estate CRM Guide. Antoc Real Estate CRM Guide Sell.do Best for: Large enterprise builders and multi-city real estate developers. Key Highlights: End-to-end lifecycle management from digital campaign tracking to site visit scheduling and post-booking client care. Pricing: Custom enterprise contracts. Trade-off: Longer implementation/onboarding cycles; typically overkill for small independent brokerages. Source: Reviewed on Antoc Real Estate CRM Guide. Antoc Real Estate CRM Guide Zoho CRM Best for: Brokerages already embedded in the Zoho ecosystem (Zoho One, Zoho Books). Key Highlights: Affordable, deeply customizable, and strong mobile app support. Pricing: Starts around ₹800 – ₹2,600/user/month. Trade-off: Out of the box, it features a generic sales pipeline; you will spend significant time configuring unit inventories, channel payouts, and portal webhooks. Source: Compared on Antoc Real Estate CRM Guide. Antoc Real Estate CRM Guide Kylas Best for: Small sales teams transitioning away from messy Excel spreadsheets. Key Highlights: Simple flat-fee pricing model that doesn't penalize you per user as harshly as tiered global software. Pricing: Flat team tiers starting around ₹12,999/month base. Trade-off: Not real-estate native—lacks built-in visual unit/property inventory mapping. Source: Featured on Antoc Real Estate CRM Guide. Antoc Real Estate CRM Guide",
+              "markdown": "1. **Antoc** \n\t- **Best for:** Indian property brokers, channel partners, and developers (5–200+ seats).\n\t- **Key Highlights:** Built strictly for real estate workflows rather than generic sales. Features native integration with Indian portals like **99acres, Magicbricks, and Housing.com** , alongside built-in **WhatsApp automation and 1-click dialers**.\n\t- **Pricing:** Transparent INR-based tiers (Basic, Prime, Developer).\n\t- **Trade-off:** Exclusively designed for property—unsuitable if you manage non-real estate side businesses.\n\t- **Source:** Detailed via [Antoc Real Estate CRM Guide](https://www.antoc.ai/guides/best-real-estate-crm-india).[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n2. **LeadSquared** \n\t- **Best for:** High-volume marketing agencies and aggressive inside-sales teams.\n\t- **Key Highlights:** Exceptional lead distribution, automated follow-ups, and heavy-duty workflow rules. Great if you run massive digital ad campaigns on Meta or Google.\n\t- **Pricing:** Starts around ₹2,500+/user/month (billed annually).\n\t- **Trade-off:** It is a horizontal CRM; you will need custom configuration to map out flat/unit-level inventory.\n\t- **Source:** Evaluated on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n3. **PropFlo** \n\t- **Best for:** Mid-size builders and dedicated channel partner firms.\n\t- **Key Highlights:** Built-in portal lead capture, native WhatsApp communication workflows, and structured property-hunting pipelines.\n\t- **Pricing:** Custom quotes tailored per project or team size.\n\t- **Trade-off:** A smaller overall third-party ecosystem compared to legacy giants.\n\t- **Source:** Outlined in Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n4. **Sell.do** \n\t- **Best for:** Large enterprise builders and multi-city real estate developers.\n\t- **Key Highlights:** End-to-end lifecycle management from digital campaign tracking to site visit scheduling and post-booking client care.\n\t- **Pricing:** Custom enterprise contracts.\n\t- **Trade-off:** Longer implementation/onboarding cycles; typically overkill for small independent brokerages.\n\t- **Source:** Reviewed on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n5. **Zoho CRM** \n\t- **Best for:** Brokerages already embedded in the Zoho ecosystem (Zoho One, Zoho Books).\n\t- **Key Highlights:** Affordable, deeply customizable, and strong mobile app support.\n\t- **Pricing:** Starts around ₹800 – ₹2,600/user/month.\n\t- **Trade-off:** Out of the box, it features a generic sales pipeline; you will spend significant time configuring unit inventories, channel payouts, and portal webhooks.\n\t- **Source:** Compared on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n6. **Kylas** \n\t- **Best for:** Small sales teams transitioning away from messy Excel spreadsheets.\n\t- **Key Highlights:** Simple flat-fee pricing model that doesn't penalize you per user as harshly as tiered global software.\n\t- **Pricing:** Flat team tiers starting around ₹12,999/month base.\n\t- **Trade-off:** Not real-estate native—lacks built-in visual unit/property inventory mapping.\n\t- **Source:** Featured on Antoc Real Estate CRM Guide.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Antoc Real Estate CRM Guide",
+                  "description": null,
+                  "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+                  "domain": "www.antoc.ai"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Antoc AI",
+                  "domain": "www.antoc.ai",
+                  "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+                  "title": "Best Real Estate CRM in India (2026): 10 Compared with Pricing",
+                  "text": "Indian brokers & developers (5–200+ seats) Native 99acres, Magicbricks, Housing, Meta + WhatsApp & 1-click dialer | Built strictly..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Selection Checklist",
+              "text": "Independent Broker / Small Team (< 5 people): Look at Kylas or entry tiers of Zoho CRM if you want low cost, or Antoc if you want zero-setup property features. Mid-Sized Agency running digital ads & site visits: LeadSquared or Antoc. Large Builder / Developer with multi-project inventory: Sell.do or PropFlo.",
+              "markdown": "- **Independent Broker / Small Team (< 5 people):** Look at **Kylas** or entry tiers of **Zoho CRM** if you want low cost, or **Antoc** if you want zero-setup property features.\n- **Mid-Sized Agency running digital ads & site visits:** **LeadSquared** or **Antoc**.\n- **Large Builder / Developer with multi-project inventory:** **Sell.do** or **PropFlo**.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Antoc AI",
+                  "domain": "www.antoc.ai",
+                  "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+                  "title": "Best Real Estate CRM in India (2026): 10 Compared with Pricing",
+                  "text": "Antoc | Indian brokers & developers. LeadSquared | High-volume marketing & inside-sales teams | Starts ~₹2,500+/user/mo (billed annually) | Good integrations; real..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow this down, tell me:",
+              "markdown": "To help narrow this down, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "How large is your team (number of sales agents/brokers)? Do you resell/lease secondary properties, or are you marketing primary developer projects ? Are you heavily reliant on WhatsApp and Indian property portals (99acres/Magicbricks) for leads?",
+              "markdown": "- **How large is your team** (number of sales agents/brokers)?\n- Do you **resell/lease secondary properties** , or are you **marketing primary developer projects**?\n- Are you heavily reliant on **WhatsApp and Indian property portals** (99acres/Magicbricks) for leads?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Antoc AI",
+              "domain": "www.antoc.ai",
+              "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+              "title": "Best Real Estate CRM in India (2026): 10 Compared with Pricing",
+              "text": "Antoc | Indian brokers & developers. LeadSquared | High-volume marketing & inside-sales teams | Starts ~₹2,500+/user/mo (billed annually) | Good integrations; real..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

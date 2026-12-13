@@ -1,0 +1,163 @@
+{
+  "id": "12041753-3391-0066-0000-fe447e9e2b65",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0234 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-fe447e9e2b65"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best crm for education institutes in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B05|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for education institutes in india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20for%20education%20institutes%20in%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:19 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Selecting the right **CRM for an educational institution** in India ` [Highlight start] depends heavily on your scale [Highlight end] ` , whether you are managing walk-in coaching centers, K-12 schools, skill academies, or multi-campus universities.[[1]](https://www.xale.in/best-education-crm)\n\nThe top-performing education CRMs in India are categorized below by their primary strengths:\n\n### Top Education CRMs at a Glance\n\n1. **Meritto** *(Formerly NoPaperForms)* \n\t- **Best For:** Colleges, universities, and large coaching/ed-tech institutes handling heavy application volumes.\n\t- **Key Highlights:** Built exclusively for education, it handles end-to-end student lifecycle management—from digital application forms and payment gateways to document verification, counselor task-routing, and deep analytics by marketing source.\n\t- **Pricing:** Starts around $8,000/year for lower-tier volume packages (Starter).\n\t- **Explore via:** Meritto Enrolment Platform[[1]](https://www.xale.in/best-education-crm)\n2. **LeadSquared (Xale / Education CRM)** \n\t- **Best For:** Multi-centre training institutes, skill academies, and high-velocity tele-calling admission teams.\n\t- **Key Highlights:** Exceptional lead-distribution engine, automated WhatsApp API/cloud telephony integrations, strict counselor follow-up tracking, and multi-branch role permissions.\n\t- **Pricing:** Around ₹2,500 per user/month (billed annually).\n\t- **Explore via:** LeadSquared Education Solutions[[1]](https://www.xale.in/best-education-crm)\n3. **Zoho CRM** \n\t- **Best For:** Small-to-medium academies and budget-conscious setups looking for high customizability.\n\t- **Key Highlights:** While industry-agnostic, it is widely adapted in India for custom pipelines, automated email/WhatsApp sequences, and AI call transcriptions via Zia. It has a very low entry barrier.\n\t- **Pricing:** Starts around ₹800 per user/month (Standard tier) with a free tier for up to 3 users.\n\t- **Explore via:** Zoho CRM[[1]](https://www.xale.in/best-education-crm)\n4. **HubSpot CRM** \n\t- **Best For:** Smaller institutions, boutique skill centers, or marketing-heavy teams wanting an intuitive interface.\n\t- **Key Highlights:** Clean UI, built-in landing page/form builders, live chat/chatbots, and automated email nurturing. Lacks native India-centric education workflows (like fee-installment tracking or complex batch assignment) out of the box, requiring workarounds.\n\t- **Pricing:** Free basic tier available; Starter seats around $20/seat/month.\n\t- **Explore via:** HubSpot CRM[[1]](https://www.xale.in/best-education-crm)\n\n### How to Choose the Right One for Your Institution\n\n- **Go with Meritto** if you process thousands of online applications, require native fee-collection integration, and need campus-wide application tracking.[[1]](https://www.xale.in/best-education-crm)\n- **Go with LeadSquared** if your admission process relies heavily on call centers, walk-ins, aggressive tele-counselor follow-ups, and multi-branch hierarchies.[[1]](https://www.xale.in/best-education-crm)\n- **Go with Zoho CRM** if you are a smaller institute needing deep customization on a tight budget.[[1]](https://www.xale.in/best-education-crm)\n\nTo help narrow this down:\n\n- What **type of institution** do you run (K-12 school, college/university, coaching center, or skill academy)?\n- Roughly **how many student enquiries/applications** do you handle per admission cycle?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Selecting the right CRM for an educational institution in India  [Highlight start] depends heavily on your scale [Highlight end] , whether you are managing walk-in coaching centers, K-12 schools, skill academies, or multi-campus universities.",
+              "markdown": "Selecting the right **CRM for an educational institution** in India ` [Highlight start] depends heavily on your scale [Highlight end] ` , whether you are managing walk-in coaching centers, K-12 schools, skill academies, or multi-campus universities.[[1]](https://www.xale.in/best-education-crm)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Xale CRM",
+                  "domain": "www.xale.in",
+                  "url": "https://www.xale.in/best-education-crm",
+                  "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+                  "text": "Best academy CRM: a ready Academy template, follow-ups per role on enquiry, enrolment and track, EMI reminders, batch and fee repo..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The top-performing education CRMs in India are categorized below by their primary strengths:",
+              "markdown": "The top-performing education CRMs in India are categorized below by their primary strengths:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Education CRMs at a Glance",
+              "text": "Meritto (Formerly NoPaperForms) Best For: Colleges, universities, and large coaching/ed-tech institutes handling heavy application volumes. Key Highlights: Built exclusively for education, it handles end-to-end student lifecycle management—from digital application forms and payment gateways to document verification, counselor task-routing, and deep analytics by marketing source. Pricing: Starts around $8,000/year for lower-tier volume packages (Starter). Explore via: Meritto Enrolment Platform Meritto Enrolment Platform LeadSquared (Xale / Education CRM) Best For: Multi-centre training institutes, skill academies, and high-velocity tele-calling admission teams. Key Highlights: Exceptional lead-distribution engine, automated WhatsApp API/cloud telephony integrations, strict counselor follow-up tracking, and multi-branch role permissions. Pricing: Around ₹2,500 per user/month (billed annually). Explore via: LeadSquared Education Solutions LeadSquared Education Solutions Zoho CRM Best For: Small-to-medium academies and budget-conscious setups looking for high customizability. Key Highlights: While industry-agnostic, it is widely adapted in India for custom pipelines, automated email/WhatsApp sequences, and AI call transcriptions via Zia. It has a very low entry barrier. Pricing: Starts around ₹800 per user/month (Standard tier) with a free tier for up to 3 users. Explore via: Zoho CRM Zoho CRM HubSpot CRM Best For: Smaller institutions, boutique skill centers, or marketing-heavy teams wanting an intuitive interface. Key Highlights: Clean UI, built-in landing page/form builders, live chat/chatbots, and automated email nurturing. Lacks native India-centric education workflows (like fee-installment tracking or complex batch assignment) out of the box, requiring workarounds. Pricing: Free basic tier available; Starter seats around $20/seat/month. Explore via: HubSpot CRM HubSpot CRM",
+              "markdown": "1. **Meritto** *(Formerly NoPaperForms)* \n\t- **Best For:** Colleges, universities, and large coaching/ed-tech institutes handling heavy application volumes.\n\t- **Key Highlights:** Built exclusively for education, it handles end-to-end student lifecycle management—from digital application forms and payment gateways to document verification, counselor task-routing, and deep analytics by marketing source.\n\t- **Pricing:** Starts around $8,000/year for lower-tier volume packages (Starter).\n\t- **Explore via:** Meritto Enrolment Platform[[1]](https://www.xale.in/best-education-crm)\n2. **LeadSquared (Xale / Education CRM)** \n\t- **Best For:** Multi-centre training institutes, skill academies, and high-velocity tele-calling admission teams.\n\t- **Key Highlights:** Exceptional lead-distribution engine, automated WhatsApp API/cloud telephony integrations, strict counselor follow-up tracking, and multi-branch role permissions.\n\t- **Pricing:** Around ₹2,500 per user/month (billed annually).\n\t- **Explore via:** LeadSquared Education Solutions[[1]](https://www.xale.in/best-education-crm)\n3. **Zoho CRM** \n\t- **Best For:** Small-to-medium academies and budget-conscious setups looking for high customizability.\n\t- **Key Highlights:** While industry-agnostic, it is widely adapted in India for custom pipelines, automated email/WhatsApp sequences, and AI call transcriptions via Zia. It has a very low entry barrier.\n\t- **Pricing:** Starts around ₹800 per user/month (Standard tier) with a free tier for up to 3 users.\n\t- **Explore via:** Zoho CRM[[1]](https://www.xale.in/best-education-crm)\n4. **HubSpot CRM** \n\t- **Best For:** Smaller institutions, boutique skill centers, or marketing-heavy teams wanting an intuitive interface.\n\t- **Key Highlights:** Clean UI, built-in landing page/form builders, live chat/chatbots, and automated email nurturing. Lacks native India-centric education workflows (like fee-installment tracking or complex batch assignment) out of the box, requiring workarounds.\n\t- **Pricing:** Free basic tier available; Starter seats around $20/seat/month.\n\t- **Explore via:** HubSpot CRM[[1]](https://www.xale.in/best-education-crm)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Xale CRM",
+                  "domain": "www.xale.in",
+                  "url": "https://www.xale.in/best-education-crm",
+                  "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+                  "text": "Small academies that want to build their own pipeline | Industry-agnostic, customised per industry …"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "How to Choose the Right One for Your Institution",
+              "text": "Go with Meritto if you process thousands of online applications, require native fee-collection integration, and need campus-wide application tracking. Go with LeadSquared if your admission process relies heavily on call centers, walk-ins, aggressive tele-counselor follow-ups, and multi-branch hierarchies. Go with Zoho CRM if you are a smaller institute needing deep customization on a tight budget.",
+              "markdown": "- **Go with Meritto** if you process thousands of online applications, require native fee-collection integration, and need campus-wide application tracking.[[1]](https://www.xale.in/best-education-crm)\n- **Go with LeadSquared** if your admission process relies heavily on call centers, walk-ins, aggressive tele-counselor follow-ups, and multi-branch hierarchies.[[1]](https://www.xale.in/best-education-crm)\n- **Go with Zoho CRM** if you are a smaller institute needing deep customization on a tight budget.[[1]](https://www.xale.in/best-education-crm)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Xale CRM",
+                  "domain": "www.xale.in",
+                  "url": "https://www.xale.in/best-education-crm",
+                  "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+                  "text": "Small academies that want to build their own pipeline | Industry-agnostic, customised per industry …"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow this down:",
+              "markdown": "To help narrow this down:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "What type of institution do you run (K-12 school, college/university, coaching center, or skill academy)? Roughly how many student enquiries/applications do you handle per admission cycle?",
+              "markdown": "- What **type of institution** do you run (K-12 school, college/university, coaching center, or skill academy)?\n- Roughly **how many student enquiries/applications** do you handle per admission cycle?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Xale CRM",
+              "domain": "www.xale.in",
+              "url": "https://www.xale.in/best-education-crm",
+              "title": "Best Education CRM in India 2026: Xale vs 6 Others",
+              "text": "Small academies that want to build their own pipeline | Industry-agnostic, customised per industry …"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

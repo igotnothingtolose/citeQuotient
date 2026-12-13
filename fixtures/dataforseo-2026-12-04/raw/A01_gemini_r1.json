@@ -1,0 +1,145 @@
+{
+  "id": "12041753-3391-0626-0000-2d89df997c2a",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0543 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-2d89df997c2a"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best marketing agency in noida",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A01|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best marketing agency in noida",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "3.5 Flash-Lite",
+      "datetime": "2026-12-04 17:54:38 +00:00",
+      "markdown": "There is no single \"best\" marketing agency in Noida because the right partner depends on your primary growth goal—such as organic search visibility, paid performance, social media branding, or full-stack web and digital execution.\n\n### Notable Agencies in Noida Across Key Specialties\n\n| Agency | Core Strengths | Best Suited For |\n| :--- | :--- | :--- |\n| **DigitalOye** | SEO, AI search optimization, Google Ads, social media, and eCommerce advertising | Businesses seeking long-term organic growth paired with paid search and AI visibility |\n| **eSearch Logix** | SEO, GEO (generative engine optimization), online reputation management, link building, and web design | Brands focused on search authority, reputation management, and web presence |\n| **Probey Services** | Digital marketing, SEO, PPC, web/app development, and AI solutions | Companies wanting marketing tightly integrated with custom web, app, or tech builds |\n| **Tech2Globe Web Solutions** | Digital marketing, eCommerce solutions, and web development | Online stores and mid-sized businesses looking for end-to-end digital support |\n| **Moris Media** | PR, digital strategy, content, and brand positioning | Brands prioritizing media outreach, PR, and positioning alongside digital campaigns |\n\n### How to Narrow Down Your Shortlist\n\n* **Match the agency to your primary funnel:** Choose an SEO/GEO-heavy shop if your main bottleneck is high-intent search demand, or a performance/paid-media team if you need immediate lead volume or eCommerce ROAS.\n* **Verify case studies in your industry:** Ask for real examples from businesses of similar size and sales cycle (B2B vs. D2C/local) rather than generic reach metrics.\n* **Clarify deliverables and ownership:** Confirm who owns ad accounts, analytics properties, creative assets, and content before signing a retainer, and ask how often reporting ties back to qualified leads or revenue rather than impressions alone.\n\nCompare agencies for B2B lead generation -> Which marketing agencies in Noida are best suited for B2B lead generation, and what should I ask them during discovery calls?\n\nFind agencies for eCommerce and paid ads -> Which marketing agencies in Noida specialize in eCommerce growth, Google Ads, and Meta performance marketing?\n\nCreate a vendor evaluation checklist -> Create a checklist for evaluating and interviewing digital marketing agencies in Noida before signing a contract.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 8,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "There is no single \"best\" marketing agency in Noida because the right partner depends on your primary growth goal—such as organic search visibility, paid performance, social media branding, or full-stack web and digital execution.",
+          "original_text": "There is no single \"best\" marketing agency in Noida because the right partner depends on your primary growth goal—such as organic search visibility, paid performance, social media branding, or full-stack web and digital execution.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Notable Agencies in Noida Across Key Specialties",
+          "original_text": "Notable Agencies in Noida Across Key Specialties",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Agency | Core Strengths | Best Suited For |\n| :--- | :--- | :--- |\n| **DigitalOye** | SEO, AI search optimization, Google Ads, social media, and eCommerce advertising | Businesses seeking long-term organic growth paired with paid search and AI visibility |\n| **eSearch Logix** | SEO, GEO (generative engine optimization), online reputation management, link building, and web design | Brands focused on search authority, reputation management, and web presence |\n| **Probey Services** | Digital marketing, SEO, PPC, web/app development, and AI solutions | Companies wanting marketing tightly integrated with custom web, app, or tech builds |\n| **Tech2Globe Web Solutions** | Digital marketing, eCommerce solutions, and web development | Online stores and mid-sized businesses looking for end-to-end digital support |\n| **Moris Media** | PR, digital strategy, content, and brand positioning | Brands prioritizing media outreach, PR, and positioning alongside digital campaigns |",
+          "original_text": "Agency\tCore Strengths\tBest Suited For\nDigitalOye\tSEO, AI search optimization, Google Ads, social media, and eCommerce advertising\tBusinesses seeking long-term organic growth paired with paid search and AI visibility\neSearch Logix\tSEO, GEO (generative engine optimization), online reputation management, link building, and web design\tBrands focused on search authority, reputation management, and web presence\nProbey Services\tDigital marketing, SEO, PPC, web/app development, and AI solutions\tCompanies wanting marketing tightly integrated with custom web, app, or tech builds\nTech2Globe Web Solutions\tDigital marketing, eCommerce solutions, and web development\tOnline stores and mid-sized businesses looking for end-to-end digital support\nMoris Media\tPR, digital strategy, content, and brand positioning\tBrands prioritizing media outreach, PR, and positioning alongside digital campaigns",
+          "table": {
+            "table_header": [
+              "Agency",
+              "Core Strengths",
+              "Best Suited For"
+            ],
+            "table_content": [
+              [
+                "DigitalOye",
+                "SEO, AI search optimization, Google Ads, social media, and eCommerce advertising",
+                "Businesses seeking long-term organic growth paired with paid search and AI visibility"
+              ],
+              [
+                "eSearch Logix",
+                "SEO, GEO (generative engine optimization), online reputation management, link building, and web design",
+                "Brands focused on search authority, reputation management, and web presence"
+              ],
+              [
+                "Probey Services",
+                "Digital marketing, SEO, PPC, web/app development, and AI solutions",
+                "Companies wanting marketing tightly integrated with custom web, app, or tech builds"
+              ],
+              [
+                "Tech2Globe Web Solutions",
+                "Digital marketing, eCommerce solutions, and web development",
+                "Online stores and mid-sized businesses looking for end-to-end digital support"
+              ],
+              [
+                "Moris Media",
+                "PR, digital strategy, content, and brand positioning",
+                "Brands prioritizing media outreach, PR, and positioning alongside digital campaigns"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Narrow Down Your Shortlist",
+          "original_text": "How to Narrow Down Your Shortlist",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Match the agency to your primary funnel:** Choose an SEO/GEO-heavy shop if your main bottleneck is high-intent search demand, or a performance/paid-media team if you need immediate lead volume or eCommerce ROAS.\n* **Verify case studies in your industry:** Ask for real examples from businesses of similar size and sales cycle (B2B vs. D2C/local) rather than generic reach metrics.\n* **Clarify deliverables and ownership:** Confirm who owns ad accounts, analytics properties, creative assets, and content before signing a retainer, and ask how often reporting ties back to qualified leads or revenue rather than impressions alone.",
+          "original_text": "Match the agency to your primary funnel: Choose an SEO/GEO-heavy shop if your main bottleneck is high-intent search demand, or a performance/paid-media team if you need immediate lead volume or eCommerce ROAS.\nVerify case studies in your industry: Ask for real examples from businesses of similar size and sales cycle (B2B vs. D2C/local) rather than generic reach metrics.\nClarify deliverables and ownership: Confirm who owns ad accounts, analytics properties, creative assets, and content before signing a retainer, and ask how often reporting ties back to qualified leads or revenue rather than impressions alone.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Compare agencies for B2B lead generation -> Which marketing agencies in Noida are best suited for B2B lead generation, and what should I ask them during discovery calls?",
+          "original_text": "Compare agencies for B2B lead generation -> Which marketing agencies in Noida are best suited for B2B lead generation, and what should I ask them during discovery calls?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Find agencies for eCommerce and paid ads -> Which marketing agencies in Noida specialize in eCommerce growth, Google Ads, and Meta performance marketing?",
+          "original_text": "Find agencies for eCommerce and paid ads -> Which marketing agencies in Noida specialize in eCommerce growth, Google Ads, and Meta performance marketing?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Create a vendor evaluation checklist -> Create a checklist for evaluating and interviewing digital marketing agencies in Noida before signing a contract.",
+          "original_text": "Create a vendor evaluation checklist -> Create a checklist for evaluating and interviewing digital marketing agencies in Noida before signing a contract.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

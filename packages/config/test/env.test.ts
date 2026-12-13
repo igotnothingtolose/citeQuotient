@@ -1,0 +1,401 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { z } from 'zod';
+import {
+  APP_ENVS,
+  EnvValidationError,
+  SERVICES,
+  VARIABLES,
+  checkVariable,
+  describeEnv,
+  loadEnv,
+  loadEnvOrExit,
+  validateEnv,
+  variablesFor,
+  type AppEnv,
+  type EnvFor,
+  type VariableName,
+  type VariableSpec,
+} from '../src';
+
+function problemsOf(fn: () => unknown): readonly string[] {
+  try {
+    fn();
+  } catch (error) {
+    if (error instanceof EnvValidationError) return error.problems;
+    throw error;
+  }
+  throw new Error('expected an EnvValidationError');
+}
+
+const namesIn = (problems: readonly string[]) => problems.map((problem) => problem.split(' ')[0]);
+
+/** A small spec that exercises every rule, whatever today's step happens to use. */
+const SPEC = {
+  QUEUE_URL: {
+    description: 'queue for the worker',
+    needs: { worker: 'always' },
+    secret: true,
+    schema: z.string().trim().startsWith('redis://', 'must start with redis://'),
+  },
+  MONITOR_DSN: {
+    description: 'error monitoring once deployed',
+    needs: { web: 'deployed', worker: 'deployed' },
+    secret: false,
+    schema: z.string().trim().min(1, 'must not be empty'),
+  },
+  DEBUG_TOKEN: {
+    description: 'optional debug token for web',
+    needs: { web: 'optional' },
+    secret: true,
+    schema: z.string().trim().min(32, 'must be at least 32 characters'),
+  },
+  WORKER_SECRET: {
+    description: 'workers only',
+    needs: { worker: 'optional' },
+    forbiddenIn: ['web', 'pingback'],
+    secret: true,
+    schema: z.string().trim().min(1, 'must not be empty'),
+  },
+} as const satisfies Record<string, VariableSpec>;
+
+describe('validateEnv: the rules', () => {
+  it.each(APP_ENVS)('requires an `always` variable in %s', (appEnv) => {
+    const problems = problemsOf(() => validateEnv(SPEC, 'worker', { APP_ENV: appEnv }));
+    expect(problems).toContain('QUEUE_URL is missing: queue for the worker');
+  });
+
+  it('requires a `deployed` variable only in staging and production', () => {
+    expect(validateEnv(SPEC, 'web', { APP_ENV: 'development' })).toEqual({ APP_ENV: 'development' });
+    expect(validateEnv(SPEC, 'web', { APP_ENV: 'test' })).toEqual({ APP_ENV: 'test' });
+    for (const appEnv of ['staging', 'production']) {
+      expect(problemsOf(() => validateEnv(SPEC, 'web', { APP_ENV: appEnv }))).toEqual([
+        'MONITOR_DSN is missing: error monitoring once deployed',
+      ]);
+    }
+  });
+
+  it('never requires an `optional` variable, but checks its format when set', () => {
+    expect(validateEnv(SPEC, 'web', {})).toEqual({ APP_ENV: 'development' });
+    expect(problemsOf(() => validateEnv(SPEC, 'web', { DEBUG_TOKEN: 'short' }))).toEqual([
+      'DEBUG_TOKEN must be at least 32 characters',
+    ]);
+    expect(validateEnv(SPEC, 'web', { DEBUG_TOKEN: 'd'.repeat(32) }).DEBUG_TOKEN).toBe('d'.repeat(32));
+  });
+
+  it('returns only what the service reads, trimmed, plus APP_ENV, and freezes it', () => {
+    const env = validateEnv(SPEC, 'web', {
+      APP_ENV: 'staging',
+      MONITOR_DSN: '  dsn  ',
+      QUEUE_URL: 'redis://127.0.0.1:6379',
+      PATH: '/usr/bin',
+    });
+    expect(env).toEqual({ APP_ENV: 'staging', MONITOR_DSN: 'dsn' });
+    expect(Object.isFrozen(env)).toBe(true);
+  });
+
+  it('treats an empty or blank value as unset', () => {
+    expect(problemsOf(() => validateEnv(SPEC, 'worker', { QUEUE_URL: '   ' }))).toEqual([
+      'QUEUE_URL is missing: queue for the worker',
+    ]);
+  });
+
+  it('refuses a forbidden secret in staging and production', () => {
+    for (const appEnv of ['staging', 'production']) {
+      const source = { APP_ENV: appEnv, MONITOR_DSN: 'dsn', WORKER_SECRET: 'value' };
+      expect(problemsOf(() => validateEnv(SPEC, 'web', source))).toEqual([
+        'WORKER_SECRET must not be set for web: workers only',
+      ]);
+    }
+    const worker = validateEnv(SPEC, 'worker', { QUEUE_URL: 'redis://q', WORKER_SECRET: 'value' });
+    expect(worker.WORKER_SECRET).toBe('value');
+  });
+
+  it('ignores a forbidden secret locally, where every service shares one .env file', () => {
+    for (const appEnv of ['development', 'test']) {
+      expect(validateEnv(SPEC, 'web', { APP_ENV: appEnv, WORKER_SECRET: 'value' })).toEqual({
+        APP_ENV: appEnv,
+      });
+    }
+  });
+
+  it('reports every problem at once, naming variables but never their values', () => {
+    let error: unknown;
+    try {
+      validateEnv(SPEC, 'worker', { APP_ENV: 'staging', QUEUE_URL: 'http://private-host:6379' });
+    } catch (caught) {
+      error = caught;
+    }
+    expect(error).toBeInstanceOf(EnvValidationError);
+    const { message, problems } = error as EnvValidationError;
+    expect(problems).toEqual([
+      'QUEUE_URL must start with redis://',
+      'MONITOR_DSN is missing: error monitoring once deployed',
+    ]);
+    expect(message.split('\n')[0]).toBe('worker cannot start (APP_ENV=staging): 2 environment problems.');
+    expect(message).not.toContain('private-host');
+
+    const leaked = 'leaked-secret-value';
+    const forbidden = problemsOf(() =>
+      validateEnv(SPEC, 'pingback', { APP_ENV: 'production', WORKER_SECRET: leaked }),
+    );
+    expect(forbidden.join('\n')).not.toContain(leaked);
+  });
+
+  it('defaults APP_ENV to development, or to test under the test runner', () => {
+    expect(validateEnv(SPEC, 'web', {}).APP_ENV).toBe('development');
+    expect(validateEnv(SPEC, 'web', { NODE_ENV: 'test' }).APP_ENV).toBe('test');
+  });
+
+  it('will not fall back to development when NODE_ENV=production', () => {
+    const problems = problemsOf(() =>
+      validateEnv(SPEC, 'web', { NODE_ENV: 'production', MONITOR_DSN: 'dsn' }),
+    );
+    expect(problems).toEqual([
+      'APP_ENV is missing; set it to staging or production when NODE_ENV=production',
+    ]);
+  });
+
+  it('rejects an unknown APP_ENV and judges the rest as production', () => {
+    const problems = problemsOf(() => validateEnv(SPEC, 'web', { APP_ENV: 'prod' }));
+    expect(problems).toEqual([
+      'APP_ENV must be one of development, test, staging, production',
+      'MONITOR_DSN is missing: error monitoring once deployed',
+    ]);
+  });
+});
+
+describe('VARIABLES: what each service uses in step 01 (least privilege, SP-32)', () => {
+  const DSN = 'https://public@o0.ingest.sentry.io/1';
+
+  it('gives each service only the variables it reads today', () => {
+    expect(variablesFor('web')).toEqual([
+      { name: 'SENTRY_DSN', need: 'deployed' },
+      { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
+    ]);
+    expect(variablesFor('worker')).toEqual([
+      { name: 'REDIS_URL', need: 'always' },
+      { name: 'SENTRY_DSN', need: 'deployed' },
+    ]);
+    expect(variablesFor('pingback')).toEqual([
+      { name: 'SENTRY_DSN', need: 'deployed' },
+      { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
+      { name: 'PORT', need: 'optional' },
+    ]);
+  });
+
+  it('records a description, and a planned use for every variable no service reads yet', () => {
+    for (const spec of Object.values(VARIABLES) as VariableSpec[]) {
+      expect(spec.description.trim()).not.toBe('');
+      const used = Object.keys(spec.needs).length > 0;
+      expect(used || (spec.plannedUse ?? '').trim() !== '').toBe(true);
+    }
+  });
+
+  it('boots web and pingback locally with nothing set, and the worker with Redis only', () => {
+    expect(loadEnv('web', {})).toEqual({ APP_ENV: 'development' });
+    expect(loadEnv('pingback', {})).toEqual({ APP_ENV: 'development' });
+    expect(loadEnv('worker', { REDIS_URL: 'redis://127.0.0.1:6379' })).toEqual({
+      APP_ENV: 'development',
+      REDIS_URL: 'redis://127.0.0.1:6379',
+    });
+    expect(problemsOf(() => loadEnv('worker', {}))).toEqual([
+      'REDIS_URL is missing: Redis for the BullMQ queues',
+    ]);
+  });
+
+  it.each(SERVICES)('requires Sentry for %s once deployed', (service) => {
+    const problems = problemsOf(() =>
+      loadEnv(service, { APP_ENV: 'staging', REDIS_URL: 'rediss://default:pw@redis.internal:6380' }),
+    );
+    expect(namesIn(problems)).toEqual(['SENTRY_DSN']);
+  });
+
+  it('does not hand a service the variables of later steps', () => {
+    const env = loadEnv('web', {
+      APP_ENV: 'development',
+      DATABASE_URL: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres',
+      REDIS_URL: 'redis://127.0.0.1:6379',
+    });
+    expect(env).toEqual({ APP_ENV: 'development' });
+  });
+
+  it('keeps worker secrets out of web and pingback once deployed (SP-05)', () => {
+    const base = { APP_ENV: 'production', SENTRY_DSN: DSN };
+    const web = problemsOf(() =>
+      loadEnv('web', {
+        ...base,
+        SUPABASE_SERVICE_ROLE_KEY: 'x',
+        DATAFORSEO_LOGIN: 'x',
+        DATAFORSEO_PASSWORD: 'x',
+        PINGBACK_SECRET: 'x'.repeat(40),
+      }),
+    );
+    expect(namesIn(web)).toEqual([
+      'SUPABASE_SERVICE_ROLE_KEY',
+      'DATAFORSEO_LOGIN',
+      'DATAFORSEO_PASSWORD',
+      'PINGBACK_SECRET',
+    ]);
+    const pingback = problemsOf(() =>
+      loadEnv('pingback', { ...base, DATAFORSEO_LOGIN: 'x', DATAFORSEO_PASSWORD: 'x' }),
+    );
+    expect(namesIn(pingback)).toEqual(['DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD']);
+  });
+
+  const formats: ReadonlyArray<{ name: VariableName; value: string; expected: true | RegExp }> = [
+    {
+      name: 'DATABASE_URL',
+      value: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres',
+      expected: true,
+    },
+    { name: 'DATABASE_URL', value: 'mysql://localhost/db', expected: /postgres:\/\/ or postgresql:\/\// },
+    { name: 'SUPABASE_URL', value: 'not a url', expected: /http:\/\/ or https:\/\// },
+    { name: 'REDIS_URL', value: 'rediss://default:pw@redis.internal:6380', expected: true },
+    { name: 'REDIS_URL', value: 'http://127.0.0.1:6379', expected: /redis:\/\/ or rediss:\/\// },
+    { name: 'R2_BUCKET', value: 'citequotient-staging', expected: true },
+    { name: 'R2_BUCKET', value: 'Bad_Bucket', expected: /bucket name/ },
+    { name: 'PINGBACK_SECRET', value: 'short', expected: /at least 32 characters/ },
+    { name: 'TOKEN_ENCRYPTION_KEY', value: Buffer.alloc(32, 7).toString('base64'), expected: true },
+    { name: 'TOKEN_ENCRYPTION_KEY', value: Buffer.alloc(16, 1).toString('base64'), expected: /32 bytes/ },
+    { name: 'SENTRY_DSN', value: DSN, expected: true },
+    { name: 'SENTRY_DSN', value: 'sentry-dsn', expected: /must be a URL/ },
+    { name: 'PORT', value: '8080', expected: true },
+    { name: 'PORT', value: '70000', expected: /between 1 and 65535/ },
+    { name: 'PORT', value: 'eighty', expected: /port number/ },
+  ];
+
+  it.each(formats)('checks the format of $name ($value)', ({ name, value, expected }) => {
+    const result = checkVariable(name, value);
+    if (expected === true) {
+      expect(result).toEqual({ ok: true, value });
+    } else {
+      expect(result.ok).toBe(false);
+      expect(result.ok ? '' : result.message).toMatch(expected);
+    }
+  });
+
+  it('describes the environment by variable names only', () => {
+    const token = 't'.repeat(40);
+    const env = loadEnv('pingback', { APP_ENV: 'staging', SENTRY_DSN: DSN, TEST_ROUTES_TOKEN: token });
+    const line = describeEnv('pingback', env);
+    expect(line).toBe('pingback APP_ENV=staging; set: SENTRY_DSN, TEST_ROUTES_TOKEN; not set: PORT');
+    expect(line).not.toContain(token);
+  });
+});
+
+describe('loadEnvOrExit', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('prints the problems and exits with status 1', () => {
+    const exit = vi.spyOn(process, 'exit').mockImplementation(() => {
+      throw new Error('process.exit');
+    });
+    const printed = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(() => loadEnvOrExit('worker', { APP_ENV: 'development' })).toThrow('process.exit');
+    expect(exit).toHaveBeenCalledWith(1);
+    expect(String(printed.mock.calls[0]?.[0])).toContain('REDIS_URL is missing');
+  });
+
+  it('returns the environment when it is valid', () => {
+    expect(loadEnvOrExit('pingback', { APP_ENV: 'test', PORT: '8080' })).toEqual({
+      APP_ENV: 'test',
+      PORT: '8080',
+    });
+  });
+});
+
+describe('EnvFor types (checked by tsc in `pnpm typecheck`)', () => {
+  it('types each service with only the variables it reads', () => {
+    expectTypeOf<EnvFor<'web'>['APP_ENV']>().toEqualTypeOf<AppEnv>();
+    expectTypeOf<EnvFor<'web'>['SENTRY_DSN']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('DATABASE_URL');
+    expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('SUPABASE_SERVICE_ROLE_KEY');
+    expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('DATAFORSEO_PASSWORD');
+    expectTypeOf<EnvFor<'worker'>['REDIS_URL']>().toEqualTypeOf<string>();
+    expectTypeOf<EnvFor<'pingback'>['PORT']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<EnvFor<'pingback'>>().not.toHaveProperty('REDIS_URL');
+  });
+});
+
+describe('.env.example', () => {
+  const examplePath = fileURLToPath(new URL('../../../.env.example', import.meta.url));
+  const lines = readFileSync(examplePath, 'utf8').split('\n');
+  const listed = lines
+    .map((line) => /^([A-Z][A-Z0-9_]*)=/.exec(line)?.[1])
+    .filter((name): name is string => name !== undefined);
+
+  /** The comment lines directly above a variable, joined into one string. */
+  function commentAbove(name: string): string {
+    const index = lines.findIndex((line) => line.startsWith(`${name}=`));
+    const comment: string[] = [];
+    for (let i = index - 1; i >= 0 && lines[i]?.startsWith('#'); i -= 1) {
+      comment.unshift((lines[i] ?? '').replace(/^#\s?/, ''));
+    }
+    return comment.join(' ');
+  }
+
+  function usedBy(spec: VariableSpec): string {
+    const uses = SERVICES.flatMap((service) => {
+      const need = spec.needs[service];
+      return need ? [`${service} [${need}]`] : [];
+    });
+    return uses.length > 0 ? uses.join(', ') : 'none yet';
+  }
+
+  it('lists every variable exactly once, and nothing else', () => {
+    expect(new Set(listed).size).toBe(listed.length);
+    expect([...listed].sort()).toEqual(['APP_ENV', ...Object.keys(VARIABLES)].sort());
+  });
+
+  it('contains every variable named in step 01 section 4.6', () => {
+    const fromStep01 = [
+      'DATABASE_URL',
+      'SUPABASE_URL',
+      'SUPABASE_ANON_KEY',
+      'SUPABASE_SERVICE_ROLE_KEY',
+      'REDIS_URL',
+      'R2_ACCOUNT_ID',
+      'R2_ACCESS_KEY_ID',
+      'R2_SECRET_ACCESS_KEY',
+      'R2_BUCKET',
+      'DATAFORSEO_LOGIN',
+      'DATAFORSEO_PASSWORD',
+      'PINGBACK_SECRET',
+      'ANTHROPIC_API_KEY',
+      'GEMINI_API_KEY',
+      'RESEND_API_KEY',
+      'SENTRY_DSN',
+      'TOKEN_ENCRYPTION_KEY',
+    ];
+    expect(listed).toEqual(expect.arrayContaining(fromStep01));
+  });
+
+  it('comments every variable with who uses it and when, matching packages/config', () => {
+    expect(commentAbove('APP_ENV')).not.toBe('');
+    for (const [name, spec] of Object.entries(VARIABLES) as Array<[string, VariableSpec]>) {
+      const comment = commentAbove(name);
+      expect(comment, name).toContain(`Used by: ${usedBy(spec)}.`);
+      if (spec.plannedUse) expect(comment, name).toContain(`Planned: ${spec.plannedUse}.`);
+    }
+  });
+
+  it('is matched by the secrets runbook, which names every variable', () => {
+    const runbook = readFileSync(
+      fileURLToPath(new URL('../../../docs/runbooks/secrets.md', import.meta.url)),
+      'utf8',
+    );
+    for (const name of Object.keys(VARIABLES)) expect(runbook, name).toContain(`\`${name}\``);
+  });
+
+  it('holds no secret values: secrets are blank or point at a local service', () => {
+    for (const [name, spec] of Object.entries(VARIABLES) as Array<[string, VariableSpec]>) {
+      if (!spec.secret) continue;
+      const value = (lines.find((line) => line.startsWith(`${name}=`)) ?? '').slice(name.length + 1);
+      if (value !== '') expect(new URL(value).hostname, name).toBe('127.0.0.1');
+    }
+  });
+});

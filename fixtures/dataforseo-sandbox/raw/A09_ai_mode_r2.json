@@ -1,0 +1,174 @@
+{
+  "id": "12041746-3391-0066-2000-f51323f0ba6b",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-f51323f0ba6b"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-04 05:05:08 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Albert Einstein (March 14, 1879 – April 18, 1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely acknowledged as one of the most brilliant and influential scientists in human history.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Key Milestones & \"Miracle Year\" (1905)\n\n- **The Annus Mirabilis** : In 1905, while working as a patent examiner in Bern, Switzerland, Einstein published four groundbreaking papers.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Special Theory of Relativity** : Introduced the revolutionary idea that space and time are not absolute, and that the laws of physics are the same for all non-accelerating observers.\n- **Mass–Energy Equivalence** : Derived the world's most famous equation, E = mc², proving that mass and energy are interchangeable.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect** : Demonstrated that light can behave as both a wave and a stream of particles (photons), a discovery that earned him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Brownian Motion** : Provided empirical evidence for the existence of atoms and molecules through the random motion of particles in a fluid.\n\n#### General Theory of Relativity (1915)\n\n- Expanded special relativity to include gravity.\n- Reimagined gravity not as an invisible pull between objects, but as the warping and curving of the fabric of **space-time** caused by mass and energy.\n- Predicted phenomena like gravitational lensing, black holes , and gravitational waves, which were experimentally verified decades later.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Later Life & Legacy\n\n- **Emigration** : Following the rise of the Nazi party in Germany in 1933, Einstein—who was of Jewish descent—renounced his German citizenship and settled in the United States, taking a position at the **Institute for Advanced Study** in Princeton, New Jersey.\n- **Activism** : A dedicated pacifist, civil rights supporter, and Zionist, he famously signed the 1939 Einstein-Szilárd letter urging President Franklin D. Roosevelt to research atomic energy before Nazi Germany could.\n- **Cultural Icon** : Beyond physics, Einstein's expressive face, wild hair, and humanitarian voice made him a global symbol of genius and wit. You can explore a deeper archive of his life and writings via [Britannica's Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nWould you like to explore:\n\nA **deeper dive** into E = mc² or relativity?His **political and social** views?Specific **anecdotes** from his life in Princeton?\n\nAlbert Einstein (March 14, 1879 – April 18, 1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely acknowledged as one of the most brilliant and influential scientists in human history.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Key Milestones & \"Miracle Year\" (1905)\n\n- **The Annus Mirabilis** : In 1905, while working as a patent examiner in Bern, Switzerland, Einstein published four groundbreaking papers.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Special Theory of Relativity** : Introduced the revolutionary idea that space and time are not absolute, and that the laws of physics are the same for all non-accelerating observers.\n- **Mass–Energy Equivalence** : Derived the world's most famous equation, E = mc², proving that mass and energy are interchangeable.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect** : Demonstrated that light can behave as both a wave and a stream of particles (photons), a discovery that earned him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Brownian Motion** : Provided empirical evidence for the existence of atoms and molecules through the random motion of particles in a fluid.\n\n#### General Theory of Relativity (1915)\n\n- Expanded special relativity to include gravity.\n- Reimagined gravity not as an invisible pull between objects, but as the warping and curving of the fabric of **space-time** caused by mass and energy.\n- Predicted phenomena like gravitational lensing, black holes , and gravitational waves, which were experimentally verified decades later.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\n#### Later Life & Legacy\n\n- **Emigration** : Following the rise of the Nazi party in Germany in 1933, Einstein—who was of Jewish descent—renounced his German citizenship and settled in the United States, taking a position at the **Institute for Advanced Study** in Princeton, New Jersey.\n- **Activism** : A dedicated pacifist, civil rights supporter, and Zionist, he famously signed the 1939 Einstein-Szilárd letter urging President Franklin D. Roosevelt to research atomic energy before Nazi Germany could.\n- **Cultural Icon** : Beyond physics, Einstein's expressive face, wild hair, and humanitarian voice made him a global symbol of genius and wit. You can explore a deeper archive of his life and writings via [Britannica's Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)\n\nWould you like to explore:\n\nA **deeper dive** into E = mc² or relativity?His **political and social** views?Specific **anecdotes** from his life in Princeton?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (March 14, 1879 – April 18, 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely acknowledged as one of the most brilliant and influential scientists in human history.",
+              "markdown": "Albert Einstein (March 14, 1879 – April 18, 1955) was a **` [Highlight start] German-born theoretical physicist [Highlight end] `** widely acknowledged as one of the most brilliant and influential scientists in human history.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein (born March 14, 1879, Ulm, Württemberg (now Baden-Württemberg), Germany—died April 18, 1955, Princeton, New Jersey..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Milestones & \"Miracle Year\" (1905)",
+              "text": "The Annus Mirabilis : In 1905, while working as a patent examiner in Bern, Switzerland, Einstein published four groundbreaking papers. Special Theory of Relativity : Introduced the revolutionary idea that space and time are not absolute, and that the laws of physics are the same for all non-accelerating observers. Mass–Energy Equivalence : Derived the world's most famous equation, E = mc², proving that mass and energy are interchangeable. Photoelectric Effect : Demonstrated that light can behave as both a wave and a stream of particles (photons), a discovery that earned him the 1921 Nobel Prize in Physics. Brownian Motion : Provided empirical evidence for the existence of atoms and molecules through the random motion of particles in a fluid.",
+              "markdown": "- **The Annus Mirabilis** : In 1905, while working as a patent examiner in Bern, Switzerland, Einstein published four groundbreaking papers.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Special Theory of Relativity** : Introduced the revolutionary idea that space and time are not absolute, and that the laws of physics are the same for all non-accelerating observers.\n- **Mass–Energy Equivalence** : Derived the world's most famous equation, E = mc², proving that mass and energy are interchangeable.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Photoelectric Effect** : Demonstrated that light can behave as both a wave and a stream of particles (photons), a discovery that earned him the **1921 Nobel Prize in Physics**.[[1]](https://www.britannica.com/biography/Albert-Einstein)\n- **Brownian Motion** : Provided empirical evidence for the existence of atoms and molecules through the random motion of particles in a fluid.",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert EinsteinIn 1905, Einstein's “miracle year,” he wrote papers about the photoelectric effect (for which he won the Nobel Priz..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "General Theory of Relativity (1915)",
+              "text": "Expanded special relativity to include gravity. Reimagined gravity not as an invisible pull between objects, but as the warping and curving of the fabric of space-time caused by mass and energy. Predicted phenomena like gravitational lensing, black holes, and gravitational waves, which were experimentally verified decades later.",
+              "markdown": "- Expanded special relativity to include gravity.\n- Reimagined gravity not as an invisible pull between objects, but as the warping and curving of the fabric of **space-time** caused by mass and energy.\n- Predicted phenomena like gravitational lensing, black holes , and gravitational waves, which were experimentally verified decades later.[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein's greatest discovery is most likely the general theory of relativity. Two years after proposing the special theory..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Later Life & Legacy",
+              "text": "Emigration : Following the rise of the Nazi party in Germany in 1933, Einstein—who was of Jewish descent—renounced his German citizenship and settled in the United States, taking a position at the Institute for Advanced Study in Princeton, New Jersey. Activism : A dedicated pacifist, civil rights supporter, and Zionist, he famously signed the 1939 Einstein-Szilárd letter urging President Franklin D. Roosevelt to research atomic energy before Nazi Germany could. Cultural Icon : Beyond physics, Einstein's expressive face, wild hair, and humanitarian voice made him a global symbol of genius and wit. You can explore a deeper archive of his life and writings via Britannica's Albert Einstein Biography.",
+              "markdown": "- **Emigration** : Following the rise of the Nazi party in Germany in 1933, Einstein—who was of Jewish descent—renounced his German citizenship and settled in the United States, taking a position at the **Institute for Advanced Study** in Princeton, New Jersey.\n- **Activism** : A dedicated pacifist, civil rights supporter, and Zionist, he famously signed the 1939 Einstein-Szilárd letter urging President Franklin D. Roosevelt to research atomic energy before Nazi Germany could.\n- **Cultural Icon** : Beyond physics, Einstein's expressive face, wild hair, and humanitarian voice made him a global symbol of genius and wit. You can explore a deeper archive of his life and writings via [Britannica's Albert Einstein Biography](https://www.britannica.com/biography/Albert-Einstein).[[1]](https://www.britannica.com/biography/Albert-Einstein)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Britannica's Albert Einstein Biography",
+                  "description": null,
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "domain": "www.britannica.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Britannica",
+                  "domain": "www.britannica.com",
+                  "url": "https://www.britannica.com/biography/Albert-Einstein",
+                  "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+                  "text": "Albert Einstein's greatest discovery is most likely the general theory of relativity. Two years after proposing the special theory..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore:",
+              "markdown": "Would you like to explore:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "A deeper dive into E = mc² or relativity? His political and social views? Specific anecdotes from his life in Princeton?",
+              "markdown": "A **deeper dive** into E = mc² or relativity?His **political and social** views?Specific **anecdotes** from his life in Princeton?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Britannica",
+              "domain": "www.britannica.com",
+              "url": "https://www.britannica.com/biography/Albert-Einstein",
+              "title": "Albert Einstein | Biography, Relativity, Education, Discoveries ...",
+              "text": "Albert Einstein (born March 14, 1879, was a German-born physicist who developed the special and general theories of relativity and won the Nobel Prize for Physics"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

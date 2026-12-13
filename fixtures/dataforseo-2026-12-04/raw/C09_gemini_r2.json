@@ -1,0 +1,148 @@
+{
+  "id": "12041753-3391-0626-0000-0c367c2e0300",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0162 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-0c367c2e0300"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "dark spots ke liye best serum kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C09|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "dark spots ke liye best serum kaunsa hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:34 +00:00",
+      "markdown": "Dark spots (pigmentation ya acne marks) ke liye best serum aapki skin type aur spots ki wajah par depend karta hai. Generally, dermatologists in 4 ingredients ko sabse effective maante hain:\n\n### 1. Best Ingredients aur Popular Serums (India)\n\n| Ingredient | Kiske liye best hai? | Popular Options (India) |\n| :--- | :--- | :--- |\n| **Vitamin C (10%–15%)** | Dullness, sun spots, aur overall glow ke liye | Minimalist 10% Vitamin C, Garnier Bright Complete, Plum 15% Vitamin C |\n| **Alpha Arbutin (2%)** | Stubborn dark spots aur melasma ke liye (gentle hota hai) | Minimalist 2% Alpha Arbutin, The Derma Co 2% Alpha Arbutin |\n| **Niacinamide (5%–10%)** | Acne marks (PIH), oily skin, aur open pores ke liye | Minimalist 5% / 10% Niacinamide, Plum 10% Niacinamide |\n| **Kojic Acid (1%–2%)** | Purane aur gehre daag-dhabbo ke liye | The Derma Co 2% Kojic Acid, Minimalist Tranexamic + Kojic Acid |\n\n---\n\n### 2. Kaunsa Choose Karein?\n\n* **Beginners ya Sensitive Skin:** **5% Niacinamide** ya **2% Alpha Arbutin** se shuru karein. Yeh skin ko irritate nahi karte.\n* **Pimples ke baad ke laal/kaale nishan:** **Niacinamide** ya **Azelaic Acid** best kaam karte hain.\n* **Dhoop se hui tanning aur spots:** Subah ke time **Vitamin C** use karein.\n\n### 3. Zaroori Rules (Results ke liye)\n\n1.  **Sunscreen Mandatory Hai:** Agar aap subah **SPF 50 sunscreen** nahi lagate, toh koi bhi serum dark spots nahi hata payega—ulpa dhoop se spots aur gehre ho jayenge.\n2.  **Patch Test:** Naya serum poore chehre par lagane se pehle kaan ke peeche test zaroor karein.\n3.  **Patience:** Dark spots halka hone mein typically **4 se 8 hafte** lagte hain.\n\nApni skin type batayein taaki main exact routine suggest kar sakoon?\n\nMeri skin type oily/dry/sensitive hai aur mujhe acne marks hain, mere liye simple morning aur night routine batao.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Dark spots (pigmentation ya acne marks) ke liye best serum aapki skin type aur spots ki wajah par depend karta hai. Generally, dermatologists in 4 ingredients ko sabse effective maante hain:",
+          "original_text": "Dark spots (pigmentation ya acne marks) ke liye best serum aapki skin type aur spots ki wajah par depend karta hai. Generally, dermatologists in 4 ingredients ko sabse effective maante hain:",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### 1. Best Ingredients aur Popular Serums (India)",
+          "original_text": "1. Best Ingredients aur Popular Serums (India)",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Ingredient | Kiske liye best hai? | Popular Options (India) |\n| :--- | :--- | :--- |\n| **Vitamin C (10%–15%)** | Dullness, sun spots, aur overall glow ke liye | Minimalist 10% Vitamin C, Garnier Bright Complete, Plum 15% Vitamin C |\n| **Alpha Arbutin (2%)** | Stubborn dark spots aur melasma ke liye (gentle hota hai) | Minimalist 2% Alpha Arbutin, The Derma Co 2% Alpha Arbutin |\n| **Niacinamide (5%–10%)** | Acne marks (PIH), oily skin, aur open pores ke liye | Minimalist 5% / 10% Niacinamide, Plum 10% Niacinamide |\n| **Kojic Acid (1%–2%)** | Purane aur gehre daag-dhabbo ke liye | The Derma Co 2% Kojic Acid, Minimalist Tranexamic + Kojic Acid |",
+          "original_text": "Ingredient\tKiske liye best hai?\tPopular Options (India)\nVitamin C (10%–15%)\tDullness, sun spots, aur overall glow ke liye\tMinimalist 10% Vitamin C, Garnier Bright Complete, Plum 15% Vitamin C\nAlpha Arbutin (2%)\tStubborn dark spots aur melasma ke liye (gentle hota hai)\tMinimalist 2% Alpha Arbutin, The Derma Co 2% Alpha Arbutin\nNiacinamide (5%–10%)\tAcne marks (PIH), oily skin, aur open pores ke liye\tMinimalist 5% / 10% Niacinamide, Plum 10% Niacinamide\nKojic Acid (1%–2%)\tPurane aur gehre daag-dhabbo ke liye\tThe Derma Co 2% Kojic Acid, Minimalist Tranexamic + Kojic Acid",
+          "table": {
+            "table_header": [
+              "Ingredient",
+              "Kiske liye best hai?",
+              "Popular Options (India)"
+            ],
+            "table_content": [
+              [
+                "Vitamin C (10%–15%)",
+                "Dullness, sun spots, aur overall glow ke liye",
+                "Minimalist 10% Vitamin C, Garnier Bright Complete, Plum 15% Vitamin C"
+              ],
+              [
+                "Alpha Arbutin (2%)",
+                "Stubborn dark spots aur melasma ke liye (gentle hota hai)",
+                "Minimalist 2% Alpha Arbutin, The Derma Co 2% Alpha Arbutin"
+              ],
+              [
+                "Niacinamide (5%–10%)",
+                "Acne marks (PIH), oily skin, aur open pores ke liye",
+                "Minimalist 5% / 10% Niacinamide, Plum 10% Niacinamide"
+              ],
+              [
+                "Kojic Acid (1%–2%)",
+                "Purane aur gehre daag-dhabbo ke liye",
+                "The Derma Co 2% Kojic Acid, Minimalist Tranexamic + Kojic Acid"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### 2. Kaunsa Choose Karein?",
+          "original_text": "2. Kaunsa Choose Karein?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Beginners ya Sensitive Skin:** **5% Niacinamide** ya **2% Alpha Arbutin** se shuru karein. Yeh skin ko irritate nahi karte.\n* **Pimples ke baad ke laal/kaale nishan:** **Niacinamide** ya **Azelaic Acid** best kaam karte hain.\n* **Dhoop se hui tanning aur spots:** Subah ke time **Vitamin C** use karein.",
+          "original_text": "Beginners ya Sensitive Skin: 5% Niacinamide ya 2% Alpha Arbutin se shuru karein. Yeh skin ko irritate nahi karte.\nPimples ke baad ke laal/kaale nishan: Niacinamide ya Azelaic Acid best kaam karte hain.\nDhoop se hui tanning aur spots: Subah ke time Vitamin C use karein.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### 3. Zaroori Rules (Results ke liye)",
+          "original_text": "3. Zaroori Rules (Results ke liye)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "1.  **Sunscreen Mandatory Hai:** Agar aap subah **SPF 50 sunscreen** nahi lagate, toh koi bhi serum dark spots nahi hata payega—ulpa dhoop se spots aur gehre ho jayenge.\n2.  **Patch Test:** Naya serum poore chehre par lagane se pehle kaan ke peeche test zaroor karein.\n3.  **Patience:** Dark spots halka hone mein typically **4 se 8 hafte** lagte hain.",
+          "original_text": "Sunscreen Mandatory Hai: Agar aap subah SPF 50 sunscreen nahi lagate, toh koi bhi serum dark spots nahi hata payega—ulpa dhoop se spots aur gehre ho jayenge.\nPatch Test: Naya serum poore chehre par lagane se pehle kaan ke peeche test zaroor karein.\nPatience: Dark spots halka hone mein typically 4 se 8 hafte lagte hain.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Apni skin type batayein taaki main exact routine suggest kar sakoon?",
+          "original_text": "Apni skin type batayein taaki main exact routine suggest kar sakoon?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Meri skin type oily/dry/sensitive hai aur mujhe acne marks hain, mere liye simple morning aur night routine batao.",
+          "original_text": "Meri skin type oily/dry/sensitive hai aur mujhe acne marks hain, mere liye simple morning aur night routine batao.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

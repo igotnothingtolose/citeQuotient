@@ -1,0 +1,136 @@
+{
+  "id": "12041746-3391-0066-2000-bcc20040a304",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-bcc20040a304"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-01 12:56:06 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[2]/div[1]/div[3]",
+          "markdown": "**Albert Einstein** (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely recognized as one of the most influential scientists of all time.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Major Scientific Contributions\n\n- **Theory of Relativity:** He developed the special theory of relativity (1905) and the general theory of relativity (1915), which revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** He formulated the equation **E = mc²** , showing that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** He explained the photoelectric effect, proving that light can behave as both a wave and a stream of particles (photons). This work earned him the **1921 Nobel Prize in Physics**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Miracle Year (1905):** In a single year, he published four groundbreaking papers on the photoelectric effect, Brownian motion, special relativity, and E = mc².[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Life and Career Highlights\n\n- **Early Life & Education:** Born in Ulm, in the Kingdom of Württemberg, German Empire, he grew up in Munich and later studied in Switzerland at the Swiss Federal Polytechnic (ETH Zurich), where he earned his teaching diploma in 1900.\n- **Swiss Patent Office:** While working as a patent examiner in Bern, he produced his most transformative physics papers in 1905.\n- **Emigration:** Fleeing the rise of the Nazi regime in Germany, Einstein moved to the United States in 1933 and became a U.S. citizen in 1940, spending his later years as a professor at the Institute for Advanced Study in Princeton, New Jersey.\n- **Humanitarianism & Activism:** Beyond physics, he was an outspoken pacifist, a supporter of civil rights in the U.S., and a proponent of Zionism and global political cooperation.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\nWould you like to explore a specific aspect of Albert Einstein's life—such as his **1905 papers** , his **theories of relativity** , or his **role regarding the Manhattan Project**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (March 14, 1879 – April 18, 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely recognized as one of the most influential scientists of all time.",
+              "markdown": "**Albert Einstein** (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` widely recognized as one of the most influential scientists of all time.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Contributions",
+              "text": "Theory of Relativity: He developed the special theory of relativity (1905) and the general theory of relativity (1915), which revolutionized our understanding of space, time, gravity, and the universe. Mass–Energy Equivalence: He formulated the equation E = mc², showing that mass and energy are interchangeable. Photoelectric Effect: He explained the photoelectric effect, proving that light can behave as both a wave and a stream of particles (photons). This work earned him the 1921 Nobel Prize in Physics. Miracle Year (1905): In a single year, he published four groundbreaking papers on the photoelectric effect, Brownian motion, special relativity, and E = mc².",
+              "markdown": "- **Theory of Relativity:** He developed the special theory of relativity (1905) and the general theory of relativity (1915), which revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** He formulated the equation **E = mc²** , showing that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** He explained the photoelectric effect, proving that light can behave as both a wave and a stream of particles (photons). This work earned him the **1921 Nobel Prize in Physics**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Miracle Year (1905):** In a single year, he published four groundbreaking papers on the photoelectric effect, Brownian motion, special relativity, and E = mc².[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see Einstein (disambiguation) and Al..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Life and Career Highlights",
+              "text": "Early Life & Education: Born in Ulm, in the Kingdom of Württemberg, German Empire, he grew up in Munich and later studied in Switzerland at the Swiss Federal Polytechnic (ETH Zurich), where he earned his teaching diploma in 1900. Swiss Patent Office: While working as a patent examiner in Bern, he produced his most transformative physics papers in 1905. Emigration: Fleeing the rise of the Nazi regime in Germany, Einstein moved to the United States in 1933 and became a U.S. citizen in 1940, spending his later years as a professor at the Institute for Advanced Study in Princeton, New Jersey. Humanitarianism & Activism: Beyond physics, he was an outspoken pacifist, a supporter of civil rights in the U.S., and a proponent of Zionism and global political cooperation.",
+              "markdown": "- **Early Life & Education:** Born in Ulm, in the Kingdom of Württemberg, German Empire, he grew up in Munich and later studied in Switzerland at the Swiss Federal Polytechnic (ETH Zurich), where he earned his teaching diploma in 1900.\n- **Swiss Patent Office:** While working as a patent examiner in Bern, he produced his most transformative physics papers in 1905.\n- **Emigration:** Fleeing the rise of the Nazi regime in Germany, Einstein moved to the United States in 1933 and became a U.S. citizen in 1940, spending his later years as a professor at the Institute for Advanced Study in Princeton, New Jersey.\n- **Humanitarianism & Activism:** Beyond physics, he was an outspoken pacifist, a supporter of civil rights in the U.S., and a proponent of Zionism and global political cooperation.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see Einstein (disambiguation) and Al..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore a specific aspect of Albert Einstein's life—such as his 1905 papers, his theories of relativity, or his role regarding the Manhattan Project ?",
+              "markdown": "Would you like to explore a specific aspect of Albert Einstein's life—such as his **1905 papers** , his **theories of relativity** , or his **role regarding the Manhattan Project**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein. Article · Talk. Language; Download PDF; Save; View source · Share. \"Einstein\" redirects here. For other uses, see Einstein (disambiguation) and Al..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

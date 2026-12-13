@@ -1,0 +1,212 @@
+{
+  "id": "12041753-3391-0066-0000-e08d24fd925e",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0384 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-e08d24fd925e"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best crm software for small business in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B01|ai_mode|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm software for small business in india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20software%20for%20small%20business%20in%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:33 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "The **best CRM software for small businesses in India** depends on your primary goal—whether you need budget-friendly local depth, visual pipeline management, or heavy scaling power.  [Highlight start] **Zoho CRM** (and its lightweight sibling **Zoho Bigin**), **Freshsales**, **Pipedrive** , and **Salesforce Starter Suite** [Highlight end] are the top choices.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n\n#### Top CRM Software Comparison for Indian Small Businesses\n\n| CRM Software | Best For | Starting Price (Approx.) | Key Highlights for SMBs |\n|---|---|---|---|\n| **Zoho CRM / Zoho Bigin** | **All-in-one value & local Indian support** | Free tier available / Paid from ~₹600–₹800/user/month | Great GST integration, deep ecosystem (Zoho Books/Campaigns), free edition for very small teams, and strong local presence. |\n| **Freshsales** (Freshworks) | **Built-in phone/WhatsApp & multi-channel outreach** | From ~₹750/user/month ($9/user/mo) | Built-in email, phone, and chat tools; intuitive interface; strong footprint originating from India. |\n| **Pipedrive** | **Visual sales pipeline & deal tracking** | From ~₹1,150/user/month ($14/user/mo) | Laser-focused on sales pipelines, activity-based selling, and easy drag-and-drop deal management. |\n| **Salesforce Starter Suite** | **Long-term enterprise scaling** | From ~₹2,100/user/month ($25/user/mo) | Unifies sales, service, and marketing into one platform so you never have to migrate later as you grow. |\n\n#### Quick Guide on Which to Pick\n\n- **Go with [Zoho CRM](https://www.zoho.com/crm/small-business-crm-software/) or [Zoho Bigin](https://www.zoho.com/crm/small-business-crm-software/)** if you want the best cost-to-feature ratio, local currency/tax friendliness, and an all-in-one suite that connects with accounting apps like Zoho Books.[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n- **Go with Freshsales** if your team relies heavily on calling, WhatsApp/chat integrations, and quick out-of-the-box setup without clutter.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n- **Go with Pipedrive** if your sales team is struggling to keep track of who to follow up with next and needs a clean, visual Kanban-style deal board.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n- **Go with [Salesforce Starter Suite](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)** if you plan to scale rapidly and want an industry-standard platform that won't require a painful data migration down the road.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n\nIf you share your **team size**, **industry** (e.g., retail, B2B services, real estate), or **monthly budget per user** , I can narrow down the exact right fit for you.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The best CRM software for small businesses in India depends on your primary goal—whether you need budget-friendly local depth, visual pipeline management, or heavy scaling power.  [Highlight start] Zoho CRM (and its lightweight sibling Zoho Bigin ), Freshsales, Pipedrive, and Salesforce Starter Suite [Highlight end]  are the top choices.",
+              "markdown": "The **best CRM software for small businesses in India** depends on your primary goal—whether you need budget-friendly local depth, visual pipeline management, or heavy scaling power.  [Highlight start] **Zoho CRM** (and its lightweight sibling **Zoho Bigin**), **Freshsales**, **Pipedrive** , and **Salesforce Starter Suite** [Highlight end] are the top choices.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "# Capabilities * Summary of the best small business CRM tools CRM tool Best for Starting cost Salesforce Starter Suite Growth-read..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top CRM Software Comparison for Indian Small Businesses",
+              "text": null,
+              "markdown": "#### Top CRM Software Comparison for Indian Small Businesses",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| CRM Software | Best For | Starting Price (Approx.) | Key Highlights for SMBs |\n|---|---|---|---|\n| **Zoho CRM / Zoho Bigin** | **All-in-one value & local Indian support** | Free tier available / Paid from ~₹600–₹800/user/month | Great GST integration, deep ecosystem (Zoho Books/Campaigns), free edition for very small teams, and strong local presence. |\n| **Freshsales** (Freshworks) | **Built-in phone/WhatsApp & multi-channel outreach** | From ~₹750/user/month ($9/user/mo) | Built-in email, phone, and chat tools; intuitive interface; strong footprint originating from India. |\n| **Pipedrive** | **Visual sales pipeline & deal tracking** | From ~₹1,150/user/month ($14/user/mo) | Laser-focused on sales pipelines, activity-based selling, and easy drag-and-drop deal management. |\n| **Salesforce Starter Suite** | **Long-term enterprise scaling** | From ~₹2,100/user/month ($25/user/mo) | Unifies sales, service, and marketing into one platform so you never have to migrate later as you grow. |",
+              "table": {
+                "table_header": [
+                  "CRM Software",
+                  "Best For",
+                  "Starting Price (Approx.)",
+                  "Key Highlights for SMBs"
+                ],
+                "table_content": [
+                  [
+                    "Zoho CRM / Zoho Bigin",
+                    "All-in-one value & local Indian support",
+                    "Free tier available / Paid from ~₹600–₹800/user/month",
+                    "Great GST integration, deep ecosystem (Zoho Books/Campaigns), free edition for very small teams, and strong local presence."
+                  ],
+                  [
+                    "Freshsales (Freshworks)",
+                    "Built-in phone/WhatsApp & multi-channel outreach",
+                    "From ~₹750/user/month ($9/user/mo)",
+                    "Built-in email, phone, and chat tools; intuitive interface; strong footprint originating from India."
+                  ],
+                  [
+                    "Pipedrive",
+                    "Visual sales pipeline & deal tracking",
+                    "From ~₹1,150/user/month ($14/user/mo)",
+                    "Laser-focused on sales pipelines, activity-based selling, and easy drag-and-drop deal management."
+                  ],
+                  [
+                    "Salesforce Starter Suite",
+                    "Long-term enterprise scaling",
+                    "From ~₹2,100/user/month ($25/user/mo)",
+                    "Unifies sales, service, and marketing into one platform so you never have to migrate later as you grow."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Guide on Which to Pick",
+              "text": "Go with Zoho CRM or Zoho Bigin if you want the best cost-to-feature ratio, local currency/tax friendliness, and an all-in-one suite that connects with accounting apps like Zoho Books. Go with Freshsales if your team relies heavily on calling, WhatsApp/chat integrations, and quick out-of-the-box setup without clutter. Go with Pipedrive if your sales team is struggling to keep track of who to follow up with next and needs a clean, visual Kanban-style deal board. Go with Salesforce Starter Suite if you plan to scale rapidly and want an industry-standard platform that won't require a painful data migration down the road.",
+              "markdown": "- **Go with [Zoho CRM](https://www.zoho.com/crm/small-business-crm-software/) or [Zoho Bigin](https://www.zoho.com/crm/small-business-crm-software/)** if you want the best cost-to-feature ratio, local currency/tax friendliness, and an all-in-one suite that connects with accounting apps like Zoho Books.[[1]](https://www.zoho.com/crm/small-business-crm-software/)[[2]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n- **Go with Freshsales** if your team relies heavily on calling, WhatsApp/chat integrations, and quick out-of-the-box setup without clutter.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n- **Go with Pipedrive** if your sales team is struggling to keep track of who to follow up with next and needs a clean, visual Kanban-style deal board.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)\n- **Go with [Salesforce Starter Suite](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)** if you plan to scale rapidly and want an industry-standard platform that won't require a painful data migration down the road.[[1]](https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Zoho CRM",
+                  "description": null,
+                  "url": "https://www.zoho.com/crm/small-business-crm-software/",
+                  "domain": "www.zoho.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Zoho Bigin",
+                  "description": null,
+                  "url": "https://www.zoho.com/crm/small-business-crm-software/",
+                  "domain": "www.zoho.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Salesforce Starter Suite",
+                  "description": null,
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "domain": "www.salesforce.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/crm/small-business-crm-software/",
+                  "title": "Best CRM for Small Businesses | Zoho CRM",
+                  "text": "Zoho CRM: SMB solution organizing contacts, leads, and deals; automates data entry, emails, follow-ups, field updates, and lead nu..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+                  "title": "Best CRM for Small Business in India | Salesforce IN",
+                  "text": "# Capabilities * Summary of the best small business CRM tools CRM tool Best for Starting cost Salesforce Starter Suite Growth-ready scaling $25/user/month Pipedriv..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you share your team size, industry (e.g., retail, B2B services, real estate), or monthly budget per user, I can narrow down the exact right fit for you.",
+              "markdown": "If you share your **team size**, **industry** (e.g., retail, B2B services, real estate), or **monthly budget per user** , I can narrow down the exact right fit for you.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/small-business-crm-software/",
+              "title": "Best CRM for Small Businesses | Zoho CRM",
+              "text": "Zoho CRM: SMB solution organizing contacts, leads, and deals; automates data entry, emails, follow-ups, field updates, and lead nurturing; offers no-code customiza..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Salesforce",
+              "domain": "www.salesforce.com",
+              "url": "https://www.salesforce.com/in/crm/crm-for-small-business/best-crm/",
+              "title": "Best CRM for Small Business in India | Salesforce IN",
+              "text": "# Capabilities * Summary of the best small business CRM tools CRM tool Best for Starting cost Salesforce Starter Suite Growth-ready scaling $25/user/month Pipedriv..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

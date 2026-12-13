@@ -1,0 +1,878 @@
+{
+  "id": "12041753-3391-0626-0000-3f478e827bb5",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0301 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-3f478e827bb5"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "best free crm for startups in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B06|chatgpt|2",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best free crm for startups in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=best%20free%20crm%20for%20startups%20in%20india&hints=search",
+      "datetime": "2026-12-04 17:54:20 +00:00",
+      "markdown": "# Best free CRM software for startups in India (2026)\n\nIf you're running a startup in India and want a CRM without paying monthly subscription fees, there are several good options.\n\n**My recommendation: Zoho CRM is the best starting point for most Indian startups.** However, HubSpot, Kylas and Odoo may be better depending on your team size and sales process.\n\n## Top 6 free CRM platforms\n\n![Zoho CRM | CompareCamp.com](https://images.openai.com/static-rsc-4/rP2gtcV7Nlyy6nXUMOQjzyN_wQygL4xaXQMp2d5k-DoSGEQMsEN3hNJ0WNTyKAitlOjia4fZYdphTCioyhHisHXlu36u8iQl1HSsfanhh1kEZHqS68G9jkpPxXqg-dHYtj48gIqS7_vCEJPZlinwqT9TxWpB9AntTVPUjoCPxYTyNW38E7xr6UJ6QSvz6_wN?purpose=fullsize)\n\n**1\\. Zoho CRM**\n\n(Best overall for Indian startups)\n\n- Free: 3 users\n- Up to 5,000 records\n- Leads, contacts, deals, workflows and reports\n- Mobile apps\n\nBest for: B2B startups and small sales teams.\n\nSource: Official pricing [www.zoho.com](https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html?utm_source=chatgpt.com)[www.zoho.com](https://www.zoho.com/crm/zohocrm-pricing.html?autoCC=CA&utm_source=chatgpt.com)\n\n[Get Zoho CRM free](https://www.zoho.com/crm/)\n\n---\n\n![The Complete Guide to HubSpot Reporting for Sales Teams | Dear Lucy — Dear Lucy](https://images.openai.com/static-rsc-4/pzlif8h0LLSRKB1XBZ4UaWegSh3PYgBi16ofGfhP3VeIeF36H5SJZ8x4RP7p7L324rdReQ39H0vZErrMmhH7Htm8NILXMXzcCHBZ96jq66MZ_QyJ_yDfxevkGAG_LpZdgAdQ9vxA1num44Za5bfSmuge_ZaEAdz62YbSX-ne4SR98K4aPW1THclSftoWkkyA?purpose=fullsize)\n\n**2\\. HubSpot CRM**\n\n(Best for marketing and sales)\n\n- Free: up to 2 users\n- Up to 1,000 contacts (reported current limit)\n- Contact management and deal pipelines\n- Forms and basic marketing tools\n\nBest for: SaaS startups and inbound lead generation.\n\n[www.zoho.com](https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html?utm_source=chatgpt.com)[emergent.sh](https://emergent.sh/learn/best-free-crms-for-startups?utm_source=chatgpt.com)\n\n[Get HubSpot free](https://www.hubspot.com/products/crm)\n\n---\n\n![Kylas Sales CRM Price, Reviews & Ratings - Capterra United Arab Emirates 2026](https://images.openai.com/static-rsc-4/HRJVJmLL5_iDswBrt5dQZorrSJdF0N3Ih76BObuw7RYpusbQnTHnNWeYZbBzC3rvAocJGw7SCa2yn2D4QBHMIqSN10gPwYQEh7bXSX_eC5yzgpnssz_GVIHK_com-b4FiXligE_kUTmFJlCBodYJXc0AX0MV47lkIdcbVFhejhXFonVPQlXdt0RA3z7mMcHB?purpose=fullsize)\n\n**3\\. Kylas CRM**\n\n(Worth considering for growing teams)\n\n- Embark free plan\n- Reported unlimited users\n- Record limits apply\n- Sales pipeline management\n\nBest for: Indian startups expecting to add salespeople.\n\n[www.autometa.in](https://www.autometa.in/blog/is-there-a-100-free-crm?utm_source=chatgpt.com)[tracktcrm.com](https://tracktcrm.com/blog/free-crm-small-business?utm_source=chatgpt.com)\n\n[Explore Kylas](https://kylas.io/)\n\n---\n\n![Odoo CRM and Sales Solution | Midis](https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize)\n\n**4\\. Odoo CRM**\n\n- Free: unlimited users\n- One app free\n- CRM pipeline and lead management\n- Cloud hosting option\n\nBest for: Startups wanting CRM with the possibility of expanding into business management.\n\n[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)\n\n[Explore Odoo CRM](https://www.odoo.com/app/crm)\n\n---\n\n![Best Zoho CRM Alternatives 2025](https://images.openai.com/static-rsc-4/KaZAOqlDxeW1IfFv3yYrZVDWE-Vx7US-0CquBuObpXWTGIpdU-d67_X-TwaA7-5QV2wTw3ktIr1Pj8LM2-lWOnHTKqw9bP96ujfWI7X6A99_Mn9nH9VG3YB3nmSO8G8WAUsD5AgZlYKwIv838_3VLdSOBkeqR5V1v5XrWa73YoN3D4CfH9X5GEyvoXWOJEgz?purpose=fullsize)\n\n**5\\. Bitrix24**\n\n- Free entry-level plan\n- CRM, tasks and team collaboration\n- Chat and calendar\n- Storage and user restrictions\n\nBest for: Teams wanting CRM and internal collaboration together.\n\n[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)\n\n[Explore Bitrix24](https://www.bitrix24.in/)\n\n---\n\n![Bigin by Zoho CRM Promo Code: 15% CASHBACK - 2026 | NachoNacho](https://images.openai.com/static-rsc-4/Rn8-3SDkzYQ-yyWdgVbzJvM4wSmYtoqxgCJwbVGoZ9xQM16CQfq41krcLlEc5Be4Qeekn0VNIH2fdp2VMh1gi5t9Vls5zPDcEIiFWvdiwTgoEE16IJQc70rJRY3sdA6vFWQO132_t-42u01VB5NG5Fy2QfN2rbZdcL13jP9ZDK8HeQfLdoxgiRv9_gZjwuc4?purpose=fullsize)\n\n**6\\. Zoho Bigin**\n\n- Free: 1 user\n- 500 records\n- One pipeline\n- Three automations\n\nBest for: Solo founders and very early-stage startups.\n\n[www.autometa.in](https://www.autometa.in/blog/is-there-a-100-free-crm?utm_source=chatgpt.com)[tracktcrm.com](https://tracktcrm.com/blog/free-crm-small-business?utm_source=chatgpt.com)[www.elitetechcorp.com](https://www.elitetechcorp.com/blog/startup-crm-free-india-top-5/?utm_source=chatgpt.com)\n\n[Explore Bigin](https://www.bigin.com/)\n\n## Quick comparison\n\n| CRM | Free users | Best suited for |\n|--------|--------|--------|\n| Zoho CRM | 3 | Overall startup CRM |\n| HubSpot | 2 | Marketing + sales |\n| Kylas | Unlimited\\* | Growing sales teams |\n| Odoo | Unlimited | Business management |\n| Bitrix24 | Limited | Team collaboration |\n| Bigin | 1 | Solo founders |\n\n\n\\*Kylas limits and other free-plan details should be confirmed on the vendor's current pricing page before signup. Plans can change.\n\n## My final recommendation\n\n- **B2B startup\\:** Zoho CRM.\n- **SaaS startup\\:** HubSpot.\n- **Large sales team\\:** Kylas.\n- **Solo founder\\:** Bigin.\n- **CRM plus business operations\\:** Odoo.\n\n## Let me narrow this down for your startup\n\nI can recommend the best CRM based on your actual business model rather than just a generic list.\n\n**1\\. What type of startup do you run?**\n\n---\n\n**2\\. How many people will use the CRM?**\n\n---\n\n**3\\. Where do your leads come from?**\n\n---\n\n**4\\. What matters most?**\n\n[Find my best CRM]",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.elitetechcorp.com/blog/startup-crm-free-india-top-5/",
+          "domain": "www.elitetechcorp.com",
+          "title": "Free CRM for Startups in India: 5 Options | Elite Tech Corp",
+          "description": null,
+          "breadcrumb": "www.elitetechcorp.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://scalesaathi.in/guides/free-crm-software-india/",
+          "domain": "scalesaathi.in",
+          "title": "Free CRM Software in India: Free Plans and Their Limits",
+          "description": null,
+          "breadcrumb": "scalesaathi.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://scalesaathi.in/guides/free-crm-software-india/",
+          "domain": "scalesaathi.in",
+          "title": "Free CRM Software in India: Free Plans and Their Limits",
+          "description": null,
+          "breadcrumb": "scalesaathi.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.stackfyi.com/guides/best-free-crm-software-startups-2026",
+          "domain": "www.stackfyi.com",
+          "title": "Best Free CRM Software for Startups in 2026 | StackFYI",
+          "description": null,
+          "breadcrumb": "www.stackfyi.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://emergent.sh/learn/best-free-crms-for-startups",
+          "domain": "emergent.sh",
+          "title": "Best Free CRMs for Startups in 2026 (Compared)",
+          "description": null,
+          "breadcrumb": "emergent.sh"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.autometa.in/blog/is-there-a-100-free-crm",
+          "domain": "www.autometa.in",
+          "title": "Is There a 100% Free CRM? Best Free Plans Compared (2026) | Autometa",
+          "description": null,
+          "breadcrumb": "www.autometa.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://salesdaddy.in/resources/guides/free-crm-india",
+          "domain": "salesdaddy.in",
+          "title": "Free CRM in India: What “Free” Really Includes · Sales Daddy",
+          "description": null,
+          "breadcrumb": "salesdaddy.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://affiliatebharat.com/en/free-crm-small-business-india-hindi/",
+          "domain": "affiliatebharat.com",
+          "title": "Free CRM for Small Business in India: 5 Best Free Plans | AffiliateBharat",
+          "description": null,
+          "breadcrumb": "affiliatebharat.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.salesforce.com/in/crm/free-crm/best-free-crms/",
+          "domain": "www.salesforce.com",
+          "title": "Best Free CRMs For Startups and SMBs in 2026 | Salesforce IN",
+          "description": null,
+          "breadcrumb": "www.salesforce.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://riaselect.com/guides/best-free-crm-startups/",
+          "domain": "riaselect.com",
+          "title": "Best Free CRM for Startups: 5 Tools Compared (2026)",
+          "description": null,
+          "breadcrumb": "riaselect.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://tracktcrm.com/blog/free-crm-small-business",
+          "domain": "tracktcrm.com",
+          "title": "Best Free CRM for Small Business in India (2026) | TracktCRM",
+          "description": null,
+          "breadcrumb": "tracktcrm.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://stackbytrade.com/startups/best-crm/",
+          "domain": "stackbytrade.com",
+          "title": "Best CRM for Startups (2026): 4 Options Compared",
+          "description": null,
+          "breadcrumb": "stackbytrade.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://nofeck.in/free-crm-for-startups-india-2026/",
+          "domain": "nofeck.in",
+          "title": "Free CRM for Startups in India 2026: Top Picks",
+          "description": null,
+          "breadcrumb": "nofeck.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html",
+          "domain": "www.zoho.com",
+          "title": "A guide to Zoho CRM's free edition",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/complete-feature-list.html",
+          "domain": "www.zoho.com",
+          "title": "Feature-wise comparison of Zoho CRM Editions | Zoho CRM",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/complete-feature-list.html?src=canvas-pricing-middle",
+          "domain": "www.zoho.com",
+          "title": "Feature-wise comparison of Zoho CRM Editions | Zoho CRM",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/help/complete-feature-list.html?src=free-crm",
+          "domain": "www.zoho.com",
+          "title": "Feature-wise comparison of Zoho CRM Editions | Zoho CRM",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/comparison.html?src=canvas-pricing-middle",
+          "domain": "www.zoho.com",
+          "title": "Compare Zoho CRM editions | Edition-wise features and pricing",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/zohocrm-pricing-free.html?source_from=crmpricing-enterprise",
+          "domain": "www.zoho.com",
+          "title": "Free CRM Software to manage leads and deals | Zoho CRM",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/zohocrm-pricing.html?autoCC=CA",
+          "domain": "www.zoho.com",
+          "title": "Zoho CRM Pricing and Editions - Free for 3 users",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/complete-feature-list.html?source_from=crmpricing_us",
+          "domain": "www.zoho.com",
+          "title": "Feature-wise comparison of Zoho CRM Editions | Zoho CRM",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/zohocrm-pricing.html?source_from=small-businesses",
+          "domain": "www.zoho.com",
+          "title": "Zoho CRM Pricing and Editions - Free for 3 users",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/help/complete-feature-list.html?src=set-up-functions",
+          "domain": "www.zoho.com",
+          "title": "Feature-wise comparison of Zoho CRM Editions | Zoho CRM",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/en-us/crm/zohocrm-pricing.html?src=us",
+          "domain": "www.zoho.com",
+          "title": "Zoho CRM Pricing and Editions - Free for 3 users",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "A guide to Zoho CRM's free edition",
+          "snippet": null,
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Zoho",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Zoho CRM Pricing and Editions",
+          "snippet": null,
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/crm/zohocrm-pricing.html?autoCC=CA&utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Free for 3 users",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Get Zoho CRM free",
+          "snippet": null,
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/crm/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Get Zoho CRM free](https://www.zoho.com/crm/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Best Free CRMs for Startups in 2026 (Compared)",
+          "snippet": null,
+          "domain": "emergent.sh",
+          "url": "https://emergent.sh/learn/best-free-crms-for-startups?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "emergent.sh",
+          "publication_date": "2026-10-14 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Get HubSpot free",
+          "snippet": null,
+          "domain": "www.hubspot.com",
+          "url": "https://www.hubspot.com/products/crm",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Get HubSpot free](https://www.hubspot.com/products/crm)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Is There a 100% Free CRM? Best Free Plans Compared (2026)",
+          "snippet": null,
+          "domain": "www.autometa.in",
+          "url": "https://www.autometa.in/blog/is-there-a-100-free-crm?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Autometa",
+          "publication_date": "2026-09-26 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Best Free CRM for Small Business in India (2026)",
+          "snippet": null,
+          "domain": "tracktcrm.com",
+          "url": "https://tracktcrm.com/blog/free-crm-small-business?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "TracktCRM",
+          "publication_date": "2026-11-25 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Explore Kylas",
+          "snippet": null,
+          "domain": "kylas.io",
+          "url": "https://kylas.io/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Explore Kylas](https://kylas.io/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Free CRM Software in India: Free Plans and Their Limits",
+          "snippet": null,
+          "domain": "scalesaathi.in",
+          "url": "https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "ScaleSaathi",
+          "publication_date": "2026-10-21 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Explore Odoo CRM",
+          "snippet": null,
+          "domain": "www.odoo.com",
+          "url": "https://www.odoo.com/app/crm",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Explore Odoo CRM](https://www.odoo.com/app/crm)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Explore Bitrix24",
+          "snippet": null,
+          "domain": "www.bitrix24.in",
+          "url": "https://www.bitrix24.in/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Explore Bitrix24](https://www.bitrix24.in/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Free CRM for Startups in India: 5 Options",
+          "snippet": null,
+          "domain": "www.elitetechcorp.com",
+          "url": "https://www.elitetechcorp.com/blog/startup-crm-free-india-top-5/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Elite Tech Corp",
+          "publication_date": "2026-11-23 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Explore Bigin",
+          "snippet": null,
+          "domain": "www.bigin.com",
+          "url": "https://www.bigin.com/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Explore Bigin](https://www.bigin.com/)"
+        }
+      ],
+      "fan_out_queries": [
+        "best free CRM for startups in India 2026 features free plans pricing India"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Zoho CRM",
+          "category": "software",
+          "markdown": "Zoho CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "HubSpot CRM",
+          "category": "software",
+          "markdown": "HubSpot CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Kylas CRM",
+          "category": "software",
+          "markdown": "Kylas CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Odoo CRM",
+          "category": "software",
+          "markdown": "Odoo CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Bitrix24",
+          "category": "software",
+          "markdown": "Bitrix24",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Zoho Bigin",
+          "category": "software",
+          "markdown": "Zoho Bigin",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images",
+        "chat_gpt_table"
+      ],
+      "items_count": 15,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "# Best free CRM software for startups in India (2026)\n\nIf you're running a startup in India and want a CRM without paying monthly subscription fees, there are several good options.\n\n**My recommendation: Zoho CRM is the best starting point for most Indian startups.** However, HubSpot, Kylas and Odoo may be better depending on your team size and sales process.\n\n## Top 6 free CRM platforms\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Zoho CRM | CompareCamp.com](https://images.openai.com/static-rsc-4/rP2gtcV7Nlyy6nXUMOQjzyN_wQygL4xaXQMp2d5k-DoSGEQMsEN3hNJ0WNTyKAitlOjia4fZYdphTCioyhHisHXlu36u8iQl1HSsfanhh1kEZHqS68G9jkpPxXqg-dHYtj48gIqS7_vCEJPZlinwqT9TxWpB9AntTVPUjoCPxYTyNW38E7xr6UJ6QSvz6_wN?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://comparecamp.com/contact-management-software/zoho-crm-dashboard/",
+              "alt": "Zoho CRM | CompareCamp.com",
+              "image_url": "https://images.openai.com/static-rsc-4/rP2gtcV7Nlyy6nXUMOQjzyN_wQygL4xaXQMp2d5k-DoSGEQMsEN3hNJ0WNTyKAitlOjia4fZYdphTCioyhHisHXlu36u8iQl1HSsfanhh1kEZHqS68G9jkpPxXqg-dHYtj48gIqS7_vCEJPZlinwqT9TxWpB9AntTVPUjoCPxYTyNW38E7xr6UJ6QSvz6_wN?purpose=fullsize",
+              "markdown": "![Zoho CRM | CompareCamp.com](https://images.openai.com/static-rsc-4/rP2gtcV7Nlyy6nXUMOQjzyN_wQygL4xaXQMp2d5k-DoSGEQMsEN3hNJ0WNTyKAitlOjia4fZYdphTCioyhHisHXlu36u8iQl1HSsfanhh1kEZHqS68G9jkpPxXqg-dHYtj48gIqS7_vCEJPZlinwqT9TxWpB9AntTVPUjoCPxYTyNW38E7xr6UJ6QSvz6_wN?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**1\\. Zoho CRM**\n\n(Best overall for Indian startups)\n\n- Free: 3 users\n- Up to 5,000 records\n- Leads, contacts, deals, workflows and reports\n- Mobile apps\n\nBest for: B2B startups and small sales teams.\n\nSource: Official pricing [www.zoho.com](https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html?utm_source=chatgpt.com)[www.zoho.com](https://www.zoho.com/crm/zohocrm-pricing.html?autoCC=CA&utm_source=chatgpt.com)\n\n[Get Zoho CRM free](https://www.zoho.com/crm/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "A guide to Zoho CRM's free edition",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Zoho",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Zoho CRM Pricing and Editions",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/zohocrm-pricing.html?autoCC=CA&utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Free for 3 users",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Get Zoho CRM free",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Get Zoho CRM free](https://www.zoho.com/crm/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Zoho CRM",
+              "category": "software",
+              "markdown": "Zoho CRM",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": "![The Complete Guide to HubSpot Reporting for Sales Teams | Dear Lucy — Dear Lucy](https://images.openai.com/static-rsc-4/pzlif8h0LLSRKB1XBZ4UaWegSh3PYgBi16ofGfhP3VeIeF36H5SJZ8x4RP7p7L324rdReQ39H0vZErrMmhH7Htm8NILXMXzcCHBZ96jq66MZ_QyJ_yDfxevkGAG_LpZdgAdQ9vxA1num44Za5bfSmuge_ZaEAdz62YbSX-ne4SR98K4aPW1THclSftoWkkyA?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.dearlucy.co/blog/hubspot-reporting",
+              "alt": "The Complete Guide to HubSpot Reporting for Sales Teams | Dear Lucy — Dear Lucy",
+              "image_url": "https://images.openai.com/static-rsc-4/pzlif8h0LLSRKB1XBZ4UaWegSh3PYgBi16ofGfhP3VeIeF36H5SJZ8x4RP7p7L324rdReQ39H0vZErrMmhH7Htm8NILXMXzcCHBZ96jq66MZ_QyJ_yDfxevkGAG_LpZdgAdQ9vxA1num44Za5bfSmuge_ZaEAdz62YbSX-ne4SR98K4aPW1THclSftoWkkyA?purpose=fullsize",
+              "markdown": "![The Complete Guide to HubSpot Reporting for Sales Teams | Dear Lucy — Dear Lucy](https://images.openai.com/static-rsc-4/pzlif8h0LLSRKB1XBZ4UaWegSh3PYgBi16ofGfhP3VeIeF36H5SJZ8x4RP7p7L324rdReQ39H0vZErrMmhH7Htm8NILXMXzcCHBZ96jq66MZ_QyJ_yDfxevkGAG_LpZdgAdQ9vxA1num44Za5bfSmuge_ZaEAdz62YbSX-ne4SR98K4aPW1THclSftoWkkyA?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**2\\. HubSpot CRM**\n\n(Best for marketing and sales)\n\n- Free: up to 2 users\n- Up to 1,000 contacts (reported current limit)\n- Contact management and deal pipelines\n- Forms and basic marketing tools\n\nBest for: SaaS startups and inbound lead generation.\n\n[www.zoho.com](https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html?utm_source=chatgpt.com)[emergent.sh](https://emergent.sh/learn/best-free-crms-for-startups?utm_source=chatgpt.com)\n\n[Get HubSpot free](https://www.hubspot.com/products/crm)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "A guide to Zoho CRM's free edition",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/what-is-zoho-crm-free-edition.html?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Zoho",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Best Free CRMs for Startups in 2026 (Compared)",
+              "snippet": null,
+              "domain": "emergent.sh",
+              "url": "https://emergent.sh/learn/best-free-crms-for-startups?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "emergent.sh",
+              "publication_date": "2026-10-14 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Get HubSpot free",
+              "snippet": null,
+              "domain": "www.hubspot.com",
+              "url": "https://www.hubspot.com/products/crm",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Get HubSpot free](https://www.hubspot.com/products/crm)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "HubSpot CRM",
+              "category": "software",
+              "markdown": "HubSpot CRM",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": "![Kylas Sales CRM Price, Reviews & Ratings - Capterra United Arab Emirates 2026](https://images.openai.com/static-rsc-4/HRJVJmLL5_iDswBrt5dQZorrSJdF0N3Ih76BObuw7RYpusbQnTHnNWeYZbBzC3rvAocJGw7SCa2yn2D4QBHMIqSN10gPwYQEh7bXSX_eC5yzgpnssz_GVIHK_com-b4FiXligE_kUTmFJlCBodYJXc0AX0MV47lkIdcbVFhejhXFonVPQlXdt0RA3z7mMcHB?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.capterra.ae/software/210630/kylas",
+              "alt": "Kylas Sales CRM Price, Reviews & Ratings - Capterra United Arab Emirates 2026",
+              "image_url": "https://images.openai.com/static-rsc-4/HRJVJmLL5_iDswBrt5dQZorrSJdF0N3Ih76BObuw7RYpusbQnTHnNWeYZbBzC3rvAocJGw7SCa2yn2D4QBHMIqSN10gPwYQEh7bXSX_eC5yzgpnssz_GVIHK_com-b4FiXligE_kUTmFJlCBodYJXc0AX0MV47lkIdcbVFhejhXFonVPQlXdt0RA3z7mMcHB?purpose=fullsize",
+              "markdown": "![Kylas Sales CRM Price, Reviews & Ratings - Capterra United Arab Emirates 2026](https://images.openai.com/static-rsc-4/HRJVJmLL5_iDswBrt5dQZorrSJdF0N3Ih76BObuw7RYpusbQnTHnNWeYZbBzC3rvAocJGw7SCa2yn2D4QBHMIqSN10gPwYQEh7bXSX_eC5yzgpnssz_GVIHK_com-b4FiXligE_kUTmFJlCBodYJXc0AX0MV47lkIdcbVFhejhXFonVPQlXdt0RA3z7mMcHB?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**3\\. Kylas CRM**\n\n(Worth considering for growing teams)\n\n- Embark free plan\n- Reported unlimited users\n- Record limits apply\n- Sales pipeline management\n\nBest for: Indian startups expecting to add salespeople.\n\n[www.autometa.in](https://www.autometa.in/blog/is-there-a-100-free-crm?utm_source=chatgpt.com)[tracktcrm.com](https://tracktcrm.com/blog/free-crm-small-business?utm_source=chatgpt.com)\n\n[Explore Kylas](https://kylas.io/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Is There a 100% Free CRM? Best Free Plans Compared (2026)",
+              "snippet": null,
+              "domain": "www.autometa.in",
+              "url": "https://www.autometa.in/blog/is-there-a-100-free-crm?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Autometa",
+              "publication_date": "2026-09-26 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Best Free CRM for Small Business in India (2026)",
+              "snippet": null,
+              "domain": "tracktcrm.com",
+              "url": "https://tracktcrm.com/blog/free-crm-small-business?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "TracktCRM",
+              "publication_date": "2026-11-25 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Explore Kylas",
+              "snippet": null,
+              "domain": "kylas.io",
+              "url": "https://kylas.io/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Explore Kylas](https://kylas.io/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Kylas CRM",
+              "category": "software",
+              "markdown": "Kylas CRM",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "markdown": "![Odoo CRM and Sales Solution | Midis](https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.midis.eu/en/services/odoo-erp-system/odoo-erp-crm-sales-solution",
+              "alt": "Odoo CRM and Sales Solution | Midis",
+              "image_url": "https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize",
+              "markdown": "![Odoo CRM and Sales Solution | Midis](https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "\n\n**4\\. Odoo CRM**\n\n- Free: unlimited users\n- One app free\n- CRM pipeline and lead management\n- Cloud hosting option\n\nBest for: Startups wanting CRM with the possibility of expanding into business management.\n\n[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)\n\n[Explore Odoo CRM](https://www.odoo.com/app/crm)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Free CRM Software in India: Free Plans and Their Limits",
+              "snippet": null,
+              "domain": "scalesaathi.in",
+              "url": "https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "ScaleSaathi",
+              "publication_date": "2026-10-21 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Explore Odoo CRM",
+              "snippet": null,
+              "domain": "www.odoo.com",
+              "url": "https://www.odoo.com/app/crm",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Explore Odoo CRM](https://www.odoo.com/app/crm)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Odoo CRM",
+              "category": "software",
+              "markdown": "Odoo CRM",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "markdown": "![Best Zoho CRM Alternatives 2025](https://images.openai.com/static-rsc-4/KaZAOqlDxeW1IfFv3yYrZVDWE-Vx7US-0CquBuObpXWTGIpdU-d67_X-TwaA7-5QV2wTw3ktIr1Pj8LM2-lWOnHTKqw9bP96ujfWI7X6A99_Mn9nH9VG3YB3nmSO8G8WAUsD5AgZlYKwIv838_3VLdSOBkeqR5V1v5XrWa73YoN3D4CfH9X5GEyvoXWOJEgz?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.pipedrive.com/en/blog/zoho-alternative",
+              "alt": "Best Zoho CRM Alternatives 2025",
+              "image_url": "https://images.openai.com/static-rsc-4/KaZAOqlDxeW1IfFv3yYrZVDWE-Vx7US-0CquBuObpXWTGIpdU-d67_X-TwaA7-5QV2wTw3ktIr1Pj8LM2-lWOnHTKqw9bP96ujfWI7X6A99_Mn9nH9VG3YB3nmSO8G8WAUsD5AgZlYKwIv838_3VLdSOBkeqR5V1v5XrWa73YoN3D4CfH9X5GEyvoXWOJEgz?purpose=fullsize",
+              "markdown": "![Best Zoho CRM Alternatives 2025](https://images.openai.com/static-rsc-4/KaZAOqlDxeW1IfFv3yYrZVDWE-Vx7US-0CquBuObpXWTGIpdU-d67_X-TwaA7-5QV2wTw3ktIr1Pj8LM2-lWOnHTKqw9bP96ujfWI7X6A99_Mn9nH9VG3YB3nmSO8G8WAUsD5AgZlYKwIv838_3VLdSOBkeqR5V1v5XrWa73YoN3D4CfH9X5GEyvoXWOJEgz?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "markdown": "\n\n**5\\. Bitrix24**\n\n- Free entry-level plan\n- CRM, tasks and team collaboration\n- Chat and calendar\n- Storage and user restrictions\n\nBest for: Teams wanting CRM and internal collaboration together.\n\n[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)\n\n[Explore Bitrix24](https://www.bitrix24.in/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Free CRM Software in India: Free Plans and Their Limits",
+              "snippet": null,
+              "domain": "scalesaathi.in",
+              "url": "https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "ScaleSaathi",
+              "publication_date": "2026-10-21 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Explore Bitrix24",
+              "snippet": null,
+              "domain": "www.bitrix24.in",
+              "url": "https://www.bitrix24.in/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Explore Bitrix24](https://www.bitrix24.in/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Bitrix24",
+              "category": "software",
+              "markdown": "Bitrix24",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 6,
+          "rank_absolute": 12,
+          "markdown": "![Bigin by Zoho CRM Promo Code: 15% CASHBACK - 2026 | NachoNacho](https://images.openai.com/static-rsc-4/Rn8-3SDkzYQ-yyWdgVbzJvM4wSmYtoqxgCJwbVGoZ9xQM16CQfq41krcLlEc5Be4Qeekn0VNIH2fdp2VMh1gi5t9Vls5zPDcEIiFWvdiwTgoEE16IJQc70rJRY3sdA6vFWQO132_t-42u01VB5NG5Fy2QfN2rbZdcL13jP9ZDK8HeQfLdoxgiRv9_gZjwuc4?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://nachonacho.com/product/bigin",
+              "alt": "Bigin by Zoho CRM Promo Code: 15% CASHBACK - 2026 | NachoNacho",
+              "image_url": "https://images.openai.com/static-rsc-4/Rn8-3SDkzYQ-yyWdgVbzJvM4wSmYtoqxgCJwbVGoZ9xQM16CQfq41krcLlEc5Be4Qeekn0VNIH2fdp2VMh1gi5t9Vls5zPDcEIiFWvdiwTgoEE16IJQc70rJRY3sdA6vFWQO132_t-42u01VB5NG5Fy2QfN2rbZdcL13jP9ZDK8HeQfLdoxgiRv9_gZjwuc4?purpose=fullsize",
+              "markdown": "![Bigin by Zoho CRM Promo Code: 15% CASHBACK - 2026 | NachoNacho](https://images.openai.com/static-rsc-4/Rn8-3SDkzYQ-yyWdgVbzJvM4wSmYtoqxgCJwbVGoZ9xQM16CQfq41krcLlEc5Be4Qeekn0VNIH2fdp2VMh1gi5t9Vls5zPDcEIiFWvdiwTgoEE16IJQc70rJRY3sdA6vFWQO132_t-42u01VB5NG5Fy2QfN2rbZdcL13jP9ZDK8HeQfLdoxgiRv9_gZjwuc4?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 7,
+          "rank_absolute": 13,
+          "markdown": "\n\n**6\\. Zoho Bigin**\n\n- Free: 1 user\n- 500 records\n- One pipeline\n- Three automations\n\nBest for: Solo founders and very early-stage startups.\n\n[www.autometa.in](https://www.autometa.in/blog/is-there-a-100-free-crm?utm_source=chatgpt.com)[tracktcrm.com](https://tracktcrm.com/blog/free-crm-small-business?utm_source=chatgpt.com)[www.elitetechcorp.com](https://www.elitetechcorp.com/blog/startup-crm-free-india-top-5/?utm_source=chatgpt.com)\n\n[Explore Bigin](https://www.bigin.com/)\n\n## Quick comparison\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Is There a 100% Free CRM? Best Free Plans Compared (2026)",
+              "snippet": null,
+              "domain": "www.autometa.in",
+              "url": "https://www.autometa.in/blog/is-there-a-100-free-crm?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Autometa",
+              "publication_date": "2026-09-26 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Best Free CRM for Small Business in India (2026)",
+              "snippet": null,
+              "domain": "tracktcrm.com",
+              "url": "https://tracktcrm.com/blog/free-crm-small-business?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "TracktCRM",
+              "publication_date": "2026-11-25 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Free CRM for Startups in India: 5 Options",
+              "snippet": null,
+              "domain": "www.elitetechcorp.com",
+              "url": "https://www.elitetechcorp.com/blog/startup-crm-free-india-top-5/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Elite Tech Corp",
+              "publication_date": "2026-11-23 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Explore Bigin",
+              "snippet": null,
+              "domain": "www.bigin.com",
+              "url": "https://www.bigin.com/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Explore Bigin](https://www.bigin.com/)"
+            }
+          ],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Zoho Bigin",
+              "category": "software",
+              "markdown": "Zoho Bigin",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_table",
+          "rank_group": 1,
+          "rank_absolute": 14,
+          "text": null,
+          "markdown": "| CRM | Free users | Best suited for |\n|--------|--------|--------|\n| Zoho CRM | 3 | Overall startup CRM |\n| HubSpot | 2 | Marketing + sales |\n| Kylas | Unlimited\\* | Growing sales teams |\n| Odoo | Unlimited | Business management |\n| Bitrix24 | Limited | Team collaboration |\n| Bigin | 1 | Solo founders |\n\n",
+          "table": {
+            "table_header": [
+              "CRM",
+              "Free users",
+              "Best suited for"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "3",
+                "Overall startup CRM"
+              ],
+              [
+                "HubSpot",
+                "2",
+                "Marketing + sales"
+              ],
+              [
+                "Kylas",
+                "Unlimited\\*",
+                "Growing sales teams"
+              ],
+              [
+                "Odoo",
+                "Unlimited",
+                "Business management"
+              ],
+              [
+                "Bitrix24",
+                "Limited",
+                "Team collaboration"
+              ],
+              [
+                "Bigin",
+                "1",
+                "Solo founders"
+              ]
+            ]
+          },
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 8,
+          "rank_absolute": 15,
+          "markdown": "\n\\*Kylas limits and other free-plan details should be confirmed on the vendor's current pricing page before signup. Plans can change.\n\n## My final recommendation\n\n- **B2B startup\\:** Zoho CRM.\n- **SaaS startup\\:** HubSpot.\n- **Large sales team\\:** Kylas.\n- **Solo founder\\:** Bigin.\n- **CRM plus business operations\\:** Odoo.\n\n## Let me narrow this down for your startup\n\nI can recommend the best CRM based on your actual business model rather than just a generic list.\n\n**1\\. What type of startup do you run?**\n\n---\n\n**2\\. How many people will use the CRM?**\n\n---\n\n**3\\. Where do your leads come from?**\n\n---\n\n**4\\. What matters most?**\n\n[Find my best CRM]",
+          "sources": null,
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "id": "12041753-3391-0626-0000-4c74a0eb0f06",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1357 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-4c74a0eb0f06"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "dark spots ke liye best serum kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C09|chatgpt|1",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "dark spots ke liye best serum kaunsa hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=dark%20spots%20ke%20liye%20best%20serum%20kaunsa%20hai&hints=search",
+      "datetime": "2026-12-04 17:54:32 +00:00",
+      "markdown": "Dark spots, pigmentation aur acne ke marks ke liye **Azelaic Acid, Kojic Acid aur Niacinamide** wale serums achhe options hain. ❤️\n\nMeri recommendation hai ki serum skin type aur dark spots ke cause ke according choose karo.\n\n## Dark spots ke liye achhe serum options\n\n\n\n**Pilgrim 2% Kojic Acid Serum**\n\n(Pigmentation option)\n\n## ₹470\n\nTira + others · 4.7/5\n\n\\- Dark spots aur uneven skin tone ke liye.\n\n---\n\n\n\n**Minimalist Vitamin C 10% Serum**\n\n## ₹448\n\nAmazon.in + others\n\n\\- Dullness aur sun-related pigmentation ke liye.\n\n---\n\n\n\n**Dot & Key 10% Vitamin C Serum**\n\n## ₹429\n\nNykaa + others · 5/5\n\n\\- Overall brightness aur uneven skin tone ke liye.\n\n## Ek zaroori baat\n\n- Subah SPF 50 sunscreen zaroor lagana.\n- Serum pehle alternate nights use karna.\n- Results ke liye 8–12 weeks lag sakte hain.\n- Irritation ho toh use band kar dena. [www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)[onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11)\n\n## Mujhe bas 3 baatein bata do\\:\n\n**1\\. Tumhari skin type kya hai?**\n\n---\n\n**2\\. Dark spots kis tarah ke hain?**\n\n---\n\n**3\\. Serum ka budget?**\n\n[Submit]\n\nPhir main tumhare liye ek suitable serum choose karungi, jo pigmentation ko target kare aur skin ko unnecessary irritate na kare. 😊",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "How to fade dark spots in darker skin tones",
+          "description": "WHAT TREATMENTS DO DERMATOLOGISTS RECOMMEND FOR HYPERPIGMENTATION?  Effective treatment for dark spots and patches begins with sunscreen.  To get the protection you need to prevent (and help clear) d...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?pp=1&utm_source=chatgpt.com",
+          "domain": "www.aad.org",
+          "title": "How to fade dark spots in darker skin tones",
+          "description": "Skin care product: When a skin or hair care product irritates your skin, the product can cause dark spots on your skin.  If you're seeing dark spots, try using gentler products. They're less likely t...",
+          "breadcrumb": "aad.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://doi.org/10.46889/JDR.2026.7113?utm_source=chatgpt.com",
+          "domain": "doi.org",
+          "title": "Hyperpigmentation Management Perspectives: A Nationwide Survey of Indian Dermatologists - Athenaeum Scientific Publishers",
+          "description": "This survey study aimed to assess the clinical practices, treatment preferences and perceptions of Indian dermatologists in managing hyperpigmentation.  Methods: A pan-India survey was conducted in 20...",
+          "breadcrumb": "doi.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://doi.org/10.1111/ijd.70531?utm_source=chatgpt.com",
+          "domain": "doi.org",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "description": "TABLE 1. Consensus statements and level of agreement.  Sl. no.  | Statement  | Level of evidence  | Finalized in round  | Agreement  | Level of consensus --- | --- | --- | --- | --- | --- General ove...",
+          "breadcrumb": "doi.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13617359/?utm_source=chatgpt.com",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "title": "Hyperpigmentation Disorders Management in India: A Delphi Based Expert Consensus on Epidemiology, Therapeutic Challenges, and the Evolving Role of Dermocosmetics",
+          "description": "Hydroquinone, retinoids, kojic acid, azelaic acid, and niacinamide are front line treatment options for skin depigmentation in current practices, and many of these topical agents function through the...",
+          "breadcrumb": "nih.gov"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jocd.71188?utm_source=chatgpt.com",
+          "domain": "onlinelibrary.wiley.com",
+          "title": "Hyperpigmentation Disorders Management in India: A Delphi Based Expert Consensus on Epidemiology, Therapeutic Challenges, and the Evolving Role of Dermocosmetics",
+          "description": "1.2 CURRENT TREATMENT LANDSCAPE AND LIMITATIONS  A diverse array of treatment practices exists for managing hyperpigmentation, ranging from topical agents to in clinic procedures. Hydroquinone, retino...",
+          "breadcrumb": "wiley.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jocd.71188?utm_source=chatgpt.com",
+          "domain": "onlinelibrary.wiley.com",
+          "title": "Hyperpigmentation Disorders Management in India: A Delphi Based Expert Consensus on Epidemiology, Therapeutic Challenges, and the Evolving Role of Dermocosmetics",
+          "description": "This psychological burden underscores the urgent need for safe, effective, and culturally sensitive therapeutic interventions.  1.2 CURRENT TREATMENT LANDSCAPE AND LIMITATIONS  A diverse array of trea...",
+          "breadcrumb": "wiley.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ijd.70531?utm_source=chatgpt.com",
+          "domain": "onlinelibrary.wiley.com",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "description": "TABLE 1. Consensus statements and level of agreement.  Sl. no.  | Statement  | Level of evidence  | Finalized in round  | Agreement  | Level of consensus --- | --- | --- | --- | --- | --- General ove...",
+          "breadcrumb": "wiley.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.hindustantimes.com/lifestyle/fashion/which-serum-is-best-for-pigmentation-experts-recommend-these-ingredients-to-look-for-in-an-anti-pigmentation-face-serum-101787206863548.html/?utm_source=chatgpt.com",
+          "domain": "www.hindustantimes.com",
+          "title": "Which serum is best for pigmentation? Experts recommend these ingredients to look for in an anti-pigmentation face serum | Fashion Trends",
+          "description": "WHICH SERUM IS BEST FOR PIGMENTATION? EXPERTS RECOMMEND THESE INGREDIENTS TO LOOK FOR IN AN ANTI-PIGMENTATION FACE SERUM  By Shweta Pandey  Published on: Aug 20, 2026 03:00 pm IST  ARE YOU WORRIED AB...",
+          "breadcrumb": "hindustantimes.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.hindustantimes.com/lifestyle/fashion/which-serum-is-best-for-pigmentation-experts-recommend-these-ingredients-to-look-for-in-an-anti-pigmentation-face-serum-101787206863548.html?utm_source=chatgpt.com",
+          "domain": "www.hindustantimes.com",
+          "title": "Which serum is best for pigmentation? Experts recommend these ingredients to look for in an anti-pigmentation face serum | Fashion Trends",
+          "description": "WHICH SERUM IS BEST FOR PIGMENTATION? EXPERTS RECOMMEND THESE INGREDIENTS TO LOOK FOR IN AN ANTI-PIGMENTATION FACE SERUM  ARE YOU WORRIED ABOUT SKIN PIGMENTATION AND ARE LOOKING FOR AN ANTI-PIGMENTAT...",
+          "breadcrumb": "hindustantimes.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.eucerin.in/skin-concerns/hyperpigmentation/best-ingredients?utm_source=chatgpt.com",
+          "domain": "www.eucerin.in",
+          "title": "Dermatologist Recommended Best Ingredients for Hyperpigmentation",
+          "description": "THE BEST INGREDIENTS IN FACE SERUMS TO TREAT HYPERPIGMENTATION  5 min. read  Show more  Hyperpigmentation is a common skin concern that shows up as darkened patches, anywhere on the skin. Targeted to...",
+          "breadcrumb": "eucerin.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.purplle.com/magazine/article/best-dark-spot-reduction-products-in-india-a-pigmentation-focused-buying-guide?utm_source=chatgpt.com",
+          "domain": "www.purplle.com",
+          "title": "Best Dark Spot Reduction Products in India: A Pigmentation-Focused Buying Guide",
+          "description": "BEST DARK SPOT REDUCTION PRODUCTS IN INDIA: A PIGMENTATION-FOCUSED BUYING GUIDE  Written by Ananya Rao, Purplle Beauty Editor (5 years in skincare journalism, 400+ products tested)  Medically reviewe...",
+          "breadcrumb": "purplle.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "How to fade dark spots in darker skin tones",
+          "snippet": null,
+          "domain": "www.aad.org",
+          "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "American Academy of Dermatology",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+          "snippet": null,
+          "domain": "onlinelibrary.wiley.com",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11",
+          "thumbnail": null,
+          "source_name": "Wiley Online Library",
+          "publication_date": "2026-06-11 04:32:28 +00:00",
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "best dermatologist recommended ingredients for hyperpigmentation dark spots topical serum sunscreen India"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Pilgrim 2% Kojic Acid Serum",
+          "category": "product",
+          "markdown": "Pilgrim 2% Kojic Acid Serum",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Minimalist Vitamin C 10% Serum",
+          "category": "product",
+          "markdown": "Minimalist Vitamin C 10% Serum",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Dot & Key 10% Vitamin C Serum",
+          "category": "product",
+          "markdown": "Dot & Key 10% Vitamin C Serum",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images",
+        "chat_gpt_products"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Dark spots, pigmentation aur acne ke marks ke liye **Azelaic Acid, Kojic Acid aur Niacinamide** wale serums achhe options hain. ❤️\n\nMeri recommendation hai ki serum skin type aur dark spots ke cause ke according choose karo.\n\n## Dark spots ke liye achhe serum options\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**Pilgrim 2% Kojic Acid Serum**\n\n(Pigmentation option)\n\n## ₹470\n\nTira + others · 4.7/5\n\n\\- Dark spots aur uneven skin tone ke liye.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Pilgrim 2% Kojic Acid Serum",
+              "category": "product",
+              "markdown": "Pilgrim 2% Kojic Acid Serum",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**Minimalist Vitamin C 10% Serum**\n\n## ₹448\n\nAmazon.in + others\n\n\\- Dullness aur sun-related pigmentation ke liye.\n\n---\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Minimalist Vitamin C 10% Serum",
+              "category": "product",
+              "markdown": "Minimalist Vitamin C 10% Serum",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "markdown": null,
+          "items": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**Dot & Key 10% Vitamin C Serum**\n\n## ₹429\n\nNykaa + others · 5/5\n\n\\- Overall brightness aur uneven skin tone ke liye.\n\n",
+          "sources": null,
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Dot & Key 10% Vitamin C Serum",
+              "category": "product",
+              "markdown": "Dot & Key 10% Vitamin C Serum",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_products",
+          "rank_group": 1,
+          "rank_absolute": 8,
+          "items": [
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "3360551127307684520",
+              "merchants": "Tira + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:iPwn8WoLm0F_c44RGTysUDZKK5EQnCN3Xc7j0FlJ4TzWYu5onN2iut2IblMOzL7KXXFUOkX5MPNCT2bPhPy-iQwYZf773R7HqwFR58rDBeegCjMCGiLwDmiQAsnZ6CDnfLw1I4dQ0FbwCcFgxwZR-TtYpyR--L28bO0kZClCIgaEsivIRHkdveiyY7IhiDEI2ZII0lEQE4ulDmLSshgQTMlHMuGiqbUcibGilhAZ6GjEnjYGI7h-P-8QOHjooUsMF2wIaFVbn5uZ0gQTsf3q3qs-8kmwSZ8kiQCPMzK6tfn7Aff8ubcd4nT9kw4HNjQsRbrd2Uzr2HrZY8cdKOuN5I1lpRqaD8yTQE1q1j1KY6VMAT8a1uqkfIi4EF9PUzsoE97PLZIvv9DT2okdYdUgqhqymzCz7P3beQXdhSZV4h9GfdUku3EYAu6kdjsljn3yNBYZjEOSwtNfmasyYvOFvLF64lnwXZTUXQ-3RF7FR6NPhlTbUHfpxqsamUj__SYiiFFEebDeYT9782pLl6W8XOb9Dp6QtXfsqGhyC7nljpLGrboPLEEgYqLmrs1teBr5YtfCR0wxkOk94T9qEY6MF7Oo0f6AuVuiwuDW7b-0PRmUuvbJtpx0zNf8V2n670HxQMbAL4DtNHtVHsNBmyG5-bRbNhwVC92eso03bII0OqwRAjYEwTOtPPThUCbUWvr4wy48XPHinEmQtjVlC6YOnuupjo3aub1x4rfumQFtvSo2fcR4quPXecye1oNXtD6dUaHvIoUrMV76tcpnNjgrP5n2Smc0-KJp5IdSfzGZ-fFxGqXdh-LGXOk__EBNMsHvtZ25yzPa6ZN8j2Xtv1GjyDTiVH7XmJyhhWjwpYEL3sdc5LgEeaSkSEHE4fXAvOS4UndfM-Cl5s4ZQfVko9BLpwF1giuJwJSG1NHWLeq_QG5vVqHw5l4X6DOiw8DI2UIkCYMlgbN2ESKNi_2HoFbq3zcgRH2zsCPcahzInsHqz1deI1VbURPCPIc_endEC2LNNRKbh3QzdYc_zOygTJ0gNsWZ1GCl_LWFDOt6vA31kqeyBHtTxPG1v2apVb4EnSMELyZKYMbdNtzRmt0ekFTAaHdmQGJIMxIf5Sbyg08Nr77DH8J9lsa03bmtNYuNBZDRydelIWYipJuT89PGpL3jwifxv31XvsbiEC6To4MGPvWTZ8nSUmytkgiT4dFG2MjThg9ye2_hTUOJELolU589F6Bni7fYaB29IRfB9K2eRppbO_xvrDZpYvhCHfuYfCBB0zjUQiOUMuVbntRUVzaR8dwAntgr1yngz3QOYdVSu7Lhiisesh-Lm7OLQ18K6TtzwsG6vsyhcEn7quY7VroAdjlQb1yh_T67B4nIXzCCVIl9o83EynwLSRwemvXhYNMnJVeiHfmhz92F0ZZJqrCCrQ1AtEWSyTO2g_bpki1HSrNnCWxhAHy3_dOVKoBScu959ptFjW-Q7PhcIbYIl-t5mWAubBq4Jas93rTGrYUda9l69c41H0Egkc29K14iqk9qS2AeJG88WOnIDY1BcNN1KYHyCfjnADp8QOQIJLbHg6EFlPqSDiEzEuOcnioWRGXV7JLbZ7DDoDgZ4LSAKRBmxn9wE5zRHDOyV35R330RfOS-jUWoEboYEXkGOPjT9vXyk32s3NaFtEv2_-yLW5LgiOYHhdgCgizSrn2ZHQ4Z2YvgTj0ebkS3H5A2UZfqV5lJqF3aRm9VO_sWX09ShlfN5_8UaF3fRxJysFEiGtsYv79Tkt18P04gJ5p_sE8zDV5uhtu8kIrlypRLELO7h_mlWrNeMavmQoIUGbBB2oNf39txVCSNQk98hunXtoBvdxfGfULiOnSBfhx1vyr_5TsYZL3DnqN_xHXQb712Z7uvapRPxCFe5NLV91vAaDUtdEWo8HJeY0gn8UkqtelUDgRCmQ0ZMq0kqIlbGX887qT9xHOrVm3TUT7Q_VNZ2kCf-5i-RIRgANcvN57Oi7uxiFAH1ZDruxVhkkYk7Tag5JYPuAD5VShIbhYbTa0gJbLXHFNI4DuHpR0hm9-RzshManobsTUaVF1z40yaeNa1ynmepTGUYw2quTTfiEX6I8CCmllpT2hLhwHHwGEaQ3Qu0UmLDJMYmUcf-73S2-rukn71-HBFd4G-hUHQKkkSCVohvArNK2gV8DyJ6TIuaJR79Fq2p1f6-_LKG1_-nZTr-5tdWeNr7wUavmYCyGAey2hlKVXBauQW5tjrvmpDGBJB1IAWptqQHthOs66RGIbdpLxAuhbGAtk0XmV8AqqIPtsSJ4LCIfCgzSSWVOB6XnE3UFOx3RroB5dD3UKcneWW1C-jeibJKZsiplO_VcodZ0ZwdbyB6nD5-TbJIGEQzPVxsBxz5E077aV1CVCOxMg0LsOtc7fYqNmwRdHso19o8lEjfS0bL2-t1dseMk3Csy_-bx3Yz8VnapWFXCupndudpqsPSF8p2fjqyO2Dn8jHguutZPrxz4x4qyORd7NHA2gBp-QD1XD62EGnZEMuv5uJ8YXUY55SqgB0e6blbow6PAjEC05JR9rWR_6fiHTPYQ82WReWaPCx3dLqp8HfWSFPDzlQOx-dwzl4yFaiUEHE1V2edQTb0HmDQeTqy6xayjZ_vS3OTw7jHHDh_3bhkkib_YOm3uqPIokcxkkibUuJvLKmPN5tZ4GW_FKOH42AEomz8PmvEgMTeZzOtc_Hki1m5-m9d9fiChGF6BdNhFvCCakTQRnZvKB1WXrk3s6PTQsd5pcGHubwuQle5ViKCQBqojFsplXclGfBT2aOf2xYlvklGyjXiWEMsSOJUhI9QeWsPjqjDzUfJ02dct0MJv8A1q213bW9qqLGvQ",
+              "title": "Pilgrim 2% Kojic Acid Serum",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 277,
+                "rating_max": 5
+              },
+              "price": 470,
+              "currency": "INR",
+              "tag": "Pigmentation option",
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/rv2xeHicDclLDoIwFADAE1X-KiTGiCQIouKHGNyY0lYoChT6IuKpvI630dnO91MACOkoCqtJNwhgFEFWq6NcAgZORqSpFFk0QvA6n7ez_zmLLbV9cnCZmRbCinEoSaLe3q9VRMphr7MOMV2tMNbSHhkYXTzi44hGFtJluQ76CWTTE7uDgRi3Q4-n2L3RzEp8Opwz2PjW7jrmjwNH5jXuu_a4cJ_BciK1JiQPr-5_clg-Fw"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "15509075179968129081",
+              "merchants": "Amazon.in + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:kgVieLEaUZ1hd34GwrIpOQeD8rFibuPtyeeFM-Ygs79T85CajKjH4f-qrvQ1ISRljA1mVHKMUkNOmvlLDdPJ5cbgF6H6xttID2RMMPv2v5D4-UmBfGiGYJB_ga-Hdkpm1Vo_-SGi-vixGzx4OA7yTRnZovL2LEEKZv5d81_D5-mmpkU-T0takLr4UwXXIn4-9U5b0wxi_57EI6OSmW-Hh-OmfkM9JrxSh3VSZBJlyORe9lwsaY13KqIIosslw_rH0qqXIa1amKi4XauiOllXWKbI1xf7VkdkzTcC2DNA2qEul7dmI6yswT8PaV3E4xNcF483pK1lTeRrtWEwujqsQB-ByoigMneBC4Dk3AcpAUe2hOlpF2XlL_qj7gZkKu5VANdQXG-am3fHjcBTWAxoA1PSnzUUx2fCgcpOOF7ug71pOG7K2HUBBx07z3SLymqoD8Jcn8aDkbatsWozQC1tRLbmVTodfO_5t88hWB9w4PJ6m9nODvk_-dbybDZRGdB732VjhDhHVBAO_Bw_elaUgLT5_Z78ZaZTenwfk3wqwsnoQyXwqLtRD5RIe-TeS9WE6jv0JHYLL6cS5ct8MyQ02hRpc5diVJPUitd0yEDi76PJgp8SNlj6MBBg81KH6U-xBCridlDVA-6Bq6ZKHKwTxgjdlkSw5QkpX_MoqDg2rB3DhuMD5LOb7-j4FSSBZV8_25x5KEL_zgM7pdCeATKtte1kV-MqDoGQy-spUgftRTT0huTUdjthjs28fjDE5PpWQyDR5alC_5D4R1OCz3wtkrn_Cuo6dWE8EDE6iV6ABzZnPl9uS_0GaNZr4w5Qm1guuwVjSqi_fe8sW6pDUZbiEYSRis1QcTpiiZGRp1RZLz7tcXBBO-Ie2cXUD6w4JrHQcmvqGwPzedFoEIxtbK15YidEmwiCLFOdBtF2LRJTyc_L8O38huRXdsMtefY9LfM5OsMrCtvWVtV4dsX83O-fF-8zrgcetxPYnBNRD54ZV23YlPRteG1sU3sP7-FUrPaO5l-wY76IBvJb5Z-zuucUhuJn3DIA1O97nDJP2HZJa2VLd24QbYAX79Xg7BRKN-nYQZCBGP_bZazUz3NS9LTdNQCp8N2OMrwRljoWe7PsUz0fOz7aWE2c26cPSoNTXvrMM1IsO6UcEpXhGM4ZSE7z0V37aZiEZ6LM3WVpmcGwXmk1BON_4hBwZDKE5szPRwkQIMTuMs1usCzOSa-dKwggKQl7zwbfkf_Nxk23PD6wfPVwt1nWajMYiiXm0ALS6TkNtr3CdvLg_xWyzM4GkHHTPxkExK29L5namCH7pNBBpEtB3uS6oFqlVMD8YQ0jrnsnznnAs7ZzlCMueEvRFf_USe4cvlIW86y-dGt_taiCVfi3XWrTU79IHRW--mZxr1WeuajBDs_fHQO0iHfm8if8gT55ncz0mc4i5hIDTdzV6rwTpZvVBR5DgvdD4yLrQn4FUDgDmB7vrwXBLXyD35dJIWLVzW-Fic8S5prTkkIVYXY7800aSBq5Kw69w7MklpVZiRfeUZm0PLsb7mW6scCqHHqAFyjG7FTQ-g555RfciBZjzXPpF0NdueLrU8oCTO3Q9G6kDciWETTAncy1SoZtiZcQ0IYFJKB5_whN7wQIdpBx3SDuBLFJLznpN-_MTtLw-AlmcckCJU93EY0ubkMZpGgkoMlon77RRjO5Nw4KOh-xKJkduQyFZSKJuTLaQ8ZxUkgL7OS6J4FcXGNaSFAf3LzesP7l5fFwY3l33wMzJbVudmJXLdz8PnJPPpBd4lbcTBCZ_KNrByDA_cweskl5267sKbUmL2XZh-d1lFq7DAIc2GxJuRoN4VJgClcjMLMDEmmSpJiVpzFTump_ZqjdDqh5TtEvaSUeCvX1xg1cwVu_sh17-yBIaJXa3P3yukfOKyUNVaUm2mXKmdd9qEHEsQS2tXG1lPfBgmKXZr8vvf43mIwpgkiltcH86-Lr8B0R5KWkzw7_LuFj0vodCwkfebYfCNWMj_lSRDGlmDAWKC4F0DAAzMU8qIyNYsytalajP7EO6b23VLox6qfNe9Q2DVOAn2EzFUs1JqkWYwpwP2HyFidWrnuEuXKmihcJNJsU5lSd8HSFgiJU6msu4tiCNnYLvrbUvJ-mM2mPQoEpyjtpdBeO7HjbxE8f7ev032TmIZBXU1SR4ncXDvSF9cazHrrvN8J5ed9I0pPjilKDvPfZqNA6s9OUdAz-oPEy5CffwGykIsC2xRihGz8hhA8xKbrc6DiXAK--3RzYMsgXD6hL_lfw3LKKdh6h-zWjc14kAvP_5-2Wu1NaafW2vKH4052CVnbA39t-Gs4-yA_75UPNT03N-5xr1XMbhE27CsgkVQS2sohmfy44eXwqvmrSVbV5SfPJ9VZ3RkHw_dcY8uVPTnCYJTWlVC0v4xY16cJ2Q1M1IACCpDoy_5p4pDnop0OVrVh70ljUBbfNQK1ssdJcgTjudQ5_A73Mbj-xM5PsDsesq2PO3oz_XkDbPSPy3lfv1ba4KcemhZSVh6tX9echbY9H7ExJup6mg3EbdaM51eluF6FDfFIKju8kgZf2zR9LvY6QDiO_wvxtai6Z2-zEG0dUYNnU89DbkbJWHnY13SnLMp3am5o5-XvTuCw64F-hMxs0dHQP4rvuhYweb88CnuKI7jMUGKSRc99ifoIqcw",
+              "title": "Minimalist Vitamin C 10% Serum",
+              "rating": null,
+              "price": 448,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/BVON7XicDcnbDoIgAADQL0oza8221lBLmpbOSzbfArxgCaRI-Vf9Tn9T5_V8P42UYtjoeslwPwlZkplEbK7Vg7xJijXMO31ouBCU1bvn9n8bcCaWh5OmyHNg2j61ULn0zQdWU-he2jAyeWUajlegVwwJctHiZOAqUHafpGwftbdjNz260fes_h5dYVSP7nq6ixWh-wSkwSx2q-wNrCyAI-Enew6hQqp622snhu0B_ACFqz42"
+              ],
+              "product_ids": null
+            },
+            {
+              "type": "chat_gpt_products_element",
+              "product_id": "13887700806046623270",
+              "merchants": "Nykaa + others",
+              "id_to_token_map": "oai-shopping-id:v1:detail:OexBHlQozucVXNwm71U-vR99ZkTwbYiO8a8mVqgcIN3rVnv2S06sFFYD50BBICJNE5u8Giv-Kk99K9VYiHgeO7b4aHfywzFm0LHs_PH5vj9zhOhEZsv0KtK7hBYDkUdP0hsI91G-vJz1dZpQHJ25_7ttIzP0297gD1AvUS9XyQL_qMdxDqpV4egRSgbN3siqrfbsZZltuWmIKoO-iRnjmUQo7wF189j04CWXFHug-_Ow877CuBBYeD_0YtZXBJZumCCWY5fLiqhkC__BEXE9eNioQShWPfgJeUbnDOLDaayJbHE_exP5D2ARMOGuN-K9qlUeDbr9bICap2vJoSdxDf4KPOOUJj0Yyg5yNCgo0tATcUIHXCW8HwtZVDZtwqMkacuEh64p9Gm3WqisbW8sslcNAbhA2Z7GfXQ8FJy3oI6lUYl82uiA5K3K2ynj6ngTXY3kJ96Y5dGCRnSU9j8dT_QqVBxHJnPSpbSHREDXgYkeneXbzyMcPRrc-Y-eSq-Fbe3269_FZFaF4PHLBLPxtxZe2X8HuF_0MmLAd6q5FfoZ1m_-4x1afA8-kolU6eAUnBZ3TWyeYmVwLU4laaHYouKJTn8bDUkRoTeLzmBZ92iGU38pfDDeBg8MO9MyN-K7ThY3BjbVGxhkrQ-QyiKmqVY18d9EOMbkTr1FyRREWQRrTC1x7p1vuas_zBvWUkEffUU63LxcQsLFi-eN2LA4T2kTb-JwSSE_pGfUOymJvUpMjPkQC3KaoG_6AWZNB8EVPzo5YWvl2VT5qiBYTGsTHoaimelZFrd84xm5lOwFApKnSqZrvBXw1O3baWi5ITJWZ7x3xo9bqHSXPV4RCUKG7MzaJ_0T-rltyxrWwvCte6F83L8royNTr6EfmQkh4WDl50tRPsVEC7-0-2jd893lxhYkKaGI4fqj1ZtCPLXnI0hyzvWrEPVP3rGPeoPp3tRJ34f3vw_0xaibh88VYvyJ6RnMBLYL7AiGwSAJmZ99n3dNVRRxPaMVBBred4UFWjkLB3yYAcfmshSW3j7DA2B6LQSl-DINnJNiCWAXkAgq9NYE18lWorbTih4XBOH538ernonhR4HV-_KiEkcXOK4c_f4wGmVmo-02v1hOj9GJofx8ZPANQBCfazgnZXO1rG1JWaIkxLCsUSTzhBG1mebuXjRy6vFiMIFZYWjvHqOGKKw15Lxu6kJdh-IQdAs866hGiDIhIyDE701nGPigj9kyyqkYmBtPhi7TQcT2cbaK15zv4n1t0q2exHOil9OQm5-iqNSq9d8TXs6vZs9cV4HTql8JI9NmJ3jKQGKz86osvcMA9bqQF_tCgjQHuEnr_iAjijbtHb1ufNwgOGKybHqFc7nJ3RGQBUSXl-TdUTofqt7iaIoDCbL1ZQ7Suh10lUcpVX3Q69XwL5AhqtOfg1nkMVB6xM_vRxUPgFh4QWTNOh0NiOViOP5H1ZbP7evIV_eVm9969TzKCd0bzEvR60n7Eoch-23-yGqMDlJqAp9GlvlyoMEoUzilmK-bSIpoxcvgK2l0d044WvQO8Xkm4Jyv75Nbg-ldno-1OnLNDFbMf8JLw0GuBCeuJXvowR3ndxLdEQinG8Xu-EfKEwdcHxZxzko_eUDAQANWmUcK2EPAr__fqaz_NhIg0Cn0PVdknyQkDu840AE1oPwP4hZmiBc3j6sxxEE62lA08YEcWEqZDhB0OI4le8MPNk6BjTePEjlcNkiP-E8sv_cPVE4D5u-0Wf_e8LhKwet2Ks8Wxuesoj9dURibXI2DrxrrZP9ShgCju7xBrjbTdL4MJMgj34jEvEZ7-W5yBwrrIT40QYFSfB1LQvutAmVNaWgwyQqhec31nRLK-bd3KaLsiKRAoXVDUhkjbY3uL8G2iDy910a33qzGHti87CZoUY7--E-VCb9qEUwecF-tiFlKxCO-2zh_4e_P1ktYSGWH0nFXgoVLf_q_-iR9Ywj4xbq-5VW5siegXAopknYZTIYnAOi94jhE-cIrylnIxjTFEKfKFKMadMEAnJASqGjHW9wQUIebMCRiIKh3bO4gna-H124N5PIEEz3uOPTwalHqcSt-SGAuT_rpJZScRn1PthbynjiduC6-ix7XglP7wXSIW6laV0pwOiadgUT9inzAsURkGZsxNG129ztRB59CX7vakzW6efuDwBthkebt7wH3-haHnaWC5q_ZH6P8daQf2mdtNs42Uky2PyD4OC1Eaf8hZgHPPz2Cawu_peA_YqRyHysXDxbeQSMBBlrNUNpIWBwxoVi3eu9geiSaf_iUFoxqYcrNdr93_F7GXZaysNZuY0i5y_yypTX8X4I351Q2qBPH0XulvihPxzPeOzJVjaldEeEK9HBhEga3VgsY6fikDhAJY668fmy8Ke7AKPOTkiNjUPuVH5mEraUcARha-_RQSdfszJgD-MPdeG9rf5yC66iBGQJNd3ik49AIFsVM6LyI82M3TSP4MzdDf3apnffNNPvHR2q_cQHQ04Myww0MMRR0ExOR3uSN3wBRGkK9kJrMK19Ru5s27uJhOM516nHLjn7QaP0U1eXuYaVU_JtGwIs5TiPdiAOQ8Opyzjs37ZsbSxtnTir9saboJyDpuFBH1jnTrpLmsafcHRzeWYHFADEvya1tz_ynC3IVFhts8IgSCY86FAHbS-1MESv24QoXiJWcj93kFv-fq7cGW0uuViAH2oDjnKg33xYWsuPTt_f_p0XnGpDWkUPvR2dkmFf7KkHh8eDr716fsbIv5t6HnxYBvGk2uyuZnT4vRFzCBJk7c3UTlVTEG4ITjKLYUJie0LPnnSnLqMcZAcMd1x35Hklu86Na_0iPxoHKji0L2od1GKgcqwAmS5tWoHHjOzFehqB-guo",
+              "title": "Dot & Key 10% Vitamin C Serum",
+              "rating": {
+                "rating_type": "Max5",
+                "value": 5,
+                "votes_count": 1700,
+                "rating_max": 5
+              },
+              "price": 429,
+              "currency": "INR",
+              "tag": null,
+              "url": null,
+              "domain": null,
+              "images": [
+                "https://images.openai.com/thumbnails/url/UlPzrXicDc7bCoIwAADQL1Iho1SI0KkzLUErHb2ETZt3p5t4-ap-p7-p5_Nyvp-cc8o0ScpaPCyUZ6nAX-1GJIwnvMAi7hqJ5R2lRUuO_eFvmu6nKsTBQON269ilD3QQXBTV6-frlglNYhgocmczRUmoDCGV7wC-p_Ex9gGGT7UhVXUrCsTq0YvjGqIBVvZd2YcxyFdXOVuLTtZJdmx0-sdWHxhRmaDR8r3A3M0T-QG39j93"
+              ],
+              "product_ids": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "## Ek zaroori baat\n\n- Subah SPF 50 sunscreen zaroor lagana.\n- Serum pehle alternate nights use karna.\n- Results ke liye 8–12 weeks lag sakte hain.\n- Irritation ho toh use band kar dena. [www.aad.org](https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com)[onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11)\n\n## Mujhe bas 3 baatein bata do\\:\n\n**1\\. Tumhari skin type kya hai?**\n\n---\n\n**2\\. Dark spots kis tarah ke hain?**\n\n---\n\n**3\\. Serum ka budget?**\n\n[Submit]\n\nPhir main tumhare liye ek suitable serum choose karungi, jo pigmentation ko target kare aur skin ko unnecessary irritate na kare. 😊",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "How to fade dark spots in darker skin tones",
+              "snippet": null,
+              "domain": "www.aad.org",
+              "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "American Academy of Dermatology",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Expert Consensus on the Management of Hyperpigmentation Disorders in India: A Modified Delphi Study by the Pigmentary Disorders Society",
+              "snippet": null,
+              "domain": "onlinelibrary.wiley.com",
+              "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijd.70531?utm_source=chatgpt.com#page=11",
+              "thumbnail": null,
+              "source_name": "Wiley Online Library",
+              "publication_date": "2026-06-11 04:32:28 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

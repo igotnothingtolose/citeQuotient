@@ -1,0 +1,19 @@
+# Keeps the image build context small and free of secrets.
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/coverage
+**/*.tsbuildinfo
+**/.env*
+.git
+.github
+.vercel
+fixtures
+docs
+tools/run_test
+phase1-roadmap_1
+packages/db/supabase/.branches
+packages/db/supabase/.temp
+**/*.log
+**/.DS_Store

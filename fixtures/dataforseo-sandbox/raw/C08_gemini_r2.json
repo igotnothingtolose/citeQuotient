@@ -1,0 +1,129 @@
+{
+  "id": "12041746-3391-0626-2000-df9ac7cb4a78",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-df9ac7cb4a78"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-df9ac7cb4a78"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-03 14:16:50 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who fundamentally reshaped modern physics by developing the theory of relativity and making foundational contributions to quantum mechanics.\n\n---\n\n### Major Scientific Contributions\n\n* **Annus Mirabilis (Miracle Year, 1905):** While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers that transformed physics:\n  *   * **Photoelectric Effect:** Proposed that light travels in discrete energy packets (photons), laying a cornerstone for quantum theory.\n  * **Brownian Motion:** Provided empirical evidence proving the existence of atoms and molecules.\n  * **Special Relativity:** Showed that the speed of light is constant and that time and space are relative to the observer's motion.\n  * **Mass–Energy Equivalence ($E = mc^2$):** Demonstrated that mass and energy are interchangeable.\n* **General Relativity (1915):** Expanded special relativity to include gravity, describing it not as a force, but as the curvature of four-dimensional spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse, this theory made him a global celebrity.\n* **Quantum Mechanics Critiques:** Although a pioneer of quantum theory, Einstein famously debated its probabilistic nature with Niels Bohr, arguing against pure randomness in nature (*\"God does not play dice\"*). His work on the EPR paradox later spurred major advances in quantum information science.\n\n---\n\n### Later Life and Legacy\n\n* **Emigration to the United States:** Being Jewish, Einstein renounced his German citizenship in 1933 when Adolf Hitler rose to power, settling at the Institute for Advanced Study in Princeton, New Jersey, where he remained for the rest of his life.\n* **World War II and Pacifism:** Despite lifelong pacifist beliefs, Einstein signed a 1939 letter to President Franklin D. Roosevelt warning that Nazi Germany might develop atomic weapons—a catalyst for the Manhattan Project, though he did not work on the bomb itself and later advocated strongly for nuclear disarmament.\n* **Cultural Impact:** Beyond science, Einstein became an enduring symbol of genius and intellectual curiosity, while his equations remain essential to technologies ranging from GPS satellites and solar panels to nuclear energy and astrophysics.\n\n[Einstein’s Struggle That Changed the Universe Forever | Full Documentary | Biography](https://www.youtube.com/watch?v=co3FrMo4WXc) - Biography (1:30:07)\n\n[Einstein and the Theory of Relativity | HD |](https://www.youtube.com/watch?v=g8ZO5XvHORI) - SpaceRip (49:45)\n\n[Einstein and the Universe](https://www.youtube.com/watch?v=lT2wK4PMqIk) - SyllabuswithRohit  (5:10:40)\n\nBreak down special and general relativity in plain English -> Explain Albert Einstein's theories of special and general relativity in plain English with everyday examples.\n\nExplore the famous Einstein-Bohr quantum debates -> What were the famous debates between Albert Einstein and Niels Bohr about quantum mechanics, and who turned out to be right?\n\nLearn about Einstein's 1905 Miracle Year papers -> Summarize the four papers Albert Einstein published during his 1905 Miracle Year and why each one mattered.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 11,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who fundamentally reshaped modern physics by developing the theory of relativity and making foundational contributions to quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who fundamentally reshaped modern physics by developing the theory of relativity and making foundational contributions to quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Major Scientific Contributions",
+          "original_text": "Major Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Annus Mirabilis (Miracle Year, 1905):** While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers that transformed physics:\n  *   * **Photoelectric Effect:** Proposed that light travels in discrete energy packets (photons), laying a cornerstone for quantum theory.\n  * **Brownian Motion:** Provided empirical evidence proving the existence of atoms and molecules.\n  * **Special Relativity:** Showed that the speed of light is constant and that time and space are relative to the observer's motion.\n  * **Mass–Energy Equivalence ($E = mc^2$):** Demonstrated that mass and energy are interchangeable.\n* **General Relativity (1915):** Expanded special relativity to include gravity, describing it not as a force, but as the curvature of four-dimensional spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse, this theory made him a global celebrity.\n* **Quantum Mechanics Critiques:** Although a pioneer of quantum theory, Einstein famously debated its probabilistic nature with Niels Bohr, arguing against pure randomness in nature (*\"God does not play dice\"*). His work on the EPR paradox later spurred major advances in quantum information science.",
+          "original_text": "Annus Mirabilis (Miracle Year, 1905): While working as a patent clerk in Bern, Switzerland, Einstein published four groundbreaking papers that transformed physics:\nPhotoelectric Effect: Proposed that light travels in discrete energy packets (photons), laying a cornerstone for quantum theory.\nBrownian Motion: Provided empirical evidence proving the existence of atoms and molecules.\nSpecial Relativity: Showed that the speed of light is constant and that time and space are relative to the observer's motion.\nMass–Energy Equivalence (E = mc^2): Demonstrated that mass and energy are interchangeable.\nGeneral Relativity (1915): Expanded special relativity to include gravity, describing it not as a force, but as the curvature of four-dimensional spacetime caused by mass and energy. Confirmed during a 1919 solar eclipse, this theory made him a global celebrity.\nQuantum Mechanics Critiques: Although a pioneer of quantum theory, Einstein famously debated its probabilistic nature with Niels Bohr, arguing against pure randomness in nature (\"God does not play dice\"). His work on the EPR paradox later spurred major advances in quantum information science.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### Later Life and Legacy",
+          "original_text": "Later Life and Legacy",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "* **Emigration to the United States:** Being Jewish, Einstein renounced his German citizenship in 1933 when Adolf Hitler rose to power, settling at the Institute for Advanced Study in Princeton, New Jersey, where he remained for the rest of his life.\n* **World War II and Pacifism:** Despite lifelong pacifist beliefs, Einstein signed a 1939 letter to President Franklin D. Roosevelt warning that Nazi Germany might develop atomic weapons—a catalyst for the Manhattan Project, though he did not work on the bomb itself and later advocated strongly for nuclear disarmament.\n* **Cultural Impact:** Beyond science, Einstein became an enduring symbol of genius and intellectual curiosity, while his equations remain essential to technologies ranging from GPS satellites and solar panels to nuclear energy and astrophysics.",
+          "original_text": "Emigration to the United States: Being Jewish, Einstein renounced his German citizenship in 1933 when Adolf Hitler rose to power, settling at the Institute for Advanced Study in Princeton, New Jersey, where he remained for the rest of his life.\nWorld War II and Pacifism: Despite lifelong pacifist beliefs, Einstein signed a 1939 letter to President Franklin D. Roosevelt warning that Nazi Germany might develop atomic weapons—a catalyst for the Manhattan Project, though he did not work on the bomb itself and later advocated strongly for nuclear disarmament.\nCultural Impact: Beyond science, Einstein became an enduring symbol of genius and intellectual curiosity, while his equations remain essential to technologies ranging from GPS satellites and solar panels to nuclear energy and astrophysics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "[Einstein’s Struggle That Changed the Universe Forever | Full Documentary | Biography](https://www.youtube.com/watch?v=co3FrMo4WXc) - Biography (1:30:07)",
+          "original_text": "Einstein’s Struggle That Changed the Universe Forever | Full Documentary | Biography - Biography (1:30:07)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "[Einstein and the Theory of Relativity | HD |](https://www.youtube.com/watch?v=g8ZO5XvHORI) - SpaceRip (49:45)",
+          "original_text": "Einstein and the Theory of Relativity | HD | - SpaceRip (49:45)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "[Einstein and the Universe](https://www.youtube.com/watch?v=lT2wK4PMqIk) - SyllabuswithRohit  (5:10:40)",
+          "original_text": "Einstein and the Universe - SyllabuswithRohit  (5:10:40)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 9,
+          "markdown": "Break down special and general relativity in plain English -> Explain Albert Einstein's theories of special and general relativity in plain English with everyday examples.",
+          "original_text": "Break down special and general relativity in plain English -> Explain Albert Einstein's theories of special and general relativity in plain English with everyday examples.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 10,
+          "markdown": "Explore the famous Einstein-Bohr quantum debates -> What were the famous debates between Albert Einstein and Niels Bohr about quantum mechanics, and who turned out to be right?",
+          "original_text": "Explore the famous Einstein-Bohr quantum debates -> What were the famous debates between Albert Einstein and Niels Bohr about quantum mechanics, and who turned out to be right?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 11,
+          "rank_absolute": 11,
+          "markdown": "Learn about Einstein's 1905 Miracle Year papers -> Summarize the four papers Albert Einstein published during his 1905 Miracle Year and why each one mattered.",
+          "original_text": "Learn about Einstein's 1905 Miracle Year papers -> Summarize the four papers Albert Einstein published during his 1905 Miracle Year and why each one mattered.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

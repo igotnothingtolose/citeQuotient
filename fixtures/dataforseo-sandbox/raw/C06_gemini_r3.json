@@ -1,0 +1,153 @@
+{
+  "id": "12041746-3391-0626-2000-86c2226f0504",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-86c2226f0504"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-86c2226f0504"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-02 02:17:07 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.\n\n![Albert Einstein on his 72nd birthday (1951)](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2wgDS7ok2izUleu3Lyhyi8W6O6I6oeupn0hm3jMn5q8uJ55ItLxnaBM41&s=10)\n\n---\n\n### Major Contributions to Physics\n\n* **Special Relativity (1905):** Demonstrated that the speed of light in a vacuum is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**), leading to time dilation and length contraction.\n* **Mass–Energy Equivalence ($E = mc^2$):** Established that mass and energy are interchangeable, explaining the immense energy released in nuclear reactions.\n* **Photoelectric Effect (1905):** Proposed that light travels in discrete energy packets (**photons**), proving the particle nature of light and earning him the **1921 Nobel Prize in Physics**.\n* **General Relativity (1915):** Redefined gravity not as an invisible force, but as the curvature of spacetime caused by mass and energy—later confirmed by observations of light bending during solar eclipses and gravitational waves.\n* **Brownian Motion (1905):** Provided mathematical proof for the existence of atoms and molecules by explaining the random movement of particles suspended in a fluid.\n\n### Life Overview\n\n| Period | Key Milestones |\n| :--- | :--- |\n| **1879** | Born in Ulm, Kingdom of Württemberg, German Empire. |\n| **1905** | Published four groundbreaking papers in his *Annus Mirabilis* (\"Miracle Year\") while working as a patent clerk in Bern, Switzerland. |\n| **1914–1932** | Served as a professor and director at the Kaiser Wilhelm Institute in Berlin. |\n| **1933** | Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey. |\n| **1939** | Co-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the Manhattan Project (though Einstein himself did not work on the bomb). |\n| **1955** | Died in Princeton, New Jersey, at age 76 while still working toward a unified field theory. |\n\nBreak down his 1905 Miracle Year papers -> Break down Albert Einstein's four 1905 Miracle Year papers in plain terms and explain why each mattered.\n\nExplain Special vs. General Relativity -> Explain the difference between Einstein's Special Relativity and General Relativity with everyday examples.\n\nExplore his life after moving to the U.S. -> Tell me about Albert Einstein's life, political advocacy, and scientific work after emigrating to Princeton in 1933.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images",
+        "gemini_table"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein on his 72nd birthday (1951)](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2wgDS7ok2izUleu3Lyhyi8W6O6I6oeupn0hm3jMn5q8uJ55ItLxnaBM41&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://en.wikipedia.org/wiki/File:Albert_Einstein_sticks_his_tongue.jpg",
+              "alt": "Albert Einstein on his 72nd birthday (1951)",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2wgDS7ok2izUleu3Lyhyi8W6O6I6oeupn0hm3jMn5q8uJ55ItLxnaBM41&s=10",
+              "markdown": "![Albert Einstein on his 72nd birthday (1951)](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2wgDS7ok2izUleu3Lyhyi8W6O6I6oeupn0hm3jMn5q8uJ55ItLxnaBM41&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Major Contributions to Physics",
+          "original_text": "Major Contributions to Physics",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Special Relativity (1905):** Demonstrated that the speed of light in a vacuum is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**), leading to time dilation and length contraction.\n* **Mass–Energy Equivalence ($E = mc^2$):** Established that mass and energy are interchangeable, explaining the immense energy released in nuclear reactions.\n* **Photoelectric Effect (1905):** Proposed that light travels in discrete energy packets (**photons**), proving the particle nature of light and earning him the **1921 Nobel Prize in Physics**.\n* **General Relativity (1915):** Redefined gravity not as an invisible force, but as the curvature of spacetime caused by mass and energy—later confirmed by observations of light bending during solar eclipses and gravitational waves.\n* **Brownian Motion (1905):** Provided mathematical proof for the existence of atoms and molecules by explaining the random movement of particles suspended in a fluid.",
+          "original_text": "Special Relativity (1905): Demonstrated that the speed of light in a vacuum is constant for all observers and that space and time are interwoven into a single continuum (spacetime), leading to time dilation and length contraction.\nMass–Energy Equivalence (E = mc^2): Established that mass and energy are interchangeable, explaining the immense energy released in nuclear reactions.\nPhotoelectric Effect (1905): Proposed that light travels in discrete energy packets (photons), proving the particle nature of light and earning him the 1921 Nobel Prize in Physics.\nGeneral Relativity (1915): Redefined gravity not as an invisible force, but as the curvature of spacetime caused by mass and energy—later confirmed by observations of light bending during solar eclipses and gravitational waves.\nBrownian Motion (1905): Provided mathematical proof for the existence of atoms and molecules by explaining the random movement of particles suspended in a fluid.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Life Overview",
+          "original_text": "Life Overview",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "markdown": "| Period | Key Milestones |\n| :--- | :--- |\n| **1879** | Born in Ulm, Kingdom of Württemberg, German Empire. |\n| **1905** | Published four groundbreaking papers in his *Annus Mirabilis* (\"Miracle Year\") while working as a patent clerk in Bern, Switzerland. |\n| **1914–1932** | Served as a professor and director at the Kaiser Wilhelm Institute in Berlin. |\n| **1933** | Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey. |\n| **1939** | Co-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the Manhattan Project (though Einstein himself did not work on the bomb). |\n| **1955** | Died in Princeton, New Jersey, at age 76 while still working toward a unified field theory. |",
+          "original_text": "Period\tKey Milestones\n1879\tBorn in Ulm, Kingdom of Württemberg, German Empire.\n1905\tPublished four groundbreaking papers in his Annus Mirabilis (\"Miracle Year\") while working as a patent clerk in Bern, Switzerland.\n1914–1932\tServed as a professor and director at the Kaiser Wilhelm Institute in Berlin.\n1933\tEmigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey.\n1939\tCo-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the Manhattan Project (though Einstein himself did not work on the bomb).\n1955\tDied in Princeton, New Jersey, at age 76 while still working toward a unified field theory.",
+          "table": {
+            "table_header": [
+              "Period",
+              "Key Milestones"
+            ],
+            "table_content": [
+              [
+                "1879",
+                "Born in Ulm, Kingdom of Württemberg, German Empire."
+              ],
+              [
+                "1905",
+                "Published four groundbreaking papers in his Annus Mirabilis (\"Miracle Year\") while working as a patent clerk in Bern, Switzerland."
+              ],
+              [
+                "1914–1932",
+                "Served as a professor and director at the Kaiser Wilhelm Institute in Berlin."
+              ],
+              [
+                "1933",
+                "Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey."
+              ],
+              [
+                "1939",
+                "Co-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the Manhattan Project (though Einstein himself did not work on the bomb)."
+              ],
+              [
+                "1955",
+                "Died in Princeton, New Jersey, at age 76 while still working toward a unified field theory."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "markdown": "Break down his 1905 Miracle Year papers -> Break down Albert Einstein's four 1905 Miracle Year papers in plain terms and explain why each mattered.",
+          "original_text": "Break down his 1905 Miracle Year papers -> Break down Albert Einstein's four 1905 Miracle Year papers in plain terms and explain why each mattered.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "markdown": "Explain Special vs. General Relativity -> Explain the difference between Einstein's Special Relativity and General Relativity with everyday examples.",
+          "original_text": "Explain Special vs. General Relativity -> Explain the difference between Einstein's Special Relativity and General Relativity with everyday examples.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "markdown": "Explore his life after moving to the U.S. -> Tell me about Albert Einstein's life, political advocacy, and scientific work after emigrating to Princeton in 1933.",
+          "original_text": "Explore his life after moving to the U.S. -> Tell me about Albert Einstein's life, political advocacy, and scientific work after emigrating to Princeton in 1933.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

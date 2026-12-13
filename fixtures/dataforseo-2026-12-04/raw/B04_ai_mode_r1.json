@@ -1,0 +1,230 @@
+{
+  "id": "12041753-3391-0066-0000-62d3a9133534",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0385 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-62d3a9133534"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "affordable crm with whatsapp integration india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B04|ai_mode|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable crm with whatsapp integration india",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=affordable%20crm%20with%20whatsapp%20integration%20india&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:08 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Finding an affordable CRM with native or official WhatsApp Business API integration in India  [Highlight start] depends on whether you need **broadcast/e-commerce tools** or **traditional sales pipeline tracking** [Highlight end].[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n\n### Top Affordable Options in India\n\n| Platform | Best For | Starting Price (Approx.) | Key WhatsApp Feature |\n|---|---|---|---|\n| **AiSensy** | D2C broadcasts, very small teams | ₹999 / month | Broadcast-led campaigns & manual follow-ups |\n| **Gallabox** | Retail & clean team chat UX | ₹2,099 / month | Drip sequences & shared team inbox |\n| **Interakt** | E-commerce (Shopify / WooCommerce) | ₹2,499 / month | Automated order notifications & drip flows |\n| **Wati** | Growing support & sales teams (50+) | ₹2,499 / month | Role-based access, rule-based bots |\n| **Kraya** | Service businesses & lead-heavy SMBs | ₹2,999 / month | Conversation locks & AI suggestions |\n| **Zoho CRM + TeamInbox** | End-to-end sales pipelines | Free tier + IM credits | Built-in 24-hr service window tracking |\n\n### Key Things to Know Before Choosing\n\n1. **Beware of Unofficial Tools:** Avoid cheap or free Chrome extensions that \"scratch-scrape\" or mirror WhatsApp via QR code scanning. Meta bans these accounts regularly, which will break your business communication. Look strictly for **WhatsApp Business API (WABA)** approved providers.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)[[2]](https://blog.kraya-ai.com/whatsapp-crm)\n2. **Two Costs to Budget For:** \n\t- **Software/CRM Subscription:** Paid monthly or yearly to platforms like *Wati, Interakt,* or *Zoho*.\n\t- **Meta Conversation Charges:** Meta charges per 24-hour conversation window (though you typically get 1,000 free service chats/month depending on your setup).[[1]](https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html)[[2]](https://blog.kraya-ai.com/whatsapp-crm)\n3. **App vs. API:** The standard free *WhatsApp Business App* cannot handle multiple agents or true CRM logging. You need a shared team inbox connected via the official API.[[1]](https://blog.kraya-ai.com/whatsapp-crm)[[2]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)\n\nTo help narrow this down, tell me:\n\n- What is your **monthly lead volume**?\n- Do you sell **physical e-commerce products** or **services/real estate/B2B**?\n- How many **team members** need access to WhatsApp at the same time?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Finding an affordable CRM with native or official WhatsApp Business API integration in India  [Highlight start] depends on whether you need broadcast/e-commerce tools or traditional sales pipeline tracking [Highlight end] .",
+              "markdown": "Finding an affordable CRM with native or official WhatsApp Business API integration in India  [Highlight start] depends on whether you need **broadcast/e-commerce tools** or **traditional sales pipeline tracking** [Highlight end].[[1]](https://blog.kraya-ai.com/whatsapp-crm)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Kraya AI",
+                  "domain": "blog.kraya-ai.com",
+                  "url": "https://blog.kraya-ai.com/whatsapp-crm",
+                  "title": "Best WhatsApp CRM for Indian Businesses 2026 | Guide | Kraya",
+                  "text": "The right WhatsApp CRM for your business depends on team size, integration needs, need AI-led follow-ups, e-commerce integrations,"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Affordable Options in India",
+              "text": null,
+              "markdown": "### Top Affordable Options in India",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| Platform | Best For | Starting Price (Approx.) | Key WhatsApp Feature |\n|---|---|---|---|\n| **AiSensy** | D2C broadcasts, very small teams | ₹999 / month | Broadcast-led campaigns & manual follow-ups |\n| **Gallabox** | Retail & clean team chat UX | ₹2,099 / month | Drip sequences & shared team inbox |\n| **Interakt** | E-commerce (Shopify / WooCommerce) | ₹2,499 / month | Automated order notifications & drip flows |\n| **Wati** | Growing support & sales teams (50+) | ₹2,499 / month | Role-based access, rule-based bots |\n| **Kraya** | Service businesses & lead-heavy SMBs | ₹2,999 / month | Conversation locks & AI suggestions |\n| **Zoho CRM + TeamInbox** | End-to-end sales pipelines | Free tier + IM credits | Built-in 24-hr service window tracking |",
+              "table": {
+                "table_header": [
+                  "Platform",
+                  "Best For",
+                  "Starting Price (Approx.)",
+                  "Key WhatsApp Feature"
+                ],
+                "table_content": [
+                  [
+                    "AiSensy",
+                    "D2C broadcasts, very small teams",
+                    "₹999 / month",
+                    "Broadcast-led campaigns & manual follow-ups"
+                  ],
+                  [
+                    "Gallabox",
+                    "Retail & clean team chat UX",
+                    "₹2,099 / month",
+                    "Drip sequences & shared team inbox"
+                  ],
+                  [
+                    "Interakt",
+                    "E-commerce (Shopify / WooCommerce)",
+                    "₹2,499 / month",
+                    "Automated order notifications & drip flows"
+                  ],
+                  [
+                    "Wati",
+                    "Growing support & sales teams (50+)",
+                    "₹2,499 / month",
+                    "Role-based access, rule-based bots"
+                  ],
+                  [
+                    "Kraya",
+                    "Service businesses & lead-heavy SMBs",
+                    "₹2,999 / month",
+                    "Conversation locks & AI suggestions"
+                  ],
+                  [
+                    "Zoho CRM + TeamInbox",
+                    "End-to-end sales pipelines",
+                    "Free tier + IM credits",
+                    "Built-in 24-hr service window tracking"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Key Things to Know Before Choosing",
+              "text": "Beware of Unofficial Tools: Avoid cheap or free Chrome extensions that \"scratch-scrape\" or mirror WhatsApp via QR code scanning. Meta bans these accounts regularly, which will break your business communication. Look strictly for WhatsApp Business API (WABA) approved providers. Two Costs to Budget For: Software/CRM Subscription: Paid monthly or yearly to platforms like Wati, Interakt, or Zoho. Meta Conversation Charges: Meta charges per 24-hour conversation window (though you typically get 1,000 free service chats/month depending on your setup). App vs. API: The standard free WhatsApp Business App cannot handle multiple agents or true CRM logging. You need a shared team inbox connected via the official API.",
+              "markdown": "1. **Beware of Unofficial Tools:** Avoid cheap or free Chrome extensions that \"scratch-scrape\" or mirror WhatsApp via QR code scanning. Meta bans these accounts regularly, which will break your business communication. Look strictly for **WhatsApp Business API (WABA)** approved providers.[[1]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)[[2]](https://blog.kraya-ai.com/whatsapp-crm)\n2. **Two Costs to Budget For:** \n\t- **Software/CRM Subscription:** Paid monthly or yearly to platforms like *Wati, Interakt,* or *Zoho*.\n\t- **Meta Conversation Charges:** Meta charges per 24-hour conversation window (though you typically get 1,000 free service chats/month depending on your setup).[[1]](https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html)[[2]](https://blog.kraya-ai.com/whatsapp-crm)\n3. **App vs. API:** The standard free *WhatsApp Business App* cannot handle multiple agents or true CRM logging. You need a shared team inbox connected via the official API.[[1]](https://blog.kraya-ai.com/whatsapp-crm)[[2]](https://erino.io/blog/best-crm-with-whatsapp-integration-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+                  "title": "Best CRM With WhatsApp Integration in India (2026 Guide)",
+                  "text": "These tools mirror a personal or business account without using the official API, which can lead to restrictions or bans, and they..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Kraya AI",
+                  "domain": "blog.kraya-ai.com",
+                  "url": "https://blog.kraya-ai.com/whatsapp-crm",
+                  "title": "Best WhatsApp CRM for Indian Businesses 2026 | Guide | Kraya",
+                  "text": "A legitimate WhatsApp CRM with shared inbox, multi-rep support, and bulk automation runs on the WhatsApp Business API (WABA) — not the free"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html",
+                  "title": "WhatsApp pricing & credits",
+                  "text": "IM Credits (wallet) option to address messaging charges on platforms like WhatsApp. Users can check their available balance and pu..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow this down, tell me:",
+              "markdown": "To help narrow this down, tell me:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "What is your monthly lead volume ? Do you sell physical e-commerce products or services/real estate/B2B ? How many team members need access to WhatsApp at the same time?",
+              "markdown": "- What is your **monthly lead volume**?\n- Do you sell **physical e-commerce products** or **services/real estate/B2B**?\n- How many **team members** need access to WhatsApp at the same time?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/teaminbox/help/whatsapp-pricing-credits.html",
+              "title": "WhatsApp pricing & credits",
+              "text": "IM Credits (wallet) option to address messaging charges on platforms like WhatsApp. Users can check their available balance and purchase credits. service fee of 3%"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Kraya AI",
+              "domain": "blog.kraya-ai.com",
+              "url": "https://blog.kraya-ai.com/whatsapp-crm",
+              "title": "Best WhatsApp CRM for Indian Businesses 2026 | Guide | Kraya",
+              "text": "A legitimate WhatsApp CRM with shared inbox, multi-rep support, and bulk automation runs on the WhatsApp Business API (WABA) — not the free"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Erino",
+              "domain": "erino.io",
+              "url": "https://erino.io/blog/best-crm-with-whatsapp-integration-india",
+              "title": "Best CRM With WhatsApp Integration in India (2026 Guide)",
+              "text": "Several agents can work from one business number, every message is logged on the. Not in a proper, supported way. The Business app is meant for very small operatio..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

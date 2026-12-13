@@ -1,0 +1,178 @@
+{
+  "id": "12041753-3391-0066-0000-c7d7240df55f",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0530 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-c7d7240df55f"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "नोएडा में सबसे अच्छी डिजिटल मार्केटिंग एजेंसी कौन सी है",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A10|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "नोएडा में सबसे अच्छी डिजिटल मार्केटिंग एजेंसी कौन सी है",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=%E0%A4%A8%E0%A5%8B%E0%A4%8F%E0%A4%A1%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87%20%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A5%80%20%E0%A4%A1%E0%A4%BF%E0%A4%9C%E0%A4%BF%E0%A4%9F%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%95%E0%A5%87%E0%A4%9F%E0%A4%BF%E0%A4%82%E0%A4%97%20%E0%A4%8F%E0%A4%9C%E0%A5%87%E0%A4%82%E0%A4%B8%E0%A5%80%20%E0%A4%95%E0%A5%8C%E0%A4%A8%20%E0%A4%B8%E0%A5%80%20%E0%A4%B9%E0%A5%88&hl=en&gl=IN&udm=50&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:54:03 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "नोएडा में कई शीर्ष डिजिटल मार्केटिंग एजेंसियां हैं, जो ` [Highlight start] एसईओ (SEO), पीपीसी (PPC), सोशल मीडिया मार्केटिंग और लीड जनरेशन [Highlight end] ` जैसी सेवाएं देती हैं। उनकी रेटिंग और सेवाओं के आधार पर कुछ प्रमुख एजेंसियां नीचे दी गई हैं:[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWY2MzdsYnM1GAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW5iNzE0ejI2GAo)\n\n| एजेंसी का नाम | स्थान (नोएडा) | मुख्य सेवाएं | रेटिंग / विशेषता |\n|---|---|---|---|\n| **DigiDir Digital Marketing Agency** | सेक्टर 63, नोएडा | एसईओ, परफॉरमेंस मार्केटिंग, वेबसाइट डेवलपमेंट | **4.7/5** रेटिंग (144+ समीक्षाएं) |\n| **Growstrom** | ब्लॉक-ए, नोएडा | लोकल एसईओ, गूगल एड्स, मेटा एड्स, सोशल मीडिया | **5.0/5** रेटिंग (लोकल एसईओ और लीड्स के लिए लोकप्रिय) |\n| **BrainGuru Technologies** | सेक्टर 90 (भूटानी अल्फाथम) | एसईओ, पीपीसी, डिजिटल मार्केटिंग कंसल्टेंसी | नोएडा-एनसीआर में जानी-मानी डिजिटल एजेंसी |\n| **Growth Wonders** | सेक्टर 63, नोएडा | फुल-स्टैक डिजिटल मार्केटिंग, वेब/ऐप डेवलपमेंट | स्टार्टअप और बिजनेस ग्रोथ के लिए |\n\nक्या आप अपने व्यवसाय के लिए **लोकल एसईओ (Local SEO)**, **वेबसाइट प्रमोशन** , या **विज्ञापन (Google/Meta Ads)** जैसी किसी खास सेवा की तलाश कर रहे हैं?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "नोएडा में कई शीर्ष डिजिटल मार्केटिंग एजेंसियां हैं, जो  [Highlight start] एसईओ (SEO), पीपीसी (PPC), सोशल मीडिया मार्केटिंग और लीड जनरेशन [Highlight end]  जैसी सेवाएं देती हैं। उनकी रेटिंग और सेवाओं के आधार पर कुछ प्रमुख एजेंसियां नीचे दी गई हैं:",
+              "markdown": "नोएडा में कई शीर्ष डिजिटल मार्केटिंग एजेंसियां हैं, जो ` [Highlight start] एसईओ (SEO), पीपीसी (PPC), सोशल मीडिया मार्केटिंग और लीड जनरेशन [Highlight end] ` जैसी सेवाएं देती हैं। उनकी रेटिंग और सेवाओं के आधार पर कुछ प्रमुख एजेंसियां नीचे दी गई हैं:[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWY2MzdsYnM1GAo)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW5iNzE0ejI2GAo)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWY2MzdsYnM1GAo",
+                  "title": "DigiDir Digital Marketing Agency in Noida, Delhi NCR",
+                  "text": "Second Floor, 201, D- 247/4A, D Block, Sector 63, Noida, Uttar Pradesh 201309 · Results-driven marketing agency providing SEO, per..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW5iNzE0ejI2GAo",
+                  "title": "Growstrom | Digital Marketing Agency In Noida",
+                  "text": "Block - A, 03, Noida, Uttar Pradesh 201304 · Growstrom is a digital marketing agency in Noida helping businesses grow their online..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_table_element",
+              "position": "left",
+              "markdown": "| एजेंसी का नाम | स्थान (नोएडा) | मुख्य सेवाएं | रेटिंग / विशेषता |\n|---|---|---|---|\n| **DigiDir Digital Marketing Agency** | सेक्टर 63, नोएडा | एसईओ, परफॉरमेंस मार्केटिंग, वेबसाइट डेवलपमेंट | **4.7/5** रेटिंग (144+ समीक्षाएं) |\n| **Growstrom** | ब्लॉक-ए, नोएडा | लोकल एसईओ, गूगल एड्स, मेटा एड्स, सोशल मीडिया | **5.0/5** रेटिंग (लोकल एसईओ और लीड्स के लिए लोकप्रिय) |\n| **BrainGuru Technologies** | सेक्टर 90 (भूटानी अल्फाथम) | एसईओ, पीपीसी, डिजिटल मार्केटिंग कंसल्टेंसी | नोएडा-एनसीआर में जानी-मानी डिजिटल एजेंसी |\n| **Growth Wonders** | सेक्टर 63, नोएडा | फुल-स्टैक डिजिटल मार्केटिंग, वेब/ऐप डेवलपमेंट | स्टार्टअप और बिजनेस ग्रोथ के लिए |",
+              "table": {
+                "table_header": [
+                  "एजेंसी का नाम",
+                  "स्थान (नोएडा)",
+                  "मुख्य सेवाएं",
+                  "रेटिंग / विशेषता"
+                ],
+                "table_content": [
+                  [
+                    "DigiDir Digital Marketing Agency",
+                    "सेक्टर 63, नोएडा",
+                    "एसईओ, परफॉरमेंस मार्केटिंग, वेबसाइट डेवलपमेंट",
+                    "4.7/5 रेटिंग (144+ समीक्षाएं)"
+                  ],
+                  [
+                    "Growstrom",
+                    "ब्लॉक-ए, नोएडा",
+                    "लोकल एसईओ, गूगल एड्स, मेटा एड्स, सोशल मीडिया",
+                    "5.0/5 रेटिंग (लोकल एसईओ और लीड्स के लिए लोकप्रिय)"
+                  ],
+                  [
+                    "BrainGuru Technologies",
+                    "सेक्टर 90 (भूटानी अल्फाथम)",
+                    "एसईओ, पीपीसी, डिजिटल मार्केटिंग कंसल्टेंसी",
+                    "नोएडा-एनसीआर में जानी-मानी डिजिटल एजेंसी"
+                  ],
+                  [
+                    "Growth Wonders",
+                    "सेक्टर 63, नोएडा",
+                    "फुल-स्टैक डिजिटल मार्केटिंग, वेब/ऐप डेवलपमेंट",
+                    "स्टार्टअप और बिजनेस ग्रोथ के लिए"
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "क्या आप अपने व्यवसाय के लिए लोकल एसईओ (Local SEO), वेबसाइट प्रमोशन, या विज्ञापन (Google/Meta Ads) जैसी किसी खास सेवा की तलाश कर रहे हैं?",
+              "markdown": "क्या आप अपने व्यवसाय के लिए **लोकल एसईओ (Local SEO)**, **वेबसाइट प्रमोशन** , या **विज्ञापन (Google/Meta Ads)** जैसी किसी खास सेवा की तलाश कर रहे हैं?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "LinkedIn",
+              "domain": "translate.google.com",
+              "url": "https://translate.google.com/translate?u=https://www.linkedin.com/pulse/top-10-digital-marketing-agencies-noida-business-growth-chaudhary-vgh4c&hl=hi&sl=en&tl=hi&client=sge",
+              "title": "2026 में व्यावसायिक विकास के लिए नोएडा की शीर्ष 10 डिजिटल ...",
+              "text": "ग्रोथ वंडर्स एक फुल-स्टैक डिजिटल मार्केटिंग एजेंसी है जो सेक्टर 63, नोएडा से संचालित होती है । इसकी प्रकाशित सेवाओं में एसईओ, पीपीसी, सोशल मीडिया, कंटेंट मार्केटिं..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Brainguru Technologies",
+              "domain": "translate.google.com",
+              "url": "https://translate.google.com/translate?u=https://www.brainguru.in/digital-marketing-agency-in-noida/&hl=hi&sl=en&tl=hi&client=sge",
+              "title": "नोएडा स्थित डिजिटल मार्केटिंग एजेंसी: एसईओ और पीपीसी | ब्रेनगुरु",
+              "text": "हमारी डिजिटल मार्केटिंग सेवाएं; नोएडा के ग्राहकों के लिए स्थानीय खोज; हम कैसे काम करते हैं; क्या मापना है; एकीकृत विपणन क्या कर सकता है, इसके उदाहरण; डिजिटल मार्के..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWY2MzdsYnM1GAo",
+              "title": "DigiDir Digital Marketing Agency in Noida, Delhi NCR",
+              "text": "Second Floor, 201, D- 247/4A, D Block, Sector 63, Noida, Uttar Pradesh 201309 · Results-driven marketing agency providing SEO, performance marketing, and website development services."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW5iNzE0ejI2GAo",
+              "title": "Growstrom | Digital Marketing Agency In Noida",
+              "text": "Block - A, 03, Noida, Uttar Pradesh 201304 · Growstrom is a digital marketing agency in Noida helping businesses grow their online..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

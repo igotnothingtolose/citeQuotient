@@ -1,0 +1,733 @@
+{
+  "id": "12041753-3391-0626-0000-9bae2aac08f4",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.5189 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-9bae2aac08f4"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "best free crm for startups in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B06|chatgpt|3",
+    "force_web_search": true,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best free crm for startups in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=best%20free%20crm%20for%20startups%20in%20india&hints=search",
+      "datetime": "2026-12-04 17:54:23 +00:00",
+      "markdown": "# Best free CRM software for startups in India (2026)\n\nIf you're running an early-stage startup in India, I'd shortlist **Zoho CRM, HubSpot, Kylas, Odoo and Vtiger**\\.\n\nMy recommendation: Start with Zoho CRM if you need a proper sales pipeline, or HubSpot if you prioritise ease of use and a polished interface.\n\n## 1\\. Best free CRM options compared\n\n| CRM | Free plan | Best for |\n|--------|--------|--------|\n| Zoho CRM | 3 users | Indian startups, B2B sales |\n| HubSpot CRM | 2 users | SaaS startups, inbound sales |\n| Kylas CRM | Unlimited users, 10,000 records | Growing sales teams |\n| Vtiger CRM | Up to 10 users | Sales and customer management |\n| Odoo CRM | Unlimited users, one app | Startups wanting an integrated business platform |\n| Bitrix24 | Free tier with restrictions | Sales and team collaboration |\n\n\nFree-plan details are based on available pricing information; verify current eligibility and limits before signing up. [www.zoho.com](https://www.zoho.com/crm/zohocrm-pricing.html?source_from=small-businesses&utm_source=chatgpt.com)[www.hubspot.com](https://www.hubspot.com/pricing/crm?currencyCode=INR&utm_source=chatgpt.com)[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)[appadvisor.in](https://appadvisor.in/india/free-crm-software-india?utm_source=chatgpt.com)\n\n## 2\\. My top 5 recommendations\n\n![Create a Homepage using Home View in Canvas](https://images.openai.com/static-rsc-4/9qL79K9NuovnXj7c6htpqlmRuKTLjuMn7UKHSvmFcenybR6ACRZ8rGwx4C8OqD83cMJ1Bm4j_pATuHEtur6nuQwgbh_rIZVekaMxWOy4yB0d1J3_MQnX8rPFtIWxFrF70cBm8aa1ca5cAkcH6BjUC2wtsRqpq5MQGx0-eZ9F2M8gqG9EuTSU9IcM2kxGyyS1?purpose=fullsize)\n\n**1\\. Zoho CRM** (Best overall for India)\n\n- Free for 3 users.\n- Leads, contacts and deal management.\n- Workflow automation and reports.\n- Mobile application.\n\nBest for B2B startups and small sales teams.\n\n[Official website](https://www.zoho.com/crm/) · [Pricing](https://www.zoho.com/crm/zohocrm-pricing.html)\n\n---\n\n![HubSpot CRM Suite Review and Pricing Plans in 2026](https://images.openai.com/static-rsc-4/kb9anDwi5teGBfuGeFAWq1zYdaeKWBN2ZLb3pRsgHlrLe4s5cXcI7vwXPiro1MocjK2a41VQ7dNn5Ab1u7EXesTDgeGPH_hF1C875JNmmf7P1FK5d4VqD7-UfghMSBStf7_VAu_o4UqXlclL0MOCuDp2QbD7Nc6pGqZDIcRPm3WrDZ2VOm_C7Y-PvrQCMBZe?purpose=fullsize)\n\n**2\\. HubSpot CRM** (Best user experience)\n\n- Free for up to 2 users.\n- Up to 1,000 contacts.\n- Contact and deal management.\n- Email integration and reporting.\n\nBest for SaaS startups and inbound marketing.\n\n[Official website](https://www.hubspot.com/products/crm) · [Pricing](https://www.hubspot.com/pricing/crm)\n\n---\n\n![Kylas Sales CRM Reviews 2026: Details, Pricing, & Features | G2](https://images.openai.com/static-rsc-4/W95KD6yrI5StLH857P3o3rDtvBIwOGUGs6a7MLoiclPmBHftEYaRnSsEOgTRy2vEilDik2ITBhBNZxcaiX2XxkoZyGk_muBujHAlPS7VMjX5Z67j6DAqjhaKTiKwS5v1KnMRjkbg_4HlLs7tSjRYGKmB5ke6DIEF432fHsxI4GRVoBAVsMUwmTUz_C-zNG4K?purpose=fullsize)\n\n**3\\. Kylas CRM** (Best for larger teams)\n\n- Advertised free edition.\n- Unlimited users.\n- 10,000-record limit.\n- Sales pipeline and lead management.\n\nBest for Indian startups with multiple salespeople.\n\n[Official website](https://www.kylas.io/)\n\n---\n\n![](https://images.openai.com/static-rsc-4/Of1KFblhDpQdMHrZqvbnGLV9SanHR5Zna6-fQhfyct6PWbEGO4D5cOVqZiBrw-bE3cZi1_Db-7wtJT08x3CYK1y8k75bTiea5LlzfRSQlUPtnUQpNB6TZrtd-2UHBUiOwzcVISRmqAISMRsZ2l2OuNuujTvCV0JS6WqL493GPje9HzRmW-xcQ-tmVrt85b3a?purpose=fullsize)\n\n**4\\. Vtiger CRM**\n\n- Advertised forever-free plan for up to 10 users.\n- Contact and lead management.\n- Sales and customer management.\n\nBest for startups wanting sales and customer support capabilities.\n\n[Official website](https://www.vtiger.com/)\n\n---\n\n![Odoo CRM and Sales Solution | Midis](https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize)\n\n**5\\. Odoo CRM**\n\n- One app free.\n- Unlimited users.\n- Sales pipeline and opportunity tracking.\n- Can expand into ERP, accounting and inventory with paid plans.\n\nBest for startups planning to build an integrated business system.\n\n[Official website](https://www.odoo.com/) · [Pricing](https://www.odoo.com/pricing)\n\n[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)[appadvisor.in](https://appadvisor.in/india/free-crm-software-india?utm_source=chatgpt.com)[launchbase.in](https://launchbase.in/articles/how-to-choose-a-crm-as-an-indian-startup?utm_source=chatgpt.com)\n\n## 3\\. Which one should you choose?\n\n| Your startup requirement | My pick |\n|--------|--------|\n| B2B lead generation | Zoho |\n| SaaS startup | HubSpot |\n| 5–20 salespeople | Kylas |\n| Customer support + sales | Vtiger |\n| CRM + accounting + operations | Odoo |\n| Simple CRM with minimal learning | HubSpot |\n\n\n## 4\\. Let me narrow it down for your startup\n\nThe best CRM depends heavily on your business model. Tell me these three things\\:\n\n**1\\. What type of startup do you run?**\n\n---\n\n**2\\. How many people will use the CRM?**\n\n---\n\n**3\\. Where do your leads come from?**\n\n---\n\n**Your biggest priority?**\n\n[Find my best CRM]\n\nI'll use these requirements to narrow it down to the best 2–3 CRMs rather than recommending software you'll outgrow or have to pay for unnecessarily.",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.zoho.com/crm/zohocrm-pricing.html?source_from=small-businesses",
+          "domain": "www.zoho.com",
+          "title": "Zoho CRM Pricing and Editions - Free for 3 users",
+          "description": null,
+          "breadcrumb": "www.zoho.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.hubspot.com/pricing/crm?currencyCode=INR",
+          "domain": "www.hubspot.com",
+          "title": "Free Tools | HubSpot",
+          "description": null,
+          "breadcrumb": "www.hubspot.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://scalesaathi.in/guides/free-crm-software-india/",
+          "domain": "scalesaathi.in",
+          "title": "Free CRM Software in India: Free Plans and Their Limits",
+          "description": null,
+          "breadcrumb": "scalesaathi.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://appadvisor.in/india/free-crm-software-india",
+          "domain": "appadvisor.in",
+          "title": "Free CRM software in India (2027): Plans, Trials & Demos",
+          "description": null,
+          "breadcrumb": "appadvisor.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://launchbase.in/articles/how-to-choose-a-crm-as-an-indian-startup",
+          "domain": "launchbase.in",
+          "title": "How to Choose a CRM as an Indian Startup | Launchbase",
+          "description": null,
+          "breadcrumb": "launchbase.in"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.stackfyi.com/guides/best-free-crm-software-startups-2026",
+          "domain": "www.stackfyi.com",
+          "title": "Best Free CRM Software for Startups in 2026 | StackFYI",
+          "description": null,
+          "breadcrumb": "www.stackfyi.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "Zoho CRM Pricing and Editions",
+          "snippet": null,
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/crm/zohocrm-pricing.html?source_from=small-businesses&utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Free for 3 users",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Free Tools",
+          "snippet": null,
+          "domain": "www.hubspot.com",
+          "url": "https://www.hubspot.com/pricing/crm?currencyCode=INR&utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "HubSpot",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Free CRM Software in India: Free Plans and Their Limits",
+          "snippet": null,
+          "domain": "scalesaathi.in",
+          "url": "https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "ScaleSaathi",
+          "publication_date": "2026-10-21 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Free CRM software in India (2027): Plans, Trials & Demos",
+          "snippet": null,
+          "domain": "appadvisor.in",
+          "url": "https://appadvisor.in/india/free-crm-software-india?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "App Advisor",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Official website",
+          "snippet": null,
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/crm/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Official website](https://www.zoho.com/crm/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Pricing",
+          "snippet": null,
+          "domain": "www.zoho.com",
+          "url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Pricing](https://www.zoho.com/crm/zohocrm-pricing.html)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Official website",
+          "snippet": null,
+          "domain": "www.hubspot.com",
+          "url": "https://www.hubspot.com/products/crm",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Official website](https://www.hubspot.com/products/crm)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Pricing",
+          "snippet": null,
+          "domain": "www.hubspot.com",
+          "url": "https://www.hubspot.com/pricing/crm",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Pricing](https://www.hubspot.com/pricing/crm)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Official website",
+          "snippet": null,
+          "domain": "www.kylas.io",
+          "url": "https://www.kylas.io/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Official website](https://www.kylas.io/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Official website",
+          "snippet": null,
+          "domain": "www.vtiger.com",
+          "url": "https://www.vtiger.com/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Official website](https://www.vtiger.com/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Official website",
+          "snippet": null,
+          "domain": "www.odoo.com",
+          "url": "https://www.odoo.com/",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Official website](https://www.odoo.com/)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Pricing",
+          "snippet": null,
+          "domain": "www.odoo.com",
+          "url": "https://www.odoo.com/pricing",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Pricing](https://www.odoo.com/pricing)"
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "How to Choose a CRM as an Indian Startup",
+          "snippet": null,
+          "domain": "launchbase.in",
+          "url": "https://launchbase.in/articles/how-to-choose-a-crm-as-an-indian-startup?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Launchbase",
+          "publication_date": "2026-10-15 00:00:00 +00:00",
+          "markdown": null
+        }
+      ],
+      "fan_out_queries": [
+        "India startup CRM free plans 2026 official pricing Zoho CRM HubSpot Freshsales Bitrix24",
+        "best free CRM software for startups in India 2026 pricing free plan features Zoho CRM HubSpot Freshsales Bitrix24"
+      ],
+      "brand_entities": [
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Zoho CRM",
+          "category": "software",
+          "markdown": "Zoho CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "HubSpot CRM",
+          "category": "software",
+          "markdown": "HubSpot CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Kylas CRM",
+          "category": "software",
+          "markdown": "Kylas CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Vtiger CRM",
+          "category": "software",
+          "markdown": "Vtiger CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Odoo CRM",
+          "category": "software",
+          "markdown": "Odoo CRM",
+          "urls": null
+        },
+        {
+          "type": "chat_gpt_brand_entity",
+          "title": "Bitrix24",
+          "category": "software",
+          "markdown": "Bitrix24",
+          "urls": null
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_table",
+        "chat_gpt_images"
+      ],
+      "items_count": 15,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "# Best free CRM software for startups in India (2026)\n\nIf you're running an early-stage startup in India, I'd shortlist **Zoho CRM, HubSpot, Kylas, Odoo and Vtiger**\\.\n\nMy recommendation: Start with Zoho CRM if you need a proper sales pipeline, or HubSpot if you prioritise ease of use and a polished interface.\n\n## 1\\. Best free CRM options compared\n\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "text": null,
+          "markdown": "| CRM | Free plan | Best for |\n|--------|--------|--------|\n| Zoho CRM | 3 users | Indian startups, B2B sales |\n| HubSpot CRM | 2 users | SaaS startups, inbound sales |\n| Kylas CRM | Unlimited users, 10,000 records | Growing sales teams |\n| Vtiger CRM | Up to 10 users | Sales and customer management |\n| Odoo CRM | Unlimited users, one app | Startups wanting an integrated business platform |\n| Bitrix24 | Free tier with restrictions | Sales and team collaboration |\n\n",
+          "table": {
+            "table_header": [
+              "CRM",
+              "Free plan",
+              "Best for"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "3 users",
+                "Indian startups, B2B sales"
+              ],
+              [
+                "HubSpot CRM",
+                "2 users",
+                "SaaS startups, inbound sales"
+              ],
+              [
+                "Kylas CRM",
+                "Unlimited users, 10,000 records",
+                "Growing sales teams"
+              ],
+              [
+                "Vtiger CRM",
+                "Up to 10 users",
+                "Sales and customer management"
+              ],
+              [
+                "Odoo CRM",
+                "Unlimited users, one app",
+                "Startups wanting an integrated business platform"
+              ],
+              [
+                "Bitrix24",
+                "Free tier with restrictions",
+                "Sales and team collaboration"
+              ]
+            ]
+          },
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Zoho CRM",
+              "category": "software",
+              "markdown": "Zoho CRM",
+              "urls": null
+            },
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "HubSpot CRM",
+              "category": "software",
+              "markdown": "HubSpot CRM",
+              "urls": null
+            },
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Kylas CRM",
+              "category": "software",
+              "markdown": "Kylas CRM",
+              "urls": null
+            },
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Vtiger CRM",
+              "category": "software",
+              "markdown": "Vtiger CRM",
+              "urls": null
+            },
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Odoo CRM",
+              "category": "software",
+              "markdown": "Odoo CRM",
+              "urls": null
+            },
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Bitrix24",
+              "category": "software",
+              "markdown": "Bitrix24",
+              "urls": null
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\nFree-plan details are based on available pricing information; verify current eligibility and limits before signing up. [www.zoho.com](https://www.zoho.com/crm/zohocrm-pricing.html?source_from=small-businesses&utm_source=chatgpt.com)[www.hubspot.com](https://www.hubspot.com/pricing/crm?currencyCode=INR&utm_source=chatgpt.com)[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)[appadvisor.in](https://appadvisor.in/india/free-crm-software-india?utm_source=chatgpt.com)\n\n## 2\\. My top 5 recommendations\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Zoho CRM Pricing and Editions",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/zohocrm-pricing.html?source_from=small-businesses&utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Free for 3 users",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Free Tools",
+              "snippet": null,
+              "domain": "www.hubspot.com",
+              "url": "https://www.hubspot.com/pricing/crm?currencyCode=INR&utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "HubSpot",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Free CRM Software in India: Free Plans and Their Limits",
+              "snippet": null,
+              "domain": "scalesaathi.in",
+              "url": "https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "ScaleSaathi",
+              "publication_date": "2026-10-21 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Free CRM software in India (2027): Plans, Trials & Demos",
+              "snippet": null,
+              "domain": "appadvisor.in",
+              "url": "https://appadvisor.in/india/free-crm-software-india?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "App Advisor",
+              "publication_date": null,
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "markdown": "![Create a Homepage using Home View in Canvas](https://images.openai.com/static-rsc-4/9qL79K9NuovnXj7c6htpqlmRuKTLjuMn7UKHSvmFcenybR6ACRZ8rGwx4C8OqD83cMJ1Bm4j_pATuHEtur6nuQwgbh_rIZVekaMxWOy4yB0d1J3_MQnX8rPFtIWxFrF70cBm8aa1ca5cAkcH6BjUC2wtsRqpq5MQGx0-eZ9F2M8gqG9EuTSU9IcM2kxGyyS1?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://help.zoho.com/portal/en/kb/crm/customize-crm-account/canvas/articles/create-a-homepage-using-home-view-in-canvas",
+              "alt": "Create a Homepage using Home View in Canvas",
+              "image_url": "https://images.openai.com/static-rsc-4/9qL79K9NuovnXj7c6htpqlmRuKTLjuMn7UKHSvmFcenybR6ACRZ8rGwx4C8OqD83cMJ1Bm4j_pATuHEtur6nuQwgbh_rIZVekaMxWOy4yB0d1J3_MQnX8rPFtIWxFrF70cBm8aa1ca5cAkcH6BjUC2wtsRqpq5MQGx0-eZ9F2M8gqG9EuTSU9IcM2kxGyyS1?purpose=fullsize",
+              "markdown": "![Create a Homepage using Home View in Canvas](https://images.openai.com/static-rsc-4/9qL79K9NuovnXj7c6htpqlmRuKTLjuMn7UKHSvmFcenybR6ACRZ8rGwx4C8OqD83cMJ1Bm4j_pATuHEtur6nuQwgbh_rIZVekaMxWOy4yB0d1J3_MQnX8rPFtIWxFrF70cBm8aa1ca5cAkcH6BjUC2wtsRqpq5MQGx0-eZ9F2M8gqG9EuTSU9IcM2kxGyyS1?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n**1\\. Zoho CRM** (Best overall for India)\n\n- Free for 3 users.\n- Leads, contacts and deal management.\n- Workflow automation and reports.\n- Mobile application.\n\nBest for B2B startups and small sales teams.\n\n[Official website](https://www.zoho.com/crm/) · [Pricing](https://www.zoho.com/crm/zohocrm-pricing.html)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Official website",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Official website](https://www.zoho.com/crm/)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Pricing",
+              "snippet": null,
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Pricing](https://www.zoho.com/crm/zohocrm-pricing.html)"
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "markdown": "![HubSpot CRM Suite Review and Pricing Plans in 2026](https://images.openai.com/static-rsc-4/kb9anDwi5teGBfuGeFAWq1zYdaeKWBN2ZLb3pRsgHlrLe4s5cXcI7vwXPiro1MocjK2a41VQ7dNn5Ab1u7EXesTDgeGPH_hF1C875JNmmf7P1FK5d4VqD7-UfghMSBStf7_VAu_o4UqXlclL0MOCuDp2QbD7Nc6pGqZDIcRPm3WrDZ2VOm_C7Y-PvrQCMBZe?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.businessnewsdaily.com/hubspot-review",
+              "alt": "HubSpot CRM Suite Review and Pricing Plans in 2026",
+              "image_url": "https://images.openai.com/static-rsc-4/kb9anDwi5teGBfuGeFAWq1zYdaeKWBN2ZLb3pRsgHlrLe4s5cXcI7vwXPiro1MocjK2a41VQ7dNn5Ab1u7EXesTDgeGPH_hF1C875JNmmf7P1FK5d4VqD7-UfghMSBStf7_VAu_o4UqXlclL0MOCuDp2QbD7Nc6pGqZDIcRPm3WrDZ2VOm_C7Y-PvrQCMBZe?purpose=fullsize",
+              "markdown": "![HubSpot CRM Suite Review and Pricing Plans in 2026](https://images.openai.com/static-rsc-4/kb9anDwi5teGBfuGeFAWq1zYdaeKWBN2ZLb3pRsgHlrLe4s5cXcI7vwXPiro1MocjK2a41VQ7dNn5Ab1u7EXesTDgeGPH_hF1C875JNmmf7P1FK5d4VqD7-UfghMSBStf7_VAu_o4UqXlclL0MOCuDp2QbD7Nc6pGqZDIcRPm3WrDZ2VOm_C7Y-PvrQCMBZe?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "markdown": "\n\n**2\\. HubSpot CRM** (Best user experience)\n\n- Free for up to 2 users.\n- Up to 1,000 contacts.\n- Contact and deal management.\n- Email integration and reporting.\n\nBest for SaaS startups and inbound marketing.\n\n[Official website](https://www.hubspot.com/products/crm) · [Pricing](https://www.hubspot.com/pricing/crm)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Official website",
+              "snippet": null,
+              "domain": "www.hubspot.com",
+              "url": "https://www.hubspot.com/products/crm",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Official website](https://www.hubspot.com/products/crm)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Pricing",
+              "snippet": null,
+              "domain": "www.hubspot.com",
+              "url": "https://www.hubspot.com/pricing/crm",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Pricing](https://www.hubspot.com/pricing/crm)"
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 3,
+          "rank_absolute": 8,
+          "markdown": "![Kylas Sales CRM Reviews 2026: Details, Pricing, & Features | G2](https://images.openai.com/static-rsc-4/W95KD6yrI5StLH857P3o3rDtvBIwOGUGs6a7MLoiclPmBHftEYaRnSsEOgTRy2vEilDik2ITBhBNZxcaiX2XxkoZyGk_muBujHAlPS7VMjX5Z67j6DAqjhaKTiKwS5v1KnMRjkbg_4HlLs7tSjRYGKmB5ke6DIEF432fHsxI4GRVoBAVsMUwmTUz_C-zNG4K?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.g2.com/products/kylas-sales-crm/reviews",
+              "alt": "Kylas Sales CRM Reviews 2026: Details, Pricing, & Features | G2",
+              "image_url": "https://images.openai.com/static-rsc-4/W95KD6yrI5StLH857P3o3rDtvBIwOGUGs6a7MLoiclPmBHftEYaRnSsEOgTRy2vEilDik2ITBhBNZxcaiX2XxkoZyGk_muBujHAlPS7VMjX5Z67j6DAqjhaKTiKwS5v1KnMRjkbg_4HlLs7tSjRYGKmB5ke6DIEF432fHsxI4GRVoBAVsMUwmTUz_C-zNG4K?purpose=fullsize",
+              "markdown": "![Kylas Sales CRM Reviews 2026: Details, Pricing, & Features | G2](https://images.openai.com/static-rsc-4/W95KD6yrI5StLH857P3o3rDtvBIwOGUGs6a7MLoiclPmBHftEYaRnSsEOgTRy2vEilDik2ITBhBNZxcaiX2XxkoZyGk_muBujHAlPS7VMjX5Z67j6DAqjhaKTiKwS5v1KnMRjkbg_4HlLs7tSjRYGKmB5ke6DIEF432fHsxI4GRVoBAVsMUwmTUz_C-zNG4K?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "markdown": "\n\n**3\\. Kylas CRM** (Best for larger teams)\n\n- Advertised free edition.\n- Unlimited users.\n- 10,000-record limit.\n- Sales pipeline and lead management.\n\nBest for Indian startups with multiple salespeople.\n\n[Official website](https://www.kylas.io/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Official website",
+              "snippet": null,
+              "domain": "www.kylas.io",
+              "url": "https://www.kylas.io/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Official website](https://www.kylas.io/)"
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 4,
+          "rank_absolute": 10,
+          "markdown": "![](https://images.openai.com/static-rsc-4/Of1KFblhDpQdMHrZqvbnGLV9SanHR5Zna6-fQhfyct6PWbEGO4D5cOVqZiBrw-bE3cZi1_Db-7wtJT08x3CYK1y8k75bTiea5LlzfRSQlUPtnUQpNB6TZrtd-2UHBUiOwzcVISRmqAISMRsZ2l2OuNuujTvCV0JS6WqL493GPje9HzRmW-xcQ-tmVrt85b3a?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.capterra.in/software/112491/vtiger-crm",
+              "alt": null,
+              "image_url": "https://images.openai.com/static-rsc-4/Of1KFblhDpQdMHrZqvbnGLV9SanHR5Zna6-fQhfyct6PWbEGO4D5cOVqZiBrw-bE3cZi1_Db-7wtJT08x3CYK1y8k75bTiea5LlzfRSQlUPtnUQpNB6TZrtd-2UHBUiOwzcVISRmqAISMRsZ2l2OuNuujTvCV0JS6WqL493GPje9HzRmW-xcQ-tmVrt85b3a?purpose=fullsize",
+              "markdown": "![](https://images.openai.com/static-rsc-4/Of1KFblhDpQdMHrZqvbnGLV9SanHR5Zna6-fQhfyct6PWbEGO4D5cOVqZiBrw-bE3cZi1_Db-7wtJT08x3CYK1y8k75bTiea5LlzfRSQlUPtnUQpNB6TZrtd-2UHBUiOwzcVISRmqAISMRsZ2l2OuNuujTvCV0JS6WqL493GPje9HzRmW-xcQ-tmVrt85b3a?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "markdown": "\n\n**4\\. Vtiger CRM**\n\n- Advertised forever-free plan for up to 10 users.\n- Contact and lead management.\n- Sales and customer management.\n\nBest for startups wanting sales and customer support capabilities.\n\n[Official website](https://www.vtiger.com/)\n\n---\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Official website",
+              "snippet": null,
+              "domain": "www.vtiger.com",
+              "url": "https://www.vtiger.com/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Official website](https://www.vtiger.com/)"
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 5,
+          "rank_absolute": 12,
+          "markdown": "![Odoo CRM and Sales Solution | Midis](https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.midis.eu/en/services/odoo-erp-system/odoo-erp-crm-sales-solution",
+              "alt": "Odoo CRM and Sales Solution | Midis",
+              "image_url": "https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize",
+              "markdown": "![Odoo CRM and Sales Solution | Midis](https://images.openai.com/static-rsc-4/nkUc_aubVDqvtuI9wO9-nQk5Iwgip_taBfoSnIuBNa7DiZnyaxsGHn2dClqGPaFr5pdyBuCqRfMsLEjXEOr1rh6NKXMaKWHf3uFcVXdGYxzHpWJnRxhtG4hzsbTxhwFEBUw8CgaCiCBKpSJRLcwrECcl3Clb6VrbYv72xg0EIQBbEVBXM1pF-QdsHxWq6SAJ?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 7,
+          "rank_absolute": 13,
+          "markdown": "\n\n**5\\. Odoo CRM**\n\n- One app free.\n- Unlimited users.\n- Sales pipeline and opportunity tracking.\n- Can expand into ERP, accounting and inventory with paid plans.\n\nBest for startups planning to build an integrated business system.\n\n[Official website](https://www.odoo.com/) · [Pricing](https://www.odoo.com/pricing)\n\n[scalesaathi.in](https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com)[appadvisor.in](https://appadvisor.in/india/free-crm-software-india?utm_source=chatgpt.com)[launchbase.in](https://launchbase.in/articles/how-to-choose-a-crm-as-an-indian-startup?utm_source=chatgpt.com)\n\n## 3\\. Which one should you choose?\n\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Official website",
+              "snippet": null,
+              "domain": "www.odoo.com",
+              "url": "https://www.odoo.com/",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Official website](https://www.odoo.com/)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Pricing",
+              "snippet": null,
+              "domain": "www.odoo.com",
+              "url": "https://www.odoo.com/pricing",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Pricing](https://www.odoo.com/pricing)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Free CRM Software in India: Free Plans and Their Limits",
+              "snippet": null,
+              "domain": "scalesaathi.in",
+              "url": "https://scalesaathi.in/guides/free-crm-software-india/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "ScaleSaathi",
+              "publication_date": "2026-10-21 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Free CRM software in India (2027): Plans, Trials & Demos",
+              "snippet": null,
+              "domain": "appadvisor.in",
+              "url": "https://appadvisor.in/india/free-crm-software-india?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "App Advisor",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "How to Choose a CRM as an Indian Startup",
+              "snippet": null,
+              "domain": "launchbase.in",
+              "url": "https://launchbase.in/articles/how-to-choose-a-crm-as-an-indian-startup?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Launchbase",
+              "publication_date": "2026-10-15 00:00:00 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_table",
+          "rank_group": 2,
+          "rank_absolute": 14,
+          "text": null,
+          "markdown": "| Your startup requirement | My pick |\n|--------|--------|\n| B2B lead generation | Zoho |\n| SaaS startup | HubSpot |\n| 5–20 salespeople | Kylas |\n| Customer support + sales | Vtiger |\n| CRM + accounting + operations | Odoo |\n| Simple CRM with minimal learning | HubSpot |\n\n",
+          "table": {
+            "table_header": [
+              "Your startup requirement",
+              "My pick"
+            ],
+            "table_content": [
+              [
+                "B2B lead generation",
+                "Zoho"
+              ],
+              [
+                "SaaS startup",
+                "HubSpot"
+              ],
+              [
+                "5–20 salespeople",
+                "Kylas"
+              ],
+              [
+                "Customer support + sales",
+                "Vtiger"
+              ],
+              [
+                "CRM + accounting + operations",
+                "Odoo"
+              ],
+              [
+                "Simple CRM with minimal learning",
+                "HubSpot"
+              ]
+            ]
+          },
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 8,
+          "rank_absolute": 15,
+          "markdown": "\n## 4\\. Let me narrow it down for your startup\n\nThe best CRM depends heavily on your business model. Tell me these three things\\:\n\n**1\\. What type of startup do you run?**\n\n---\n\n**2\\. How many people will use the CRM?**\n\n---\n\n**3\\. Where do your leads come from?**\n\n---\n\n**Your biggest priority?**\n\n[Find my best CRM]\n\nI'll use these requirements to narrow it down to the best 2–3 CRMs rather than recommending software you'll outgrow or have to pay for unnecessarily.",
+          "sources": null,
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

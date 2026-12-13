@@ -1,0 +1,206 @@
+{
+  "id": "12041753-3391-0066-0000-f5db288bee29",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.1640 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-f5db288bee29"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "google ads ke liye best agency noida mein",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A08|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "google ads ke liye best agency noida mein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=google%20ads%20ke%20liye%20best%20agency%20noida%20mein&hl=en&gl=IN&udm=50&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:54:12 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "` [Highlight start] Noida mein Google Ads (PPC / Lead Generation) ke liye kuch top-rated aur reliable agencies / consultants ye hain [Highlight end] `:[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW1xeWdfOGoxGAo)\n\n- **Adsdad Digital** \n\t- **Location:** Sector 2, Noida\n\t- **Rating:** ~4.9/5 (130+ reviews)\n\t- **Specialty:** Result-driven PPC campaigns, lead generation, Google Map ads aur overall performance marketing.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW1xeWdfOGoxGAo)\n- **Ads Builder** \n\t- **Location:** Sector 63, Noida\n\t- **Rating:** ~4.9/5\n\t- **Specialty:** Targeted Google Ads, ROI optimization aur business growth strategies.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZoeDRrel80GAo)\n- **The Ads Media** \n\t- **Location:** Sector 2 (Near Sector 15 Metro), Noida\n\t- **Rating:** ~4.9/5\n\t- **Specialty:** Google Ads management, SEO aur social media ads.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXRyd3BzcTFoGAo)\n- **Pratyush Giri (Independent Google Ads Consultant)** \n\t- **Type:** Certified PPC Specialist / Consultant (Direct working)\n\t- **Specialty:** Agar aapko badi agency ke sales team ke bajaye direct ek certified consultant ke saath lean setup, conversion tracking, aur transparent pricing par kaam karna ho.[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)\n\n#### Kuch zaroori baatein agency select karne se pehle:\n\n1. **Case Studies maango:** Unse pucho ki kya unhone aapke industry (jaise real estate, e-commerce, B2B services, etc.) mein pehle campaigns chalaye hain?\n2. **Transparent Billing:** Google Ads budget (jo Google ko jayega) aur agency fee ko hamesha alag-alag discuss karo.[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)\n3. **Conversion Tracking:** Sirf clicks ya impressions par mat jao; check karo ki kya wo call tracking aur lead/conversion setup theek se karke dete hain.[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)\n\nAgar aap mujhe batayein ki aapka **business kis cheez ka hai** (e.g., local service, e-commerce, B2B leadgen) aur aapka **monthly ad budget** kitna hai, toh main aapko sahi option suggest karne mein aur help kar sakta hoon!",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "[Highlight start] Noida mein Google Ads (PPC / Lead Generation) ke liye kuch top-rated aur reliable agencies / consultants ye hain [Highlight end] :",
+              "markdown": "` [Highlight start] Noida mein Google Ads (PPC / Lead Generation) ke liye kuch top-rated aur reliable agencies / consultants ye hain [Highlight end] `:[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)[[2]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW1xeWdfOGoxGAo)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "pratyushgiri.com",
+                  "domain": "pratyushgiri.com",
+                  "url": "https://pratyushgiri.com/google-ads-expert-in-noida",
+                  "title": "Google Ads Expert in Noida | PPC Consultant Pratyush Giri",
+                  "text": "On this page you are dealing with me directly as a certified Google Ads consultant and PPC specialist, not a sales team. First cli..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW1xeWdfOGoxGAo",
+                  "title": "Adsdad Digital",
+                  "text": "C, 119, C Block, Sector 2, Noida, Uttar Pradesh 201301 · Best digital marketing agency in Noida (Delhi NCR) - Adsdad Digital that ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Adsdad Digital Adsdad Digital Adsdad Digital Location: Sector 2, Noida Rating: ~4.9/5 (130+ reviews) Specialty: Result-driven PPC campaigns, lead generation, Google Map ads aur overall performance marketing. Ads Builder Ads Builder Ads Builder Location: Sector 63, Noida Rating: ~4.9/5 Specialty: Targeted Google Ads, ROI optimization aur business growth strategies. The Ads Media The Ads Media The Ads Media Location: Sector 2 (Near Sector 15 Metro), Noida Rating: ~4.9/5 Specialty: Google Ads management, SEO aur social media ads. Pratyush Giri (Independent Google Ads Consultant) Pratyush Giri (Independent Google Ads Consultant) Type: Certified PPC Specialist / Consultant (Direct working) Specialty: Agar aapko badi agency ke sales team ke bajaye direct ek certified consultant ke saath lean setup, conversion tracking, aur transparent pricing par kaam karna ho.",
+              "markdown": "- **Adsdad Digital** \n\t- **Location:** Sector 2, Noida\n\t- **Rating:** ~4.9/5 (130+ reviews)\n\t- **Specialty:** Result-driven PPC campaigns, lead generation, Google Map ads aur overall performance marketing.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW1xeWdfOGoxGAo)\n- **Ads Builder** \n\t- **Location:** Sector 63, Noida\n\t- **Rating:** ~4.9/5\n\t- **Specialty:** Targeted Google Ads, ROI optimization aur business growth strategies.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZoeDRrel80GAo)\n- **The Ads Media** \n\t- **Location:** Sector 2 (Near Sector 15 Metro), Noida\n\t- **Rating:** ~4.9/5\n\t- **Specialty:** Google Ads management, SEO aur social media ads.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXRyd3BzcTFoGAo)\n- **Pratyush Giri (Independent Google Ads Consultant)** \n\t- **Type:** Certified PPC Specialist / Consultant (Direct working)\n\t- **Specialty:** Agar aapko badi agency ke sales team ke bajaye direct ek certified consultant ke saath lean setup, conversion tracking, aur transparent pricing par kaam karna ho.[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW1xeWdfOGoxGAo",
+                  "title": "Adsdad Digital",
+                  "text": "C, 119, C Block, Sector 2, Noida, Uttar Pradesh 201301 · Best digital marketing agency in Noida (Delhi NCR) - Adsdad Digital that helps you to beat the competition with result-driven digital marketing services such us PPC, SEO, Web Design, Branding, SMM, CRO, ORM, Content Marketing and so much more. Helped more than 2k+ companies to grow their business across the world, notably in India, US, UK, Australia, Canada, Dubai, and South Africa. Over the last three years, we have delivered outstanding results for our clients: 💰 $10 million in customer revenue generated for clients ✉ 800k qualified leads generated for clients ☎ 500k million phone calls generated for clients 📈 8 million transactions generated for clients If you want similar results for your business, contact us today!"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZoeDRrel80GAo",
+                  "title": "Ads Builder",
+                  "text": "H-47, H Block, Sector 63, Noida, Uttar Pradesh 201309 · Digital marketing agency in Noida specializing in Google Ads and lead gene..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXRyd3BzcTFoGAo",
+                  "title": "The Ads Media",
+                  "text": "B-10, near Sector 15 Metro, B Block, Sector 2, Noida, Uttar Pradesh 201301 · Professional marketing agency providing performance-d..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "pratyushgiri.com",
+                  "domain": "pratyushgiri.com",
+                  "url": "https://pratyushgiri.com/google-ads-expert-in-noida",
+                  "title": "Google Ads Expert in Noida | PPC Consultant Pratyush Giri",
+                  "text": "My Google Ads management services in Noida cover keyword research, campaign build, conversion tracking setup, smart bidding, A/B testing of ads and landing pages, ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Kuch zaroori baatein agency select karne se pehle:",
+              "text": "Case Studies maango: Unse pucho ki kya unhone aapke industry (jaise real estate, e-commerce, B2B services, etc.) mein pehle campaigns chalaye hain? Transparent Billing: Google Ads budget (jo Google ko jayega) aur agency fee ko hamesha alag-alag discuss karo. Conversion Tracking: Sirf clicks ya impressions par mat jao; check karo ki kya wo call tracking aur lead/conversion setup theek se karke dete hain.",
+              "markdown": "1. **Case Studies maango:** Unse pucho ki kya unhone aapke industry (jaise real estate, e-commerce, B2B services, etc.) mein pehle campaigns chalaye hain?\n2. **Transparent Billing:** Google Ads budget (jo Google ko jayega) aur agency fee ko hamesha alag-alag discuss karo.[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)\n3. **Conversion Tracking:** Sirf clicks ya impressions par mat jao; check karo ki kya wo call tracking aur lead/conversion setup theek se karke dete hain.[[1]](https://pratyushgiri.com/google-ads-expert-in-noida)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "pratyushgiri.com",
+                  "domain": "pratyushgiri.com",
+                  "url": "https://pratyushgiri.com/google-ads-expert-in-noida",
+                  "title": "Google Ads Expert in Noida | PPC Consultant Pratyush Giri",
+                  "text": "My Google Ads management services in Noida cover keyword research, campaign build, conversion tracking setup, smart bidding, A/B testing of ads and landing pages, ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Agar aap mujhe batayein ki aapka business kis cheez ka hai (e.g., local service, e-commerce, B2B leadgen) aur aapka monthly ad budget kitna hai, toh main aapko sahi option suggest karne mein aur help kar sakta hoon!",
+              "markdown": "Agar aap mujhe batayein ki aapka **business kis cheez ka hai** (e.g., local service, e-commerce, B2B leadgen) aur aapka **monthly ad budget** kitna hai, toh main aapko sahi option suggest karne mein aur help kar sakta hoon!",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "pratyushgiri.com",
+              "domain": "pratyushgiri.com",
+              "url": "https://pratyushgiri.com/google-ads-expert-in-noida",
+              "title": "Google Ads Expert in Noida | PPC Consultant Pratyush Giri",
+              "text": "My Google Ads management services in Noida cover keyword research, campaign build, conversion tracking setup, smart bidding, A/B testing of ads and landing pages, ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW1xeWdfOGoxGAo",
+              "title": "Adsdad Digital",
+              "text": "C, 119, C Block, Sector 2, Noida, Uttar Pradesh 201301 · Best digital marketing agency in Noida (Delhi NCR) - Adsdad Digital that helps you to beat the competition with result-driven digital marketing services such us PPC, SEO, Web Design, Branding, SMM, CRO, ORM, Content Marketing and so much more. Helped more than 2k+ companies to grow their business across the world, notably in India, US, UK, Australia, Canada, Dubai, and South Africa. Over the last three years, we have delivered outstanding results for our clients: 💰 $10 million in customer revenue generated for clients ✉ 800k qualified leads generated for clients ☎ 500k million phone calls generated for clients 📈 8 million transactions generated for clients If you want similar results for your business, contact us today!"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZoeDRrel80GAo",
+              "title": "Ads Builder",
+              "text": "H-47, H Block, Sector 63, Noida, Uttar Pradesh 201309 · Digital marketing agency in Noida specializing in Google Ads and lead generation strategies."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXRyd3BzcTFoGAo",
+              "title": "The Ads Media",
+              "text": "B-10, near Sector 15 Metro, B Block, Sector 2, Noida, Uttar Pradesh 201301 · Professional marketing agency providing performance-d..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

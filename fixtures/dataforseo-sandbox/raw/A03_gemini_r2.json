@@ -1,0 +1,129 @@
+{
+  "id": "12041746-3391-0626-2000-f9ec1d43c732",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-f9ec1d43c732"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-f9ec1d43c732"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 12:17:14 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.\n\n![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)\n\n---\n\n### Key Contributions to Physics\n\n* **Special Relativity (1905):** Demonstrated that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant. This yielded the mass-energy equivalence formula, $E = mc^2$.\n* **Photoelectric Effect (1905):** Proposed that light consists of discrete energy packets (quanta), a breakthrough that launched quantum theory and earned him the 1921 Nobel Prize in Physics.\n* **Brownian Motion (1905):** Explained the random movement of particles suspended in fluid, providing mathematical proof of the existence of atoms and molecules.\n* **General Relativity (1915):** Redefined gravity not as an invisible force pulling objects together, but as the curvature of four-dimensional spacetime caused by mass and energy.\n\n### Biographical Timeline\n\n### Legacy Beyond Science\n\n* **Pacifism & Civil Rights:** A vocal pacifist and advocate for nuclear disarmament after World War II, Einstein also used his platform in the U.S. to speak out against racism alongside figures like W.E.B. Du Bois and Paul Robeson.\n* **Cultural Icon:** His distinct appearance and intellectual achievements made his name synonymous with genius worldwide.\n\nExplain special and general relativity in simple terms -> Explain Einstein's theories of special and general relativity in simple, intuitive terms.\n\nExplore Einstein's debates with Niels Bohr on quantum mechanics -> Tell me about Albert Einstein's famous debates with Niels Bohr over quantum mechanics.\n\nLearn about Einstein's role in the Manhattan Project letter -> What was Albert Einstein's involvement in the letter to President Roosevelt that started the Manhattan Project?",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images"
+      ],
+      "items_count": 10,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+              "alt": "Albert Einstein in 1947",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10",
+              "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt4swz8dfqy2BMjNBo9COrnvyTBNklxXgNjVMZXeH5vXdSJLeoRBJF_Qtb&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### Key Contributions to Physics",
+          "original_text": "Key Contributions to Physics",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Special Relativity (1905):** Demonstrated that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant. This yielded the mass-energy equivalence formula, $E = mc^2$.\n* **Photoelectric Effect (1905):** Proposed that light consists of discrete energy packets (quanta), a breakthrough that launched quantum theory and earned him the 1921 Nobel Prize in Physics.\n* **Brownian Motion (1905):** Explained the random movement of particles suspended in fluid, providing mathematical proof of the existence of atoms and molecules.\n* **General Relativity (1915):** Redefined gravity not as an invisible force pulling objects together, but as the curvature of four-dimensional spacetime caused by mass and energy.",
+          "original_text": "Special Relativity (1905): Demonstrated that the laws of physics are identical for all non-accelerating observers and that the speed of light in a vacuum is constant. This yielded the mass-energy equivalence formula, E = mc^2.\nPhotoelectric Effect (1905): Proposed that light consists of discrete energy packets (quanta), a breakthrough that launched quantum theory and earned him the 1921 Nobel Prize in Physics.\nBrownian Motion (1905): Explained the random movement of particles suspended in fluid, providing mathematical proof of the existence of atoms and molecules.\nGeneral Relativity (1915): Redefined gravity not as an invisible force pulling objects together, but as the curvature of four-dimensional spacetime caused by mass and energy.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "### Biographical Timeline",
+          "original_text": "Biographical Timeline",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "### Legacy Beyond Science",
+          "original_text": "Legacy Beyond Science",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "* **Pacifism & Civil Rights:** A vocal pacifist and advocate for nuclear disarmament after World War II, Einstein also used his platform in the U.S. to speak out against racism alongside figures like W.E.B. Du Bois and Paul Robeson.\n* **Cultural Icon:** His distinct appearance and intellectual achievements made his name synonymous with genius worldwide.",
+          "original_text": "Pacifism & Civil Rights: A vocal pacifist and advocate for nuclear disarmament after World War II, Einstein also used his platform in the U.S. to speak out against racism alongside figures like W.E.B. Du Bois and Paul Robeson.\nCultural Icon: His distinct appearance and intellectual achievements made his name synonymous with genius worldwide.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Explain special and general relativity in simple terms -> Explain Einstein's theories of special and general relativity in simple, intuitive terms.",
+          "original_text": "Explain special and general relativity in simple terms -> Explain Einstein's theories of special and general relativity in simple, intuitive terms.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Explore Einstein's debates with Niels Bohr on quantum mechanics -> Tell me about Albert Einstein's famous debates with Niels Bohr over quantum mechanics.",
+          "original_text": "Explore Einstein's debates with Niels Bohr on quantum mechanics -> Tell me about Albert Einstein's famous debates with Niels Bohr over quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Learn about Einstein's role in the Manhattan Project letter -> What was Albert Einstein's involvement in the letter to President Roosevelt that started the Manhattan Project?",
+          "original_text": "Learn about Einstein's role in the Manhattan Project letter -> What was Albert Einstein's involvement in the letter to President Roosevelt that started the Manhattan Project?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

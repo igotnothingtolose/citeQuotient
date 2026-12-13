@@ -1,0 +1,145 @@
+{
+  "id": "12041746-3391-0626-2000-ba540699b8d9",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-ba540699b8d9"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-ba540699b8d9"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-03 08:17:41 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist widely regarded as one of the greatest and most influential scientists of all time. He is best known for developing the **theory of relativity** and making foundational contributions to **quantum mechanics**.\n\n### Key Scientific Contributions\n\n* **Special Relativity (1905):** Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant regardless of the motion of the light source.\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation establishes that mass and energy are interchangeable, laying the theoretical groundwork for nuclear energy.\n* **The Photoelectric Effect (1905):** Demonstrated that light consists of discrete packets of energy (later called photons). This work earned him the **1921 Nobel Prize in Physics** and helped launch quantum theory.\n* **General Relativity (1915):** Redefined gravity not as an invisible force, but as the curvature of spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.\n* **Brownian Motion (1905):** Provided empirical evidence for the existence of atoms by mathematically explaining the random movement of particles suspended in a fluid.\n\n### Life Overview\n\n| Period | Milestone |\n| :--- | :--- |\n| **1879** | Born in Ulm, in the Kingdom of Württemberg, German Empire. |\n| **1905** | Published four groundbreaking papers (his *Annus Mirabilis* or \"Miracle Year\") while working as a patent clerk in Bern, Switzerland. |\n| **1919** | Achieved worldwide fame after solar eclipse observations confirmed his general theory of relativity. |\n| **1933** | Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey. |\n| **1939** | Co-signed a letter to President Franklin D. Roosevelt warning of potential German nuclear weapons research, spurring the Manhattan Project. |\n| **1955** | Died in Princeton, New Jersey, at age 76, leaving behind an unfinished quest for a unified field theory. |\n\n*(Tip: If you'd like to save this conversation or easily pick up where you left off later, consider signing in to your Google Account.)*\n\nExplain the theory of relativity in simple terms -> Explain Albert Einstein's theories of special and general relativity in simple terms with everyday examples.\n\nExplore his 1905 Miracle Year papers -> What were the four papers Albert Einstein published in his 1905 Miracle Year, and why was each one important?\n\nLearn about his later life and pacifism -> Tell me about Albert Einstein's later life in Princeton, his political views, and his advocacy for pacifism and civil rights.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist widely regarded as one of the greatest and most influential scientists of all time. He is best known for developing the **theory of relativity** and making foundational contributions to **quantum mechanics**.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist widely regarded as one of the greatest and most influential scientists of all time. He is best known for developing the theory of relativity and making foundational contributions to quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Key Scientific Contributions",
+          "original_text": "Key Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Special Relativity (1905):** Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant regardless of the motion of the light source.\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation establishes that mass and energy are interchangeable, laying the theoretical groundwork for nuclear energy.\n* **The Photoelectric Effect (1905):** Demonstrated that light consists of discrete packets of energy (later called photons). This work earned him the **1921 Nobel Prize in Physics** and helped launch quantum theory.\n* **General Relativity (1915):** Redefined gravity not as an invisible force, but as the curvature of spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.\n* **Brownian Motion (1905):** Provided empirical evidence for the existence of atoms by mathematically explaining the random movement of particles suspended in a fluid.",
+          "original_text": "Special Relativity (1905): Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant regardless of the motion of the light source.\nMass–Energy Equivalence (E = mc^2): Derived from special relativity, this equation establishes that mass and energy are interchangeable, laying the theoretical groundwork for nuclear energy.\nThe Photoelectric Effect (1905): Demonstrated that light consists of discrete packets of energy (later called photons). This work earned him the 1921 Nobel Prize in Physics and helped launch quantum theory.\nGeneral Relativity (1915): Redefined gravity not as an invisible force, but as the curvature of spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.\nBrownian Motion (1905): Provided empirical evidence for the existence of atoms by mathematically explaining the random movement of particles suspended in a fluid.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### Life Overview",
+          "original_text": "Life Overview",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "markdown": "| Period | Milestone |\n| :--- | :--- |\n| **1879** | Born in Ulm, in the Kingdom of Württemberg, German Empire. |\n| **1905** | Published four groundbreaking papers (his *Annus Mirabilis* or \"Miracle Year\") while working as a patent clerk in Bern, Switzerland. |\n| **1919** | Achieved worldwide fame after solar eclipse observations confirmed his general theory of relativity. |\n| **1933** | Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey. |\n| **1939** | Co-signed a letter to President Franklin D. Roosevelt warning of potential German nuclear weapons research, spurring the Manhattan Project. |\n| **1955** | Died in Princeton, New Jersey, at age 76, leaving behind an unfinished quest for a unified field theory. |",
+          "original_text": "Period\tMilestone\n1879\tBorn in Ulm, in the Kingdom of Württemberg, German Empire.\n1905\tPublished four groundbreaking papers (his Annus Mirabilis or \"Miracle Year\") while working as a patent clerk in Bern, Switzerland.\n1919\tAchieved worldwide fame after solar eclipse observations confirmed his general theory of relativity.\n1933\tEmigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey.\n1939\tCo-signed a letter to President Franklin D. Roosevelt warning of potential German nuclear weapons research, spurring the Manhattan Project.\n1955\tDied in Princeton, New Jersey, at age 76, leaving behind an unfinished quest for a unified field theory.",
+          "table": {
+            "table_header": [
+              "Period",
+              "Milestone"
+            ],
+            "table_content": [
+              [
+                "1879",
+                "Born in Ulm, in the Kingdom of Württemberg, German Empire."
+              ],
+              [
+                "1905",
+                "Published four groundbreaking papers (his Annus Mirabilis or \"Miracle Year\") while working as a patent clerk in Bern, Switzerland."
+              ],
+              [
+                "1919",
+                "Achieved worldwide fame after solar eclipse observations confirmed his general theory of relativity."
+              ],
+              [
+                "1933",
+                "Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey."
+              ],
+              [
+                "1939",
+                "Co-signed a letter to President Franklin D. Roosevelt warning of potential German nuclear weapons research, spurring the Manhattan Project."
+              ],
+              [
+                "1955",
+                "Died in Princeton, New Jersey, at age 76, leaving behind an unfinished quest for a unified field theory."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "*(Tip: If you'd like to save this conversation or easily pick up where you left off later, consider signing in to your Google Account.)*",
+          "original_text": "(Tip: If you'd like to save this conversation or easily pick up where you left off later, consider signing in to your Google Account.)",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Explain the theory of relativity in simple terms -> Explain Albert Einstein's theories of special and general relativity in simple terms with everyday examples.",
+          "original_text": "Explain the theory of relativity in simple terms -> Explain Albert Einstein's theories of special and general relativity in simple terms with everyday examples.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Explore his 1905 Miracle Year papers -> What were the four papers Albert Einstein published in his 1905 Miracle Year, and why was each one important?",
+          "original_text": "Explore his 1905 Miracle Year papers -> What were the four papers Albert Einstein published in his 1905 Miracle Year, and why was each one important?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Learn about his later life and pacifism -> Tell me about Albert Einstein's later life in Princeton, his political views, and his advocacy for pacifism and civil rights.",
+          "original_text": "Learn about his later life and pacifism -> Tell me about Albert Einstein's later life in Princeton, his political views, and his advocacy for pacifism and civil rights.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

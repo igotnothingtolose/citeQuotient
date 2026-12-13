@@ -1,0 +1,16 @@
+{
+  "name": "@cq/emails",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Email templates sent through Resend (SP-29).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

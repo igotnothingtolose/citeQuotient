@@ -1,0 +1,52 @@
+# Applies the migrations in packages/db/supabase/migrations to the staging database
+# (step 01 section 4.5; decision S01-21). Run by hand from main once the founders approve a step:
+#   gh workflow run db-migrate.yml --ref main -f apply=true
+# Without apply=true it only lists the migrations staging has not applied yet.
+name: Database migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply the pending migrations (otherwise only list them)
+        type: boolean
+        default: false
+
+concurrency:
+  group: db-migrate-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    name: Staging database
+    # Only reviewed, merged code reaches the staging database.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Session pooler connection string of the staging project, entered by a founder.
+      STAGING_DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same CLI version as local development and CI (decision S01-19); a commit of v3.2.0.
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
+        with:
+          version: 2.117.0
+
+      - name: Check the connection secret is set
+        run: |
+          if [ -z "$STAGING_DATABASE_URL" ]; then
+            echo "::error::Add the STAGING_DATABASE_URL repository secret first (docs/runbooks/deployment.md)."
+            exit 1
+          fi
+
+      - name: Pending migrations
+        run: supabase db push --dry-run --db-url "$STAGING_DATABASE_URL" --workdir packages/db
+
+      - name: Apply
+        if: inputs.apply
+        run: supabase db push --yes --db-url "$STAGING_DATABASE_URL" --workdir packages/db

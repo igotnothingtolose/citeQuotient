@@ -1,0 +1,669 @@
+{
+  "id": "12041746-3391-0066-2000-26a47a310087",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-26a47a310087"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic"
+  },
+  "result": [
+    {
+      "keyword": "pizza",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1006886,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=pizza&hl=en&gl=GB&ie=UTF-8&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS",
+      "datetime": "2026-12-02 14:19:05 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "find_results_on",
+        "local_pack",
+        "organic",
+        "people_also_ask",
+        "images"
+      ],
+      "se_results_count": 99,
+      "pages_count": 1,
+      "items_count": 15,
+      "items": [
+        {
+          "type": "find_results_on",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "find_results_on_element",
+              "title": "Order Food Online from Best Pizza Takeaway in KY76XU | Pizza ...",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESZgHEIkXXfIMF3CoWMxdxEDLybHZldE3fAZhMr89bQBPLMEgxlWX1GREfeCH6bcQM4ne34rJqfLIkNgVuGxNtIF8dzC1BEJMXMqavZXSgTqBE-MOi57TMTOSaHizcBIK0hGRwsX3cng&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+              "source": "foodhub"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "The Best Pizza Places Delivery in Luton",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESlwEBxCJF1-9ZIQ8ltmfHdTih5ins3jwohm2mFgg5J2Kdxb9czHoE1hpQMP0Qz0C1--5OR2sbN_l9JBFKR5uPtjBjgO3XgXzm_vdgZU_34ugLJYq4CyEcNu-lyNEoWgPxbmYxiupKXVeR_5oQoedeSJFN4ihRJFX1MVFurxRCz79OCZ7_QfICd6OK7DwetJjxnI7-ARdl-wt-&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+              "source": "Tripadvisor"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "THE BEST 10 PIZZA PLACES IN HASTINGS, EAST SUSSEX ...",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAEScgHEIkXXSa8_xetHPvFXvSqyO2tRQKENxQX0Ccri-3G-zdcv5dOV_uVToIjQoWkzXFzEH8TnhmMQjmWo8yvYTlxu7wcseCZddbJDhaYD9opqsdzS90QCbqRgG4KF03dk0-zf34rmZXcFroSKnRqM0wVcbA&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+              "source": "Yelp"
+            },
+            {
+              "type": "find_results_on_element",
+              "title": "3 Best Pizza in Middlesbrough, UK - Expert Recommendations",
+              "domain": "google.com",
+              "url": "https://google.com/goto?url=CAESbwHEIkXX8Rp2Ed_YW6ZLpQ8hLT60f7XMFkcnN3kxcLiiupAZa9dNDcORYXyD-N-i-rBXpI0lo48EYOZTS0fb-dfVzutTTanYRNy1-kUMRtLT4BAwsLksYqxm5wDd4Mn1GTcYNc65bHfU_YD-vSEGDg&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+              "source": "threebestrated"
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "Crust Bros Pizza Covent Garden",
+          "description": "29 Bedford St \n\"Really light pizza dough and tasty toppings - very generous.\" \n",
+          "domain": "www.crustbros.co.uk",
+          "phone": "020 3034 0421",
+          "booking_url": null,
+          "url": "https://www.crustbros.co.uk/find-your-restaurant/covent-garden?utm_source=GMB&utm_medium=website_click&utm_campaign=crust-bros-covent-garden&utm_id=GMB",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 1700,
+            "rating_max": 5
+          },
+          "cid": "17820353906423378423",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "Breadstall Pizza",
+          "description": "92 Berwick St \n\"Crispy, fresh hot pizza , for a reasonable price and delicious flavours!\" \n",
+          "domain": "www.breadstall.com",
+          "phone": null,
+          "booking_url": null,
+          "url": "https://www.breadstall.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 1700,
+            "rating_max": 5
+          },
+          "cid": "2140288112563615677",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Fatto a Mano Covent Garden",
+          "description": "30 St Martin's Ln \n\"... were perfectly distributed and did not overwhelm the pizza dough.\" \n",
+          "domain": "www.fattoamanopizza.com",
+          "phone": "020 3345 0003",
+          "booking_url": null,
+          "url": "https://www.fattoamanopizza.com/locations/covent-garden-london/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 2100,
+            "rating_max": 5
+          },
+          "cid": "13311743875956888497",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "https://pizzasofuk.co.uk/index.php",
+          "url": "https://google.com/goto?url=CAESXgHEIkXXL40E6fXZYmyEKjiGmcGACS6_dLJ0EKI7JYwGlPNHWcItIbU5voiplda5WOdMMTvtICwVJrEPdSOQTKqtX6zXc5Tz3JE8Qo-fWw8W-DcXrh2GQ_5IFd3cM-c&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://pizzasofuk.co.uk",
+          "website_name": "pizzasofuk.co.uk",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[6]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "The Best Pizza Places Delivery in Luton",
+          "url": "https://google.com/goto?url=CAESlwEBxCJF11jsrblaqt-8zmoBBTdXrbz_GzYbGDpCYhHqqsHxP_4-jkX8MHye63arbPvNP0qQO55WMrNv1mRkNX1YpD6ETvFQvHHjEMWxn6zx27oFCqVKqMg9CQ4naFynnYDr0CPvLqfGLYY6iHfC56_qctbdxfyqHKJkouVgvjLoCkj3qJ3AIYYQ8YBJkNee_-VgQRy7oGOd&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.co.uk › ... › Luton",
+          "website_name": "Tripadvisor",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Best Pizza in Luton, Bedfordshire : Find Tripadvisor traveller reviews of Luton Pizza places and search by price, location, and more.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best Pizza in Luton, Bedfordshire"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[8]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Order Food Online from Best Pizza Takeaway in LL116RS",
+          "url": "https://google.com/goto?url=CAESZwHEIkXXSVJGzVTEhfzHsirKmZ9l-jDAH94LRiaROoRmLZAaSssRio3a9Pd8ITe8qTJ2NU5_bmWjOsb_5M9EiSKfpTBZ-387ri5snXZQOGykG6IZEJkUxNFxhZNlGYykrzX3K7wzUJ0&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://foodhub.co.uk › cuisine › pizza",
+          "website_name": "Foodhub",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Order food online from the best Pizza takeaway in LL116RS with doorstep delivery from a top Pizza restaurant. Enjoy fresh, authentic meals delivered fast ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Order food online from the best Pizza takeaway in LL116RS"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[10]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST Pizza Places Delivery in Reading",
+          "url": "https://google.com/goto?url=CAESlAEBxCJF111-kjM4WWYEjhOdOs9aIg4zB-CEzZQgTYIKp5511JrIlXYcKKkiv7mxESUejiNQyXEaW7ElhIARLybm85syUyTYSOQLYNR4NYH3Gg2VXqUjqEbuCBlzsiCn2YnjhXFou2LRwG07xveYB5DOrtaQrznQmlyMimna-KzLMleSGWgOOzVhhn7g5C0M_bzbRAM4&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › ... › Berkshire › Reading",
+          "website_name": "Tripadvisor",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Best Pizza in Reading, Berkshire: Find Tripadvisor traveller reviews of Reading Pizza places and search by price, location, and more.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "pizza from www.tripadvisor.com",
+              "url": "https://google.com/goto?url=CAESlAEBxCJF11KarLopR7GZ4Sj5_59HdqAqWQMQmVeQFJWcYGTn6_XKkeca2leNTn7x30zySyO7nzPKlzqsGJfzpSH6WUe_oKCRolfYeN5bwWzmDIt9PYf8PB93X8Q6tvbBwyn0m6oGwh23INWgJ5X6GCks6db72d4GcWcJ1L7cOADXgL2sFz1slYiYoRNCDw-K_b0SSax1&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+              "image_url": "https://api.dataforseo.com/cdn/i/12021418-0001-0066-0000-a826d904a74b:0"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Reading Pizza places"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[12]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the 2 hour rule for pizza?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the best flour for pizza dough?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Is there a McDonald's that does pizza?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Why is pizza famous?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "images",
+          "rank_group": 1,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[14]/div[1]",
+          "title": "Images",
+          "url": null,
+          "items": [
+            {
+              "type": "images_element",
+              "alt": "Pizza - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pizza",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT42gyQ1liQj64p6lxea1YyoMzzvkYO1SKcxJfONbsLd_qLmv5EkZ27wLM&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "East Roasted Veggie Pizza",
+              "url": "https://www.liveeatlearn.com/veggie-pizza/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdMzi3KFRx1pKPibcF0VxA5Gbjr5X2KOtYdrRiz8D7Cm2PP9s7Vvi_Rdo&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Pepperoni pizza",
+              "url": "https://www.procook.co.uk/the-pantry/recipe/pepperoni-pizza",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL1yM6QI_ca4oVhQnSWYeVDYh1dMIp6m41WSYQAUR8NeoxhPvaWiRemdw&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Easy Homemade Pizza Dough",
+              "url": "https://google.com/goto?url=CAESfwHEIkXXjUF8ZNV0amlmeRx-Ojg0Qrck8rRQSmHImVnOYYhsyxVVLUHkoUtOhNyQhH0X5-IhlTjxxeDQidHTtOR-tlcx3UwU-jtEX9wJt9gZnnoACBm34NogJMR-zNrAxYsXu2KGAmFbNHmNeacYt6simLlnz6C2hEzhfuBDQJY&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt06I9alDiJnldYM4Eh-OIdwvEsoHRMiRsg4KCBt-99g&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Garlic cheese pizza",
+              "url": "https://www.recipetineats.com/garlic-cheese-pizza/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1CowFUSw2DzZ98cejdrOiaZ2hK0EkD9FtIp2dlEi7vX0tsSc4EhjqxsI&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Pizza Margherita (Tomato, Basil, and Mozzarella Pizza)",
+              "url": "https://www.saveur.com/article/recipes/pizza-margherita-tomato-basil-and-mozzarella-pizza/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoK13YoWnqBakgFqZlb72dl3XCfqO0avmRYhanY7NgdnFKAQXpqyU7uzU&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Homemade Pizza",
+              "url": "https://www.tasteofhome.com/recipes/homemade-pizza/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm59kjWw2bIM5vnzi_7KgklvlxW2_x0O6GbroI3GqqUqB3lo3XJzkJu8U&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Easy Cheese and Tomato Pizza (Margherita Pizza)",
+              "url": "https://www.easypeasyfoodie.com/easy-cheese-and-tomato-pizza/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpKsoCLQfszytmsGrGCJXHQCiC3hdvUzwmb-tByGSq3jQ311zSvlYSr7I&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Chicken Parmesan Pizza",
+              "url": "https://olivesandlamb.com/chicken-parmesan-pizza/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2CLUUvZDlXdrj3ZiovgxjWpfOPcb8HcHke1_4CqMPi7wG7frB1MqWA6Q&s"
+            }
+          ],
+          "related_image_searches": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[16]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "https://eatapizzaonline.co.uk/index.php",
+          "url": "https://google.com/goto?url=CAESYwHEIkXXXOl9jAA1hDNjKyB0I6hXLnBbZ-r8CM_-LMw5fMZQuCvTFk9TSy88SuFSu1xiokbrZBY8LbF4HpyJ29hAMu8o3P6PuelH1kHXi4Ua9PnbTxhJ8mpYiENK0o-sbdQ2RQ&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://eatapizzaonline.co.uk",
+          "website_name": "eatapizzaonline.co.uk",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[18]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST 10 PIZZA PLACES IN HASTINGS, EAST ...",
+          "url": "https://google.com/goto?url=CAEScgHEIkXXLjZNlhwLclQzDZlUUI9RmMaplPJpBPrbqaY1wOj6y1GDx77d-FGcdDNip1ASCvYWmgrWWC0-nAWl8l8-WCRaLmAFyYpldcXcS6tpcQGj-jLGDrYETQ2Od2qYjU_6zFN0yxxsYIY13AvwasI69g&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://m.yelp.com › Restaurants › Pizza",
+          "website_name": "Yelp",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "These are some pizza places with a large number of reviews in Hastings, ESX: Italian Way (14 reviews). Venice Pizza (3 reviews). Fagins Diner (3 reviews). Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "pizza",
+            "Pizza"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://google.com/goto?url=CAESvgEBxCJF13arc9A5JSRZKQrcqEHl0xw3uRapuZS-6N_BPg3sor5BOtOKXmQVJiytJDI7vgq0iGQASrCwmfpMS0dKVoc8KwdnZ8cQIEBH4MMTz_-UxSIXeFE78yyFX3goHW_mJZkMFkoquXQh8m3bp58_0NFUmeDXxJCMLBB4vBbrSTx2nwsMTjWenWqkfWDo-gotaIQpW04CEKt09lNN6Gr_4EY1ND0F_-xfU8MnKRUfbLxvh-Yh4d8TOmqh5xbT&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+              "domain": "google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[20]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "https://pizzatimetakeaway.co.uk/index",
+          "url": "https://google.com/goto?url=CAESYQHEIkXXDb2nclp64m13HUZ-JPuSUjJYUg3jZVWHkFQMCiQA1F9nC_Tt7wwO9niljEf7JVWUm2vuiE1mMveOK14x74iFwAWocaEI0Suo8dv_ie-FtPhTa_xoFIEtZl8W4dM&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://pizzatimetakeaway.co.uk › ...",
+          "website_name": "pizzatimetakeaway.co.uk",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[22]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "THE BEST Pizza Places Delivery in Milton Keynes",
+          "url": "https://google.com/goto?url=CAESoAEBxCJF11cI5C_VR-p1qFEG1bE1e85UVL2MLyxXI3wnFFc3st-J0jS4KTEVg6KFFMe4z_WdCqKbb01TqPWMCa5IDFv-BwsylygzoEgpPS4qAbTbWVnaJ6gAWQWgaroyqdCGViRoqiDCYo9VJQGsXhZ85vQ_0Q_rwj0-k9O0NKJIZ2KaIbbDGErqUmEZGQOpl5wSmP3334CxyCiRPRS8kDOw&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.tripadvisor.com › ... › Milton Keynes",
+          "website_name": "Tripadvisor",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Best Pizza in Milton Keynes, Buckinghamshire : Find Tripadvisor traveller reviews of Milton Keynes Pizza places and search by price, ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Best Pizza in Milton Keynes, Buckinghamshire"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 15,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[24]/div[1]/div[1]",
+          "domain": "google.com",
+          "title": "Order Food Online from Best Pizza Takeaway in BB126RG",
+          "url": "https://google.com/goto?url=CAESZwHEIkXX8SMuR2Pxrtx3-rPqSy_onqvH_4CH6SCFH389Dwzr5FR85v0FIfDv3JCxGC4Y8VP6HMj1Q8z6afOeLhnrUZK6CVBGpPt46ysx3q_rFbEyzPtWrMqTc3plLS8rmx5OtWdupOU&gsessionid=GY11VUv3sadEQnPwdVxvfv1ehzk-AfR1FCKxYI24O_YqnFfKeMoU8w",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://foodhub.co.uk › cuisine › pizza",
+          "website_name": "Foodhub",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Order food online from the best Pizza takeaway in BB126RG with doorstep delivery from a top Pizza restaurant. Enjoy fresh, authentic meals delivered fast ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Order food online from the best Pizza takeaway in BB126RG"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

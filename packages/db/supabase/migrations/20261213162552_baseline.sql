@@ -1,0 +1,7 @@
+-- Baseline (step 01): the first migration, so the pipeline is proven before any table exists.
+-- It applies to the local database (`pnpm db:reset`) and to staging (the "Database migrations"
+-- workflow), and the Supabase CLI records it in supabase_migrations.schema_migrations.
+--
+-- Step 03 adds the accounts, workspaces and data model, with row-level security on every table.
+-- Create migrations with `pnpm db:generate` (from src/schema.ts) or
+-- `pnpm db:generate --custom --name=<name>` (hand-written SQL); never edit an applied migration.

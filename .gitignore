@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and caches
+.next/
+dist/
+out/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+.eslintcache
+next-env.d.ts
+
+# Environment files: only the example is committed (SP-32)
+.env
+.env.*
+!.env.example
+
+# Logs, OS and editor files
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Python (tools/run_test)
+__pycache__/
+*.pyc
+
+# run_test.py output: week-1 repeat raw files go to R2, never to the repo (step 02)
+tools/run_test/output*/
+
+# Supabase CLI local state
+packages/db/supabase/.branches/
+packages/db/supabase/.temp/
+
+# The founders' original roadmap folder; the tracked copy lives in docs/roadmap/
+/phase1-roadmap_1/

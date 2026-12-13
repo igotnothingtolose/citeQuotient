@@ -1,0 +1,231 @@
+{
+  "id": "12041746-3391-0066-2000-413b4226cc2c",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-413b4226cc2c"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-02 18:59:35 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[7]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:32)\n![File:Albert Einstein Head.jpg - Wikimedia Commons](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:33)\n![Albert Einstein (1948) by Yousuf Karsh - For Sale | Artsy](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:34)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:35)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:36)\n![7 facts about Albert Einstein that may surprise you ...](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:37)\n![Albert Einstein | Scholars | Institute for Advanced Study](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:38)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:39)\n\n**Albert Einstein** (March 14, 1879 – April 18, 1955) was a  [Highlight start] **German-born theoretical physicist** [Highlight end] widely acknowledged as one of the most influential and recognizable scientists in human history.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)\n\n#### Major Scientific Contributions\n\n- **Theory of Relativity:** He developed the **special theory of relativity** (1905) and the **general theory of relativity** (1915), which fundamentally revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)\n- **Mass–Energy Equivalence:** He formulated the world-famous equation **E = mc²** , proving that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** He explained the photoelectric effect, demonstrating that light can behave as a stream of particles (quanta), which earned him the **1921 Nobel Prize in Physics** (awarded in 1922).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)\n- **Other Work:** He made foundational contributions to **Brownian motion** , quantum theory, and statistical mechanics.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Life and Career\n\n- **Early Years & Education:** Born in **Ulm, Württemberg, Germany** , he grew up in Munich and later studied at the **ETH Zürich** in Switzerland.\n- **Patent Office & Breakthrough Year:** While working as an examiner at the **Swiss Patent Office** in Bern, he published his miraculous *Annus Mirabilis* (Miracle Year) papers in 1905.\n- **Emigration to the U.S.:** Facing the rise of the Nazi regime in Germany because of his Jewish heritage, Einstein moved to the United States in 1933 and became a **U.S. citizen in 1940** , working at the **Institute for Advanced Study** in Princeton, New Jersey.\n- **Humanism & Activism:** Beyond physics, he was a vocal advocate for **pacifism, civil rights, and Zionism** , and used his global platform to speak on social and political issues.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)\n\nWould you like to explore a specific aspect of **Albert Einstein's life** , his **theories of relativity** , or his **letters and political activism**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": null,
+              "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:16)\n![File:Albert Einstein Head.jpg - Wikimedia Commons](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:17)\n![Albert Einstein (1948) by Yousuf Karsh - For Sale | Artsy](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:18)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:19)\n![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:20)\n![7 facts about Albert Einstein that may surprise you ...](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:21)\n![Albert Einstein | Scholars | Institute for Advanced Study](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:22)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:23)",
+              "links": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:24"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "File:Albert Einstein Head.jpg - Wikimedia Commons",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:25"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein (1948) by Yousuf Karsh - For Sale | Artsy",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:26"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | Biography, Relativity, Education ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:27"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:28"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "7 facts about Albert Einstein that may surprise you ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:29"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | Scholars | Institute for Advanced Study",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:30"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | Biography, Relativity, Education ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12021859-0001-0139-0000-cfde86664b1c:31"
+                }
+              ],
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (March 14, 1879 – April 18, 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely acknowledged as one of the most influential and recognizable scientists in human history.",
+              "markdown": "**Albert Einstein** (March 14, 1879 – April 18, 1955) was a  [Highlight start] **German-born theoretical physicist** [Highlight end] widely acknowledged as one of the most influential and recognizable scientists in human history.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "German-born theoretical physicist (14 March 1879 – 18 April 1955); Physics: special relativity; general relativity; mass–energy eq..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.alberteinstein.com",
+                  "domain": "www.alberteinstein.com",
+                  "url": "https://www.alberteinstein.com/",
+                  "title": "Albert Einstein – The Official Website of Albert Einstein",
+                  "text": "Albert Einstein was a theoretical physicist and the most famous scientist in human history. He developed the general theory of rel..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Contributions",
+              "text": "Theory of Relativity: He developed the special theory of relativity (1905) and the general theory of relativity (1915), which fundamentally revolutionized our understanding of space, time, gravity, and the universe. Mass–Energy Equivalence: He formulated the world-famous equation E = mc², proving that mass and energy are interchangeable. Photoelectric Effect: He explained the photoelectric effect, demonstrating that light can behave as a stream of particles (quanta), which earned him the 1921 Nobel Prize in Physics (awarded in 1922). Other Work: He made foundational contributions to Brownian motion, quantum theory, and statistical mechanics.",
+              "markdown": "- **Theory of Relativity:** He developed the **special theory of relativity** (1905) and the **general theory of relativity** (1915), which fundamentally revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)\n- **Mass–Energy Equivalence:** He formulated the world-famous equation **E = mc²** , proving that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** He explained the photoelectric effect, demonstrating that light can behave as a stream of particles (quanta), which earned him the **1921 Nobel Prize in Physics** (awarded in 1922).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)\n- **Other Work:** He made foundational contributions to **Brownian motion** , quantum theory, and statistical mechanics.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist. Swiss citizen (from 1901). Career: Swiss Patent Office; University of Zurich; pacifism; civil rights; Zionism."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.alberteinstein.com",
+                  "domain": "www.alberteinstein.com",
+                  "url": "https://www.alberteinstein.com/",
+                  "title": "Albert Einstein – The Official Website of Albert Einstein",
+                  "text": "Einstein was also known as a philosopher and humanist who was keenly interested in and concerned about the affairs of the world."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Life and Career",
+              "text": "Early Years & Education: Born in Ulm, Württemberg, Germany, he grew up in Munich and later studied at the ETH Zürich in Switzerland. Patent Office & Breakthrough Year: While working as an examiner at the Swiss Patent Office in Bern, he published his miraculous Annus Mirabilis (Miracle Year) papers in 1905. Emigration to the U.S.: Facing the rise of the Nazi regime in Germany because of his Jewish heritage, Einstein moved to the United States in 1933 and became a U.S. citizen in 1940, working at the Institute for Advanced Study in Princeton, New Jersey. Humanism & Activism: Beyond physics, he was a vocal advocate for pacifism, civil rights, and Zionism, and used his global platform to speak on social and political issues.",
+              "markdown": "- **Early Years & Education:** Born in **Ulm, Württemberg, Germany** , he grew up in Munich and later studied at the **ETH Zürich** in Switzerland.\n- **Patent Office & Breakthrough Year:** While working as an examiner at the **Swiss Patent Office** in Bern, he published his miraculous *Annus Mirabilis* (Miracle Year) papers in 1905.\n- **Emigration to the U.S.:** Facing the rise of the Nazi regime in Germany because of his Jewish heritage, Einstein moved to the United States in 1933 and became a **U.S. citizen in 1940** , working at the **Institute for Advanced Study** in Princeton, New Jersey.\n- **Humanism & Activism:** Beyond physics, he was a vocal advocate for **pacifism, civil rights, and Zionism** , and used his global platform to speak on social and political issues.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist. Swiss citizen (from 1901). Career: Swiss Patent Office; University of Zurich; pacifism; civil rights; Zionism."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "www.alberteinstein.com",
+                  "domain": "www.alberteinstein.com",
+                  "url": "https://www.alberteinstein.com/",
+                  "title": "Albert Einstein – The Official Website of Albert Einstein",
+                  "text": "Einstein was also known as a philosopher and humanist who was keenly interested in and concerned about the affairs of the world."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore a specific aspect of Albert Einstein's life, his theories of relativity, or his letters and political activism ?",
+              "markdown": "Would you like to explore a specific aspect of **Albert Einstein's life** , his **theories of relativity** , or his **letters and political activism**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein: German-born theoretical physicist. Swiss citizen (from 1901). Career: Swiss Patent Office; University of Zurich; pacifism; civil rights; Zionism."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "www.alberteinstein.com",
+              "domain": "www.alberteinstein.com",
+              "url": "https://www.alberteinstein.com/",
+              "title": "Albert Einstein – The Official Website of Albert Einstein",
+              "text": "Einstein was also known as a philosopher and humanist who was keenly interested in and concerned about the affairs of the world."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

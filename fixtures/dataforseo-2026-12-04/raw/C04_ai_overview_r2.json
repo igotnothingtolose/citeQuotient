@@ -1,0 +1,1768 @@
+{
+  "id": "12041753-3391-0066-0000-8469253011f2",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0669 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-8469253011f2"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best vitamin c serum under 1000 in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C04|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best vitamin c serum under 1000 in india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20vitamin%20c%20serum%20under%201000%20in%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 18:05:57 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[9]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Facial Serums",
+            "url": "https://www.google.com/search?q=facial+serums+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAkqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyEQgJEg1GYWNpYWwgU2VydW1zYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAB6BAgeEAI",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Under ₹150",
+            "url": "https://www.google.com/search?q=best+vitamin+c+serum+under+1000+in+india+under+150&hl=en&gl=IN&shoprs=Eg0SCxEAAAAAo-GhQRgBGAUqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyJQgFEgxVbmRlciDigrkxNTAYAiINEgsRAAAAAKPhoUEYASoCGAFYw5IhYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAF6BAgeEAM",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Men's",
+            "url": "https://www.google.com/search?q=men's+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyFQgBEgVNZW4nczoKCKDbLRCv2y0wA1jDkiFgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAJ6BAgeEAQ",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Reviews",
+            "url": "https://www.google.com/search?q=reviews+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GBIqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyCwgSEgdSZXZpZXdzYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAN6BAgeEAU",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Price",
+            "url": "https://www.google.com/search?q=price+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GBIqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyCQgSEgVQcmljZWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAR6BAgeEAY",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For Oily Skin",
+            "url": "https://www.google.com/search?q=best+vitamin+c+serum+under+1000+for+oily+skin+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyHwgBEg1Gb3IgT2lseSBTa2luGAI6Cgiy-DsQtPg7MABYw5IhYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAV6BAgeEAc",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For Dry Skin",
+            "url": "https://www.google.com/search?q=best+vitamin+c+serum+under+1000+for+dry+skin+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyHggBEgxGb3IgRHJ5IFNraW4YAjoKCLL4OxCz-DswAFjDkiFgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAZ6BAgeEAg",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For All Skin Types",
+            "url": "https://www.google.com/search?q=best+vitamin+c+serum+under+1000+for+all+skin+types+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyJAgBEhJGb3IgQWxsIFNraW4gVHlwZXMYAjoKCLL4OxC1-DswAFjDkiFgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAd6BAgeEAk",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Organic",
+            "url": "https://www.google.com/search?q=organic+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyFwgBEgdPcmdhbmljOgoIhuA8EIfgPDADWMOSIWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAh6BAgeEAo",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Anti-ageing",
+            "url": "https://www.google.com/search?q=anti-ageing+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyGwgBEgtBbnRpLWFnZWluZzoKCOzhLRCh2y0wAFjDkiFgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAl6BAgeEAs",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Facial Moisturisers",
+            "url": "https://www.google.com/search?q=facial+moisturisers+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAkqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyFwgJEhNGYWNpYWwgTW9pc3R1cmlzZXJzYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAp6BAgeEAw",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Hyperpigmentation",
+            "url": "https://www.google.com/search?q=hyperpigmentation+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyIwgBEhFIeXBlcnBpZ21lbnRhdGlvbjoMCLKArAIQtICsAjAAWMOSIWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAt6BAgeEA0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Garnier",
+            "url": "https://www.google.com/search?q=garnier+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyFwgBEgdHYXJuaWVyOgoIg_M8EN_iPTABWMOSIWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKAx6BAgeEA4",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "For Combination Skin",
+            "url": "https://www.google.com/search?q=best+vitamin+c+serum+under+1000+for+combination+skin+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyJggBEhRGb3IgQ29tYmluYXRpb24gU2tpbhgCOgoIsvg7EOrqPDAAWMOSIWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKA16BAgeEA8",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Brand",
+            "url": "https://www.google.com/search?q=brand+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GBIqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyCQgSEgVCcmFuZGAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKA56BAgeEBA",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Wrinkles",
+            "url": "https://www.google.com/search?q=wrinkles+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyGggBEghXcmlua2xlczoMCLKArAIQtoCsAjAAWMOSIWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKA96BAgeEBE",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Eye Creams",
+            "url": "https://www.google.com/search?q=eye+creams+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAkqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyDggJEgpFeWUgQ3JlYW1zYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBB6BAgeEBI",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Online",
+            "url": "https://www.google.com/search?q=online+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GBIqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyCggSEgZPbmxpbmVgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBF6BAgeEBM",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "10 – 20ml",
+            "url": "https://www.google.com/search?q=10ml+to+20ml+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=EhoqGAiyqj4SEgkAAAAAAAAkQBEAAAAAAAA0QBgBKihiZXN0IHZpdGFtaW4gYyBzZXJ1bSB1bmRlciAxMDAwIGluIGluZGlhMkcIARILMTAg4oCTIDIwbWwiGioYCLKqPhISCQAAAAAAACRAEQAAAAAAADRAKhAKDDEwbWwgdG8gMjBtbBgBOggIsqo-EAAwBljDkiFgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBJ6BAgeEBQ",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "20 – 30ml",
+            "url": "https://www.google.com/search?q=20ml+to+30ml+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=EhoqGAiyqj4SEgkAAAAAAAA0QBEAAAAAAAA-QBgBKihiZXN0IHZpdGFtaW4gYyBzZXJ1bSB1bmRlciAxMDAwIGluIGluZGlhMkcIARILMjAg4oCTIDMwbWwiGioYCLKqPhISCQAAAAAAADRAEQAAAAAAAD5AKhAKDDIwbWwgdG8gMzBtbBgBOggIsqo-EAAwBljDkiFgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBN6BAgeEBU",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Over 30ml",
+            "url": "https://www.google.com/search?q=over+30ml+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=EhEqDwiyqj4SCQkAAAAAAAA-QBgBKihiZXN0IHZpdGFtaW4gYyBzZXJ1bSB1bmRlciAxMDAwIGluIGluZGlhMi4IARIJT3ZlciAzMG1sIhEqDwiyqj4SCQkAAAAAAAA-QCoCGAE6CAiyqj4QADAGWMOSIWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBR6BAgeEBY",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Body Lotions",
+            "url": "https://www.google.com/search?q=body+lotions+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAkqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyEAgJEgxCb2R5IExvdGlvbnNgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBV6BAgeEBc",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Myntra",
+            "url": "https://www.google.com/search?q=myntra+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAIqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyCggCEgZNeW50cmFYw5IhYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBZ6BAgeEBg",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "On sale",
+            "url": "https://www.google.com/search?q=best+vitamin+c+serum+under+1000+in+india+sale&hl=en&gl=IN&shoprs=EgRKAggBGAYqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyEwgGEgdPbiBzYWxlGAIiBEoCCAFYw5IhYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBd6BAgeEBk",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "1mg",
+            "url": "https://www.google.com/search?q=1mg+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAIqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyBwgCEgMxbWdYw5IhYAE&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBh6BAgeEBo",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Moisturisers",
+            "url": "https://www.google.com/search?q=moisturisers+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAkqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyEAgJEgxNb2lzdHVyaXNlcnNgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBl6BAgeEBs",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Collagen Boosting",
+            "url": "https://www.google.com/search?q=collagen+boosting+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAEqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyIQgBEhFDb2xsYWdlbiBCb29zdGluZzoKCOzhLRDG2y0wAFjDkiFgAQ&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBp6BAgeEBw",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "meesho.com",
+            "url": "https://www.google.com/search?q=meesho.com+best+vitamin+c+serum+under+1000+in+india&hl=en&gl=IN&shoprs=GAIqKGJlc3Qgdml0YW1pbiBjIHNlcnVtIHVuZGVyIDEwMDAgaW4gaW5kaWEyDggCEgptZWVzaG8uY29tWMOSIWAB&sa=X&ved=2ahUKEwjcrqKbq7qYAxX5SGwGHcMBNVEQip4GKBt6BAgeEB0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "popular_products",
+        "people_also_ask",
+        "video",
+        "organic"
+      ],
+      "se_results_count": 107,
+      "pages_count": 1,
+      "items_count": 12,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "` [Highlight start] Several strong Vitamin C serums under ₹1,000 in India fit different skin needs and experience levels, generally ranging from around ₹400 to ₹600 [Highlight end] `.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop)[[2]](https://skincarewala.in/vitamin-c-serum-for-bright-skin/)[[3]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:886305048623390099,catalogid:10026276995609489373,gpcid:17521147488897644282,mid:576462569850641742&ibp=oshop)\n\n### Gentle & Beginner-Friendly Picks\n\n\n---\n\n[![The Derma Co 5% Vitamin C Daily Face Serum (30ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:10)\nThe Derma Co 5% Vitamin C Daily Face Serum (30ml) | The Derma Co&amp; more | 4.5(53)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462826603910956,imageDocid:6426554114993828806,gpcid:4948453487713152913,headlineOfferDocid:12134699536293694971,catalogid:11878028696914727848,productDocid:10617765213733445433,rds:PC_4948453487713152913%7CPROD_PC_4948453487713152913&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIEBAC) \n\nA mild daily option priced around ₹472–₹549 (listed at ₹472 on The Derma Co and ₹483 on [Amazon.in](https://www.amazon.in/Derma-Co-Vitamin-Multivitamin-Illumination/dp/B09X7CN7Q3?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A61C6NUFGVGS7)). It pairs 5% Vitamin C with ferulic acid and multivitamins for quick, non-sticky absorption, making it gentle enough for first-time users or sensitive skin.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:10617765213733445433,catalogid:11878028696914727848,gpcid:4948453487713152913,mid:576462826603910956&ibp=oshop)\n\n---\n\n[![Pilgrim 10% Vitamin C Face Serum For Daily Brightness (30ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:11)\nPilgrim 10% Vitamin C Face Serum For Daily Brightness (30ml) | JioMart Grocery&amp; more | 4.6(534)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462886180276463,imageDocid:6485789000516376514,gpcid:9604111871006869769,headlineOfferDocid:10025209658619873743,catalogid:18364856236115660551,productDocid:2540082692629772135,rds:PC_9604111871006869769%7CPROD_PC_9604111871006869769&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIEBAP) \n\nPriced around ₹493 (regularly ₹645 on Pilgrim). It combines 10% 3-O-Ethyl Ascorbic Acid with 5% niacinamide and cica to brighten and support the skin barrier; aggregated user reviews average 4.6/5 stars for lightweight absorption and gentleness, though some users note occasional breakouts.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop)\n\n### Higher-Strength & Pigmentation Picks\n\n\n---\n\n[![Plum 15% Vitamin C Face Serum With Mandarin (20ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:12)\nPlum 15% Vitamin C Face Serum With Mandarin (20ml) | JioMart&amp; more | 4.5(5.7K)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462569850641742,imageDocid:3915033061034279676,gpcid:17521147488897644282,headlineOfferDocid:12304249568281229329,catalogid:10026276995609489373,productDocid:886305048623390099,rds:PC_17521147488897644282%7CPROD_PC_17521147488897644282&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAC) \n\nTypically priced around ₹440–₹600 (₹449 on [Amazon.in](https://www.amazon.in/Plum-Combination-Pigmentation-Non-Irritating-Hydrating/dp/B095PRGHDX?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A1PDPV3K0BFW6T) and ₹550 on [1mg](https://www.1mg.com/otc/plum-mandarin-vitamin-c-15-face-serum-fragrance-free-glow-boost-face-care-product-otc717125?srsltid=AYCX9vJk_iIEHZ4uZfkYkquQHv2pkjPEe_J3HUEA4nBO54212sC2eQehQmU) ), this fragrance-free formula uses ethyl ascorbic acid, mandarin, and kakadu plum to target dark spots and dullness . Aggregated reviews average 4.5/5 stars for a quick-absorbing, hydrating glow, though a portion of reviewers report breakouts—so patch-testing helps.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:886305048623390099,catalogid:10026276995609489373,gpcid:17521147488897644282,mid:576462569850641742&ibp=oshop)\n\n---\n\n[![Pilgrim 15% Vitamin C Serum for Glowing Face (20ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:13)\nPilgrim 15% Vitamin C Serum for Glowing Face (20ml) | Pilgrim&amp; more | 4.6(153)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462575674253629,imageDocid:18203127829171011106,gpcid:6505571520345118327,headlineOfferDocid:5681384846799662983,catalogid:8538521115846156129,productDocid:2356279978728584705,rds:PC_15897517997505038072%7CPROD_PC_15897517997505038072&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAQ) \n\nUsually around ₹437–₹545 (₹437 on Pilgrim and ₹545 on [Maccaron](https://maccaron.in/en/products/pilgrim_15-vitamin-c-face-serum-for-advanced-brightness-20ml-reduces-hyperpigmentation/98725/?srsltid=AYCX9vIX_rlru-ddqCTfg9uVmWAFzw-gwvtQX3NcSOPYqiEEUfYVZGYjsEI) ), it pairs 15% 3-O-Ethyl Ascorbic Acid with ferulic acid, Vitamin E, and kakadu plum in a fragrance-free base for stronger brightening.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2356279978728584705,catalogid:8538521115846156129,gpcid:6505571520345118327,mid:576462575674253629&ibp=oshop)\n\n---\n\n[![Hyphen 10% Vitamin C 1% Vitamin E &amp; Ferulic Acid Serum](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:14)\nHyphen 10% Vitamin C 1% Vitamin E &amp; Ferulic Acid Serum | Hyphen&amp; more | 4.7(160)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462896466681470,imageDocid:185308726866125860,gpcid:455234995673230437,headlineOfferDocid:5629427430485651697,catalogid:6355054472216024659,productDocid:7148106334902090438,rds:PC_9265652738643458471%7CPROD_PC_9265652738643458471&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAd) \n\nPriced around ₹575 on Hyphen, this lightweight formula combines Vitamin C with Vitamin E and ferulic acid for daily antioxidant protection and evening out tone.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:7148106334902090438,catalogid:6355054472216024659,gpcid:455234995673230437,mid:576462896466681470&ibp=oshop)For more budget-focused roundups, see [Skincarewala's Vitamin C serum guide](https://skincarewala.in/vitamin-c-serum-for-bright-skin/) or browse [Nykaa's Vitamin C serum listings](https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile) . Always apply sunscreen during the day when using Vitamin C, and introduce higher strengths gradually.[[1]](https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile)[[2]](https://skincarewala.in/vitamin-c-serum-for-bright-skin/)[[3]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop)[[4]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2356279978728584705,catalogid:8538521115846156129,gpcid:6505571520345118327,mid:576462575674253629&ibp=oshop)To help narrow this down, what is your **skin type** (oily, dry, combination, or sensitive), and are you looking to target **dullness, dark spots, or beginner-friendly daily glow**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "[Highlight start] Several strong Vitamin C serums under ₹1,000 in India fit different skin needs and experience levels, generally ranging from around ₹400 to ₹600 [Highlight end] .",
+              "markdown": "` [Highlight start] Several strong Vitamin C serums under ₹1,000 in India fit different skin needs and experience levels, generally ranging from around ₹400 to ₹600 [Highlight end] `.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop)[[2]](https://skincarewala.in/vitamin-c-serum-for-bright-skin/)[[3]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:886305048623390099,catalogid:10026276995609489373,gpcid:17521147488897644282,mid:576462569850641742&ibp=oshop)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop",
+                  "title": "Pilgrim 10% Vitamin C Face Serum For Daily Brightness 5% Niacinamide",
+                  "text": "Description: Achieve glowing, brighter skin in just 5 days with the advanced 2.0 formula, now enriched with 10% Vitamin C (3-O-Eth..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "skincarewala.in",
+                  "domain": "skincarewala.in",
+                  "url": "https://skincarewala.in/vitamin-c-serum-for-bright-skin/",
+                  "title": "Best Vitamin C Serum for Bright Skin Under ₹500 in India 2026",
+                  "text": "Maine yeh sab personally try kiye hain different times pe, aur honest opinions de rahi hoon. 1. Minimalist Vitamin C 10% Face Seru..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:886305048623390099,catalogid:10026276995609489373,gpcid:17521147488897644282,mid:576462569850641742&ibp=oshop",
+                  "title": "Plum 15% Vitamin C Face Serum With Mandarin",
+                  "text": "Get a glow like never before with Plum's all new 15% Vitamin C Serum. Tried & tested. Reduces dark spots by 30% and enhances glow."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Gentle & Beginner-Friendly Picks",
+              "text": "The Derma Co 5% Vitamin C Daily Face Serum (30ml) ₹472.00 The Derma Co & more 4.5 (53) A mild daily option priced around ₹472–₹549 (listed at ₹472 on The Derma Co and ₹483 on Amazon.in ). It pairs 5% Vitamin C with ferulic acid and multivitamins for quick, non-sticky absorption, making it gentle enough for first-time users or sensitive skin. Pilgrim 10% Vitamin C Face Serum For Daily Brightness (30ml) ₹327.00 JioMart Grocery & more 4.6 (534) Priced around ₹493 (regularly ₹645 on Pilgrim). It combines 10% 3-O-Ethyl Ascorbic Acid with 5% niacinamide and cica to brighten and support the skin barrier; aggregated user reviews average 4.6/5 stars for lightweight absorption and gentleness, though some users note occasional breakouts.",
+              "markdown": "---\n\n[![The Derma Co 5% Vitamin C Daily Face Serum (30ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:5)\nThe Derma Co 5% Vitamin C Daily Face Serum (30ml) | The Derma Co&amp; more | 4.5(53)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462826603910956,imageDocid:6426554114993828806,gpcid:4948453487713152913,headlineOfferDocid:12134699536293694971,catalogid:11878028696914727848,productDocid:10617765213733445433,rds:PC_4948453487713152913%7CPROD_PC_4948453487713152913&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIEBAC) \n\nA mild daily option priced around ₹472–₹549 (listed at ₹472 on The Derma Co and ₹483 on [Amazon.in](https://www.amazon.in/Derma-Co-Vitamin-Multivitamin-Illumination/dp/B09X7CN7Q3?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A61C6NUFGVGS7)). It pairs 5% Vitamin C with ferulic acid and multivitamins for quick, non-sticky absorption, making it gentle enough for first-time users or sensitive skin.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:10617765213733445433,catalogid:11878028696914727848,gpcid:4948453487713152913,mid:576462826603910956&ibp=oshop)\n\n---\n\n[![Pilgrim 10% Vitamin C Face Serum For Daily Brightness (30ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:6)\nPilgrim 10% Vitamin C Face Serum For Daily Brightness (30ml) | JioMart Grocery&amp; more | 4.6(534)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462886180276463,imageDocid:6485789000516376514,gpcid:9604111871006869769,headlineOfferDocid:10025209658619873743,catalogid:18364856236115660551,productDocid:2540082692629772135,rds:PC_9604111871006869769%7CPROD_PC_9604111871006869769&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIEBAP) \n\nPriced around ₹493 (regularly ₹645 on Pilgrim). It combines 10% 3-O-Ethyl Ascorbic Acid with 5% niacinamide and cica to brighten and support the skin barrier; aggregated user reviews average 4.6/5 stars for lightweight absorption and gentleness, though some users note occasional breakouts.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "The Derma Co 5% Vitamin C Daily Face Serum (30ml)₹472.00The Derma Co& more4.5(53)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462826603910956,imageDocid:6426554114993828806,gpcid:4948453487713152913,headlineOfferDocid:12134699536293694971,catalogid:11878028696914727848,productDocid:10617765213733445433,rds:PC_4948453487713152913%7CPROD_PC_4948453487713152913&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIEBAC",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Amazon.in",
+                  "description": null,
+                  "url": "https://www.amazon.in/Derma-Co-Vitamin-Multivitamin-Illumination/dp/B09X7CN7Q3?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A61C6NUFGVGS7",
+                  "domain": "www.amazon.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Pilgrim 10% Vitamin C Face Serum For Daily Brightness (30ml)₹327.00JioMart Grocery& more4.6(534)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462886180276463,imageDocid:6485789000516376514,gpcid:9604111871006869769,headlineOfferDocid:10025209658619873743,catalogid:18364856236115660551,productDocid:2540082692629772135,rds:PC_9604111871006869769%7CPROD_PC_9604111871006869769&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIEBAP",
+                  "domain": "www.google.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:10617765213733445433,catalogid:11878028696914727848,gpcid:4948453487713152913,mid:576462826603910956&ibp=oshop",
+                  "title": "The Derma Co 5% Vitamin C Daily Face Serum",
+                  "text": "The Derma Co 5% Vitamin C Daily Face Serum with Ferulic Acid & Multivitamin has the power of Ferulic Acid that lightens pigmentati..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop",
+                  "title": "Pilgrim 10% Vitamin C Face Serum For Daily Brightness 5% Niacinamide",
+                  "text": "Description: Achieve glowing, brighter skin in just 5 days with the advanced 2.0 formula, now enriched with 10% Vitamin C (3-O-Ethyl Ascorbic Acid) and 5% Niacinamide for even faster, more effective results. This upgraded serum not only brightens and fades dark spots but also features gentle Korean Cica and advanced skin boosters for longer-lasting, transformative effects. Clinically tested and suitable for all skin types, including sensitive skin, it evens out skin tone and promotes a smoother, balanced complexion. 3-O-Ethyl Ascorbic Acid, the most stable form of Vitamin C, enhances radiance while providing a powerful antioxidant boost, protecting your skin from environmental damage. Niacinamide reduces pigmentation, strengthens the skin barrier, and brightens, with soothing properties ideal for sensitive skin. The formula also contains Australian Kakadu Plum, a rich source of Vitamin C that improves texture and radiance. With Melanin Blocking Technology, this serum effectively reduces dark spots and uneven pigmentation for a brighter, clearer complexion. Experience noticeable results with this enhanced formula that brightens, protects, and strengthens your skin’s health for glowing, even skin in just 5 days."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Higher-Strength & Pigmentation Picks",
+              "text": "Plum 15% Vitamin C Face Serum With Mandarin (20ml) ₹483.00 JioMart & more 4.5 (5.7K) Typically priced around ₹440–₹600 (₹449 on Amazon.in and ₹550 on 1mg ), this fragrance-free formula uses ethyl ascorbic acid, mandarin, and kakadu plum to target dark spots and dullness. Aggregated reviews average 4.5/5 stars for a quick-absorbing, hydrating glow, though a portion of reviewers report breakouts—so patch-testing helps. Pilgrim 15% Vitamin C Serum for Glowing Face (20ml) ₹437.00 ₹595 Pilgrim & more 4.6 (153) Usually around ₹437–₹545 (₹437 on Pilgrim and ₹545 on Maccaron ), it pairs 15% 3-O-Ethyl Ascorbic Acid with ferulic acid, Vitamin E, and kakadu plum in a fragrance-free base for stronger brightening. Hyphen 10% Vitamin C 1% Vitamin E & Ferulic Acid Serum ₹575.00 Hyphen & more 4.7 (160) Priced around ₹575 on Hyphen, this lightweight formula combines Vitamin C with Vitamin E and ferulic acid for daily antioxidant protection and evening out tone.",
+              "markdown": "---\n\n[![Plum 15% Vitamin C Face Serum With Mandarin (20ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:7)\nPlum 15% Vitamin C Face Serum With Mandarin (20ml) | JioMart&amp; more | 4.5(5.7K)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462569850641742,imageDocid:3915033061034279676,gpcid:17521147488897644282,headlineOfferDocid:12304249568281229329,catalogid:10026276995609489373,productDocid:886305048623390099,rds:PC_17521147488897644282%7CPROD_PC_17521147488897644282&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAC) \n\nTypically priced around ₹440–₹600 (₹449 on [Amazon.in](https://www.amazon.in/Plum-Combination-Pigmentation-Non-Irritating-Hydrating/dp/B095PRGHDX?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A1PDPV3K0BFW6T) and ₹550 on [1mg](https://www.1mg.com/otc/plum-mandarin-vitamin-c-15-face-serum-fragrance-free-glow-boost-face-care-product-otc717125?srsltid=AYCX9vJk_iIEHZ4uZfkYkquQHv2pkjPEe_J3HUEA4nBO54212sC2eQehQmU) ), this fragrance-free formula uses ethyl ascorbic acid, mandarin, and kakadu plum to target dark spots and dullness . Aggregated reviews average 4.5/5 stars for a quick-absorbing, hydrating glow, though a portion of reviewers report breakouts—so patch-testing helps.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:886305048623390099,catalogid:10026276995609489373,gpcid:17521147488897644282,mid:576462569850641742&ibp=oshop)\n\n---\n\n[![Pilgrim 15% Vitamin C Serum for Glowing Face (20ml)](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:8)\nPilgrim 15% Vitamin C Serum for Glowing Face (20ml) | Pilgrim&amp; more | 4.6(153)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462575674253629,imageDocid:18203127829171011106,gpcid:6505571520345118327,headlineOfferDocid:5681384846799662983,catalogid:8538521115846156129,productDocid:2356279978728584705,rds:PC_15897517997505038072%7CPROD_PC_15897517997505038072&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAQ) \n\nUsually around ₹437–₹545 (₹437 on Pilgrim and ₹545 on [Maccaron](https://maccaron.in/en/products/pilgrim_15-vitamin-c-face-serum-for-advanced-brightness-20ml-reduces-hyperpigmentation/98725/?srsltid=AYCX9vIX_rlru-ddqCTfg9uVmWAFzw-gwvtQX3NcSOPYqiEEUfYVZGYjsEI) ), it pairs 15% 3-O-Ethyl Ascorbic Acid with ferulic acid, Vitamin E, and kakadu plum in a fragrance-free base for stronger brightening.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2356279978728584705,catalogid:8538521115846156129,gpcid:6505571520345118327,mid:576462575674253629&ibp=oshop)\n\n---\n\n[![Hyphen 10% Vitamin C 1% Vitamin E &amp; Ferulic Acid Serum](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:9)\nHyphen 10% Vitamin C 1% Vitamin E &amp; Ferulic Acid Serum | Hyphen&amp; more | 4.7(160)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462896466681470,imageDocid:185308726866125860,gpcid:455234995673230437,headlineOfferDocid:5629427430485651697,catalogid:6355054472216024659,productDocid:7148106334902090438,rds:PC_9265652738643458471%7CPROD_PC_9265652738643458471&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAd) \n\nPriced around ₹575 on Hyphen, this lightweight formula combines Vitamin C with Vitamin E and ferulic acid for daily antioxidant protection and evening out tone.[[1]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:7148106334902090438,catalogid:6355054472216024659,gpcid:455234995673230437,mid:576462896466681470&ibp=oshop)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Plum 15% Vitamin C Face Serum With Mandarin (20ml)₹483.00JioMart& more4.5(5.7K)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462569850641742,imageDocid:3915033061034279676,gpcid:17521147488897644282,headlineOfferDocid:12304249568281229329,catalogid:10026276995609489373,productDocid:886305048623390099,rds:PC_17521147488897644282%7CPROD_PC_17521147488897644282&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAC",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Amazon.in",
+                  "description": null,
+                  "url": "https://www.amazon.in/Plum-Combination-Pigmentation-Non-Irritating-Hydrating/dp/B095PRGHDX?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A1PDPV3K0BFW6T",
+                  "domain": "www.amazon.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "1mg",
+                  "description": null,
+                  "url": "https://www.1mg.com/otc/plum-mandarin-vitamin-c-15-face-serum-fragrance-free-glow-boost-face-care-product-otc717125?srsltid=AYCX9vJk_iIEHZ4uZfkYkquQHv2pkjPEe_J3HUEA4nBO54212sC2eQehQmU",
+                  "domain": "www.1mg.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Pilgrim 15% Vitamin C Serum for Glowing Face (20ml)₹437.00₹595Pilgrim& more4.6(153)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462575674253629,imageDocid:18203127829171011106,gpcid:6505571520345118327,headlineOfferDocid:5681384846799662983,catalogid:8538521115846156129,productDocid:2356279978728584705,rds:PC_15897517997505038072%7CPROD_PC_15897517997505038072&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAQ",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Maccaron",
+                  "description": null,
+                  "url": "https://maccaron.in/en/products/pilgrim_15-vitamin-c-face-serum-for-advanced-brightness-20ml-reduces-hyperpigmentation/98725/?srsltid=AYCX9vIX_rlru-ddqCTfg9uVmWAFzw-gwvtQX3NcSOPYqiEEUfYVZGYjsEI",
+                  "domain": "maccaron.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Hyphen 10% Vitamin C 1% Vitamin E & Ferulic Acid Serum₹575.00Hyphen& more4.7(160)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462896466681470,imageDocid:185308726866125860,gpcid:455234995673230437,headlineOfferDocid:5629427430485651697,catalogid:6355054472216024659,productDocid:7148106334902090438,rds:PC_9265652738643458471%7CPROD_PC_9265652738643458471&q=product&sa=X&ved=2ahUKEwjrwZKdq7qYAxVlbGwGHTTMOYoQgLcPegoIAggACAAIHRAd",
+                  "domain": "www.google.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:886305048623390099,catalogid:10026276995609489373,gpcid:17521147488897644282,mid:576462569850641742&ibp=oshop",
+                  "title": "Plum 15% Vitamin C Face Serum With Mandarin",
+                  "text": "Get a glow like never before with Plum's all new 15% Vitamin C Serum. Tried & tested. Reduces dark spots by 30% and enhances glow."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2356279978728584705,catalogid:8538521115846156129,gpcid:6505571520345118327,mid:576462575674253629&ibp=oshop",
+                  "title": "Pilgrim 15% Vitamin C Serum for Glowing Face",
+                  "text": "The breakthrough 15% Vitamin C Serum for Advanced Brightness is a potent formulation designed to give you the brighter skin you de..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:7148106334902090438,catalogid:6355054472216024659,gpcid:455234995673230437,mid:576462896466681470&ibp=oshop",
+                  "title": "Hyphen 10% Vitamin C 1% Vitamin E & Ferulic Acid Serum",
+                  "text": "The HYPHEN 10% Vitamin C Serum is a clinically tested formula designed to brighten the skin, fade dark spots, and reduce pigmentat..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "For more budget-focused roundups, see Skincarewala's Vitamin C serum guide or browse Nykaa's Vitamin C serum listings. Always apply sunscreen during the day when using Vitamin C, and introduce higher strengths gradually.",
+              "markdown": "For more budget-focused roundups, see [Skincarewala's Vitamin C serum guide](https://skincarewala.in/vitamin-c-serum-for-bright-skin/) or browse [Nykaa's Vitamin C serum listings](https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile) . Always apply sunscreen during the day when using Vitamin C, and introduce higher strengths gradually.[[1]](https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile)[[2]](https://skincarewala.in/vitamin-c-serum-for-bright-skin/)[[3]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop)[[4]](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2356279978728584705,catalogid:8538521115846156129,gpcid:6505571520345118327,mid:576462575674253629&ibp=oshop)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Skincarewala's Vitamin C serum guide",
+                  "description": null,
+                  "url": "https://skincarewala.in/vitamin-c-serum-for-bright-skin/",
+                  "domain": "skincarewala.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Nykaa's Vitamin C serum listings",
+                  "description": null,
+                  "url": "https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile",
+                  "domain": "www.nykaa.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Nykaa",
+                  "domain": "www.nykaa.com",
+                  "url": "https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile",
+                  "title": "Buy Vitamin C Serums for Skin Online",
+                  "text": "# Buy Vitamin C Serums for Skin Online 3.6 (7) Inatur inatur Vitamin-C Serum with Hyaluronic Acid, Amla & Turmeric, Lightweight Fo..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "skincarewala.in",
+                  "domain": "skincarewala.in",
+                  "url": "https://skincarewala.in/vitamin-c-serum-for-bright-skin/",
+                  "title": "Best Vitamin C Serum for Bright Skin Under ₹500 in India 2026",
+                  "text": "Maine yeh sab personally try kiye hain different times pe, aur honest opinions de rahi hoon. 1. Minimalist Vitamin C 10% Face Serum – ₹599 (but often on sale under..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop",
+                  "title": "Pilgrim 10% Vitamin C Face Serum For Daily Brightness 5% Niacinamide",
+                  "text": "Description: Achieve glowing, brighter skin in just 5 days with the advanced 2.0 formula, now enriched with 10% Vitamin C (3-O-Ethyl Ascorbic Acid) and 5% Niacinamide for even faster, more effective results. This upgraded serum not only brightens and fades dark spots but also features gentle Korean Cica and advanced skin boosters for longer-lasting, transformative effects. Clinically tested and suitable for all skin types, including sensitive skin, it evens out skin tone and promotes a smoother, balanced complexion. 3-O-Ethyl Ascorbic Acid, the most stable form of Vitamin C, enhances radiance while providing a powerful antioxidant boost, protecting your skin from environmental damage. Niacinamide reduces pigmentation, strengthens the skin barrier, and brightens, with soothing properties ideal for sensitive skin. The formula also contains Australian Kakadu Plum, a rich source of Vitamin C that improves texture and radiance. With Melanin Blocking Technology, this serum effectively reduces dark spots and uneven pigmentation for a brighter, clearer complexion. Experience noticeable results with this enhanced formula that brightens, protects, and strengthens your skin’s health for glowing, even skin in just 5 days."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2356279978728584705,catalogid:8538521115846156129,gpcid:6505571520345118327,mid:576462575674253629&ibp=oshop",
+                  "title": "Pilgrim 15% Vitamin C Serum for Glowing Face",
+                  "text": "The breakthrough 15% Vitamin C Serum for Advanced Brightness is a potent formulation designed to give you the brighter skin you de..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow this down, what is your skin type (oily, dry, combination, or sensitive), and are you looking to target dullness, dark spots, or beginner-friendly daily glow ?",
+              "markdown": "To help narrow this down, what is your **skin type** (oily, dry, combination, or sensitive), and are you looking to target **dullness, dark spots, or beginner-friendly daily glow**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "skincarewala.in",
+              "domain": "skincarewala.in",
+              "url": "https://skincarewala.in/vitamin-c-serum-for-bright-skin/",
+              "title": "Best Vitamin C Serum for Bright Skin Under ₹500 in India 2026",
+              "text": "Maine yeh sab personally try kiye hain different times pe, aur honest opinions de rahi hoon. 1. Minimalist Vitamin C 10% Face Serum – ₹599 (but often on sale under..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Nykaa",
+              "domain": "www.nykaa.com",
+              "url": "https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile",
+              "title": "Buy Vitamin C Serums for Skin Online",
+              "text": "# Buy Vitamin C Serums for Skin Online 3.6 (7) Inatur inatur Vitamin-C Serum with Hyaluronic Acid, Amla & Turmeric, Lightweight Formula for Glowing Skin Acne Care ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2540082692629772135,catalogid:18364856236115660551,gpcid:9604111871006869769,mid:576462886180276463&ibp=oshop",
+              "title": "Pilgrim 10% Vitamin C Face Serum For Daily Brightness 5% Niacinamide",
+              "text": "Description: Achieve glowing, brighter skin in just 5 days with the advanced 2.0 formula, now enriched with 10% Vitamin C (3-O-Ethyl Ascorbic Acid) and 5% Niacinamide for even faster, more effective results. This upgraded serum not only brightens and fades dark spots but also features gentle Korean Cica and advanced skin boosters for longer-lasting, transformative effects. Clinically tested and suitable for all skin types, including sensitive skin, it evens out skin tone and promotes a smoother, balanced complexion. 3-O-Ethyl Ascorbic Acid, the most stable form of Vitamin C, enhances radiance while providing a powerful antioxidant boost, protecting your skin from environmental damage. Niacinamide reduces pigmentation, strengthens the skin barrier, and brightens, with soothing properties ideal for sensitive skin. The formula also contains Australian Kakadu Plum, a rich source of Vitamin C that improves texture and radiance. With Melanin Blocking Technology, this serum effectively reduces dark spots and uneven pigmentation for a brighter, clearer complexion. Experience noticeable results with this enhanced formula that brightens, protects, and strengthens your skin’s health for glowing, even skin in just 5 days."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:886305048623390099,catalogid:10026276995609489373,gpcid:17521147488897644282,mid:576462569850641742&ibp=oshop",
+              "title": "Plum 15% Vitamin C Face Serum With Mandarin",
+              "text": "Get a glow like never before with Plum's all new 15% Vitamin C Serum. Tried & tested. Reduces dark spots by 30% and enhances glow."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:10617765213733445433,catalogid:11878028696914727848,gpcid:4948453487713152913,mid:576462826603910956&ibp=oshop",
+              "title": "The Derma Co 5% Vitamin C Daily Face Serum",
+              "text": "The Derma Co 5% Vitamin C Daily Face Serum with Ferulic Acid & Multivitamin has the power of Ferulic Acid that lightens pigmentati..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:2356279978728584705,catalogid:8538521115846156129,gpcid:6505571520345118327,mid:576462575674253629&ibp=oshop",
+              "title": "Pilgrim 15% Vitamin C Serum for Glowing Face",
+              "text": "The breakthrough 15% Vitamin C Serum for Advanced Brightness is a potent formulation designed to give you the brighter skin you de..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:7148106334902090438,catalogid:6355054472216024659,gpcid:455234995673230437,mid:576462896466681470&ibp=oshop",
+              "title": "Hyphen 10% Vitamin C 1% Vitamin E & Ferulic Acid Serum",
+              "text": "The HYPHEN 10% Vitamin C Serum is a clinically tested formula designed to brighten the skin, fade dark spots, and reduce pigmentat..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "popular_products",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]",
+          "title": "Popular products",
+          "items": [
+            {
+              "type": "popular_products_element",
+              "title": "Minimalist Vitamin C 10% Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:13994426615945962257,rds:PC_13994426615945962257%7CPROD_PC_13994426615945962257,headlineOfferDocid:8317400532007649894,catalogid:15509075179968129081,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in and 4+ stores",
+              "more_sellers": false,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:15",
+              "price": {
+                "current": 448,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹448"
+              },
+              "rating": null,
+              "product_identifiers": {
+                "product_id": "15509075179968129081",
+                "data_docid": "13932800587388735330",
+                "gid": "13994426615945962257"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma Co 15% Vitamin C Face Serum For Skin Radiance",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:1785006303816473382,rds:PC_1785006303816473382%7CPROD_PC_1785006303816473382,headlineOfferDocid:5235804393626947167,catalogid:18222642301165890617,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:16",
+              "price": {
+                "current": 399,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹399"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.9,
+                "votes_count": 21,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "18222642301165890617",
+                "data_docid": "16088559737580982673",
+                "gid": "1785006303816473382"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Minimalist 10% Vitamin C Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:403033257443242259,rds:PC_403033257443242259%7CPROD_PC_403033257443242259,headlineOfferDocid:16771489495390562066,catalogid:6210812832152405507,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Minimalist and 10+ stores",
+              "more_sellers": false,
+              "seller": "Minimalist",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:17",
+              "price": {
+                "current": 285,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹285"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.2,
+                "votes_count": 3900,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "6210812832152405507",
+                "data_docid": "17806628401202777490",
+                "gid": "403033257443242259"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "WishCare Super Bright C16 Vitamin C Serum for Oily Skin",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:7730737080589606052,rds:PC_7730737080589606052%7CPROD_PC_7730737080589606052,headlineOfferDocid:16231617434764400016,catalogid:589087982150686268,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in and 10+ stores",
+              "more_sellers": false,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:18",
+              "price": {
+                "current": 573,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹573"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.2,
+                "votes_count": 935,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "589087982150686268",
+                "data_docid": "13296397572822424032",
+                "gid": "7730737080589606052"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma Co 5% Vitamin C Daily Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:4948453487713152913,rds:PC_4948453487713152913%7CPROD_PC_4948453487713152913,headlineOfferDocid:12134699536293694971,catalogid:11878028696914727848,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "The Derma Co and 10+ stores",
+              "more_sellers": false,
+              "seller": "The Derma Co",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-8469253011f2:19",
+              "price": {
+                "current": 472,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹472"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.5,
+                "votes_count": 53,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "11878028696914727848",
+                "data_docid": "10617765213733445433",
+                "gid": "4948453487713152913"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Brillare Vitamin C Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:6852172860815646832,rds:PC_6852172860815646832%7CPROD_PC_6852172860815646832,headlineOfferDocid:14358681876938135038,catalogid:14604351720768463403,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ02lH3zRBbwnb10xgfxV0OwNiN4qMEys7bZv9Epea0VgLQ4y3jWtzMBj-Q6hWPA0tvnzJFif3w6jlvffsC6dEhTTceVPUNaAE36400ovY",
+              "price": {
+                "current": 268,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹268"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 332,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "14604351720768463403",
+                "data_docid": "2390814382604712735",
+                "gid": "6852172860815646832"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Foxtale Vitamin C Brightening Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:8218881613192560623,rds:PC_8218881613192560623%7CPROD_PC_8218881613192560623,headlineOfferDocid:10796195750971807891,catalogid:18034451614601722834,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in and 10+ stores",
+              "more_sellers": false,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRI2w-XZ4YAQYyqA0-Z6y087mTD9u18s2kV33NQItQ5srdA4ffT9SqyPgDywOw4JEIYtaW-LNf_xkPfZLM9pPSRFTHdKR2A4dHi9iZr4jDzRwgH4388EAmj1w",
+              "price": {
+                "current": 548,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹548"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 2300,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "18034451614601722834",
+                "data_docid": "17526616708239191323",
+                "gid": "8218881613192560623"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Pilgrim 15% Vitamin C Serum for Glowing Face",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:6505571520345118327,rds:PC_6505571520345118327%7CPROD_PC_6505571520345118327,headlineOfferDocid:5681384846799662983,catalogid:8538521115846156129,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Pilgrim and 10+ stores",
+              "more_sellers": false,
+              "seller": "Pilgrim",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRET2AKenqr0US4dZIVbv8RzAhpd4-7PiYMl19EqPi4leRGitQif3lxmbbxNzdKAhb_pFh4RveY3MDouo5gqtFSpoDRN2o7VnnujhF4U29ir8SMOf6hVui_",
+              "price": {
+                "current": 437,
+                "regular": 595,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹437 ₹595"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 153,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "8538521115846156129",
+                "data_docid": "2356279978728584705",
+                "gid": "6505571520345118327"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Minimalist Vitamin C + E + Ferulic 16% Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:7984157015697076720,rds:PC_7984157015697076720%7CPROD_PC_7984157015697076720,headlineOfferDocid:8073461083711916609,catalogid:15737551642746906560,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in and 10+ stores",
+              "more_sellers": false,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTYsEp1dXj2T-0l_juiGEhW1tr8Ts0ga_bE6bUgEHsC350dzR-iPEu19dtH6FWxnFbDlNrvquWaE5CCMGFlt0mVfVmOhJ9GjFoNJdroCl-tRqF7zIRkjwArBko",
+              "price": {
+                "current": 314,
+                "regular": 349,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹314 ₹349"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 3.7,
+                "votes_count": 521,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15737551642746906560",
+                "data_docid": "1399278065890176637",
+                "gid": "7984157015697076720"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma Co 20% Vitamin C Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:5191890964230425287,rds:PC_5191890964230425287%7CPROD_PC_5191890964230425287,headlineOfferDocid:7610285012678097359,catalogid:12427898057377524856,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTzMwueBTe-3eLKY81g5CFodiub-Y1qUpvdCjDk-XL_HvSlPmz9vNaKJunUKlAYE_AsME5r2EMtvdpn3XC1bwn9G1mNL1RCVF7BNpCsE1sZE1U3sYrCS41M",
+              "price": {
+                "current": 629,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹629"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4,
+                "votes_count": 881,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "12427898057377524856",
+                "data_docid": "12151097897511107079",
+                "gid": "5191890964230425287"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Chemist At Play 10% Vitamin C Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:3172811670433425499,rds:PC_3172811670433425499%7CPROD_PC_3172811670433425499,headlineOfferDocid:8101185803994667134,catalogid:16588606928077800749,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Nykaa and 10+ stores",
+              "more_sellers": false,
+              "seller": "Nykaa",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQAhGt0ngPif567Qqbb_TVk5THcS2VcYR2rpcK3IATDaOp2t4FYpn44SKj9RcPa3pHtQaH_bPXRYpbFy9FCR9jLnM2bF3YcXGslhce4Up_eLO4EwEIBAqbh",
+              "price": {
+                "current": 539,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹539"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.8,
+                "votes_count": 946,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "16588606928077800749",
+                "data_docid": "246992415362681819",
+                "gid": "3172811670433425499"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Pilgrim 10% Vitamin C Face Serum For Daily Brightness 5% Niacinamide",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:9604111871006869769,rds:PC_9604111871006869769%7CPROD_PC_9604111871006869769,headlineOfferDocid:9142569326359841789,catalogid:18364856236115660551,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in and 10+ stores",
+              "more_sellers": false,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ3nYvpyl28qVtGsLlXVUfbmz6k-eBBnb0SPuiSu8ah0-mcOe1LGWKd48ZOByQ5biHzEa32FP-4352dxwNAuV6SW9KfZ7sGn1ALWGqHUCdk_ox6U8CnOw7o",
+              "price": {
+                "current": 499,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹499"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.6,
+                "votes_count": 534,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "18364856236115660551",
+                "data_docid": "2540082692629772135",
+                "gid": "9604111871006869769"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "DERMDOC 10% Vitamin C Brightening Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:14593670101924588203,rds:PC_14593670101924588203%7CPROD_PC_14593670101924588203,headlineOfferDocid:10805913767495454972,catalogid:6974344586646243843,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 3+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTimddkrplr7Fu8UK7989DXpliZRXokmJ2XOV2UMDr1Th-jYz45P9s56xbyBH1wrcFsZpAmOiHTIDk9AzG-9YtZ_iXKTO2vhLKMCRwVFZgGPwOoPbGxXpI_0Q",
+              "price": {
+                "current": 423,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹423"
+              },
+              "rating": null,
+              "product_identifiers": {
+                "product_id": "6974344586646243843",
+                "data_docid": "18096928857678267901",
+                "gid": "14593670101924588203"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Foxtale 10% Glutathione-Vitamin C Brightening Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:8754878880802629728,rds:PC_8754878880802629728%7CPROD_PC_8754878880802629728,headlineOfferDocid:9733081673469778860,catalogid:15291082518000771382,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Amazon.in and 10+ stores",
+              "more_sellers": false,
+              "seller": "Amazon.in",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRbIaIhxBMlJjfOb_9o98PjmmlPsFyIF3af8vKBWBu24vvZKXJzScn0o7fcE57GqkmY5hIrxfeRfAsEN3gwE3FcqX67sqaux3QHaleD0cTtW1xJt7TohfvOhg",
+              "price": {
+                "current": 528,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹528"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 55,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15291082518000771382",
+                "data_docid": "11775902483532982185",
+                "gid": "8754878880802629728"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Hyphen 10% Vitamin C 1% Vitamin E & Ferulic Acid Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:455234995673230437,rds:PC_455234995673230437%7CPROD_PC_455234995673230437,headlineOfferDocid:5629427430485651697,catalogid:6355054472216024659,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Hyphen and 10+ stores",
+              "more_sellers": false,
+              "seller": "Hyphen",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSxnLeV0Ti0I2maGgwcbWCxhtcZeHQRdiBZ4uz5Rsq-zi_CpBgddD3idkdvvX3bEtwwXFBelrSdGHv1vw6ruJBbD6asJUpYHQy8ovAVVUQf",
+              "price": {
+                "current": 575,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹575"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 160,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "6355054472216024659",
+                "data_docid": "7148106334902090438",
+                "gid": "455234995673230437"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Biluma Glow Vitamin C Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:2634349776100747905,rds:PC_2634349776100747905%7CPROD_PC_2634349776100747905,headlineOfferDocid:16294560886056640310,catalogid:16807811707670558071,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "nykaaman.com and 10+ stores",
+              "more_sellers": false,
+              "seller": "nykaaman.com",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQONrkXwKZivdb9HI3ud_xBmihYIVubXEBO7rc1Vyaz6huzKOYfQ6TVrvsAcD-QWlkOR-JduN7yabD6U3TQ_fY4pD4-Tmffd9SnahN4QMuSXvyisK_xWma9",
+              "price": {
+                "current": 683,
+                "regular": 899,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹683 ₹899"
+              },
+              "rating": null,
+              "product_identifiers": {
+                "product_id": "16807811707670558071",
+                "data_docid": "6657347673994464662",
+                "gid": "2634349776100747905"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Molecular Company Encapsulated 10% Vitamin C Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:10932773227059363895,rds:PC_10932773227059363895%7CPROD_PC_10932773227059363895,headlineOfferDocid:11219213328668340906,catalogid:17827261270444577843,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Molecular Company and 5+ stores",
+              "more_sellers": false,
+              "seller": "Molecular Company",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRrj_CJzLUkOZiVLEC5OMAM4rSZb2MrqQphRqDtGT_qFS-sbh1qRSuyUYrn60iTBlHzsySDtmTv7DJ1ERU7yUifIVaEjH5Uod9jxcP0ZP0",
+              "price": {
+                "current": 449,
+                "regular": 499,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹449 ₹499"
+              },
+              "rating": null,
+              "product_identifiers": {
+                "product_id": "17827261270444577843",
+                "data_docid": "15273394087523388970",
+                "gid": "10932773227059363895"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Fixderma 17% Vitamin C Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:3467547283722597951,rds:PC_3467547283722597951%7CPROD_PC_3467547283722597951,headlineOfferDocid:15646878436472249609,catalogid:3295130455712672308,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTKoBPO8Mp1g3-k9hmBOqy1SSkPLQR__FOpg3Ktqt4PIZPUqZAT_VqE6SxKdzTk-H1RuybrNRA33jmkYcr7CxZSNUPzJTZy8S2q0GLSMm4slakMK7nRZ4IeNQ",
+              "price": {
+                "current": 655,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹655"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 211,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "3295130455712672308",
+                "data_docid": "1997335325801323706",
+                "gid": "3467547283722597951"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Himalaya Brightening Vitamin C Orange Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:10668308349392293464,rds:PC_10668308349392293464%7CPROD_PC_10668308349392293464,headlineOfferDocid:13350827515161945542,catalogid:15646589448218148156,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Nykaa Now and 10+ stores",
+              "more_sellers": false,
+              "seller": "Nykaa Now",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSs1RKXGBWqoxd_64THgOB4cfL4F2yMVZQjDLYREX_wHe7XK8_YY8njk6p4ZUs4N6Bi-uAUWqHssAKK4JLcp7fd85oFFpM9c7kTGKV-wYrz2Tt50iHAVp-1_w",
+              "price": {
+                "current": 405,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹405"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.7,
+                "votes_count": 153,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15646589448218148156",
+                "data_docid": "10425149992271868046",
+                "gid": "10668308349392293464"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Pilgrim 10% Vitamin C Face Serum For Daily Brightness",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:3526497553737306231,rds:PC_3526497553737306231%7CPROD_PC_3526497553737306231,headlineOfferDocid:17561625698864613503,catalogid:6781880141565293628,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Maccaron and 10+ stores",
+              "more_sellers": false,
+              "seller": "Maccaron",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ62dgdxRo0HFYhdxfuqlHRH1iz19CIfuWjZaJ36gn0ip1bO5D6qR2r1GjVfHFEgMgY3nWmUVBES9DWXn2wvXIqGeHsMiUZfzrdcDElnuuBQwkC9gDaQn70nWX9",
+              "price": {
+                "current": 225,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹225"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.4,
+                "votes_count": 736,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "6781880141565293628",
+                "data_docid": "18012836665613975335",
+                "gid": "3526497553737306231"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Derma Co 10% Vitamin C Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:6643105023800100378,rds:PC_6643105023800100378%7CPROD_PC_6643105023800100378,headlineOfferDocid:15143792692073774602,catalogid:8257309156864321839,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTKGDdyADGWRQ_KmaFr9aIu9c84bQyTecmICkmH6WhaMCdPks7YSA8iQbcwH42gauTzISVX46xxDlWtXqBUK_4H-7XKUPTm5_zHIoMxF6s6Z797VCYSnOcD",
+              "price": {
+                "current": 254,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹254"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.3,
+                "votes_count": 1700,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "8257309156864321839",
+                "data_docid": "16092943449853438321",
+                "gid": "6643105023800100378"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "The Man Company Vitamin C Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:12261071135047257977,rds:PC_12261071135047257977%7CPROD_PC_12261071135047257977,headlineOfferDocid:18074867350276159792,catalogid:10862969932115548765,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRGZWN7OygylgFrzKTF5fnXy9BlC6UUK8hABH7pu_T7oWrFlrG4e5TSHhj582UGi0Oq-EkwnJmXAoEkKDKU9SBsQGSfC9o2y3U3qO7w_OItVkNtHFPB5aumWA",
+              "price": {
+                "current": 329,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹329"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.2,
+                "votes_count": 269,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "10862969932115548765",
+                "data_docid": "11604174164958707422",
+                "gid": "12261071135047257977"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Juicy Chemistry 10% Vitamin C + EGCG Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:3661842018299994022,rds:PC_3661842018299994022%7CPROD_PC_3661842018299994022,headlineOfferDocid:16340866603669476908,catalogid:15208270592822913724,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT_p31gBktBsLB9zF473fJs-5MB4OKudryIfeiQV-EetIKnLx8ZECkFxZezL0uVQQqx4W_y97q_t4MMxPYW8xu7Of9RnXon8Xcw5uBf8iOg374gcuMnhUqBig",
+              "price": {
+                "current": 599,
+                "regular": 699,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹599 ₹699"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.2,
+                "votes_count": 246,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "15208270592822913724",
+                "data_docid": "10412499273313469923",
+                "gid": "3661842018299994022"
+              }
+            },
+            {
+              "type": "popular_products_element",
+              "title": "Asaya 10% Vitamin C & 5% Niacinamide Face Serum",
+              "url": "https://www.google.com/search?ibp=oshop&q=best+vitamin+c+serum+under+1000+in+india&prds=gpcid:16934542906868175331,rds:PC_16934542906868175331%7CPROD_PC_16934542906868175331,headlineOfferDocid:9329567004155629945,catalogid:3246947368123371925,pvo:3,pvt:hg&hl=en&gl=IN",
+              "domain": "www.google.com",
+              "description": "Myntra and 10+ stores",
+              "more_sellers": false,
+              "seller": "Myntra",
+              "group_title": null,
+              "group_source": null,
+              "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTLQMEycVDtMoz9l4fj_ousPTX5giCH2LTZ1vFiPA97KNC1ruS_t4DpWq-AgGin3gJfEJyf9HIyNnJyG1dPThYQ248vFQvAAxduggr7mchuECQHX6-VAaxxXQ",
+              "price": {
+                "current": 503,
+                "regular": null,
+                "max_value": null,
+                "currency": "INR",
+                "is_price_range": false,
+                "displayed_price": "₹503"
+              },
+              "rating": {
+                "rating_type": "Max5",
+                "value": 4.8,
+                "votes_count": 151,
+                "rating_max": 5
+              },
+              "product_identifiers": {
+                "product_id": "3246947368123371925",
+                "data_docid": "13645490457272157949",
+                "gid": "16934542906868175331"
+              }
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Which brand is best for vitamin C face serum?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Why is vitamin C serum costly?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which serum is best for normal skin?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the best vitamin C serum that actually works?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "video",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]",
+          "items": [
+            {
+              "type": "video_element",
+              "source": "Instagram · dermatocare_com",
+              "title": "Best Vitamin C serum Under 1000 I Real vs Hype Looking ...",
+              "timestamp": "2026-02-19 00:00:00 +00:00",
+              "url": "https://www.instagram.com/reel/DU8PKAqlGQe/"
+            },
+            {
+              "type": "video_element",
+              "source": "Facebook · Dermatocare",
+              "title": "Best Vitamin C serum Under 1000 I Real vs Hype Looking ...",
+              "timestamp": "2026-02-19 00:00:00 +00:00",
+              "url": "https://www.facebook.com/drsurbhiskinandhairclinic/posts/best-vitamin-c-serum-under-1000-i-real-vs-hype-looking-for-the-best-vitamin-c-se/1377946464348662/"
+            },
+            {
+              "type": "video_element",
+              "source": "YouTube · Tech4v Tamil",
+              "title": "Top 8 Best Vitamin C Face Serum In India 2025 With Price",
+              "timestamp": "2025-05-07 00:00:00 +00:00",
+              "url": "https://www.youtube.com/watch?v=lwFL18yrDSY"
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "skincarewala.in",
+          "title": "Best Vitamin C Serum for Bright Skin Under ₹500 in India 2026",
+          "url": "https://skincarewala.in/vitamin-c-serum-for-bright-skin/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://skincarewala.in › vitamin-c-serum-for-bright-skin",
+          "website_name": "skincarewala.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "10 May 2026 — Discover the best affordable vitamin C serums under ₹500 for glowing skin in India. Minimalist Vitamin C 10% Face Serum – ₹599. WOW Skin ...",
+          "pre_snippet": "05/10/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "best",
+            "vitamin C serums under",
+            "for",
+            "India",
+            "Vitamin C",
+            "Serum"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-05-10 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "fktr.in",
+          "title": "https://fktr.in/Ls1wkkt",
+          "url": "https://fktr.in/Ls1wkkt",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://fktr.in › ...",
+          "website_name": "fktr.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.clariv.in",
+          "title": "Best Budget Vitamin C Serum in India 2025 - Clariv",
+          "url": "https://www.clariv.in/best-budget-vitamin-c-serum-in-india-2025-affordable-skincare-that-works",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.clariv.in › best-budget-vitamin-c-serum-in-...",
+          "website_name": "clariv.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "17 Sept 2025 — 6. Garnier Bright Complete Vitamin C Booster Serum · Lightweight Vitamin C formula · Price: Around ₹449 · Easily available, mass-market serum. Read more",
+          "pre_snippet": "09/17/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Garnier Bright Complete Vitamin C Booster Serum"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.clariv.in/best-budget-vitamin-c-serum-in-india-2025-affordable-skincare-that-works#:~:text=6.%20Garnier%20Bright%20Complete%20Vitamin,C%20Booster%20Serum&text=Lightweight%20Vitamin%20C%20formula&text=Price%3A%20Around%20%E2%82%B9449&text=Easily%20available%2C%20mass-market%20serum",
+              "domain": "www.clariv.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-09-17 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.reddit.com",
+          "title": "Vitamin C serum under 1k : r/IndianSkincareAddicts",
+          "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/qeql97/vitamin_c_serum_under_1k/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "6 comments  ·  5 years ago",
+          "website_name": "Reddit · r/IndianSkincareAddicts",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "You can try pilgrim Vit C Night serum. I have been using it from past two months and it given me a great results. It cost is also less, I paid ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "pilgrim Vit C Night serum"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.pinterest.com",
+          "title": "Serum Under 1000rupees",
+          "url": "https://www.pinterest.com/ideas/serum-under-1000rupees/940126101994/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.pinterest.com › Explore",
+          "website_name": "Pinterest",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Serum under 1000rupees · Aesthetic Pinterest infographic featuring six affordable face serums under ₹500, including Dot & Key · Wow vitamin c serum | Vitamin e ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Wow vitamin c serum"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.pinterest.com/ideas/serum-under-1000rupees/940126101994/#:~:text=Serum%20under%201000rupees&text=Skincare%20Budget&text=Vitamin%20E%20Serum",
+              "domain": "www.pinterest.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "www.nykaa.com",
+          "title": "Buy Vitamin C Serums for Skin Online",
+          "url": "https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.nykaa.com › editor-s-choice › c",
+          "website_name": "Nykaa",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Freshly Juiced Vitamin Drop - 5% Pure Vitamin C Serum Fades Dark Spots & Hyperpigmentation. Brightening. ₹1570. Add to Bag. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Freshly Juiced Vitamin Drop - 5% Pure Vitamin C Serum"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.nykaa.com/editor-s-choice/best-vitamin-c-serums-for-skin-online-sale/c/14124?sort=popularity&eq=mobile#:~:text=Freshly%20Juiced%20Vitamin%20Drop%20-,Add%20to%20Bag",
+              "domain": "www.nykaa.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "www.amazon.in",
+          "title": "C Serum Under 100",
+          "url": "https://www.amazon.in/c-serum-under-100/s?k=c+serum+under+100",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.amazon.in › c-serum-under-100 › k=c+seru...",
+          "website_name": "Amazon.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "WAYMORE Vitamin C+ Serum for Face, Facial Serum for Anti-Aging, Dark Spots, Wrinkles, Fine Lines, Acne Scars, and Dark Circles - 60Ml (Pack of 1). Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WAYMORE Vitamin C+ Serum for Face"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.amazon.in/c-serum-under-100/s?k=c+serum+under+100#:~:text=WAYMORE%20Vitamin%20C%2B%20Serum%20for,-%2060Ml%20(Pack%20of%201)",
+              "domain": "www.amazon.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "www.hindustantimes.com",
+          "title": "I tried these face serums under ₹1000, and they ...",
+          "url": "https://www.hindustantimes.com/lifestyle/fashion/i-tried-these-face-serums-under-rs-1-000-and-they-outperformed-products-twice-the-price-101782884658301.html",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.hindustantimes.com › Lifestyle › fashion",
+          "website_name": "Hindustan Times",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "3 Jul 2026 — WOW Skin Science Brightening 20% Vitamin C Face Serum | Boost Collagen and Elastin for Anti aging, Skin Repair | For Dark Circles, Fine Lines | ... Read more",
+          "pre_snippet": "07/03/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WOW Skin Science Brightening 20% Vitamin C Face Serum"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.hindustantimes.com/lifestyle/fashion/i-tried-these-face-serums-under-rs-1-000-and-they-outperformed-products-twice-the-price-101782884658301.html#:~:text=.%20WOW%20Skin%20Science%20Brightening,%7C%20Hydrates%20%7C%2030%20ml",
+              "domain": "www.hindustantimes.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-07-03 00:00:00 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

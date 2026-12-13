@@ -1,0 +1,97 @@
+{
+  "id": "12041746-3391-0626-2000-b417f9687c4c",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-b417f9687c4c"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-b417f9687c4c"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-02 08:17:44 +00:00",
+      "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.\n\n---\n\n### Major Scientific Contributions\n\n* **Special Theory of Relativity (1905):** Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant. This overturned Newtonian concepts of absolute time and space.\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation establishes that mass and energy are interchangeable, explaining how small amounts of mass can convert into vast amounts of energy.\n* **Photoelectric Effect (1905):** Demonstrated that light consists of discrete packets of energy (photons), which helped establish quantum theory and earned him the 1921 Nobel Prize in Physics.\n* **General Theory of Relativity (1915):** Redefined gravity not as an invisible force, but as the curvature of four-dimensional spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.\n* **Brownian Motion (1905):** Provided empirical mathematical proof for the existence of atoms and molecules by explaining the random jittering of microscopic particles suspended in fluid.\n\n### Key Milestones\n\nExplain Special and General Relativity in plain English -> Explain Albert Einstein's Special and General Theories of Relativity in plain English with everyday examples.\n\nExplore Einstein's role in the Manhattan Project and nuclear history -> What was Albert Einstein's exact involvement in the Manhattan Project and his views on nuclear weapons?\n\nExamine Einstein's famous debates with Niels Bohr on quantum mechanics -> Summarize the famous debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "**Albert Einstein** (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Major Scientific Contributions",
+          "original_text": "Major Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "* **Special Theory of Relativity (1905):** Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant. This overturned Newtonian concepts of absolute time and space.\n* **Mass–Energy Equivalence ($E = mc^2$):** Derived from special relativity, this equation establishes that mass and energy are interchangeable, explaining how small amounts of mass can convert into vast amounts of energy.\n* **Photoelectric Effect (1905):** Demonstrated that light consists of discrete packets of energy (photons), which helped establish quantum theory and earned him the 1921 Nobel Prize in Physics.\n* **General Theory of Relativity (1915):** Redefined gravity not as an invisible force, but as the curvature of four-dimensional spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.\n* **Brownian Motion (1905):** Provided empirical mathematical proof for the existence of atoms and molecules by explaining the random jittering of microscopic particles suspended in fluid.",
+          "original_text": "Special Theory of Relativity (1905): Proposed that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant. This overturned Newtonian concepts of absolute time and space.\nMass–Energy Equivalence (E = mc^2): Derived from special relativity, this equation establishes that mass and energy are interchangeable, explaining how small amounts of mass can convert into vast amounts of energy.\nPhotoelectric Effect (1905): Demonstrated that light consists of discrete packets of energy (photons), which helped establish quantum theory and earned him the 1921 Nobel Prize in Physics.\nGeneral Theory of Relativity (1915): Redefined gravity not as an invisible force, but as the curvature of four-dimensional spacetime caused by mass and energy. This predicted phenomena such as black holes, gravitational waves, and the bending of light around massive objects.\nBrownian Motion (1905): Provided empirical mathematical proof for the existence of atoms and molecules by explaining the random jittering of microscopic particles suspended in fluid.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "### Key Milestones",
+          "original_text": "Key Milestones",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "Explain Special and General Relativity in plain English -> Explain Albert Einstein's Special and General Theories of Relativity in plain English with everyday examples.",
+          "original_text": "Explain Special and General Relativity in plain English -> Explain Albert Einstein's Special and General Theories of Relativity in plain English with everyday examples.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "Explore Einstein's role in the Manhattan Project and nuclear history -> What was Albert Einstein's exact involvement in the Manhattan Project and his views on nuclear weapons?",
+          "original_text": "Explore Einstein's role in the Manhattan Project and nuclear history -> What was Albert Einstein's exact involvement in the Manhattan Project and his views on nuclear weapons?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "Examine Einstein's famous debates with Niels Bohr on quantum mechanics -> Summarize the famous debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "original_text": "Examine Einstein's famous debates with Niels Bohr on quantum mechanics -> Summarize the famous debates between Albert Einstein and Niels Bohr over quantum mechanics.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

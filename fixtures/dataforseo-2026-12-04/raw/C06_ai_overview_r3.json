@@ -1,0 +1,841 @@
+{
+  "id": "12041753-3391-0066-0000-1219e63509b9",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0230 sec.",
+  "cost": 0.0006,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-1219e63509b9"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best moisturizer for dry skin in winter india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C06|ai_overview|3",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best moisturizer for dry skin in winter india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20moisturizer%20for%20dry%20skin%20in%20winter%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:12 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask",
+        "images"
+      ],
+      "se_results_count": 81,
+      "pages_count": 1,
+      "items_count": 11,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": false,
+          "markdown": "The best winter moisturizer for dry skin in India is  [Highlight start] a rich cream or balm containing barrier-repairing ingredients like **ceramides, glycerin, shea butter, or hyaluronic acid** [Highlight end].[[1]](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter)[[2]](https://www.youtube.com/shorts/eDoHeaCcTHw)[[3]](https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india)\n\nTop options available in India span pharmacy staples, everyday retail picks, and richer barrier creams:\n\n- **Pharmacy & Barrier Creams:** Users on [r/IndianSkincareAddicts](https://www.reddit.com/r/IndianSkincareAddicts/comments/1xxqvir/what_moisturiser_do_you_use_for_dry_body_skin_esp/) agree that pharmacy moisturizers are reliable for winter dryness, with commenters frequently recommending **[Venusia](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462567124546482,imageDocid:9285084982606074603,gpcid:12334046019661315440,headlineOfferDocid:16811063896706983633,catalogid:7825884176791741887,productDocid:5001430706400561111,rds:PC_12334046019661315440%7CPROD_PC_12334046019661315440&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBE)**, **[Aquasoft Max](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462829397390674,imageDocid:3222709759413603500,gpcid:13508253068023835189,headlineOfferDocid:4555781682931716229,catalogid:9602576250092982127,productDocid:10512324804158247682,rds:PC_13508253068023835189%7CPROD_PC_13508253068023835189&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBI)**, **[Cotaryl 3D](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:13515411624088581133,headlineOfferDocid:14503844268278488691,productDocid:14503844268278488691&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBM)** , and **[Oryza Ceramax](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:1647981064951656686,headlineOfferDocid:6958157999663595606,catalogid:15447059020120850209,productDocid:5062800241971949397,rds:CID_15447059020120850209%7CPROD_CID_15447059020120850209&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBQ)** . Dermatologist winter lists also highlight **[Bioderma Atoderm Intensive Baume](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916510615604,imageDocid:5092892658014087795,gpcid:16420619813274317675,headlineOfferDocid:12138155214848422483,catalogid:15283359297566162863,productDocid:6204482714371757674,rds:PC_16420619813274317675%7CPROD_PC_16420619813274317675&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBU)**, **[CeraVe Moisturising Cream](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917108948795,imageDocid:12965044836215256030,gpcid:6697893745734507750,headlineOfferDocid:17095230820400226612,catalogid:13073001418952786657,productDocid:908768551822818238,rds:PC_16456076236456403463%7CPROD_PC_16456076236456403463&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBY)**, **Cetaphil DAM** , and **Borolene** or **Emolene** for targeted dry patches.[[1]](https://www.facebook.com/drsanyogitasingh/videos/here-are-my-top-10-moisturisers-for-dry-skin-in-winter-comment-for-link-names-me/27943992178589463/)[[2]](https://www.reddit.com/r/IndianSkincareAddicts/comments/1xxqvir/what_moisturiser_do_you_use_for_dry_body_skin_esp/)\n- **Everyday & Retail Picks:** Options listed on [Amazon India](https://www.amazon.in/best-winter-moisturizer-for-dry-skin/s?k=best+winter+moisturizer+for+dry+skin) and [Dot & Key](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter) include **[Parachute Advansed Coco Nourish / Cocoa Repair](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462567555498477,imageDocid:8127873928499135805,gpcid:16937353624443632036,headlineOfferDocid:15423054795021460188,catalogid:15782522901543450197,productDocid:6972037815869756827,rds:PC_16937353624443632036%7CPROD_PC_16937353624443632036&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAI)** body lotions, **[Lakme Peach Milk Pro Ceramide Moisturizer](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917242682829,imageDocid:3489354111112511116,gpcid:17968275032140699923,headlineOfferDocid:16144883904487266090,catalogid:7122452716767106523,productDocid:14596319902587243697,rds:PC_17968275032140699923%7CPROD_PC_17968275032140699923&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAM)** , and **[Dot & Key Barrier Repair Moisturizer (Hyaluronic + Ceramides)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462576462280480,imageDocid:17386131781440323097,gpcid:7807802971769267377,headlineOfferDocid:15456647193849190409,catalogid:13041543049200084815,productDocid:4581204598348521397,rds:PC_9233933055861665646%7CPROD_PC_9233933055861665646&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAQ)**.[[1]](https://www.amazon.in/best-winter-moisturizer-for-dry-skin/s?k=best+winter+moisturizer+for+dry+skin)[[2]](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter)\n\n### Quick Tips for Winter Dryness\n\n- **Apply on damp skin:** Put moisturizer on right after washing or showering to trap hydration.[[1]](https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india)[[2]](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter)\n- **Match texture to skin sensitivity:** Richer creams and balms suit tight, flaky, or very dry skin, while fragrance-free formulas help reduce irritation on sensitive skin.[[1]](https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india)[[2]](https://jamanetwork.com/journals/jamadermatology/fullarticle/2652353)\n\nTo narrow this down for you, share:\n\n- **Face or body** (or both)\n- **Skin sensitivity** (normal dry, very dry/flaky, or sensitive/acne-prone)\n- **Budget range**",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "The best winter moisturizer for dry skin in India is  [Highlight start] a rich cream or balm containing barrier-repairing ingredients like ceramides, glycerin, shea butter, or hyaluronic acid [Highlight end] .",
+              "markdown": "The best winter moisturizer for dry skin in India is  [Highlight start] a rich cream or balm containing barrier-repairing ingredients like **ceramides, glycerin, shea butter, or hyaluronic acid** [Highlight end].[[1]](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter)[[2]](https://www.youtube.com/shorts/eDoHeaCcTHw)[[3]](https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Dot & Key",
+                  "domain": "www.dotandkey.com",
+                  "url": "https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter",
+                  "title": "Buy Winter Moisturizer for Dry Skin Online in India",
+                  "text": "# All Offers * BESTSELLER Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters All Skin Types (1833) 80ml 50ml ₹595 ₹595..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/shorts/eDoHeaCcTHw",
+                  "title": "Winter Skincare: Rating Popular Face Moisturizers in India",
+                  "text": "The video rates popular winter face moisturizers in India, with scores ranging from 8 to 9.5 out of 10. Moisturizers are rated bas..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "MrMed",
+                  "domain": "www.mrmed.in",
+                  "url": "https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india",
+                  "title": "Best Moisturizers for Winter in India | Guide by Skin Type and Climate",
+                  "text": "Here is the simplest way to pick the right one. 1. Dry Skin Dry skin becomes the driest during winter. If your face feels stretche..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Top options available in India span pharmacy staples, everyday retail picks, and richer barrier creams:",
+              "markdown": "Top options available in India span pharmacy staples, everyday retail picks, and richer barrier creams:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Pharmacy & Barrier Creams: Users on r/IndianSkincareAddicts agree that pharmacy moisturizers are reliable for winter dryness, with commenters frequently recommending Venusia, Aquasoft Max, Cotaryl 3D, and Oryza Ceramax. Dermatologist winter lists also highlight Bioderma Atoderm Intensive Baume, CeraVe Moisturising Cream, Cetaphil DAM, and Borolene or Emolene for targeted dry patches. Venusia Aquasoft Max Cotaryl 3D Oryza Ceramax Bioderma Atoderm Intensive Baume CeraVe Moisturising Cream Cetaphil DAM Cetaphil DAM Borolene Borolene Emolene Emolene Everyday & Retail Picks: Options listed on Amazon India and Dot & Key include Parachute Advansed Coco Nourish / Cocoa Repair body lotions, Lakme Peach Milk Pro Ceramide Moisturizer, and Dot & Key Barrier Repair Moisturizer (Hyaluronic + Ceramides). Parachute Advansed Coco Nourish / Cocoa Repair Lakme Peach Milk Pro Ceramide Moisturizer Dot & Key Barrier Repair Moisturizer (Hyaluronic + Ceramides)",
+              "markdown": "- **Pharmacy & Barrier Creams:** Users on [r/IndianSkincareAddicts](https://www.reddit.com/r/IndianSkincareAddicts/comments/1xxqvir/what_moisturiser_do_you_use_for_dry_body_skin_esp/) agree that pharmacy moisturizers are reliable for winter dryness, with commenters frequently recommending **[Venusia](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462567124546482,imageDocid:9285084982606074603,gpcid:12334046019661315440,headlineOfferDocid:16811063896706983633,catalogid:7825884176791741887,productDocid:5001430706400561111,rds:PC_12334046019661315440%7CPROD_PC_12334046019661315440&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBE)**, **[Aquasoft Max](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462829397390674,imageDocid:3222709759413603500,gpcid:13508253068023835189,headlineOfferDocid:4555781682931716229,catalogid:9602576250092982127,productDocid:10512324804158247682,rds:PC_13508253068023835189%7CPROD_PC_13508253068023835189&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBI)**, **[Cotaryl 3D](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:13515411624088581133,headlineOfferDocid:14503844268278488691,productDocid:14503844268278488691&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBM)** , and **[Oryza Ceramax](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:1647981064951656686,headlineOfferDocid:6958157999663595606,catalogid:15447059020120850209,productDocid:5062800241971949397,rds:CID_15447059020120850209%7CPROD_CID_15447059020120850209&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBQ)** . Dermatologist winter lists also highlight **[Bioderma Atoderm Intensive Baume](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916510615604,imageDocid:5092892658014087795,gpcid:16420619813274317675,headlineOfferDocid:12138155214848422483,catalogid:15283359297566162863,productDocid:6204482714371757674,rds:PC_16420619813274317675%7CPROD_PC_16420619813274317675&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBU)**, **[CeraVe Moisturising Cream](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917108948795,imageDocid:12965044836215256030,gpcid:6697893745734507750,headlineOfferDocid:17095230820400226612,catalogid:13073001418952786657,productDocid:908768551822818238,rds:PC_16456076236456403463%7CPROD_PC_16456076236456403463&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBY)**, **Cetaphil DAM** , and **Borolene** or **Emolene** for targeted dry patches.[[1]](https://www.facebook.com/drsanyogitasingh/videos/here-are-my-top-10-moisturisers-for-dry-skin-in-winter-comment-for-link-names-me/27943992178589463/)[[2]](https://www.reddit.com/r/IndianSkincareAddicts/comments/1xxqvir/what_moisturiser_do_you_use_for_dry_body_skin_esp/)\n- **Everyday & Retail Picks:** Options listed on [Amazon India](https://www.amazon.in/best-winter-moisturizer-for-dry-skin/s?k=best+winter+moisturizer+for+dry+skin) and [Dot & Key](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter) include **[Parachute Advansed Coco Nourish / Cocoa Repair](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462567555498477,imageDocid:8127873928499135805,gpcid:16937353624443632036,headlineOfferDocid:15423054795021460188,catalogid:15782522901543450197,productDocid:6972037815869756827,rds:PC_16937353624443632036%7CPROD_PC_16937353624443632036&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAI)** body lotions, **[Lakme Peach Milk Pro Ceramide Moisturizer](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917242682829,imageDocid:3489354111112511116,gpcid:17968275032140699923,headlineOfferDocid:16144883904487266090,catalogid:7122452716767106523,productDocid:14596319902587243697,rds:PC_17968275032140699923%7CPROD_PC_17968275032140699923&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAM)** , and **[Dot & Key Barrier Repair Moisturizer (Hyaluronic + Ceramides)](https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462576462280480,imageDocid:17386131781440323097,gpcid:7807802971769267377,headlineOfferDocid:15456647193849190409,catalogid:13041543049200084815,productDocid:4581204598348521397,rds:PC_9233933055861665646%7CPROD_PC_9233933055861665646&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAQ)**.[[1]](https://www.amazon.in/best-winter-moisturizer-for-dry-skin/s?k=best+winter+moisturizer+for+dry+skin)[[2]](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "r/IndianSkincareAddicts",
+                  "description": null,
+                  "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/1xxqvir/what_moisturiser_do_you_use_for_dry_body_skin_esp/",
+                  "domain": "www.reddit.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "VenusiaGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462567124546482,imageDocid:9285084982606074603,gpcid:12334046019661315440,headlineOfferDocid:16811063896706983633,catalogid:7825884176791741887,productDocid:5001430706400561111,rds:PC_12334046019661315440%7CPROD_PC_12334046019661315440&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBE",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Aquasoft MaxGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462829397390674,imageDocid:3222709759413603500,gpcid:13508253068023835189,headlineOfferDocid:4555781682931716229,catalogid:9602576250092982127,productDocid:10512324804158247682,rds:PC_13508253068023835189%7CPROD_PC_13508253068023835189&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBI",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Cotaryl 3DGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:13515411624088581133,headlineOfferDocid:14503844268278488691,productDocid:14503844268278488691&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBM",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Oryza CeramaxGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:1647981064951656686,headlineOfferDocid:6958157999663595606,catalogid:15447059020120850209,productDocid:5062800241971949397,rds:CID_15447059020120850209%7CPROD_CID_15447059020120850209&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBQ",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Bioderma Atoderm Intensive BaumeGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916510615604,imageDocid:5092892658014087795,gpcid:16420619813274317675,headlineOfferDocid:12138155214848422483,catalogid:15283359297566162863,productDocid:6204482714371757674,rds:PC_16420619813274317675%7CPROD_PC_16420619813274317675&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBU",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "CeraVe Moisturising CreamGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917108948795,imageDocid:12965044836215256030,gpcid:6697893745734507750,headlineOfferDocid:17095230820400226612,catalogid:13073001418952786657,productDocid:908768551822818238,rds:PC_16456076236456403463%7CPROD_PC_16456076236456403463&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggFEBY",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Amazon India",
+                  "description": null,
+                  "url": "https://www.amazon.in/best-winter-moisturizer-for-dry-skin/s?k=best+winter+moisturizer+for+dry+skin",
+                  "domain": "www.amazon.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Dot & Key",
+                  "description": null,
+                  "url": "https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter",
+                  "domain": "www.dotandkey.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Parachute Advansed Coco Nourish / Cocoa RepairGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462567555498477,imageDocid:8127873928499135805,gpcid:16937353624443632036,headlineOfferDocid:15423054795021460188,catalogid:15782522901543450197,productDocid:6972037815869756827,rds:PC_16937353624443632036%7CPROD_PC_16937353624443632036&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAI",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Lakme Peach Milk Pro Ceramide MoisturizerGo to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462917242682829,imageDocid:3489354111112511116,gpcid:17968275032140699923,headlineOfferDocid:16144883904487266090,catalogid:7122452716767106523,productDocid:14596319902587243697,rds:PC_17968275032140699923%7CPROD_PC_17968275032140699923&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAM",
+                  "domain": "www.google.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Dot & Key Barrier Repair Moisturizer (Hyaluronic + Ceramides)Go to product viewer dialog for this item.",
+                  "description": null,
+                  "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462576462280480,imageDocid:17386131781440323097,gpcid:7807802971769267377,headlineOfferDocid:15456647193849190409,catalogid:13041543049200084815,productDocid:4581204598348521397,rds:PC_9233933055861665646%7CPROD_PC_9233933055861665646&q=product&sa=X&ved=2ahUKEwi1kt-AqbqYAxXvFDQIHZyCECQQxa4PegYIAggWEAQ",
+                  "domain": "www.google.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Facebook",
+                  "domain": "www.facebook.com",
+                  "url": "https://www.facebook.com/drsanyogitasingh/videos/here-are-my-top-10-moisturisers-for-dry-skin-in-winter-comment-for-link-names-me/27943992178589463/",
+                  "title": "Here are my top 10 moisturisers for dry skin in winter !! ❄️ Comment for link 🔗 ...",
+                  "text": "Here are my top 10 moisturisers for dry skin in winter !! ❄️ Comment for link Names mentioned below ... Comment for link Names men..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Reddit",
+                  "domain": "www.reddit.com",
+                  "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/1xxqvir/what_moisturiser_do_you_use_for_dry_body_skin_esp/",
+                  "title": "What moisturiser do you use for dry body skin esp in winter weather?",
+                  "text": "Pharmacy Brand Moisturizers: Commenters agree that pharmacy moisturizers are reliable options for winter dryness, specifically rec..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Amazon.in",
+                  "domain": "www.amazon.in",
+                  "url": "https://www.amazon.in/best-winter-moisturizer-for-dry-skin/s?k=best+winter+moisturizer+for+dry+skin",
+                  "title": "Best Winter Moisturizer For Dry Skin",
+                  "text": "# 15% cashback upto ₹10015% cashback upto ₹100 * Parachute Advansed Coco Nourish Body Lotion with Pure Coconut Milk, 600ml | 10 La..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Dot & Key",
+                  "domain": "www.dotandkey.com",
+                  "url": "https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter",
+                  "title": "Buy Winter Moisturizer for Dry Skin Online in India",
+                  "text": "# All Offers * BESTSELLER Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters All Skin Types (1833) 80ml 50ml ₹595 ₹595 (0% OFF) Add to cart * BESTSELLE..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Tips for Winter Dryness",
+              "text": "Apply on damp skin: Put moisturizer on right after washing or showering to trap hydration. Match texture to skin sensitivity: Richer creams and balms suit tight, flaky, or very dry skin, while fragrance-free formulas help reduce irritation on sensitive skin.",
+              "markdown": "- **Apply on damp skin:** Put moisturizer on right after washing or showering to trap hydration.[[1]](https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india)[[2]](https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter)\n- **Match texture to skin sensitivity:** Richer creams and balms suit tight, flaky, or very dry skin, while fragrance-free formulas help reduce irritation on sensitive skin.[[1]](https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india)[[2]](https://jamanetwork.com/journals/jamadermatology/fullarticle/2652353)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "MrMed",
+                  "domain": "www.mrmed.in",
+                  "url": "https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india",
+                  "title": "Best Moisturizers for Winter in India | Guide by Skin Type and Climate",
+                  "text": "Here is the simplest way to pick the right one. 1. Dry Skin Dry skin becomes the driest during winter. If your face feels stretche..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Dot & Key",
+                  "domain": "www.dotandkey.com",
+                  "url": "https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter",
+                  "title": "Buy Winter Moisturizer for Dry Skin Online in India",
+                  "text": "# All Offers * BESTSELLER Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters All Skin Types (1833) 80ml 50ml ₹595 ₹595 (0% OFF) Add to cart * BESTSELLE..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "jamanetwork.com",
+                  "domain": "jamanetwork.com",
+                  "url": "https://jamanetwork.com/journals/jamadermatology/fullarticle/2652353",
+                  "title": "Consumer Preferences, Product Characteristics, and Potentially ...",
+                  "text": "Overall, these products represented 12% (21 of 174) of all best-selling moisturizers. Coconut oil and sunflower seed oil have exhi..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow this down for you, share:Face or body (or both)\nSkin sensitivity (normal dry, very dry/flaky, or sensitive/acne-prone)\nBudget range",
+              "markdown": "To narrow this down for you, share:\n\n- **Face or body** (or both)\n- **Skin sensitivity** (normal dry, very dry/flaky, or sensitive/acne-prone)\n- **Budget range**",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "jamanetwork.com",
+              "domain": "jamanetwork.com",
+              "url": "https://jamanetwork.com/journals/jamadermatology/fullarticle/2652353",
+              "title": "Consumer Preferences, Product Characteristics, and Potentially ...",
+              "text": "Overall, these products represented 12% (21 of 174) of all best-selling moisturizers. Coconut oil and sunflower seed oil have exhibited moisturizing properties ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Amazon.in",
+              "domain": "www.amazon.in",
+              "url": "https://www.amazon.in/best-winter-moisturizer-for-dry-skin/s?k=best+winter+moisturizer+for+dry+skin",
+              "title": "Best Winter Moisturizer For Dry Skin",
+              "text": "# 15% cashback upto ₹10015% cashback upto ₹100 * Parachute Advansed Coco Nourish Body Lotion with Pure Coconut Milk, 600ml | 10 Layer Deep Action | 72 Hr | Moistur..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Dot & Key",
+              "domain": "www.dotandkey.com",
+              "url": "https://www.dotandkey.com/collections/moisturizer-for-dry-skin-in-winter",
+              "title": "Buy Winter Moisturizer for Dry Skin Online in India",
+              "text": "# All Offers * BESTSELLER Vitamin C + E Sunscreen SPF 50+ PA++++ With New-Age UV Filters All Skin Types (1833) 80ml 50ml ₹595 ₹595 (0% OFF) Add to cart * BESTSELLE..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/shorts/eDoHeaCcTHw",
+              "title": "Winter Skincare: Rating Popular Face Moisturizers in India",
+              "text": "The video rates popular winter face moisturizers in India, with scores ranging from 8 to 9.5 out of 10. Moisturizers are rated bas..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "MrMed",
+              "domain": "www.mrmed.in",
+              "url": "https://www.mrmed.in/health-library/skin-care/best-moisturizers-for-winter-india",
+              "title": "Best Moisturizers for Winter in India | Guide by Skin Type and Climate",
+              "text": "Here is the simplest way to pick the right one. 1. Dry Skin Dry skin becomes the driest during winter. If your face feels stretche..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Facebook",
+              "domain": "www.facebook.com",
+              "url": "https://www.facebook.com/drsanyogitasingh/videos/here-are-my-top-10-moisturisers-for-dry-skin-in-winter-comment-for-link-names-me/27943992178589463/",
+              "title": "Here are my top 10 moisturisers for dry skin in winter !! ❄️ Comment for link 🔗 ...",
+              "text": "Here are my top 10 moisturisers for dry skin in winter !! ❄️ Comment for link Names mentioned below ... Comment for link Names men..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Reddit",
+              "domain": "www.reddit.com",
+              "url": "https://www.reddit.com/r/IndianSkincareAddicts/comments/1xxqvir/what_moisturiser_do_you_use_for_dry_body_skin_esp/",
+              "title": "What moisturiser do you use for dry body skin esp in winter weather?",
+              "text": "Pharmacy Brand Moisturizers: Commenters agree that pharmacy moisturizers are reliable options for winter dryness, specifically rec..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "Moisturiser for Dry Skin in Winter  8 ...",
+          "url": "https://www.youtube.com/watch?v=itnZil9GoGE",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.youtube.com · 9 Nov 2026",
+          "website_name": "YouTube · Dr Boghani Hina",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": "Winter mein dry skin, flaky patches, itching aur rough elbows? Ye 1 ceramide moisturiser – Re'equil Ceramide Cream (₹220) – skin barrier ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Re'equil Ceramide Cream"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-09 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]",
+          "domain": "www.thebridalbox.com",
+          "title": "Best Moisturizers For Dry Skin In India: 15 Top Hydration ...",
+          "url": "https://www.thebridalbox.com/articles/best-moisturizers-for-dry-skin-in-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.thebridalbox.com › articles › best-moisturi...",
+          "website_name": "TheBridalBox",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "21 Dec 2020 — Best Moisturizers For Dry Skin In India 1. Aveeno Lotion … 2. Pond's Light Moisturizer. Bio-Oil Dry Skin Gel. The mCaffeine Naked and Rich ...",
+          "pre_snippet": "12/21/2020 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Aveeno Lotion"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2020-12-21 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[6]/div[1]/div[1]",
+          "domain": "zaivoo.com",
+          "title": "Best Moisturizer for Dry Skin in Winter – Real Talk for Soft ...",
+          "url": "https://zaivoo.com/best-moisturizer-for-dry-skin-in-winter/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://zaivoo.com › Blogs",
+          "website_name": "Zaivoo",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "For very dry skin: try a thick cream with shea butter or petrolatum. · For lightweight hydration: use a gel-cream with hyaluronic acid. · For sensitive skin: go ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "For very dry skin: try a thick cream with shea butter or petrolatum"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://zaivoo.com/best-moisturizer-for-dry-skin-in-winter/#:~:text=For%20very%20dry%20skin%3A%20try,with%20shea%20butter%20or%20petrolatum.&text=For%20lightweight%20hydration%3A%20use%20a,gel-cream%20with%20hyaluronic%20acid.&text=For%20sensitive%20skin%3A%20go%20fragrance-free,and%20dermatologist-tested.",
+              "domain": "zaivoo.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[8]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Which face wash to use in winter season for dry skin?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[8]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which is the no. 1 face cream in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[8]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which face moisturizer is good for winter?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[8]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Which brand is best for Body Moisturizer?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[8]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[10]/div[1]/div[1]",
+          "domain": "korbeauty.com",
+          "title": "Best Moisturiser for Dry Skin India 2026",
+          "url": "https://korbeauty.com/blogs/news/best-moisturiser-for-dry-skin-india-2026-dermatologist-recommended-guide?srsltid=AY6E962AvzaIa58s6BKitnqtcab_NGErOEvztXaiyghE7cWACgdyUUhs",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://korbeauty.com › blogs › news › best-moisturiser-f...",
+          "website_name": "Kor Beauty",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Learn why",
+              "description": null,
+              "url": "https://support.google.com/webmasters/answer/7489871?hl=en",
+              "domain": "support.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[12]/div[1]/div[1]",
+          "domain": "www.fashionlady.in",
+          "title": "10 Best Moisturizers For Dry Skin In India - FashionLady",
+          "url": "https://www.fashionlady.in/best-moisturizers-for-dry-skin-in-india/144157",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.fashionlady.in › Beauty › Skin Care",
+          "website_name": "fashionlady.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "28 Jun 2019 — 1. The Body Shop Vitamin C Glow Boosting Moisturizer: · 2. The Faceshop Damyang Bamboo Fresh Soothing Gel: · 3. Clinique Moisture Surge Extended ... Read more",
+          "pre_snippet": "06/28/2019 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "The Body Shop Vitamin C Glow Boosting Moisturizer"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.fashionlady.in/best-moisturizers-for-dry-skin-in-india/144157#:~:text=1.%20The%20Body%20Shop%20Vitamin,C%20Glow%20Boosting%20Moisturizer%3A&text=2.%20The%20Faceshop%20Damyang%20Bamboo,Fresh%20Soothing%20Gel%3A&text=3.%20Clinique%20Moisture%20Surge%20Extended,Thirst%20Relief%3A",
+              "domain": "www.fashionlady.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2019-06-28 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "images",
+          "rank_group": 1,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[14]/div[1]",
+          "title": "Images",
+          "url": null,
+          "items": [
+            {
+              "type": "images_element",
+              "alt": "Ponds Super Light Gel Oil-Free Moisturize With Cera-Hyamino (100 ml)",
+              "url": "https://www.purplle.com/collections/best-moisturizer-for-dry-skin-in-summer?srsltid=AY6E9635EJLOp3QemNq0OyT4VmOZkHxNPyQxLMgd93_XIwdVNdVcPf8A",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMUKyGG4kbYM6_PJBzhcn6Bj2GjWmecMO8jiyfGwwioUbnZlZJ4DxPiYY&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Dot & Key Ceramides & Hyaluronic Skin Barrier Repair + Face Cream with  Probiotics & Rice Water | Fragrance Free Face Moisturizer for Dry &  Sensitive ...",
+              "url": "https://www.purplle.com/collections/best-moisturizer-for-dry-skin-in-summer?srsltid=AY6E963V_pAXlwX85nb4ag_Ok4II5IaaVOeAaLElO-8WjAe-uOgENetv",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk2HyPbaasBo7UpsRKGEWv6d5qFOhAL4-TiPUXBcgC-7_NBDcAIKeRPNU&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Good Vibes Ubtan De-tan Glow Light Day Cream with Power of Serum | Oil  free, Tan free, Depigmentation (50 gm)",
+              "url": "https://www.purplle.com/collections/best-moisturizer-for-dry-skin-in-summer?srsltid=AY6E963IEJHcZLX0_27QfQb1uxQUdHh0yZb2Hdq4NER1IBPWqVx-1kGk",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRofHjQfquhXtP9U7BGreZ_zBf8ANW2knhRkBe-T5wl4KUoUw6xlHZ52_UgJw&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Best Moisturizer for Dry Skin in Winter India: How to Choose",
+              "url": "https://wildflowernaturals.in/blogs/news/best-moisturizer-for-dry-skin-in-winter-india?srsltid=AY6E9607Vb4PP19X6gT0KxZABuL1en8rvjsfdOgvOvcSdyJ_DMSkON78",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxbJChKHhTMm8QOuOT7wJ6RVy2RN_a2kvwW-y6lJJe-AlLGYZIfKs9jKSCsw&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Amazon.in: Best Moisturiser For Winter",
+              "url": "https://www.amazon.in/best-moisturiser-for-winter/s?k=best+moisturiser+for+winter",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpGVjcX7sJvhQLe5lUewlVgFipjNrLmeCwn1b5jytvD81If2dzMRYayMs&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Lakme Peach Creme Moisturiser, Ceramide & Peptide, Skin Barrier Repair &  Hydrated Glow 200 gm",
+              "url": "https://www.purplle.com/collections/best-moisturizer-for-dry-skin-in-summer?srsltid=AY6E962umFv09QwS5-XwA4yDbWUpxaCKW8P-fp4UKSrBFeGa8YFyDwlm",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWd1DXFwjW2PMVJRhelL2P68MnO1EXB1uMvWILO1n-Y1_Ivk_Mbq_J63o&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "Best Moisturizer for Winter Dry Skin in India",
+              "url": "https://www.facebook.com/fb-answers/best-moisturizer-for-winter-dry-skin-in-india/",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUGSEgoeKEoJ1_ZUeMwO9FGI9eGBXqIM8pwQX9tOw-caux-FvPK-GGhXE&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "How to Choose the Best Moisturizer for Dry Skin in Winter in ...",
+              "url": "https://luxebykan.com/blogs/kans-narrative/how-to-choose-the-best-moisturizer-for-dry-skin-in-winter-in-india?srsltid=AY6E963dfn6eyGgvwoVBTbda0QQlv9gBh6T2aeUX5GMOXW_FtoouSjZX",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXWe-p-XrXUb9o0E6owfA0cvODpYWhLea7EXYvZJcvfgc05c5-4OrazkNkrA&s"
+            },
+            {
+              "type": "images_element",
+              "alt": "1 Best Winter Moisturizer for Dry Face Skin Online in India ...",
+              "url": "https://olamor.in/blogs/skin-care-blogs/best-winter-moisturizer-for-dry-face-skin-online-in-india?srsltid=AY6E9632-oknTyusGnULRMnslETn-9mk7fwTQbpE1p5n6VVt67_I8EXz",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRugzNjvOn1kMWm3KO5Brs9KPPx_C73_thWt9lAlTOxHPFkqMTaAAfTGe7WQg&s"
+            }
+          ],
+          "related_image_searches": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[16]/div[1]/div[1]",
+          "domain": "www.ndtvshopping.com",
+          "title": "These 5 Moisturisers For Dry Skin Must Make Their Way ...",
+          "url": "https://www.ndtvshopping.com/beauty-and-grooming/these-5-moisturisers-for-dry-skin-must-make-their-way-into-your-winter-skincare-kit-3480628",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.ndtvshopping.com › beauty-and-grooming",
+          "website_name": "NDTV Shopping",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "1 Nov 2022 — 1. mCaffeine Coffee Face Moisturizer · 2. Biotique Morning Nectar Flawless Skin moisturizer · 3. Lakmé Peach Milk Soft Cream · 4. Cetaphil ... Read more",
+          "pre_snippet": "11/01/2022 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "mCaffeine Coffee Face Moisturizer"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.ndtvshopping.com/beauty-and-grooming/these-5-moisturisers-for-dry-skin-must-make-their-way-into-your-winter-skincare-kit-3480628#:~:text=1.%20mCaffeine%20Coffee%20Face%20Moisturizer&text=2.%20Biotique%20Morning%20Nectar%20Flawless,Skin%20moisturizer&text=3.%20Lakm%C3%A9%20Peach%20Milk%20Soft,Cream&text=4.%20Cetaphil%20Moisturising%20Cream%20For,Face",
+              "domain": "www.ndtvshopping.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2022-11-01 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[18]/div[1]/div[1]",
+          "domain": "girlossip.com",
+          "title": "10 Best Moisturizer for Dry Skin In India - Girlossip",
+          "url": "https://girlossip.com/best-moisturizer-dry-skin-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://girlossip.com › Blog",
+          "website_name": "girlossip.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "8 Apr 2019 — This moisturizing cream from Nivea is an amazing and hydrating moisturizer. It fulfills daily moisture needs and works best for dry and normal ... Read more",
+          "pre_snippet": "04/08/2019 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Nivea"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://girlossip.com/best-moisturizer-dry-skin-india/#:~:text=This%20moisturizing%20cream%20from%20Nivea,for%20dry%20and%20normal%20skin.",
+              "domain": "girlossip.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2019-04-08 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[20]/div[1]/div[1]",
+          "domain": "www.kindlife.in",
+          "title": "Winter Woes? Conquer Dry Skin with My Top Moisturizer ...",
+          "url": "https://www.kindlife.in/best-moisturizer-for-winters-3/?srsltid=AY6E960upJ312UIsU5DODC9e51r12NIrwf67knYgv1C4MhsCGAQL7aru",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.kindlife.in › best-moisturizer-for-winters-3",
+          "website_name": "Kindlife",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Dry Skin with My Top Moisturizer Picks! These are so lightweight, does not clog pores, gives intense hydration and prevents skin flakiness. Wave goodbye to dry ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "These are so lightweight, does not clog pores, gives intense hydration"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

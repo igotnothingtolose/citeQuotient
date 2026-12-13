@@ -1,0 +1,129 @@
+{
+  "id": "12041753-3391-0626-0000-26e3269918e1",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0238 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-26e3269918e1"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B08|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:16 +00:00",
+      "markdown": "WhatsApp ke saath kaam karne ke liye sabse accha CRM aapke business ke size aur budget par nirbhar karta hai. Bharat mein chote aur bade businesses ke liye ye kuch behtareen options hain:\n\n| CRM Ka Naam | Kiske Liye Best Hai | Khaas Features |\n| :--- | :--- | :--- |\n| **Wati** | Small & Medium Businesses (SMBs) | Shared team inbox, no-code chatbot builder, aur bulk broadcast messages. |\n| **Interakt** | E-commerce aur D2C brands | Shopify/WooCommerce integration, automated order updates, aur payment links. |\n| **Zoho CRM** | Growing & Large Businesses | Full-fledged sales CRM jisme official WhatsApp integration aur deep analytics milte hain. |\n| **AiSensy** | Marketing aur Lead Generation | Official WhatsApp Business API, AI chatbots, aur smart retargeting campaigns. |\n| **DoubleTick** | Mobile-first Sales Teams | Mobile app par team management, cloud-based shared inbox, aur unlimited broadcasts. |\n\n**Kaunsa Chunein?**\n\n* Agar aapko sirf **WhatsApp marketing, customer support aur chatbots** chahiye, toh **Wati** ya **AiSensy** sabse aasan aur budget-friendly hain.\n* Agar aapka **online store (E-commerce)** hai aur aapko order tracking ya abandoned cart recovery chahiye, toh **Interakt** best rahega.\n* Agar aapko ek **complete sales CRM** (calling, email, pipeline management + WhatsApp) chahiye, toh **Zoho CRM** ya **Leadsquared** (badi teams ke liye) dekhein.\n\n**Dhyan Rakhein:** In sabhi CRMs ko use karne ke liye aapko **Official WhatsApp Business API** ki zaroorat padegi, jiske liye ek naya phone number (jo pehle se normal WhatsApp par active na ho) aur Facebook Business Manager verification lagta hai.\n\nAapka business kis category ka hai (jaise E-commerce, Real Estate, Education, ya Service) aur aapki team mein kitne log hain? Isse main aapko ek exact option suggest kar paunga.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "WhatsApp ke saath kaam karne ke liye sabse accha CRM aapke business ke size aur budget par nirbhar karta hai. Bharat mein chote aur bade businesses ke liye ye kuch behtareen options hain:",
+          "original_text": "WhatsApp ke saath kaam karne ke liye sabse accha CRM aapke business ke size aur budget par nirbhar karta hai. Bharat mein chote aur bade businesses ke liye ye kuch behtareen options hain:",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| CRM Ka Naam | Kiske Liye Best Hai | Khaas Features |\n| :--- | :--- | :--- |\n| **Wati** | Small & Medium Businesses (SMBs) | Shared team inbox, no-code chatbot builder, aur bulk broadcast messages. |\n| **Interakt** | E-commerce aur D2C brands | Shopify/WooCommerce integration, automated order updates, aur payment links. |\n| **Zoho CRM** | Growing & Large Businesses | Full-fledged sales CRM jisme official WhatsApp integration aur deep analytics milte hain. |\n| **AiSensy** | Marketing aur Lead Generation | Official WhatsApp Business API, AI chatbots, aur smart retargeting campaigns. |\n| **DoubleTick** | Mobile-first Sales Teams | Mobile app par team management, cloud-based shared inbox, aur unlimited broadcasts. |",
+          "original_text": "CRM Ka Naam\tKiske Liye Best Hai\tKhaas Features\nWati\tSmall & Medium Businesses (SMBs)\tShared team inbox, no-code chatbot builder, aur bulk broadcast messages.\nInterakt\tE-commerce aur D2C brands\tShopify/WooCommerce integration, automated order updates, aur payment links.\nZoho CRM\tGrowing & Large Businesses\tFull-fledged sales CRM jisme official WhatsApp integration aur deep analytics milte hain.\nAiSensy\tMarketing aur Lead Generation\tOfficial WhatsApp Business API, AI chatbots, aur smart retargeting campaigns.\nDoubleTick\tMobile-first Sales Teams\tMobile app par team management, cloud-based shared inbox, aur unlimited broadcasts.",
+          "table": {
+            "table_header": [
+              "CRM Ka Naam",
+              "Kiske Liye Best Hai",
+              "Khaas Features"
+            ],
+            "table_content": [
+              [
+                "Wati",
+                "Small & Medium Businesses (SMBs)",
+                "Shared team inbox, no-code chatbot builder, aur bulk broadcast messages."
+              ],
+              [
+                "Interakt",
+                "E-commerce aur D2C brands",
+                "Shopify/WooCommerce integration, automated order updates, aur payment links."
+              ],
+              [
+                "Zoho CRM",
+                "Growing & Large Businesses",
+                "Full-fledged sales CRM jisme official WhatsApp integration aur deep analytics milte hain."
+              ],
+              [
+                "AiSensy",
+                "Marketing aur Lead Generation",
+                "Official WhatsApp Business API, AI chatbots, aur smart retargeting campaigns."
+              ],
+              [
+                "DoubleTick",
+                "Mobile-first Sales Teams",
+                "Mobile app par team management, cloud-based shared inbox, aur unlimited broadcasts."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "**Kaunsa Chunein?**",
+          "original_text": "Kaunsa Chunein?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* Agar aapko sirf **WhatsApp marketing, customer support aur chatbots** chahiye, toh **Wati** ya **AiSensy** sabse aasan aur budget-friendly hain.\n* Agar aapka **online store (E-commerce)** hai aur aapko order tracking ya abandoned cart recovery chahiye, toh **Interakt** best rahega.\n* Agar aapko ek **complete sales CRM** (calling, email, pipeline management + WhatsApp) chahiye, toh **Zoho CRM** ya **Leadsquared** (badi teams ke liye) dekhein.",
+          "original_text": "Agar aapko sirf WhatsApp marketing, customer support aur chatbots chahiye, toh Wati ya AiSensy sabse aasan aur budget-friendly hain.\nAgar aapka online store (E-commerce) hai aur aapko order tracking ya abandoned cart recovery chahiye, toh Interakt best rahega.\nAgar aapko ek complete sales CRM (calling, email, pipeline management + WhatsApp) chahiye, toh Zoho CRM ya Leadsquared (badi teams ke liye) dekhein.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "**Dhyan Rakhein:** In sabhi CRMs ko use karne ke liye aapko **Official WhatsApp Business API** ki zaroorat padegi, jiske liye ek naya phone number (jo pehle se normal WhatsApp par active na ho) aur Facebook Business Manager verification lagta hai.",
+          "original_text": "Dhyan Rakhein: In sabhi CRMs ko use karne ke liye aapko Official WhatsApp Business API ki zaroorat padegi, jiske liye ek naya phone number (jo pehle se normal WhatsApp par active na ho) aur Facebook Business Manager verification lagta hai.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Aapka business kis category ka hai (jaise E-commerce, Real Estate, Education, ya Service) aur aapki team mein kitne log hain? Isse main aapko ek exact option suggest kar paunga.",
+          "original_text": "Aapka business kis category ka hai (jaise E-commerce, Real Estate, Education, ya Service) aur aapki team mein kitne log hain? Isse main aapko ek exact option suggest kar paunga.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

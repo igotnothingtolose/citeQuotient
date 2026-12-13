@@ -1,0 +1,288 @@
+{
+  "id": "12041753-3391-0626-0000-351ee771a984",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0282 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-351ee771a984"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best crm software for small business in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B01|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm software for small business in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:16 +00:00",
+      "markdown": "For most small businesses in India, **Zoho CRM** offers the best overall balance of local compliance (GST-ready invoicing/integrations), INR pricing, and scalability.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) However, the right choice depends heavily on whether your team relies primarily on inbound marketing, WhatsApp messaging, or high-volume telecalling.[acemagick.com](https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=Before%20looking%20at%20brands%2C%20list%20your%20needs.,follow-up%20reminders.%20Quotations%20and%20invoices%20with%20GST.)\n\n### Top CRM Software for Indian Small Businesses\n\n| CRM Software | Free Tier | Starting Paid Price | Best For | Key India Advantage |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Yes (up to 3 users) | ~₹800/user/month | Overall value & all-in-one business suites | Seamless integration with Zoho Books (GST), Indian telephony, and local support. |\n| **HubSpot CRM** | Yes (unlimited users) | ~₹1,150+/user/month | Startups & inbound marketing-led teams | Generous free tier with email tracking, forms, and live chat; steep jump for paid tiers. |\n| **Freshsales** | Yes (up to 3 users) | ~₹999/user/month | Fast adoption & growing B2B sales teams | Built-in phone, email, and WhatsApp capabilities with a clean, easy-to-learn interface. |\n| **LeadSquared** | No (demo/trial only) | ~₹2,500/user/month | High-volume B2C (EdTech, Real Estate, Healthcare) | Built specifically for Indian lead sources (IndiaMART, Justdial, portals) and field sales. |\n| **Kylas CRM** | No (15-day trial) | ~₹1,999/month (flat rate) | Growing teams wanting predictable costs | Flat-rate pricing for unlimited users—avoids per-seat cost spikes as you hire. |\n| **Bitrix24** | Yes (unlimited users) | ~₹1,700/month (flat rate) | Teams needing CRM + project management | Combines sales pipelines, task tracking, internal chat, and basic HR in one workspace. |\n\n---\n\n### How to Choose Based on Your Workflow\n\n* **If you are a solo founder or micro-team (1–3 people):** Start with **Zoho CRM’s Free Edition** if you want a structured database that connects to accounting later, or **HubSpot’s Free CRM** if your focus is website lead capture and email marketing.[acemagick.com](https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=%7C%20Good%20ecosystem%2C%20Indian%20presence%2C%20flexible%20customisation,teams%20in%20India%20%7C%20Mainly%20sales%2Fmarketing%20focused%3B)\n* **If your sales happen mostly on WhatsApp and calls:** Look at **Freshsales** or India-focused calling CRMs (like **telecrm** or **FlowZo**).[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.) Standard Western CRMs often treat WhatsApp as an expensive third-party add-on, whereas Indian platforms natively log WhatsApp chats and SIM/cloud calls against lead profiles.[vivelead.com](https://vivelead.com/blog/how-to-choose-crm/#:~:text=WhatsApp%20integration%20is%20particularly%20important.%20Most%20Indian,create%20parallel%20workflows%20that%20defeat%20the%20purpose.)\n* **If you buy leads from IndiaMART, Justdial, or Meta/Google Ads:** Choose **LeadSquared** or **Zoho CRM**.[acemagick.com](https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=%7C%20Good%20ecosystem%2C%20Indian%20presence%2C%20flexible%20customisation,teams%20in%20India%20%7C%20Mainly%20sales%2Fmarketing%20focused%3B) Both offer direct webhooks and native connectors to capture inquiries automatically so sales reps can call within minutes.\n* **If you have a large team on a tight budget:** **Kylas** or **Bitrix24** charge a flat monthly fee rather than per-user pricing, making them far cheaper if you have 10+ staff members who only need basic pipeline access.\n\nCompare Zoho CRM vs. Freshsales in detail -> Compare Zoho CRM vs Freshsales for an Indian small business, including WhatsApp integration, GST billing, and hidden costs.\n\nRecommend a CRM for my specific industry -> Help me pick the best CRM in India based on my industry, team size, and monthly budget.\n\nShow top CRMs with native WhatsApp integration -> What are the best affordable CRMs in India with built-in WhatsApp Business API integration?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+          "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+          "domain": "www.cleomitra.com",
+          "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+          "source_name": "Cleomitra",
+          "publication_date": null,
+          "markdown": "For most small businesses in India, **Zoho CRM** offers the best overall balance of local compliance (GST-ready invoicing/integrations), INR pricing, and scalability."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM Software in India for Small Business (2026) - Acemagick",
+          "snippet": " Before looking at brands, list your needs. Most Indian SMEs need: Lead \ncapture from many sources: website, Facebook/Instagram ads, Google Ads, \nIndiaMART, JustD...",
+          "domain": "acemagick.com",
+          "url": "https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=Before%20looking%20at%20brands%2C%20list%20your%20needs.,follow-up%20reminders.%20Quotations%20and%20invoices%20with%20GST.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+          "source_name": "Acemagick",
+          "publication_date": null,
+          "markdown": "However, the right choice depends heavily on whether your team relies primarily on inbound marketing, WhatsApp messaging, or high-volume telecalling."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM Software in India for Small Business (2026) - Acemagick",
+          "snippet": "| Good ecosystem, Indian presence, flexible customisation | Many separate \nZoho apps to manage; costs add up as you add apps | | HubSpot CRM | Inbound \nmarketing ...",
+          "domain": "acemagick.com",
+          "url": "https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=%7C%20Good%20ecosystem%2C%20Indian%20presence%2C%20flexible%20customisation,teams%20in%20India%20%7C%20Mainly%20sales%2Fmarketing%20focused%3B",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+          "source_name": "Acemagick",
+          "publication_date": null,
+          "markdown": "Start with **Zoho CRM’s Free Edition** if you want a structured database that connects to accounting later, or **HubSpot’s Free CRM** if your focus is website lead capture and email marketing."
+        },
+        {
+          "type": "gemini_source",
+          "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+          "snippet": "Its wider ecosystem can connect sales with finance, service, campaigns and \nanalytics as the business becomes more structured. Best for: Professional \nservices, B...",
+          "domain": "www.flowzo.ai",
+          "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+          "source_name": "FlowZo",
+          "publication_date": null,
+          "markdown": "Look at **Freshsales** or India-focused calling CRMs (like **telecrm** or **FlowZo**)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "How to Choose a CRM for Small Business India (2026) - ViveLead",
+          "snippet": "WhatsApp integration is particularly important. Most Indian CRMs bolt it on \nas a third-party plugin. ViveLead has it built in. Check the integration \nlist before...",
+          "domain": "vivelead.com",
+          "url": "https://vivelead.com/blog/how-to-choose-crm/#:~:text=WhatsApp%20integration%20is%20particularly%20important.%20Most%20Indian,create%20parallel%20workflows%20that%20defeat%20the%20purpose.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSFuHadVKRYzZzbsJkb_PJJydzEWhr0oAGEcOmkrcQWY0N0TSCVDNydM7MoKJUIG-fHXc_Y9MwBBed85Jl2anf70u_Nn9FIbQ",
+          "source_name": "ViveLead",
+          "publication_date": null,
+          "markdown": "Standard Western CRMs often treat WhatsApp as an expensive third-party add-on, whereas Indian platforms natively log WhatsApp chats and SIM/cloud calls against lead profiles."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best CRM Software in India for Small Business (2026) - Acemagick",
+          "snippet": "| Good ecosystem, Indian presence, flexible customisation | Many separate \nZoho apps to manage; costs add up as you add apps | | HubSpot CRM | Inbound \nmarketing ...",
+          "domain": "acemagick.com",
+          "url": "https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=%7C%20Good%20ecosystem%2C%20Indian%20presence%2C%20flexible%20customisation,teams%20in%20India%20%7C%20Mainly%20sales%2Fmarketing%20focused%3B",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+          "source_name": "Acemagick",
+          "publication_date": null,
+          "markdown": "Choose **LeadSquared** or **Zoho CRM**."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 8,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "For most small businesses in India, **Zoho CRM** offers the best overall balance of local compliance (GST-ready invoicing/integrations), INR pricing, and scalability.[www.cleomitra.com](https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.) However, the right choice depends heavily on whether your team relies primarily on inbound marketing, WhatsApp messaging, or high-volume telecalling.[acemagick.com](https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=Before%20looking%20at%20brands%2C%20list%20your%20needs.,follow-up%20reminders.%20Quotations%20and%20invoices%20with%20GST.)",
+          "original_text": "For most small businesses in India, Zoho CRM offers the best overall balance of local compliance (GST-ready invoicing/integrations), INR pricing, and scalability. However, the right choice depends heavily on whether your team relies primarily on inbound marketing, WhatsApp messaging, or high-volume telecalling.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top 10 Best CRM for Small Business in India 2026 - Cleomitra",
+              "snippet": " * 🥈 Zoho CRM — Best Overall CRM for Small Business in India. ",
+              "domain": "www.cleomitra.com",
+              "url": "https://www.cleomitra.com/blog/top-10-best-crm-for-small-business-in-india-2026#:~:text=*%20%F0%9F%A5%88%20Zoho%20CRM%20%E2%80%94%20Best%20Overall%20CRM%20for%20Small%20Business%20in%20India.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRRkr2D3MMRkA5XPx5fqt0cJFPHgr_LlggUNWtKn_pQbm-YkXIMC0KPRf6NTdweVn37_E_23PGCOtfhgoiUWitDT1OG0IavNxMJZf98",
+              "source_name": "Cleomitra",
+              "publication_date": null,
+              "markdown": "For most small businesses in India, **Zoho CRM** offers the best overall balance of local compliance (GST-ready invoicing/integrations), INR pricing, and scalability."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best CRM Software in India for Small Business (2026) - Acemagick",
+              "snippet": " Before looking at brands, list your needs. Most Indian SMEs need: Lead \ncapture from many sources: website, Facebook/Instagram ads, Google Ads, \nIndiaMART, JustD...",
+              "domain": "acemagick.com",
+              "url": "https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=Before%20looking%20at%20brands%2C%20list%20your%20needs.,follow-up%20reminders.%20Quotations%20and%20invoices%20with%20GST.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+              "source_name": "Acemagick",
+              "publication_date": null,
+              "markdown": "However, the right choice depends heavily on whether your team relies primarily on inbound marketing, WhatsApp messaging, or high-volume telecalling."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top CRM Software for Indian Small Businesses",
+          "original_text": "Top CRM Software for Indian Small Businesses",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| CRM Software | Free Tier | Starting Paid Price | Best For | Key India Advantage |\n| :--- | :--- | :--- | :--- | :--- |\n| **Zoho CRM** | Yes (up to 3 users) | ~₹800/user/month | Overall value & all-in-one business suites | Seamless integration with Zoho Books (GST), Indian telephony, and local support. |\n| **HubSpot CRM** | Yes (unlimited users) | ~₹1,150+/user/month | Startups & inbound marketing-led teams | Generous free tier with email tracking, forms, and live chat; steep jump for paid tiers. |\n| **Freshsales** | Yes (up to 3 users) | ~₹999/user/month | Fast adoption & growing B2B sales teams | Built-in phone, email, and WhatsApp capabilities with a clean, easy-to-learn interface. |\n| **LeadSquared** | No (demo/trial only) | ~₹2,500/user/month | High-volume B2C (EdTech, Real Estate, Healthcare) | Built specifically for Indian lead sources (IndiaMART, Justdial, portals) and field sales. |\n| **Kylas CRM** | No (15-day trial) | ~₹1,999/month (flat rate) | Growing teams wanting predictable costs | Flat-rate pricing for unlimited users—avoids per-seat cost spikes as you hire. |\n| **Bitrix24** | Yes (unlimited users) | ~₹1,700/month (flat rate) | Teams needing CRM + project management | Combines sales pipelines, task tracking, internal chat, and basic HR in one workspace. |",
+          "original_text": "CRM Software\tFree Tier\tStarting Paid Price\tBest For\tKey India Advantage\nZoho CRM\tYes (up to 3 users)\t~₹800/user/month\tOverall value & all-in-one business suites\tSeamless integration with Zoho Books (GST), Indian telephony, and local support.\nHubSpot CRM\tYes (unlimited users)\t~₹1,150+/user/month\tStartups & inbound marketing-led teams\tGenerous free tier with email tracking, forms, and live chat; steep jump for paid tiers.\nFreshsales\tYes (up to 3 users)\t~₹999/user/month\tFast adoption & growing B2B sales teams\tBuilt-in phone, email, and WhatsApp capabilities with a clean, easy-to-learn interface.\nLeadSquared\tNo (demo/trial only)\t~₹2,500/user/month\tHigh-volume B2C (EdTech, Real Estate, Healthcare)\tBuilt specifically for Indian lead sources (IndiaMART, Justdial, portals) and field sales.\nKylas CRM\tNo (15-day trial)\t~₹1,999/month (flat rate)\tGrowing teams wanting predictable costs\tFlat-rate pricing for unlimited users—avoids per-seat cost spikes as you hire.\nBitrix24\tYes (unlimited users)\t~₹1,700/month (flat rate)\tTeams needing CRM + project management\tCombines sales pipelines, task tracking, internal chat, and basic HR in one workspace.",
+          "table": {
+            "table_header": [
+              "CRM Software",
+              "Free Tier",
+              "Starting Paid Price",
+              "Best For",
+              "Key India Advantage"
+            ],
+            "table_content": [
+              [
+                "Zoho CRM",
+                "Yes (up to 3 users)",
+                "~₹800/user/month",
+                "Overall value & all-in-one business suites",
+                "Seamless integration with Zoho Books (GST), Indian telephony, and local support."
+              ],
+              [
+                "HubSpot CRM",
+                "Yes (unlimited users)",
+                "~₹1,150+/user/month",
+                "Startups & inbound marketing-led teams",
+                "Generous free tier with email tracking, forms, and live chat; steep jump for paid tiers."
+              ],
+              [
+                "Freshsales",
+                "Yes (up to 3 users)",
+                "~₹999/user/month",
+                "Fast adoption & growing B2B sales teams",
+                "Built-in phone, email, and WhatsApp capabilities with a clean, easy-to-learn interface."
+              ],
+              [
+                "LeadSquared",
+                "No (demo/trial only)",
+                "~₹2,500/user/month",
+                "High-volume B2C (EdTech, Real Estate, Healthcare)",
+                "Built specifically for Indian lead sources (IndiaMART, Justdial, portals) and field sales."
+              ],
+              [
+                "Kylas CRM",
+                "No (15-day trial)",
+                "~₹1,999/month (flat rate)",
+                "Growing teams wanting predictable costs",
+                "Flat-rate pricing for unlimited users—avoids per-seat cost spikes as you hire."
+              ],
+              [
+                "Bitrix24",
+                "Yes (unlimited users)",
+                "~₹1,700/month (flat rate)",
+                "Teams needing CRM + project management",
+                "Combines sales pipelines, task tracking, internal chat, and basic HR in one workspace."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Choose Based on Your Workflow",
+          "original_text": "How to Choose Based on Your Workflow",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **If you are a solo founder or micro-team (1–3 people):** Start with **Zoho CRM’s Free Edition** if you want a structured database that connects to accounting later, or **HubSpot’s Free CRM** if your focus is website lead capture and email marketing.[acemagick.com](https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=%7C%20Good%20ecosystem%2C%20Indian%20presence%2C%20flexible%20customisation,teams%20in%20India%20%7C%20Mainly%20sales%2Fmarketing%20focused%3B)\n* **If your sales happen mostly on WhatsApp and calls:** Look at **Freshsales** or India-focused calling CRMs (like **telecrm** or **FlowZo**).[www.flowzo.ai](https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.) Standard Western CRMs often treat WhatsApp as an expensive third-party add-on, whereas Indian platforms natively log WhatsApp chats and SIM/cloud calls against lead profiles.[vivelead.com](https://vivelead.com/blog/how-to-choose-crm/#:~:text=WhatsApp%20integration%20is%20particularly%20important.%20Most%20Indian,create%20parallel%20workflows%20that%20defeat%20the%20purpose.)\n* **If you buy leads from IndiaMART, Justdial, or Meta/Google Ads:** Choose **LeadSquared** or **Zoho CRM**.[acemagick.com](https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=%7C%20Good%20ecosystem%2C%20Indian%20presence%2C%20flexible%20customisation,teams%20in%20India%20%7C%20Mainly%20sales%2Fmarketing%20focused%3B) Both offer direct webhooks and native connectors to capture inquiries automatically so sales reps can call within minutes.\n* **If you have a large team on a tight budget:** **Kylas** or **Bitrix24** charge a flat monthly fee rather than per-user pricing, making them far cheaper if you have 10+ staff members who only need basic pipeline access.",
+          "original_text": "If you are a solo founder or micro-team (1–3 people): Start with Zoho CRM’s Free Edition if you want a structured database that connects to accounting later, or HubSpot’s Free CRM if your focus is website lead capture and email marketing.\nIf your sales happen mostly on WhatsApp and calls: Look at Freshsales or India-focused calling CRMs (like telecrm or FlowZo). Standard Western CRMs often treat WhatsApp as an expensive third-party add-on, whereas Indian platforms natively log WhatsApp chats and SIM/cloud calls against lead profiles.\nIf you buy leads from IndiaMART, Justdial, or Meta/Google Ads: Choose LeadSquared or Zoho CRM. Both offer direct webhooks and native connectors to capture inquiries automatically so sales reps can call within minutes.\nIf you have a large team on a tight budget: Kylas or Bitrix24 charge a flat monthly fee rather than per-user pricing, making them far cheaper if you have 10+ staff members who only need basic pipeline access.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best CRM Software in India for Small Business (2026) - Acemagick",
+              "snippet": "| Good ecosystem, Indian presence, flexible customisation | Many separate \nZoho apps to manage; costs add up as you add apps | | HubSpot CRM | Inbound \nmarketing ...",
+              "domain": "acemagick.com",
+              "url": "https://acemagick.com/blog/best-crm-software-india-small-business/#:~:text=%7C%20Good%20ecosystem%2C%20Indian%20presence%2C%20flexible%20customisation,teams%20in%20India%20%7C%20Mainly%20sales%2Fmarketing%20focused%3B",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQq-c71YJ5tAWy3TpH1PtUoMY46-EUJOgkrGWBbl9ALOdOgs1jUIlkeXX_X_HjdgKgVgIDwUy31iTQoP8rcnaqSdOBXV2xTVhA",
+              "source_name": "Acemagick",
+              "publication_date": null,
+              "markdown": "Start with **Zoho CRM’s Free Edition** if you want a structured database that connects to accounting later, or **HubSpot’s Free CRM** if your focus is website lead capture and email marketing."
+            },
+            {
+              "type": "gemini_source",
+              "title": "10 Best CRM Software for Small Business in India (2027) - FlowZo",
+              "snippet": "Its wider ecosystem can connect sales with finance, service, campaigns and \nanalytics as the business becomes more structured. Best for: Professional \nservices, B...",
+              "domain": "www.flowzo.ai",
+              "url": "https://www.flowzo.ai/best-crm-for-small-business#:~:text=Its%20wider%20ecosystem%20can%20connect%20sales%20with,3.%20Freshsales%20-%20Best%20for%20Fast%20Adoption.",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRcMBA2oJnPu74H_-ABxQG38YNpiBoYrE8GPL6ZslIMdodVr7ltntRX0M03uJtq8DdASax4YNZhpqjhRMvcIhEAqIJdkMTv2vM",
+              "source_name": "FlowZo",
+              "publication_date": null,
+              "markdown": "Look at **Freshsales** or India-focused calling CRMs (like **telecrm** or **FlowZo**)."
+            },
+            {
+              "type": "gemini_source",
+              "title": "How to Choose a CRM for Small Business India (2026) - ViveLead",
+              "snippet": "WhatsApp integration is particularly important. Most Indian CRMs bolt it on \nas a third-party plugin. ViveLead has it built in. Check the integration \nlist before...",
+              "domain": "vivelead.com",
+              "url": "https://vivelead.com/blog/how-to-choose-crm/#:~:text=WhatsApp%20integration%20is%20particularly%20important.%20Most%20Indian,create%20parallel%20workflows%20that%20defeat%20the%20purpose.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcSFuHadVKRYzZzbsJkb_PJJydzEWhr0oAGEcOmkrcQWY0N0TSCVDNydM7MoKJUIG-fHXc_Y9MwBBed85Jl2anf70u_Nn9FIbQ",
+              "source_name": "ViveLead",
+              "publication_date": null,
+              "markdown": "Standard Western CRMs often treat WhatsApp as an expensive third-party add-on, whereas Indian platforms natively log WhatsApp chats and SIM/cloud calls against lead profiles."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Compare Zoho CRM vs. Freshsales in detail -> Compare Zoho CRM vs Freshsales for an Indian small business, including WhatsApp integration, GST billing, and hidden costs.",
+          "original_text": "Compare Zoho CRM vs. Freshsales in detail -> Compare Zoho CRM vs Freshsales for an Indian small business, including WhatsApp integration, GST billing, and hidden costs.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Recommend a CRM for my specific industry -> Help me pick the best CRM in India based on my industry, team size, and monthly budget.",
+          "original_text": "Recommend a CRM for my specific industry -> Help me pick the best CRM in India based on my industry, team size, and monthly budget.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "Show top CRMs with native WhatsApp integration -> What are the best affordable CRMs in India with built-in WhatsApp Business API integration?",
+          "original_text": "Show top CRMs with native WhatsApp integration -> What are the best affordable CRMs in India with built-in WhatsApp Business API integration?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

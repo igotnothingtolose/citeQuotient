@@ -1,0 +1,213 @@
+{
+  "id": "12041753-3391-0626-0000-c8ef65b0035f",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0181 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-c8ef65b0035f"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "oily skin ke liye best sunscreen kaunsa hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C07|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "oily skin ke liye best sunscreen kaunsa hai",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:49 +00:00",
+      "markdown": "Oily skin ke liye **water-based gel** ya **silicone-matte** sunscreens sabse best rehte hain, kyunki ye bina chipchipahat (grease) aur white cast ke pores ko clog kiye bagair protection dete hain.\n\nTop Sunscreens for Oily Skin\n\n### Apni Skin Need ke Hisaab se Kaise Chunein?\n\n* **Extreme Oiliness & Humidity:** Agar aapka chehra 1–2 ghante mein hi oily ho jata hai, toh silicone-based matte gels (jaise **Re'equil** ya **UV Doux**) chunein—ye primer jaisa smooth aur oil-free finish dete hain.[www.youtube.com](https://www.youtube.com/watch?v=yy9cISaMYTk#:~:text=La%20roche%20possay%20dark%20treatment%20sometimes%20burns,ZolieSkinClinic%E2%80%A2136K%20views.%20REEQUIL%20ULTRA%20MATTE%20DRY%20SUNSCREEN!)\n* **Acne-Prone & Clogged Pores:** Agar aapko jaldi pimples hote hain, toh Non-comedogenic aur Salicylic Acid ya Niacinamide wale options (jaise **Minimalist** ya **Fixderma**) behtar kaam karte hain.[www.nykaa.com](https://www.nykaa.com/beauty-blog/ultimate-guide-choosing-sunscreen-for-indian-skin#:~:text=*%20What%20to%20look%20for%3A%20Labels%20that,Water%20Magic%20SPF%2050%20PA%20%2B%2B%2B%2B%2050ml.)\n* **Dehydrated Oily Skin:** Agar skin upar se oily hai par andar se khinchi-khinchi lagti hai, toh **Hyaluronic Aqua Gel** jaise water-based formulas use karein jo bina tel badhaye nami dete hain.[www.hindustantimes.com](https://www.hindustantimes.com/genesis/7-effective-gel-sunscreens-for-oily-skin-in-india-2026-101772169410279.html#:~:text=A%20gel%20sunscreen%20for%20acne-prone%20skin%20with,lightweight%20protection%20and%20comfort%20for%20everyday%20use.)\n\n### Sahi Tareeke se Lagane ke Tips\n\n1.  **Two-Finger Rule:** Poore chehre aur gardan ke liye apni do ungliyon ki lambai ke barabar sunscreen lein.[www.nykaa.com](https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=Using%20less%20than%20two%20full%20fingers%20of,or%20rub%20off%20before%20it%20starts%20working.)\n2.  **Moisturizer Skip Karein:** Din mein agar skin zyada oily lagti hai, toh moisturizer ke bina seedha gel sunscreen lagayein.\n3.  **15 Minute Pehle Lagayein:** Dhoop mein nikalne se 15–20 minute pehle apply karein taaki filters skin par ache se set ho jayein.[www.nykaa.com](https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=Using%20less%20than%20two%20full%20fingers%20of,or%20rub%20off%20before%20it%20starts%20working.)\n\nOily aur acne-prone skin ke liye morning routine banayein -> Oily aur acne-prone skin ke liye ek simple aur budget-friendly morning skincare routine batayein.\n\nSilicone gel aur water-based sunscreen ka fark samjhein -> Oily skin ke liye silicone gel sunscreen aur water-based aqua gel sunscreen mein kya fark hai aur kaunsa better hai?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Best Sunscreen for Oily Skin India 2026 | 5 Brands Tested, 1 FAILED",
+          "snippet": "La roche possay dark treatment sometimes burns skin a bit but its fine. The \noil control gel is too dry so oil control fluid is good for oily skin. The \nnivea spf...",
+          "domain": "www.youtube.com",
+          "url": "https://www.youtube.com/watch?v=yy9cISaMYTk#:~:text=La%20roche%20possay%20dark%20treatment%20sometimes%20burns,ZolieSkinClinic%E2%80%A2136K%20views.%20REEQUIL%20ULTRA%20MATTE%20DRY%20SUNSCREEN!",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcReq2xoX-zHF5wDjLaD-q-AFqSxGjTxoCcqkeQlALE8nLcqO87gsG3suIs_d28mWOE8zXpf6rNRqLGXqH9HhZHsH_QtK4DN-_GWSg",
+          "source_name": "YouTube",
+          "publication_date": null,
+          "markdown": "Agar aapka chehra 1–2 ghante mein hi oily ho jata hai, toh silicone-based matte gels (jaise **Re'equil** ya **UV Doux**) chunein—ye primer jaisa smooth aur oil-free finish dete hain."
+        },
+        {
+          "type": "gemini_source",
+          "title": "The Ultimate Sunscreen Guide for Every Indian Skin Type (2026",
+          "snippet": "* What to look for: Labels that say \"Non-comedogenic\" (won't clog pores), \n\"Oil-Free,\" and \"Matte Finish.\" * Key Ingredients: Niacinamide to regulate \nsebum and S...",
+          "domain": "www.nykaa.com",
+          "url": "https://www.nykaa.com/beauty-blog/ultimate-guide-choosing-sunscreen-for-indian-skin#:~:text=*%20What%20to%20look%20for%3A%20Labels%20that,Water%20Magic%20SPF%2050%20PA%20%2B%2B%2B%2B%2050ml.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+          "source_name": "Nykaa",
+          "publication_date": null,
+          "markdown": "Agar aapko jaldi pimples hote hain, toh <Expansion term=\"Non-comedogenic\">Aisa formula jo skin ke pores (rom-chhidra) ko band nahi karta.</Expansion> aur Salicylic Acid ya Niacinamide wale options (jaise **Minimalist** ya **Fixderma**) behtar kaam karte hain."
+        },
+        {
+          "type": "gemini_source",
+          "title": "7 Effective Gel Sunscreens for Oily Skin in India 2026",
+          "snippet": "A gel sunscreen for acne-prone skin with active ingredients. It protects \nyour skin while reducing the causes of irritation. * The Derma Co 1% \nHyaluronic Sunscre...",
+          "domain": "www.hindustantimes.com",
+          "url": "https://www.hindustantimes.com/genesis/7-effective-gel-sunscreens-for-oily-skin-in-india-2026-101772169410279.html#:~:text=A%20gel%20sunscreen%20for%20acne-prone%20skin%20with,lightweight%20protection%20and%20comfort%20for%20everyday%20use.",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRvBe4Iz8xJnR6uKLwu6rftndPZA7pvicilu82D_S-NbdWtFAkzOyYP6-K6ruHttfNMMdrhV0sIxo300FyRONC_kRNEhAVJ7KG9AsdTQzfZFig",
+          "source_name": "Hindustan Times",
+          "publication_date": null,
+          "markdown": "Agar skin upar se oily hai par andar se khinchi-khinchi lagti hai, toh **Hyaluronic Aqua Gel** jaise water-based formulas use karein jo bina tel badhaye nami dete hain."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Dermatologist-Recommended Sunscreens: The Clinical Guide to",
+          "snippet": "Using less than two full fingers of product for your face means you are \nlikely only getting SPF 15 protection from an SPF 50 bottle. * The \"Wait \nand Set\" Rule: ...",
+          "domain": "www.nykaa.com",
+          "url": "https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=Using%20less%20than%20two%20full%20fingers%20of,or%20rub%20off%20before%20it%20starts%20working.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+          "source_name": "Nykaa",
+          "publication_date": null,
+          "markdown": "Poore chehre aur gardan ke liye apni do ungliyon ki lambai ke barabar sunscreen lein."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Dermatologist-Recommended Sunscreens: The Clinical Guide to",
+          "snippet": "Using less than two full fingers of product for your face means you are \nlikely only getting SPF 15 protection from an SPF 50 bottle. * The \"Wait \nand Set\" Rule: ...",
+          "domain": "www.nykaa.com",
+          "url": "https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=Using%20less%20than%20two%20full%20fingers%20of,or%20rub%20off%20before%20it%20starts%20working.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+          "source_name": "Nykaa",
+          "publication_date": null,
+          "markdown": "Dhoop mein nikalne se 15–20 minute pehle apply karein taaki filters skin par ache se set ho jayein."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text"
+      ],
+      "items_count": 8,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Oily skin ke liye **water-based gel** ya **silicone-matte** sunscreens sabse best rehte hain, kyunki ye bina chipchipahat (grease) aur white cast ke pores ko clog kiye bagair protection dete hain.",
+          "original_text": "Oily skin ke liye water-based gel ya silicone-matte sunscreens sabse best rehte hain, kyunki ye bina chipchipahat (grease) aur white cast ke pores ko clog kiye bagair protection dete hain.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Top Sunscreens for Oily Skin",
+          "original_text": "Top Sunscreens for Oily Skin",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "markdown": "### Apni Skin Need ke Hisaab se Kaise Chunein?",
+          "original_text": "Apni Skin Need ke Hisaab se Kaise Chunein?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "markdown": "* **Extreme Oiliness & Humidity:** Agar aapka chehra 1–2 ghante mein hi oily ho jata hai, toh silicone-based matte gels (jaise **Re'equil** ya **UV Doux**) chunein—ye primer jaisa smooth aur oil-free finish dete hain.[www.youtube.com](https://www.youtube.com/watch?v=yy9cISaMYTk#:~:text=La%20roche%20possay%20dark%20treatment%20sometimes%20burns,ZolieSkinClinic%E2%80%A2136K%20views.%20REEQUIL%20ULTRA%20MATTE%20DRY%20SUNSCREEN!)\n* **Acne-Prone & Clogged Pores:** Agar aapko jaldi pimples hote hain, toh Non-comedogenic aur Salicylic Acid ya Niacinamide wale options (jaise **Minimalist** ya **Fixderma**) behtar kaam karte hain.[www.nykaa.com](https://www.nykaa.com/beauty-blog/ultimate-guide-choosing-sunscreen-for-indian-skin#:~:text=*%20What%20to%20look%20for%3A%20Labels%20that,Water%20Magic%20SPF%2050%20PA%20%2B%2B%2B%2B%2050ml.)\n* **Dehydrated Oily Skin:** Agar skin upar se oily hai par andar se khinchi-khinchi lagti hai, toh **Hyaluronic Aqua Gel** jaise water-based formulas use karein jo bina tel badhaye nami dete hain.[www.hindustantimes.com](https://www.hindustantimes.com/genesis/7-effective-gel-sunscreens-for-oily-skin-in-india-2026-101772169410279.html#:~:text=A%20gel%20sunscreen%20for%20acne-prone%20skin%20with,lightweight%20protection%20and%20comfort%20for%20everyday%20use.)",
+          "original_text": "Extreme Oiliness & Humidity: Agar aapka chehra 1–2 ghante mein hi oily ho jata hai, toh silicone-based matte gels (jaise Re'equil ya UV Doux) chunein—ye primer jaisa smooth aur oil-free finish dete hain.\nAcne-Prone & Clogged Pores: Agar aapko jaldi pimples hote hain, toh Non-comedogenic aur Salicylic Acid ya Niacinamide wale options (jaise Minimalist ya Fixderma) behtar kaam karte hain.\nDehydrated Oily Skin: Agar skin upar se oily hai par andar se khinchi-khinchi lagti hai, toh Hyaluronic Aqua Gel jaise water-based formulas use karein jo bina tel badhaye nami dete hain.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Sunscreen for Oily Skin India 2026 | 5 Brands Tested, 1 FAILED",
+              "snippet": "La roche possay dark treatment sometimes burns skin a bit but its fine. The \noil control gel is too dry so oil control fluid is good for oily skin. The \nnivea spf...",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=yy9cISaMYTk#:~:text=La%20roche%20possay%20dark%20treatment%20sometimes%20burns,ZolieSkinClinic%E2%80%A2136K%20views.%20REEQUIL%20ULTRA%20MATTE%20DRY%20SUNSCREEN!",
+              "thumbnail": "https://encrypted-tbn2.gstatic.com/favicon-tbn?q=tbn%3AANd9GcReq2xoX-zHF5wDjLaD-q-AFqSxGjTxoCcqkeQlALE8nLcqO87gsG3suIs_d28mWOE8zXpf6rNRqLGXqH9HhZHsH_QtK4DN-_GWSg",
+              "source_name": "YouTube",
+              "publication_date": null,
+              "markdown": "Agar aapka chehra 1–2 ghante mein hi oily ho jata hai, toh silicone-based matte gels (jaise **Re'equil** ya **UV Doux**) chunein—ye primer jaisa smooth aur oil-free finish dete hain."
+            },
+            {
+              "type": "gemini_source",
+              "title": "The Ultimate Sunscreen Guide for Every Indian Skin Type (2026",
+              "snippet": "* What to look for: Labels that say \"Non-comedogenic\" (won't clog pores), \n\"Oil-Free,\" and \"Matte Finish.\" * Key Ingredients: Niacinamide to regulate \nsebum and S...",
+              "domain": "www.nykaa.com",
+              "url": "https://www.nykaa.com/beauty-blog/ultimate-guide-choosing-sunscreen-for-indian-skin#:~:text=*%20What%20to%20look%20for%3A%20Labels%20that,Water%20Magic%20SPF%2050%20PA%20%2B%2B%2B%2B%2050ml.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+              "source_name": "Nykaa",
+              "publication_date": null,
+              "markdown": "Agar aapko jaldi pimples hote hain, toh <Expansion term=\"Non-comedogenic\">Aisa formula jo skin ke pores (rom-chhidra) ko band nahi karta.</Expansion> aur Salicylic Acid ya Niacinamide wale options (jaise **Minimalist** ya **Fixderma**) behtar kaam karte hain."
+            },
+            {
+              "type": "gemini_source",
+              "title": "7 Effective Gel Sunscreens for Oily Skin in India 2026",
+              "snippet": "A gel sunscreen for acne-prone skin with active ingredients. It protects \nyour skin while reducing the causes of irritation. * The Derma Co 1% \nHyaluronic Sunscre...",
+              "domain": "www.hindustantimes.com",
+              "url": "https://www.hindustantimes.com/genesis/7-effective-gel-sunscreens-for-oily-skin-in-india-2026-101772169410279.html#:~:text=A%20gel%20sunscreen%20for%20acne-prone%20skin%20with,lightweight%20protection%20and%20comfort%20for%20everyday%20use.",
+              "thumbnail": "https://encrypted-tbn1.gstatic.com/favicon-tbn?q=tbn%3AANd9GcRvBe4Iz8xJnR6uKLwu6rftndPZA7pvicilu82D_S-NbdWtFAkzOyYP6-K6ruHttfNMMdrhV0sIxo300FyRONC_kRNEhAVJ7KG9AsdTQzfZFig",
+              "source_name": "Hindustan Times",
+              "publication_date": null,
+              "markdown": "Agar skin upar se oily hai par andar se khinchi-khinchi lagti hai, toh **Hyaluronic Aqua Gel** jaise water-based formulas use karein jo bina tel badhaye nami dete hain."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "markdown": "### Sahi Tareeke se Lagane ke Tips",
+          "original_text": "Sahi Tareeke se Lagane ke Tips",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 6,
+          "markdown": "1.  **Two-Finger Rule:** Poore chehre aur gardan ke liye apni do ungliyon ki lambai ke barabar sunscreen lein.[www.nykaa.com](https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=Using%20less%20than%20two%20full%20fingers%20of,or%20rub%20off%20before%20it%20starts%20working.)\n2.  **Moisturizer Skip Karein:** Din mein agar skin zyada oily lagti hai, toh moisturizer ke bina seedha gel sunscreen lagayein.\n3.  **15 Minute Pehle Lagayein:** Dhoop mein nikalne se 15–20 minute pehle apply karein taaki filters skin par ache se set ho jayein.[www.nykaa.com](https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=Using%20less%20than%20two%20full%20fingers%20of,or%20rub%20off%20before%20it%20starts%20working.)",
+          "original_text": "Two-Finger Rule: Poore chehre aur gardan ke liye apni do ungliyon ki lambai ke barabar sunscreen lein.\nMoisturizer Skip Karein: Din mein agar skin zyada oily lagti hai, toh moisturizer ke bina seedha gel sunscreen lagayein.\n15 Minute Pehle Lagayein: Dhoop mein nikalne se 15–20 minute pehle apply karein taaki filters skin par ache se set ho jayein.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Dermatologist-Recommended Sunscreens: The Clinical Guide to",
+              "snippet": "Using less than two full fingers of product for your face means you are \nlikely only getting SPF 15 protection from an SPF 50 bottle. * The \"Wait \nand Set\" Rule: ...",
+              "domain": "www.nykaa.com",
+              "url": "https://www.nykaa.com/beauty-blog/dermatologist-recommended-sunscreens-india-2026#:~:text=Using%20less%20than%20two%20full%20fingers%20of,or%20rub%20off%20before%20it%20starts%20working.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcQn9bauPPi-qdiDRWqv-p3eHVW9x28MZUqt9plQVTjCxwH9wlBP0wRiZTNhHgED3jSNiLfSeH23OkYLndL2jvaw8gFLXkWYnjs",
+              "source_name": "Nykaa",
+              "publication_date": null,
+              "markdown": "Poore chehre aur gardan ke liye apni do ungliyon ki lambai ke barabar sunscreen lein."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 7,
+          "markdown": "Oily aur acne-prone skin ke liye morning routine banayein -> Oily aur acne-prone skin ke liye ek simple aur budget-friendly morning skincare routine batayein.",
+          "original_text": "Oily aur acne-prone skin ke liye morning routine banayein -> Oily aur acne-prone skin ke liye ek simple aur budget-friendly morning skincare routine batayein.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 8,
+          "markdown": "Silicone gel aur water-based sunscreen ka fark samjhein -> Oily skin ke liye silicone gel sunscreen aur water-based aqua gel sunscreen mein kya fark hai aur kaunsa better hai?",
+          "original_text": "Silicone gel aur water-based sunscreen ka fark samjhein -> Oily skin ke liye silicone gel sunscreen aur water-based aqua gel sunscreen mein kya fark hai aur kaunsa better hai?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

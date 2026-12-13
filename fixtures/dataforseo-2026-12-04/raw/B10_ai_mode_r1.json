@@ -1,0 +1,141 @@
+{
+  "id": "12041753-3391-0066-0000-eed03fa3c264",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0208 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-eed03fa3c264"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B10|ai_mode|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=%E0%A4%9B%E0%A5%8B%E0%A4%9F%E0%A5%87%20%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A4%BE%E0%A4%AF%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87%20%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE%20CRM%20%E0%A4%B8%E0%A5%89%E0%A4%AB%E0%A5%8D%E0%A4%9F%E0%A4%B5%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%95%E0%A5%8C%E0%A4%A8%20%E0%A4%B8%E0%A4%BE%20%E0%A4%B9%E0%A5%88&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:05 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "छोटे व्यवसाय (Small Business) के लिए सबसे अच्छा CRM (कस्टमर रिलेशनशिप मैनेजमेंट) सॉफ्टवेयर आपकी खास ज़रूरतों, बजट और टीम के आकार पर निर्भर करता है। विभिन्न टेक और बिजनेस विश्लेषकों (जैसे  [Highlight start] [Zapier](https://zapier.com/blog/best-crm-app/) [Highlight end] ) के अनुसार छोटे व्यवसायों के लिए कुछ शीर्ष विकल्प इस प्रकार हैं:[[1]](https://zapier.com/blog/best-crm-app/)\n\n- **Zoho CRM (ज़ोहो सीआरएम):** \n\t- **खासियत:** यह भारतीय व्यवसायों के बीच सबसे लोकप्रिय और किफायती विकल्पों में से एक है। इसमें फ्री प्लान के साथ-साथ कम कीमत में बेहतरीन ऑटोमेशन और 'Zia' नाम का AI असिस्टेंट मिलता है।\n\t- **किसके लिए बेस्ट है:** जो कम बजट में ऑल-इन-वन फीचर्स और आसान इंटीग्रेशन चाहते हैं।[[1]](https://zapier.com/blog/best-crm-app/)\n- **HubSpot CRM (हबस्पॉट सीआरएम):** \n\t- **खासियत:** इसका फ्री वर्शन बहुत शक्तिशाली है और इसका यूजर इंटरफेस (User Interface) उपयोग करने में बेहद आसान है। यह ईमेल ट्रैकिंग, कॉन्टैक्ट मैनेजमेंट और पाइपलाइन विजुअलाइज़ेशन जैसी सुविधाएं मुफ्त देता है।\n\t- **किसके लिए बेस्ट है:** शुरुआती स्तर के छोटे व्यवसाय या स्टार्टअप्स के लिए जो बिना खर्च किए शुरुआत करना चाहते हैं।[[1]](https://zapier.com/blog/best-crm-app/)\n- **Pipedrive (पाइपड्राइव):** \n\t- **खासियत:** इसे खास तौर पर सेल्स करने वालों ने डिजाइन किया है। इसकी सेल्स पाइपलाइन और डील ट्रैकिंग इतनी विजुअल और सरल है कि टीम को इसे सीखना आसान होता है।\n\t- **किसके लिए बेस्ट है:** ऐसी छोटी टीमें जो पूरी तरह से सेल्स और डील्स क्लोज करने पर ध्यान केंद्रित करना चाहती हैं।[[1]](https://zapier.com/blog/best-crm-app/)\n- **Salesforce Sales Cloud (सेल्सफोर्स - स्टार्टर सुइट):** \n\t- **खासियत:** यह दुनिया का सबसे बड़ा और स्केलेबल CRM है। इसका 'Starter Suite' छोटे व्यवसायों के लिए भी उपलब्ध है जिसमें AI (Einstein Platform) के बेहतरीन टूल्स मिलते हैं।\n\t- **किसके लिए बेस्ट है:** वो व्यवसाय जो भविष्य में बहुत तेजी से बड़ा होना चाहते हैं और जिन्हें एडवांस कस्टमाइजेशन चाहिए।[[1]](https://zapier.com/blog/best-crm-app/)\n\nसही चुनाव करने के लिए कृपया बताएं:\n\n- आपकी **टीम में कितने लोग** हैं?\n- आपका मुख्य उद्देश्य क्या है (जैसे- **सेल्स ट्रैक करना, कस्टमर सपोर्ट, या मार्केटिंग ऑटोमेशन**)?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "छोटे व्यवसाय (Small Business) के लिए सबसे अच्छा CRM (कस्टमर रिलेशनशिप मैनेजमेंट) सॉफ्टवेयर आपकी खास ज़रूरतों, बजट और टीम के आकार पर निर्भर करता है। विभिन्न टेक और बिजनेस विश्लेषकों (जैसे  [Highlight start] Zapier [Highlight end] ) के अनुसार छोटे व्यवसायों के लिए कुछ शीर्ष विकल्प इस प्रकार हैं:",
+              "markdown": "छोटे व्यवसाय (Small Business) के लिए सबसे अच्छा CRM (कस्टमर रिलेशनशिप मैनेजमेंट) सॉफ्टवेयर आपकी खास ज़रूरतों, बजट और टीम के आकार पर निर्भर करता है। विभिन्न टेक और बिजनेस विश्लेषकों (जैसे  [Highlight start] [Zapier](https://zapier.com/blog/best-crm-app/) [Highlight end] ) के अनुसार छोटे व्यवसायों के लिए कुछ शीर्ष विकल्प इस प्रकार हैं:[[1]](https://zapier.com/blog/best-crm-app/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Zapier",
+                  "description": null,
+                  "url": "https://zapier.com/blog/best-crm-app/",
+                  "domain": "zapier.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zapier",
+                  "domain": "zapier.com",
+                  "url": "https://zapier.com/blog/best-crm-app/",
+                  "title": "The 11 best CRM software in 2026",
+                  "text": "From $25/user/month |. Systems for setting up and managing sales assets and sequences | From $99/month for 1 user;"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Zoho CRM (ज़ोहो सीआरएम): खासियत: यह भारतीय व्यवसायों के बीच सबसे लोकप्रिय और किफायती विकल्पों में से एक है। इसमें फ्री प्लान के साथ-साथ कम कीमत में बेहतरीन ऑटोमेशन और 'Zia' नाम का AI असिस्टेंट मिलता है। किसके लिए बेस्ट है: जो कम बजट में ऑल-इन-वन फीचर्स और आसान इंटीग्रेशन चाहते हैं। HubSpot CRM (हबस्पॉट सीआरएम): खासियत: इसका फ्री वर्शन बहुत शक्तिशाली है और इसका यूजर इंटरफेस (User Interface) उपयोग करने में बेहद आसान है। यह ईमेल ट्रैकिंग, कॉन्टैक्ट मैनेजमेंट और पाइपलाइन विजुअलाइज़ेशन जैसी सुविधाएं मुफ्त देता है। किसके लिए बेस्ट है: शुरुआती स्तर के छोटे व्यवसाय या स्टार्टअप्स के लिए जो बिना खर्च किए शुरुआत करना चाहते हैं। Pipedrive (पाइपड्राइव): खासियत: इसे खास तौर पर सेल्स करने वालों ने डिजाइन किया है। इसकी सेल्स पाइपलाइन और डील ट्रैकिंग इतनी विजुअल और सरल है कि टीम को इसे सीखना आसान होता है। किसके लिए बेस्ट है: ऐसी छोटी टीमें जो पूरी तरह से सेल्स और डील्स क्लोज करने पर ध्यान केंद्रित करना चाहती हैं। Salesforce Sales Cloud (सेल्सफोर्स - स्टार्टर सुइट): खासियत: यह दुनिया का सबसे बड़ा और स्केलेबल CRM है। इसका 'Starter Suite' छोटे व्यवसायों के लिए भी उपलब्ध है जिसमें AI (Einstein Platform) के बेहतरीन टूल्स मिलते हैं। किसके लिए बेस्ट है: वो व्यवसाय जो भविष्य में बहुत तेजी से बड़ा होना चाहते हैं और जिन्हें एडवांस कस्टमाइजेशन चाहिए।",
+              "markdown": "- **Zoho CRM (ज़ोहो सीआरएम):** \n\t- **खासियत:** यह भारतीय व्यवसायों के बीच सबसे लोकप्रिय और किफायती विकल्पों में से एक है। इसमें फ्री प्लान के साथ-साथ कम कीमत में बेहतरीन ऑटोमेशन और 'Zia' नाम का AI असिस्टेंट मिलता है।\n\t- **किसके लिए बेस्ट है:** जो कम बजट में ऑल-इन-वन फीचर्स और आसान इंटीग्रेशन चाहते हैं।[[1]](https://zapier.com/blog/best-crm-app/)\n- **HubSpot CRM (हबस्पॉट सीआरएम):** \n\t- **खासियत:** इसका फ्री वर्शन बहुत शक्तिशाली है और इसका यूजर इंटरफेस (User Interface) उपयोग करने में बेहद आसान है। यह ईमेल ट्रैकिंग, कॉन्टैक्ट मैनेजमेंट और पाइपलाइन विजुअलाइज़ेशन जैसी सुविधाएं मुफ्त देता है।\n\t- **किसके लिए बेस्ट है:** शुरुआती स्तर के छोटे व्यवसाय या स्टार्टअप्स के लिए जो बिना खर्च किए शुरुआत करना चाहते हैं।[[1]](https://zapier.com/blog/best-crm-app/)\n- **Pipedrive (पाइपड्राइव):** \n\t- **खासियत:** इसे खास तौर पर सेल्स करने वालों ने डिजाइन किया है। इसकी सेल्स पाइपलाइन और डील ट्रैकिंग इतनी विजुअल और सरल है कि टीम को इसे सीखना आसान होता है।\n\t- **किसके लिए बेस्ट है:** ऐसी छोटी टीमें जो पूरी तरह से सेल्स और डील्स क्लोज करने पर ध्यान केंद्रित करना चाहती हैं।[[1]](https://zapier.com/blog/best-crm-app/)\n- **Salesforce Sales Cloud (सेल्सफोर्स - स्टार्टर सुइट):** \n\t- **खासियत:** यह दुनिया का सबसे बड़ा और स्केलेबल CRM है। इसका 'Starter Suite' छोटे व्यवसायों के लिए भी उपलब्ध है जिसमें AI (Einstein Platform) के बेहतरीन टूल्स मिलते हैं।\n\t- **किसके लिए बेस्ट है:** वो व्यवसाय जो भविष्य में बहुत तेजी से बड़ा होना चाहते हैं और जिन्हें एडवांस कस्टमाइजेशन चाहिए।[[1]](https://zapier.com/blog/best-crm-app/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zapier",
+                  "domain": "zapier.com",
+                  "url": "https://zapier.com/blog/best-crm-app/",
+                  "title": "The 11 best CRM software in 2026",
+                  "text": "From $25/user/month |. Systems for setting up and managing sales assets and sequences | From $99/month for 1 user"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "सही चुनाव करने के लिए कृपया बताएं:",
+              "markdown": "सही चुनाव करने के लिए कृपया बताएं:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "आपकी टीम में कितने लोग हैं? आपका मुख्य उद्देश्य क्या है (जैसे- सेल्स ट्रैक करना, कस्टमर सपोर्ट, या मार्केटिंग ऑटोमेशन )?",
+              "markdown": "- आपकी **टीम में कितने लोग** हैं?\n- आपका मुख्य उद्देश्य क्या है (जैसे- **सेल्स ट्रैक करना, कस्टमर सपोर्ट, या मार्केटिंग ऑटोमेशन**)?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zapier",
+              "domain": "zapier.com",
+              "url": "https://zapier.com/blog/best-crm-app/",
+              "title": "The 11 best CRM software in 2026",
+              "text": "From $25/user/month |. Systems for setting up and managing sales assets and sequences | From $99/month for 1 user"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

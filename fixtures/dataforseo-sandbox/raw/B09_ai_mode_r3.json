@@ -1,0 +1,136 @@
+{
+  "id": "12041746-3391-0066-2000-10d701edae05",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-10d701edae05"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-01 04:56:38 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[2]/div[1]/div[3]",
+          "markdown": "**Albert Einstein** (**March 14, 1879 – April 18, 1955** ) was a  [Highlight start] **German-born theoretical physicist** [Highlight end] widely ranked among the most influential scientists in human history.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Major Scientific Contributions\n\n- **Theory of Relativity:** Formulated both the **special theory of relativity** (1905) and the **general theory of relativity** (1915), which revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** Derived the famous equation **E = mc²** , proving that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** Explained the photoelectric effect, a cornerstone of quantum mechanics that earned him the **1921 Nobel Prize in Physics**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Brownian Motion & Statistical Mechanics:** Provided empirical and theoretical proof for the existence of atoms and molecules.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n#### Career & Life Milestones\n\n- **Early & Academic Years:** Born in **Ulm, Germany** , worked at the Swiss Patent Office in Bern while developing his breakthrough 1905 \"miracle year\" papers, and later held professorships in Zurich, Prague, and Berlin.\n- **Emigration to the U.S.:** Renounced his German citizenship with the rise of the Nazi regime and moved to the United States in **1933** , becoming a U.S. citizen in **1940** and spending his later years at the **Institute for Advanced Study** in Princeton, New Jersey.\n- **Humanitarian & Political Advocacy:** A dedicated **pacifist, civil rights supporter, and Zionist** , he famously signed the Einstein–Szilárd letter to President Franklin D. Roosevelt warning of potential German nuclear research, though he did not directly work on the atomic bomb.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\nWould you like to explore a specific aspect of Albert Einstein's life—such as his **1905 papers** , his **theories of relativity** , or his **political and philosophical writings**?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein ( March 14, 1879 – April 18, 1955 ) was a  [Highlight start] German-born theoretical physicist [Highlight end]  widely ranked among the most influential scientists in human history.",
+              "markdown": "**Albert Einstein** (**March 14, 1879 – April 18, 1955** ) was a  [Highlight start] **German-born theoretical physicist** [Highlight end] widely ranked among the most influential scientists in human history.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist (14 March 1879 – 18 April 1955); U.S. citizen (from 1940); Swiss citizen (from ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Contributions",
+              "text": "Theory of Relativity: Formulated both the special theory of relativity (1905) and the general theory of relativity (1915), which revolutionized our understanding of space, time, gravity, and the universe. Mass–Energy Equivalence: Derived the famous equation E = mc², proving that mass and energy are interchangeable. Photoelectric Effect: Explained the photoelectric effect, a cornerstone of quantum mechanics that earned him the 1921 Nobel Prize in Physics. Brownian Motion & Statistical Mechanics: Provided empirical and theoretical proof for the existence of atoms and molecules.",
+              "markdown": "- **Theory of Relativity:** Formulated both the **special theory of relativity** (1905) and the **general theory of relativity** (1915), which revolutionized our understanding of space, time, gravity, and the universe.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Mass–Energy Equivalence:** Derived the famous equation **E = mc²** , proving that mass and energy are interchangeable.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Photoelectric Effect:** Explained the photoelectric effect, a cornerstone of quantum mechanics that earned him the **1921 Nobel Prize in Physics**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n- **Brownian Motion & Statistical Mechanics:** Provided empirical and theoretical proof for the existence of atoms and molecules.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist (14 March 1879 – 18 April 1955); U.S. citizen (from 1940); Swiss citizen (from 1901). Physics: special relativit..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Career & Life Milestones",
+              "text": "Early & Academic Years: Born in Ulm, Germany, worked at the Swiss Patent Office in Bern while developing his breakthrough 1905 \"miracle year\" papers, and later held professorships in Zurich, Prague, and Berlin. Emigration to the U.S.: Renounced his German citizenship with the rise of the Nazi regime and moved to the United States in 1933, becoming a U.S. citizen in 1940 and spending his later years at the Institute for Advanced Study in Princeton, New Jersey. Humanitarian & Political Advocacy: A dedicated pacifist, civil rights supporter, and Zionist, he famously signed the Einstein–Szilárd letter to President Franklin D. Roosevelt warning of potential German nuclear research, though he did not directly work on the atomic bomb.",
+              "markdown": "- **Early & Academic Years:** Born in **Ulm, Germany** , worked at the Swiss Patent Office in Bern while developing his breakthrough 1905 \"miracle year\" papers, and later held professorships in Zurich, Prague, and Berlin.\n- **Emigration to the U.S.:** Renounced his German citizenship with the rise of the Nazi regime and moved to the United States in **1933** , becoming a U.S. citizen in **1940** and spending his later years at the **Institute for Advanced Study** in Princeton, New Jersey.\n- **Humanitarian & Political Advocacy:** A dedicated **pacifist, civil rights supporter, and Zionist** , he famously signed the Einstein–Szilárd letter to President Franklin D. Roosevelt warning of potential German nuclear research, though he did not directly work on the atomic bomb.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein: German-born theoretical physicist (14 March 1879 – 18 April 1955); U.S. citizen (from 1940); Swiss citizen (from 1901). Physics: special relativit..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Would you like to explore a specific aspect of Albert Einstein's life—such as his 1905 papers, his theories of relativity, or his political and philosophical writings ?",
+              "markdown": "Would you like to explore a specific aspect of Albert Einstein's life—such as his **1905 papers** , his **theories of relativity** , or his **political and philosophical writings**?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein: German-born theoretical physicist (14 March 1879 – 18 April 1955); U.S. citizen (from 1940); Swiss citizen (from 1901). Physics: special relativit..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "id": "12041753-3391-0066-0000-e8cbff25e791",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0541 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-e8cbff25e791"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "real estate ke liye best crm software india mein",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B09|ai_overview|2",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "real estate ke liye best crm software india mein",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=real%20estate%20ke%20liye%20best%20crm%20software%20india%20mein&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:12 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask",
+        "video",
+        "related_searches"
+      ],
+      "se_results_count": 30200000,
+      "pages_count": 1,
+      "items_count": 12,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "India mein real estate ke liye best CRM aapke business model par depend karta hai—chahe aap  [Highlight start] **property broker/channel partner** hon ya **builder/developer** [Highlight end].[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)[[2]](https://translate.google.com/translate?u=https://www.linkedin.com/pulse/top-10-real-estate-crm-software-india-2026-sangeet-hemant-kumar-e3phf&hl=hi&sl=en&tl=hi&client=sge)\n\n### Top Real Estate CRM Options in India\n\n- **Antoc:** Indian brokers aur mid-to-large developers ke liye real estate-focused option hai. Ismein 99acres, Magicbricks, Housing, Meta ads, WhatsApp aur calling workflows aasani se milte hain. Aap [Antoc CRM India Guide](https://www.antoc.ai/guides/best-real-estate-crm-india) par plans aur comparison dekh sakte hain.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **LeadSquared:** Agar aapki team high-volume lead generation, marketing automation, WhatsApp follow-ups aur inside sales par zyada focus karti hai, toh yeh kaafi strong choice hai. Details ke liye [LeadSquared Real Estate CRM](https://www.leadsquared.com/real-estate-crm/) check kar sakte hain.[[1]](https://www.leadsquared.com/real-estate-crm/)[[2]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **Zoho CRM:** Agar aap pehle se Zoho tools use kar rahe hain ya apni zaroorat ke hisaab se pipeline customize karna chahte hain, toh yeh flexible option hai. Indian portals aur WhatsApp ke liye kai baar connectors ya setup ki zaroorat padti hai. Aap [Zoho CRM for Real Estate](https://www.zoho.com/crm/verticals/real-estate/) dekh sakte hain.[[1]](https://www.zoho.com/crm/verticals/real-estate/)[[2]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **Sell.do aur PropFlo:** Bade builders, multi-city projects aur channel partner management ke liye yeh options kaafi kaam aate hain.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **Salesforce aur HubSpot:** Bade enterprise setups ya inbound/NRI lead funnels ke liye acche hain, lekin cost aur implementation time zyada ho sakta hai.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n\n### Select Karte Waqt Ye 4 Cheezein Zaroor Dekhein\n\n1. **Lead Auto-Capture:** 99acres, Magicbricks, Housing, website forms aur Meta/Google ads se leads automatically aani chahiye.\n2. **WhatsApp & Call Tracking:** Follow-up miss na ho isliye call logs, reminders aur WhatsApp templates zaroori hain.\n3. **Site Visit & Follow-up Alerts:** Site visit schedule, status aur pending follow-ups ka clear dashboard hona chahiye.\n4. **Inventory & Team Roles:** Unit availability track karne aur telecallers, sales executives ya channel partners ko alag access dene ki suvidha honi chahiye.[[1]](https://www.youtube.com/watch?v=TjMHROvswg4&t=7)[[2]](https://www.antoc.ai/guides/best-real-estate-crm-india)[[3]](https://www.youtube.com/watch?v=1aGROYYU05g)[[4]](https://www.leadsquared.com/real-estate-crm/)\n\nApni zaroorat ke hisaab se shortlist karne ke liye yeh batayein:\n\n- Aap **broker/agency** hain ya **builder/developer**?\n- Team mein **kitne users** hain aur aapka **monthly budget** kya hai?\n- Kya aapko **99acres/Magicbricks** aur **WhatsApp automation** dono chahiye?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "India mein real estate ke liye best CRM aapke business model par depend karta hai—chahe aap  [Highlight start] property broker/channel partner hon ya builder/developer [Highlight end] .",
+              "markdown": "India mein real estate ke liye best CRM aapke business model par depend karta hai—chahe aap  [Highlight start] **property broker/channel partner** hon ya **builder/developer** [Highlight end].[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)[[2]](https://translate.google.com/translate?u=https://www.linkedin.com/pulse/top-10-real-estate-crm-software-india-2026-sangeet-hemant-kumar-e3phf&hl=hi&sl=en&tl=hi&client=sge)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Antoc AI",
+                  "domain": "www.antoc.ai",
+                  "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+                  "title": "Best Real Estate CRM in India (2026): 10 Compared with Pricing",
+                  "text": "# 10 best real estate CRMs in India compared (2026) | CRM | Best for | Typical pricing (INR) | Indian portals + WhatsApp | Key tra..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LinkedIn",
+                  "domain": "translate.google.com",
+                  "url": "https://translate.google.com/translate?u=https://www.linkedin.com/pulse/top-10-real-estate-crm-software-india-2026-sangeet-hemant-kumar-e3phf&hl=hi&sl=en&tl=hi&client=sge",
+                  "title": "भारत में शीर्ष 10 रियल एस्टेट सीआरएम सॉफ्टवेयर (2026)",
+                  "text": "# भारत में शीर्ष 10 रियल एस्टेट सीआरएम सॉफ्टवेयर (2026) * बेचो। करो – भारतीय डेवलपर्स, ब्रोकर्स और चैनल पार्टनर्स के लिए विशेष रूप..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top Real Estate CRM Options in India",
+              "text": "Antoc: Indian brokers aur mid-to-large developers ke liye real estate-focused option hai. Ismein 99acres, Magicbricks, Housing, Meta ads, WhatsApp aur calling workflows aasani se milte hain. Aap Antoc CRM India Guide par plans aur comparison dekh sakte hain. LeadSquared: Agar aapki team high-volume lead generation, marketing automation, WhatsApp follow-ups aur inside sales par zyada focus karti hai, toh yeh kaafi strong choice hai. Details ke liye LeadSquared Real Estate CRM check kar sakte hain. Zoho CRM: Agar aap pehle se Zoho tools use kar rahe hain ya apni zaroorat ke hisaab se pipeline customize karna chahte hain, toh yeh flexible option hai. Indian portals aur WhatsApp ke liye kai baar connectors ya setup ki zaroorat padti hai. Aap Zoho CRM for Real Estate dekh sakte hain. Sell.do aur PropFlo: Bade builders, multi-city projects aur channel partner management ke liye yeh options kaafi kaam aate hain. Salesforce aur HubSpot: Bade enterprise setups ya inbound/NRI lead funnels ke liye acche hain, lekin cost aur implementation time zyada ho sakta hai.",
+              "markdown": "- **Antoc:** Indian brokers aur mid-to-large developers ke liye real estate-focused option hai. Ismein 99acres, Magicbricks, Housing, Meta ads, WhatsApp aur calling workflows aasani se milte hain. Aap [Antoc CRM India Guide](https://www.antoc.ai/guides/best-real-estate-crm-india) par plans aur comparison dekh sakte hain.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **LeadSquared:** Agar aapki team high-volume lead generation, marketing automation, WhatsApp follow-ups aur inside sales par zyada focus karti hai, toh yeh kaafi strong choice hai. Details ke liye [LeadSquared Real Estate CRM](https://www.leadsquared.com/real-estate-crm/) check kar sakte hain.[[1]](https://www.leadsquared.com/real-estate-crm/)[[2]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **Zoho CRM:** Agar aap pehle se Zoho tools use kar rahe hain ya apni zaroorat ke hisaab se pipeline customize karna chahte hain, toh yeh flexible option hai. Indian portals aur WhatsApp ke liye kai baar connectors ya setup ki zaroorat padti hai. Aap [Zoho CRM for Real Estate](https://www.zoho.com/crm/verticals/real-estate/) dekh sakte hain.[[1]](https://www.zoho.com/crm/verticals/real-estate/)[[2]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **Sell.do aur PropFlo:** Bade builders, multi-city projects aur channel partner management ke liye yeh options kaafi kaam aate hain.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)\n- **Salesforce aur HubSpot:** Bade enterprise setups ya inbound/NRI lead funnels ke liye acche hain, lekin cost aur implementation time zyada ho sakta hai.[[1]](https://www.antoc.ai/guides/best-real-estate-crm-india)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Antoc CRM India Guide",
+                  "description": null,
+                  "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+                  "domain": "www.antoc.ai"
+                },
+                {
+                  "type": "link_element",
+                  "title": "LeadSquared Real Estate CRM",
+                  "description": null,
+                  "url": "https://www.leadsquared.com/real-estate-crm/",
+                  "domain": "www.leadsquared.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Zoho CRM for Real Estate",
+                  "description": null,
+                  "url": "https://www.zoho.com/crm/verticals/real-estate/",
+                  "domain": "www.zoho.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Antoc AI",
+                  "domain": "www.antoc.ai",
+                  "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+                  "title": "Best Real Estate CRM in India (2026): 10 Compared with Pricing",
+                  "text": "# 10 best real estate CRMs in India compared (2026) | CRM | Best for | Typical pricing (INR) | Indian portals + WhatsApp | Key trade-off | | --- | --- | --- | --- ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LeadSquared",
+                  "domain": "www.leadsquared.com",
+                  "url": "https://www.leadsquared.com/real-estate-crm/",
+                  "title": "The Best Real Estate CRM + Marketing Automation Software",
+                  "text": "LeadSquared Real Estate CRM: Marketing automation and CRM solution for developers, builders, brokers, and PropTechs. Leads & Inven..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/crm/verticals/real-estate/",
+                  "title": "Real Estate CRM Software | CRM for Real Estate Agents - Zoho CRM",
+                  "text": "Zoho CRM for Real Estate: End-to-end sales, property management, and automation platform for agents, developers, and brokerages. F..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Select Karte Waqt Ye 4 Cheezein Zaroor Dekhein",
+              "text": "Lead Auto-Capture: 99acres, Magicbricks, Housing, website forms aur Meta/Google ads se leads automatically aani chahiye. WhatsApp & Call Tracking: Follow-up miss na ho isliye call logs, reminders aur WhatsApp templates zaroori hain. Site Visit & Follow-up Alerts: Site visit schedule, status aur pending follow-ups ka clear dashboard hona chahiye. Inventory & Team Roles: Unit availability track karne aur telecallers, sales executives ya channel partners ko alag access dene ki suvidha honi chahiye.",
+              "markdown": "1. **Lead Auto-Capture:** 99acres, Magicbricks, Housing, website forms aur Meta/Google ads se leads automatically aani chahiye.\n2. **WhatsApp & Call Tracking:** Follow-up miss na ho isliye call logs, reminders aur WhatsApp templates zaroori hain.\n3. **Site Visit & Follow-up Alerts:** Site visit schedule, status aur pending follow-ups ka clear dashboard hona chahiye.\n4. **Inventory & Team Roles:** Unit availability track karne aur telecallers, sales executives ya channel partners ko alag access dene ki suvidha honi chahiye.[[1]](https://www.youtube.com/watch?v=TjMHROvswg4&t=7)[[2]](https://www.antoc.ai/guides/best-real-estate-crm-india)[[3]](https://www.youtube.com/watch?v=1aGROYYU05g)[[4]](https://www.leadsquared.com/real-estate-crm/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=TjMHROvswg4&t=7",
+                  "title": "Best CRM Software for Real Estate Business in India",
+                  "text": "Best CRM Software for Real Estate Business in India Then make sure to watch this short video and I'll give you one of the best CRM..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Antoc AI",
+                  "domain": "www.antoc.ai",
+                  "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+                  "title": "Best Real Estate CRM in India (2026): 10 Compared with Pricing",
+                  "text": "# 10 best real estate CRMs in India compared (2026) | CRM | Best for | Typical pricing (INR) | Indian portals + WhatsApp | Key trade-off | | --- | --- | --- | --- ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=1aGROYYU05g",
+                  "title": "Real Estate CRM Software Demo in India | Lead Management ...",
+                  "text": "Real Estate CRM Software Demo in India | Lead Management System Good morning. Uh through this video I'm going to explain about our..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "LeadSquared",
+                  "domain": "www.leadsquared.com",
+                  "url": "https://www.leadsquared.com/real-estate-crm/",
+                  "title": "The Best Real Estate CRM + Marketing Automation Software",
+                  "text": "LeadSquared Real Estate CRM: Marketing automation and CRM solution for developers, builders, brokers, and PropTechs. Leads & Inven..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Apni zaroorat ke hisaab se shortlist karne ke liye yeh batayein:Aap broker/agency hain ya builder/developer ?\nTeam mein kitne users hain aur aapka monthly budget kya hai?\nKya aapko 99acres/Magicbricks aur WhatsApp automation dono chahiye?",
+              "markdown": "Apni zaroorat ke hisaab se shortlist karne ke liye yeh batayein:\n\n- Aap **broker/agency** hain ya **builder/developer**?\n- Team mein **kitne users** hain aur aapka **monthly budget** kya hai?\n- Kya aapko **99acres/Magicbricks** aur **WhatsApp automation** dono chahiye?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Antoc AI",
+              "domain": "www.antoc.ai",
+              "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+              "title": "Best Real Estate CRM in India (2026): 10 Compared with Pricing",
+              "text": "# 10 best real estate CRMs in India compared (2026) | CRM | Best for | Typical pricing (INR) | Indian portals + WhatsApp | Key trade-off | | --- | --- | --- | --- ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=TjMHROvswg4&t=7",
+              "title": "Best CRM Software for Real Estate Business in India",
+              "text": "Best CRM Software for Real Estate Business in India Then make sure to watch this short video and I'll give you one of the best CRM software that suits all of your ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/crm/verticals/real-estate/",
+              "title": "Real Estate CRM Software | CRM for Real Estate Agents - Zoho CRM",
+              "text": "Zoho CRM for Real Estate: End-to-end sales, property management, and automation platform for agents, developers, and brokerages. Features: Omnichannel communicatio..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "LinkedIn",
+              "domain": "translate.google.com",
+              "url": "https://translate.google.com/translate?u=https://www.linkedin.com/pulse/top-10-real-estate-crm-software-india-2026-sangeet-hemant-kumar-e3phf&hl=hi&sl=en&tl=hi&client=sge",
+              "title": "भारत में शीर्ष 10 रियल एस्टेट सीआरएम सॉफ्टवेयर (2026)",
+              "text": "# भारत में शीर्ष 10 रियल एस्टेट सीआरएम सॉफ्टवेयर (2026) * बेचो। करो – भारतीय डेवलपर्स, ब्रोकर्स और चैनल पार्टनर्स के लिए विशेष रूप..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "LeadSquared",
+              "domain": "www.leadsquared.com",
+              "url": "https://www.leadsquared.com/real-estate-crm/",
+              "title": "The Best Real Estate CRM + Marketing Automation Software",
+              "text": "LeadSquared Real Estate CRM: Marketing automation and CRM solution for developers, builders, brokers, and PropTechs. Leads & Inven..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=1aGROYYU05g",
+              "title": "Real Estate CRM Software Demo in India | Lead Management ...",
+              "text": "Real Estate CRM Software Demo in India | Lead Management System Good morning. Uh through this video I'm going to explain about our..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "translate.google.com",
+          "title": "रियल एस्टेट सीआरएम: एजेंटों और ब्रोकरों के लिए सॉफ्टवेयर",
+          "url": "https://translate.google.com/translate?u=https://www.salesforce.com/in/crm/real-estate-crm/&hl=hi&sl=en&tl=hi&client=srp",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.salesforce.com › crm › real-estate-crm",
+          "website_name": "Salesforce",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Salesforce सर्वश्रेष्ठ रियल एस्टेट CRM क्यों है? लंबे समय तक चलने के लिए बनाया गया। सेल्सफोर्स ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Salesforce",
+            "best real estate CRM",
+            "real estate CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://translate.google.com/translate?u=https://www.salesforce.com/in/crm/real-estate-crm/&hl=hi&sl=en&tl=hi&client=srp#:~:text=Salesforce%20%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B7%E0%A5%8D%E0%A4%A0%20%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%B2%20%E0%A4%8F%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%9F%20CRM,%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%82%20%E0%A4%B9%E0%A5%88%3F",
+              "domain": "translate.google.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "www.antoc.ai",
+          "title": "Best Real Estate CRM in India (2026)",
+          "url": "https://www.antoc.ai/guides/best-real-estate-crm-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.antoc.ai › Guides",
+          "website_name": "Antoc AI",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "10 best real estate CRMs in India compared (2026) ; Zoho CRM, Teams already on Zoho Books / Zoho One, Starts ~₹800–₹2,600/user/mo ; PropFlo, Mid-size builders & ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.antoc.ai/guides/best-real-estate-crm-india#:~:text=10%20best%20real%20estate%20CRMs,in%20India%20compared%20(2026)&text=Zoho%20CRM,Starts%20~%E2%82%B9800%E2%80%93%E2%82%B92%2C600%2Fuser%2Fmo&text=PropFlo,builders%20%26%20channel%20partner%20teams",
+              "domain": "www.antoc.ai"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "www.zoho.com",
+          "title": "Real estate CRM software for accelerated sales",
+          "url": "https://www.zoho.com/crm/verticals/real-estate/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.zoho.com › crm › verticals › real-estate",
+          "website_name": "Zoho",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Built for real estate agencies of all sizes, Zoho CRM offers cutting edge sales process management, property management, and automation for real estate agents, ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.zoho.com/crm/verticals/real-estate/#:~:text=Built%20for%20real%20estate%20agencies,estate%20developers%2C%20and%20brokerage%20firms.",
+              "domain": "www.zoho.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "रियल एस्टेट के लिए कौन सा कोर्स करना चाहिए?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "CRM कितने प्रकार की होती है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "CRM का पूरा नाम क्या है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "बैंक में CRM क्या होता है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "video",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]",
+          "items": [
+            {
+              "type": "video_element",
+              "source": "YouTube · Fuzen Apps",
+              "title": "Real Estate CRM Software | Best CRM for Builders & Brokers ...",
+              "timestamp": "2025-11-25 00:00:00 +00:00",
+              "url": "https://www.youtube.com/watch?v=hQYclDJOWhQ"
+            },
+            {
+              "type": "video_element",
+              "source": "YouTube · Fuzen Apps",
+              "title": "Real Estate CRM in India: Manage Leads with AI + WhatsApp ...",
+              "timestamp": "2026-03-03 00:00:00 +00:00",
+              "url": "https://www.youtube.com/watch?v=7gHEandnYiw"
+            },
+            {
+              "type": "video_element",
+              "source": "YouTube · It Ways Tech",
+              "title": "Best Real Estate CRM Software in India | हिंदी में जानिए",
+              "timestamp": "2026-07-13 00:00:00 +00:00",
+              "url": "https://www.youtube.com/watch?v=VUVN-0LVcng"
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.leadsquared.com",
+          "title": "Real Estate CRM for Developers & Brokers",
+          "url": "https://www.leadsquared.com/real-estate-crm/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.leadsquared.com › real-estate-crm",
+          "website_name": "LeadSquared",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Real estate CRM for developers and brokers : capture portal inquiries, map inventory, schedule site visits and manage channel partners. -732-385-3546",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Real estate CRM for developers and brokers"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[14]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "Best CRM Software for Real Estate Business in India",
+          "url": "https://www.youtube.com/watch?v=TjMHROvswg4",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "3.9K+ views  ·  3 years ago",
+          "website_name": "YouTube · Solid Performers",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-10-26 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[16]/div[1]/div[1]",
+          "domain": "www.daebuild.com",
+          "title": "Real Estate CRM Software India",
+          "url": "https://www.daebuild.com/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.daebuild.com",
+          "website_name": "daebuild.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "DaeBuild is the Best CRM for Builders in India 14+ years of real estate CRM expertise. Trusted by 200+ real estate developers. Managing 100,000+ units.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "DaeBuild is the Best CRM for Builders in India"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[18]/div[1]/div[1]",
+          "domain": "realxerp.com",
+          "title": "Best Post-Sales CRM Software for Real Estate Developers",
+          "url": "https://realxerp.com/customer_relationship_management.php?srsltid=AY6E963lqs-9zKDddhTGh1DsyaueIk6Hmjq_bzl_6AqmReo8EQuqLpI6",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://realxerp.com › customer_relationship_management",
+          "website_name": "Realx ERP",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Realx ERP, India's #1 Post Sales CRM Software for Real Estate offers a comprehensive solution to seamlessly manage everything after the sale — from sales, ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 250,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Realx ERP"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://realxerp.com/customer_relationship_management.php?srsltid=AY6E963lqs-9zKDddhTGh1DsyaueIk6Hmjq_bzl_6AqmReo8EQuqLpI6#:~:text=Realx%20ERP%2C%20India's%20%231%20Post,the%20sale%20%E2%80%94%20from%20sales%2C",
+              "domain": "realxerp.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[20]/div[1]/div[1]",
+          "domain": "translate.google.com",
+          "title": "2026 में रियल एस्टेट एजेंटों के लिए 10 सर्वश्रेष्ठ CRM",
+          "url": "https://translate.google.com/translate?u=https://www.freshworks.com/crm/industries/real-estate/&hl=hi&sl=en&tl=hi&client=srp",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.freshworks.com › industries › real-estate",
+          "website_name": "Freshworks",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "एक CRM सिस्टम वेब फॉर्म, चैट विजेट और अन्य स्रोतों से संभावित ग्राहकों को आकर्षित करके … व्यवसाय के लिए सही CRM सिस्टम चुन सकें। रियल एस्टेट के लिए",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "CRM",
+            "रियल एस्टेट",
+            "good"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "related_searches",
+          "rank_group": 1,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[2]",
+          "items": [
+            "Best real estate CRM software in India",
+            "Real estate CRM software India",
+            "Top 10 CRM for real estate",
+            "Real estate CRM software free download",
+            "Zoho CRM for real estate",
+            "Zoho real estate CRM pricing",
+            "Real estate crm GitHub",
+            "Zoho real estate template"
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

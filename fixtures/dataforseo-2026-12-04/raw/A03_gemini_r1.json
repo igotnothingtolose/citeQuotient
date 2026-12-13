@@ -1,0 +1,137 @@
+{
+  "id": "12041753-3391-0626-0000-04c5f42c3018",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0676 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-04c5f42c3018"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best seo agency in noida",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A03|gemini|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best seo agency in noida",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:49 +00:00",
+      "markdown": "There is no single \"best\" SEO agency in Noida—the right fit depends on your budget, business size, and whether you need local search visibility, enterprise-scale technical SEO, or AI search optimization (GEO).\n\nBased on verified client reviews, Semrush Agency Partner listings, and regional track records, these agencies stand out across different business tiers:\n\n| Agency | Best For | Core Strengths & Track Record |\n| :--- | :--- | :--- |\n| **Techmagnate** | Enterprise & large-scale e-commerce | Operating across Delhi-NCR with 300+ specialists and 20 years of experience; specializes in high-volume e-commerce, BFSI, healthcare, and LLM/AI search visibility. |\n| **Wildnet Technologies** | Mid-market & global B2B/SaaS brands | Based in Noida Sector 63 with 20+ years in the market; focuses on AI-first SEO, hub-and-spoke site architecture, and Answer Engine Optimization. |\n| **PageTraffic** | Established SMBs & national campaigns | Over two decades of SEO experience with a transparent client reporting portal (Upxano); strong in technical audits, link building, and structured monthly packages. |\n| **EZ Rankings** | Small businesses & multi-location local SEO | Noida-based agency with 16+ years of experience; known for cost-effective retainers combining local SEO, reputation management, and PPC. |\n| **eSearch Logix** | Startups & SMEs seeking full-stack growth | Noida-based Semrush partner offering bundled SEO, Generative Engine Optimization, web development, and conversion-focused content. |\n\n### How to Vet an Agency Before Signing\n\n* **Audit their own organic visibility:** Search for competitive terms in their niche—an agency that ranks organically without relying purely on paid ads demonstrates real execution capability.\n* **Ask for niche-specific case studies:** Request before-and-after metrics (organic traffic, qualified leads, and revenue—not just vanity keyword rankings) for businesses with a similar site structure and sales cycle.\n* **Clarify AI search readiness:** Ask how they adapt content and schema markup for Google AI Overviews and conversational search engines alongside traditional Google rankings.\n* **Verify deliverable ownership:** Confirm that you retain full administrative ownership of your Google Search Console, Google Analytics, content assets, and any built backlinks if you end the contract.\n\nCompare agencies tailored to my industry and budget -> Help me pick an SEO agency in Noida based on my industry, website size, and monthly budget.\n\nGet a checklist of questions to ask on agency discovery calls -> Give me a checklist of technical and pricing questions to ask an SEO agency during a discovery call.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "There is no single \"best\" SEO agency in Noida—the right fit depends on your budget, business size, and whether you need local search visibility, enterprise-scale technical SEO, or AI search optimization (GEO).",
+          "original_text": "There is no single \"best\" SEO agency in Noida—the right fit depends on your budget, business size, and whether you need local search visibility, enterprise-scale technical SEO, or AI search optimization (GEO).",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "Based on verified client reviews, Semrush Agency Partner listings, and regional track records, these agencies stand out across different business tiers:",
+          "original_text": "Based on verified client reviews, Semrush Agency Partner listings, and regional track records, these agencies stand out across different business tiers:",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Agency | Best For | Core Strengths & Track Record |\n| :--- | :--- | :--- |\n| **Techmagnate** | Enterprise & large-scale e-commerce | Operating across Delhi-NCR with 300+ specialists and 20 years of experience; specializes in high-volume e-commerce, BFSI, healthcare, and LLM/AI search visibility. |\n| **Wildnet Technologies** | Mid-market & global B2B/SaaS brands | Based in Noida Sector 63 with 20+ years in the market; focuses on AI-first SEO, hub-and-spoke site architecture, and Answer Engine Optimization. |\n| **PageTraffic** | Established SMBs & national campaigns | Over two decades of SEO experience with a transparent client reporting portal (Upxano); strong in technical audits, link building, and structured monthly packages. |\n| **EZ Rankings** | Small businesses & multi-location local SEO | Noida-based agency with 16+ years of experience; known for cost-effective retainers combining local SEO, reputation management, and PPC. |\n| **eSearch Logix** | Startups & SMEs seeking full-stack growth | Noida-based Semrush partner offering bundled SEO, Generative Engine Optimization, web development, and conversion-focused content. |",
+          "original_text": "Agency\tBest For\tCore Strengths & Track Record\nTechmagnate\tEnterprise & large-scale e-commerce\tOperating across Delhi-NCR with 300+ specialists and 20 years of experience; specializes in high-volume e-commerce, BFSI, healthcare, and LLM/AI search visibility.\nWildnet Technologies\tMid-market & global B2B/SaaS brands\tBased in Noida Sector 63 with 20+ years in the market; focuses on AI-first SEO, hub-and-spoke site architecture, and Answer Engine Optimization.\nPageTraffic\tEstablished SMBs & national campaigns\tOver two decades of SEO experience with a transparent client reporting portal (Upxano); strong in technical audits, link building, and structured monthly packages.\nEZ Rankings\tSmall businesses & multi-location local SEO\tNoida-based agency with 16+ years of experience; known for cost-effective retainers combining local SEO, reputation management, and PPC.\neSearch Logix\tStartups & SMEs seeking full-stack growth\tNoida-based Semrush partner offering bundled SEO, Generative Engine Optimization, web development, and conversion-focused content.",
+          "table": {
+            "table_header": [
+              "Agency",
+              "Best For",
+              "Core Strengths & Track Record"
+            ],
+            "table_content": [
+              [
+                "Techmagnate",
+                "Enterprise & large-scale e-commerce",
+                "Operating across Delhi-NCR with 300+ specialists and 20 years of experience; specializes in high-volume e-commerce, BFSI, healthcare, and LLM/AI search visibility."
+              ],
+              [
+                "Wildnet Technologies",
+                "Mid-market & global B2B/SaaS brands",
+                "Based in Noida Sector 63 with 20+ years in the market; focuses on AI-first SEO, hub-and-spoke site architecture, and Answer Engine Optimization."
+              ],
+              [
+                "PageTraffic",
+                "Established SMBs & national campaigns",
+                "Over two decades of SEO experience with a transparent client reporting portal (Upxano); strong in technical audits, link building, and structured monthly packages."
+              ],
+              [
+                "EZ Rankings",
+                "Small businesses & multi-location local SEO",
+                "Noida-based agency with 16+ years of experience; known for cost-effective retainers combining local SEO, reputation management, and PPC."
+              ],
+              [
+                "eSearch Logix",
+                "Startups & SMEs seeking full-stack growth",
+                "Noida-based Semrush partner offering bundled SEO, Generative Engine Optimization, web development, and conversion-focused content."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Vet an Agency Before Signing",
+          "original_text": "How to Vet an Agency Before Signing",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **Audit their own organic visibility:** Search for competitive terms in their niche—an agency that ranks organically without relying purely on paid ads demonstrates real execution capability.\n* **Ask for niche-specific case studies:** Request before-and-after metrics (organic traffic, qualified leads, and revenue—not just vanity keyword rankings) for businesses with a similar site structure and sales cycle.\n* **Clarify AI search readiness:** Ask how they adapt content and schema markup for Google AI Overviews and conversational search engines alongside traditional Google rankings.\n* **Verify deliverable ownership:** Confirm that you retain full administrative ownership of your Google Search Console, Google Analytics, content assets, and any built backlinks if you end the contract.",
+          "original_text": "Audit their own organic visibility: Search for competitive terms in their niche—an agency that ranks organically without relying purely on paid ads demonstrates real execution capability.\nAsk for niche-specific case studies: Request before-and-after metrics (organic traffic, qualified leads, and revenue—not just vanity keyword rankings) for businesses with a similar site structure and sales cycle.\nClarify AI search readiness: Ask how they adapt content and schema markup for Google AI Overviews and conversational search engines alongside traditional Google rankings.\nVerify deliverable ownership: Confirm that you retain full administrative ownership of your Google Search Console, Google Analytics, content assets, and any built backlinks if you end the contract.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Compare agencies tailored to my industry and budget -> Help me pick an SEO agency in Noida based on my industry, website size, and monthly budget.",
+          "original_text": "Compare agencies tailored to my industry and budget -> Help me pick an SEO agency in Noida based on my industry, website size, and monthly budget.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Get a checklist of questions to ask on agency discovery calls -> Give me a checklist of technical and pricing questions to ask an SEO agency during a discovery call.",
+          "original_text": "Get a checklist of questions to ask on agency discovery calls -> Give me a checklist of technical and pricing questions to ask an SEO agency during a discovery call.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

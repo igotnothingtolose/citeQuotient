@@ -1,0 +1,134 @@
+{
+  "id": "12041753-3391-0626-0000-381517e76abc",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0185 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-381517e76abc"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best seo agency in noida",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A03|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best seo agency in noida",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:29 +00:00",
+      "markdown": "The best SEO agency in Noida depends on your budget, business size, and whether you need traditional search rankings or AI search visibility.\n\n| Agency | Core Strengths | Best For |\n| :--- | :--- | :--- |\n| **EZ Rankings** | Full-service SEO, Shopify SEO, online reputation management, and AI-enabled search optimization. | E-commerce, mid-sized businesses, and global campaigns |\n| **PageTraffic** | Over 20 years of experience, proprietary campaign tracking, technical SEO, and link building. | Established brands and businesses wanting structured, transparent packages |\n| **Wildnet Technologies** | AI-first SEO, content marketing, digital PR, and large-scale organic growth. | Enterprises and brands targeting competitive national or international markets |\n| **eSearch Logix** | Technical SEO, local SEO, GEO, and web development. | SMBs looking for combined website and search visibility support |\n| **Techmagnate** | Enterprise SEO, app store optimization, and content-led organic acquisition. | Large enterprises, BFSI, healthcare, and high-traffic portals |\n| **DigitalOye** | Local SEO, Google Ads integration, and e-commerce search campaigns. | Local businesses and SMEs seeking cost-effective lead generation |\n\n### How to Shortlist the Right Fit\n\n* **Ask for niche case studies:** Request 2–3 examples of clients in your exact industry showing organic traffic and conversion growth, not just keyword rankings.\n* **Verify AI search readiness:** Confirm how they optimize for Google AI Overviews and LLM citations alongside traditional blue-link rankings.\n* **Clarify deliverables and ownership:** Ensure you retain full ownership of all content, backlinks, and analytics accounts, and check whether technical fixes are implemented by their team or handed off to yours.\n\nRecommend agencies based on my industry and budget -> Recommend the best SEO agencies in Noida for my specific industry and monthly budget.\n\nCreate a checklist of questions to ask during agency pitches -> Give me a checklist of technical and pricing questions to ask Noida SEO agencies before signing a contract.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 6,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best SEO agency in Noida depends on your budget, business size, and whether you need traditional search rankings or AI search visibility.",
+          "original_text": "The best SEO agency in Noida depends on your budget, business size, and whether you need traditional search rankings or AI search visibility.",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "| Agency | Core Strengths | Best For |\n| :--- | :--- | :--- |\n| **EZ Rankings** | Full-service SEO, Shopify SEO, online reputation management, and AI-enabled search optimization. | E-commerce, mid-sized businesses, and global campaigns |\n| **PageTraffic** | Over 20 years of experience, proprietary campaign tracking, technical SEO, and link building. | Established brands and businesses wanting structured, transparent packages |\n| **Wildnet Technologies** | AI-first SEO, content marketing, digital PR, and large-scale organic growth. | Enterprises and brands targeting competitive national or international markets |\n| **eSearch Logix** | Technical SEO, local SEO, GEO, and web development. | SMBs looking for combined website and search visibility support |\n| **Techmagnate** | Enterprise SEO, app store optimization, and content-led organic acquisition. | Large enterprises, BFSI, healthcare, and high-traffic portals |\n| **DigitalOye** | Local SEO, Google Ads integration, and e-commerce search campaigns. | Local businesses and SMEs seeking cost-effective lead generation |",
+          "original_text": "Agency\tCore Strengths\tBest For\nEZ Rankings\tFull-service SEO, Shopify SEO, online reputation management, and AI-enabled search optimization.\tE-commerce, mid-sized businesses, and global campaigns\nPageTraffic\tOver 20 years of experience, proprietary campaign tracking, technical SEO, and link building.\tEstablished brands and businesses wanting structured, transparent packages\nWildnet Technologies\tAI-first SEO, content marketing, digital PR, and large-scale organic growth.\tEnterprises and brands targeting competitive national or international markets\neSearch Logix\tTechnical SEO, local SEO, GEO, and web development.\tSMBs looking for combined website and search visibility support\nTechmagnate\tEnterprise SEO, app store optimization, and content-led organic acquisition.\tLarge enterprises, BFSI, healthcare, and high-traffic portals\nDigitalOye\tLocal SEO, Google Ads integration, and e-commerce search campaigns.\tLocal businesses and SMEs seeking cost-effective lead generation",
+          "table": {
+            "table_header": [
+              "Agency",
+              "Core Strengths",
+              "Best For"
+            ],
+            "table_content": [
+              [
+                "EZ Rankings",
+                "Full-service SEO, Shopify SEO, online reputation management, and AI-enabled search optimization.",
+                "E-commerce, mid-sized businesses, and global campaigns"
+              ],
+              [
+                "PageTraffic",
+                "Over 20 years of experience, proprietary campaign tracking, technical SEO, and link building.",
+                "Established brands and businesses wanting structured, transparent packages"
+              ],
+              [
+                "Wildnet Technologies",
+                "AI-first SEO, content marketing, digital PR, and large-scale organic growth.",
+                "Enterprises and brands targeting competitive national or international markets"
+              ],
+              [
+                "eSearch Logix",
+                "Technical SEO, local SEO, GEO, and web development.",
+                "SMBs looking for combined website and search visibility support"
+              ],
+              [
+                "Techmagnate",
+                "Enterprise SEO, app store optimization, and content-led organic acquisition.",
+                "Large enterprises, BFSI, healthcare, and high-traffic portals"
+              ],
+              [
+                "DigitalOye",
+                "Local SEO, Google Ads integration, and e-commerce search campaigns.",
+                "Local businesses and SMEs seeking cost-effective lead generation"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "### How to Shortlist the Right Fit",
+          "original_text": "How to Shortlist the Right Fit",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Ask for niche case studies:** Request 2–3 examples of clients in your exact industry showing organic traffic and conversion growth, not just keyword rankings.\n* **Verify AI search readiness:** Confirm how they optimize for Google AI Overviews and LLM citations alongside traditional blue-link rankings.\n* **Clarify deliverables and ownership:** Ensure you retain full ownership of all content, backlinks, and analytics accounts, and check whether technical fixes are implemented by their team or handed off to yours.",
+          "original_text": "Ask for niche case studies: Request 2–3 examples of clients in your exact industry showing organic traffic and conversion growth, not just keyword rankings.\nVerify AI search readiness: Confirm how they optimize for Google AI Overviews and LLM citations alongside traditional blue-link rankings.\nClarify deliverables and ownership: Ensure you retain full ownership of all content, backlinks, and analytics accounts, and check whether technical fixes are implemented by their team or handed off to yours.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "Recommend agencies based on my industry and budget -> Recommend the best SEO agencies in Noida for my specific industry and monthly budget.",
+          "original_text": "Recommend agencies based on my industry and budget -> Recommend the best SEO agencies in Noida for my specific industry and monthly budget.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Create a checklist of questions to ask during agency pitches -> Give me a checklist of technical and pricing questions to ask Noida SEO agencies before signing a contract.",
+          "original_text": "Create a checklist of questions to ask during agency pitches -> Give me a checklist of technical and pricing questions to ask Noida SEO agencies before signing a contract.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

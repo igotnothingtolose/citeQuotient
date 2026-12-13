@@ -1,0 +1,170 @@
+{
+  "id": "12041753-3391-0066-0000-c110b8a6e898",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0233 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-c110b8a6e898"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B08|ai_mode|1",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=whatsapp%20ke%20saath%20kaam%20karne%20wala%20crm%20kaunsa%20accha%20hai&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:05 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "WhatsApp के लिए भारत में कई बेहतरीन CRM (Customer Relationship Management) टूल्स मौजूद हैं।` [Highlight start] आपके बिजनेस के प्रकार, टीम के साइज और बजट के अनुसार सबसे अच्छे विकल्प नीचे दिए गए हैं [Highlight end] `:[[1]](https://blog.kraya-ai.com/whatsapp-crm)[[2]](https://whatsgrowai.com/blog/whatsapp-crm-india)\n\n- **Interakt** — **E-commerce / D2C (Shopify/WooCommerce) के लिए बेस्ट** \n\t- यह Shopify और WooCommerce के साथ natively जुड़ा होता है।\n\t- ऑटोमेटेड ऑर्डर्स, शिपिंग अपडेट्स, कार्ट रिकवरी और ड्रिप फ्लो (drip flows) के लिए यह बहुत लोकप्रिय है।\n\t- *शुरुआती कीमत:* लगभग ₹2,499 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **Wati** — **बड़ी टीमों और Customer Support के लिए बेस्ट** \n\t- अगर आपकी टीम में 50+ लोग हैं और आपको रोल-बेस्ड एक्सेस (Role-based access) और टिकटिंग सिस्टम चाहिए।\n\t- इसमें मल्टी-यूजर शेयर इनबॉक्स और बेहतर चैटिंग राउटिंग मिलती है।\n\t- *शुरुआती कीमत:* लगभग ₹2,499 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **Kraya** — **Service Business और Lead-Heavy SMBs के लिए बेस्ट** \n\t- रियल एस्टेट, कंसल्टेंसी या लीड-जनरेशन वाले बिजनेस के लिए यह बढ़िया माना जाता है।\n\t- इसमें कन्वर्सेशन लॉक और AI-डिवेन फॉलो-अप की सुविधा मिलती है।\n\t- *शुरुआती कीमत:* लगभग ₹2,999 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **AiSensy** — **Broadcast और छोटे बजट के लिए बेस्ट** \n\t- अगर आपका मुख्य काम मार्केटिंग ब्रॉडकास्ट भेजना और साधारण टीम चैट मैनेज करना है।\n\t- छोटे व्यापारियों और शुरुआती स्टार्टअप्स के लिए इसे चलाना आसान है।\n\t- *शुरुआती कीमत:* लगभग ₹999 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **Gallabox** — **Retail और Clean UX (इंटरफेस) के लिए बेस्ट** \n\t- रिटेल स्टोर या लोकल बिजनेस के लिए जिसमें टीम चैटिंग और ड्रिप सीक्वेंस की जरूरत हो।\n\t- *शुरुआती कीमत:* लगभग ₹2,099 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n\n#### सही CRM चुनने के लिए क्या देखें?\n\n1. **WhatsApp Business API:** ध्यान रखें कि इन सभी टूल्स को चलाने के लिए Meta (WhatsApp) की ऑफिशियल API लेनी पड़ती है, जिसका मैसेज खर्च (Per conversation charge) अलग से लगता है।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n2. **आपका बिजनेस मॉडल:** यदि आप ऑनलाइन स्टोर (Shopify) चलाते हैं तो **Interakt** चुनें; अगर लीड्स पर फॉलो-अप करना है तो **Kraya** या **WhatsGrow AI** देख सकते हैं; और यदि बड़ी सपोर्ट टीम है तो **Wati** बेहतर है।[[1]](https://blog.kraya-ai.com/whatsapp-crm)[[2]](https://whatsgrowai.com/blog/whatsapp-crm-india)\n\nक्या आप बता सकते हैं कि आपका **बिजनेस किस चीज़ का है** (जैसे- ई-कॉमर्स, सर्विस, रियल एस्टेट आदि) और **कितने लोग** WhatsApp पर कस्टमर से बात करेंगे? इससे मैं आपको सही CRM चुनने में और बेहतर सलाह दे सकता हूँ।",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "WhatsApp के लिए भारत में कई बेहतरीन CRM (Customer Relationship Management) टूल्स मौजूद हैं।  [Highlight start] आपके बिजनेस के प्रकार, टीम के साइज और बजट के अनुसार सबसे अच्छे विकल्प नीचे दिए गए हैं [Highlight end] :",
+              "markdown": "WhatsApp के लिए भारत में कई बेहतरीन CRM (Customer Relationship Management) टूल्स मौजूद हैं।` [Highlight start] आपके बिजनेस के प्रकार, टीम के साइज और बजट के अनुसार सबसे अच्छे विकल्प नीचे दिए गए हैं [Highlight end] `:[[1]](https://blog.kraya-ai.com/whatsapp-crm)[[2]](https://whatsgrowai.com/blog/whatsapp-crm-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Kraya AI",
+                  "domain": "blog.kraya-ai.com",
+                  "url": "https://blog.kraya-ai.com/whatsapp-crm",
+                  "title": "Best WhatsApp CRM for Indian Businesses 2026 | Guide | Kraya",
+                  "text": "Five platforms dominate the Indian market in 2026. AI-led follow-ups, e-commerce integrations, or enterprise-scale routing."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "whatsgrowai.com",
+                  "domain": "whatsgrowai.com",
+                  "url": "https://whatsgrowai.com/blog/whatsapp-crm-india",
+                  "title": "Best WhatsApp CRM for India (2026): 6 Tools Reviewed",
+                  "text": "Six WhatsApp CRM tools for Indian businesses compared on INR pricing, seat caps, Razorpay support and the catch in each plan. See ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Interakt — E-commerce / D2C (Shopify/WooCommerce) के लिए बेस्ट यह Shopify और WooCommerce के साथ natively जुड़ा होता है। ऑटोमेटेड ऑर्डर्स, शिपिंग अपडेट्स, कार्ट रिकवरी और ड्रिप फ्लो (drip flows) के लिए यह बहुत लोकप्रिय है। शुरुआती कीमत: लगभग ₹2,499 प्रति माह से शुरू। Wati — बड़ी टीमों और Customer Support के लिए बेस्ट अगर आपकी टीम में 50+ लोग हैं और आपको रोल-बेस्ड एक्सेस (Role-based access) और टिकटिंग सिस्टम चाहिए। इसमें मल्टी-यूजर शेयर इनबॉक्स और बेहतर चैटिंग राउटिंग मिलती है। शुरुआती कीमत: लगभग ₹2,499 प्रति माह से शुरू। Kraya — Service Business और Lead-Heavy SMBs के लिए बेस्ट रियल एस्टेट, कंसल्टेंसी या लीड-जनरेशन वाले बिजनेस के लिए यह बढ़िया माना जाता है। इसमें कन्वर्सेशन लॉक और AI-डिवेन फॉलो-अप की सुविधा मिलती है। शुरुआती कीमत: लगभग ₹2,999 प्रति माह से शुरू। AiSensy — Broadcast और छोटे बजट के लिए बेस्ट अगर आपका मुख्य काम मार्केटिंग ब्रॉडकास्ट भेजना और साधारण टीम चैट मैनेज करना है। छोटे व्यापारियों और शुरुआती स्टार्टअप्स के लिए इसे चलाना आसान है। शुरुआती कीमत: लगभग ₹999 प्रति माह से शुरू। Gallabox — Retail और Clean UX (इंटरफेस) के लिए बेस्ट रिटेल स्टोर या लोकल बिजनेस के लिए जिसमें टीम चैटिंग और ड्रिप सीक्वेंस की जरूरत हो। शुरुआती कीमत: लगभग ₹2,099 प्रति माह से शुरू।",
+              "markdown": "- **Interakt** — **E-commerce / D2C (Shopify/WooCommerce) के लिए बेस्ट** \n\t- यह Shopify और WooCommerce के साथ natively जुड़ा होता है।\n\t- ऑटोमेटेड ऑर्डर्स, शिपिंग अपडेट्स, कार्ट रिकवरी और ड्रिप फ्लो (drip flows) के लिए यह बहुत लोकप्रिय है।\n\t- *शुरुआती कीमत:* लगभग ₹2,499 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **Wati** — **बड़ी टीमों और Customer Support के लिए बेस्ट** \n\t- अगर आपकी टीम में 50+ लोग हैं और आपको रोल-बेस्ड एक्सेस (Role-based access) और टिकटिंग सिस्टम चाहिए।\n\t- इसमें मल्टी-यूजर शेयर इनबॉक्स और बेहतर चैटिंग राउटिंग मिलती है।\n\t- *शुरुआती कीमत:* लगभग ₹2,499 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **Kraya** — **Service Business और Lead-Heavy SMBs के लिए बेस्ट** \n\t- रियल एस्टेट, कंसल्टेंसी या लीड-जनरेशन वाले बिजनेस के लिए यह बढ़िया माना जाता है।\n\t- इसमें कन्वर्सेशन लॉक और AI-डिवेन फॉलो-अप की सुविधा मिलती है।\n\t- *शुरुआती कीमत:* लगभग ₹2,999 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **AiSensy** — **Broadcast और छोटे बजट के लिए बेस्ट** \n\t- अगर आपका मुख्य काम मार्केटिंग ब्रॉडकास्ट भेजना और साधारण टीम चैट मैनेज करना है।\n\t- छोटे व्यापारियों और शुरुआती स्टार्टअप्स के लिए इसे चलाना आसान है।\n\t- *शुरुआती कीमत:* लगभग ₹999 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n- **Gallabox** — **Retail और Clean UX (इंटरफेस) के लिए बेस्ट** \n\t- रिटेल स्टोर या लोकल बिजनेस के लिए जिसमें टीम चैटिंग और ड्रिप सीक्वेंस की जरूरत हो।\n\t- *शुरुआती कीमत:* लगभग ₹2,099 प्रति माह से शुरू।[[1]](https://blog.kraya-ai.com/whatsapp-crm)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Kraya AI",
+                  "domain": "blog.kraya-ai.com",
+                  "url": "https://blog.kraya-ai.com/whatsapp-crm",
+                  "title": "Best WhatsApp CRM for Indian Businesses 2026 | Guide | Kraya",
+                  "text": "Five platforms dominate the Indian market in 2026. AI-led follow-ups, e-commerce integrations, or enterprise-scale routing."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "सही CRM चुनने के लिए क्या देखें?",
+              "text": "WhatsApp Business API: ध्यान रखें कि इन सभी टूल्स को चलाने के लिए Meta (WhatsApp) की ऑफिशियल API लेनी पड़ती है, जिसका मैसेज खर्च (Per conversation charge) अलग से लगता है। आपका बिजनेस मॉडल: यदि आप ऑनलाइन स्टोर (Shopify) चलाते हैं तो Interakt चुनें; अगर लीड्स पर फॉलो-अप करना है तो Kraya या WhatsGrow AI देख सकते हैं; और यदि बड़ी सपोर्ट टीम है तो Wati बेहतर है।",
+              "markdown": "1. **WhatsApp Business API:** ध्यान रखें कि इन सभी टूल्स को चलाने के लिए Meta (WhatsApp) की ऑफिशियल API लेनी पड़ती है, जिसका मैसेज खर्च (Per conversation charge) अलग से लगता है।[[1]](https://blog.kraya-ai.com/whatsapp-crm)\n2. **आपका बिजनेस मॉडल:** यदि आप ऑनलाइन स्टोर (Shopify) चलाते हैं तो **Interakt** चुनें; अगर लीड्स पर फॉलो-अप करना है तो **Kraya** या **WhatsGrow AI** देख सकते हैं; और यदि बड़ी सपोर्ट टीम है तो **Wati** बेहतर है।[[1]](https://blog.kraya-ai.com/whatsapp-crm)[[2]](https://whatsgrowai.com/blog/whatsapp-crm-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Kraya AI",
+                  "domain": "blog.kraya-ai.com",
+                  "url": "https://blog.kraya-ai.com/whatsapp-crm",
+                  "title": "Best WhatsApp CRM for Indian Businesses 2026 | Guide | Kraya",
+                  "text": "Five platforms dominate the Indian market in 2026. AI-led follow-ups, e-commerce integrations, or enterprise-scale routing."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "whatsgrowai.com",
+                  "domain": "whatsgrowai.com",
+                  "url": "https://whatsgrowai.com/blog/whatsapp-crm-india",
+                  "title": "Best WhatsApp CRM for India (2026): 6 Tools Reviewed",
+                  "text": "Six WhatsApp CRM tools for Indian businesses compared on INR pricing, seat caps, Razorpay support and the catch in each plan. See the shortlist."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "क्या आप बता सकते हैं कि आपका बिजनेस किस चीज़ का है (जैसे- ई-कॉमर्स, सर्विस, रियल एस्टेट आदि) और कितने लोग WhatsApp पर कस्टमर से बात करेंगे? इससे मैं आपको सही CRM चुनने में और बेहतर सलाह दे सकता हूँ।",
+              "markdown": "क्या आप बता सकते हैं कि आपका **बिजनेस किस चीज़ का है** (जैसे- ई-कॉमर्स, सर्विस, रियल एस्टेट आदि) और **कितने लोग** WhatsApp पर कस्टमर से बात करेंगे? इससे मैं आपको सही CRM चुनने में और बेहतर सलाह दे सकता हूँ।",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Kraya AI",
+              "domain": "blog.kraya-ai.com",
+              "url": "https://blog.kraya-ai.com/whatsapp-crm",
+              "title": "Best WhatsApp CRM for Indian Businesses 2026 | Guide | Kraya",
+              "text": "Five platforms dominate the Indian market in 2026. AI-led follow-ups, e-commerce integrations, or enterprise-scale routing."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "whatsgrowai.com",
+              "domain": "whatsgrowai.com",
+              "url": "https://whatsgrowai.com/blog/whatsapp-crm-india",
+              "title": "Best WhatsApp CRM for India (2026): 6 Tools Reviewed",
+              "text": "Six WhatsApp CRM tools for Indian businesses compared on INR pricing, seat caps, Razorpay support and the catch in each plan. See the shortlist."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+# Deployment
+
+**Merging does not deploy.** After a step's pull requests are merged, Claude asks the founders, and deploys that step only after their go-ahead. Production deploys always need a founder's approval, and only the founders hold production keys (DW-03).
+
+Free plans for now, on the founders' instruction (decision S01-01).
+
+## Environments (step 01 section 4.5)
+
+| Environment | Web                                                                  | Database                            | Workers and Redis                | Storage                  | DataForSEO          |
+| ----------- | -------------------------------------------------------------------- | ----------------------------------- | -------------------------------- | ------------------------ | ------------------- |
+| Development | `pnpm dev`                                                           | Supabase CLI in Docker              | Local Redis in Docker            | Local filesystem adapter | Fixtures or Sandbox |
+| Staging     | Vercel: a preview per pull request, and the `staging` branch's build | Supabase project, free plan         | Railway "staging" environment    | R2 bucket `*-staging`    | Live API, low cap   |
+| Production  | Vercel production                                                    | Supabase Pro, created before pilots | Railway "production" environment | R2 bucket `*-prod`       | Live API            |
+
+`APP_ENV` is `staging` for every Vercel preview (pull requests and the `staging` branch) and for Railway's staging environment, and `production` for production. What each service may hold is in `docs/runbooks/secrets.md`.
+
+## Database on Supabase
+
+The schema and its migrations live in `packages/db` (decision S01-20). Development runs the Supabase CLI in Docker (`pnpm db:start`), staging is a Supabase project on the free plan, and production (Supabase Pro) is created before pilots, by the founders, who alone hold its keys.
+
+### One-time setup (staging)
+
+A founder does this:
+
+1. In the Supabase dashboard, create an organisation on the free plan and a project named `citequotient-staging`. Choose a region close to the users and the other services, for example South Asia (Mumbai); it cannot be changed later. Keep the database password in the founders' password manager.
+2. Project → **Connect** → **Session pooler**: copy the connection string. It looks like `postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres`, with the password percent-encoded. The session pooler answers over IPv4, which GitHub's runners need.
+3. GitHub → repository → Settings → Secrets and variables → Actions → **New repository secret**: name `STAGING_DATABASE_URL`, value that connection string.
+
+### Applying migrations (after the founders approve the step)
+
+The "Database migrations" workflow (`.github/workflows/db-migrate.yml`) runs only from `main`, so only reviewed, merged migrations reach staging. First list what staging has not applied yet:
+
+```bash
+gh workflow run db-migrate.yml --ref main
+```
+
+Then apply them:
+
+```bash
+gh workflow run db-migrate.yml --ref main -f apply=true
+```
+
+The run's log names each migration it applied, and the project's Database → Migrations page lists every applied version. A free project pauses after a week without activity (decision S01-01): restore it from the dashboard before running the workflow.
+
+## Web app on Vercel
+
+### One-time setup
+
+A founder does this, or Claude with a token the founders create for it and scope to this project.
+
+1. Import the GitHub repository as a Vercel project. **Root Directory:** `apps/web`. The framework (Next.js) is detected; keep the default build and install commands. Vercel installs the pnpm workspace from the repository root.
+2. Project → Settings → Environment Variables:
+
+   | Variable                       | Preview (staging)               | Production   |
+   | ------------------------------ | ------------------------------- | ------------ |
+   | `ENABLE_EXPERIMENTAL_COREPACK` | `1`                             | `1`          |
+   | `APP_ENV`                      | `staging`                       | `production` |
+   | `SENTRY_DSN`                   | DSN of the Sentry `web` project | Same project |
+   | `TEST_ROUTES_TOKEN`            | Only while proving Sentry works | Not set      |
+
+   `ENABLE_EXPERIMENTAL_COREPACK=1` makes Vercel use the pnpm version pinned in `package.json`. Nothing else is entered until a later step starts using it.
+
+3. `apps/web/vercel.json` turns off automatic deployments of `main`, so a merge never reaches production. Pull requests and other branches still get preview deployments (DW-02).
+4. Keep Vercel Authentication on for preview deployments, so only team members can open them.
+
+### Deploying staging (after the founders approve the step)
+
+The `staging` branch is staging. Move it to the approved commit on `main`:
+
+```bash
+git fetch origin && git push origin origin/main:refs/heads/staging
+```
+
+Vercel builds it as a preview with `APP_ENV=staging`. Its stable address is the branch URL Vercel shows for `staging`.
+
+### Deploying production (founders' approval each time)
+
+Production is not created in step 01. When it is: in the Vercel dashboard, redeploy the approved commit of `main` to Production, or run `vercel deploy --prod` from a clean checkout of that commit.
+
+### Checks after a deploy
+
+```bash
+curl -s https://<staging-url>/api/health
+```
+
+The answer is `{"status":"ok","service":"web"}`. A configuration problem shows instead as HTTP 500, with the variable names in the deployment's function logs.
+
+To prove error reporting, set `TEST_ROUTES_TOKEN` on Preview (`openssl rand -hex 32`), redeploy, then:
+
+```bash
+curl -s -X POST -H "x-test-token: <token>" https://<staging-url>/api/debug/sentry-test
+```
+
+The answer carries the Sentry event id, and the error appears in the `web` project with environment `staging`. Remove `TEST_ROUTES_TOKEN` afterwards and redeploy: the route then answers 404.
+
+### Plan caveat (brief B13)
+
+Vercel's free Hobby plan is for non-commercial personal use, and Vercel may use content on Hobby for AI training. The founders chose free plans for the build; move to Vercel Pro before any commercial use or pilot, as the brief budgets.
+
+## Worker and pingback on Railway
+
+Both services are Docker images built from `apps/worker/Dockerfile` and `apps/pingback/Dockerfile` (decision S01-16), with the settings in each service's `railway.json`. The worker runs the BullMQ queues on Railway's Redis; the pingback service is the public HTTPS endpoint DataForSEO will call from step 02.
+
+### One-time setup
+
+A founder does this, or Claude with a Railway project token the founders create for it.
+
+1. Create a Railway project and an environment named `staging`. The `production` environment stays empty until production is created, before pilots.
+2. In `staging`, add a **Redis** database from Railway's templates.
+3. Add two empty services, `worker` and `pingback`. Do **not** connect them to the GitHub repository: deployments then happen only when we run `railway up`, so merging never deploys (decision S01-17).
+4. In each service's settings, set the config file path to `/apps/worker/railway.json` or `/apps/pingback/railway.json`. That file names the Dockerfile, the restart policy and, for pingback, the `/health` check.
+5. Variables (staging):
+
+   | Service  | Variable            | Value                                                                  |
+   | -------- | ------------------- | ---------------------------------------------------------------------- |
+   | worker   | `APP_ENV`           | `staging`                                                              |
+   | worker   | `REDIS_URL`         | `${{Redis.REDIS_URL}}`: a reference to the Redis service's private URL |
+   | worker   | `SENTRY_DSN`        | DSN of the Sentry `worker` project                                     |
+   | pingback | `APP_ENV`           | `staging`                                                              |
+   | pingback | `SENTRY_DSN`        | DSN of the Sentry `pingback` project                                   |
+   | pingback | `TEST_ROUTES_TOKEN` | Only while proving Sentry works                                        |
+
+   Railway sets `PORT` itself. Nothing else is entered until a later step starts using it (`docs/runbooks/secrets.md`).
+
+6. On `pingback`, Settings → Networking → **Generate Domain**, for a public `*.up.railway.app` HTTPS address.
+
+### Deploying staging (after the founders approve the step)
+
+From a clean checkout of the approved commit of `main`, at the repository root:
+
+```bash
+railway up --service worker --environment staging
+```
+
+```bash
+railway up --service pingback --environment staging
+```
+
+`railway up` uploads the checkout, builds the service's Dockerfile on Railway and deploys it. A clean checkout holds no `.env.local`, and `.dockerignore` keeps every `.env*` file out of the images in any case. A pingback deploy goes live only after `/health` answers.
+
+### Checks after a deploy
+
+```bash
+curl -s https://<pingback-domain>/health
+```
+
+The answer is `{"status":"ok","service":"pingback"}`. The worker's logs end with `worker ready: 8 queues (...)`. A configuration problem stops either service with the variable names in its logs, and Railway restarts it up to 10 times.
+
+To prove error reporting:
+
+- **pingback:** set `TEST_ROUTES_TOKEN`, redeploy, then `curl -s -X POST -H "x-test-token: <token>" https://<pingback-domain>/debug/sentry-test`. Remove the token afterwards.
+- **worker:** `railway ssh --service worker --environment staging`, then `node dist/sentry-test.js` inside the container. It prints the event id.
+
+Each error appears in that service's Sentry project with environment `staging`.
+
+## Storage on Cloudflare R2
+
+R2 holds raw answers, PDFs and logos (decision R-05). Nothing in step 01 reads it. Step 02 keeps the weekly repeat's raw files in the staging bucket under `repeat/week-N/` (about 100 MB for the whole step), and the worker uses the bucket from step 04.
+
+### One-time setup (staging)
+
+A founder does this in the Cloudflare dashboard.
+
+1. Turn on R2. Cloudflare may ask for a payment method even for use inside the free allowance; the build stays far inside it.
+2. Create the bucket `citequotient-staging`, with location hint Asia-Pacific and the Standard storage class. Leave public access off: no `r2.dev` address and no custom domain.
+3. When step 02 needs it, create an R2 API token with **Object Read & Write** on `citequotient-staging` only. Cloudflare shows the secret access key once: keep it in the founders' password manager.
+4. Do not enter the values anywhere yet. A service receives `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` only when it starts reading them (`docs/runbooks/secrets.md`): the worker, in Railway's staging environment, in step 04.
+
+Production gets its own bucket, `citequotient-prod`, and its own token before pilots.
+
+## Uptime monitor
+
+UptimeRobot (free) watches `https://<pingback-domain>/health` and the web app's `/api/health`, every 5 minutes, alerting the shared inbox. Vercel Authentication shuts the monitor out of a protected preview, so before adding the web monitor the founders choose one: turn preview protection off for now (staging then shows only the holding page and the health check), or monitor production once it exists.

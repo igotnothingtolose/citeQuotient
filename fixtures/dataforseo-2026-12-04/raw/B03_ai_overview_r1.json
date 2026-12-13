@@ -1,0 +1,888 @@
+{
+  "id": "12041753-3391-0066-0000-9ffe3b8ecc33",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0590 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-9ffe3b8ecc33"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best crm for b2b sales teams in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B03|ai_overview|1",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best crm for b2b sales teams in india",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20crm%20for%20b2b%20sales%20teams%20in%20india&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:32 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask",
+        "related_searches"
+      ],
+      "se_results_count": 181,
+      "pages_count": 1,
+      "items_count": 12,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "For B2B sales teams in India,  [Highlight start] **[Zoho CRM](https://www.zoho.com/en-in/crm/)** [Highlight end] is widely favored for overall value, customization, and flexible INR pricing, while platforms like HubSpot, Microsoft Dynamics 365 Sales, and Salesforce stand out depending on your team size and sales motion.[[1]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[2]](https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/)[[3]](https://www.zoho.com/en-in/crm/)\n\n### Top B2B CRM Options for Indian Sales Teams\n\n- **[Zoho CRM](https://www.zoho.com/en-in/crm/):** Strong all-around value for growing and mid-sized B2B teams, offering workflow automation, AI assistance (Zia), forecasting, and a free tier for up to 3 users (plus Bigin for simpler small-business pipelines).[[1]](https://www.zoho.com/en-in/crm/)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)\n- **HubSpot:** Well-suited to marketing-led B2B teams that want tight alignment between campaigns, companies, multi-stakeholder deals, and sales follow-ups, with a free starting tier and higher-tier upgrades as automation needs grow.[[1]](https://www.youtube.com/watch?v=f9DZqg0308k)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)\n- **Microsoft Dynamics 365 Sales:** A strong fit for larger Indian B2B organizations running on Microsoft tools, offering native Outlook/Teams sync, guided selling milestones, and ERP/finance connections that support GST-compliant quote-to-cash workflows.[[1]](https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/)\n- **[Salesforce](https://www.salesforce.com/in/crm/b2b-crm/):** Built for complex, multi-layered enterprise B2B sales cycles that need deep customization, advanced reporting, and heavy process automation across large teams.[[1]](https://www.salesforce.com/in/crm/b2b-crm/)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)\n- **Lean & Local-Focused CRMs (such as Kylas, Freshsales, or DigiSME):** Worth considering if you want faster setup, lighter budgets, or strong local workflows like WhatsApp and call tracking for inside sales or SMEs.[[1]](https://vscrm.in/crm-in-india)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[3]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)\n\n### What to Look For in a B2B CRM\n\n- **Account & stakeholder tracking:** Link multiple contacts (buyers, technical evaluators, finance approvers) to a single company and deal.\n- **Field vs. inside sales fit:** Make sure mobile check-ins and visit tracking are covered if reps visit clients on-site, or call/WhatsApp logging and sequence reminders if they sell remotely.\n- **Billing & compliance:** Check INR billing options and how easily quotes and invoices connect to your accounting or ERP setup.[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[3]](https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/)[[4]](https://www.youtube.com/watch?v=f9DZqg0308k)[[5]](https://vscrm.in/crm-in-india)[[6]](https://krayincrm.com/industries/b2b-crm-software/)\n\nFor broader comparisons across Indian buyers, see **[Erino](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)** and **[Capterra India](https://www.capterra.in/directory/2/customer-relationship-management/software)**.[[1]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[2]](https://www.capterra.in/directory/2/customer-relationship-management/software)Share your approximate **team size** , whether your reps do **inside sales**, **field sales** , or **channel sales** , and your **monthly budget per user** so I can narrow this down to a few best-fit picks.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "For B2B sales teams in India,  [Highlight start] Zoho CRM [Highlight end]  is widely favored for overall value, customization, and flexible INR pricing, while platforms like HubSpot, Microsoft Dynamics 365 Sales, and Salesforce stand out depending on your team size and sales motion.",
+              "markdown": "For B2B sales teams in India,  [Highlight start] **[Zoho CRM](https://www.zoho.com/en-in/crm/)** [Highlight end] is widely favored for overall value, customization, and flexible INR pricing, while platforms like HubSpot, Microsoft Dynamics 365 Sales, and Salesforce stand out depending on your team size and sales motion.[[1]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[2]](https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/)[[3]](https://www.zoho.com/en-in/crm/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Zoho CRM",
+                  "description": null,
+                  "url": "https://www.zoho.com/en-in/crm/",
+                  "domain": "www.zoho.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india",
+                  "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+                  "text": "Field sales needs mobile check-ins and visit tracking. Channel sales needs distributor and partner views. Best CRM for B2B Sales T..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "cetastech.com",
+                  "domain": "cetastech.com",
+                  "url": "https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/",
+                  "title": "Which CRM Software Should You Buy for a B2B Sales Team ...",
+                  "text": "Among the platforms compared above, Dynamics 365 Sales stands out for enterprise-scale Indian B2B teams because of how directly it..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/en-in/crm/",
+                  "title": "Zoho CRM | Top-rated Sales CRM Software by Customers",
+                  "text": "Zoho CRM: AI-powered sales CRM software trusted by 350K+ businesses; Challenger in 2026 Magic Quadrant™ for CRM Sales Platforms. F..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Top B2B CRM Options for Indian Sales Teams",
+              "text": "Zoho CRM : Strong all-around value for growing and mid-sized B2B teams, offering workflow automation, AI assistance (Zia), forecasting, and a free tier for up to 3 users (plus Bigin for simpler small-business pipelines). HubSpot: Well-suited to marketing-led B2B teams that want tight alignment between campaigns, companies, multi-stakeholder deals, and sales follow-ups, with a free starting tier and higher-tier upgrades as automation needs grow. Microsoft Dynamics 365 Sales: A strong fit for larger Indian B2B organizations running on Microsoft tools, offering native Outlook/Teams sync, guided selling milestones, and ERP/finance connections that support GST-compliant quote-to-cash workflows. Salesforce : Built for complex, multi-layered enterprise B2B sales cycles that need deep customization, advanced reporting, and heavy process automation across large teams. Lean & Local-Focused CRMs (such as Kylas, Freshsales, or DigiSME): Worth considering if you want faster setup, lighter budgets, or strong local workflows like WhatsApp and call tracking for inside sales or SMEs.",
+              "markdown": "- **[Zoho CRM](https://www.zoho.com/en-in/crm/):** Strong all-around value for growing and mid-sized B2B teams, offering workflow automation, AI assistance (Zia), forecasting, and a free tier for up to 3 users (plus Bigin for simpler small-business pipelines).[[1]](https://www.zoho.com/en-in/crm/)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)\n- **HubSpot:** Well-suited to marketing-led B2B teams that want tight alignment between campaigns, companies, multi-stakeholder deals, and sales follow-ups, with a free starting tier and higher-tier upgrades as automation needs grow.[[1]](https://www.youtube.com/watch?v=f9DZqg0308k)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)\n- **Microsoft Dynamics 365 Sales:** A strong fit for larger Indian B2B organizations running on Microsoft tools, offering native Outlook/Teams sync, guided selling milestones, and ERP/finance connections that support GST-compliant quote-to-cash workflows.[[1]](https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/)\n- **[Salesforce](https://www.salesforce.com/in/crm/b2b-crm/):** Built for complex, multi-layered enterprise B2B sales cycles that need deep customization, advanced reporting, and heavy process automation across large teams.[[1]](https://www.salesforce.com/in/crm/b2b-crm/)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)\n- **Lean & Local-Focused CRMs (such as Kylas, Freshsales, or DigiSME):** Worth considering if you want faster setup, lighter budgets, or strong local workflows like WhatsApp and call tracking for inside sales or SMEs.[[1]](https://vscrm.in/crm-in-india)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[3]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Zoho CRM",
+                  "description": null,
+                  "url": "https://www.zoho.com/en-in/crm/",
+                  "domain": "www.zoho.com"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Salesforce",
+                  "description": null,
+                  "url": "https://www.salesforce.com/in/crm/b2b-crm/",
+                  "domain": "www.salesforce.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Zoho",
+                  "domain": "www.zoho.com",
+                  "url": "https://www.zoho.com/en-in/crm/",
+                  "title": "Zoho CRM | Top-rated Sales CRM Software by Customers",
+                  "text": "Zoho CRM: AI-powered sales CRM software trusted by 350K+ businesses; Challenger in 2026 Magic Quadrant™ for CRM Sales Platforms. F..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india",
+                  "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+                  "text": "Field sales needs mobile check-ins and visit tracking. Channel sales needs distributor and partner views. Best CRM for B2B Sales Teams in India: Quick Comparison T..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=f9DZqg0308k",
+                  "title": "Best CRM for B2B: Stop Losing High-Value Deals",
+                  "text": "Best CRM for B2B: Stop Losing High-Value Deals a promising opportunity can look healthier than it really is so in this video we'll..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "cetastech.com",
+                  "domain": "cetastech.com",
+                  "url": "https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/",
+                  "title": "Which CRM Software Should You Buy for a B2B Sales Team ...",
+                  "text": "Among the platforms compared above, Dynamics 365 Sales stands out for enterprise-scale Indian B2B teams because of how directly it connects the sales, finance, and..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Salesforce",
+                  "domain": "www.salesforce.com",
+                  "url": "https://www.salesforce.com/in/crm/b2b-crm/",
+                  "title": "What Is B2B CRM? Your Complete Guide | Salesforce IN",
+                  "text": "B2B CRM: System for managing interactions with existing and potential business customers across marketing, commerce, IT, sales, an..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "VSCRM",
+                  "domain": "vscrm.in",
+                  "url": "https://vscrm.in/crm-in-india",
+                  "title": "CRM Software in India for Sales Teams | VSCRM",
+                  "text": "VSCRM is CRM software for Indian sales teams to capture leads (WhatsApp, calls, Facebook, Google Ads, property portals), assign en..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiSME",
+                  "domain": "www.digisme.in",
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "title": "Top Affordable CRM Solutions in India 20‌26 for Small ...",
+                  "text": "1. DigiSME Cloud CRM. First of all, DigiSME Cloud CRM is a purpose-built CRM for Indian SMEs that combines sales, automation, comm..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "What to Look For in a B2B CRM",
+              "text": "Account & stakeholder tracking: Link multiple contacts (buyers, technical evaluators, finance approvers) to a single company and deal. Field vs. inside sales fit: Make sure mobile check-ins and visit tracking are covered if reps visit clients on-site, or call/WhatsApp logging and sequence reminders if they sell remotely. Billing & compliance: Check INR billing options and how easily quotes and invoices connect to your accounting or ERP setup.",
+              "markdown": "- **Account & stakeholder tracking:** Link multiple contacts (buyers, technical evaluators, finance approvers) to a single company and deal.\n- **Field vs. inside sales fit:** Make sure mobile check-ins and visit tracking are covered if reps visit clients on-site, or call/WhatsApp logging and sequence reminders if they sell remotely.\n- **Billing & compliance:** Check INR billing options and how easily quotes and invoices connect to your accounting or ERP setup.[[1]](https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/)[[2]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[3]](https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/)[[4]](https://www.youtube.com/watch?v=f9DZqg0308k)[[5]](https://vscrm.in/crm-in-india)[[6]](https://krayincrm.com/industries/b2b-crm-software/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "DigiSME",
+                  "domain": "www.digisme.in",
+                  "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+                  "title": "Top Affordable CRM Solutions in India 20‌26 for Small ...",
+                  "text": "1. DigiSME Cloud CRM. First of all, DigiSME Cloud CRM is a purpose-built CRM for Indian SMEs that combines sales, automation, comm..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india",
+                  "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+                  "text": "Field sales needs mobile check-ins and visit tracking. Channel sales needs distributor and partner views. Best CRM for B2B Sales Teams in India: Quick Comparison T..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "cetastech.com",
+                  "domain": "cetastech.com",
+                  "url": "https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/",
+                  "title": "Which CRM Software Should You Buy for a B2B Sales Team ...",
+                  "text": "Among the platforms compared above, Dynamics 365 Sales stands out for enterprise-scale Indian B2B teams because of how directly it connects the sales, finance, and..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=f9DZqg0308k",
+                  "title": "Best CRM for B2B: Stop Losing High-Value Deals",
+                  "text": "Best CRM for B2B: Stop Losing High-Value Deals a promising opportunity can look healthier than it really is so in this video we'll..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "VSCRM",
+                  "domain": "vscrm.in",
+                  "url": "https://vscrm.in/crm-in-india",
+                  "title": "CRM Software in India for Sales Teams | VSCRM",
+                  "text": "VSCRM is CRM software for Indian sales teams to capture leads (WhatsApp, calls, Facebook, Google Ads, property portals), assign en..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Krayin CRM",
+                  "domain": "krayincrm.com",
+                  "url": "https://krayincrm.com/industries/b2b-crm-software/",
+                  "title": "B2B CRM Software | Customer Relationship Management System",
+                  "text": "B2B CRM development refers to the process of creating a Customer Relationship Management (CRM) system specifically designed for bu..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "For broader comparisons across Indian buyers, see Erino and Capterra India.",
+              "markdown": "For broader comparisons across Indian buyers, see **[Erino](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)** and **[Capterra India](https://www.capterra.in/directory/2/customer-relationship-management/software)**.[[1]](https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india)[[2]](https://www.capterra.in/directory/2/customer-relationship-management/software)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Erino",
+                  "description": null,
+                  "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india",
+                  "domain": "erino.io"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Capterra India",
+                  "description": null,
+                  "url": "https://www.capterra.in/directory/2/customer-relationship-management/software",
+                  "domain": "www.capterra.in"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Erino",
+                  "domain": "erino.io",
+                  "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india",
+                  "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+                  "text": "Field sales needs mobile check-ins and visit tracking. Channel sales needs distributor and partner views. Best CRM for B2B Sales Teams in India: Quick Comparison T..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Capterra India",
+                  "domain": "www.capterra.in",
+                  "url": "https://www.capterra.in/directory/2/customer-relationship-management/software",
+                  "title": "CRM Software - Compare Prices & Top Sellers - Capterra India",
+                  "text": "Zoho CRM is an AI-powered sales CRM that empowers SMBs & enterprises of all sizes with a 360º customer relationship management sol..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Share your approximate team size, whether your reps do inside sales, field sales, or channel sales, and your monthly budget per user so I can narrow this down to a few best-fit picks.",
+              "markdown": "Share your approximate **team size** , whether your reps do **inside sales**, **field sales** , or **channel sales** , and your **monthly budget per user** so I can narrow this down to a few best-fit picks.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Erino",
+              "domain": "erino.io",
+              "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india",
+              "title": "Best CRM for B2B Sales Teams in India (2026 Guide) - Erino",
+              "text": "Field sales needs mobile check-ins and visit tracking. Channel sales needs distributor and partner views. Best CRM for B2B Sales Teams in India: Quick Comparison T..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "cetastech.com",
+              "domain": "cetastech.com",
+              "url": "https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/",
+              "title": "Which CRM Software Should You Buy for a B2B Sales Team ...",
+              "text": "Among the platforms compared above, Dynamics 365 Sales stands out for enterprise-scale Indian B2B teams because of how directly it connects the sales, finance, and..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Salesforce",
+              "domain": "www.salesforce.com",
+              "url": "https://www.salesforce.com/in/crm/b2b-crm/",
+              "title": "What Is B2B CRM? Your Complete Guide | Salesforce IN",
+              "text": "B2B CRM: System for managing interactions with existing and potential business customers across marketing, commerce, IT, sales, and service. Core Features: Contact..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Zoho",
+              "domain": "www.zoho.com",
+              "url": "https://www.zoho.com/en-in/crm/",
+              "title": "Zoho CRM | Top-rated Sales CRM Software by Customers",
+              "text": "Zoho CRM: AI-powered sales CRM software trusted by 350K+ businesses; Challenger in 2026 Magic Quadrant™ for CRM Sales Platforms. F..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=f9DZqg0308k",
+              "title": "Best CRM for B2B: Stop Losing High-Value Deals",
+              "text": "Best CRM for B2B: Stop Losing High-Value Deals a promising opportunity can look healthier than it really is so in this video we'll..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "VSCRM",
+              "domain": "vscrm.in",
+              "url": "https://vscrm.in/crm-in-india",
+              "title": "CRM Software in India for Sales Teams | VSCRM",
+              "text": "VSCRM is CRM software for Indian sales teams to capture leads (WhatsApp, calls, Facebook, Google Ads, property portals), assign en..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "DigiSME",
+              "domain": "www.digisme.in",
+              "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+              "title": "Top Affordable CRM Solutions in India 20‌26 for Small ...",
+              "text": "1. DigiSME Cloud CRM. First of all, DigiSME Cloud CRM is a purpose-built CRM for Indian SMEs that combines sales, automation, comm..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Krayin CRM",
+              "domain": "krayincrm.com",
+              "url": "https://krayincrm.com/industries/b2b-crm-software/",
+              "title": "B2B CRM Software | Customer Relationship Management System",
+              "text": "B2B CRM development refers to the process of creating a Customer Relationship Management (CRM) system specifically designed for bu..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Capterra India",
+              "domain": "www.capterra.in",
+              "url": "https://www.capterra.in/directory/2/customer-relationship-management/software",
+              "title": "CRM Software - Compare Prices & Top Sellers - Capterra India",
+              "text": "Zoho CRM is an AI-powered sales CRM that empowers SMBs & enterprises of all sizes with a 360º customer relationship management sol..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.groweon.com",
+          "title": "Best CRM for Indian B2B Sales Teams (2026 Guide)",
+          "url": "https://www.groweon.com/blog/best-crm-for-indian-b2b-sales-teams-2026/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.groweon.com › blog › best-crm-for-indian-...",
+          "website_name": "Groweon",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "5 Oct 2026 — I keep recommending Zoho because it delivers genuine feature depth at prices that don't require board approval. You get robust functionality at ... Read more",
+          "pre_snippet": "10/05/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.groweon.com/blog/best-crm-for-indian-b2b-sales-teams-2026/#:~:text=I%20keep%20recommending%20Zoho%20because,Indian%20SMBs%20and%20mid-market%20companies.",
+              "domain": "www.groweon.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-10-05 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "www.zoho.com",
+          "title": "Zoho CRM | Top-rated Sales CRM Software by Customers",
+          "url": "https://www.zoho.com/en-in/crm/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.zoho.com › en-in › crm",
+          "website_name": "Zoho",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Zoho CRM is an agentic CRM platform that helps you manage sales operations and close more deals. Trusted by over 350K businesses worldwide.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.3,
+            "votes_count": 5576,
+            "rating_max": 5
+          },
+          "price": null,
+          "highlighted": [
+            "Zoho CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "www.salesforce.com",
+          "title": "What Is B2B CRM? Your Complete Guide",
+          "url": "https://www.salesforce.com/in/crm/b2b-crm/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.salesforce.com › crm › b2b-crm",
+          "website_name": "Salesforce",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "A B2B CRM system is equipped with a range of features designed to optimise business processes, enhance customer relationships and drive sales efficiency. Here's ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "B2B CRM",
+            "business",
+            "sales"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.salesforce.com/in/crm/b2b-crm/#:~:text=A%20B2B%20CRM%20system%20is,of%20a%20B2B%20CRM%20system%3A",
+              "domain": "www.salesforce.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "www.capterra.in",
+          "title": "CRM Software - Compare Prices & Top Sellers",
+          "url": "https://www.capterra.in/directory/2/customer-relationship-management/software",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.capterra.in › directory › software",
+          "website_name": "Capterra India",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Zoho CRM is an AI-powered sales CRM. Odoo is the #1 open-source CRM software! Sales teams can easily keep track of top leads and opportunities. sits right ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "kylas.io",
+          "title": "Best CRM Software in India (2026): 10 Compared with Prices",
+          "url": "https://kylas.io/blog/top-10-sales-crm-software-in-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://kylas.io › Blog",
+          "website_name": "Kylas",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "The best CRM for an Indian sales team depends mostly on team size and budget. Zoho Bigin is the cheapest paid start at ₹400 per user per month.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho Bigin"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Best CRM in India by type of...",
+              "description": null,
+              "url": "https://kylas.io/blog/top-10-sales-crm-software-in-india#heading-0",
+              "domain": "kylas.io"
+            },
+            {
+              "type": "link_element",
+              "title": "Monday CRM: best for visual...",
+              "description": null,
+              "url": "https://kylas.io/blog/top-10-sales-crm-software-in-india#heading-8",
+              "domain": "kylas.io"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Which CRM software is best for sales teams?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the best CRM software for B2B businesses?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What are the top 5 CRMs in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "Is Zoho a free CRM for small businesses?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "erino.io",
+          "title": "Best CRM for B2B Sales Teams in India (2026 Guide)",
+          "url": "https://erino.io/blog/blog-best-crm-for-b2b-sales-teams-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://erino.io › blog › blog-best-crm-for-b2b-sales-tea...",
+          "website_name": "Erino",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "12 Nov 2026 — Zoho CRM is the best overall value, HubSpot suits marketing-led teams, Salesforce fits complex enterprise sales, Freshsales suits inside sales, ...",
+          "pre_snippet": "11/12/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Zoho CRM is the best overall value"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-12 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "vscrm.in",
+          "title": "CRM Software in India for Sales Teams",
+          "url": "https://vscrm.in/crm-in-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://vscrm.in › crm-in-india",
+          "website_name": "VSCRM",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Best CRM Service in India. VSCRM is CRM software built for Indian sales teams. It helps businesses capture leads from WhatsApp, calls, Facebook, Google Ads, and ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "VSCRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://vscrm.in/crm-in-india#:~:text=Best%20CRM%20Service%20in%20India,and%20keep%20follow-ups%20on%20track.",
+              "domain": "vscrm.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "cetastech.com",
+          "title": "Which CRM Software Should You Buy for a B2B Sales Team ...",
+          "url": "https://cetastech.com/blogs/b2b-crm-software-india-buyers-guide/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://cetastech.com › Microsoft Dynamics 365 CRM",
+          "website_name": "cetastech.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "31 Aug 2026 — Dynamics 365 Sales is the strongest fit for most mid-sized and enterprise B2B sales teams in India.",
+          "pre_snippet": "08/31/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Dynamics 365 Sales"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-08-31 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "www.digisme.in",
+          "title": "Top Affordable CRM Solutions in India 20‌26 for Small ...",
+          "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.digisme.in › blog › top-customer-relations...",
+          "website_name": "DigiSME",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "26 Mar 2026 — 1. DigiSME Cloud CRM. First of all, DigiSME Cloud CRM is a purpose-built CRM for Indian SMEs that combines sales, automation, communication, and ... Read more",
+          "pre_snippet": "03/26/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "DigiSME Cloud CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.digisme.in/blog/top-customer-relationship-management-solutions-india/#:~:text=1.%20DigiSME%20Cloud%20CRM,and%20payments%20in%20one%20platform.",
+              "domain": "www.digisme.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-03-26 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "related_searches",
+          "rank_group": 1,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[2]",
+          "items": [
+            "Top 10 CRM in India",
+            "Best CRM software in India for small business",
+            "Best sales CRM in India",
+            "Best CRM software in World",
+            "Top 10 CRM software",
+            "CRM software for small business in India",
+            "Best CRM software Price In India",
+            "B2B CRM examples"
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

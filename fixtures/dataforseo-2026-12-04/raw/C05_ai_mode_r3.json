@@ -1,0 +1,200 @@
+{
+  "id": "12041753-3391-0066-0000-e19a1e9d91cd",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0401 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-e19a1e9d91cd"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "best indian skincare brands for sensitive skin",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C05|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best indian skincare brands for sensitive skin",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20indian%20skincare%20brands%20for%20sensitive%20skin&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:25 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "Navigating Indian skincare with sensitive or reactive skin means looking past heavy fragrances, essential oils, and aggressive \"natural\" botanicals.[[1]](https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india)\n\nHere are the top Indian skincare brands that excel in gentle, science-backed, and fragrance-free or low-irritant formulations:\n\n### 1. Minimalist\n\n- **The Vibe:** Clean, transparent, science-first formulation.\n- **Why it works for sensitive skin:** Almost their entire lineup is **fragrance-free** , essential-oil-free, and non-comedogenic. They clearly list active percentages and pH levels.\n- **Top picks:** *Sepicalm 3% + Oats Moisturizer* (great for calming redness and repairing the barrier) and *Hyaluronic Acid 2% + B5*.\n- **Where to look:** Check out options directly on the Beminimalist Official Website.\n\n### 2. Re'equil\n\n- **The Vibe:** Dermatologically tested, clinical-grade care designed specifically for Indian weather and skin concerns.\n- **Why it works for sensitive skin:** They focus heavily on barrier repair and non-irritating sunscreens and cleansers, formulated without common skin disruptors.\n- **Top picks:** *Atorepair Cream* (ideal for dry, compromised, or sensitive skin) and their ultra-gentle *Ceramide & Hyaluronic Acid Moisturizer*.\n- **Where to look:** Browse formulas on the Re'equil Official Store.\n\n### 3. Conscious Chemist\n\n- **The Vibe:** Modern hybrid science combining plant lipids with clean actives.\n- **Why it works for sensitive skin:** They offer dedicated calming ranges (like their *Azicalm* series) specifically targeted toward reducing inflammation, irritation, and redness.\n- **Top picks:** *Trubiom* or barrier-support serums and gel-creams that skip heavy perfumes.\n- **Where to look:** Explore via the [Conscious Chemist Official Site](https://consciouschemist.com/).[[1]](https://consciouschemist.com/)\n\n### 4. Indian Pharmacy Brands (Over-the-Counter)\n\n- **The Vibe:** Unfussy, medical-grade, budget-friendly formulations recommended heavily by Indian dermatologists.\n- **Why it works for sensitive skin:** No marketing fluff, minimal ingredients, and heavily focused on ceramides, colloidal oatmeal, and bland emollients.\n- **Top picks:** *Bioderma/Cipla/Venusia* equivalent local pharmacy staples like **Venusia Max** (lotion/cream) or **Excinta/AMO** barrier creams. You can conveniently source or look up these therapeutic lines through digital chemist platforms like Apollo Pharmacy.\n\n### Quick Checklist for Sensitive Skin\n\n- **Avoid:** Essential oils (lavender, tea tree), synthetic *parfum* , and high-concentration denatured alcohols.\n- **Look for:** Ceramides, colloidal oatmeal, panthenol (Vitamin B5), and centella asiatica (Cica).\n- **Golden Rule:** Always patch-test a new product on your inner forearm or jawline for 24–48 hours before slathering it all over your face.[[1]](https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india)\n\nTo help narrow this down: What is your **specific skin type** (e.g., dry, oily, combination) and what **main issue** are you trying to treat or soothe right now?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Navigating Indian skincare with sensitive or reactive skin means looking past heavy fragrances, essential oils, and aggressive \"natural\" botanicals.",
+              "markdown": "Navigating Indian skincare with sensitive or reactive skin means looking past heavy fragrances, essential oils, and aggressive \"natural\" botanicals.[[1]](https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Apollo Pharmacy",
+                  "domain": "www.apollopharmacy.in",
+                  "url": "https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india",
+                  "title": "Best Skincare Brands in India: Dermatologist's Guide",
+                  "text": "If you are looking at Indian skincare brands for sensitive skin, choose fragrance-free formulations. High-concentration denatured ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Here are the top Indian skincare brands that excel in gentle, science-backed, and fragrance-free or low-irritant formulations:",
+              "markdown": "Here are the top Indian skincare brands that excel in gentle, science-backed, and fragrance-free or low-irritant formulations:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "1. Minimalist",
+              "text": "The Vibe: Clean, transparent, science-first formulation. Why it works for sensitive skin: Almost their entire lineup is fragrance-free, essential-oil-free, and non-comedogenic. They clearly list active percentages and pH levels. Top picks: Sepicalm 3% + Oats Moisturizer (great for calming redness and repairing the barrier) and Hyaluronic Acid 2% + B5. Where to look: Check out options directly on the Beminimalist Official Website. Beminimalist Official Website",
+              "markdown": "- **The Vibe:** Clean, transparent, science-first formulation.\n- **Why it works for sensitive skin:** Almost their entire lineup is **fragrance-free** , essential-oil-free, and non-comedogenic. They clearly list active percentages and pH levels.\n- **Top picks:** *Sepicalm 3% + Oats Moisturizer* (great for calming redness and repairing the barrier) and *Hyaluronic Acid 2% + B5*.\n- **Where to look:** Check out options directly on the Beminimalist Official Website.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "2. Re'equil",
+              "text": "The Vibe: Dermatologically tested, clinical-grade care designed specifically for Indian weather and skin concerns. Why it works for sensitive skin: They focus heavily on barrier repair and non-irritating sunscreens and cleansers, formulated without common skin disruptors. Top picks: Atorepair Cream (ideal for dry, compromised, or sensitive skin) and their ultra-gentle Ceramide & Hyaluronic Acid Moisturizer. Where to look: Browse formulas on the Re'equil Official Store. Re'equil Official Store",
+              "markdown": "- **The Vibe:** Dermatologically tested, clinical-grade care designed specifically for Indian weather and skin concerns.\n- **Why it works for sensitive skin:** They focus heavily on barrier repair and non-irritating sunscreens and cleansers, formulated without common skin disruptors.\n- **Top picks:** *Atorepair Cream* (ideal for dry, compromised, or sensitive skin) and their ultra-gentle *Ceramide & Hyaluronic Acid Moisturizer*.\n- **Where to look:** Browse formulas on the Re'equil Official Store.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "3. Conscious Chemist",
+              "text": "The Vibe: Modern hybrid science combining plant lipids with clean actives. Why it works for sensitive skin: They offer dedicated calming ranges (like their Azicalm series) specifically targeted toward reducing inflammation, irritation, and redness. Top picks: Trubiom or barrier-support serums and gel-creams that skip heavy perfumes. Where to look: Explore via the Conscious Chemist Official Site.",
+              "markdown": "- **The Vibe:** Modern hybrid science combining plant lipids with clean actives.\n- **Why it works for sensitive skin:** They offer dedicated calming ranges (like their *Azicalm* series) specifically targeted toward reducing inflammation, irritation, and redness.\n- **Top picks:** *Trubiom* or barrier-support serums and gel-creams that skip heavy perfumes.\n- **Where to look:** Explore via the [Conscious Chemist Official Site](https://consciouschemist.com/).[[1]](https://consciouschemist.com/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Conscious Chemist Official Site",
+                  "description": null,
+                  "url": "https://consciouschemist.com/",
+                  "domain": "consciouschemist.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Conscious Chemist",
+                  "domain": "consciouschemist.com",
+                  "url": "https://consciouschemist.com/",
+                  "title": "Conscious Chemist: India’s Trusted Skincare Brand",
+                  "text": "Conscious Chemist products are formulated with care for Indian skin **Azicalm Redness & Inflammation Re** Reduce split ends * Redu..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "4. Indian Pharmacy Brands (Over-the-Counter)",
+              "text": "The Vibe: Unfussy, medical-grade, budget-friendly formulations recommended heavily by Indian dermatologists. Why it works for sensitive skin: No marketing fluff, minimal ingredients, and heavily focused on ceramides, colloidal oatmeal, and bland emollients. Top picks: Bioderma/Cipla/Venusia equivalent local pharmacy staples like Venusia Max (lotion/cream) or Excinta/AMO barrier creams. You can conveniently source or look up these therapeutic lines through digital chemist platforms like Apollo Pharmacy. Apollo Pharmacy",
+              "markdown": "- **The Vibe:** Unfussy, medical-grade, budget-friendly formulations recommended heavily by Indian dermatologists.\n- **Why it works for sensitive skin:** No marketing fluff, minimal ingredients, and heavily focused on ceramides, colloidal oatmeal, and bland emollients.\n- **Top picks:** *Bioderma/Cipla/Venusia* equivalent local pharmacy staples like **Venusia Max** (lotion/cream) or **Excinta/AMO** barrier creams. You can conveniently source or look up these therapeutic lines through digital chemist platforms like Apollo Pharmacy.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Checklist for Sensitive Skin",
+              "text": "Avoid: Essential oils (lavender, tea tree), synthetic parfum, and high-concentration denatured alcohols. Look for: Ceramides, colloidal oatmeal, panthenol (Vitamin B5), and centella asiatica (Cica). Golden Rule: Always patch-test a new product on your inner forearm or jawline for 24–48 hours before slathering it all over your face.",
+              "markdown": "- **Avoid:** Essential oils (lavender, tea tree), synthetic *parfum* , and high-concentration denatured alcohols.\n- **Look for:** Ceramides, colloidal oatmeal, panthenol (Vitamin B5), and centella asiatica (Cica).\n- **Golden Rule:** Always patch-test a new product on your inner forearm or jawline for 24–48 hours before slathering it all over your face.[[1]](https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Apollo Pharmacy",
+                  "domain": "www.apollopharmacy.in",
+                  "url": "https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india",
+                  "title": "Best Skincare Brands in India: Dermatologist's Guide",
+                  "text": "If you are looking at Indian skincare brands for sensitive skin, choose fragrance-free formulations. High-concentration denatured alcohol: Can strip the skin barri..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To help narrow this down: What is your specific skin type (e.g., dry, oily, combination) and what main issue are you trying to treat or soothe right now?",
+              "markdown": "To help narrow this down: What is your **specific skin type** (e.g., dry, oily, combination) and what **main issue** are you trying to treat or soothe right now?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Apollo Pharmacy",
+              "domain": "www.apollopharmacy.in",
+              "url": "https://www.apollopharmacy.in/blogs/article/best-skincare-brands-in-india",
+              "title": "Best Skincare Brands in India: Dermatologist's Guide",
+              "text": "If you are looking at Indian skincare brands for sensitive skin, choose fragrance-free formulations. High-concentration denatured alcohol: Can strip the skin barri..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Conscious Chemist",
+              "domain": "consciouschemist.com",
+              "url": "https://consciouschemist.com/",
+              "title": "Conscious Chemist: India’s Trusted Skincare Brand",
+              "text": "Conscious Chemist products are formulated with care for Indian skin **Azicalm Redness & Inflammation Re** Reduce split ends * Reduce wrinkles * Relieve itching"
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

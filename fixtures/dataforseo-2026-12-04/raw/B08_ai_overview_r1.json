@@ -1,0 +1,610 @@
+{
+  "id": "12041753-3391-0066-0000-f9b500f39e1b",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0476 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-f9b500f39e1b"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B08|ai_overview|1",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "whatsapp ke saath kaam karne wala crm kaunsa accha hai",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=whatsapp%20ke%20saath%20kaam%20karne%20wala%20crm%20kaunsa%20accha%20hai&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:15 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask"
+      ],
+      "se_results_count": 71,
+      "pages_count": 1,
+      "items_count": 11,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Agar aapko ek all-in-one aur user-friendly CRM chahiye jo WhatsApp ke saath smoothly kaam kare, toh main  [Highlight start] **Zoho CRM** [Highlight end] (ya chote business ke liye **Wati / Interakt** ) chununga, kyunki inka official WhatsApp Business API integration kaafi reliable hai aur India mein inki pricing aur support dono behtar hain.Sahi CRM aapke business ke size aur kaam ke tareeke par depend karta hai. Yahan kuch behtareen options aur unke trade-offs diye gaye hain:\n\n### 1. Zoho CRM (Best All-Rounder)\n\n- **Kiske liye sahi hai:** Small se mid-size businesses jo leads, sales pipeline, aur WhatsApp chats ko ek hi jagah manage karna chahte hain.\n- **Pros:** Official WhatsApp integration milta hai, automated messages aur chatbots set up karna aasaan hai, aur INR (Rupees) mein affordable plans hain.\n- **Cons:** Shuruat mein iske saare features aur settings samajhne mein thoda waqt lag sakta hai.\n\n### 2. Interakt ya Wati (WhatsApp-First Platforms)\n\n- **Kiske liye sahi hai:** D2C brands, e-commerce, aur un businesses ke liye jinka poora focus sirf WhatsApp marketing, bulk broadcasts, aur customer support par hai.\n- **Pros:** Yeh khaas WhatsApp Business API ke liye hi bane hain. Inme shared team inbox, Shopify/WooCommerce integration, aur catalog sharing jaise features milte hain.\n- **Cons:** Yeh traditional CRMs ki tarah deep sales forecasting ya complex B2B deal tracking ke liye nahi bane hain.\n\n### 3. LeadSquared (Best for High-Volume Sales Teams)\n\n- **Kiske liye sahi hai:** Education, real estate, healthcare, ya field sales teams jahan rozana hazaaron leads aati hain.\n- **Pros:** Lead capture se lekar WhatsApp follow-ups aur sales agent tracking tak sab kuch automate ho jaata hai.\n- **Cons:** Chote businesses ke liye yeh thoda mehenga pad sakta hai.\n\n### 4. HubSpot (Best Free Starting Point)\n\n- **Kiske liye sahi hai:** Startups jo bina kisi shuruati kharche ke ek modern CRM try karna chahte hain.\n- **Pros:** Iska interface bahut clean hai aur basic CRM free hai.\n- **Cons:** Official WhatsApp integration ke liye aapko iske paid plans lene padenge, jo kaafi mehenge ho sakte hain.\n\n\n\n---\n\n### Mukhya Comparison\n| CRM Naam | Sabse Behtar Kis Kaam Ke Liye | Setup Karna Kitna Aasaan Hai | Pricing Level |\n|---|---|---|---|\n| **Zoho CRM** | Complete sales aur WhatsApp management | Medium | Budget-friendly |\n| **Interakt / Wati** | WhatsApp marketing aur team inbox | Bahut Aasaan | Budget-friendly |\n| **LeadSquared** | Badi sales teams aur fast lead follow-up | Medium-Hard | Mid to High |\n| **HubSpot** | Clean interface aur global integrations | Aasaan | Free (WhatsApp ke liye mehenga) |\n\n**Meri Salah:** Agar aapko sirf WhatsApp par leads handle karni hain aur broadcast messages bhejne hain, toh **Interakt** ya **Wati** se shuru karein. Lekin agar aapko ek proper sales pipeline, invoicing, aur multi-channel CRM chahiye, toh **Zoho CRM** sabse behtar rahega.Aapke liye sabse accurate CRM suggest karne ke liye, kya aap bata sakte hain:\n\n- Aapke **business ka type** (e-commerce, service, real estate, etc.)\n- **Team size** (kitne log WhatsApp chats handle karenge)\n- Aapka mukhya goal (**marketing broadcasts** ya **sales lead tracking**)",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Agar aapko ek all-in-one aur user-friendly CRM chahiye jo WhatsApp ke saath smoothly kaam kare, toh main  [Highlight start] Zoho CRM [Highlight end]  (ya chote business ke liye Wati / Interakt ) chununga, kyunki inka official WhatsApp Business API integration kaafi reliable hai aur India mein inki pricing aur support dono behtar hain.",
+              "markdown": "Agar aapko ek all-in-one aur user-friendly CRM chahiye jo WhatsApp ke saath smoothly kaam kare, toh main  [Highlight start] **Zoho CRM** [Highlight end] (ya chote business ke liye **Wati / Interakt** ) chununga, kyunki inka official WhatsApp Business API integration kaafi reliable hai aur India mein inki pricing aur support dono behtar hain.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Sahi CRM aapke business ke size aur kaam ke tareeke par depend karta hai. Yahan kuch behtareen options aur unke trade-offs diye gaye hain:",
+              "markdown": "Sahi CRM aapke business ke size aur kaam ke tareeke par depend karta hai. Yahan kuch behtareen options aur unke trade-offs diye gaye hain:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "1. Zoho CRM (Best All-Rounder)",
+              "text": "Kiske liye sahi hai: Small se mid-size businesses jo leads, sales pipeline, aur WhatsApp chats ko ek hi jagah manage karna chahte hain. Pros: Official WhatsApp integration milta hai, automated messages aur chatbots set up karna aasaan hai, aur INR (Rupees) mein affordable plans hain. Cons: Shuruat mein iske saare features aur settings samajhne mein thoda waqt lag sakta hai.",
+              "markdown": "- **Kiske liye sahi hai:** Small se mid-size businesses jo leads, sales pipeline, aur WhatsApp chats ko ek hi jagah manage karna chahte hain.\n- **Pros:** Official WhatsApp integration milta hai, automated messages aur chatbots set up karna aasaan hai, aur INR (Rupees) mein affordable plans hain.\n- **Cons:** Shuruat mein iske saare features aur settings samajhne mein thoda waqt lag sakta hai.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "2. Interakt ya Wati (WhatsApp-First Platforms)",
+              "text": "Kiske liye sahi hai: D2C brands, e-commerce, aur un businesses ke liye jinka poora focus sirf WhatsApp marketing, bulk broadcasts, aur customer support par hai. Pros: Yeh khaas WhatsApp Business API ke liye hi bane hain. Inme shared team inbox, Shopify/WooCommerce integration, aur catalog sharing jaise features milte hain. Cons: Yeh traditional CRMs ki tarah deep sales forecasting ya complex B2B deal tracking ke liye nahi bane hain.",
+              "markdown": "- **Kiske liye sahi hai:** D2C brands, e-commerce, aur un businesses ke liye jinka poora focus sirf WhatsApp marketing, bulk broadcasts, aur customer support par hai.\n- **Pros:** Yeh khaas WhatsApp Business API ke liye hi bane hain. Inme shared team inbox, Shopify/WooCommerce integration, aur catalog sharing jaise features milte hain.\n- **Cons:** Yeh traditional CRMs ki tarah deep sales forecasting ya complex B2B deal tracking ke liye nahi bane hain.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "3. LeadSquared (Best for High-Volume Sales Teams)",
+              "text": "Kiske liye sahi hai: Education, real estate, healthcare, ya field sales teams jahan rozana hazaaron leads aati hain. Pros: Lead capture se lekar WhatsApp follow-ups aur sales agent tracking tak sab kuch automate ho jaata hai. Cons: Chote businesses ke liye yeh thoda mehenga pad sakta hai.",
+              "markdown": "- **Kiske liye sahi hai:** Education, real estate, healthcare, ya field sales teams jahan rozana hazaaron leads aati hain.\n- **Pros:** Lead capture se lekar WhatsApp follow-ups aur sales agent tracking tak sab kuch automate ho jaata hai.\n- **Cons:** Chote businesses ke liye yeh thoda mehenga pad sakta hai.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "4. HubSpot (Best Free Starting Point)",
+              "text": "Kiske liye sahi hai: Startups jo bina kisi shuruati kharche ke ek modern CRM try karna chahte hain. Pros: Iska interface bahut clean hai aur basic CRM free hai. Cons: Official WhatsApp integration ke liye aapko iske paid plans lene padenge, jo kaafi mehenge ho sakte hain.",
+              "markdown": "- **Kiske liye sahi hai:** Startups jo bina kisi shuruati kharche ke ek modern CRM try karna chahte hain.\n- **Pros:** Iska interface bahut clean hai aur basic CRM free hai.\n- **Cons:** Official WhatsApp integration ke liye aapko iske paid plans lene padenge, jo kaafi mehenge ho sakte hain.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Mukhya Comparison",
+              "text": "CRM Naam Sabse Behtar Kis Kaam Ke Liye Setup Karna Kitna Aasaan Hai Pricing Level\nZoho CRM Complete sales aur WhatsApp management Medium Budget-friendly\nInterakt / Wati WhatsApp marketing aur team inbox Bahut Aasaan Budget-friendly\nLeadSquared Badi sales teams aur fast lead follow-up Medium-Hard Mid to High\nHubSpot Clean interface aur global integrations Aasaan Free (WhatsApp ke liye mehenga)",
+              "markdown": "| CRM Naam | Sabse Behtar Kis Kaam Ke Liye | Setup Karna Kitna Aasaan Hai | Pricing Level |\n|---|---|---|---|\n| **Zoho CRM** | Complete sales aur WhatsApp management | Medium | Budget-friendly |\n| **Interakt / Wati** | WhatsApp marketing aur team inbox | Bahut Aasaan | Budget-friendly |\n| **LeadSquared** | Badi sales teams aur fast lead follow-up | Medium-Hard | Mid to High |\n| **HubSpot** | Clean interface aur global integrations | Aasaan | Free (WhatsApp ke liye mehenga) |",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Meri Salah: Agar aapko sirf WhatsApp par leads handle karni hain aur broadcast messages bhejne hain, toh Interakt ya Wati se shuru karein. Lekin agar aapko ek proper sales pipeline, invoicing, aur multi-channel CRM chahiye, toh Zoho CRM sabse behtar rahega.",
+              "markdown": "**Meri Salah:** Agar aapko sirf WhatsApp par leads handle karni hain aur broadcast messages bhejne hain, toh **Interakt** ya **Wati** se shuru karein. Lekin agar aapko ek proper sales pipeline, invoicing, aur multi-channel CRM chahiye, toh **Zoho CRM** sabse behtar rahega.",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Aapke liye sabse accurate CRM suggest karne ke liye, kya aap bata sakte hain:Aapke business ka type (e-commerce, service, real estate, etc.)\nTeam size (kitne log WhatsApp chats handle karenge)\nAapka mukhya goal ( marketing broadcasts ya sales lead tracking )",
+              "markdown": "Aapke liye sabse accurate CRM suggest karne ke liye, kya aap bata sakte hain:\n\n- Aapke **business ka type** (e-commerce, service, real estate, etc.)\n- **Team size** (kitne log WhatsApp chats handle karenge)\n- Aapka mukhya goal (**marketing broadcasts** ya **sales lead tracking**)",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "www.techimply.com",
+          "title": "7 Best WhatsApp CRM Tools for Business in 2026",
+          "url": "https://www.techimply.com/blog/whatsapp-crm-tools-for-business",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.techimply.com › blog › whatsapp-crm-tools...",
+          "website_name": "Techimply",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "22 Aug 2026 — Discover the 7 best WhatsApp CRM tools for business in 2026. Compare features for sales, customer support, automation, and customer ...",
+          "pre_snippet": "08/22/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WhatsApp CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-08-22 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "CRM कितने प्रकार की होती है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "CRM का पूरा नाम क्या है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "WhatsApp से पैसे कैसे कमाएं?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "बैंक में CRM क्या होता है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "nubiapage.com",
+          "title": "Top 10 Best Whatsapp CRM Platforms In The World 2026",
+          "url": "https://nubiapage.com/top-10-best-whatsapp-crm-platforms-in-the-world/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://nubiapage.com › Top 10",
+          "website_name": "Nubia Magazine!",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "4 Aug 2026 — The Top 10 Best Whatsapp CRM Platforms In 2026: · 1. Respond.io · 2. WATI · 3. ChatDaddy · 4. HubSpot · 5. Trengo · 6. Zoko · 7. Zoho CRM · 8. Kommo. Read more",
+          "pre_snippet": "08/04/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. Respond.io"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://nubiapage.com/top-10-best-whatsapp-crm-platforms-in-the-world/#:~:text=The%20Top%2010%20Best%20Whatsapp,CRM%20Platforms%20In%202026%3A&text=1.%20Respond.io&text=2.%20WATI&text=3.%20ChatDaddy&text=4.%20HubSpot&text=5.%20Trengo&text=6.%20Zoko&text=7.%20Zoho%20CRM&text=8.%20Kommo",
+              "domain": "nubiapage.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-08-04 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "www.softwareworld.co",
+          "title": "Top Whatsapp CRM Alternatives & Competitors 2026",
+          "url": "https://www.softwareworld.co/competitors/whatsapp-crm-alternatives/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.softwareworld.co › ... › Whatsapp CRM",
+          "website_name": "SoftwareWorld",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "What are the best alternatives to Whatsapp CRM? Some of the best alternatives to Whatsapp CRM include Dynamics 365, HubSpot CRM, Salesforce Sales Cloud, Zoho ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Dynamics 365"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.softwareworld.co/competitors/whatsapp-crm-alternatives/#:~:text=What%20are%20the%20best%20alternatives,CRM%2C%20Salesforce%20Sales%20Cloud%2C%20Zoho",
+              "domain": "www.softwareworld.co"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "www.analyticsinsight.net",
+          "title": "Best WhatsApp CRM Providers in India",
+          "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.analyticsinsight.net › Tech news",
+          "website_name": "Analytics Insight",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Wati : Built for growing teams, Wati offers seamless access to the WhatsApp Business API with automation, broadcasts, and shared inboxes - all in one place! Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Wati"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.analyticsinsight.net/ampstories/tech-news/best-whatsapp-crm-providers-in-india#:~:text=Wati%3A%20Built%20for%20growing%20teams%2C,-%20all%20in%20one%20place!",
+              "domain": "www.analyticsinsight.net"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "www.comparebiztech.com",
+          "title": "9 Best WhatsApp CRM Software for Indian Businesses in 2026",
+          "url": "https://www.comparebiztech.com/best-whatsapp-crm-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.comparebiztech.com › Blog › Tools",
+          "website_name": "comparebiztech.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "24 Sept 2026 — Compare the best WhatsApp CRM platforms for Indian businesses based on automation, sales, customer support, integrations, ...",
+          "pre_snippet": "09/24/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WhatsApp CRM"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-09-24 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "advertz.co",
+          "title": "Best WhatsApp CRM & Business API Platforms in India (2026)",
+          "url": "https://advertz.co/compare/best-whatsapp-crm-india",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://advertz.co › Comparisons",
+          "website_name": "advertz.co",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "15 Oct 2026 — The most widely used WhatsApp CRM and Business API platforms in India are Advertz, WATI, Interakt and AiSensy. Choose based on three things: ...",
+          "pre_snippet": "10/15/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Advertz, WATI, Interakt and AiSensy"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-10-15 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.salesmartly.com",
+          "title": "Top 10 Best WhatsApp CRM Integration Systems in 2025",
+          "url": "https://www.salesmartly.com/en/blog/docs/the-best-WhatsApp-CRM-system",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.salesmartly.com › blog › docs › the-best-...",
+          "website_name": "salesmartly.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "12 Oct 2025 — This article will introduce ten WhatsApp CRM systems, hoping to help companies select the WhatsApp CRM system that best suits their overseas ... Read more",
+          "pre_snippet": "10/12/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WhatsApp CRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.salesmartly.com/en/blog/docs/the-best-WhatsApp-CRM-system#:~:text=This%20article%20will%20introduce%20ten,accelerate%20the%20company's%20internationalization%20process.",
+              "domain": "www.salesmartly.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-10-12 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[18]/div[1]/div[1]/div[1]",
+          "domain": "www.youtube.com",
+          "title": "How To use CRM WhatsApp Sender",
+          "url": "https://www.youtube.com/watch?v=McA6UfO7tUI",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "170+ views  ·  2 years ago",
+          "website_name": "YouTube · Callbell",
+          "is_image": false,
+          "is_video": true,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_video"
+          ],
+          "description": "How To use CRM WhatsApp Sender. @uracademic No likes 26 views 2y ago. more. Subscribe. Comments. Comment.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "CRM WhatsApp"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-12-15 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[20]/div[1]/div[1]",
+          "domain": "www.whatzcrm.com",
+          "title": "Top 10 Best WhatsApp CRM Tools in 2026 for Businesses",
+          "url": "https://www.whatzcrm.com/blog/top-10-best-whatsapp-crm-tools/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.whatzcrm.com › blog › top-10-best-whatsa...",
+          "website_name": "WhatZCRM",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "21 Nov 2025 — WhatsApp CRM tools help businesses work faster, close more sales, and deliver better support. After reviewing all the tools, WhatZCRM stands out ... Read more",
+          "pre_snippet": "11/21/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "WhatZCRM"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.whatzcrm.com/blog/top-10-best-whatsapp-crm-tools/#:~:text=WhatsApp%20CRM%20tools%20help%20businesses,most%20powerful%20and%20balanced%20platform.",
+              "domain": "www.whatzcrm.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-11-21 00:00:00 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

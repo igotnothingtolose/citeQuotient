@@ -1,0 +1,157 @@
+{
+  "id": "12041746-3391-0626-2000-accee7011b02",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-accee7011b02"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "id": "12041746-3391-0626-2000-accee7011b02"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-01 12:17:45 +00:00",
+      "markdown": "Albert Einstein (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.\n\n![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)\n\n---\n\n## Core Scientific Contributions\n\n* **Special Relativity (1905):** Established that the speed of light in a vacuum is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**). This work yielded the mass–energy equivalence formula, $E = mc^2$.\n* **Photoelectric Effect (1905):** Demonstrated that light behaves as discrete packets of energy (**photons**) rather than purely continuous waves. This discovery anchored early quantum theory and earned him the **1921 Nobel Prize in Physics**.\n* **Brownian Motion (1905):** Provided empirical proof for the existence of atoms and molecules by mathematically explaining the erratic movement of microscopic particles suspended in fluid.\n* **General Relativity (1915):** Redefined gravity not as an invisible force pulling across space, but as the **curvature of spacetime** caused by mass and energy. This framework predicted black holes, gravitational waves, and the bending of starlight around massive objects.\n\n## Key Milestones\n\n| Year | Event |\n| :--- | :--- |\n| **1879** | Born in Ulm, Kingdom of Württemberg, German Empire. |\n| **1905** | Published four groundbreaking papers while working as a patent clerk in Bern, Switzerland—known as his *Annus Mirabilis* (\"Miracle Year\"). |\n| **1915** | Completed the field equations for general relativity. |\n| **1921** | Awarded the Nobel Prize in Physics for theoretical physics, specifically the law of the photoelectric effect. |\n| **1933** | Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey. |\n| **1939** | Co-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the early stages of the Manhattan Project (though Einstein was never cleared to work on the project itself). |\n| **1955** | Died in Princeton, New Jersey, at age 76. |\n\nExplain Special vs. General Relativity in plain terms -> Explain the difference between Albert Einstein's Special Relativity and General Relativity in simple, plain terms.\n\nExplore Einstein's 1905 Miracle Year papers -> What were Albert Einstein's four 1905 Miracle Year papers and why was each one important?\n\nExamine Einstein's later life and political activism -> Tell me about Albert Einstein's later life in Princeton, his pacifism, and his civil rights activism.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_images",
+        "gemini_table"
+      ],
+      "items_count": 9,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Albert Einstein (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "original_text": "Albert Einstein (1879–1955) was a German-born theoretical physicist who reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+          "sources": null
+        },
+        {
+          "type": "gemini_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)",
+          "items": [
+            {
+              "type": "gemini_images_element",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "alt": "Albert Einstein in 1947",
+              "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10",
+              "markdown": "![Albert Einstein in 1947](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpDPfDkzqSbRUOLO5DGx2syFtGyyAKsxcwSCBV1r4eH7GKkbRZkXBJqT8&s=10)"
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "## Core Scientific Contributions",
+          "original_text": "Core Scientific Contributions",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "* **Special Relativity (1905):** Established that the speed of light in a vacuum is constant for all observers and that space and time are interwoven into a single continuum (**spacetime**). This work yielded the mass–energy equivalence formula, $E = mc^2$.\n* **Photoelectric Effect (1905):** Demonstrated that light behaves as discrete packets of energy (**photons**) rather than purely continuous waves. This discovery anchored early quantum theory and earned him the **1921 Nobel Prize in Physics**.\n* **Brownian Motion (1905):** Provided empirical proof for the existence of atoms and molecules by mathematically explaining the erratic movement of microscopic particles suspended in fluid.\n* **General Relativity (1915):** Redefined gravity not as an invisible force pulling across space, but as the **curvature of spacetime** caused by mass and energy. This framework predicted black holes, gravitational waves, and the bending of starlight around massive objects.",
+          "original_text": "Special Relativity (1905): Established that the speed of light in a vacuum is constant for all observers and that space and time are interwoven into a single continuum (spacetime). This work yielded the mass–energy equivalence formula, E = mc^2.\nPhotoelectric Effect (1905): Demonstrated that light behaves as discrete packets of energy (photons) rather than purely continuous waves. This discovery anchored early quantum theory and earned him the 1921 Nobel Prize in Physics.\nBrownian Motion (1905): Provided empirical proof for the existence of atoms and molecules by mathematically explaining the erratic movement of microscopic particles suspended in fluid.\nGeneral Relativity (1915): Redefined gravity not as an invisible force pulling across space, but as the curvature of spacetime caused by mass and energy. This framework predicted black holes, gravitational waves, and the bending of starlight around massive objects.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "## Key Milestones",
+          "original_text": "Key Milestones",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 6,
+          "markdown": "| Year | Event |\n| :--- | :--- |\n| **1879** | Born in Ulm, Kingdom of Württemberg, German Empire. |\n| **1905** | Published four groundbreaking papers while working as a patent clerk in Bern, Switzerland—known as his *Annus Mirabilis* (\"Miracle Year\"). |\n| **1915** | Completed the field equations for general relativity. |\n| **1921** | Awarded the Nobel Prize in Physics for theoretical physics, specifically the law of the photoelectric effect. |\n| **1933** | Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey. |\n| **1939** | Co-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the early stages of the Manhattan Project (though Einstein was never cleared to work on the project itself). |\n| **1955** | Died in Princeton, New Jersey, at age 76. |",
+          "original_text": "Year\tEvent\n1879\tBorn in Ulm, Kingdom of Württemberg, German Empire.\n1905\tPublished four groundbreaking papers while working as a patent clerk in Bern, Switzerland—known as his Annus Mirabilis (\"Miracle Year\").\n1915\tCompleted the field equations for general relativity.\n1921\tAwarded the Nobel Prize in Physics for theoretical physics, specifically the law of the photoelectric effect.\n1933\tEmigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey.\n1939\tCo-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the early stages of the Manhattan Project (though Einstein was never cleared to work on the project itself).\n1955\tDied in Princeton, New Jersey, at age 76.",
+          "table": {
+            "table_header": [
+              "Year",
+              "Event"
+            ],
+            "table_content": [
+              [
+                "1879",
+                "Born in Ulm, Kingdom of Württemberg, German Empire."
+              ],
+              [
+                "1905",
+                "Published four groundbreaking papers while working as a patent clerk in Bern, Switzerland—known as his Annus Mirabilis (\"Miracle Year\")."
+              ],
+              [
+                "1915",
+                "Completed the field equations for general relativity."
+              ],
+              [
+                "1921",
+                "Awarded the Nobel Prize in Physics for theoretical physics, specifically the law of the photoelectric effect."
+              ],
+              [
+                "1933",
+                "Emigrated to the United States to escape the rise of the Nazi regime in Germany, joining the Institute for Advanced Study in Princeton, New Jersey."
+              ],
+              [
+                "1939",
+                "Co-signed a letter to President Franklin D. Roosevelt warning of German nuclear weapons research, prompting the early stages of the Manhattan Project (though Einstein was never cleared to work on the project itself)."
+              ],
+              [
+                "1955",
+                "Died in Princeton, New Jersey, at age 76."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "markdown": "Explain Special vs. General Relativity in plain terms -> Explain the difference between Albert Einstein's Special Relativity and General Relativity in simple, plain terms.",
+          "original_text": "Explain Special vs. General Relativity in plain terms -> Explain the difference between Albert Einstein's Special Relativity and General Relativity in simple, plain terms.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "markdown": "Explore Einstein's 1905 Miracle Year papers -> What were Albert Einstein's four 1905 Miracle Year papers and why was each one important?",
+          "original_text": "Explore Einstein's 1905 Miracle Year papers -> What were Albert Einstein's four 1905 Miracle Year papers and why was each one important?",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "markdown": "Examine Einstein's later life and political activism -> Tell me about Albert Einstein's later life in Princeton, his pacifism, and his civil rights activism.",
+          "original_text": "Examine Einstein's later life and political activism -> Tell me about Albert Einstein's later life in Princeton, his pacifism, and his civil rights activism.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

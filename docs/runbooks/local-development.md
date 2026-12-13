@@ -1,0 +1,70 @@
+# Local development
+
+## One-time setup
+
+1. **Node 24.** With nvm: `nvm install 24 && nvm use` (the repo's `.nvmrc` says 24).
+2. **pnpm through Corepack.** `corepack enable pnpm`. The version comes from `packageManager` in `package.json`.
+3. **gitleaks** for the pre-commit secret scan: `brew install gitleaks` on macOS, or a release from https://github.com/gitleaks/gitleaks/releases.
+4. **Supabase CLI 2.117.0**, the version CI uses (decision S01-19): `brew install supabase/tap/supabase`, then check with `supabase --version`.
+5. **Docker** for Redis and Supabase. On this Mac: `colima start`; local Supabase needs about 1 GB of its memory.
+6. **Install:** `pnpm install`. This also sets `core.hooksPath` to `.githooks/`, which turns on:
+   - `pre-commit`: gitleaks scans the staged changes and stops the commit if it finds a secret.
+   - `pre-push`: refuses any push to `main`. Changes reach `main` only through a merged pull request.
+
+## Environment
+
+Copy `.env.example` to `.env.local` at the repository root; every service reads that one file. `docs/runbooks/secrets.md` says which service needs what. Today only the worker's `REDIS_URL` is required locally, and `.env.example` already points it at the local Redis below; each later step adds the variables it starts using (the database and Supabase keys from step 03). Outside services (R2, DataForSEO, LLMs, Resend, Sentry) stay optional in development, where tests use `fixtures/`.
+
+## Local services
+
+| Command                                | What it does                                                                                                                                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm redis:start` / `pnpm redis:stop` | Redis 8 in Docker (container `cq-redis`) on `127.0.0.1:6379`, for BullMQ                                                                                                                                                        |
+| `pnpm db:start` / `pnpm db:stop`       | Local Supabase in Docker (project `citequotient`): Postgres on `127.0.0.1:54322`, API on http://127.0.0.1:54321, Studio on http://127.0.0.1:54323, test mailbox on http://127.0.0.1:54324. The first start downloads the images |
+| `pnpm db:status`                       | Local URLs and keys. The local keys are the CLI's public defaults, not secrets                                                                                                                                                  |
+| `pnpm db:reset`                        | Rebuild the local database from the migrations                                                                                                                                                                                  |
+
+Docker must be running (on this Mac: `colima start`).
+
+## Database migrations
+
+The tables, their row-level security and policies are written in Drizzle in `packages/db/src/schema.ts`; the migrations are SQL files in `packages/db/supabase/migrations`, applied by the Supabase CLI (decision S01-20).
+
+1. Change `src/schema.ts`, then run `pnpm db:generate`. Drizzle writes the SQL for the change as a new migration.
+2. For SQL that Drizzle cannot express (functions, triggers), run `pnpm db:generate --custom --name=<what_it_does>` and write the SQL into the new, empty file.
+3. Read the generated SQL, apply it locally with `pnpm db:reset`, and commit the migration together with its `meta/` files.
+
+Never edit or delete a migration once it is merged: add a new one. CI fails when the schema changed without a migration, when a migration bypassed drizzle-kit, or when any table or view in the API schemas could be read without row-level security. Staging gets the migrations through the "Database migrations" workflow, after the founders approve (`docs/runbooks/deployment.md`).
+
+## Running the apps
+
+| Command                                | What it does                                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `pnpm dev`                             | Web on http://localhost:3000, pingback on http://localhost:8080, and the worker, in watch mode |
+| `pnpm --filter @cq/web dev`            | The web app alone                                                                              |
+| `pnpm --filter @cq/worker dev`         | The worker alone; needs `pnpm redis:start`                                                     |
+| `pnpm --filter @cq/pingback dev`       | The pingback service alone                                                                     |
+| `pnpm --filter @cq/worker sentry:test` | After `pnpm build`: sends one test error to the worker's Sentry project (needs `SENTRY_DSN`)   |
+
+Each app reads the one `.env.local` at the repository root; a variable set in the shell wins over the file. The Railway images build with `docker build -f apps/worker/Dockerfile -t cq-worker .` (or `pingback`) from the repository root, and `tools/build/smoke-test-image.sh worker` checks one.
+
+## Everyday commands
+
+| Command                             | What it does                                  |
+| ----------------------------------- | --------------------------------------------- |
+| `pnpm dev`                          | Every app in watch mode                       |
+| `pnpm typecheck`                    | `tsc --noEmit` in every package               |
+| `pnpm lint`                         | ESLint over the whole repo                    |
+| `pnpm format` / `pnpm format:check` | Prettier write / check                        |
+| `pnpm test`                         | Unit tests (`*.test.ts`); needs no services   |
+| `pnpm build`                        | Build every app                               |
+| `pnpm check`                        | Type check, lint, format check and unit tests |
+
+Run one package's script with a filter, for example `pnpm --filter @cq/core test`.
+
+## Tests
+
+- Unit tests are named `*.test.ts` and run in CI on every pull request. They never call paid APIs.
+- Integration tests are named `*.int.test.ts` and run against local services (`pnpm test:integration`; start them first with `pnpm redis:start` and `pnpm db:start`).
+- DataForSEO data in tests always comes from `fixtures/`. Never call the live API from a test, and never run `tools/run_test/run_test.py` from one: its `post` command spends DataForSEO credit.
+- `fixtures/README.md` records where the data came from and its caveats. `pnpm fixtures:verify` checks every file against `fixtures/MANIFEST.sha256` (`pnpm test` includes this check). Captured files are never edited: new data goes into a new dated folder, followed by `pnpm fixtures:manifest`.

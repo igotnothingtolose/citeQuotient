@@ -1,0 +1,181 @@
+{
+  "id": "12041753-3391-0626-0000-7a7de805c758",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0529 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-7a7de805c758"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "affordable digital marketing agency in noida for startups",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A06|gemini|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable digital marketing agency in noida for startups",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:38 +00:00",
+      "markdown": "Noida has a dense hub of boutique and mid-sized digital marketing agencies—primarily clustered around **Sector 62, Sector 63, Sector 16, and Sector 18**—that offer flexible, low-retainer packages tailored for early-stage startups.\n\n### Notable Startup-Friendly Agencies in Noida\n\n| Agency | Location | Core Strengths | Best For |\n| :--- | :--- | :--- | :--- |\n| **Techmagnate** | Sector 16 | Enterprise & growth SEO, content marketing, app store optimization | Funded startups ready to scale organic traffic |\n| **DigiDir** | Sector 63 | Performance marketing (Meta/Google Ads), social media, web dev | D2C brands and B2C startups needing quick leads |\n| **ez Rankings** | Sector 63 | Affordable SEO packages, local search, reputation management | Bootstrapped startups needing predictable monthly retainers |\n| **Sterco Digitex** | Sector 63 | Web design, UI/UX, full-funnel digital campaigns | Tech and B2B startups building a digital presence from scratch |\n| **Sixpl** | Sector 62 | Content writing, social media management, B2B lead generation | SaaS and service startups focused on inbound content |\n| **New Vision Digital** | Sector 62 | PPC management, social media ads, conversion optimization | Startups testing product-market fit via paid traffic |\n\n---\n\n### Expected Startup Pricing in Noida\n\nAgencies in Noida typically cost **30–40% less** than comparable firms in Gurugram or South Delhi. For an early-stage startup, expect the following monthly retainers (excluding ad spend):\n\n* **Basic Social Media & Content:** ₹15,000 – ₹30,000/month (12–15 posts, basic graphic design, community management).\n* **Starter SEO Package:** ₹15,000 – ₹35,000/month (on-page fixes, 4–6 blogs, foundational link building).\n* **Performance Marketing (Google/Meta Ads):** ₹20,000 – ₹40,000/month management fee (or 10–15% of ad spend once budgets exceed ₹2–3 Lakhs/month).\n* **Full-Stack Growth Retainer:** ₹50,000 – ₹90,000/month (combined SEO, paid ads, content, and landing page optimization).\n\n---\n\n### How to Vet an Agency Before Signing\n\n1.  **Ask who manages the account:** Many mid-sized agencies pitch with senior strategists but hand daily execution to junior interns. Confirm your actual point of contact.\n2.  **Avoid 6-month lock-ins:** Insist on a **3-month pilot** with clear monthly deliverables (e.g., cost-per-lead targets or keyword movement), especially when testing a new product.\n3.  **Retain ownership of ad accounts:** Ensure your Google Ads, Meta Business Manager, and Google Analytics accounts are created under your company email so you keep all historical data if you switch agencies.\n4.  **Match their niche to yours:** An agency great at local real estate or education leads often struggles with B2B SaaS or D2C e-commerce—ask for 2 case studies in your specific business model.\n\nGet a checklist of questions to ask on agency discovery calls -> Give me a checklist of specific questions to ask digital marketing agencies during discovery calls to spot red flags.\n\nCompare hiring an agency vs. an in-house marketing generalist -> Compare the costs and pros/cons of hiring a digital marketing agency vs. an in-house generalist for an early-stage startup in India.\n\nDraft a 3-month starter scope of work (SOW) for a startup -> Draft a sample 3-month digital marketing Scope of Work (SOW) with realistic deliverables for an early-stage startup.",
+      "sources": null,
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 11,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "Noida has a dense hub of boutique and mid-sized digital marketing agencies—primarily clustered around **Sector 62, Sector 63, Sector 16, and Sector 18**—that offer flexible, low-retainer packages tailored for early-stage startups.",
+          "original_text": "Noida has a dense hub of boutique and mid-sized digital marketing agencies—primarily clustered around Sector 62, Sector 63, Sector 16, and Sector 18—that offer flexible, low-retainer packages tailored for early-stage startups.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Notable Startup-Friendly Agencies in Noida",
+          "original_text": "Notable Startup-Friendly Agencies in Noida",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Agency | Location | Core Strengths | Best For |\n| :--- | :--- | :--- | :--- |\n| **Techmagnate** | Sector 16 | Enterprise & growth SEO, content marketing, app store optimization | Funded startups ready to scale organic traffic |\n| **DigiDir** | Sector 63 | Performance marketing (Meta/Google Ads), social media, web dev | D2C brands and B2C startups needing quick leads |\n| **ez Rankings** | Sector 63 | Affordable SEO packages, local search, reputation management | Bootstrapped startups needing predictable monthly retainers |\n| **Sterco Digitex** | Sector 63 | Web design, UI/UX, full-funnel digital campaigns | Tech and B2B startups building a digital presence from scratch |\n| **Sixpl** | Sector 62 | Content writing, social media management, B2B lead generation | SaaS and service startups focused on inbound content |\n| **New Vision Digital** | Sector 62 | PPC management, social media ads, conversion optimization | Startups testing product-market fit via paid traffic |",
+          "original_text": "Agency\tLocation\tCore Strengths\tBest For\nTechmagnate\tSector 16\tEnterprise & growth SEO, content marketing, app store optimization\tFunded startups ready to scale organic traffic\nDigiDir\tSector 63\tPerformance marketing (Meta/Google Ads), social media, web dev\tD2C brands and B2C startups needing quick leads\nez Rankings\tSector 63\tAffordable SEO packages, local search, reputation management\tBootstrapped startups needing predictable monthly retainers\nSterco Digitex\tSector 63\tWeb design, UI/UX, full-funnel digital campaigns\tTech and B2B startups building a digital presence from scratch\nSixpl\tSector 62\tContent writing, social media management, B2B lead generation\tSaaS and service startups focused on inbound content\nNew Vision Digital\tSector 62\tPPC management, social media ads, conversion optimization\tStartups testing product-market fit via paid traffic",
+          "table": {
+            "table_header": [
+              "Agency",
+              "Location",
+              "Core Strengths",
+              "Best For"
+            ],
+            "table_content": [
+              [
+                "Techmagnate",
+                "Sector 16",
+                "Enterprise & growth SEO, content marketing, app store optimization",
+                "Funded startups ready to scale organic traffic"
+              ],
+              [
+                "DigiDir",
+                "Sector 63",
+                "Performance marketing (Meta/Google Ads), social media, web dev",
+                "D2C brands and B2C startups needing quick leads"
+              ],
+              [
+                "ez Rankings",
+                "Sector 63",
+                "Affordable SEO packages, local search, reputation management",
+                "Bootstrapped startups needing predictable monthly retainers"
+              ],
+              [
+                "Sterco Digitex",
+                "Sector 63",
+                "Web design, UI/UX, full-funnel digital campaigns",
+                "Tech and B2B startups building a digital presence from scratch"
+              ],
+              [
+                "Sixpl",
+                "Sector 62",
+                "Content writing, social media management, B2B lead generation",
+                "SaaS and service startups focused on inbound content"
+              ],
+              [
+                "New Vision Digital",
+                "Sector 62",
+                "PPC management, social media ads, conversion optimization",
+                "Startups testing product-market fit via paid traffic"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### Expected Startup Pricing in Noida",
+          "original_text": "Expected Startup Pricing in Noida",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "Agencies in Noida typically cost **30–40% less** than comparable firms in Gurugram or South Delhi. For an early-stage startup, expect the following monthly retainers (excluding ad spend):",
+          "original_text": "Agencies in Noida typically cost 30–40% less than comparable firms in Gurugram or South Delhi. For an early-stage startup, expect the following monthly retainers (excluding ad spend):",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "* **Basic Social Media & Content:** ₹15,000 – ₹30,000/month (12–15 posts, basic graphic design, community management).\n* **Starter SEO Package:** ₹15,000 – ₹35,000/month (on-page fixes, 4–6 blogs, foundational link building).\n* **Performance Marketing (Google/Meta Ads):** ₹20,000 – ₹40,000/month management fee (or 10–15% of ad spend once budgets exceed ₹2–3 Lakhs/month).\n* **Full-Stack Growth Retainer:** ₹50,000 – ₹90,000/month (combined SEO, paid ads, content, and landing page optimization).",
+          "original_text": "Basic Social Media & Content: ₹15,000 – ₹30,000/month (12–15 posts, basic graphic design, community management).\nStarter SEO Package: ₹15,000 – ₹35,000/month (on-page fixes, 4–6 blogs, foundational link building).\nPerformance Marketing (Google/Meta Ads): ₹20,000 – ₹40,000/month management fee (or 10–15% of ad spend once budgets exceed ₹2–3 Lakhs/month).\nFull-Stack Growth Retainer: ₹50,000 – ₹90,000/month (combined SEO, paid ads, content, and landing page optimization).",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "### How to Vet an Agency Before Signing",
+          "original_text": "How to Vet an Agency Before Signing",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 7,
+          "rank_absolute": 8,
+          "markdown": "1.  **Ask who manages the account:** Many mid-sized agencies pitch with senior strategists but hand daily execution to junior interns. Confirm your actual point of contact.\n2.  **Avoid 6-month lock-ins:** Insist on a **3-month pilot** with clear monthly deliverables (e.g., cost-per-lead targets or keyword movement), especially when testing a new product.\n3.  **Retain ownership of ad accounts:** Ensure your Google Ads, Meta Business Manager, and Google Analytics accounts are created under your company email so you keep all historical data if you switch agencies.\n4.  **Match their niche to yours:** An agency great at local real estate or education leads often struggles with B2B SaaS or D2C e-commerce—ask for 2 case studies in your specific business model.",
+          "original_text": "Ask who manages the account: Many mid-sized agencies pitch with senior strategists but hand daily execution to junior interns. Confirm your actual point of contact.\nAvoid 6-month lock-ins: Insist on a 3-month pilot with clear monthly deliverables (e.g., cost-per-lead targets or keyword movement), especially when testing a new product.\nRetain ownership of ad accounts: Ensure your Google Ads, Meta Business Manager, and Google Analytics accounts are created under your company email so you keep all historical data if you switch agencies.\nMatch their niche to yours: An agency great at local real estate or education leads often struggles with B2B SaaS or D2C e-commerce—ask for 2 case studies in your specific business model.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 8,
+          "rank_absolute": 9,
+          "markdown": "Get a checklist of questions to ask on agency discovery calls -> Give me a checklist of specific questions to ask digital marketing agencies during discovery calls to spot red flags.",
+          "original_text": "Get a checklist of questions to ask on agency discovery calls -> Give me a checklist of specific questions to ask digital marketing agencies during discovery calls to spot red flags.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 9,
+          "rank_absolute": 10,
+          "markdown": "Compare hiring an agency vs. an in-house marketing generalist -> Compare the costs and pros/cons of hiring a digital marketing agency vs. an in-house generalist for an early-stage startup in India.",
+          "original_text": "Compare hiring an agency vs. an in-house marketing generalist -> Compare the costs and pros/cons of hiring a digital marketing agency vs. an in-house generalist for an early-stage startup in India.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 10,
+          "rank_absolute": 11,
+          "markdown": "Draft a 3-month starter scope of work (SOW) for a startup -> Draft a sample 3-month digital marketing Scope of Work (SOW) with realistic deliverables for an early-stage startup.",
+          "original_text": "Draft a 3-month starter scope of work (SOW) for a startup -> Draft a sample 3-month digital marketing Scope of Work (SOW) with realistic deliverables for an early-stage startup.",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

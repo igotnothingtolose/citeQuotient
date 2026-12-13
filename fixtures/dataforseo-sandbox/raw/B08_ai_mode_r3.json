@@ -1,0 +1,358 @@
+{
+  "id": "12041746-3391-0066-2000-76c0764215ba",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041746-3391-0066-2000-76c0764215ba"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2840,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+      "datetime": "2026-12-03 02:59:43 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:32)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:33)\n![Albert Einstein – Biographical - NobelPrize.org](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:34)\n![Albert Einstein – Historical Society of Princeton](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:35)\n![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:36)\n![Albert Einstein - Global Governance Forum](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:37)\n![Albert Einstein | Warner Bros. Entertainment Wiki | Fandom](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:38)\n![Albert Einstein: His life, theories and impact on science | Space](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:39)\n\n**Albert Einstein** (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` who transformed modern science by developing the **theory of relativity** and advancing **quantum theory**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)\n\n### Major Scientific Contributions\n\n- **The \"Miracle Year\" (1905).** While working as a clerk at the Swiss Patent Office, he published four foundational papers covering Brownian motion, the photoelectric effect, special relativity, and mass-energy equivalence.[[1]](https://www.ias.edu/albert-einstein-brief)[[2]](https://www.rescue.org/article/7-facts-about-albert-einstein-may-surprise-you)\n- **Mass-Energy Equivalence (E = mc²).** He demonstrated that energy and mass are interchangeable, laying the theoretical groundwork for nuclear energy and modern particle physics.[[1]](https://www.youtube.com/watch?v=0Zn9M8bjB4s)[[2]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n- **General Theory of Relativity (1915).** He redefined gravity not as an invisible force, but as the warping of space and time caused by massive objects like stars and planets.[[1]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)[[2]](https://www.ias.edu/albert-einstein-brief)\n- **1921 Nobel Prize in Physics.** He received the Nobel Prize specifically for discovering the law of the photoelectric effect, which proved that light acts as both a wave and a particle (photon).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)[[3]](https://www.youtube.com/watch?v=z8KgZ29I87g&t=46)\n\n### Life & Legacy\n\n- **Early Life and Education.** Born in Ulm, Germany, he graduated from the Swiss Federal Polytechnic School in Zurich in 1900 and earned his PhD from the University of Zurich in 1905.\n- **Move to the United States.** As a German Jew, he fled Nazi Germany in 1933 and accepted a position at the [Institute for Advanced Study](https://www.ias.edu/albert-einstein-brief) in Princeton, New Jersey, becoming a U.S. citizen in 1940.\n- **Global Advocacy.** Beyond science, he was a vocal advocate for civil rights, pacifism, and nuclear disarmament.\n- **Modern Impact.** His theories remain essential to modern astrophysics—predicting black holes and gravitational waves—as well as everyday technology like GPS satellites and solar panels.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.ias.edu/albert-einstein-brief)[[3]](https://www.rescue.org/article/7-facts-about-albert-einstein-may-surprise-you)[[4]](https://www.youtube.com/watch?v=XvQrDToUPoU)[[5]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n\nIf you're looking for something specific, let me know if you'd like to explore:\n\n**How relativity works** in simple terms His **personal life** and family His **quotes and philosophy** \n\nI can break down whichever topic interests you most.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": null,
+              "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:16)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:17)\n![Albert Einstein – Biographical - NobelPrize.org](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:18)\n![Albert Einstein – Historical Society of Princeton](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:19)\n![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:20)\n![Albert Einstein - Global Governance Forum](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:21)\n![Albert Einstein | Warner Bros. Entertainment Wiki | Fandom](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:22)\n![Albert Einstein: His life, theories and impact on science | Space](https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:23)",
+              "links": null,
+              "images": [
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Wikipedia",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:24"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | Biography, Relativity, Education ...",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:25"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein – Biographical - NobelPrize.org",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:26"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein – Historical Society of Princeton",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:27"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein: Biography, Physicist, Nobel Prize Winner",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:28"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein - Global Governance Forum",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:29"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein | Warner Bros. Entertainment Wiki | Fandom",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:30"
+                },
+                {
+                  "type": "images_element",
+                  "alt": "Albert Einstein: His life, theories and impact on science | Space",
+                  "url": null,
+                  "image_url": "https://api.dataforseo.com/cdn/i/12030259-0001-0139-0000-a574435ffe7e:31"
+                }
+              ],
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Albert Einstein (March 14, 1879 – April 18, 1955) was a  [Highlight start] German-born theoretical physicist [Highlight end]  who transformed modern science by developing the theory of relativity and advancing quantum theory.",
+              "markdown": "**Albert Einstein** (March 14, 1879 – April 18, 1955) was a ` [Highlight start] German-born theoretical physicist [Highlight end] ` who transformed modern science by developing the **theory of relativity** and advancing **quantum theory**.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of re..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Major Scientific Contributions",
+              "text": "The \"Miracle Year\" (1905). While working as a clerk at the Swiss Patent Office, he published four foundational papers covering Brownian motion, the photoelectric effect, special relativity, and mass-energy equivalence. Mass-Energy Equivalence (E = mc²). He demonstrated that energy and mass are interchangeable, laying the theoretical groundwork for nuclear energy and modern particle physics. General Theory of Relativity (1915). He redefined gravity not as an invisible force, but as the warping of space and time caused by massive objects like stars and planets. 1921 Nobel Prize in Physics. He received the Nobel Prize specifically for discovering the law of the photoelectric effect, which proved that light acts as both a wave and a particle (photon).",
+              "markdown": "- **The \"Miracle Year\" (1905).** While working as a clerk at the Swiss Patent Office, he published four foundational papers covering Brownian motion, the photoelectric effect, special relativity, and mass-energy equivalence.[[1]](https://www.ias.edu/albert-einstein-brief)[[2]](https://www.rescue.org/article/7-facts-about-albert-einstein-may-surprise-you)\n- **Mass-Energy Equivalence (E = mc²).** He demonstrated that energy and mass are interchangeable, laying the theoretical groundwork for nuclear energy and modern particle physics.[[1]](https://www.youtube.com/watch?v=0Zn9M8bjB4s)[[2]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n- **General Theory of Relativity (1915).** He redefined gravity not as an invisible force, but as the warping of space and time caused by massive objects like stars and planets.[[1]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)[[2]](https://www.ias.edu/albert-einstein-brief)\n- **1921 Nobel Prize in Physics.** He received the Nobel Prize specifically for discovering the law of the photoelectric effect, which proved that light acts as both a wave and a particle (photon).[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)[[3]](https://www.youtube.com/watch?v=z8KgZ29I87g&t=46)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Institute for Advanced Study",
+                  "domain": "www.ias.edu",
+                  "url": "https://www.ias.edu/albert-einstein-brief",
+                  "title": "Albert Einstein: In Brief | Institute for Advanced Study",
+                  "text": "1905: Published four fundamental papers on light quanta, atoms, relativity, and mass-energy … 1939: Warned President Roosevelt of ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "International Rescue Committee",
+                  "domain": "www.rescue.org",
+                  "url": "https://www.rescue.org/article/7-facts-about-albert-einstein-may-surprise-you",
+                  "title": "7 facts about Albert Einstein that may surprise you | International Rescue Committee",
+                  "text": "Albert Einstein: German-born physicist; 1905 \"miracle year\" discoveries … publishing groundbreaking theories; vocal advocate again..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=0Zn9M8bjB4s",
+                  "title": "Who was Albert Einstein? | The World Famous Scientist",
+                  "text": "Einstein's most famous equation E equals MC square. this equation explains how a small amount of matter can be turned into a huge ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=_DLYu53GyAA&t=33",
+                  "title": "Albert Einstein birth anniversary: The Genius Who Changed the Universe",
+                  "text": "He introduced the formula E=MC2, demonstrating that energy and matter are interchangeable, thereby ushering in the atomic age."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 was a German-born theoretical physicist best known for developing the theory of relativity. Born | 14 March 1879 Ulm, Kingdom of Wür..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=z8KgZ29I87g&t=46",
+                  "title": "Who Was Albert Einstein? The Genius Scientist Who Changed the World",
+                  "text": "Einstein also discovered that light consists of particles called photons. He won the Nobel Prize in 1921 for his discoveries."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Life & Legacy",
+              "text": "Early Life and Education. Born in Ulm, Germany, he graduated from the Swiss Federal Polytechnic School in Zurich in 1900 and earned his PhD from the University of Zurich in 1905. Move to the United States. As a German Jew, he fled Nazi Germany in 1933 and accepted a position at the Institute for Advanced Study in Princeton, New Jersey, becoming a U.S. citizen in 1940. Global Advocacy. Beyond science, he was a vocal advocate for civil rights, pacifism, and nuclear disarmament. Modern Impact. His theories remain essential to modern astrophysics—predicting black holes and gravitational waves—as well as everyday technology like GPS satellites and solar panels.",
+              "markdown": "- **Early Life and Education.** Born in Ulm, Germany, he graduated from the Swiss Federal Polytechnic School in Zurich in 1900 and earned his PhD from the University of Zurich in 1905.\n- **Move to the United States.** As a German Jew, he fled Nazi Germany in 1933 and accepted a position at the [Institute for Advanced Study](https://www.ias.edu/albert-einstein-brief) in Princeton, New Jersey, becoming a U.S. citizen in 1940.\n- **Global Advocacy.** Beyond science, he was a vocal advocate for civil rights, pacifism, and nuclear disarmament.\n- **Modern Impact.** His theories remain essential to modern astrophysics—predicting black holes and gravitational waves—as well as everyday technology like GPS satellites and solar panels.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.ias.edu/albert-einstein-brief)[[3]](https://www.rescue.org/article/7-facts-about-albert-einstein-may-surprise-you)[[4]](https://www.youtube.com/watch?v=XvQrDToUPoU)[[5]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Institute for Advanced Study",
+                  "description": null,
+                  "url": "https://www.ias.edu/albert-einstein-brief",
+                  "domain": "www.ias.edu"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Wikipedia",
+                  "domain": "en.wikipedia.org",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+                  "title": "Albert Einstein - Wikipedia",
+                  "text": "Albert Einstein (14 March 1879 was a German-born theoretical physicist best known for developing the theory of relativity. Born | 14 March 1879 Ulm, Kingdom of Wür..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Institute for Advanced Study",
+                  "domain": "www.ias.edu",
+                  "url": "https://www.ias.edu/albert-einstein-brief",
+                  "title": "Albert Einstein: In Brief | Institute for Advanced Study",
+                  "text": "1933: Moved to Institute for Advanced Study in Princeton, New Jersey, fleeing Nazi Germany. 1939: Warned President Roosevelt of nuclear bombs; became U.S. citizen..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "International Rescue Committee",
+                  "domain": "www.rescue.org",
+                  "url": "https://www.rescue.org/article/7-facts-about-albert-einstein-may-surprise-you",
+                  "title": "7 facts about Albert Einstein that may surprise you | International Rescue Committee",
+                  "text": "Albert Einstein: German-born physicist; vocal advocate against racism (\"worst disease\"); fled 1933 Nazi persecution, IRC aids crisis-affected people in 40+ countri..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=XvQrDToUPoU",
+                  "title": "Who is Albert Einstein?",
+                  "text": "Einstein was also an advocate for peace, nuclear disarmament, and human rights, and he declined the offer of the presidency of Isr..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=_DLYu53GyAA&t=33",
+                  "title": "Albert Einstein birth anniversary: The Genius Who Changed the Universe",
+                  "text": "He introduced the formula E=MC2, demonstrating that energy and matter are interchangeable, thereby ushering in the atomic age."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "If you're looking for something specific, let me know if you'd like to explore:",
+              "markdown": "If you're looking for something specific, let me know if you'd like to explore:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "How relativity works in simple terms His personal life and family His quotes and philosophy",
+              "markdown": "**How relativity works** in simple terms His **personal life** and family His **quotes and philosophy**",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "I can break down whichever topic interests you most.",
+              "markdown": "I can break down whichever topic interests you most.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Wikipedia",
+              "domain": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "title": "Albert Einstein - Wikipedia",
+              "text": "Albert Einstein (14 March 1879 was a German-born theoretical physicist best known for developing the theory of relativity. Born | 14 March 1879 Ulm, Kingdom of Wür..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Institute for Advanced Study",
+              "domain": "www.ias.edu",
+              "url": "https://www.ias.edu/albert-einstein-brief",
+              "title": "Albert Einstein: In Brief | Institute for Advanced Study",
+              "text": "1933: Moved to Institute for Advanced Study in Princeton, New Jersey, fleeing Nazi Germany. 1939: Warned President Roosevelt of nuclear bombs; became U.S. citizen..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "International Rescue Committee",
+              "domain": "www.rescue.org",
+              "url": "https://www.rescue.org/article/7-facts-about-albert-einstein-may-surprise-you",
+              "title": "7 facts about Albert Einstein that may surprise you | International Rescue Committee",
+              "text": "Albert Einstein: German-born physicist; vocal advocate against racism (\"worst disease\"); fled 1933 Nazi persecution, IRC aids crisis-affected people in 40+ countri..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=0Zn9M8bjB4s",
+              "title": "Who was Albert Einstein? | The World Famous Scientist",
+              "text": "Einstein's most famous equation E equals MC square. this equation explains how a small amount of matter can be turned into a huge ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=_DLYu53GyAA&t=33",
+              "title": "Albert Einstein birth anniversary: The Genius Who Changed the Universe",
+              "text": "He introduced the formula E=MC2, demonstrating that energy and matter are interchangeable, thereby ushering in the atomic age."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=z8KgZ29I87g&t=46",
+              "title": "Who Was Albert Einstein? The Genius Scientist Who Changed the World",
+              "text": "Einstein also discovered that light consists of particles called photons. He won the Nobel Prize in 1921 for his discoveries."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=XvQrDToUPoU",
+              "title": "Who is Albert Einstein?",
+              "text": "Einstein was also an advocate for peace, nuclear disarmament, and human rights, and he declined the offer of the presidency of Isr..."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

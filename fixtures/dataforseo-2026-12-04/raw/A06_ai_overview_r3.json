@@ -1,0 +1,765 @@
+{
+  "id": "12041753-3391-0066-0000-a2d55e2bfb00",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0249 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-a2d55e2bfb00"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "affordable digital marketing agency in noida for startups",
+    "location_code": 1007826,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A06|ai_overview|3",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "affordable digital marketing agency in noida for startups",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 1007826,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=affordable%20digital%20marketing%20agency%20in%20noida%20for%20startups&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQIFISCXs1czGk5Qw5ET_AfMgwzv83",
+      "datetime": "2026-12-04 17:56:08 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Online appointments",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDixKH-daB9gZkrgUVqevleMk8gv1g:1796406872579&q=online+appointments+affordable+digital+marketing+agency+in+noida+for+startups&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXIOi2XC5ldgvtEEZ89RZSUEiRGREtk60vxEKF3Qd42-OeCmv7z2a9_IX7PZ-l8jpw2oWx2IxS59ObCh7S5S9anKdys2P3qFee159QzfBQD8iOO_7joOSEXOxN_bbPQ2SVj1xw-dcU9OKiYzvIQ1IBafBZODEuQyyLXJFDteDp6crjs1CFfWUAs8deNFlhfVKG2Db4_q86kD8zgEiRz1SejykQXzjNf0ECv1KMLNYCkBZUvQskM4t8gjWm9bQrllgmrtmz15xV_squlPy_BhyNP4lG-yzDy2-SMZLG8Ym-nY4TCLWC&sa=X&ved=2ahUKEwiciYyMqbqYAxUkS2cHHf8kOgsQxKsJKAB6BAgbEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Open now",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDixKH-daB9gZkrgUVqevleMk8gv1g:1796406872579&q=affordable+digital+marketing+agency+in+noida+for+startups+open+now&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXgjAKFvh2SFWlttDIL_yjNsuHvtLrvlj28b2oRRAJRtt0I8SK1iPxrclV7JHLQgkWhcM6zO8s6prSIkU4Ltx9C3KOMbLKi0AOCBlS2E_lLcJ9_uXcKf3Yf1CRSbaWDLbvRNzo__YDuU7MKynTPN_FxjnhT98hdavBT2sdnh9iJzuYZq4kENqmdf1md7JFL1xnoufq_4b6gz8O6aibFy6s0adSvbGbhb61eDDxPX6UgVmgEfAY&sa=X&ved=2ahUKEwiciYyMqbqYAxUkS2cHHf8kOgsQxKsJKAF6BAggEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Top rated",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDixKH-daB9gZkrgUVqevleMk8gv1g:1796406872579&q=top+rated+affordable+digital+marketing+agency+in+noida+for+startups&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflX8XiIcnPO5eP4fkYL0hZZRcug8dKRxujHUiZebtX6S7MsSFXtv49iEYl_gMtmP3TrNI6doIsvcdCzUUdtqq-Pr9NaSmzqxSn6SSZz7nx-UnZQbslAZ9aLmsNUq-pwLZhxBjhUddJd6TIfGzrYV8NeyVBVeoYrcO-uYYOcQOcj6lHcFLuUHxMKhgwBHU3WiW5G4vs5hOcuh2frgzpK5hcE_iM6-RHW_cMnZbLc5YrtBoMMHVK0&sa=X&ved=2ahUKEwiciYyMqbqYAxUkS2cHHf8kOgsQxKsJKAJ6BAgeEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "local_pack"
+      ],
+      "se_results_count": 92,
+      "pages_count": 1,
+      "items_count": 13,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Several well-rated digital marketing agencies in Noida cater to startups with budget-friendly packages covering SEO, social media, and web design . In India, typical agency retainers for startups and small businesses often ` [Highlight start] start around ₹10,000–₹20,000+ per month depending on scope, with ad spend billed separately [Highlight end] `.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)[[2]](https://siteadda.com/blog-post.php?slug=digital-marketing-agencies-bengaluru-costs-2026)[[3]](https://entri.app/blog/how-to-earn-1-lakh-per-month-in-digital-marketing/)\n\n### Startup-Friendly & Budget-Focused Picks\n\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:12)\nDigital Asia : Digital Marketing Company in Noida 4.9 (110)  \nMarketing agency  \nOpen B-55  \nCall[Directions](https://www.google.com/maps/dir//B-55,+B+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce38cb1994517:0xe5ccbb980dd7da65?entry=s&ved=1t:269504&ictx=111) [Website](https://digitalasiaa.com/) Located in Sector 2, Noida; rated 4.9/5 (110 reviews).\n\n- **Startup & Budget Fit:** Reviewers highlight budget-friendly services, social media marketing, and quick website delivery for startups.\n- **Services & Details:** SEO, social media/Meta ads, and custom website design; appointment required, with online and onsite options.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:13)\nPraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)4.9 (353)  \nMarketing agency  \nOpen S-01, VDS Business Building  \nCall[Directions](https://www.google.com/maps/dir//S-01,+VDS+Business+Building,+A+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce588248f5475:0xf0fc2a5b322dd3bd?entry=s&ved=1t:269504&ictx=111) [Website](https://praharx.com/) Located in Sector 2, Noida; rated 4.9/5 (353 reviews).\n\n- **Startup & Budget Fit:** Frequently praised by clients for cost-effective solutions and practical guidance on lead generation and budget use.\n- **Services & Details:** Digital marketing, social media strategies, and custom website and mobile app development.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)\n\n\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:14)\nOrbit Craft Digital Agency 5.0 (114)  \nMarketing agency  \nOpen 3rd Floor, LOGIX TECHNOVA, 338, -A  \nCall[Directions](https://www.google.com/maps/dir//3rd+Floor,+LOGIX+TECHNOVA,+338,+-A,+Block+B,+Sector+132,+Noida,+Uttar+Pradesh+201304/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce9ce2a4cb437:0x70b6db8bca4bda30?entry=s&ved=1t:269504&ictx=111) [Website](https://orbitcraftdigital.com/) Located in Sector 132, Noida; rated 5/5 (114 reviews).\n\n- **Startup & Budget Fit:** Cited for value-for-money packages, clear communication, and support with startup needs like investor pitch decks alongside growth marketing.\n- **Services & Details:** SEO, local SEO, keyword research, and web design/development; women-owned agency offering online appointments.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW02Ml8wczZmGAo)\n\n### More Local Options & Quote Comparison\n\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:15)\nMonthly Branding - Digital Marketing Agency In Noida 5.0 (105)  \nInternet marketing service  \nClosed First Floor, H-169/10  \nCall[Directions](https://www.google.com/maps/dir//First+Floor,+H-169%2F10,+Block+H,+Sector+12,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce5376a0587e5:0x45ec99f18c15c60f?entry=s&ved=1t:269504&ictx=111) [Website](https://monthlybranding.com/) Known for cost-effective Google SEO services, with client reviews specifically noting support from Karan Mishra.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:16)\nSkyApex Digital Agency LLP - Digital Marketing Company in Noida 4.5 (159)  \nInternet marketing service  \nOpen 7th Floor, Tower-C, ITHUM TOWER, 720  \nCall[Directions](https://www.google.com/maps/dir//7th+Floor,+Tower-C,+ITHUM+TOWER,+720,+Sector+62,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390cefe86adb2261:0xd6d76b665e77cc47?entry=s&ved=1t:269504&ictx=111) [Website](https://skyapex.in/) Mentioned in reviews for guiding startups on SEO strategies and organic traffic growth.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:17)\nAdsdad Digital 4.9 (136)  \nMarketing agency  \nOpen C, 119  \nCall[Directions](https://www.google.com/maps/dir//C,+119,+C+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390d0512c53a4319:0x6204272591926422?entry=s&ved=1t:269504&ictx=111) [Website](https://adsdad.com/) Highlighted by reviewers as a fit for startups and small businesses looking for local market understanding.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n---\n\nYou can also compare quotes from local digital marketers using [Leadzo](https://leadzo.co.in/services/digital-marketing-services/noida) or browse small-business directories via [Semrush Agencies](https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/).[[1]](https://leadzo.co.in/services/digital-marketing-services/noida)[[2]](https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/)\n\n### Quick Comparison\n| Agency | Sector | Rating (Reviews) | Core Strengths Mentioned |\n|---|---|---|---|\n| **Digital Asia : Digital Marketing Company in Noida** | Sector 2 | 4.9/5 (110) | Budget-friendly social media, Meta ads, fast web design |\n| **PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)** | Sector 2 | 4.9/5 (353) | Cost-effective marketing, lead gen, web & app dev |\n| **Orbit Craft Digital Agency** | Sector 132 | 5.0/5 (114) | Value-for-money SEO, web dev, pitch deck support |\n\nShare your **monthly budget** (including whether ad spend is separate), **main goal** (leads, app installs, or brand awareness), and **industry** so I can help narrow down which setup fits best.",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Several well-rated digital marketing agencies in Noida cater to startups with budget-friendly packages covering SEO, social media, and web design. In India, typical agency retainers for startups and small businesses often  [Highlight start] start around ₹10,000–₹20,000+ per month depending on scope, with ad spend billed separately [Highlight end] .",
+              "markdown": "Several well-rated digital marketing agencies in Noida cater to startups with budget-friendly packages covering SEO, social media, and web design . In India, typical agency retainers for startups and small businesses often ` [Highlight start] start around ₹10,000–₹20,000+ per month depending on scope, with ad spend billed separately [Highlight end] `.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)[[2]](https://siteadda.com/blog-post.php?slug=digital-marketing-agencies-bengaluru-costs-2026)[[3]](https://entri.app/blog/how-to-earn-1-lakh-per-month-in-digital-marketing/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo",
+                  "title": "Digital Asia : Digital Marketing Company in Noida",
+                  "text": "Professional digital marketing agency offering result-oriented SEO and custom website design."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "SiteAdda Labs",
+                  "domain": "siteadda.com",
+                  "url": "https://siteadda.com/blog-post.php?slug=digital-marketing-agencies-bengaluru-costs-2026",
+                  "title": "Digital Marketing Agencies Bengaluru: Costs & Selection",
+                  "text": "Cost: your ad budget (₹50,000–₹5,00,000/month) plus agency fee (₹15,000–₹100,000/month). Faster results than SEO (days to weeks), ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Entri.app",
+                  "domain": "entri.app",
+                  "url": "https://entri.app/blog/how-to-earn-1-lakh-per-month-in-digital-marketing/",
+                  "title": "How to Earn ₹1 Lakh Per Month in Digital Marketing - Entri",
+                  "text": "One thing to really keep in mind is you can easily rake in ₹1 lakh per month in digital marketing by getting a handle on in-demand..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Startup-Friendly & Budget-Focused Picks",
+              "text": "Digital Asia : Digital Marketing Company in Noida 4.9 (110) Marketing agency Open B-55 Call Directions Website Located in Sector 2, Noida; rated 4.9/5 (110 reviews).Startup & Budget Fit: Reviewers highlight budget-friendly services, social media marketing, and quick website delivery for startups.\nServices & Details: SEO, social media/Meta ads, and custom website design; appointment required, with online and onsite options.\nPraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR) 4.9 (353) Marketing agency Open S-01, VDS Business Building Call Directions Website Located in Sector 2, Noida; rated 4.9/5 (353 reviews).Startup & Budget Fit: Frequently praised by clients for cost-effective solutions and practical guidance on lead generation and budget use.\nServices & Details: Digital marketing, social media strategies, and custom website and mobile app development.\nOrbit Craft Digital Agency 5.0 (114) Marketing agency Open 3rd Floor, LOGIX TECHNOVA, 338, -A Call Directions Website Located in Sector 132, Noida; rated 5/5 (114 reviews).Startup & Budget Fit: Cited for value-for-money packages, clear communication, and support with startup needs like investor pitch decks alongside growth marketing.\nServices & Details: SEO, local SEO, keyword research, and web design/development; women-owned agency offering online appointments.",
+              "markdown": "---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:6)\nDigital Asia : Digital Marketing Company in Noida 4.9 (110)  \nMarketing agency  \nOpen B-55  \nCall[Directions](https://www.google.com/maps/dir//B-55,+B+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce38cb1994517:0xe5ccbb980dd7da65?entry=s&ved=1t:269504&ictx=111) [Website](https://digitalasiaa.com/) Located in Sector 2, Noida; rated 4.9/5 (110 reviews).\n\n- **Startup & Budget Fit:** Reviewers highlight budget-friendly services, social media marketing, and quick website delivery for startups.\n- **Services & Details:** SEO, social media/Meta ads, and custom website design; appointment required, with online and onsite options.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:7)\nPraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)4.9 (353)  \nMarketing agency  \nOpen S-01, VDS Business Building  \nCall[Directions](https://www.google.com/maps/dir//S-01,+VDS+Business+Building,+A+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce588248f5475:0xf0fc2a5b322dd3bd?entry=s&ved=1t:269504&ictx=111) [Website](https://praharx.com/) Located in Sector 2, Noida; rated 4.9/5 (353 reviews).\n\n- **Startup & Budget Fit:** Frequently praised by clients for cost-effective solutions and practical guidance on lead generation and budget use.\n- **Services & Details:** Digital marketing, social media strategies, and custom website and mobile app development.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo)\n\n\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:8)\nOrbit Craft Digital Agency 5.0 (114)  \nMarketing agency  \nOpen 3rd Floor, LOGIX TECHNOVA, 338, -A  \nCall[Directions](https://www.google.com/maps/dir//3rd+Floor,+LOGIX+TECHNOVA,+338,+-A,+Block+B,+Sector+132,+Noida,+Uttar+Pradesh+201304/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce9ce2a4cb437:0x70b6db8bca4bda30?entry=s&ved=1t:269504&ictx=111) [Website](https://orbitcraftdigital.com/) Located in Sector 132, Noida; rated 5/5 (114 reviews).\n\n- **Startup & Budget Fit:** Cited for value-for-money packages, clear communication, and support with startup needs like investor pitch decks alongside growth marketing.\n- **Services & Details:** SEO, local SEO, keyword research, and web design/development; women-owned agency offering online appointments.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW02Ml8wczZmGAo)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo",
+                  "title": "Digital Asia : Digital Marketing Company in Noida",
+                  "text": "B-55, B Block, Sector 2, Noida, Uttar Pradesh 201301 · Professional digital marketing agency offering result-oriented SEO and cust..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo",
+                  "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+                  "text": "S-01, VDS Business Building, A Block, Sector 2, Noida, Uttar Pradesh 201301 · Professional digital marketing agency offering custo..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW02Ml8wczZmGAo",
+                  "title": "Orbit Craft Digital Agency",
+                  "text": "3rd Floor, LOGIX TECHNOVA, 338, -A, Block B, Sector 132, Noida, Uttar Pradesh 201304 · Digital marketing agency offering professio..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "More Local Options & Quote Comparison",
+              "text": "Monthly Branding - Digital Marketing Agency In Noida 5.0 (105) Internet marketing service Closed First Floor, H-169/10 Call Directions Website Known for cost-effective Google SEO services, with client reviews specifically noting support from Karan Mishra. SkyApex Digital Agency LLP - Digital Marketing Company in Noida 4.5 (159) Internet marketing service Open 7th Floor, Tower-C, ITHUM TOWER, 720 Call Directions Website Mentioned in reviews for guiding startups on SEO strategies and organic traffic growth. Adsdad Digital 4.9 (136) Marketing agency Open C, 119 Call Directions Website Highlighted by reviewers as a fit for startups and small businesses looking for local market understanding. You can also compare quotes from local digital marketers using Leadzo or browse small-business directories via Semrush Agencies.",
+              "markdown": "---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:9)\nMonthly Branding - Digital Marketing Agency In Noida 5.0 (105)  \nInternet marketing service  \nClosed First Floor, H-169/10  \nCall[Directions](https://www.google.com/maps/dir//First+Floor,+H-169%2F10,+Block+H,+Sector+12,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390ce5376a0587e5:0x45ec99f18c15c60f?entry=s&ved=1t:269504&ictx=111) [Website](https://monthlybranding.com/) Known for cost-effective Google SEO services, with client reviews specifically noting support from Karan Mishra.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:10)\nSkyApex Digital Agency LLP - Digital Marketing Company in Noida 4.5 (159)  \nInternet marketing service  \nOpen 7th Floor, Tower-C, ITHUM TOWER, 720  \nCall[Directions](https://www.google.com/maps/dir//7th+Floor,+Tower-C,+ITHUM+TOWER,+720,+Sector+62,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390cefe86adb2261:0xd6d76b665e77cc47?entry=s&ved=1t:269504&ictx=111) [Website](https://skyapex.in/) Mentioned in reviews for guiding startups on SEO strategies and organic traffic growth.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n---\n\n![](https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-a2d55e2bfb00:11)\nAdsdad Digital 4.9 (136)  \nMarketing agency  \nOpen C, 119  \nCall[Directions](https://www.google.com/maps/dir//C,+119,+C+Block,+Sector+2,+Noida,+Uttar+Pradesh+201301/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390d0512c53a4319:0x6204272591926422?entry=s&ved=1t:269504&ictx=111) [Website](https://adsdad.com/) Highlighted by reviewers as a fit for startups and small businesses looking for local market understanding.[[1]](https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo)\n\n---\n\nYou can also compare quotes from local digital marketers using [Leadzo](https://leadzo.co.in/services/digital-marketing-services/noida) or browse small-business directories via [Semrush Agencies](https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/).[[1]](https://leadzo.co.in/services/digital-marketing-services/noida)[[2]](https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Leadzo",
+                  "description": null,
+                  "url": "https://leadzo.co.in/services/digital-marketing-services/noida",
+                  "domain": "leadzo.co.in"
+                },
+                {
+                  "type": "link_element",
+                  "title": "Semrush Agencies",
+                  "description": null,
+                  "url": "https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/",
+                  "domain": "agencies.semrush.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Google",
+                  "domain": "www.google.com",
+                  "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo",
+                  "title": "Digital Asia : Digital Marketing Company in Noida",
+                  "text": "Professional digital marketing agency offering result-oriented SEO and custom website design."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Leadzo",
+                  "domain": "leadzo.co.in",
+                  "url": "https://leadzo.co.in/services/digital-marketing-services/noida",
+                  "title": "Best Digital Marketing Services in Noida (2026) | Leadzo",
+                  "text": "# Digital Marketing Services for businesses in Noida Noida's IT firms, media companies, electronics manufacturers and real estate ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Semrush Agency Partners",
+                  "domain": "agencies.semrush.com",
+                  "url": "https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/",
+                  "title": "Branding B2B Services Agencies In Noida",
+                  "text": "46 reviews. 4.8. eSearch Logix, a leading digital marketing agency specializing in comprehensive SEO and GEO services, Online Repu..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Comparison",
+              "text": "Agency Sector Rating (Reviews) Core Strengths Mentioned\nDigital Asia : Digital Marketing Company in Noida Sector 2 4.9/5 (110) Budget-friendly social media, Meta ads, fast web design\nPraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR) Sector 2 4.9/5 (353) Cost-effective marketing, lead gen, web & app dev\nOrbit Craft Digital Agency Sector 132 5.0/5 (114) Value-for-money SEO, web dev, pitch deck support",
+              "markdown": "| Agency | Sector | Rating (Reviews) | Core Strengths Mentioned |\n|---|---|---|---|\n| **Digital Asia : Digital Marketing Company in Noida** | Sector 2 | 4.9/5 (110) | Budget-friendly social media, Meta ads, fast web design |\n| **PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)** | Sector 2 | 4.9/5 (353) | Cost-effective marketing, lead gen, web & app dev |\n| **Orbit Craft Digital Agency** | Sector 132 | 5.0/5 (114) | Value-for-money SEO, web dev, pitch deck support |",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Share your monthly budget (including whether ad spend is separate), main goal (leads, app installs, or brand awareness), and industry so I can help narrow down which setup fits best.",
+              "markdown": "Share your **monthly budget** (including whether ad spend is separate), **main goal** (leads, app installs, or brand awareness), and **industry** so I can help narrow down which setup fits best.",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Semrush Agency Partners",
+              "domain": "agencies.semrush.com",
+              "url": "https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/",
+              "title": "Branding B2B Services Agencies In Noida",
+              "text": "46 reviews. 4.8. eSearch Logix, a leading digital marketing agency specializing in comprehensive SEO and GEO services, Online Reputation Management, Link Building"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Leadzo",
+              "domain": "leadzo.co.in",
+              "url": "https://leadzo.co.in/services/digital-marketing-services/noida",
+              "title": "Best Digital Marketing Services in Noida (2026) | Leadzo",
+              "text": "# Digital Marketing Services for businesses in Noida Noida's IT firms, media companies, electronics manufacturers and real estate developers need B2B lead generati..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "SiteAdda Labs",
+              "domain": "siteadda.com",
+              "url": "https://siteadda.com/blog-post.php?slug=digital-marketing-agencies-bengaluru-costs-2026",
+              "title": "Digital Marketing Agencies Bengaluru: Costs & Selection",
+              "text": "Cost: your ad budget (₹50,000–₹5,00,000/month) plus agency fee (₹15,000–₹100,000/month). Faster results than SEO (days to weeks), but you pay as long as ads run. A..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXJ4MWg1N3liGAo",
+              "title": "Digital Asia : Digital Marketing Company in Noida",
+              "text": "Professional digital marketing agency offering result-oriented SEO and custom website design."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Entri.app",
+              "domain": "entri.app",
+              "url": "https://entri.app/blog/how-to-earn-1-lakh-per-month-in-digital-marketing/",
+              "title": "How to Earn ₹1 Lakh Per Month in Digital Marketing - Entri",
+              "text": "One thing to really keep in mind is you can easily rake in ₹1 lakh per month in digital marketing by getting a handle on in-demand..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZwbXdoZmhzGAo",
+              "title": "PraharX Technologies: Digital Marketing & Website Designing Company in Noida (Delhi NCR)",
+              "text": "S-01, VDS Business Building, A Block, Sector 2, Noida, Uttar Pradesh 201301 · Professional digital marketing agency offering custo..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Google",
+              "domain": "www.google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW02Ml8wczZmGAo",
+              "title": "Orbit Craft Digital Agency",
+              "text": "3rd Floor, LOGIX TECHNOVA, 338, -A, Block B, Sector 132, Noida, Uttar Pradesh 201304 · Digital marketing agency offering professio..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "newtraffictail.com",
+          "title": "12+ Best Digital Marketing Companies in Noida",
+          "url": "https://newtraffictail.com/digital-marketing-companies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://newtraffictail.com › digital-marketing-companies...",
+          "website_name": "New Traffic Tail",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "16 Sept 2024 — Know about the 12+ top-notch digital marketing companies in Noida for your digital growth..1. New Traffic Tail 2. Glomm Digital 3. RDM 4.",
+          "pre_snippet": "09/16/2024 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "12+ top-notch digital marketing companies in Noida"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2024-09-16 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "Growstrom | Digital Marketing Agency In Noida",
+          "description": "Block - A, 03 \nOpen 24 hours \nProvides: Google Business Profile Optimization \n",
+          "domain": "growstrom.com",
+          "phone": "095403 97118",
+          "booking_url": null,
+          "url": "https://growstrom.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 9,
+            "rating_max": 5
+          },
+          "cid": "17287509297138142849",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "BM Digital Utilization",
+          "description": "7+ years in business · B41 B Block \nOpen · Closes 12 AM Sun \nProvides: Corporate Film Production Companies \n",
+          "domain": "digitalutilization.com",
+          "phone": "075994 90885",
+          "booking_url": null,
+          "url": "https://digitalutilization.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.5,
+            "votes_count": 327,
+            "rating_max": 5
+          },
+          "cid": "1934166975620968436",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Digital Asia : Digital Marketing Company in Noida",
+          "description": "10+ years in business · B-55 \nOpen 24 hours \n\" Affordable prices for getting website work done and friendly staff\" \n",
+          "domain": "digitalasiaa.com",
+          "phone": "099115 67766",
+          "booking_url": null,
+          "url": "https://digitalasiaa.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.9,
+            "votes_count": 110,
+            "rating_max": 5
+          },
+          "cid": "16558816191676144229",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "www.yellowpages.net",
+          "title": "digital marketing company in Noida, Sector 63",
+          "url": "https://www.yellowpages.net/places/IN-Noida,-Sector-63/digital-marketing-company/2.html",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.yellowpages.net › places › digital-marketing...",
+          "website_name": "Yellow Pages Network",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Mesha Media is fastest growing digital marketing company provides Mobile Applications, Web chat, WAP, SMS, IVR, CRM, Event Management, BTL Activation.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Mesha Media"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "agencies.semrush.com",
+          "title": "Branding B2B Services Agencies In Noida",
+          "url": "https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://agencies.semrush.com › noida › small-business",
+          "website_name": "Semrush Agency Partners",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Z Rankings is an AI-powered digital marketing agency with 16+ years of experience, serving 16,000+ clients across 28+ countries. We provide SEO, branding, web ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Z Rankings is an AI-powered digital marketing agency"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://agencies.semrush.com/list/branding-reputation-management/business-professional-services/noida/small-business/#:~:text=Z%20Rankings%20is%20an%20AI-powered,to%20help%20businesses%20grow%20online.",
+              "domain": "agencies.semrush.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "www.techgropse.com",
+          "title": "Top 10 Digital Marketing Agency in Noida, Delhi",
+          "url": "https://www.techgropse.com/blog/best-digital-marketing-agency-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.techgropse.com › blog › best-digital-marketi...",
+          "website_name": "TechGropse",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "8 Jan 2019 — Best Digital Marketing Agencies in Noida. 1. Rise Interactive; 2. TechGropse; 3. Santhya Infotech; 4. Lever Interactive; 5. Promodo; 6. PBJ ... Read more",
+          "pre_snippet": "01/08/2019 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "1. Rise Interactive"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.techgropse.com/blog/best-digital-marketing-agency-noida/#:~:text=Best%20Digital%20Marketing%20Agencies%20in,6.%20PBJ%20Marketing",
+              "domain": "www.techgropse.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2019-01-08 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "temp.growthx247.com",
+          "title": "Top 10 Digital Marketing Agencies In Noida",
+          "url": "https://temp.growthx247.com/digital-marketing-agencies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://temp.growthx247.com › Digital Marketing",
+          "website_name": "GrowthX247",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "14 Dec 2023 — Top 10 Digital Marketing Agencies In Noida · Growthx247 · EchoVME Digital · Technians · Ranks Digital · New Vision Digital · Vibes Communications ... Read more",
+          "pre_snippet": "12/14/2023 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Growthx247"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://temp.growthx247.com/digital-marketing-agencies-in-noida/#:~:text=Top%2010%20Digital%20Marketing%20Agencies,In%20Noida&text=Growthx247&text=EchoVME%20Digital&text=Technians&text=Ranks%20Digital&text=New%20Vision%20Digital&text=Vibes%20Communications",
+              "domain": "temp.growthx247.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-12-14 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "leadzo.co.in",
+          "title": "Best Digital Marketing Services in Noida (2026)",
+          "url": "https://leadzo.co.in/services/digital-marketing-services/noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://leadzo.co.in › ... › Digital Marketing Services",
+          "website_name": "Leadzo",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Leadzo connects businesses in Noida with verified digital marketing professionals who cover SEO, Google Ads, social media, email and content. You post your goal ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Leadzo connects businesses in Noida with verified digital marketing professionals"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://leadzo.co.in/services/digital-marketing-services/noida#:~:text=Leadzo%20connects%20businesses%20in%20Noida,OTP-verified%20professionals%20respond%20with%20proposals.",
+              "domain": "leadzo.co.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.topseobrands.com",
+          "title": "Top Digital Strategy Firms in Noida,India",
+          "url": "https://www.topseobrands.com/in/noida/digital-strategy-firms",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.topseobrands.com › noida › digital-strategy-...",
+          "website_name": "Top SEO Brands",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "16 Nov 2026 — KCMK KINESI is a full-service Digital Marketing Agency in Noida. Their services include Search Engine Optimization (SEO), Paid Search (PPC)... Read more",
+          "pre_snippet": "11/16/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "KCMK KINESI is a full-service Digital Marketing Agency in Noida"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.topseobrands.com/in/noida/digital-strategy-firms#:~:text=KCMK%20KINESI%20is%20a%20full-service,Optimization%20(SEO)%2C%20Paid%20Search%20(PPC)...",
+              "domain": "www.topseobrands.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-11-16 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "traffictail.com",
+          "title": "10 Best Digital Marketing Companies In Noida For Growth",
+          "url": "https://traffictail.com/top-10-digital-marketing-companies-in-noida/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://traffictail.com › top-10-digital-marketing-compa...",
+          "website_name": "Traffic Tail Technologies Pvt. Ltd.",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "10 Dec 2022 — 1. Technians. Digital Marketing Company in Noida - Technians · 2013 (brand journey began in 2009; rebranded to Nians in 2025) ; 2. DigiStreet. Read more",
+          "pre_snippet": "12/10/2022 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Technians"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://traffictail.com/top-10-digital-marketing-companies-in-noida/#:~:text=1.%20Technians&text=Founded%20Year%3A%202013%20(brand%20journey,rebranded%20to%20Nians%20in%202025)&text=2.%20DigiStreet",
+              "domain": "traffictail.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2022-12-10 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "www.dixinfotech.com",
+          "title": "Digital Marketing Company in Noida",
+          "url": "https://www.dixinfotech.com/digital-marketing-company-in-noida",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.dixinfotech.com › digital-marketing-compa...",
+          "website_name": "Dixinfotech",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": null,
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

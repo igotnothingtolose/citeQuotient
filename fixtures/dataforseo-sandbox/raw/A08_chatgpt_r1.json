@@ -1,0 +1,500 @@
+{
+  "id": "12041746-3391-0626-2000-7e5db5ca289a",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041746-3391-0626-2000-7e5db5ca289a"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "id": "12041746-3391-0626-2000-7e5db5ca289a"
+  },
+  "result": [
+    {
+      "keyword": "albert einstein",
+      "location_code": 2840,
+      "language_code": "en",
+      "model": "gpt-6",
+      "check_url": "https://chatgpt.com/?prompt=albert%20einstein&hints=search",
+      "datetime": "2026-12-03 16:26:17 +00:00",
+      "markdown": "# Albert Einstein (1879–1955)\n![File:Albert Einstein Head.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/Fr9xAL8HQGN9Pm3hBKxSMLUv2SOl6vbeZdGo23FHNFnbqCQb2_-aIpFir1V1KXnbH26fzdxF8S8grshpU6m3U1Oj75PfxeqCIvG8QOCJCzJB7wekKjwkHKxzj0WKYgsk4v4tVlVa6oItPJDW2mCmHnNsEBlRAn_93EibTYx06WhpEd0lKbL3BryqYGePwARG?purpose=fullsize)![Inteligentni częściej mają bałagan na biurku, zarywają noce i przeklinają? - Zdrowie Radio ZET](https://images.openai.com/static-rsc-4/kCJDVJGqFgHvtOTg4UE9cKxbBkP-kfkyGp5ouCBMUrUg4UgZsT9wRmuK1Wl0d-9kLsZd0ba-E9qNprQjpRt27zo5tk7OWCmSfXe41m1hXcTnCoTvmflqaoswUw22UPv8P1G9UUEEP4WkSi0czxqIv-WfI_9nu_mrg5Dfe15aXjnxVlMNNlCUvxtZnU01a1BY?purpose=fullsize)![Einstein Online: An Interview with Diana Kormos-Buchwald\n     - \n    \n    www.caltech.edu](https://images.openai.com/static-rsc-4/tCuNxCspMDp7gns0GGXGdWt7Z_VGoZK5dfXqnS_tBgVFhJHtQJW-ffk16O3ICt902zfIxluKpHek18O5nNAHNnk_W0D8oaGVdRGQjh1WbUNJEubQ-CRZF6KB7cX68-LEcZeSsGvKdqiwPpIQVBHerJaJfyp3ZyYBCaYy_Ex9LAk_DEWHx713Ppmsf1p_1108?purpose=fullsize)![What Could Be Lost as Einstein’s Papers Go Online - WSJ](https://images.openai.com/static-rsc-4/b0EqjnLUeIRm3p1058gmc17UXc-MIZ5UoCleLOGKBg6QlnwhVnhg1bgO9SVSuC_3P8dnojWD0cbfrxevt2aPzNrgbvM_xz7KHa2yS-PMLhYBo-yiQQL_TtaDB7G7L1oc3zSQYz0vrRswwArK1T5Ln637KPlA-J1fcQj9IIuKPTxn71yuZ3_An0iUI-rUUNTl?purpose=fullsize)![These Candid Photographs Capture the Daily Life of Albert Einstein, 1930s-1950s - Rare Historical Photos](https://images.openai.com/static-rsc-4/X0vL2dwxC3vcQ0E_3xSlWA48unMrN0vZ49xZgtLda1pCMCKQklxFVZhwW4EbSqK-t2osSY9V-Ts0JRnT6bgrbzCqlepj2ibgtbsDfSzaY5vjWWhWkECX0lBBKlqsnEnFcmujzOflkdBEd_Pxpf6-CgJ_VR43wuSKDc5Jj0WT8z92fTcOtX0CCWJpq_CkDcKC?purpose=fullsize)![Deep in thought in his study, Albert Einstein. c.1950 | Christie’s](https://images.openai.com/static-rsc-4/Ycf2ZkItWF4o2kyh2LOx0YdjkEaCxzd033I5sJklUEBaIdAwIYqulu63tOQvATiFTUb88cr9d2dqaZrpeM79HgLK13-J-WUIHVD1Vh491bbfQQBC4FkAcRxuAcZIC4k2ln5U4qHNpoCh8mMWfMvV7cIRNYWG5Mk6kHzdzF28UEwnOz5n7XPQp1fvH2jrscD9?purpose=fullsize)![PHILIPPE HALSMAN (1906-1979) , Albert Einstein, 1947  | Christie's](https://images.openai.com/static-rsc-4/pEOekYJROw_wzcMEd_7Z6rCVsQ4LLgxgG8t1J4_vaLoDIuZ34xfBOPUFgISuGwWeglzv7KeL7khMjowYU4C6ThpiwJ1P1sI5_cJI-0A0t7DoeIl2CU-B4PdU-LjMJiRKM_0b7AaYQRYB4KsN3rzWna7RpiFUQhTEIvYvjf2IV6goaEoF4kyqACdUjr8ulr6E?purpose=fullsize)![Professor Albert Einstein in his study at his home in](https://images.openai.com/static-rsc-4/ZFLfcAxTmKRDiSYpM57nJoTew-5nTMmDK9n0Lvw1LWHUcEFQY8KDs5g6mFvuoXU7HhLdkBvsoMjS-Rse0ukCLbddmqY5vucwVg8wmpn6j5bfVyv82z9KppaARm5_WhHcZxxntewjl8MqeKBU3eV3TzwNVWMRXYSTwgJvW8-2vjDVdlyUro--ZDE8HaAsHo4O?purpose=fullsize)\n\n**Albert Einstein** was a German-born theoretical physicist widely regarded as one of the greatest scientists in history. He transformed our understanding of space, time, gravity, and energy.\n\n## Quick facts\n\n- **Born\\:** March 14, 1879\n- **Birthplace\\:** Ulm, Germany\n- **Died\\:** April 18, 1955\n- **Age\\:** 76\n- **Nationality\\:** German-born, later Swiss and American\n- **Profession\\:** Theoretical physicist\n- **Nobel Prize\\:** Physics, 1921\n\n## His greatest discoveries\n\n1. **Theory of Special Relativity (1905)\\:** Explained how space and time depend on an observer's motion.\n2. **General Theory of Relativity (1915)\\:** Explained gravity as the curvature of spacetime.\n3. **Mass-energy equivalence\\:** Developed the famous equation\\:\n\n\\[\nE=mc^2\n\\]\n\n4\\. **Photoelectric Effect\\:** Explained how light can release electrons from materials, helping establish quantum physics.\n\n[www.nobel.mpg.de](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)[www.uzh.ch](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)[physicstoday.aip.org](https://physicstoday.aip.org/news/albert-einstein?utm_source=chatgpt.com)\n\n## His life story\n![#onthisday #otd #patentexaminer | Peteris Skorovs | 28 comments](https://images.openai.com/static-rsc-4/8rYp6axIErjbC-igSwXbYx2KU7SDH5yEsovxh95G2sfywjMoQekVEZEMN6JMDS3coYb4M79dmyyS75EovmaSmTEeodW2RsNUCFE_JoLk8vEOloUyEy5qteCzdnRF7eYPvf6epqQRqM2ARoHA_RakjHRsQStshTVKyw4wG-WrLhZCwyZnH4jusBnfOKolrDYl?purpose=fullsize)![Einstein at Work Suite of Seven Photographs | ALBERT EINSTEIN, ROMAN VISHNIAC | First edition](https://images.openai.com/static-rsc-4/57wihx16RLv1Qp6JU_BWplahRCxqAtyB29UUZmsM77mm0PkHjCDhUbhSV8AFHJFfz_PaLNe6c2k_2VlnTImBkPGm7JhZ7p4qX4StnbRP2Ugz5mE-9ULxtq6oSmGplG6psW0j2HkNz_P9y6nT66DlCfvyR69pvhDbmJbLTwr9aX5Gd5SdmVqZqk5MSFC_lZzR?purpose=fullsize)![Einsten Plays Violin](https://images.openai.com/static-rsc-4/0OopM8V4kMukGTBAf3Px5eM6_X_8SPpGAo6PCRErs1MefFgEQhGj57yymkBdfk8jcRW9Fq_j6Ob3LBCGWbaOBNtif64nUPJ7R-seRiNcpCAcbtsNAswHr0N7624PDIsqpsmDoyx6MrmB-qhFBpIf2_XNJdd8xOMuLxZmE0hVupd2smKIEyw7rWgNNGhCsaSY?purpose=fullsize)![The Boy Who Bested Einstein. young Albert Einstein circa 1895 | by Kent Stolt | Thoughts And Ideas | Medium](https://images.openai.com/static-rsc-4/iRV3d5BOlBYeZ8MfdYj3af3LzcgZ4xOGGq3BTHlwE4FcHDigaRL1sq2OzU95Z-Jm70hX4gIOa7v8d1teVMj-0dF8isx_0aGfrthdX-Nbba7yiiuNIxQp6R7AQCckUAd_OwaHM1J2bR-gwM9bZMBUDcdDLfXd6ug0HjCSdqd21ZtcgksdYuaMyDCrSgW0oHfA?purpose=fullsize)![The Birth of the Institute for Advanced Study (1930)](https://images.openai.com/static-rsc-4/n5q8QPBPXi98zBckKP7aqcaOCWejUXfkEkkMWKOUaqLNk6EnZlIFnTc0zZoArq36L-iyKCScouBV00X-jADI1OGXU7DqiEYNcqDXmiBS-qjD1kKRLfPR9px9owVstEg6nc_pv6MuUhn98tNKWSOPfFRl-EwJ1U-KzDqfluYBK00dA9kxuKC5MPggGmcTPMSL?purpose=fullsize)![Albert Einstein, General Relativity, and the 1919 Solar Eclipse](https://images.openai.com/static-rsc-4/PkiodeXoCF7gnqwY_1CyAecpmil04psO999nHISijtVxt2V80aw5hYKsElhN0h7EiyhyvvEmOaGFdhC48-uxWkyR3yhnwqkPd7tb3LcRgxmDiq-CZG4NdRJ3Bo6O18LE3kocx3JJw2gJR7UZwg6gLp6uSnsC4i4KInbPEv6xVaj07-D7ISh8EUqDej2eQNdh?purpose=fullsize)![Albert Einstein  is welcomed to Princeton university on his first day as a professor. (1933, professor Eisenhart on the left and p… | Fotos antigas, Einstein, Fotos](https://images.openai.com/static-rsc-4/olGq4OOJUOmR2bh3hwPTwL6PfrV9sfgqCbPegBqxWdy-LtsopPkq_xPJcf7uR5f49qDZ3ldysjPtY5LuxzwD-X7L3Q9gd-uHaVWjSHMgIKo0-DDsyR-TdPVxaf9NjZKqC7WlyVlf3RFaANde75aBbiBcb1UTmE8_M-6oouHnEEUfufAwMDpU5TSmW2R0hmCZ?purpose=fullsize)![Albert Einstein playing the violin for orphan children in Princeton, New Jersey | International Center of Photography](https://images.openai.com/static-rsc-4/7ObWXXmWlTpmzFmHYyreyeEGnWKKglj-QBJE5cR5HuGMu79wXkfo3aocfat8PuX1VmWdQZ9n_i2vPefpWxMs27Msrb4p2p3F0SiMG-LXqLUTwg1BVnOXL7TKrCFnil4xMUBwrbIaUoBNtNBGhp2ZAAvXTi3Cd9uuSAjnb-uxGaNpA4WJWf6TTe0bAXg2csq2?purpose=fullsize)![¿Qué es la energía oscura? | Las científicas responden | Ciencia | EL PAÍS](https://images.openai.com/static-rsc-4/hoAhpOAo0-r5OANdJTnvXyuEUkWpUhelpBG6qbNjPGSCwacFRy3oeom4btlObZxx86xtifA83KddUsT4jLPkX03-nSsyHBetpxicvfF1FcCDTJw62ulry7rDZxHgZdurEZ2-n-Vsw-l8VxD0pzsiIJC27M-a5dAHkqGfBheRyTk_eq_xVg3oB1h_FRudVc4c?purpose=fullsize)![Einsteins zweiter Geniestreich](https://images.openai.com/static-rsc-4/DKkiGxbmhp6GIzzsplC51FyCa5qmfR4Oh1TCvFIxmjzvyM3hdlLTt1xYJATWaqVJqSC_0Sxrru8kcrFb15GFVezvgK8A5iDC8CDJxkGu-DSMHcmNfb1E2g4OlNaFqjL5n8s9LUJVS0eqRbSqIQbY4Ac1A1hy86T41WJ1FmVC4wEhSmgB5pXlwjOoIkgax0oY?purpose=fullsize)![File:PikiWiki Israel 34620 Albert Einstein.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/mRpRtCXdrupo8Yn_L-rhGtDlOVWEEeKnJbdrh3C2-SP7DrF_iY_gfQFu6XsJ_udonUcSKe_diIxg5-93Zj5MHuqp3NmNnwEtv1eWfqPDYS3ce5I668fO39el0H1kFByU1n3iLGIvzPZyfsmq-0Avojddm8LV9C5_ywN5hrH5W_Vzq2z6-p4g3VlH-QE2oP-u?purpose=fullsize)![#ThrowbackThursday: Einstein in Princeton | Princeton Alumni Weekly](https://images.openai.com/static-rsc-4/UfXRrhuwVSjBNNI2skxwMyWjaFN2bGRoZr0fCQosFHZhJ7fQmsGQV1f7yoP4WVAelkSGrGKj8ULeasAOOOG2S165PIdRixOj3OqCSls07ogjRott7WMW__p7ooCWBCkt6CrAE8dRJM_es8Q6F4YGNZUvJEbN3-lF59GoaVkiLS1T652gBSbjL-q_5nCcxf3o?purpose=fullsize)![Albert Einstein at Princeton, 1940 Photographic Print - Lucien Aigner | Art.com](https://images.openai.com/static-rsc-4/uCu0Gi4zyEjDEX21jStawc0MiJYD40T3ljGoaMHxaGwzpls1xzwE6VuZSf0XJ7crdBFTd-ovbm0DAr9Hzjs-RIxKHCqJZLL_iBxBnFxCDBchVfQwVz0fqmpT433hJSbmBRrOq71ahBpv6_oRVMy0bb0aH-SI_rESDJ6w_7KMwjAjr5OFh1NS6dUlH30eZrkM?purpose=fullsize)\n\n- **1879\\:** Born in Germany.\n- **1902\\:** Started working at the Swiss Patent Office.\n- **1905\\:** Published groundbreaking scientific papers, known as his miracle year.\n- **1915\\:** Completed his general theory of relativity.\n- **1921\\:** Awarded the Nobel Prize in Physics.\n- **1933\\:** Left Nazi Germany and moved to the United States.\n- **1955\\:** Died in Princeton, New Jersey.\n\n[www.history.com](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)[ahf.nuclearmuseum.org](https://ahf.nuclearmuseum.org/ahf/profile/albert-einstein/?utm_source=chatgpt.com)\n\n## Learn more\n\nHere are some useful resources\\:\n\n- [Max Planck Society – Einstein biography](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)\n- [University of Zurich – Einstein's scientific discoveries](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n- [History.com – Albert Einstein's life](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)\n- [Stanford Encyclopedia of Philosophy – Einstein](https://plato.stanford.edu/entries/einstein-philscience/?utm_source=chatgpt.com)\n\n**What would you like to explore about Einstein?** His personal life, intelligence and IQ, famous quotes, discoveries, or the theory of relativity?",
+      "search_results": [
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com",
+          "domain": "www.nobel.mpg.de",
+          "title": "Digital Story – Albert Einstein | MAX PLANCK GESELLSCHAFT",
+          "description": "PIONEERS OF SCIENCE  ALBERT Einstein  1879 Ulm – 1955 Princeton (USA)  1921 Nobel Prize in Physics  FOR HIS CONTRIBUTIONS TO THEORETICAL PHYSICS, IN PARTICULAR FOR HIS DISCOVERY OF THE LAW OF THE PHO...",
+          "breadcrumb": "mpg.de"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.mpg.de/nobel-prize?utm_source=chatgpt.com",
+          "domain": "www.mpg.de",
+          "title": "Nobel Laureates | Max-Planck-Gesellschaft",
+          "description": "1936 - NOBEL PRIZE IN CHEMISTRY  Image: Peter J. W. Debye  PETER J. W. DEBYE  Kaiser Wilhelm Institute for Physics, Berlin (Today: Max Planck Institute for Physics, Munich) (1884–1966)  Physicist Pet...",
+          "breadcrumb": "mpg.de"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com",
+          "domain": "www.history.com",
+          "title": "Albert Einstein | HISTORY",
+          "description": "By: HISTORY.com Editors  Inventions & Science  ALBERT EINSTEIN  HISTORY.com Editors  Image  Lambert/Keystone/Getty Images  Published: October 27, 2009 Last Updated: May 28, 2025  The German-born phys...",
+          "breadcrumb": "history.com"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://ahf.nuclearmuseum.org/ahf/profile/albert-einstein/?utm_source=chatgpt.com",
+          "domain": "ahf.nuclearmuseum.org",
+          "title": "Albert Einstein - Nuclear Museum",
+          "description": "ALBERT EINSTEIN  THEORETICAL PHYSICIST PRINCETON, NJ  GERMANY  NOBEL PRIZE WINNERSCIENTIST  Image: Albert Einstein. Photo courtesy of the Hebrew University Archives.  Albert Einstein (1879-1955) was...",
+          "breadcrumb": "nuclearmuseum.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com",
+          "domain": "www.uzh.ch",
+          "title": "Albert Einstein – Nobel Prize in Physics 1921 | University of Zurich | UZH",
+          "description": "ALBERT EINSTEIN – NOBEL PRIZE IN PHYSICS 1921  A QUANTUM OF LIGHT  1905 was Albert Einstein’s annus mirabilis: he published no less than five groundbreaking papers. Among these was his Light Quanta H...",
+          "breadcrumb": "uzh.ch"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://plato.stanford.edu/entries/einstein-philscience/?utm_source=chatgpt.com",
+          "domain": "plato.stanford.edu",
+          "title": "Einstein’s Philosophy of Science",
+          "description": "EINSTEIN’S PHILOSOPHY OF SCIENCE  First published Wed Feb 11, 2004; substantive revision Sun Feb 2, 2025  Albert Einstein (1879–1955) is well known as the most prominent physicist of the twentieth ce...",
+          "breadcrumb": "stanford.edu"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://plato.stanford.edu/archives/spr2026/entries/einstein-philscience/?utm_source=chatgpt.com",
+          "domain": "plato.stanford.edu",
+          "title": "Einstein’s Philosophy of Science",
+          "description": "EINSTEIN’S PHILOSOPHY OF SCIENCE  First published Wed Feb 11, 2004; substantive revision Sun Feb 2, 2025  Albert Einstein (1879–1955) is well known as the most prominent physicist of the twentieth ce...",
+          "breadcrumb": "stanford.edu"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com",
+          "domain": "mathshistory.st-andrews.ac.uk",
+          "title": "Albert Einstein (1879 - 1955) - Biography - MacTutor History of Mathematics",
+          "description": "ALBERT EINSTEIN  QUICK INFO  Born 14 March 1879 Ulm, Württemberg, Germany Died 18 April 1955 Princeton, New Jersey, USA  * * *  Summary Einstein contributed more than any other scientist to the moder...",
+          "breadcrumb": "st-andrews.ac.uk"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://physicstoday.aip.org/news/albert-einstein?utm_source=chatgpt.com",
+          "domain": "physicstoday.aip.org",
+          "title": "Albert Einstein",
+          "description": "ALBERT EINSTEIN  MAR 14, 2017  Devising the general theory of relativity was just one of many accomplishments for the world’s most influential physicist since Newton.  DOI: 10.1063/PT.5.031434  Physi...",
+          "breadcrumb": "aip.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://catalogues.royalsociety.org/calmview/Record.aspx?id=NA8213&src=CalmView.Persons&utm_source=chatgpt.com",
+          "domain": "catalogues.royalsociety.org",
+          "title": "Search Results",
+          "description": "RECORD  Authorised form of name  | Einstein; Albert (1879 - 1955); theoretical physicist Dates  | 1879 - 1955 Nationality  | German Place of birth  | Ulm, Württemberg, German Empire, Germany, Europe...",
+          "breadcrumb": "royalsociety.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.pbs.org/wnet/americanmasters/albert-einstein-how-i-see-the-world/585/?utm_source=chatgpt.com",
+          "domain": "www.pbs.org",
+          "title": "Albert Einstein's biography | American Masters | PBS",
+          "description": "ALBERT EINSTEIN: HOW I SEE THE WORLD  Premiere: 7/22/1991  His theories on the nature of time and space profoundly affected the human conception of the physical world and set the foundations for many...",
+          "breadcrumb": "pbs.org"
+        },
+        {
+          "type": "chatgpt_search_result",
+          "url": "https://www.livescience.com/albert-einstein.html?utm_source=chatgpt.com",
+          "domain": "www.livescience.com",
+          "title": "Albert Einstein: Biography, facts and impact on science | Live Science",
+          "description": "ALBERT EINSTEIN: BIOGRAPHY, FACTS AND IMPACT ON SCIENCE  A brief biography of Albert Einstein (March 14, 1879 - April 18, 1955), the scientist whose theories changed the way we think about the univer...",
+          "breadcrumb": "livescience.com"
+        }
+      ],
+      "sources": [
+        {
+          "type": "chat_gpt_source",
+          "title": "Digital Story – Albert Einstein",
+          "snippet": null,
+          "domain": "www.nobel.mpg.de",
+          "url": "https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "MAX PLANCK GESELLSCHAFT",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Albert Einstein – Nobel Prize in Physics 1921 | University of Zurich",
+          "snippet": null,
+          "domain": "www.uzh.ch",
+          "url": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "UZH",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Albert Einstein",
+          "snippet": null,
+          "domain": "physicstoday.aip.org",
+          "url": "https://physicstoday.aip.org/news/albert-einstein?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "PHYSICS TODAY",
+          "publication_date": "2017-03-14 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Albert Einstein",
+          "snippet": null,
+          "domain": "www.history.com",
+          "url": "https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "HISTORY",
+          "publication_date": "2009-10-27 00:00:00 +00:00",
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Albert Einstein",
+          "snippet": null,
+          "domain": "ahf.nuclearmuseum.org",
+          "url": "https://ahf.nuclearmuseum.org/ahf/profile/albert-einstein/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": "Nuclear Museum",
+          "publication_date": null,
+          "markdown": null
+        },
+        {
+          "type": "chat_gpt_source",
+          "title": "Stanford Encyclopedia of Philosophy – Einstein",
+          "snippet": null,
+          "domain": "plato.stanford.edu",
+          "url": "https://plato.stanford.edu/entries/einstein-philscience/?utm_source=chatgpt.com",
+          "thumbnail": null,
+          "source_name": null,
+          "publication_date": null,
+          "markdown": "[Stanford Encyclopedia of Philosophy – Einstein](https://plato.stanford.edu/entries/einstein-philscience/?utm_source=chatgpt.com)"
+        }
+      ],
+      "fan_out_queries": [
+        "Albert Einstein biography scientific contributions Nobel Prize reliable sources"
+      ],
+      "brand_entities": null,
+      "se_results_count": 0,
+      "item_types": [
+        "chat_gpt_text",
+        "chat_gpt_images"
+      ],
+      "items_count": 5,
+      "items": [
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "# Albert Einstein (1879–1955)\n",
+          "sources": null,
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "markdown": "![File:Albert Einstein Head.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/Fr9xAL8HQGN9Pm3hBKxSMLUv2SOl6vbeZdGo23FHNFnbqCQb2_-aIpFir1V1KXnbH26fzdxF8S8grshpU6m3U1Oj75PfxeqCIvG8QOCJCzJB7wekKjwkHKxzj0WKYgsk4v4tVlVa6oItPJDW2mCmHnNsEBlRAn_93EibTYx06WhpEd0lKbL3BryqYGePwARG?purpose=fullsize)![Inteligentni częściej mają bałagan na biurku, zarywają noce i przeklinają? - Zdrowie Radio ZET](https://images.openai.com/static-rsc-4/kCJDVJGqFgHvtOTg4UE9cKxbBkP-kfkyGp5ouCBMUrUg4UgZsT9wRmuK1Wl0d-9kLsZd0ba-E9qNprQjpRt27zo5tk7OWCmSfXe41m1hXcTnCoTvmflqaoswUw22UPv8P1G9UUEEP4WkSi0czxqIv-WfI_9nu_mrg5Dfe15aXjnxVlMNNlCUvxtZnU01a1BY?purpose=fullsize)![Einstein Online: An Interview with Diana Kormos-Buchwald\n     - \n    \n    www.caltech.edu](https://images.openai.com/static-rsc-4/tCuNxCspMDp7gns0GGXGdWt7Z_VGoZK5dfXqnS_tBgVFhJHtQJW-ffk16O3ICt902zfIxluKpHek18O5nNAHNnk_W0D8oaGVdRGQjh1WbUNJEubQ-CRZF6KB7cX68-LEcZeSsGvKdqiwPpIQVBHerJaJfyp3ZyYBCaYy_Ex9LAk_DEWHx713Ppmsf1p_1108?purpose=fullsize)![What Could Be Lost as Einstein’s Papers Go Online - WSJ](https://images.openai.com/static-rsc-4/b0EqjnLUeIRm3p1058gmc17UXc-MIZ5UoCleLOGKBg6QlnwhVnhg1bgO9SVSuC_3P8dnojWD0cbfrxevt2aPzNrgbvM_xz7KHa2yS-PMLhYBo-yiQQL_TtaDB7G7L1oc3zSQYz0vrRswwArK1T5Ln637KPlA-J1fcQj9IIuKPTxn71yuZ3_An0iUI-rUUNTl?purpose=fullsize)![These Candid Photographs Capture the Daily Life of Albert Einstein, 1930s-1950s - Rare Historical Photos](https://images.openai.com/static-rsc-4/X0vL2dwxC3vcQ0E_3xSlWA48unMrN0vZ49xZgtLda1pCMCKQklxFVZhwW4EbSqK-t2osSY9V-Ts0JRnT6bgrbzCqlepj2ibgtbsDfSzaY5vjWWhWkECX0lBBKlqsnEnFcmujzOflkdBEd_Pxpf6-CgJ_VR43wuSKDc5Jj0WT8z92fTcOtX0CCWJpq_CkDcKC?purpose=fullsize)![Deep in thought in his study, Albert Einstein. c.1950 | Christie’s](https://images.openai.com/static-rsc-4/Ycf2ZkItWF4o2kyh2LOx0YdjkEaCxzd033I5sJklUEBaIdAwIYqulu63tOQvATiFTUb88cr9d2dqaZrpeM79HgLK13-J-WUIHVD1Vh491bbfQQBC4FkAcRxuAcZIC4k2ln5U4qHNpoCh8mMWfMvV7cIRNYWG5Mk6kHzdzF28UEwnOz5n7XPQp1fvH2jrscD9?purpose=fullsize)![PHILIPPE HALSMAN (1906-1979) , Albert Einstein, 1947  | Christie's](https://images.openai.com/static-rsc-4/pEOekYJROw_wzcMEd_7Z6rCVsQ4LLgxgG8t1J4_vaLoDIuZ34xfBOPUFgISuGwWeglzv7KeL7khMjowYU4C6ThpiwJ1P1sI5_cJI-0A0t7DoeIl2CU-B4PdU-LjMJiRKM_0b7AaYQRYB4KsN3rzWna7RpiFUQhTEIvYvjf2IV6goaEoF4kyqACdUjr8ulr6E?purpose=fullsize)![Professor Albert Einstein in his study at his home in](https://images.openai.com/static-rsc-4/ZFLfcAxTmKRDiSYpM57nJoTew-5nTMmDK9n0Lvw1LWHUcEFQY8KDs5g6mFvuoXU7HhLdkBvsoMjS-Rse0ukCLbddmqY5vucwVg8wmpn6j5bfVyv82z9KppaARm5_WhHcZxxntewjl8MqeKBU3eV3TzwNVWMRXYSTwgJvW8-2vjDVdlyUro--ZDE8HaAsHo4O?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://commons.wikimedia.org/wiki/File%3AAlbert_Einstein_Head.jpg",
+              "alt": "File:Albert Einstein Head.jpg - Wikimedia Commons",
+              "image_url": "https://images.openai.com/static-rsc-4/Fr9xAL8HQGN9Pm3hBKxSMLUv2SOl6vbeZdGo23FHNFnbqCQb2_-aIpFir1V1KXnbH26fzdxF8S8grshpU6m3U1Oj75PfxeqCIvG8QOCJCzJB7wekKjwkHKxzj0WKYgsk4v4tVlVa6oItPJDW2mCmHnNsEBlRAn_93EibTYx06WhpEd0lKbL3BryqYGePwARG?purpose=fullsize",
+              "markdown": "![File:Albert Einstein Head.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/Fr9xAL8HQGN9Pm3hBKxSMLUv2SOl6vbeZdGo23FHNFnbqCQb2_-aIpFir1V1KXnbH26fzdxF8S8grshpU6m3U1Oj75PfxeqCIvG8QOCJCzJB7wekKjwkHKxzj0WKYgsk4v4tVlVa6oItPJDW2mCmHnNsEBlRAn_93EibTYx06WhpEd0lKbL3BryqYGePwARG?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://zdrowie.radiozet.pl/psychologia/inteligentni-czesciej-maja-balagan-na-biurku-zarywaja-noce-i-przeklinaja",
+              "alt": "Inteligentni częściej mają bałagan na biurku, zarywają noce i przeklinają? - Zdrowie Radio ZET",
+              "image_url": "https://images.openai.com/static-rsc-4/kCJDVJGqFgHvtOTg4UE9cKxbBkP-kfkyGp5ouCBMUrUg4UgZsT9wRmuK1Wl0d-9kLsZd0ba-E9qNprQjpRt27zo5tk7OWCmSfXe41m1hXcTnCoTvmflqaoswUw22UPv8P1G9UUEEP4WkSi0czxqIv-WfI_9nu_mrg5Dfe15aXjnxVlMNNlCUvxtZnU01a1BY?purpose=fullsize",
+              "markdown": "![Inteligentni częściej mają bałagan na biurku, zarywają noce i przeklinają? - Zdrowie Radio ZET](https://images.openai.com/static-rsc-4/kCJDVJGqFgHvtOTg4UE9cKxbBkP-kfkyGp5ouCBMUrUg4UgZsT9wRmuK1Wl0d-9kLsZd0ba-E9qNprQjpRt27zo5tk7OWCmSfXe41m1hXcTnCoTvmflqaoswUw22UPv8P1G9UUEEP4WkSi0czxqIv-WfI_9nu_mrg5Dfe15aXjnxVlMNNlCUvxtZnU01a1BY?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.caltech.edu/about/news/einstein-online-interview-diana-kormos-buchwald-44998",
+              "alt": "Einstein Online: An Interview with Diana Kormos-Buchwald\n     - \n    \n    www.caltech.edu",
+              "image_url": "https://images.openai.com/static-rsc-4/tCuNxCspMDp7gns0GGXGdWt7Z_VGoZK5dfXqnS_tBgVFhJHtQJW-ffk16O3ICt902zfIxluKpHek18O5nNAHNnk_W0D8oaGVdRGQjh1WbUNJEubQ-CRZF6KB7cX68-LEcZeSsGvKdqiwPpIQVBHerJaJfyp3ZyYBCaYy_Ex9LAk_DEWHx713Ppmsf1p_1108?purpose=fullsize",
+              "markdown": "![Einstein Online: An Interview with Diana Kormos-Buchwald\n     - \n    \n    www.caltech.edu](https://images.openai.com/static-rsc-4/tCuNxCspMDp7gns0GGXGdWt7Z_VGoZK5dfXqnS_tBgVFhJHtQJW-ffk16O3ICt902zfIxluKpHek18O5nNAHNnk_W0D8oaGVdRGQjh1WbUNJEubQ-CRZF6KB7cX68-LEcZeSsGvKdqiwPpIQVBHerJaJfyp3ZyYBCaYy_Ex9LAk_DEWHx713Ppmsf1p_1108?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.wsj.com/articles/what-could-be-lost-as-einsteins-papers-go-online-1417790386",
+              "alt": "What Could Be Lost as Einstein’s Papers Go Online - WSJ",
+              "image_url": "https://images.openai.com/static-rsc-4/b0EqjnLUeIRm3p1058gmc17UXc-MIZ5UoCleLOGKBg6QlnwhVnhg1bgO9SVSuC_3P8dnojWD0cbfrxevt2aPzNrgbvM_xz7KHa2yS-PMLhYBo-yiQQL_TtaDB7G7L1oc3zSQYz0vrRswwArK1T5Ln637KPlA-J1fcQj9IIuKPTxn71yuZ3_An0iUI-rUUNTl?purpose=fullsize",
+              "markdown": "![What Could Be Lost as Einstein’s Papers Go Online - WSJ](https://images.openai.com/static-rsc-4/b0EqjnLUeIRm3p1058gmc17UXc-MIZ5UoCleLOGKBg6QlnwhVnhg1bgO9SVSuC_3P8dnojWD0cbfrxevt2aPzNrgbvM_xz7KHa2yS-PMLhYBo-yiQQL_TtaDB7G7L1oc3zSQYz0vrRswwArK1T5Ln637KPlA-J1fcQj9IIuKPTxn71yuZ3_An0iUI-rUUNTl?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://rarehistoricalphotos.com/albert-einstein-old-photos/",
+              "alt": "These Candid Photographs Capture the Daily Life of Albert Einstein, 1930s-1950s - Rare Historical Photos",
+              "image_url": "https://images.openai.com/static-rsc-4/X0vL2dwxC3vcQ0E_3xSlWA48unMrN0vZ49xZgtLda1pCMCKQklxFVZhwW4EbSqK-t2osSY9V-Ts0JRnT6bgrbzCqlepj2ibgtbsDfSzaY5vjWWhWkECX0lBBKlqsnEnFcmujzOflkdBEd_Pxpf6-CgJ_VR43wuSKDc5Jj0WT8z92fTcOtX0CCWJpq_CkDcKC?purpose=fullsize",
+              "markdown": "![These Candid Photographs Capture the Daily Life of Albert Einstein, 1930s-1950s - Rare Historical Photos](https://images.openai.com/static-rsc-4/X0vL2dwxC3vcQ0E_3xSlWA48unMrN0vZ49xZgtLda1pCMCKQklxFVZhwW4EbSqK-t2osSY9V-Ts0JRnT6bgrbzCqlepj2ibgtbsDfSzaY5vjWWhWkECX0lBBKlqsnEnFcmujzOflkdBEd_Pxpf6-CgJ_VR43wuSKDc5Jj0WT8z92fTcOtX0CCWJpq_CkDcKC?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://onlineonly.christies.com/s/shoulders-giants-making-modern-world/deep-thought-his-study-39/70066",
+              "alt": "Deep in thought in his study, Albert Einstein. c.1950 | Christie’s",
+              "image_url": "https://images.openai.com/static-rsc-4/Ycf2ZkItWF4o2kyh2LOx0YdjkEaCxzd033I5sJklUEBaIdAwIYqulu63tOQvATiFTUb88cr9d2dqaZrpeM79HgLK13-J-WUIHVD1Vh491bbfQQBC4FkAcRxuAcZIC4k2ln5U4qHNpoCh8mMWfMvV7cIRNYWG5Mk6kHzdzF28UEwnOz5n7XPQp1fvH2jrscD9?purpose=fullsize",
+              "markdown": "![Deep in thought in his study, Albert Einstein. c.1950 | Christie’s](https://images.openai.com/static-rsc-4/Ycf2ZkItWF4o2kyh2LOx0YdjkEaCxzd033I5sJklUEBaIdAwIYqulu63tOQvATiFTUb88cr9d2dqaZrpeM79HgLK13-J-WUIHVD1Vh491bbfQQBC4FkAcRxuAcZIC4k2ln5U4qHNpoCh8mMWfMvV7cIRNYWG5Mk6kHzdzF28UEwnOz5n7XPQp1fvH2jrscD9?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.christies.com/lot/lot-philippe-halsman-1906-1979-albert-einstein-1947-5544773/",
+              "alt": "PHILIPPE HALSMAN (1906-1979) , Albert Einstein, 1947  | Christie's",
+              "image_url": "https://images.openai.com/static-rsc-4/pEOekYJROw_wzcMEd_7Z6rCVsQ4LLgxgG8t1J4_vaLoDIuZ34xfBOPUFgISuGwWeglzv7KeL7khMjowYU4C6ThpiwJ1P1sI5_cJI-0A0t7DoeIl2CU-B4PdU-LjMJiRKM_0b7AaYQRYB4KsN3rzWna7RpiFUQhTEIvYvjf2IV6goaEoF4kyqACdUjr8ulr6E?purpose=fullsize",
+              "markdown": "![PHILIPPE HALSMAN (1906-1979) , Albert Einstein, 1947  | Christie's](https://images.openai.com/static-rsc-4/pEOekYJROw_wzcMEd_7Z6rCVsQ4LLgxgG8t1J4_vaLoDIuZ34xfBOPUFgISuGwWeglzv7KeL7khMjowYU4C6ThpiwJ1P1sI5_cJI-0A0t7DoeIl2CU-B4PdU-LjMJiRKM_0b7AaYQRYB4KsN3rzWna7RpiFUQhTEIvYvjf2IV6goaEoF4kyqACdUjr8ulr6E?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://shop.memorylane.co.uk/mirror/1200to1299-01246/professor-albert-einstein-study-home-princeton-21841434.html?srsltid=AfmBOorublD1LjKUItf_ZIPuz-v1JZFaREg-M4AeNbJQtxADCcP-rznk",
+              "alt": "Professor Albert Einstein in his study at his home in",
+              "image_url": "https://images.openai.com/static-rsc-4/ZFLfcAxTmKRDiSYpM57nJoTew-5nTMmDK9n0Lvw1LWHUcEFQY8KDs5g6mFvuoXU7HhLdkBvsoMjS-Rse0ukCLbddmqY5vucwVg8wmpn6j5bfVyv82z9KppaARm5_WhHcZxxntewjl8MqeKBU3eV3TzwNVWMRXYSTwgJvW8-2vjDVdlyUro--ZDE8HaAsHo4O?purpose=fullsize",
+              "markdown": "![Professor Albert Einstein in his study at his home in](https://images.openai.com/static-rsc-4/ZFLfcAxTmKRDiSYpM57nJoTew-5nTMmDK9n0Lvw1LWHUcEFQY8KDs5g6mFvuoXU7HhLdkBvsoMjS-Rse0ukCLbddmqY5vucwVg8wmpn6j5bfVyv82z9KppaARm5_WhHcZxxntewjl8MqeKBU3eV3TzwNVWMRXYSTwgJvW8-2vjDVdlyUro--ZDE8HaAsHo4O?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "markdown": "\n\n**Albert Einstein** was a German-born theoretical physicist widely regarded as one of the greatest scientists in history. He transformed our understanding of space, time, gravity, and energy.\n\n## Quick facts\n\n- **Born\\:** March 14, 1879\n- **Birthplace\\:** Ulm, Germany\n- **Died\\:** April 18, 1955\n- **Age\\:** 76\n- **Nationality\\:** German-born, later Swiss and American\n- **Profession\\:** Theoretical physicist\n- **Nobel Prize\\:** Physics, 1921\n\n## His greatest discoveries\n\n1. **Theory of Special Relativity (1905)\\:** Explained how space and time depend on an observer's motion.\n2. **General Theory of Relativity (1915)\\:** Explained gravity as the curvature of spacetime.\n3. **Mass-energy equivalence\\:** Developed the famous equation\\:\n\n\\[\nE=mc^2\n\\]\n\n4\\. **Photoelectric Effect\\:** Explained how light can release electrons from materials, helping establish quantum physics.\n\n[www.nobel.mpg.de](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)[www.uzh.ch](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)[physicstoday.aip.org](https://physicstoday.aip.org/news/albert-einstein?utm_source=chatgpt.com)\n\n## His life story\n",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Digital Story – Albert Einstein",
+              "snippet": null,
+              "domain": "www.nobel.mpg.de",
+              "url": "https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "MAX PLANCK GESELLSCHAFT",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Albert Einstein – Nobel Prize in Physics 1921 | University of Zurich",
+              "snippet": null,
+              "domain": "www.uzh.ch",
+              "url": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "UZH",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Albert Einstein",
+              "snippet": null,
+              "domain": "physicstoday.aip.org",
+              "url": "https://physicstoday.aip.org/news/albert-einstein?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "PHYSICS TODAY",
+              "publication_date": "2017-03-14 00:00:00 +00:00",
+              "markdown": null
+            }
+          ],
+          "brand_entities": null
+        },
+        {
+          "type": "chat_gpt_images",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "markdown": "![#onthisday #otd #patentexaminer | Peteris Skorovs | 28 comments](https://images.openai.com/static-rsc-4/8rYp6axIErjbC-igSwXbYx2KU7SDH5yEsovxh95G2sfywjMoQekVEZEMN6JMDS3coYb4M79dmyyS75EovmaSmTEeodW2RsNUCFE_JoLk8vEOloUyEy5qteCzdnRF7eYPvf6epqQRqM2ARoHA_RakjHRsQStshTVKyw4wG-WrLhZCwyZnH4jusBnfOKolrDYl?purpose=fullsize)![Einstein at Work Suite of Seven Photographs | ALBERT EINSTEIN, ROMAN VISHNIAC | First edition](https://images.openai.com/static-rsc-4/57wihx16RLv1Qp6JU_BWplahRCxqAtyB29UUZmsM77mm0PkHjCDhUbhSV8AFHJFfz_PaLNe6c2k_2VlnTImBkPGm7JhZ7p4qX4StnbRP2Ugz5mE-9ULxtq6oSmGplG6psW0j2HkNz_P9y6nT66DlCfvyR69pvhDbmJbLTwr9aX5Gd5SdmVqZqk5MSFC_lZzR?purpose=fullsize)![Einsten Plays Violin](https://images.openai.com/static-rsc-4/0OopM8V4kMukGTBAf3Px5eM6_X_8SPpGAo6PCRErs1MefFgEQhGj57yymkBdfk8jcRW9Fq_j6Ob3LBCGWbaOBNtif64nUPJ7R-seRiNcpCAcbtsNAswHr0N7624PDIsqpsmDoyx6MrmB-qhFBpIf2_XNJdd8xOMuLxZmE0hVupd2smKIEyw7rWgNNGhCsaSY?purpose=fullsize)![The Boy Who Bested Einstein. young Albert Einstein circa 1895 | by Kent Stolt | Thoughts And Ideas | Medium](https://images.openai.com/static-rsc-4/iRV3d5BOlBYeZ8MfdYj3af3LzcgZ4xOGGq3BTHlwE4FcHDigaRL1sq2OzU95Z-Jm70hX4gIOa7v8d1teVMj-0dF8isx_0aGfrthdX-Nbba7yiiuNIxQp6R7AQCckUAd_OwaHM1J2bR-gwM9bZMBUDcdDLfXd6ug0HjCSdqd21ZtcgksdYuaMyDCrSgW0oHfA?purpose=fullsize)![The Birth of the Institute for Advanced Study (1930)](https://images.openai.com/static-rsc-4/n5q8QPBPXi98zBckKP7aqcaOCWejUXfkEkkMWKOUaqLNk6EnZlIFnTc0zZoArq36L-iyKCScouBV00X-jADI1OGXU7DqiEYNcqDXmiBS-qjD1kKRLfPR9px9owVstEg6nc_pv6MuUhn98tNKWSOPfFRl-EwJ1U-KzDqfluYBK00dA9kxuKC5MPggGmcTPMSL?purpose=fullsize)![Albert Einstein, General Relativity, and the 1919 Solar Eclipse](https://images.openai.com/static-rsc-4/PkiodeXoCF7gnqwY_1CyAecpmil04psO999nHISijtVxt2V80aw5hYKsElhN0h7EiyhyvvEmOaGFdhC48-uxWkyR3yhnwqkPd7tb3LcRgxmDiq-CZG4NdRJ3Bo6O18LE3kocx3JJw2gJR7UZwg6gLp6uSnsC4i4KInbPEv6xVaj07-D7ISh8EUqDej2eQNdh?purpose=fullsize)![Albert Einstein  is welcomed to Princeton university on his first day as a professor. (1933, professor Eisenhart on the left and p… | Fotos antigas, Einstein, Fotos](https://images.openai.com/static-rsc-4/olGq4OOJUOmR2bh3hwPTwL6PfrV9sfgqCbPegBqxWdy-LtsopPkq_xPJcf7uR5f49qDZ3ldysjPtY5LuxzwD-X7L3Q9gd-uHaVWjSHMgIKo0-DDsyR-TdPVxaf9NjZKqC7WlyVlf3RFaANde75aBbiBcb1UTmE8_M-6oouHnEEUfufAwMDpU5TSmW2R0hmCZ?purpose=fullsize)![Albert Einstein playing the violin for orphan children in Princeton, New Jersey | International Center of Photography](https://images.openai.com/static-rsc-4/7ObWXXmWlTpmzFmHYyreyeEGnWKKglj-QBJE5cR5HuGMu79wXkfo3aocfat8PuX1VmWdQZ9n_i2vPefpWxMs27Msrb4p2p3F0SiMG-LXqLUTwg1BVnOXL7TKrCFnil4xMUBwrbIaUoBNtNBGhp2ZAAvXTi3Cd9uuSAjnb-uxGaNpA4WJWf6TTe0bAXg2csq2?purpose=fullsize)![¿Qué es la energía oscura? | Las científicas responden | Ciencia | EL PAÍS](https://images.openai.com/static-rsc-4/hoAhpOAo0-r5OANdJTnvXyuEUkWpUhelpBG6qbNjPGSCwacFRy3oeom4btlObZxx86xtifA83KddUsT4jLPkX03-nSsyHBetpxicvfF1FcCDTJw62ulry7rDZxHgZdurEZ2-n-Vsw-l8VxD0pzsiIJC27M-a5dAHkqGfBheRyTk_eq_xVg3oB1h_FRudVc4c?purpose=fullsize)![Einsteins zweiter Geniestreich](https://images.openai.com/static-rsc-4/DKkiGxbmhp6GIzzsplC51FyCa5qmfR4Oh1TCvFIxmjzvyM3hdlLTt1xYJATWaqVJqSC_0Sxrru8kcrFb15GFVezvgK8A5iDC8CDJxkGu-DSMHcmNfb1E2g4OlNaFqjL5n8s9LUJVS0eqRbSqIQbY4Ac1A1hy86T41WJ1FmVC4wEhSmgB5pXlwjOoIkgax0oY?purpose=fullsize)![File:PikiWiki Israel 34620 Albert Einstein.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/mRpRtCXdrupo8Yn_L-rhGtDlOVWEEeKnJbdrh3C2-SP7DrF_iY_gfQFu6XsJ_udonUcSKe_diIxg5-93Zj5MHuqp3NmNnwEtv1eWfqPDYS3ce5I668fO39el0H1kFByU1n3iLGIvzPZyfsmq-0Avojddm8LV9C5_ywN5hrH5W_Vzq2z6-p4g3VlH-QE2oP-u?purpose=fullsize)![#ThrowbackThursday: Einstein in Princeton | Princeton Alumni Weekly](https://images.openai.com/static-rsc-4/UfXRrhuwVSjBNNI2skxwMyWjaFN2bGRoZr0fCQosFHZhJ7fQmsGQV1f7yoP4WVAelkSGrGKj8ULeasAOOOG2S165PIdRixOj3OqCSls07ogjRott7WMW__p7ooCWBCkt6CrAE8dRJM_es8Q6F4YGNZUvJEbN3-lF59GoaVkiLS1T652gBSbjL-q_5nCcxf3o?purpose=fullsize)![Albert Einstein at Princeton, 1940 Photographic Print - Lucien Aigner | Art.com](https://images.openai.com/static-rsc-4/uCu0Gi4zyEjDEX21jStawc0MiJYD40T3ljGoaMHxaGwzpls1xzwE6VuZSf0XJ7crdBFTd-ovbm0DAr9Hzjs-RIxKHCqJZLL_iBxBnFxCDBchVfQwVz0fqmpT433hJSbmBRrOq71ahBpv6_oRVMy0bb0aH-SI_rESDJ6w_7KMwjAjr5OFh1NS6dUlH30eZrkM?purpose=fullsize)",
+          "items": [
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.linkedin.com/posts/peterisskorovs_onthisday-otd-patentexaminer-activity-7407691163484295169-jOAV",
+              "alt": "#onthisday #otd #patentexaminer | Peteris Skorovs | 28 comments",
+              "image_url": "https://images.openai.com/static-rsc-4/8rYp6axIErjbC-igSwXbYx2KU7SDH5yEsovxh95G2sfywjMoQekVEZEMN6JMDS3coYb4M79dmyyS75EovmaSmTEeodW2RsNUCFE_JoLk8vEOloUyEy5qteCzdnRF7eYPvf6epqQRqM2ARoHA_RakjHRsQStshTVKyw4wG-WrLhZCwyZnH4jusBnfOKolrDYl?purpose=fullsize",
+              "markdown": "![#onthisday #otd #patentexaminer | Peteris Skorovs | 28 comments](https://images.openai.com/static-rsc-4/8rYp6axIErjbC-igSwXbYx2KU7SDH5yEsovxh95G2sfywjMoQekVEZEMN6JMDS3coYb4M79dmyyS75EovmaSmTEeodW2RsNUCFE_JoLk8vEOloUyEy5qteCzdnRF7eYPvf6epqQRqM2ARoHA_RakjHRsQStshTVKyw4wG-WrLhZCwyZnH4jusBnfOKolrDYl?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.manhattanrarebooks.com/pages/books/1902/albert-einstein-roman-vishniac/einstein-at-work-suite-of-seven-photographs?soldItem=true",
+              "alt": "Einstein at Work Suite of Seven Photographs | ALBERT EINSTEIN, ROMAN VISHNIAC | First edition",
+              "image_url": "https://images.openai.com/static-rsc-4/57wihx16RLv1Qp6JU_BWplahRCxqAtyB29UUZmsM77mm0PkHjCDhUbhSV8AFHJFfz_PaLNe6c2k_2VlnTImBkPGm7JhZ7p4qX4StnbRP2Ugz5mE-9ULxtq6oSmGplG6psW0j2HkNz_P9y6nT66DlCfvyR69pvhDbmJbLTwr9aX5Gd5SdmVqZqk5MSFC_lZzR?purpose=fullsize",
+              "markdown": "![Einstein at Work Suite of Seven Photographs | ALBERT EINSTEIN, ROMAN VISHNIAC | First edition](https://images.openai.com/static-rsc-4/57wihx16RLv1Qp6JU_BWplahRCxqAtyB29UUZmsM77mm0PkHjCDhUbhSV8AFHJFfz_PaLNe6c2k_2VlnTImBkPGm7JhZ7p4qX4StnbRP2Ugz5mE-9ULxtq6oSmGplG6psW0j2HkNz_P9y6nT66DlCfvyR69pvhDbmJbLTwr9aX5Gd5SdmVqZqk5MSFC_lZzR?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://media.gettyimages.com/id/51898344/photo/einsten-plays-violin.jpg?b=1&s=612x612&w=0&k=20&c=XcBTUcHhj1qUb3T1JvBju2gUMOa7Ld28uqiZFd_UcLo=",
+              "alt": "Einsten Plays Violin",
+              "image_url": "https://images.openai.com/static-rsc-4/0OopM8V4kMukGTBAf3Px5eM6_X_8SPpGAo6PCRErs1MefFgEQhGj57yymkBdfk8jcRW9Fq_j6Ob3LBCGWbaOBNtif64nUPJ7R-seRiNcpCAcbtsNAswHr0N7624PDIsqpsmDoyx6MrmB-qhFBpIf2_XNJdd8xOMuLxZmE0hVupd2smKIEyw7rWgNNGhCsaSY?purpose=fullsize",
+              "markdown": "![Einsten Plays Violin](https://images.openai.com/static-rsc-4/0OopM8V4kMukGTBAf3Px5eM6_X_8SPpGAo6PCRErs1MefFgEQhGj57yymkBdfk8jcRW9Fq_j6Ob3LBCGWbaOBNtif64nUPJ7R-seRiNcpCAcbtsNAswHr0N7624PDIsqpsmDoyx6MrmB-qhFBpIf2_XNJdd8xOMuLxZmE0hVupd2smKIEyw7rWgNNGhCsaSY?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://medium.com/indian-thoughts/the-boy-who-bested-einstein-2d13a1ee678e",
+              "alt": "The Boy Who Bested Einstein. young Albert Einstein circa 1895 | by Kent Stolt | Thoughts And Ideas | Medium",
+              "image_url": "https://images.openai.com/static-rsc-4/iRV3d5BOlBYeZ8MfdYj3af3LzcgZ4xOGGq3BTHlwE4FcHDigaRL1sq2OzU95Z-Jm70hX4gIOa7v8d1teVMj-0dF8isx_0aGfrthdX-Nbba7yiiuNIxQp6R7AQCckUAd_OwaHM1J2bR-gwM9bZMBUDcdDLfXd6ug0HjCSdqd21ZtcgksdYuaMyDCrSgW0oHfA?purpose=fullsize",
+              "markdown": "![The Boy Who Bested Einstein. young Albert Einstein circa 1895 | by Kent Stolt | Thoughts And Ideas | Medium](https://images.openai.com/static-rsc-4/iRV3d5BOlBYeZ8MfdYj3af3LzcgZ4xOGGq3BTHlwE4FcHDigaRL1sq2OzU95Z-Jm70hX4gIOa7v8d1teVMj-0dF8isx_0aGfrthdX-Nbba7yiiuNIxQp6R7AQCckUAd_OwaHM1J2bR-gwM9bZMBUDcdDLfXd6ug0HjCSdqd21ZtcgksdYuaMyDCrSgW0oHfA?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.privatdozent.co/p/the-birth-of-the-institute-for-advanced",
+              "alt": "The Birth of the Institute for Advanced Study (1930)",
+              "image_url": "https://images.openai.com/static-rsc-4/n5q8QPBPXi98zBckKP7aqcaOCWejUXfkEkkMWKOUaqLNk6EnZlIFnTc0zZoArq36L-iyKCScouBV00X-jADI1OGXU7DqiEYNcqDXmiBS-qjD1kKRLfPR9px9owVstEg6nc_pv6MuUhn98tNKWSOPfFRl-EwJ1U-KzDqfluYBK00dA9kxuKC5MPggGmcTPMSL?purpose=fullsize",
+              "markdown": "![The Birth of the Institute for Advanced Study (1930)](https://images.openai.com/static-rsc-4/n5q8QPBPXi98zBckKP7aqcaOCWejUXfkEkkMWKOUaqLNk6EnZlIFnTc0zZoArq36L-iyKCScouBV00X-jADI1OGXU7DqiEYNcqDXmiBS-qjD1kKRLfPR9px9owVstEg6nc_pv6MuUhn98tNKWSOPfFRl-EwJ1U-KzDqfluYBK00dA9kxuKC5MPggGmcTPMSL?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.biography.com/scientists/a60398182/albert-einstein-solar-eclipse-proved-theory-of-relativity",
+              "alt": "Albert Einstein, General Relativity, and the 1919 Solar Eclipse",
+              "image_url": "https://images.openai.com/static-rsc-4/PkiodeXoCF7gnqwY_1CyAecpmil04psO999nHISijtVxt2V80aw5hYKsElhN0h7EiyhyvvEmOaGFdhC48-uxWkyR3yhnwqkPd7tb3LcRgxmDiq-CZG4NdRJ3Bo6O18LE3kocx3JJw2gJR7UZwg6gLp6uSnsC4i4KInbPEv6xVaj07-D7ISh8EUqDej2eQNdh?purpose=fullsize",
+              "markdown": "![Albert Einstein, General Relativity, and the 1919 Solar Eclipse](https://images.openai.com/static-rsc-4/PkiodeXoCF7gnqwY_1CyAecpmil04psO999nHISijtVxt2V80aw5hYKsElhN0h7EiyhyvvEmOaGFdhC48-uxWkyR3yhnwqkPd7tb3LcRgxmDiq-CZG4NdRJ3Bo6O18LE3kocx3JJw2gJR7UZwg6gLp6uSnsC4i4KInbPEv6xVaj07-D7ISh8EUqDej2eQNdh?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.pinterest.com/pin/359443614016480986/",
+              "alt": "Albert Einstein  is welcomed to Princeton university on his first day as a professor. (1933, professor Eisenhart on the left and p… | Fotos antigas, Einstein, Fotos",
+              "image_url": "https://images.openai.com/static-rsc-4/olGq4OOJUOmR2bh3hwPTwL6PfrV9sfgqCbPegBqxWdy-LtsopPkq_xPJcf7uR5f49qDZ3ldysjPtY5LuxzwD-X7L3Q9gd-uHaVWjSHMgIKo0-DDsyR-TdPVxaf9NjZKqC7WlyVlf3RFaANde75aBbiBcb1UTmE8_M-6oouHnEEUfufAwMDpU5TSmW2R0hmCZ?purpose=fullsize",
+              "markdown": "![Albert Einstein  is welcomed to Princeton university on his first day as a professor. (1933, professor Eisenhart on the left and p… | Fotos antigas, Einstein, Fotos](https://images.openai.com/static-rsc-4/olGq4OOJUOmR2bh3hwPTwL6PfrV9sfgqCbPegBqxWdy-LtsopPkq_xPJcf7uR5f49qDZ3ldysjPtY5LuxzwD-X7L3Q9gd-uHaVWjSHMgIKo0-DDsyR-TdPVxaf9NjZKqC7WlyVlf3RFaANde75aBbiBcb1UTmE8_M-6oouHnEEUfufAwMDpU5TSmW2R0hmCZ?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.icp.org/browse/archive/objects/albert-einstein-playing-the-violin-for-orphan-children-in-princeton-new",
+              "alt": "Albert Einstein playing the violin for orphan children in Princeton, New Jersey | International Center of Photography",
+              "image_url": "https://images.openai.com/static-rsc-4/7ObWXXmWlTpmzFmHYyreyeEGnWKKglj-QBJE5cR5HuGMu79wXkfo3aocfat8PuX1VmWdQZ9n_i2vPefpWxMs27Msrb4p2p3F0SiMG-LXqLUTwg1BVnOXL7TKrCFnil4xMUBwrbIaUoBNtNBGhp2ZAAvXTi3Cd9uuSAjnb-uxGaNpA4WJWf6TTe0bAXg2csq2?purpose=fullsize",
+              "markdown": "![Albert Einstein playing the violin for orphan children in Princeton, New Jersey | International Center of Photography](https://images.openai.com/static-rsc-4/7ObWXXmWlTpmzFmHYyreyeEGnWKKglj-QBJE5cR5HuGMu79wXkfo3aocfat8PuX1VmWdQZ9n_i2vPefpWxMs27Msrb4p2p3F0SiMG-LXqLUTwg1BVnOXL7TKrCFnil4xMUBwrbIaUoBNtNBGhp2ZAAvXTi3Cd9uuSAjnb-uxGaNpA4WJWf6TTe0bAXg2csq2?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://elpais.com/ciencia/2021-03-26/que-es-la-energia-oscura.html",
+              "alt": "¿Qué es la energía oscura? | Las científicas responden | Ciencia | EL PAÍS",
+              "image_url": "https://images.openai.com/static-rsc-4/hoAhpOAo0-r5OANdJTnvXyuEUkWpUhelpBG6qbNjPGSCwacFRy3oeom4btlObZxx86xtifA83KddUsT4jLPkX03-nSsyHBetpxicvfF1FcCDTJw62ulry7rDZxHgZdurEZ2-n-Vsw-l8VxD0pzsiIJC27M-a5dAHkqGfBheRyTk_eq_xVg3oB1h_FRudVc4c?purpose=fullsize",
+              "markdown": "![¿Qué es la energía oscura? | Las científicas responden | Ciencia | EL PAÍS](https://images.openai.com/static-rsc-4/hoAhpOAo0-r5OANdJTnvXyuEUkWpUhelpBG6qbNjPGSCwacFRy3oeom4btlObZxx86xtifA83KddUsT4jLPkX03-nSsyHBetpxicvfF1FcCDTJw62ulry7rDZxHgZdurEZ2-n-Vsw-l8VxD0pzsiIJC27M-a5dAHkqGfBheRyTk_eq_xVg3oB1h_FRudVc4c?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.stuttgarter-zeitung.de/gallery.allgemeine-relativitaetstheorie-einsteins-zweiter-geniestreich.298677b1-e1f3-41a0-a22f-968aab34155a.html/id/ad275f09-8758-477f-b523-c1228189da72",
+              "alt": "Einsteins zweiter Geniestreich",
+              "image_url": "https://images.openai.com/static-rsc-4/DKkiGxbmhp6GIzzsplC51FyCa5qmfR4Oh1TCvFIxmjzvyM3hdlLTt1xYJATWaqVJqSC_0Sxrru8kcrFb15GFVezvgK8A5iDC8CDJxkGu-DSMHcmNfb1E2g4OlNaFqjL5n8s9LUJVS0eqRbSqIQbY4Ac1A1hy86T41WJ1FmVC4wEhSmgB5pXlwjOoIkgax0oY?purpose=fullsize",
+              "markdown": "![Einsteins zweiter Geniestreich](https://images.openai.com/static-rsc-4/DKkiGxbmhp6GIzzsplC51FyCa5qmfR4Oh1TCvFIxmjzvyM3hdlLTt1xYJATWaqVJqSC_0Sxrru8kcrFb15GFVezvgK8A5iDC8CDJxkGu-DSMHcmNfb1E2g4OlNaFqjL5n8s9LUJVS0eqRbSqIQbY4Ac1A1hy86T41WJ1FmVC4wEhSmgB5pXlwjOoIkgax0oY?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_34620_Albert_Einstein.jpg",
+              "alt": "File:PikiWiki Israel 34620 Albert Einstein.jpg - Wikimedia Commons",
+              "image_url": "https://images.openai.com/static-rsc-4/mRpRtCXdrupo8Yn_L-rhGtDlOVWEEeKnJbdrh3C2-SP7DrF_iY_gfQFu6XsJ_udonUcSKe_diIxg5-93Zj5MHuqp3NmNnwEtv1eWfqPDYS3ce5I668fO39el0H1kFByU1n3iLGIvzPZyfsmq-0Avojddm8LV9C5_ywN5hrH5W_Vzq2z6-p4g3VlH-QE2oP-u?purpose=fullsize",
+              "markdown": "![File:PikiWiki Israel 34620 Albert Einstein.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/mRpRtCXdrupo8Yn_L-rhGtDlOVWEEeKnJbdrh3C2-SP7DrF_iY_gfQFu6XsJ_udonUcSKe_diIxg5-93Zj5MHuqp3NmNnwEtv1eWfqPDYS3ce5I668fO39el0H1kFByU1n3iLGIvzPZyfsmq-0Avojddm8LV9C5_ywN5hrH5W_Vzq2z6-p4g3VlH-QE2oP-u?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://paw.princeton.edu/article/throwbackthursday-einstein-princeton",
+              "alt": "#ThrowbackThursday: Einstein in Princeton | Princeton Alumni Weekly",
+              "image_url": "https://images.openai.com/static-rsc-4/UfXRrhuwVSjBNNI2skxwMyWjaFN2bGRoZr0fCQosFHZhJ7fQmsGQV1f7yoP4WVAelkSGrGKj8ULeasAOOOG2S165PIdRixOj3OqCSls07ogjRott7WMW__p7ooCWBCkt6CrAE8dRJM_es8Q6F4YGNZUvJEbN3-lF59GoaVkiLS1T652gBSbjL-q_5nCcxf3o?purpose=fullsize",
+              "markdown": "![#ThrowbackThursday: Einstein in Princeton | Princeton Alumni Weekly](https://images.openai.com/static-rsc-4/UfXRrhuwVSjBNNI2skxwMyWjaFN2bGRoZr0fCQosFHZhJ7fQmsGQV1f7yoP4WVAelkSGrGKj8ULeasAOOOG2S165PIdRixOj3OqCSls07ogjRott7WMW__p7ooCWBCkt6CrAE8dRJM_es8Q6F4YGNZUvJEbN3-lF59GoaVkiLS1T652gBSbjL-q_5nCcxf3o?purpose=fullsize)"
+            },
+            {
+              "type": "chat_gpt_images_element",
+              "url": "https://www.art.com/products/p52929472463-sa-i11469138/lucien-aigner-albert-einstein-at-princeton-1940.htm?srsltid=AfmBOopTqo_xCh_2rzRpNYad-1j2Bcfbu0ogwucaDJXrKu2ozmnZ_o7I",
+              "alt": "Albert Einstein at Princeton, 1940 Photographic Print - Lucien Aigner | Art.com",
+              "image_url": "https://images.openai.com/static-rsc-4/uCu0Gi4zyEjDEX21jStawc0MiJYD40T3ljGoaMHxaGwzpls1xzwE6VuZSf0XJ7crdBFTd-ovbm0DAr9Hzjs-RIxKHCqJZLL_iBxBnFxCDBchVfQwVz0fqmpT433hJSbmBRrOq71ahBpv6_oRVMy0bb0aH-SI_rESDJ6w_7KMwjAjr5OFh1NS6dUlH30eZrkM?purpose=fullsize",
+              "markdown": "![Albert Einstein at Princeton, 1940 Photographic Print - Lucien Aigner | Art.com](https://images.openai.com/static-rsc-4/uCu0Gi4zyEjDEX21jStawc0MiJYD40T3ljGoaMHxaGwzpls1xzwE6VuZSf0XJ7crdBFTd-ovbm0DAr9Hzjs-RIxKHCqJZLL_iBxBnFxCDBchVfQwVz0fqmpT433hJSbmBRrOq71ahBpv6_oRVMy0bb0aH-SI_rESDJ6w_7KMwjAjr5OFh1NS6dUlH30eZrkM?purpose=fullsize)"
+            }
+          ]
+        },
+        {
+          "type": "chat_gpt_text",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "markdown": "\n\n- **1879\\:** Born in Germany.\n- **1902\\:** Started working at the Swiss Patent Office.\n- **1905\\:** Published groundbreaking scientific papers, known as his miracle year.\n- **1915\\:** Completed his general theory of relativity.\n- **1921\\:** Awarded the Nobel Prize in Physics.\n- **1933\\:** Left Nazi Germany and moved to the United States.\n- **1955\\:** Died in Princeton, New Jersey.\n\n[www.history.com](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)[ahf.nuclearmuseum.org](https://ahf.nuclearmuseum.org/ahf/profile/albert-einstein/?utm_source=chatgpt.com)\n\n## Learn more\n\nHere are some useful resources\\:\n\n- [Max Planck Society – Einstein biography](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)\n- [University of Zurich – Einstein's scientific discoveries](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n- [History.com – Albert Einstein's life](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)\n- [Stanford Encyclopedia of Philosophy – Einstein](https://plato.stanford.edu/entries/einstein-philscience/?utm_source=chatgpt.com)\n\n**What would you like to explore about Einstein?** His personal life, intelligence and IQ, famous quotes, discoveries, or the theory of relativity?",
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Albert Einstein",
+              "snippet": null,
+              "domain": "www.history.com",
+              "url": "https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "HISTORY",
+              "publication_date": "2009-10-27 00:00:00 +00:00",
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Albert Einstein",
+              "snippet": null,
+              "domain": "ahf.nuclearmuseum.org",
+              "url": "https://ahf.nuclearmuseum.org/ahf/profile/albert-einstein/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": "Nuclear Museum",
+              "publication_date": null,
+              "markdown": null
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Max Planck Society – Einstein biography",
+              "snippet": null,
+              "domain": "www.nobel.mpg.de",
+              "url": "https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Max Planck Society – Einstein biography](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "University of Zurich – Einstein's scientific discoveries",
+              "snippet": null,
+              "domain": "www.uzh.ch",
+              "url": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[University of Zurich – Einstein's scientific discoveries](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "History.com – Albert Einstein's life",
+              "snippet": null,
+              "domain": "www.history.com",
+              "url": "https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[History.com – Albert Einstein's life](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)"
+            },
+            {
+              "type": "chat_gpt_source",
+              "title": "Stanford Encyclopedia of Philosophy – Einstein",
+              "snippet": null,
+              "domain": "plato.stanford.edu",
+              "url": "https://plato.stanford.edu/entries/einstein-philscience/?utm_source=chatgpt.com",
+              "thumbnail": null,
+              "source_name": null,
+              "publication_date": null,
+              "markdown": "[Stanford Encyclopedia of Philosophy – Einstein](https://plato.stanford.edu/entries/einstein-philscience/?utm_source=chatgpt.com)"
+            }
+          ],
+          "brand_entities": null
+        }
+      ]
+    }
+  ]
+}

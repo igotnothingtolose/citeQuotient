@@ -1,0 +1,257 @@
+{
+  "id": "12041753-3391-0626-0000-cac20356c824",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0278 sec.",
+  "cost": 0,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "ai_optimization",
+    "gemini",
+    "llm_scraper",
+    "task_get",
+    "advanced",
+    "12041753-3391-0626-0000-cac20356c824"
+  ],
+  "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "gemini",
+    "keyword": "best vitamin c serum under 1000 in india",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C04|gemini|2",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best vitamin c serum under 1000 in india",
+      "location_code": 2356,
+      "language_code": "en",
+      "model": "4 Hydrogen",
+      "datetime": "2026-12-04 17:54:28 +00:00",
+      "markdown": "The best Vitamin C serums under ₹1,000 in India use **Ethyl Ascorbic Acid**—a stable, non-irritating derivative that resists oxidation in warm, humid climates.[www.clariv.in](https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=Enhanced%20with%20antioxidants%20for%20daily%20environmental%20protection.,15%25%20Vitamin%20C%20Face%20Serum.%20Price%3A%20%E2%82%B9899.)\n\n### Top Vitamin C Serums Under ₹1,000\n\n| Product | Active Ingredients | Approx. Price | Best For |\n| :--- | :--- | :--- | :--- |\n| **Minimalist 10% Vitamin C Serum** | 10% Ethyl Ascorbic Acid, Centella Asiatica | ₹699 (30 ml) | Beginners & sensitive skin |\n| **Minimalist 16% Vitamin C Serum** | 16% Ethyl Ascorbic Acid, Vitamin E, Ferulic Acid | ₹599 (20 ml) | Stubborn dullness & experienced users |\n| **Deconstruct 10% Vitamin C Serum** | 10% Vitamin C, Ferulic Acid, Centella, Panthenol | ₹549 – ₹699 (30 ml) | Sensitive or easily irritated skin |\n| **Plum 15% Vitamin C Face Serum** | 15% Ethyl Ascorbic Acid, Kakadu Plum, Mandarin | ₹790 – ₹899 (30 ml) | Dull, sun-damaged skin & quick glow |\n| **Dot & Key 10% Vitamin C + E Serum** | 10% Ethyl Ascorbic Acid, Vitamin E, Niacinamide, Alpha Arbutin | ₹595 – ₹695 (30 ml) | Oily, acne-prone skin & dark spots |\n| **Dr. Sheth's Ceramide & 10% Vitamin C** | 10% Ethyl Ascorbic Acid, Ferulic Acid, Ceramides | ₹599 – ₹699 (30 ml) | Dry or damaged skin barriers |\n| **WishCare Super Bright C16 Serum** | 16% Vitamin C, Ferulic Acid, Vitamin E | ₹699 (30 ml) | Uneven skin tone & pigmentation |\n\n### How to Pick the Right One\n\n* **First-time users:** Start with a **10% concentration** (like Minimalist 10% or Deconstruct) to avoid redness or tingling.[www.flipkart.com](https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=So%2C%20go%20for%20the%20serums%20that%20are,can%20get%20improved%20protection%20from%20UV%20damage.)\n* **Oily or acne-prone skin:** Choose lightweight, water-based formulas paired with niacinamide (like Dot & Key).[www.flipkart.com](https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=Hydrating%20Vitamin%20C%3A%20Have%20a%20look%20at,cause%20any%20severe%20irritation%20to%20sensitive%20skin.)\n* **Dry skin:** Look for added hydrating or barrier-repair ingredients like ceramides, panthenol, or hyaluronic acid (like Dr. Sheth's or Deconstruct).[www.flipkart.com](https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=Hydrating%20Vitamin%20C%3A%20Have%20a%20look%20at,cause%20any%20severe%20irritation%20to%20sensitive%20skin.)\n* **Usage tip:** Apply 2–3 drops to clean skin in the morning, follow with moisturizer, and **always wear sunscreen (SPF 30+)** to prevent sun sensitivity and get the best brightening results.[www.clariv.in](https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=*%20Good%20Vibes%20Vitamin%20C%20%26%20B3,Always%20follow%20with%20SPF%20during%20the%20day.)\n\nRecommend a serum based on my skin type -> Help me pick the best Vitamin C serum under 1000 based on my skin type and main skin concerns.\n\nExplain how to layer Vitamin C with other products -> How do I properly layer Vitamin C serum with cleanser, moisturizer, sunscreen, and other actives?",
+      "sources": [
+        {
+          "type": "gemini_source",
+          "title": "Top Vitamin C Serums Under ₹1000 with Antioxidant Power - Clariv",
+          "snippet": "Enhanced with antioxidants for daily environmental protection. Best For: \nAll skin types, especially acne-prone or uneven skin tone. Shop now at \nclariv.in for ra...",
+          "domain": "www.clariv.in",
+          "url": "https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=Enhanced%20with%20antioxidants%20for%20daily%20environmental%20protection.,15%25%20Vitamin%20C%20Face%20Serum.%20Price%3A%20%E2%82%B9899.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTiKv1nV9fZ4UZF4A-1aGEq0pRiVeeAtIUhfXU9ia4m20xKuafAlYAXt5Sp7ucTXoLN2fMkQ5gpC1PmIu509uF6KsuhwL04gYU",
+          "source_name": "Clariv",
+          "publication_date": null,
+          "markdown": "The best Vitamin C serums under ₹1,000 in India use **Ethyl Ascorbic Acid**—a stable, non-irritating derivative that resists oxidation in warm, humid climates."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serums for Bright & Glowing Skin - Flipkart",
+          "snippet": "So, go for the serums that are available in airless pumps or dark glass \nbottles. * Concentration Percentage: In general, starting with a 10% \nvitamin C serum can...",
+          "domain": "www.flipkart.com",
+          "url": "https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=So%2C%20go%20for%20the%20serums%20that%20are,can%20get%20improved%20protection%20from%20UV%20damage.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8jV960pL55Lb2Sfat645hIPdGfaQOWLGhDliu87YOjroVHQVTGErTX8UI2y19NLdza8wJ6q7ihC6cu-5t1My2Ki44eCCvXPqdly8",
+          "source_name": "Flipkart",
+          "publication_date": null,
+          "markdown": "Start with a **10% concentration** (like Minimalist 10% or Deconstruct) to avoid redness or tingling."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serums for Bright & Glowing Skin - Flipkart",
+          "snippet": "Hydrating Vitamin C: Have a look at the vitamin C serums that are also rich \nin hyaluronic acid. They can offer adequate hydration for dry skin. Oil- \nfree Serums...",
+          "domain": "www.flipkart.com",
+          "url": "https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=Hydrating%20Vitamin%20C%3A%20Have%20a%20look%20at,cause%20any%20severe%20irritation%20to%20sensitive%20skin.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8jV960pL55Lb2Sfat645hIPdGfaQOWLGhDliu87YOjroVHQVTGErTX8UI2y19NLdza8wJ6q7ihC6cu-5t1My2Ki44eCCvXPqdly8",
+          "source_name": "Flipkart",
+          "publication_date": null,
+          "markdown": "Choose lightweight, water-based formulas paired with niacinamide (like Dot & Key)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Best Vitamin C Serums for Bright & Glowing Skin - Flipkart",
+          "snippet": "Hydrating Vitamin C: Have a look at the vitamin C serums that are also rich \nin hyaluronic acid. They can offer adequate hydration for dry skin. Oil- \nfree Serums...",
+          "domain": "www.flipkart.com",
+          "url": "https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=Hydrating%20Vitamin%20C%3A%20Have%20a%20look%20at,cause%20any%20severe%20irritation%20to%20sensitive%20skin.",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8jV960pL55Lb2Sfat645hIPdGfaQOWLGhDliu87YOjroVHQVTGErTX8UI2y19NLdza8wJ6q7ihC6cu-5t1My2Ki44eCCvXPqdly8",
+          "source_name": "Flipkart",
+          "publication_date": null,
+          "markdown": "Look for added hydrating or barrier-repair ingredients like ceramides, panthenol, or hyaluronic acid (like Dr. Sheth's or Deconstruct)."
+        },
+        {
+          "type": "gemini_source",
+          "title": "Top Vitamin C Serums Under ₹1000 with Antioxidant Power - Clariv",
+          "snippet": "* Good Vibes Vitamin C & B3 Serum. Price: ₹295. Key Ingredients: Vitamin C, \nNiacinamide. Why It's Great: * Budget-friendly and beginner-safe. * Helps \nwith spots...",
+          "domain": "www.clariv.in",
+          "url": "https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=*%20Good%20Vibes%20Vitamin%20C%20%26%20B3,Always%20follow%20with%20SPF%20during%20the%20day.",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTiKv1nV9fZ4UZF4A-1aGEq0pRiVeeAtIUhfXU9ia4m20xKuafAlYAXt5Sp7ucTXoLN2fMkQ5gpC1PmIu509uF6KsuhwL04gYU",
+          "source_name": "Clariv",
+          "publication_date": null,
+          "markdown": "Apply 2–3 drops to clean skin in the morning, follow with moisturizer, and **always wear sunscreen (SPF 30+)** to prevent sun sensitivity and get the best brightening results."
+        }
+      ],
+      "se_results_count": 0,
+      "item_types": [
+        "gemini_text",
+        "gemini_table"
+      ],
+      "items_count": 7,
+      "items": [
+        {
+          "type": "gemini_text",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "markdown": "The best Vitamin C serums under ₹1,000 in India use **Ethyl Ascorbic Acid**—a stable, non-irritating derivative that resists oxidation in warm, humid climates.[www.clariv.in](https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=Enhanced%20with%20antioxidants%20for%20daily%20environmental%20protection.,15%25%20Vitamin%20C%20Face%20Serum.%20Price%3A%20%E2%82%B9899.)",
+          "original_text": "The best Vitamin C serums under ₹1,000 in India use Ethyl Ascorbic Acid—a stable, non-irritating derivative that resists oxidation in warm, humid climates.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Top Vitamin C Serums Under ₹1000 with Antioxidant Power - Clariv",
+              "snippet": "Enhanced with antioxidants for daily environmental protection. Best For: \nAll skin types, especially acne-prone or uneven skin tone. Shop now at \nclariv.in for ra...",
+              "domain": "www.clariv.in",
+              "url": "https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=Enhanced%20with%20antioxidants%20for%20daily%20environmental%20protection.,15%25%20Vitamin%20C%20Face%20Serum.%20Price%3A%20%E2%82%B9899.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTiKv1nV9fZ4UZF4A-1aGEq0pRiVeeAtIUhfXU9ia4m20xKuafAlYAXt5Sp7ucTXoLN2fMkQ5gpC1PmIu509uF6KsuhwL04gYU",
+              "source_name": "Clariv",
+              "publication_date": null,
+              "markdown": "The best Vitamin C serums under ₹1,000 in India use **Ethyl Ascorbic Acid**—a stable, non-irritating derivative that resists oxidation in warm, humid climates."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "markdown": "### Top Vitamin C Serums Under ₹1,000",
+          "original_text": "Top Vitamin C Serums Under ₹1,000",
+          "sources": null
+        },
+        {
+          "type": "gemini_table",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "markdown": "| Product | Active Ingredients | Approx. Price | Best For |\n| :--- | :--- | :--- | :--- |\n| **Minimalist 10% Vitamin C Serum** | 10% Ethyl Ascorbic Acid, Centella Asiatica | ₹699 (30 ml) | Beginners & sensitive skin |\n| **Minimalist 16% Vitamin C Serum** | 16% Ethyl Ascorbic Acid, Vitamin E, Ferulic Acid | ₹599 (20 ml) | Stubborn dullness & experienced users |\n| **Deconstruct 10% Vitamin C Serum** | 10% Vitamin C, Ferulic Acid, Centella, Panthenol | ₹549 – ₹699 (30 ml) | Sensitive or easily irritated skin |\n| **Plum 15% Vitamin C Face Serum** | 15% Ethyl Ascorbic Acid, Kakadu Plum, Mandarin | ₹790 – ₹899 (30 ml) | Dull, sun-damaged skin & quick glow |\n| **Dot & Key 10% Vitamin C + E Serum** | 10% Ethyl Ascorbic Acid, Vitamin E, Niacinamide, Alpha Arbutin | ₹595 – ₹695 (30 ml) | Oily, acne-prone skin & dark spots |\n| **Dr. Sheth's Ceramide & 10% Vitamin C** | 10% Ethyl Ascorbic Acid, Ferulic Acid, Ceramides | ₹599 – ₹699 (30 ml) | Dry or damaged skin barriers |\n| **WishCare Super Bright C16 Serum** | 16% Vitamin C, Ferulic Acid, Vitamin E | ₹699 (30 ml) | Uneven skin tone & pigmentation |",
+          "original_text": "Product\tActive Ingredients\tApprox. Price\tBest For\nMinimalist 10% Vitamin C Serum\t10% Ethyl Ascorbic Acid, Centella Asiatica\t₹699 (30 ml)\tBeginners & sensitive skin\nMinimalist 16% Vitamin C Serum\t16% Ethyl Ascorbic Acid, Vitamin E, Ferulic Acid\t₹599 (20 ml)\tStubborn dullness & experienced users\nDeconstruct 10% Vitamin C Serum\t10% Vitamin C, Ferulic Acid, Centella, Panthenol\t₹549 – ₹699 (30 ml)\tSensitive or easily irritated skin\nPlum 15% Vitamin C Face Serum\t15% Ethyl Ascorbic Acid, Kakadu Plum, Mandarin\t₹790 – ₹899 (30 ml)\tDull, sun-damaged skin & quick glow\nDot & Key 10% Vitamin C + E Serum\t10% Ethyl Ascorbic Acid, Vitamin E, Niacinamide, Alpha Arbutin\t₹595 – ₹695 (30 ml)\tOily, acne-prone skin & dark spots\nDr. Sheth's Ceramide & 10% Vitamin C\t10% Ethyl Ascorbic Acid, Ferulic Acid, Ceramides\t₹599 – ₹699 (30 ml)\tDry or damaged skin barriers\nWishCare Super Bright C16 Serum\t16% Vitamin C, Ferulic Acid, Vitamin E\t₹699 (30 ml)\tUneven skin tone & pigmentation",
+          "table": {
+            "table_header": [
+              "Product",
+              "Active Ingredients",
+              "Approx. Price",
+              "Best For"
+            ],
+            "table_content": [
+              [
+                "Minimalist 10% Vitamin C Serum",
+                "10% Ethyl Ascorbic Acid, Centella Asiatica",
+                "₹699 (30 ml)",
+                "Beginners & sensitive skin"
+              ],
+              [
+                "Minimalist 16% Vitamin C Serum",
+                "16% Ethyl Ascorbic Acid, Vitamin E, Ferulic Acid",
+                "₹599 (20 ml)",
+                "Stubborn dullness & experienced users"
+              ],
+              [
+                "Deconstruct 10% Vitamin C Serum",
+                "10% Vitamin C, Ferulic Acid, Centella, Panthenol",
+                "₹549 – ₹699 (30 ml)",
+                "Sensitive or easily irritated skin"
+              ],
+              [
+                "Plum 15% Vitamin C Face Serum",
+                "15% Ethyl Ascorbic Acid, Kakadu Plum, Mandarin",
+                "₹790 – ₹899 (30 ml)",
+                "Dull, sun-damaged skin & quick glow"
+              ],
+              [
+                "Dot & Key 10% Vitamin C + E Serum",
+                "10% Ethyl Ascorbic Acid, Vitamin E, Niacinamide, Alpha Arbutin",
+                "₹595 – ₹695 (30 ml)",
+                "Oily, acne-prone skin & dark spots"
+              ],
+              [
+                "Dr. Sheth's Ceramide & 10% Vitamin C",
+                "10% Ethyl Ascorbic Acid, Ferulic Acid, Ceramides",
+                "₹599 – ₹699 (30 ml)",
+                "Dry or damaged skin barriers"
+              ],
+              [
+                "WishCare Super Bright C16 Serum",
+                "16% Vitamin C, Ferulic Acid, Vitamin E",
+                "₹699 (30 ml)",
+                "Uneven skin tone & pigmentation"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 3,
+          "rank_absolute": 4,
+          "markdown": "### How to Pick the Right One",
+          "original_text": "How to Pick the Right One",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 4,
+          "rank_absolute": 5,
+          "markdown": "* **First-time users:** Start with a **10% concentration** (like Minimalist 10% or Deconstruct) to avoid redness or tingling.[www.flipkart.com](https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=So%2C%20go%20for%20the%20serums%20that%20are,can%20get%20improved%20protection%20from%20UV%20damage.)\n* **Oily or acne-prone skin:** Choose lightweight, water-based formulas paired with niacinamide (like Dot & Key).[www.flipkart.com](https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=Hydrating%20Vitamin%20C%3A%20Have%20a%20look%20at,cause%20any%20severe%20irritation%20to%20sensitive%20skin.)\n* **Dry skin:** Look for added hydrating or barrier-repair ingredients like ceramides, panthenol, or hyaluronic acid (like Dr. Sheth's or Deconstruct).[www.flipkart.com](https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=Hydrating%20Vitamin%20C%3A%20Have%20a%20look%20at,cause%20any%20severe%20irritation%20to%20sensitive%20skin.)\n* **Usage tip:** Apply 2–3 drops to clean skin in the morning, follow with moisturizer, and **always wear sunscreen (SPF 30+)** to prevent sun sensitivity and get the best brightening results.[www.clariv.in](https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=*%20Good%20Vibes%20Vitamin%20C%20%26%20B3,Always%20follow%20with%20SPF%20during%20the%20day.)",
+          "original_text": "First-time users: Start with a 10% concentration (like Minimalist 10% or Deconstruct) to avoid redness or tingling.\nOily or acne-prone skin: Choose lightweight, water-based formulas paired with niacinamide (like Dot & Key).\nDry skin: Look for added hydrating or barrier-repair ingredients like ceramides, panthenol, or hyaluronic acid (like Dr. Sheth's or Deconstruct).\nUsage tip: Apply 2–3 drops to clean skin in the morning, follow with moisturizer, and always wear sunscreen (SPF 30+) to prevent sun sensitivity and get the best brightening results.",
+          "sources": [
+            {
+              "type": "gemini_source",
+              "title": "Best Vitamin C Serums for Bright & Glowing Skin - Flipkart",
+              "snippet": "So, go for the serums that are available in airless pumps or dark glass \nbottles. * Concentration Percentage: In general, starting with a 10% \nvitamin C serum can...",
+              "domain": "www.flipkart.com",
+              "url": "https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=So%2C%20go%20for%20the%20serums%20that%20are,can%20get%20improved%20protection%20from%20UV%20damage.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8jV960pL55Lb2Sfat645hIPdGfaQOWLGhDliu87YOjroVHQVTGErTX8UI2y19NLdza8wJ6q7ihC6cu-5t1My2Ki44eCCvXPqdly8",
+              "source_name": "Flipkart",
+              "publication_date": null,
+              "markdown": "Start with a **10% concentration** (like Minimalist 10% or Deconstruct) to avoid redness or tingling."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Best Vitamin C Serums for Bright & Glowing Skin - Flipkart",
+              "snippet": "Hydrating Vitamin C: Have a look at the vitamin C serums that are also rich \nin hyaluronic acid. They can offer adequate hydration for dry skin. Oil- \nfree Serums...",
+              "domain": "www.flipkart.com",
+              "url": "https://www.flipkart.com/q/vitamin-c-serum-for-skin#:~:text=Hydrating%20Vitamin%20C%3A%20Have%20a%20look%20at,cause%20any%20severe%20irritation%20to%20sensitive%20skin.",
+              "thumbnail": "https://encrypted-tbn0.gstatic.com/favicon-tbn?q=tbn%3AANd9GcT8jV960pL55Lb2Sfat645hIPdGfaQOWLGhDliu87YOjroVHQVTGErTX8UI2y19NLdza8wJ6q7ihC6cu-5t1My2Ki44eCCvXPqdly8",
+              "source_name": "Flipkart",
+              "publication_date": null,
+              "markdown": "Choose lightweight, water-based formulas paired with niacinamide (like Dot & Key)."
+            },
+            {
+              "type": "gemini_source",
+              "title": "Top Vitamin C Serums Under ₹1000 with Antioxidant Power - Clariv",
+              "snippet": "* Good Vibes Vitamin C & B3 Serum. Price: ₹295. Key Ingredients: Vitamin C, \nNiacinamide. Why It's Great: * Budget-friendly and beginner-safe. * Helps \nwith spots...",
+              "domain": "www.clariv.in",
+              "url": "https://www.clariv.in/top-vitamin-c-serums-under-indian-rupee1000-with-antioxidant-power-featuring-clarivin#:~:text=*%20Good%20Vibes%20Vitamin%20C%20%26%20B3,Always%20follow%20with%20SPF%20during%20the%20day.",
+              "thumbnail": "https://encrypted-tbn3.gstatic.com/favicon-tbn?q=tbn%3AANd9GcTiKv1nV9fZ4UZF4A-1aGEq0pRiVeeAtIUhfXU9ia4m20xKuafAlYAXt5Sp7ucTXoLN2fMkQ5gpC1PmIu509uF6KsuhwL04gYU",
+              "source_name": "Clariv",
+              "publication_date": null,
+              "markdown": "Apply 2–3 drops to clean skin in the morning, follow with moisturizer, and **always wear sunscreen (SPF 30+)** to prevent sun sensitivity and get the best brightening results."
+            }
+          ]
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 5,
+          "rank_absolute": 6,
+          "markdown": "Recommend a serum based on my skin type -> Help me pick the best Vitamin C serum under 1000 based on my skin type and main skin concerns.",
+          "original_text": "Recommend a serum based on my skin type -> Help me pick the best Vitamin C serum under 1000 based on my skin type and main skin concerns.",
+          "sources": null
+        },
+        {
+          "type": "gemini_text",
+          "rank_group": 6,
+          "rank_absolute": 7,
+          "markdown": "Explain how to layer Vitamin C with other products -> How do I properly layer Vitamin C serum with cleanser, moisturizer, sunscreen, and other actives?",
+          "original_text": "Explain how to layer Vitamin C with other products -> How do I properly layer Vitamin C serum with cleanser, moisturizer, sunscreen, and other actives?",
+          "sources": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "12041753-3391-0066-0000-8fb777362405",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0242 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-8fb777362405"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "ai_mode",
+    "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "B10|ai_mode|3",
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "छोटे व्यवसाय के लिए सबसे अच्छा CRM सॉफ्टवेयर कौन सा है",
+      "type": "ai_mode",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=%E0%A4%9B%E0%A5%8B%E0%A4%9F%E0%A5%87%20%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A4%BE%E0%A4%AF%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87%20%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE%20CRM%20%E0%A4%B8%E0%A5%89%E0%A4%AB%E0%A5%8D%E0%A4%9F%E0%A4%B5%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%95%E0%A5%8C%E0%A4%A8%20%E0%A4%B8%E0%A4%BE%20%E0%A4%B9%E0%A5%88&hl=en&gl=IN&udm=50&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:54:11 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview"
+      ],
+      "se_results_count": 0,
+      "items_count": 1,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[2]/div[1]/div[11]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[1]/div[1]/div[3]",
+          "markdown": "छोटे व्यवसायों (Small Business) के लिए सबसे अच्छा CRM सॉफ्टवेयर ` [Highlight start] इस बात पर निर्भर करता है कि आपकी ज़रूरतें क्या हैं—जैसे आपका बजट क्या है, टीम का आकार कितना है, और आपको किस तरह के फीचर्स चाहिए [Highlight end] `।\n\nवैश्विक और भारतीय बाजार में छोटे व्यवसायों के लिए कुछ **शीर्ष CRM सॉफ्टवेयर** उनकी खासियत के आधार पर नीचे दिए गए हैं:\n\n1. **HubSpot CRM** \n\t- **किसके लिए बेहतरीन है:** ऑल-इन-वन (Marketing, Sales, Service) और फ्री शुरुआत के लिए।\n\t- **मुख्य खासियत:** इसका फ्री वर्जन बेहद लोकप्रिय है जिसमें अनलिमिटेड यूजर्स और बेसिक कॉन्टैक्ट मैनेजमेंट की सुविधा मिलती है। इसे चलाना आसान है और व्यवसाय बढ़ने के साथ इसके पेड प्लान में अपग्रेड किया जा सकता है।\n\t- **अधिक जानकारी:** HubSpot CRM[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n2. **Zoho CRM** \n\t- **किसके लिए बेहतरीन है:** कम कीमत में ढेरों फीचर्स और भारतीय व्यवसायों के लिए।\n\t- **मुख्य खासियत:** यह छोटे व्यवसायों के बीच काफी किफायती और लोकप्रिय है। इसमें 3 उपयोगकर्ताओं तक के लिए फ्री प्लान मिलता है और इसके जिया (Zia) AI असिस्टेंट की मदद से कॉलिंग और लीड ट्रैकिंग आसान हो जाती है। यह अकाउंटिंग और इन्वेंटरी टूल्स के साथ आसानी से जुड़ जाता है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)[[2]](https://www.youtube.com/watch?v=rdLAoQO_cl0&t=349)\n3. **Pipedrive** \n\t- **किसके लिए बेहतरीन है:** सेल्स-फोकस्ड टीमों के लिए।\n\t- **मुख्य खासियत:** इसका विजुअल पाइपलाइन इंटरफेस बहुत साफ और आसान है। यह सेल्स डील, फॉलो-अप और डेली एक्टिविटी को ट्रैक करने के लिए सबसे अच्छा माना जाता है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n4. **Freshsales (Freshworks)** \n\t- **किसके लिए बेहतरीन है:** ईमेल, फोन, चैट और एआई (AI) फीचर्स वाले सरल सीआरएम के लिए।\n\t- **मुख्य खासियत:** छोटे भारतीय और ग्लोबल व्यवसायों के लिए यह काफी यूजर-फ्रेंडली है। इसमें इनबिल्ट फोन और ईमेल ट्रैकिंग की सुविधा मिलती है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n5. **Salesforce Starter Suite** \n\t- **किसके लिए बेहतरीन है:** भविष्य में बड़े स्तर पर विस्तार (Scale) करने वाले व्यवसायों के लिए।\n\t- **मुख्य खासियत:** यह दुनिया का सबसे बड़ा सीआरएम प्लेटफॉर्म है। छोटे व्यवसायों के लिए इसका 'Starter Suite' कम खर्च पर प्रोफेशनल टूल्स देता है, हालांकि इसे सेट अप करने के लिए थोड़ी ट्रेनिंग की ज़रूरत होती है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n\n#### आपके व्यवसाय के लिए कौन सा सही रहेगा?\n\n- यदि आप **बिना किसी खर्च के शुरुआत** करना चाहते हैं: **HubSpot CRM** चुनें।\n- यदि आप **किफायती दाम में ज्यादा फीचर्स** चाहते हैं (खासकर भारत में): **Zoho CRM** चुनें।\n- यदि आपकी टीम का पूरा ध्यान **सेल्स और डील्स** पर है: **Pipedrive** चुनें।\n- यदि आपको **ईमेल, कॉलिंग और चैट** एक ही जगह चाहिए: **Freshsales** चुनें।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n\nक्या आप बता सकते हैं कि आपका व्यवसाय किस तरह का है (जैसे- रिटेल, सर्विस, मैन्युफैक्चरिंग या ई-कॉमर्स) और आपकी टीम में कितने लोग हैं? इससे मैं आपको बिल्कुल सही CRM चुनने में मदद कर सकता हूँ।",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "छोटे व्यवसायों (Small Business) के लिए सबसे अच्छा CRM सॉफ्टवेयर  [Highlight start] इस बात पर निर्भर करता है कि आपकी ज़रूरतें क्या हैं—जैसे आपका बजट क्या है, टीम का आकार कितना है, और आपको किस तरह के फीचर्स चाहिए [Highlight end] ।",
+              "markdown": "छोटे व्यवसायों (Small Business) के लिए सबसे अच्छा CRM सॉफ्टवेयर ` [Highlight start] इस बात पर निर्भर करता है कि आपकी ज़रूरतें क्या हैं—जैसे आपका बजट क्या है, टीम का आकार कितना है, और आपको किस तरह के फीचर्स चाहिए [Highlight end] `।",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "वैश्विक और भारतीय बाजार में छोटे व्यवसायों के लिए कुछ शीर्ष CRM सॉफ्टवेयर उनकी खासियत के आधार पर नीचे दिए गए हैं:",
+              "markdown": "वैश्विक और भारतीय बाजार में छोटे व्यवसायों के लिए कुछ **शीर्ष CRM सॉफ्टवेयर** उनकी खासियत के आधार पर नीचे दिए गए हैं:",
+              "links": null,
+              "images": null,
+              "references": null
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "HubSpot CRM किसके लिए बेहतरीन है: ऑल-इन-वन (Marketing, Sales, Service) और फ्री शुरुआत के लिए। मुख्य खासियत: इसका फ्री वर्जन बेहद लोकप्रिय है जिसमें अनलिमिटेड यूजर्स और बेसिक कॉन्टैक्ट मैनेजमेंट की सुविधा मिलती है। इसे चलाना आसान है और व्यवसाय बढ़ने के साथ इसके पेड प्लान में अपग्रेड किया जा सकता है। अधिक जानकारी: HubSpot CRM HubSpot CRM Zoho CRM किसके लिए बेहतरीन है: कम कीमत में ढेरों फीचर्स और भारतीय व्यवसायों के लिए। मुख्य खासियत: यह छोटे व्यवसायों के बीच काफी किफायती और लोकप्रिय है। इसमें 3 उपयोगकर्ताओं तक के लिए फ्री प्लान मिलता है और इसके जिया (Zia) AI असिस्टेंट की मदद से कॉलिंग और लीड ट्रैकिंग आसान हो जाती है। यह अकाउंटिंग और इन्वेंटरी टूल्स के साथ आसानी से जुड़ जाता है। Pipedrive किसके लिए बेहतरीन है: सेल्स-फोकस्ड टीमों के लिए। मुख्य खासियत: इसका विजुअल पाइपलाइन इंटरफेस बहुत साफ और आसान है। यह सेल्स डील, फॉलो-अप और डेली एक्टिविटी को ट्रैक करने के लिए सबसे अच्छा माना जाता है। Freshsales (Freshworks) किसके लिए बेहतरीन है: ईमेल, फोन, चैट और एआई (AI) फीचर्स वाले सरल सीआरएम के लिए। मुख्य खासियत: छोटे भारतीय और ग्लोबल व्यवसायों के लिए यह काफी यूजर-फ्रेंडली है। इसमें इनबिल्ट फोन और ईमेल ट्रैकिंग की सुविधा मिलती है। Salesforce Starter Suite किसके लिए बेहतरीन है: भविष्य में बड़े स्तर पर विस्तार (Scale) करने वाले व्यवसायों के लिए। मुख्य खासियत: यह दुनिया का सबसे बड़ा सीआरएम प्लेटफॉर्म है। छोटे व्यवसायों के लिए इसका 'Starter Suite' कम खर्च पर प्रोफेशनल टूल्स देता है, हालांकि इसे सेट अप करने के लिए थोड़ी ट्रेनिंग की ज़रूरत होती है।",
+              "markdown": "1. **HubSpot CRM** \n\t- **किसके लिए बेहतरीन है:** ऑल-इन-वन (Marketing, Sales, Service) और फ्री शुरुआत के लिए।\n\t- **मुख्य खासियत:** इसका फ्री वर्जन बेहद लोकप्रिय है जिसमें अनलिमिटेड यूजर्स और बेसिक कॉन्टैक्ट मैनेजमेंट की सुविधा मिलती है। इसे चलाना आसान है और व्यवसाय बढ़ने के साथ इसके पेड प्लान में अपग्रेड किया जा सकता है।\n\t- **अधिक जानकारी:** HubSpot CRM[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n2. **Zoho CRM** \n\t- **किसके लिए बेहतरीन है:** कम कीमत में ढेरों फीचर्स और भारतीय व्यवसायों के लिए।\n\t- **मुख्य खासियत:** यह छोटे व्यवसायों के बीच काफी किफायती और लोकप्रिय है। इसमें 3 उपयोगकर्ताओं तक के लिए फ्री प्लान मिलता है और इसके जिया (Zia) AI असिस्टेंट की मदद से कॉलिंग और लीड ट्रैकिंग आसान हो जाती है। यह अकाउंटिंग और इन्वेंटरी टूल्स के साथ आसानी से जुड़ जाता है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)[[2]](https://www.youtube.com/watch?v=rdLAoQO_cl0&t=349)\n3. **Pipedrive** \n\t- **किसके लिए बेहतरीन है:** सेल्स-फोकस्ड टीमों के लिए।\n\t- **मुख्य खासियत:** इसका विजुअल पाइपलाइन इंटरफेस बहुत साफ और आसान है। यह सेल्स डील, फॉलो-अप और डेली एक्टिविटी को ट्रैक करने के लिए सबसे अच्छा माना जाता है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n4. **Freshsales (Freshworks)** \n\t- **किसके लिए बेहतरीन है:** ईमेल, फोन, चैट और एआई (AI) फीचर्स वाले सरल सीआरएम के लिए।\n\t- **मुख्य खासियत:** छोटे भारतीय और ग्लोबल व्यवसायों के लिए यह काफी यूजर-फ्रेंडली है। इसमें इनबिल्ट फोन और ईमेल ट्रैकिंग की सुविधा मिलती है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)\n5. **Salesforce Starter Suite** \n\t- **किसके लिए बेहतरीन है:** भविष्य में बड़े स्तर पर विस्तार (Scale) करने वाले व्यवसायों के लिए।\n\t- **मुख्य खासियत:** यह दुनिया का सबसे बड़ा सीआरएम प्लेटफॉर्म है। छोटे व्यवसायों के लिए इसका 'Starter Suite' कम खर्च पर प्रोफेशनल टूल्स देता है, हालांकि इसे सेट अप करने के लिए थोड़ी ट्रेनिंग की ज़रूरत होती है।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "toolkitforfounders.com",
+                  "domain": "toolkitforfounders.com",
+                  "url": "https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses",
+                  "title": "Best CRM Software in 2026 for Small Businesses: Top 6 Tools for ...",
+                  "text": "HubSpot CRM | The best overall free-to-scale platform |. Free for up to 3 users; from $25 per user/month. A simple CRM with phone,"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "YouTube",
+                  "domain": "www.youtube.com",
+                  "url": "https://www.youtube.com/watch?v=rdLAoQO_cl0&t=349",
+                  "title": "Top 5 CRM for Indian Small Business | 5 CRM to Automate your Sales",
+                  "text": "इसका जिया असिस्टेंट यह बताता है कि किसी लीड को कॉल करने का ・ यह अकाउंटेंट ・ प्लान में इसके एडवांस फीचर्स ₹400 प्रति यूजर प्रतिमाह ..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "आपके व्यवसाय के लिए कौन सा सही रहेगा?",
+              "text": "यदि आप बिना किसी खर्च के शुरुआत करना चाहते हैं: HubSpot CRM चुनें। यदि आप किफायती दाम में ज्यादा फीचर्स चाहते हैं (खासकर भारत में): Zoho CRM चुनें। यदि आपकी टीम का पूरा ध्यान सेल्स और डील्स पर है: Pipedrive चुनें। यदि आपको ईमेल, कॉलिंग और चैट एक ही जगह चाहिए: Freshsales चुनें।",
+              "markdown": "- यदि आप **बिना किसी खर्च के शुरुआत** करना चाहते हैं: **HubSpot CRM** चुनें।\n- यदि आप **किफायती दाम में ज्यादा फीचर्स** चाहते हैं (खासकर भारत में): **Zoho CRM** चुनें।\n- यदि आपकी टीम का पूरा ध्यान **सेल्स और डील्स** पर है: **Pipedrive** चुनें।\n- यदि आपको **ईमेल, कॉलिंग और चैट** एक ही जगह चाहिए: **Freshsales** चुनें।[[1]](https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "toolkitforfounders.com",
+                  "domain": "toolkitforfounders.com",
+                  "url": "https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses",
+                  "title": "Best CRM Software in 2026 for Small Businesses: Top 6 Tools for ...",
+                  "text": "HubSpot CRM | The best overall free-to-scale platform |. A simple CRM with phone, email, chat, and AI | Free for 3 users"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "क्या आप बता सकते हैं कि आपका व्यवसाय किस तरह का है (जैसे- रिटेल, सर्विस, मैन्युफैक्चरिंग या ई-कॉमर्स) और आपकी टीम में कितने लोग हैं? इससे मैं आपको बिल्कुल सही CRM चुनने में मदद कर सकता हूँ।",
+              "markdown": "क्या आप बता सकते हैं कि आपका व्यवसाय किस तरह का है (जैसे- रिटेल, सर्विस, मैन्युफैक्चरिंग या ई-कॉमर्स) और आपकी टीम में कितने लोग हैं? इससे मैं आपको बिल्कुल सही CRM चुनने में मदद कर सकता हूँ।",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "toolkitforfounders.com",
+              "domain": "toolkitforfounders.com",
+              "url": "https://toolkitforfounders.com/blog/best-crm-software-in-2026-for-small-businesses",
+              "title": "Best CRM Software in 2026 for Small Businesses: Top 6 Tools for ...",
+              "text": "HubSpot CRM | The best overall free-to-scale platform |. A simple CRM with phone, email, chat, and AI | Free for 3 users"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=rdLAoQO_cl0&t=349",
+              "title": "Top 5 CRM for Indian Small Business | 5 CRM to Automate your Sales",
+              "text": "इसका जिया असिस्टेंट यह बताता है कि किसी लीड को कॉल करने का ・ यह अकाउंटेंट ・ प्लान में इसके एडवांस फीचर्स ₹400 प्रति यूजर प्रतिमाह की दर से उपलब्ध हैं."
+            }
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

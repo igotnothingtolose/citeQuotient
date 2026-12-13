@@ -1,0 +1,702 @@
+{
+  "id": "12041753-3391-0066-0000-b4604e5592c2",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0416 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-b4604e5592c2"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "best indian skincare brands for sensitive skin",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "C05|ai_overview|3",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "best indian skincare brands for sensitive skin",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=best%20indian%20skincare%20brands%20for%20sensitive%20skin&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:56:05 +00:00",
+      "spell": null,
+      "refinement_chips": null,
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "people_also_ask",
+        "related_searches"
+      ],
+      "se_results_count": 59,
+      "pages_count": 1,
+      "items_count": 12,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Some of the top Indian skincare brands for sensitive skin include  [Highlight start] **The Formula Rx**, **Deconstruct**, **Dr. Sheth's**, **Suganda** , and **Plum** [Highlight end] (especially its fragrance-free/soothing lines). They focus on barrier support, gentle actives, and avoiding harsh irritants.[[1]](https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/)[[2]](https://www.instagram.com/popular/best-indian-skin-care-brands/)\n\n### Indian Brands & Products for Sensitive Skin\n\n- **The Formula Rx** : Known for barrier-repair and no-nonsense, fragrance-free formulations aimed at reactive or compromised skin.\n- **Deconstruct** : Offers beginner-friendly, gentler takes on active ingredients (like lower-irritation serums) that work well if you want targeted care without overwhelming sensitive skin.\n- **Dr. Sheth's** : Built around Indian skin concerns and weather, with many formulas designed to be mild and non-irritating.\n- **Suganda** : Popular in the Indian skincare space for clean, straightforward formulas focused on calming and moisturizing.\n- **Plum Green Tea Toner** : Often picked for calming redness and acne-prone skin without harshness.\n- **Plum Rice Water Moisturiser** : A lightweight option for everyday hydration that doesn't feel heavy.\n- **Minimalist 5% Niacinamide Body Lotion** : A gentle option for daily hydration and mild brightening on the body.[[1]](https://smytten.com/blogs/skincare/Try%20Genuine%20Sample%20Products%20for%20Free*%20Online%20in%20India%20%7C%20Smytten/blogs/skincare/how-to-choose-the-best-skincare-for-sensitive-skin)[[2]](https://www.instagram.com/popular/best-indian-skin-care-brands/)[[3]](https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/)[[4]](https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/)\n\n### Quick Tips for Sensitive Skin\n\n- **Watch out for hidden irritants** : Essential oils, strong fragrances, and high-percentage acids can trigger flare-ups even in \"natural\" products.[[1]](https://www.coastaldermonline.com/blog/sensitive-skin-care-tips-for-maintaining-healthy-calm-skin)[[2]](https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/)\n- **Patch test first** : Try a small amount on your jawline or behind your ear for a couple of days before applying all over.\n- **Keep routines simple** : A gentle cleanser, barrier-friendly moisturizer, and non-irritating sunscreen usually beat a long list of actives.[[1]](https://www.coastaldermonline.com/blog/sensitive-skin-care-tips-for-maintaining-healthy-calm-skin)[[2]](https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/)\n\nTo narrow down the best picks for you, tell me:\n\n- **How your skin reacts** (dryness, redness, acne breakouts, or stinging)\n- **Which products you need** (cleanser, moisturizer, sunscreen, or a specific serum)\n- **Your budget or finish preference** (lightweight gel vs. rich cream)",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Some of the top Indian skincare brands for sensitive skin include  [Highlight start] The Formula Rx, Deconstruct, Dr. Sheth's, Suganda, and Plum [Highlight end]  (especially its fragrance-free/soothing lines). They focus on barrier support, gentle actives, and avoiding harsh irritants.",
+              "markdown": "Some of the top Indian skincare brands for sensitive skin include  [Highlight start] **The Formula Rx**, **Deconstruct**, **Dr. Sheth's**, **Suganda** , and **Plum** [Highlight end] (especially its fragrance-free/soothing lines). They focus on barrier support, gentle actives, and avoiding harsh irritants.[[1]](https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/)[[2]](https://www.instagram.com/popular/best-indian-skin-care-brands/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Instagram",
+                  "domain": "www.instagram.com",
+                  "url": "https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/",
+                  "title": "Best Skin Care Products For Sensitive Skin In India - Instagram",
+                  "text": "Indian Products- 1- Toner: @plumgoodness green tea toner/ works on acne & acne marks without irritating the skin 2- Serum: @decons..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Instagram",
+                  "domain": "www.instagram.com",
+                  "url": "https://www.instagram.com/popular/best-indian-skin-care-brands/",
+                  "title": "Best Indian Skin Care Brands - Instagram",
+                  "text": "Dermatologists also recommend Cetaphil and CeraVe for sensitive skin ³ ⁴.\\n\\nHomegrown labels like The Formula Rx, Dr. Sheth's, an..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Indian Brands & Products for Sensitive Skin",
+              "text": "The Formula Rx : Known for barrier-repair and no-nonsense, fragrance-free formulations aimed at reactive or compromised skin. Deconstruct : Offers beginner-friendly, gentler takes on active ingredients (like lower-irritation serums) that work well if you want targeted care without overwhelming sensitive skin. Dr. Sheth's : Built around Indian skin concerns and weather, with many formulas designed to be mild and non-irritating. Suganda : Popular in the Indian skincare space for clean, straightforward formulas focused on calming and moisturizing. Plum Green Tea Toner : Often picked for calming redness and acne-prone skin without harshness. Plum Green Tea Toner Plum Green Tea Toner Plum Rice Water Moisturiser : A lightweight option for everyday hydration that doesn't feel heavy. Minimalist 5% Niacinamide Body Lotion : A gentle option for daily hydration and mild brightening on the body.",
+              "markdown": "- **The Formula Rx** : Known for barrier-repair and no-nonsense, fragrance-free formulations aimed at reactive or compromised skin.\n- **Deconstruct** : Offers beginner-friendly, gentler takes on active ingredients (like lower-irritation serums) that work well if you want targeted care without overwhelming sensitive skin.\n- **Dr. Sheth's** : Built around Indian skin concerns and weather, with many formulas designed to be mild and non-irritating.\n- **Suganda** : Popular in the Indian skincare space for clean, straightforward formulas focused on calming and moisturizing.\n- **Plum Green Tea Toner** : Often picked for calming redness and acne-prone skin without harshness.\n- **Plum Rice Water Moisturiser** : A lightweight option for everyday hydration that doesn't feel heavy.\n- **Minimalist 5% Niacinamide Body Lotion** : A gentle option for daily hydration and mild brightening on the body.[[1]](https://smytten.com/blogs/skincare/Try%20Genuine%20Sample%20Products%20for%20Free*%20Online%20in%20India%20%7C%20Smytten/blogs/skincare/how-to-choose-the-best-skincare-for-sensitive-skin)[[2]](https://www.instagram.com/popular/best-indian-skin-care-brands/)[[3]](https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/)[[4]](https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Smytten",
+                  "domain": "smytten.com",
+                  "url": "https://smytten.com/blogs/skincare/Try%20Genuine%20Sample%20Products%20for%20Free*%20Online%20in%20India%20%7C%20Smytten/blogs/skincare/how-to-choose-the-best-skincare-for-sensitive-skin",
+                  "title": "How to Choose the Best Skincare for Sensitive Skin",
+                  "text": "Table_title: Sensitive Skin Product Comparison Table Table_content: | Product | Best For | Skin Type | | --- | --- | --- | | Minim..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Instagram",
+                  "domain": "www.instagram.com",
+                  "url": "https://www.instagram.com/popular/best-indian-skin-care-brands/",
+                  "title": "Best Indian Skin Care Brands - Instagram",
+                  "text": "Dermatologists also recommend Cetaphil and CeraVe for sensitive skin ³ ⁴.\\n\\nHomegrown labels like The Formula Rx, Dr. Sheth's, and Suganda offer targeted ..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Instagram",
+                  "domain": "www.instagram.com",
+                  "url": "https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/",
+                  "title": "Best Skin Care Products For Sensitive Skin In India - Instagram",
+                  "text": "Indian Products- 1- Toner: @plumgoodness green tea toner/ works on acne & acne marks without irritating the skin 2- Serum: @deconstruct_skincare vitamin c serum/ s..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Facebook",
+                  "domain": "www.facebook.com",
+                  "url": "https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/",
+                  "title": "Trustworthy Indian Skincare Brands - Facebook",
+                  "text": "For Indian skincare, homegrown brands like RAS Luxury Oils, Vanaura Organics, and Dr. Sheth's are getting attention for Ayurveda-b..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Quick Tips for Sensitive Skin",
+              "text": "Watch out for hidden irritants : Essential oils, strong fragrances, and high-percentage acids can trigger flare-ups even in \"natural\" products. Patch test first : Try a small amount on your jawline or behind your ear for a couple of days before applying all over. Keep routines simple : A gentle cleanser, barrier-friendly moisturizer, and non-irritating sunscreen usually beat a long list of actives.",
+              "markdown": "- **Watch out for hidden irritants** : Essential oils, strong fragrances, and high-percentage acids can trigger flare-ups even in \"natural\" products.[[1]](https://www.coastaldermonline.com/blog/sensitive-skin-care-tips-for-maintaining-healthy-calm-skin)[[2]](https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/)\n- **Patch test first** : Try a small amount on your jawline or behind your ear for a couple of days before applying all over.\n- **Keep routines simple** : A gentle cleanser, barrier-friendly moisturizer, and non-irritating sunscreen usually beat a long list of actives.[[1]](https://www.coastaldermonline.com/blog/sensitive-skin-care-tips-for-maintaining-healthy-calm-skin)[[2]](https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Coastal Medical & Cosmetic Dermatology",
+                  "domain": "www.coastaldermonline.com",
+                  "url": "https://www.coastaldermonline.com/blog/sensitive-skin-care-tips-for-maintaining-healthy-calm-skin",
+                  "title": "Sensitive Skin Care: Tips for Maintaining Healthy, Calm Skin",
+                  "text": "Gentle cleansers, soothing moisturizers, and mild exfoliants are ideal for maintaining a balanced, calm complexion without trigger..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Facebook",
+                  "domain": "www.facebook.com",
+                  "url": "https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/",
+                  "title": "Trustworthy Indian Skincare Brands - Facebook",
+                  "text": "For Indian skincare, homegrown brands like RAS Luxury Oils, Vanaura Organics, and Dr. Sheth's are getting attention for Ayurveda-based, science-driven formulas. If..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Instagram",
+                  "domain": "www.instagram.com",
+                  "url": "https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/",
+                  "title": "Best Skin Care Products For Sensitive Skin In India - Instagram",
+                  "text": "Indian Products- 1- Toner: @plumgoodness green tea toner/ works on acne & acne marks without irritating the skin 2- Serum: @deconstruct_skincare vitamin c serum/ s..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "To narrow down the best picks for you, tell me:How your skin reacts (dryness, redness, acne breakouts, or stinging)\nWhich products you need (cleanser, moisturizer, sunscreen, or a specific serum)\nYour budget or finish preference (lightweight gel vs. rich cream)",
+              "markdown": "To narrow down the best picks for you, tell me:\n\n- **How your skin reacts** (dryness, redness, acne breakouts, or stinging)\n- **Which products you need** (cleanser, moisturizer, sunscreen, or a specific serum)\n- **Your budget or finish preference** (lightweight gel vs. rich cream)",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Instagram",
+              "domain": "www.instagram.com",
+              "url": "https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/",
+              "title": "Best Skin Care Products For Sensitive Skin In India - Instagram",
+              "text": "Indian Products- 1- Toner: @plumgoodness green tea toner/ works on acne & acne marks without irritating the skin 2- Serum: @deconstruct_skincare vitamin c serum/ s..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Instagram",
+              "domain": "www.instagram.com",
+              "url": "https://www.instagram.com/popular/best-indian-skin-care-brands/",
+              "title": "Best Indian Skin Care Brands - Instagram",
+              "text": "Dermatologists also recommend Cetaphil and CeraVe for sensitive skin ³ ⁴.\\n\\nHomegrown labels like The Formula Rx, Dr. Sheth's, and Suganda offer targeted ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Facebook",
+              "domain": "www.facebook.com",
+              "url": "https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/",
+              "title": "Trustworthy Indian Skincare Brands - Facebook",
+              "text": "For Indian skincare, homegrown brands like RAS Luxury Oils, Vanaura Organics, and Dr. Sheth's are getting attention for Ayurveda-based, science-driven formulas. If..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Smytten",
+              "domain": "smytten.com",
+              "url": "https://smytten.com/blogs/skincare/Try%20Genuine%20Sample%20Products%20for%20Free*%20Online%20in%20India%20%7C%20Smytten/blogs/skincare/how-to-choose-the-best-skincare-for-sensitive-skin",
+              "title": "How to Choose the Best Skincare for Sensitive Skin",
+              "text": "Table_title: Sensitive Skin Product Comparison Table Table_content: | Product | Best For | Skin Type | | --- | --- | --- | | Minim..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Coastal Medical & Cosmetic Dermatology",
+              "domain": "www.coastaldermonline.com",
+              "url": "https://www.coastaldermonline.com/blog/sensitive-skin-care-tips-for-maintaining-healthy-calm-skin",
+              "title": "Sensitive Skin Care: Tips for Maintaining Healthy, Calm Skin",
+              "text": "Gentle cleansers, soothing moisturizers, and mild exfoliants are ideal for maintaining a balanced, calm complexion without trigger..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "estheessentials.com",
+          "title": "Best Skincare Brands in India: Top 5 Indian Brands",
+          "url": "https://estheessentials.com/blogs/news/best-skincare-brands-in-india?srsltid=AY6E9628GAL6dgPKeNhuJZrJ7LUdHiljTeTLsT1pklIZSxoRMim1SIU_",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://estheessentials.com › blogs › news › best-skincar...",
+          "website_name": "Esthe Essentials",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "24 Jun 2026 — Brands like Esthe Essentials, Deconstruct, The Derma Co, Dr. Sheth's, and Mamaearth are each pushing the category forward in distinct ways, from ... Read more",
+          "pre_snippet": "06/24/2026 00:00:00",
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "best indian skincare brands for sensitive skin from estheessentials.com",
+              "url": "https://estheessentials.com/blogs/news/best-skincare-brands-in-india?srsltid=AY6E9628GAL6dgPKeNhuJZrJ7LUdHiljTeTLsT1pklIZSxoRMim1SIU_",
+              "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-b4604e5592c2:0"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Esthe Essentials, Deconstruct, The Derma Co, Dr. Sheth's, and Mamaearth"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://estheessentials.com/blogs/news/best-skincare-brands-in-india?srsltid=AY6E9628GAL6dgPKeNhuJZrJ7LUdHiljTeTLsT1pklIZSxoRMim1SIU_#:~:text=Brands%20like%20Esthe%20Essentials%2C%20Deconstruct%2C,forward%20in%20distinct%20ways%2C%20from",
+              "domain": "estheessentials.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-06-24 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "Which brand is best for skin care in India?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What is the #1 doctor recommended sensitive skincare brand?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What are the top 5 skin care brands?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[3]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "What do dermatologists recommend for sensitive skin?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[2]/div[4]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]",
+          "domain": "www.instagram.com",
+          "title": "Best Skin Care Products For Sensitive Skin In India",
+          "url": "https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.instagram.com › popular › best-skin-care-p...",
+          "website_name": "Instagram",
+          "is_image": true,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": [
+            "is_image"
+          ],
+          "description": "Products mentioned below    : @cetaphil_india Gentle skin cleanser @plumgoodness Rice water niacinamide · Finally sharing my current skincare staples!",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": [
+            {
+              "type": "images_element",
+              "alt": "best indian skincare brands for sensitive skin from www.instagram.com",
+              "url": "https://www.instagram.com/popular/best-skin-care-products-for-sensitive-skin-in-india/",
+              "image_url": "https://api.dataforseo.com/cdn/i/12041753-3391-0066-0000-b4604e5592c2:1"
+            }
+          ],
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "cetaphil_india"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]",
+          "domain": "skinsort.com",
+          "title": "375 Best Indian Skincare Brands in 2026",
+          "url": "https://skinsort.com/brands/indian-skincare-brands/page/8",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://skinsort.com › indian-skincare-brands › page",
+          "website_name": "SkinSort",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Our database contains 375 brands · Biotique · Put Simply · Zeelab · Naturali · Fixderma Cosmetic Laboratories · Dr. Su · Lacto Calamine ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Biotique"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://skinsort.com/brands/indian-skincare-brands/page/8#:~:text=Our%20database%20contains%20375%20brands,%F0%9F%8E%89&text=Biotique&text=Put%20Simply&text=Zeelab&text=Naturali&text=Fixderma%20Cosmetic%20Laboratories&text=Dr.%20Su&text=Lacto%20Calamine",
+              "domain": "skinsort.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "www.instagram.com",
+          "title": "Best Indian Skin Care Brands",
+          "url": "https://www.instagram.com/popular/best-indian-skin-care-brands/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.instagram.com › popular › best-indian-skin...",
+          "website_name": "Instagram",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Dermatologists also recommend Cetaphil and CeraVe for sensitive skin labels like The Formula Rx, Dr. Sheth's, and Suganda offer targeted serums at accessible ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Cetaphil and CeraVe"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "mymeant.com",
+          "title": "Which Skincare Brand Is Best in India? (2025 Guide) | MEANT ...",
+          "url": "https://mymeant.com/blogs/meant-for-you/which-skincare-brand-is-best-in-india?srsltid=AY6E961L9s9Eiwjt0uVs9An5jVbIVHqxHmh9kv1DiRLbBSs2PZyuSUPT",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://mymeant.com › blogs › meant-for-you › which-s...",
+          "website_name": "mymeant.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "4 Sept 2025 — MEANT has captured the attention of Indian skincare users and enthusiasts. it is built for Indian skin needs and crafted with precise ...",
+          "pre_snippet": "09/04/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "MEANT"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-09-04 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.hacksslackshealthcare.com",
+          "title": "Top 10 Skin Care Brands in India",
+          "url": "https://www.hacksslackshealthcare.com/top-10-skin-care-brands-in-india/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.hacksslackshealthcare.com › Blogs › Info",
+          "website_name": "Hacks & Slacks Healthcare",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "14 Jan 2022 — Popular skin care brands are OLAY, POND'S, Himalaya, Patanjali, Mamaearth, VLCC, Biotique, The Derma Co",
+          "pre_snippet": "01/14/2022 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "skin care brands"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2022-01-14 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.amazon.in",
+          "title": "Top Brands - Sensitive Skin: Beauty",
+          "url": "https://www.amazon.in/Sensitive-skin-Top-Brands-Beauty/s?rh=n%3A21271305031%2Cp_n_feature_ten_browse-bin%3A30678592031",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.amazon.in › Sensitive-skin-Top-Brands-Bea...",
+          "website_name": "Amazon.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Gentle Skin Cetaphil Gentle Skin Hydrating Face. Sensitive Skin cleansing. Micellar Oil- Garnier Skin Naturals,",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Gentle Skin Cetaphil Gentle Skin Hydrating Face"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "www.facebook.com",
+          "title": "Trustworthy Indian Skincare Brands",
+          "url": "https://www.facebook.com/fb-answers/trustworthy-indian-skincare-brands/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.facebook.com › fb-answers › trustworthy-i...",
+          "website_name": "Facebook",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "For Indian skincare, homegrown brands like RAS Luxury Oils, Vanaura Organics, and Dr. Sheth's are getting attention for Ayurveda-based, science-driven formulas.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "RAS Luxury Oils"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "www.quora.com",
+          "title": "What are the best skincare products for Indian skin types?",
+          "url": "https://www.quora.com/What-are-the-best-skincare-products-for-Indian-skin-types",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "30+ answers  ·  3 years ago",
+          "website_name": "Quora",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Morning routine · Face wash….dermaco salicylic acid face wash · Moisturizer…cetaphil or dewsoft · Sunscreen…dermaco hyaulornic acid tinted ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": null,
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.quora.com/What-are-the-best-skincare-products-for-Indian-skin-types#:~:text=Upvote&text=Upvote&text=Upvote&text=Upvote",
+              "domain": "www.quora.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "related_searches",
+          "rank_group": 1,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[2]",
+          "items": [
+            "Forest Essentials",
+            "Minimalist"
+          ],
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "id": "12041753-3391-0066-0000-3754ea63edc8",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0531 sec.",
+  "cost": 0.0012,
+  "result_count": 1,
+  "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "task_get",
+    "advanced",
+    "12041753-3391-0066-0000-3754ea63edc8"
+  ],
+  "data": {
+    "api": "serp",
+    "function": "task_get",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "startup ke liye sasti aur achhi marketing agency delhi ncr",
+    "location_code": 2356,
+    "language_code": "en",
+    "priority": 1,
+    "tag": "A09|ai_overview|1",
+    "load_async_ai_overview": true,
+    "depth": 10,
+    "device": "desktop",
+    "os": "windows"
+  },
+  "result": [
+    {
+      "keyword": "startup ke liye sasti aur achhi marketing agency delhi ncr",
+      "type": "organic",
+      "se_domain": "google.com",
+      "location_code": 2356,
+      "language_code": "en",
+      "check_url": "https://www.google.com/search?q=startup%20ke%20liye%20sasti%20aur%20achhi%20marketing%20agency%20delhi%20ncr&hl=en&gl=IN&ie=UTF-8&uule=w+CAIQICIFSW5kaWE",
+      "datetime": "2026-12-04 17:55:43 +00:00",
+      "spell": null,
+      "refinement_chips": {
+        "type": "refinement_chips",
+        "xpath": "/html[1]/body[1]/div[3]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+        "items": [
+          {
+            "type": "refinement_chips_element",
+            "title": "Online appointments",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDjqmbZhUC4J_lEwGDVhztP1DxvxHA:1796406848962&q=online+appointments+startup+ke+liye+sasti+aur+achhi+marketing+agency+delhi+ncr&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXtT21k9MN2P5t1-0NnM8Prg3sQh6S4vHVyyozEIpZEb7rkNQHP0h63tRzaI5t16bwARaBBbLzj69nUE79R5YtXJyBZ-m3-esa8BEDmr2NjZSmKL74NXOEA8nANMVR8nr1K-wlBzDXQcGeqRobwxAZFVJnk7ohAyCSv5zLQFHANaUdg6BEFsPu3S-H9T36vpXgGrIIETrE3guRgrPAdleGzxjVLoSTi75TVBo91ma2kEfX5BW8cwRUNA6dU65KedWe3hjG15u4xnecr-weqvuZwB6FuflS_LPptggUwVPqRdQQ6Hm-&sa=X&ved=2ahUKEwiQvuqAqbqYAxV62TgGHcDKDFEQxKsJKAB6BAgfEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Open now",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDjqmbZhUC4J_lEwGDVhztP1DxvxHA:1796406848962&q=startup+ke+liye+sasti+aur+achhi+marketing+agency+delhi+ncr+open+now&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXQmbIasRmHMGNXPONN21Ixndhb2BmRH7_9m99kEJlvlcGCdcp0WUNrkqV6-yfi-FcnmeTfcx0G9f7tj_QNL0lowyuLNunHizvo4PRWBs1cWfrLIgL8R4k1QbRzdnwAP9qQAVg2EhlDf68LMl7I0hmAFTrmAQ2VbHnAH-jd77sg9PuaUJ-SBfkcFOkw7JbViewC4r5RxoPUQ4Wcu85un5cL9Ec6hw42aG0k2UtvkYE0VSQjG3Q&sa=X&ved=2ahUKEwiQvuqAqbqYAxV62TgGHcDKDFEQxKsJKAF6BAghEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          },
+          {
+            "type": "refinement_chips_element",
+            "title": "Top rated",
+            "url": "https://www.google.com/search?sca_esv=da07e36a0747a143&hl=en&gl=IN&sxsrf=AKL5yDjqmbZhUC4J_lEwGDVhztP1DxvxHA:1796406848962&q=top+rated+startup+ke+liye+sasti+aur+achhi+marketing+agency+delhi+ncr&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXRU3jocsBTugYFoW2G7hwnXum4id20TVnyit6VoaMdytQi4zxKmaHXNZokv-XftDxQMv4k7pNB5V7sKefZLp7kFCtTm9A2TKFifOvGV7iWPUHOTuqLyNvnDPbnb3DVColaAkHqRvYyZIhICcTvKJOOw4Mwwm-PSvjaic0mcmJQz3UXmabdsPZShVODsdilJTm0cJ-F3Phaw30Kvt5XWqyPcu8sldO3Mtjw27ftx44_Uui-LKv&sa=X&ved=2ahUKEwiQvuqAqbqYAxV62TgGHcDKDFEQxKsJKAJ6BAggEAE&ictx=0",
+            "domain": "www.google.com",
+            "options": null
+          }
+        ]
+      },
+      "item_types": [
+        "ai_overview",
+        "organic",
+        "local_pack",
+        "people_also_ask"
+      ],
+      "se_results_count": 79,
+      "pages_count": 1,
+      "items_count": 14,
+      "items": [
+        {
+          "type": "ai_overview",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]",
+          "asynchronous_ai_overview": true,
+          "markdown": "Delhi NCR mein startups ke liye budget-friendly aur kaam ki marketing agencies mein  [Highlight start] **Digitalfy Media**, **Battersea Web Expert**, **Red Dash Media** [Highlight end] , aur **Navpatra** jaise options dekhe ja sakte hain.[[1]](https://macroter.com/digital-marketing-agencies-in-delhi/)[[2]](https://khojmitra.in/hi/new-delhi/marketing)[[3]](https://navpatra.com/blog/best-social-media-marketing-agency-delhi/)[[4]](https://traffictail.com/digital-marketing-agencies-in-delhi/)\n\n### Budget-Friendly & Startup-Focused Options\n\n- **Digitalfy Media (Janakpuri, Delhi):** Performance marketing, SEO, branding, aur lead generation par focus karti hai. Iski starting pricing lagbhag ₹20,000/month ke aas-paas batayi jaati hai.[[1]](https://traffictail.com/digital-marketing-agencies-in-delhi/)\n- **Battersea Web Expert (Dwarka Mor, Delhi):** Startups, small businesses, aur e-commerce ke liye local/technical SEO, WordPress/web design, aur social media marketing deti hai.[[1]](https://khojmitra.in/hi/new-delhi/marketing)\n- **Red Dash Media (Malviya Nagar, Delhi):** Chhote aur medium businesses ke liye creative aur performance dono tarah ke campaigns banati hai.[[1]](https://macroter.com/digital-marketing-agencies-in-delhi/)\n- **Navpatra:** Startups aur D2C brands ke liye revenue aur sales-focused social media systems par kaam karti hai.[[1]](https://navpatra.com/blog/best-social-media-marketing-agency-delhi/)\n- **Moris Media & AdLift:** Scalable aur cost-effective packages ke liye dekhe ja sakte hain, aur aap [Justdial Marketing Solution Providers](https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551) par local options bhi compare kar sakte hain.[[1]](https://www.rankfirms.com/agency/digital-marketing-companies/india/new-delhi/)[[2]](https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551)\n\n### Sasti Aur Achhi Agency Chunne Ke Tips\n\n- **Ad spend alag rakhein:** Agency ki retainer fees aur Google/Meta ad budget ko alag-alag samjhein.\n- **Clear deliverables lein:** Shuru mein har mahine ke clear goals (leads, sales, ya traffic) aur weekly/monthly reporting par baat pakki karein.\n- **Chhote pilot se shuru karein:** Seedha lambe contract ke bajay 1–2 mahine ke focused campaign se quality check karein.[[1]](https://macroter.com/digital-marketing-agencies-in-delhi/)\n\nApne startup ke hisaab se exact options nikaalne ke liye batayein:\n\n- Aapka **monthly budget** (retainer + ad spend) kitna hai?\n- Aapka business **B2B, D2C/e-commerce, ya local service** mein se kya hai?\n- Aapko **leads, sales, ya brand awareness** mein se sabse pehle kya chahiye?",
+          "items": [
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Delhi NCR mein startups ke liye budget-friendly aur kaam ki marketing agencies mein  [Highlight start] Digitalfy Media, Battersea Web Expert, Red Dash Media [Highlight end] , aur Navpatra jaise options dekhe ja sakte hain.",
+              "markdown": "Delhi NCR mein startups ke liye budget-friendly aur kaam ki marketing agencies mein  [Highlight start] **Digitalfy Media**, **Battersea Web Expert**, **Red Dash Media** [Highlight end] , aur **Navpatra** jaise options dekhe ja sakte hain.[[1]](https://macroter.com/digital-marketing-agencies-in-delhi/)[[2]](https://khojmitra.in/hi/new-delhi/marketing)[[3]](https://navpatra.com/blog/best-social-media-marketing-agency-delhi/)[[4]](https://traffictail.com/digital-marketing-agencies-in-delhi/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "macroter.com",
+                  "domain": "macroter.com",
+                  "url": "https://macroter.com/digital-marketing-agencies-in-delhi/",
+                  "title": "Top 10 Digital Marketing Agencies in Delhi 2026 - Macroter",
+                  "text": "Best For: Small to medium-sized businesses seeking a personalized, relationship-driven agency that will invest in understanding th..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "khojmitra.in",
+                  "domain": "khojmitra.in",
+                  "url": "https://khojmitra.in/hi/new-delhi/marketing",
+                  "title": "New Delhi में बेहतरीन Marketing Agencies – समय और पता",
+                  "text": "Battersea Web Expert. Marketing. Battersea Web Expert is a digital marketing agency near Dwarka Mor, New Delhi. It offers SEO (loc..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Navpatra",
+                  "domain": "navpatra.com",
+                  "url": "https://navpatra.com/blog/best-social-media-marketing-agency-delhi/",
+                  "title": "10 Best Social Media Marketing Agency in Delhi for Startups ...",
+                  "text": "# Navpatra: Startup Growth Agency Navpatra secures the top position by focusing on what truly drives business success, which is re..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Traffic Tail Technologies Pvt. Ltd.",
+                  "domain": "traffictail.com",
+                  "url": "https://traffictail.com/digital-marketing-agencies-in-delhi/",
+                  "title": "10+ Best Digital Marketing Agencies In Delhi In 2026",
+                  "text": "# 5. Digital‍f‌y Med⁠ia Private⁠ Limited Founded Year: 2018 ⁠Foun‍der: Aman Sharma Address: 6th Floor, Vishwa Sadan Building, 613,"
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Budget-Friendly & Startup-Focused Options",
+              "text": "Digitalfy Media (Janakpuri, Delhi): Performance marketing, SEO, branding, aur lead generation par focus karti hai. Iski starting pricing lagbhag ₹20,000/month ke aas-paas batayi jaati hai. Digitalfy Media (Janakpuri, Delhi): Battersea Web Expert (Dwarka Mor, Delhi): Startups, small businesses, aur e-commerce ke liye local/technical SEO, WordPress/web design, aur social media marketing deti hai. Battersea Web Expert (Dwarka Mor, Delhi): Red Dash Media (Malviya Nagar, Delhi): Chhote aur medium businesses ke liye creative aur performance dono tarah ke campaigns banati hai. Red Dash Media (Malviya Nagar, Delhi): Navpatra : Startups aur D2C brands ke liye revenue aur sales-focused social media systems par kaam karti hai. Navpatra : Moris Media & AdLift : Scalable aur cost-effective packages ke liye dekhe ja sakte hain, aur aap Justdial Marketing Solution Providers par local options bhi compare kar sakte hain. Moris Media & AdLift : & AdLift :",
+              "markdown": "- **Digitalfy Media (Janakpuri, Delhi):** Performance marketing, SEO, branding, aur lead generation par focus karti hai. Iski starting pricing lagbhag ₹20,000/month ke aas-paas batayi jaati hai.[[1]](https://traffictail.com/digital-marketing-agencies-in-delhi/)\n- **Battersea Web Expert (Dwarka Mor, Delhi):** Startups, small businesses, aur e-commerce ke liye local/technical SEO, WordPress/web design, aur social media marketing deti hai.[[1]](https://khojmitra.in/hi/new-delhi/marketing)\n- **Red Dash Media (Malviya Nagar, Delhi):** Chhote aur medium businesses ke liye creative aur performance dono tarah ke campaigns banati hai.[[1]](https://macroter.com/digital-marketing-agencies-in-delhi/)\n- **Navpatra:** Startups aur D2C brands ke liye revenue aur sales-focused social media systems par kaam karti hai.[[1]](https://navpatra.com/blog/best-social-media-marketing-agency-delhi/)\n- **Moris Media & AdLift:** Scalable aur cost-effective packages ke liye dekhe ja sakte hain, aur aap [Justdial Marketing Solution Providers](https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551) par local options bhi compare kar sakte hain.[[1]](https://www.rankfirms.com/agency/digital-marketing-companies/india/new-delhi/)[[2]](https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551)",
+              "links": [
+                {
+                  "type": "link_element",
+                  "title": "Justdial Marketing Solution Providers",
+                  "description": null,
+                  "url": "https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551",
+                  "domain": "www.justdial.com"
+                }
+              ],
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Traffic Tail Technologies Pvt. Ltd.",
+                  "domain": "traffictail.com",
+                  "url": "https://traffictail.com/digital-marketing-agencies-in-delhi/",
+                  "title": "10+ Best Digital Marketing Agencies In Delhi In 2026",
+                  "text": "# 5. Digital‍f‌y Med⁠ia Private⁠ Limited Founded Year: 2018 ⁠Foun‍der: Aman Sharma Address: 6th Floor, Vishwa Sadan Building, 613,"
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "khojmitra.in",
+                  "domain": "khojmitra.in",
+                  "url": "https://khojmitra.in/hi/new-delhi/marketing",
+                  "title": "New Delhi में बेहतरीन Marketing Agencies – समय और पता",
+                  "text": "Battersea Web Expert. Marketing. Battersea Web Expert is a digital marketing agency near Dwarka Mor, New Delhi. It offers SEO (local, technical and e-commerce), we..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "macroter.com",
+                  "domain": "macroter.com",
+                  "url": "https://macroter.com/digital-marketing-agencies-in-delhi/",
+                  "title": "Top 10 Digital Marketing Agencies in Delhi 2026 - Macroter",
+                  "text": "Best For: Small to medium-sized businesses seeking a personalized, relationship-driven agency that will invest in understanding their business. Red Dash Media — Cr..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Navpatra",
+                  "domain": "navpatra.com",
+                  "url": "https://navpatra.com/blog/best-social-media-marketing-agency-delhi/",
+                  "title": "10 Best Social Media Marketing Agency in Delhi for Startups ...",
+                  "text": "# Navpatra: Startup Growth Agency Navpatra secures the top position by focusing on what truly drives business success, which is revenue. While many agencies priori..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "RankFirms",
+                  "domain": "www.rankfirms.com",
+                  "url": "https://www.rankfirms.com/agency/digital-marketing-companies/india/new-delhi/",
+                  "title": "Top 10 RankFirms Digital Marketing Companies in New Delhi",
+                  "text": "Yes — agencies like Moris Media, AdLift, and Lead Experts offer scalable, cost-effective solutions to startups, SMEs, and high-gro..."
+                },
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "Justdial",
+                  "domain": "www.justdial.com",
+                  "url": "https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551",
+                  "title": "Top Marketing Solution Providers in Delhi near me",
+                  "text": "# Marketing Solution Providers in Delhi | Name | Supportaholic Technologies Pvt Ltd | Gravity Advertiser | Dhiram Homez | Earth Wa..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": "Sasti Aur Achhi Agency Chunne Ke Tips",
+              "text": "Ad spend alag rakhein: Agency ki retainer fees aur Google/Meta ad budget ko alag-alag samjhein. Clear deliverables lein: Shuru mein har mahine ke clear goals (leads, sales, ya traffic) aur weekly/monthly reporting par baat pakki karein. Chhote pilot se shuru karein: Seedha lambe contract ke bajay 1–2 mahine ke focused campaign se quality check karein.",
+              "markdown": "- **Ad spend alag rakhein:** Agency ki retainer fees aur Google/Meta ad budget ko alag-alag samjhein.\n- **Clear deliverables lein:** Shuru mein har mahine ke clear goals (leads, sales, ya traffic) aur weekly/monthly reporting par baat pakki karein.\n- **Chhote pilot se shuru karein:** Seedha lambe contract ke bajay 1–2 mahine ke focused campaign se quality check karein.[[1]](https://macroter.com/digital-marketing-agencies-in-delhi/)",
+              "links": null,
+              "images": null,
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "position": "left",
+                  "source": "macroter.com",
+                  "domain": "macroter.com",
+                  "url": "https://macroter.com/digital-marketing-agencies-in-delhi/",
+                  "title": "Top 10 Digital Marketing Agencies in Delhi 2026 - Macroter",
+                  "text": "Best For: Small to medium-sized businesses seeking a personalized, relationship-driven agency that will invest in understanding their business. Red Dash Media — Cr..."
+                }
+              ]
+            },
+            {
+              "type": "ai_overview_element",
+              "position": "left",
+              "title": null,
+              "text": "Apne startup ke hisaab se exact options nikaalne ke liye batayein:Aapka monthly budget (retainer + ad spend) kitna hai?\nAapka business B2B, D2C/e-commerce, ya local service mein se kya hai?\nAapko leads, sales, ya brand awareness mein se sabse pehle kya chahiye?",
+              "markdown": "Apne startup ke hisaab se exact options nikaalne ke liye batayein:\n\n- Aapka **monthly budget** (retainer + ad spend) kitna hai?\n- Aapka business **B2B, D2C/e-commerce, ya local service** mein se kya hai?\n- Aapko **leads, sales, ya brand awareness** mein se sabse pehle kya chahiye?",
+              "links": null,
+              "images": null,
+              "references": null
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "macroter.com",
+              "domain": "macroter.com",
+              "url": "https://macroter.com/digital-marketing-agencies-in-delhi/",
+              "title": "Top 10 Digital Marketing Agencies in Delhi 2026 - Macroter",
+              "text": "Best For: Small to medium-sized businesses seeking a personalized, relationship-driven agency that will invest in understanding their business. Red Dash Media — Cr..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Navpatra",
+              "domain": "navpatra.com",
+              "url": "https://navpatra.com/blog/best-social-media-marketing-agency-delhi/",
+              "title": "10 Best Social Media Marketing Agency in Delhi for Startups ...",
+              "text": "# Navpatra: Startup Growth Agency Navpatra secures the top position by focusing on what truly drives business success, which is revenue. While many agencies priori..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "khojmitra.in",
+              "domain": "khojmitra.in",
+              "url": "https://khojmitra.in/hi/new-delhi/marketing",
+              "title": "New Delhi में बेहतरीन Marketing Agencies – समय और पता",
+              "text": "Battersea Web Expert. Marketing. Battersea Web Expert is a digital marketing agency near Dwarka Mor, New Delhi. It offers SEO (local, technical and e-commerce), we..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Traffic Tail Technologies Pvt. Ltd.",
+              "domain": "traffictail.com",
+              "url": "https://traffictail.com/digital-marketing-agencies-in-delhi/",
+              "title": "10+ Best Digital Marketing Agencies In Delhi In 2026",
+              "text": "# 5. Digital‍f‌y Med⁠ia Private⁠ Limited Founded Year: 2018 ⁠Foun‍der: Aman Sharma Address: 6th Floor, Vishwa Sadan Building, 613,"
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "RankFirms",
+              "domain": "www.rankfirms.com",
+              "url": "https://www.rankfirms.com/agency/digital-marketing-companies/india/new-delhi/",
+              "title": "Top 10 RankFirms Digital Marketing Companies in New Delhi",
+              "text": "Yes — agencies like Moris Media, AdLift, and Lead Experts offer scalable, cost-effective solutions to startups, SMEs, and high-gro..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "position": "right",
+              "source": "Justdial",
+              "domain": "www.justdial.com",
+              "url": "https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551",
+              "title": "Top Marketing Solution Providers in Delhi near me",
+              "text": "# Marketing Solution Providers in Delhi | Name | Supportaholic Technologies Pvt Ltd | Gravity Advertiser | Dhiram Homez | Earth Wa..."
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 2,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+          "domain": "founderpal.ai",
+          "title": "10 Best Marketing Agencies in New Delhi [2026 Updated]",
+          "url": "https://founderpal.ai/best-marketing-agencies/new-delhi",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://founderpal.ai › best-marketing-agencies › new-d...",
+          "website_name": "FounderPal",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Overview: Tonic Worldwide is a Delhi NCR-based agency offering digital, creative, and media services. It supports brands in sectors such as consumer goods, ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Tonic Worldwide is a Delhi NCR-based agency"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://founderpal.ai/best-marketing-agencies/new-delhi#:~:text=Overview%3A%20Tonic%20Worldwide%20is%20a,with%20campaign%20strategy%20and%20execution.",
+              "domain": "founderpal.ai"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 3,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]",
+          "domain": "macroter.com",
+          "title": "Top 10 Digital Marketing Agencies in Delhi 2026 - Macroter",
+          "url": "https://macroter.com/digital-marketing-agencies-in-delhi/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://macroter.com › digital-marketing-agencies-in-de...",
+          "website_name": "macroter.com",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "2 Apr 2026 — This curated list of the Top 10 Digital Marketing Agencies in Delhi is built on research, industry reputation, service depth, and real-world ...",
+          "pre_snippet": "04/02/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Top 10 Digital Marketing Agencies in Delhi"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-04-02 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 1,
+          "rank_absolute": 4,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]",
+          "title": "Mind Mingles - Digital Marketing Agency India",
+          "description": "10+ years in business · New Delhi, Delhi \nClosed · Opens 9:30 AM Mon \nOn-site services · Online appointments \n",
+          "domain": "www.mindmingles.com",
+          "phone": "099903 92924",
+          "booking_url": null,
+          "url": "https://www.mindmingles.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.3,
+            "votes_count": 88,
+            "rating_max": 5
+          },
+          "cid": "1672888799270921688",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 2,
+          "rank_absolute": 5,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[3]/div[1]/div[1]",
+          "title": "Digi Suggest",
+          "description": "7+ years in business · Delhi \nClosed · Opens 10 AM Sat \nProvides: Best Digital Marketing Agency in Burari \n",
+          "domain": "digisuggest.com",
+          "phone": "095401 11295",
+          "booking_url": null,
+          "url": "https://digisuggest.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 70,
+            "rating_max": 5
+          },
+          "cid": "9381489834258916141",
+          "rectangle": null
+        },
+        {
+          "type": "local_pack",
+          "rank_group": 3,
+          "rank_absolute": 6,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[5]/div[1]/div[1]",
+          "title": "Rapid Digital Growth",
+          "description": "10+ years in business · New delhi, Delhi \nOpen 24 hours \nProvides: Business to Business \n",
+          "domain": "www.rapiddigitalgrowth.com",
+          "phone": "083681 23312",
+          "booking_url": null,
+          "url": "https://www.rapiddigitalgrowth.com/",
+          "is_paid": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 77,
+            "rating_max": 5
+          },
+          "cid": "12685626825255018273",
+          "rectangle": null
+        },
+        {
+          "type": "people_also_ask",
+          "rank_group": 1,
+          "rank_absolute": 7,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]",
+          "items": [
+            {
+              "type": "people_also_ask_element",
+              "title": "डिजिटल मार्केटिंग के लिए कौन सी कंपनी बेस्ट है?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            },
+            {
+              "type": "people_also_ask_element",
+              "title": "मार्केटिंग कैसे स्टार्ट करें?",
+              "seed_question": null,
+              "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+              "expanded_element": [
+                {
+                  "type": "people_also_ask_ai_overview_expanded_element",
+                  "items": null,
+                  "references": null,
+                  "asynchronous_ai_overview": true
+                }
+              ]
+            }
+          ],
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 3,
+          "rank_absolute": 8,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[11]/div[1]/div[1]",
+          "domain": "khojmitra.in",
+          "title": "New Delhi में बेहतरीन Marketing Agencies – समय और पता",
+          "url": "https://khojmitra.in/hi/new-delhi/marketing",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://khojmitra.in › ... › Marketing",
+          "website_name": "khojmitra.in",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Battersea Web Expert is a digital marketing agency near Dwarka Mor, New Delhi ... marketing and content marketing for startups, small businesses and e-commerce ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Battersea Web Expert is a digital marketing agency"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://khojmitra.in/hi/new-delhi/marketing#:~:text=Battersea%20Web%20Expert%20is%20a,near%20Dwarka%20Mor%2C%20New%20Delhi.&text=It%20offers%20SEO%20(local%2C%20technical,small%20businesses%20and%20e-commerce%20brands.",
+              "domain": "khojmitra.in"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 9,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[13]/div[1]/div[1]",
+          "domain": "traffictail.com",
+          "title": "10+ Best Digital Marketing Agencies In Delhi In 2026",
+          "url": "https://traffictail.com/digital-marketing-agencies-in-delhi/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://traffictail.com › digital-mar...",
+          "website_name": "Traffic Tail Technologies Pvt. Ltd.",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "5 Apr 2023 — Webgros​s i​s an emerging digital marketing agency in Delhi offering affordable a⁠nd result-driven online m‍arket‍ing solutions for sta‌rtup​s, ... Read more",
+          "pre_snippet": "04/05/2023 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "marketing agency",
+            "Delhi",
+            "for sta‌rtup"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://traffictail.com/digital-marketing-agencies-in-delhi/#:~:text=Webgros%E2%80%8Bs%20i%E2%80%8Bs%20an%20emerging%20digital,sta%E2%80%8Crtup%E2%80%8Bs%2C%20local%20busines%E2%80%8Bses%2C%20and%20enter%E2%81%A0pr%E2%80%8Bi%E2%81%A0ses.",
+              "domain": "traffictail.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2023-04-05 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 10,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[15]/div[1]/div[1]",
+          "domain": "www.rankfirms.com",
+          "title": "Top Digital Marketing Companies in New Delhi",
+          "url": "https://www.rankfirms.com/agency/digital-marketing-companies/india/new-delhi/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.rankfirms.com › agency › india › new-delhi",
+          "website_name": "RankFirms",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Yes — agencies like Moris Media, AdLift, and Lead Experts offer scalable, cost-effective solutions to startups, SMEs, and high-growth companies. Absolutely. Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Moris Media, AdLift, and Lead Experts"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.rankfirms.com/agency/digital-marketing-companies/india/new-delhi/#:~:text=Yes%20%E2%80%94%20agencies%20like%20Moris,Absolutely.",
+              "domain": "www.rankfirms.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 6,
+          "rank_absolute": 11,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[17]/div[1]/div[1]",
+          "domain": "www.justdial.com",
+          "title": "Top Marketing Solution Providers in Delhi near me",
+          "url": "https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.justdial.com › ... › 4+ Listings",
+          "website_name": "Justdial",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "Mohit Enterprises is an excellent digital marketing services provider with highly experienced professionals. Their expertise in the field ensures top-notch ... Read more",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Mohit Enterprises"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.justdial.com/Delhi/Marketing-Solution-Providers/nct-10312551#:~:text=Mohit%20Enterprises%20is%20an%20excellent,all%20your%20digital%20marketing%20needs.",
+              "domain": "www.justdial.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 7,
+          "rank_absolute": 12,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[19]/div[1]/div[1]",
+          "domain": "www.justdial.com",
+          "title": "विपणन एजेंसियाँ - संगम विहार, दिल्ली",
+          "url": "https://www.justdial.com/hi/Delhi/Marketing-Agencies-in-Sangam-Vihar/nct-10312406",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.justdial.com › Delhi",
+          "website_name": "Justdial",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "BrainyDX is one of the best software development Company in Delhi offering optimum services in Web Design, Development, App Development, Digital Marketing, ...",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "BrainyDX"
+          ],
+          "links": null,
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": null,
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 8,
+          "rank_absolute": 13,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[21]/div[1]/div[1]",
+          "domain": "navpatra.com",
+          "title": "10 Best Social Media Marketing Agency in Delhi for ...",
+          "url": "https://navpatra.com/blog/best-social-media-marketing-agency-delhi/",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://navpatra.com › blog › best-social-media-marketin...",
+          "website_name": "Navpatra",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "30 Apr 2026 — 10 Best Social Media Marketing Agency in Delhi for Startups & Brands ; 2.1) Navpatra: Startup Growth Agency ; 2.2) Art Attcakk ; 2.3) Digi Web Art. Read more",
+          "pre_snippet": "04/30/2026 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "10 Best Social Media Marketing Agency in Delhi"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://navpatra.com/blog/best-social-media-marketing-agency-delhi/#:~:text=10%20Best%20Social%20Media%20Marketing,Delhi%20for%20Startups%20%26%20Brands&text=Key%20Takeaways&text=Key%20Takeaways&text=Key%20Takeaways",
+              "domain": "navpatra.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2026-04-30 00:00:00 +00:00",
+          "rectangle": null
+        },
+        {
+          "type": "organic",
+          "rank_group": 9,
+          "rank_absolute": 14,
+          "page": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[3]/div[1]/div[14]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[23]/div[1]/div[1]",
+          "domain": "www.shashisales.com",
+          "title": "Top 10 Digital Marketing Companies in Delhi NCR",
+          "url": "https://www.shashisales.com/blog-detail/digital-marketing-companies-in-delhi-ncr",
+          "cache_url": null,
+          "related_search_url": null,
+          "breadcrumb": "https://www.shashisales.com › blog-detail › digital-marke...",
+          "website_name": "Shashi Sales and Marketing",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "is_web_story": false,
+          "checks": null,
+          "description": "15 May 2025 — Among the best players in the digital marketing companies in Delhi NCR, Shashi sales and marketing have emerged as a reliable and development- ... Read more",
+          "pre_snippet": "05/15/2025 00:00:00",
+          "extended_snippet": null,
+          "images": null,
+          "amp_version": false,
+          "rating": null,
+          "price": null,
+          "highlighted": [
+            "Shashi sales and marketing"
+          ],
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Read more",
+              "description": null,
+              "url": "https://www.shashisales.com/blog-detail/digital-marketing-companies-in-delhi-ncr#:~:text=Among%20the%20best%20players%20in,a%20reliable%20and%20development-driven%20agency.",
+              "domain": "www.shashisales.com"
+            }
+          ],
+          "faq": null,
+          "extended_people_also_search": null,
+          "about_this_result": null,
+          "related_result": null,
+          "timestamp": "2025-05-15 00:00:00 +00:00",
+          "rectangle": null
+        }
+      ]
+    }
+  ]
+}
