@@ -205,7 +205,8 @@ export const VARIABLES = {
     schema: base64Key32,
   },
   TEST_ROUTES_TOKEN: {
-    description: 'Turns on the Sentry test-error routes, which callers must send it to; unset = routes off',
+    description:
+      'Turns on the test routes (Sentry test errors; the pingback list for the step 02 timing test), which callers must send it to; unset = routes off',
     needs: { web: 'optional', pingback: 'optional' },
     secret: true,
     schema: longToken,
