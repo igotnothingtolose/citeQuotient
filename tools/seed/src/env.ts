@@ -54,9 +54,7 @@ export function localSupabase(env: NodeJS.ProcessEnv = process.env): LocalSupaba
       );
     }
   }
-  const password = env.SEED_PASSWORD?.trim() || DEMO_PASSWORD;
-  if (password.length < 8) throw new Error('SEED_PASSWORD must be at least 8 characters.');
-  return { databaseUrl, supabaseUrl, password };
+  return { databaseUrl, supabaseUrl, password: DEMO_PASSWORD };
 }
 
 /** A key from the environment, or a message that says where `pnpm db:status` shows it. */

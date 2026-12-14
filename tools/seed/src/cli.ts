@@ -24,7 +24,7 @@ try {
       `${summary.aliases} aliases, ${summary.facts} facts, ${summary.prompts} prompts and ${summary.people} people.`,
   );
   console.log(
-    `Sign in at http://127.0.0.1:3000 as ${PEOPLE.priya.email} (agency Owner) or ${PEOPLE.tom.email} ` +
+    `Sign in at http://localhost:3000 as ${PEOPLE.priya.email} (agency Owner) or ${PEOPLE.tom.email} ` +
       '(brand Owner); tools/seed/README.md gives the password.',
   );
 } catch (error) {

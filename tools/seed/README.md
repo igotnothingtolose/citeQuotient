@@ -17,7 +17,7 @@ Creates, in the local database:
 | Real-data demo     | agency | Priya Nair (Owner)                                                                                 | Agencies in Noida (client EZ Rankings), CRM software in India (LeadSquared) and skincare in India (Minimalist), from `prompts.csv` and `brands.csv` |
 | Brindle Pet Foods  | brand  | Tom Hargreaves (Owner), Lucy Okafor (Member); one invite pending                                   | Brindle Pet Foods, its only project                                                                                                                 |
 
-Sign in at http://127.0.0.1:3000 as `priya@northlight.example` (agency Owner), `arjun@northlight.example` (Admin), `sana@northlight.example` (Member) or `tom@brindle.example` (brand Owner). Every seeded account's password is `northlight-demo`, or `SEED_PASSWORD` if you set one. The addresses are on `.example`, so no email can reach anyone.
+Sign in at http://localhost:3000 as `priya@northlight.example` (agency Owner), `arjun@northlight.example` (Admin), `sana@northlight.example` (Member) or `tom@brindle.example` (brand Owner). Every seeded account's password is `northlight-demo`. The addresses are on `.example`, so no email can reach anyone.
 
 Run it again at any time: it replaces the workspaces the seeded Owners own, with everything in them, and leaves the audit log's old entries. It refuses to run when `DATABASE_URL` or `SUPABASE_URL` points anywhere but this machine, or when `APP_ENV` is staging or production (decision S03-09). The content, and why these clients, is decision S03-10.
 
