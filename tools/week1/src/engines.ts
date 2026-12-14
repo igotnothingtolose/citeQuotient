@@ -7,6 +7,8 @@ export interface EngineEndpoints {
   readonly post: string;
   readonly get: (taskId: string) => string;
   readonly live: string;
+  /** The free list of languages the engine accepts (`language_name`, `language_code`). */
+  readonly languages: string;
   /** Fields every request for this engine carries, as in `run_test.py`. */
   readonly extra: Readonly<Record<string, unknown>>;
   /** The Google engines accept `device`; the LLM scrapers document no device setting. */
@@ -18,6 +20,7 @@ export const ENDPOINTS: Readonly<Record<Engine, EngineEndpoints>> = {
     post: '/v3/ai_optimization/chat_gpt/llm_scraper/task_post',
     get: (id) => `/v3/ai_optimization/chat_gpt/llm_scraper/task_get/advanced/${encodeURIComponent(id)}`,
     live: '/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced',
+    languages: '/v3/ai_optimization/chat_gpt/llm_scraper/languages',
     extra: { force_web_search: true },
     acceptsDevice: false,
   },
@@ -25,6 +28,7 @@ export const ENDPOINTS: Readonly<Record<Engine, EngineEndpoints>> = {
     post: '/v3/ai_optimization/gemini/llm_scraper/task_post',
     get: (id) => `/v3/ai_optimization/gemini/llm_scraper/task_get/advanced/${encodeURIComponent(id)}`,
     live: '/v3/ai_optimization/gemini/llm_scraper/live/advanced',
+    languages: '/v3/ai_optimization/gemini/llm_scraper/languages',
     extra: {},
     acceptsDevice: false,
   },
@@ -32,6 +36,7 @@ export const ENDPOINTS: Readonly<Record<Engine, EngineEndpoints>> = {
     post: '/v3/serp/google/organic/task_post',
     get: (id) => `/v3/serp/google/organic/task_get/advanced/${encodeURIComponent(id)}`,
     live: '/v3/serp/google/organic/live/advanced',
+    languages: '/v3/serp/google/languages',
     extra: { load_async_ai_overview: true, depth: 10 },
     acceptsDevice: true,
   },
@@ -39,6 +44,7 @@ export const ENDPOINTS: Readonly<Record<Engine, EngineEndpoints>> = {
     post: '/v3/serp/google/ai_mode/task_post',
     get: (id) => `/v3/serp/google/ai_mode/task_get/advanced/${encodeURIComponent(id)}`,
     live: '/v3/serp/google/ai_mode/live/advanced',
+    languages: '/v3/serp/google/ai_mode/languages',
     extra: {},
     acceptsDevice: true,
   },

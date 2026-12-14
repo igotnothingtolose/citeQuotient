@@ -147,6 +147,24 @@ export class DataForSeoApi {
     );
   }
 
+  /** The language codes an engine accepts, from its free languages list. */
+  async languages(engine: Engine): Promise<string[]> {
+    const response = await this.call('GET', ENDPOINTS[engine].languages);
+    const task = response.tasks?.[0];
+    if (response.status_code !== 20000 || task?.status_code !== 20000) {
+      const reason = task?.status_message ?? response.status_message ?? 'no answer';
+      throw new ApiError(`DataForSEO did not return the ${engine} languages list: ${reason}`);
+    }
+    const result = task.result as ReadonlyArray<{ language_code?: unknown }> | null | undefined;
+    const codes = (result ?? []).flatMap((entry) =>
+      typeof entry.language_code === 'string' ? [entry.language_code] : [],
+    );
+    // An empty or unreadable list must not read as "Hindi is not listed".
+    if (codes.length === 0)
+      throw new ApiError(`DataForSEO's ${engine} languages list had no language codes.`);
+    return codes;
+  }
+
   /** One Live request: the answer comes back in the same call. */
   async live(engine: Engine, body: Readonly<Record<string, unknown>>): Promise<ApiTask> {
     const response = await this.call('POST', ENDPOINTS[engine].live, [body]);

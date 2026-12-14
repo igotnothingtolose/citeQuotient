@@ -70,19 +70,19 @@ Internal packages are TypeScript source. Next.js transpiles them; the worker and
 
 ## Commands
 
-| Command                                              | What it does                                                                                                                                   |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`                                       | Install everything; also points git at `.githooks/` (gitleaks pre-commit, no-push-to-main pre-push)                                            |
-| `pnpm dev`                                           | Run every app in watch mode: web on http://localhost:3000, pingback on http://localhost:8080                                                   |
-| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | Static checks, as CI runs them                                                                                                                 |
-| `pnpm test`                                          | Unit tests (`*.test.ts`), no services needed                                                                                                   |
-| `pnpm test:integration`                              | Integration tests (`*.int.test.ts`) against local Redis and Supabase (`pnpm redis:start`, `pnpm db:start`)                                     |
-| `pnpm db:start` / `pnpm db:stop` / `pnpm db:reset`   | Local Supabase in Docker; `db:reset` rebuilds the local database from the migrations                                                           |
-| `pnpm db:generate`                                   | Write a migration for a change to `packages/db/src/schema.ts`; `--custom --name=<name>` for hand-written SQL. Never edit a merged migration    |
-| `pnpm build`                                         | Build every app                                                                                                                                |
-| `pnpm check`                                         | Type check, lint, format check and unit tests in one go                                                                                        |
-| `pnpm fixtures:verify`                               | Check `fixtures/` (and `tools/run_test/`) against `fixtures/MANIFEST.sha256`; `pnpm test` includes it                                          |
-| `pnpm week1 <test> <command>`                        | Step 02's DataForSEO runs (`tools/week1/README.md`). Only `repeat post` and `timing run` spend credit, and only the founders run them (S02-01) |
+| Command                                              | What it does                                                                                                                                                                                                |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                                       | Install everything; also points git at `.githooks/` (gitleaks pre-commit, no-push-to-main pre-push)                                                                                                         |
+| `pnpm dev`                                           | Run every app in watch mode: web on http://localhost:3000, pingback on http://localhost:8080                                                                                                                |
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | Static checks, as CI runs them                                                                                                                                                                              |
+| `pnpm test`                                          | Unit tests (`*.test.ts`), no services needed                                                                                                                                                                |
+| `pnpm test:integration`                              | Integration tests (`*.int.test.ts`) against local Redis and Supabase (`pnpm redis:start`, `pnpm db:start`)                                                                                                  |
+| `pnpm db:start` / `pnpm db:stop` / `pnpm db:reset`   | Local Supabase in Docker; `db:reset` rebuilds the local database from the migrations                                                                                                                        |
+| `pnpm db:generate`                                   | Write a migration for a change to `packages/db/src/schema.ts`; `--custom --name=<name>` for hand-written SQL. Never edit a merged migration                                                                 |
+| `pnpm build`                                         | Build every app                                                                                                                                                                                             |
+| `pnpm check`                                         | Type check, lint, format check and unit tests in one go                                                                                                                                                     |
+| `pnpm fixtures:verify`                               | Check `fixtures/` (and `tools/run_test/`) against `fixtures/MANIFEST.sha256`; `pnpm test` includes it                                                                                                       |
+| `pnpm week1 <test> <command>`                        | Step 02's DataForSEO runs (`tools/week1/README.md`). Only `repeat post`, `hindi post`, `mobile post`, `gate1 post` and `timing run` spend credit; only the founders run them and `hindi languages` (S02-01) |
 
 Tests read DataForSEO answers from `fixtures/` only (`fixtures/README.md` gives their provenance and caveats); seeding the database from them (`pnpm seed`) arrives in step 03. Local services and the full list of commands are in `docs/runbooks/local-development.md`.
 

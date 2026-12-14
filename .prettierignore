@@ -15,6 +15,13 @@ tools/run_test/
 
 # The roadmap is the founders' plan, copied verbatim
 docs/roadmap/
+
+# Step 02's results, committed as `pnpm week1` writes them (tools/week1/README.md)
+docs/data/repeat/
+docs/data/timing/
+docs/data/hindi/
+docs/data/mobile/
+docs/data/gate1/
 phase1-roadmap_1/
 
 # Supabase CLI files
