@@ -1,0 +1,8 @@
+<!-- Password reset (step 03 section 4.1, decision S03-16). The link opens the app's /auth/confirm
+     page; Continue signs the person in and takes them to /reset-password. -->
+<h2>Reset your password</h2>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery">Choose a new password</a></p>
+<p>
+  The link works once and expires in 15 minutes. If you did not ask to reset your password, you can ignore this
+  email: your password stays as it is.
+</p>

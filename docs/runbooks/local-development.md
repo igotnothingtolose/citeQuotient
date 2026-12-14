@@ -40,6 +40,15 @@ Never edit or delete a migration once it is merged: add a new one. CI fails when
 
 `pnpm seed` fills the local database with step 03's demo data: Northlight Digital with its team and four fictional clients, a workspace with the three real-data projects from `fixtures/`, and the Brindle Pet Foods brand workspace. Sign in as `priya@northlight.example` (Owner) or `tom@brindle.example` (brand Owner) with the password `northlight-demo`. Running it again replaces what it wrote; it refuses to run against anything but the local Supabase. `tools/seed/README.md` lists every account.
 
+## Signing in locally
+
+The web app signs people in through the local Supabase, so it needs `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `.env.local` (above) and `pnpm db:start`. Without them its pages still open, signed out, and the sign-in forms fail with a message saying what to set.
+
+- Open the app at http://localhost:3000, not 127.0.0.1: email links point at `localhost` (`site_url` in `packages/db/supabase/config.toml`), and the browser keeps the session for the address the link opens.
+- Seeded people sign in with their password (`pnpm seed`, above). A new account can use a password, which must be confirmed first, or a magic link.
+- Confirmation, magic-link and password-reset emails never leave the machine: they land in the test mailbox at http://127.0.0.1:54324. Their links last 15 minutes and work once, and Auth sends each address at most one such email a minute.
+- Google sign-in is off locally (there is no OAuth client), so its button is hidden. `docs/runbooks/auth.md` sets it up on hosted projects.
+
 ## Running the apps
 
 | Command                                | What it does                                                                                                                                                    |
@@ -71,5 +80,7 @@ Run one package's script with a filter, for example `pnpm --filter @cq/core test
 - Unit tests are named `*.test.ts` and run in CI on every pull request. They never call paid APIs.
 - Integration tests are named `*.int.test.ts` and run against local services (`pnpm test:integration`; start them first with `pnpm redis:start` and `pnpm db:start`).
 - The RLS suite (`pnpm test:rls`) signs in two seeded people from different workspaces and tries every read and write across the boundary, through the Data API and in SQL. Run `pnpm seed` first.
+- The web app's sign-in tests (`apps/web/test/auth.int.test.ts`, part of `pnpm test:integration`) sign up, confirm, sign in and reset passwords against the local Supabase, reading each email back from the test mailbox. They create accounts on `.example` addresses and refuse to run against anything but this machine.
+- After `pnpm build`, `pnpm --filter @cq/web check:bundle` fails if the Supabase service-role key could reach the web app (SP-05); CI runs it on every pull request.
 - DataForSEO data in tests always comes from `fixtures/`. Never call the live API from a test, and never run `tools/run_test/run_test.py` from one: its `post` command spends DataForSEO credit.
 - `fixtures/README.md` records where the data came from and its caveats. `pnpm fixtures:verify` checks every file against `fixtures/MANIFEST.sha256` (`pnpm test` includes this check). Captured files are never edited: new data goes into a new dated folder, followed by `pnpm fixtures:manifest`.

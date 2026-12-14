@@ -2,10 +2,11 @@
   "name": "@cq/config",
   "version": "0.0.0",
   "private": true,
-  "description": "Environment loading and validation for every service (step 01 section 4.6); plan definitions later.",
+  "description": "Environment loading and validation for every service (step 01 section 4.6), the legal document versions; plan definitions later.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./legal": "./src/legal.ts",
     "./sentry": "./src/sentry.ts"
   },
   "scripts": {

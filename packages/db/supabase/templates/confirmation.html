@@ -1,0 +1,7 @@
+<!-- Confirms a new account's email address (step 03 section 4.1, decision S03-16): a password
+     sign-up, or a first sign-in by link, which Auth sends this email instead of the magic link. The
+     link opens the app's /auth/confirm page, which signs the person in when they press Continue. -->
+<h2>Confirm your email address</h2>
+<p>Confirm this address to finish creating your account and sign in.</p>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Confirm and sign in</a></p>
+<p>The link works once and expires in 15 minutes. If you did not ask for an account, you can ignore this email.</p>

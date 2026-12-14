@@ -10,6 +10,7 @@
     "test:rls": "vitest run --config vitest.int.config.ts"
   },
   "devDependencies": {
+    "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/fixture-tools": "workspace:*",
     "@types/node": "catalog:",

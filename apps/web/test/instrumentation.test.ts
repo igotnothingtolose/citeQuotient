@@ -33,9 +33,20 @@ describe('instrumentation register()', () => {
     await expect(register()).rejects.toThrow(/SUPABASE_SERVICE_ROLE_KEY must not be set for web/);
   });
 
+  it('refuses to start a deployed web app without its Supabase project (step 03)', async () => {
+    vi.stubEnv('APP_ENV', 'staging');
+    vi.stubEnv('SENTRY_DSN', DSN);
+    vi.stubEnv('SUPABASE_URL', '');
+    vi.stubEnv('SUPABASE_ANON_KEY', '');
+    await expect(register()).rejects.toThrow(/SUPABASE_URL is missing[\s\S]*SUPABASE_ANON_KEY is missing/);
+    expect(sentry.init).not.toHaveBeenCalled();
+  });
+
   it('starts Sentry for its environment once the configuration is valid', async () => {
     vi.stubEnv('APP_ENV', 'staging');
     vi.stubEnv('SENTRY_DSN', DSN);
+    vi.stubEnv('SUPABASE_URL', 'https://example.supabase.co');
+    vi.stubEnv('SUPABASE_ANON_KEY', 'anon-key');
     await register();
     expect(sentry.init).toHaveBeenCalledTimes(1);
     expect(sentry.init.mock.calls[0]?.[0]).toMatchObject({

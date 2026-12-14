@@ -9,12 +9,16 @@
     "build": "next build",
     "start": "next start --port 3000",
     "typecheck": "next typegen && tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.int.config.ts",
+    "check:bundle": "node scripts/check-bundle.ts"
   },
   "dependencies": {
     "@cq/config": "workspace:*",
     "@cq/ui": "workspace:*",
     "@sentry/nextjs": "catalog:",
+    "@supabase/ssr": "catalog:",
+    "@supabase/supabase-js": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"

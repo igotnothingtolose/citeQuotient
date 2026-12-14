@@ -10,20 +10,22 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 02)
+### Today (step 03)
 
 | Variable                                  | web (Vercel)           | worker (Railway)          | pingback (Railway)          |
 | ----------------------------------------- | ---------------------- | ------------------------- | --------------------------- |
 | `APP_ENV`                                 | always in deployments  | always in deployments     | always in deployments       |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`       | deployed               | —                         | —                           |
 | `REDIS_URL`                               | —                      | always                    | deployed                    |
 | `PINGBACK_SECRET`                         | **never**              | —                         | deployed                    |
 | `SENTRY_DSN`                              | deployed (web project) | deployed (worker project) | deployed (pingback project) |
 | `TEST_ROUTES_TOKEN`                       | optional               | —                         | optional                    |
 | `PORT`                                    | —                      | —                         | optional (Railway sets it)  |
+| `DATABASE_URL`                            | **never**              | —                         | —                           |
 | `SUPABASE_SERVICE_ROLE_KEY`               | **never**              | —                         | —                           |
 | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | **never**              | —                         | **never**                   |
 
-So a step 02 deployment holds only: web `APP_ENV`, `SENTRY_DSN`; worker `APP_ENV`, `REDIS_URL`, `SENTRY_DSN`; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
+So a step 03 deployment holds only: web `APP_ENV`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SENTRY_DSN`; worker `APP_ENV`, `REDIS_URL`, `SENTRY_DSN`; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
 
 The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a service: a founder runs them on their own machine, with `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` typed into that shell with `read -rs` for the session only, never saved in a file. The audit timing test also needs the pingback service's `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN` in that shell, the same way. The tools never print these values and save them only as `REDACTED`.
 
@@ -33,8 +35,7 @@ The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a se
 
 | Variable                                                                 | Planned use                                               |
 | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| `DATABASE_URL`, `SUPABASE_URL`                                           | web from step 03; worker from step 04                     |
-| `SUPABASE_ANON_KEY`                                                      | web from step 03                                          |
+| `DATABASE_URL`, `SUPABASE_URL`                                           | worker from step 04; `DATABASE_URL` never web (S03-01)    |
 | `SUPABASE_SERVICE_ROLE_KEY`                                              | worker from step 04; never web                            |
 | `REDIS_URL`                                                              | web once it enqueues jobs                                 |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | worker from step 04; web for PDFs and logos               |
@@ -45,6 +46,8 @@ The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a se
 | `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                               |
 
 `APP_ENV` is `staging` for Vercel previews, the staging branch and Railway's staging environment, and `production` for production. A build running with `NODE_ENV=production` and no `APP_ENV` refuses to start rather than fall back to development's lenient rules.
+
+The web app uses `SUPABASE_URL` and `SUPABASE_ANON_KEY` only on its server: sign-in, sessions and every query run there, as the signed-in person, and the browser never receives a Supabase key (decision S03-13). They are the staging or production project's Project URL and anon (publishable) key from Supabase → Project Settings → API, entered in Vercel for Preview (staging) and Production. The anon key is not a secret, but it still goes in Vercel's settings, not in the repo.
 
 Locally every service reads the one `.env.local` at the repository root, so it may hold variables for all of them; there a secret a service must never hold is ignored rather than refused.
 

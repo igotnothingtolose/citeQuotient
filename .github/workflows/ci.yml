@@ -59,8 +59,17 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      # The build runs with a marker in SUPABASE_SERVICE_ROLE_KEY: if any code inlined the variable
+      # into the web app's build, the check below finds the marker there (SP-05, decision S03-13).
       - name: Build
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: bundle-check-${{ github.run_id }}-${{ github.run_attempt }}
         run: pnpm build
+
+      - name: The service-role key is absent from the web build (SP-05)
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: bundle-check-${{ github.run_id }}-${{ github.run_attempt }}
+        run: pnpm --filter @cq/web check:bundle
 
   integration:
     name: Integration tests
@@ -97,8 +106,8 @@ jobs:
         with:
           version: 2.117.0
 
-      # The RLS suite signs in through Auth and uses the Data API, so the whole local stack starts,
-      # less Studio and its metadata service (decision S03-11).
+      # The RLS suite and the web app's sign-in tests use Auth, its mailbox and the Data API, so the
+      # whole local stack starts, less Studio and its metadata service (decision S03-11).
       - name: Start the local Supabase and apply the migrations
         run: supabase start --workdir packages/db -x studio,postgres-meta
 

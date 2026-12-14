@@ -1,18 +1,28 @@
 import { Logo, PRODUCT } from '@cq/ui';
+import { requireConsentedUser } from '../lib/auth/session';
+import { signOut } from './(auth)/actions';
 
-/** Holding page until the first screens arrive; it proves the deployment, fonts and tokens work. */
-export default function HomePage() {
+/**
+ * The signed-in home page. Signed-out visitors are sent to sign-in by the proxy, and people who
+ * have not agreed to the current terms go to the consent page first.
+ */
+export default async function HomePage() {
+  const user = await requireConsentedUser('/');
   return (
     <main className="holding">
       <div className="brand">
         <Logo size={26} />
         <span>{PRODUCT.name}</span>
       </div>
-      <h1>Phase 1 is being built</h1>
+      <h1>You are signed in</h1>
       <p>
-        This deployment checks the foundations: hosting, error monitoring and configuration. The screens
-        arrive in later steps.
+        Signed in as <b>{user.name ? `${user.name} (${user.email})` : user.email}</b>.
       </p>
+      <form action={signOut}>
+        <button type="submit" className="btn">
+          Sign out
+        </button>
+      </form>
     </main>
   );
 }

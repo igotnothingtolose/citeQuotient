@@ -16,6 +16,8 @@ catalog:
   '@sentry/core': 11.27.0
   '@sentry/nextjs': 11.27.0
   '@sentry/node': 11.27.0
+  '@supabase/ssr': 0.12.7
+  '@supabase/supabase-js': 2.120.0
   '@types/node': ^24.10.0
   '@types/react': 19.3.3
   '@types/react-dom': 19.3.0

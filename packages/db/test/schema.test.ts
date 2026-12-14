@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { LEGAL_DOCUMENTS } from '@cq/config/legal';
 import { LANGUAGES, MARKETS } from '@cq/core';
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
@@ -44,6 +45,10 @@ describe('the step 03 schema (section 4.2)', () => {
     for (const table of tables) {
       expect(migrations, table.name).toContain(`alter table public.${table.name} enable row level security;`);
     }
+  });
+
+  it('stores consent to exactly the documents the app asks people to agree to (SP-33)', () => {
+    expect([...schema.consentDocument.enumValues].sort()).toEqual([...LEGAL_DOCUMENTS].sort());
   });
 
   it('takes markets and languages from the Phase 1 scope in @cq/core (SC-03)', () => {

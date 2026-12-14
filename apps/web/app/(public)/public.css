@@ -1,0 +1,43 @@
+/* Public pages: the prototype's public bar and sunk background, with a readable column for policy
+   texts (the column width is not in the prototype). */
+
+.public {
+  min-height: 100%;
+  background: var(--sunk);
+}
+.pubbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  flex-wrap: wrap;
+}
+.pubbar .grow {
+  flex: 1;
+}
+.pubbar .home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 600 16px/1.1 var(--fd);
+}
+.public .wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 28px 72px;
+}
+.public .wrap h1 {
+  font-size: 28px;
+  line-height: 1.12;
+}
+.public .wrap h2 {
+  font-size: 18px;
+  margin: 20px 0 6px;
+}
+.public footer {
+  margin-top: 24px;
+}
