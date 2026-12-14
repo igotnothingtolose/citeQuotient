@@ -28,7 +28,8 @@
     "db:reset": "supabase db reset --workdir packages/db",
     "db:generate": "pnpm --filter @cq/db generate",
     "fixtures:verify": "pnpm --filter @cq/fixture-tools verify",
-    "fixtures:manifest": "pnpm --filter @cq/fixture-tools manifest"
+    "fixtures:manifest": "pnpm --filter @cq/fixture-tools manifest",
+    "week1": "tsx tools/week1/src/cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

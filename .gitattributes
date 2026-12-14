@@ -6,3 +6,6 @@
 fixtures/**/*.json -text linguist-generated=true
 fixtures/**/*.csv -text linguist-generated=true
 tools/run_test/run_test.py -text
+
+# Step 02 weekly summaries are written as run_test.py writes them (BOM, CRLF): keep the bytes
+docs/data/**/*.csv -text

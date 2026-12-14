@@ -38,3 +38,6 @@ packages/db/supabase/.temp/
 
 # The founders' original roadmap folder; the tracked copy lives in docs/roadmap/
 /phase1-roadmap_1/
+
+# Step 02 run folders: raw DataForSEO answers go to R2, never into git
+tools/week1/runs/

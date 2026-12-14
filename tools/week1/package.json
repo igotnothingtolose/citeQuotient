@@ -1,0 +1,19 @@
+{
+  "name": "@cq/week1",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Step 02 week-1 data validation: the 4-week repeat, the audit timing test, the Hindi and mobile tests and the Gate 1 comparison.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cq/core": "workspace:*",
+    "@cq/fixture-tools": "workspace:*",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

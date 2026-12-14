@@ -3,6 +3,7 @@ packages:
   - packages/*
   - tools/build
   - tools/fixtures
+  - tools/week1
 
 # One version of each shared dependency across the monorepo.
 # Packages refer to these with "catalog:" in their package.json.
