@@ -15,6 +15,8 @@
   },
   "dependencies": {
     "@cq/config": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@cq/emails": "workspace:*",
     "@cq/ui": "workspace:*",
     "@sentry/nextjs": "catalog:",
     "@supabase/ssr": "catalog:",

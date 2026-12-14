@@ -14,8 +14,11 @@ const PUBLIC_PAGES = new Set([
   '/pricing',
 ]);
 
-/** Email links and the Google callback arrive before there is a session. */
-const PUBLIC_PREFIXES = ['/auth/'];
+/**
+ * Email links and the Google callback arrive before there is a session; an invite link says what
+ * to do to accept it, signed in or not.
+ */
+const PUBLIC_PREFIXES = ['/auth/', '/invite/'];
 
 /** Pages only for people who are signed out; signed-in people go to the app instead. */
 export const SIGNED_OUT_PAGES = new Set(['/sign-in', '/sign-up', '/forgot-password']);

@@ -176,6 +176,9 @@ describe('VARIABLES: what each service uses in step 03 (least privilege, SP-32)'
     expect(variablesFor('web')).toEqual([
       { name: 'SUPABASE_URL', need: 'deployed' },
       { name: 'SUPABASE_ANON_KEY', need: 'deployed' },
+      { name: 'RESEND_API_KEY', need: 'optional' },
+      { name: 'EMAIL_FROM', need: 'optional' },
+      { name: 'APP_URL', need: 'optional' },
       { name: 'SENTRY_DSN', need: 'deployed' },
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
     ]);

@@ -213,6 +213,9 @@ describe('row-level security across workspaces (SP-05)', () => {
       await expect(
         asUser(tx, alice, (as) => as`select public.cancel_workspace_deletion(${b.id})`),
       ).rejects.toThrow(/Only the workspace Owner/);
+      await expect(
+        asUser(tx, alice, (as) => as`select * from public.list_workspace_members(${b.id})`),
+      ).rejects.toThrow(/Only Owners and Admins/);
     });
   });
 

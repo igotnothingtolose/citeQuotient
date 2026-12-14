@@ -58,9 +58,12 @@ A founder does this, or Claude with a token the founders create for it and scope
    | `SENTRY_DSN`                   | DSN of the Sentry `web` project | Same project         |
    | `SUPABASE_URL`                 | Staging project's Project URL   | Production project's |
    | `SUPABASE_ANON_KEY`            | Staging project's anon key      | Production project's |
+   | `RESEND_API_KEY`               | Once the sending domain exists  | Same                 |
+   | `EMAIL_FROM`                   | Once the sending domain exists  | Same                 |
+   | `APP_URL`                      | Staging's address               | Production's address |
    | `TEST_ROUTES_TOKEN`            | Only while proving Sentry works | Not set              |
 
-   `ENABLE_EXPERIMENTAL_COREPACK=1` makes Vercel use the pnpm version pinned in `package.json`. The two Supabase values come from Supabase → Project Settings → API (step 03; `docs/runbooks/secrets.md`). Nothing else is entered until a later step starts using it.
+   `ENABLE_EXPERIMENTAL_COREPACK=1` makes Vercel use the pnpm version pinned in `package.json`. The two Supabase values come from Supabase → Project Settings → API (step 03; `docs/runbooks/secrets.md`). `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL` send the Team page's invites (decision S03-19; `docs/runbooks/auth.md` section 7); until all three are set, the deployment sends no invites and the Team page says so. Nothing else is entered until a later step starts using it.
 
 3. `apps/web/vercel.json` turns off automatic deployments of `main`, so a merge never reaches production. Pull requests and other branches still get preview deployments (DW-02).
 4. Keep Vercel Authentication on for preview deployments, so only team members can open them.
@@ -217,4 +220,4 @@ Production gets its own bucket, `citequotient-prod`, and its own token before pi
 
 ## Uptime monitor
 
-UptimeRobot (free) watches `https://<pingback-domain>/health` and the web app's `/api/health`, every 5 minutes, alerting the shared inbox. Vercel Authentication shuts the monitor out of a protected preview, so before adding the web monitor the founders choose one: turn preview protection off for now (staging then shows only the holding page and the health check), or monitor production once it exists.
+UptimeRobot (free) watches `https://<pingback-domain>/health` and the web app's `/api/health`, every 5 minutes, alerting the shared inbox. Vercel Authentication shuts the monitor out of a protected preview, so before adding the web monitor the founders choose one: turn preview protection off for now (staging then shows anyone its sign-in and public pages and the health check; everything else needs an account), or monitor production once it exists.

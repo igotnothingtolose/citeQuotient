@@ -191,6 +191,10 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
         status: 400,
         body: apiError({ hint: 'prompt_not_found' }),
       });
+      expect(await api(session(), 'POST', 'rpc/list_workspace_members', workspace)).toEqual({
+        status: 403,
+        body: apiError({ code: '42501', hint: 'not_admin' }),
+      });
     });
 
     it('can still run them on the own workspace', async () => {
@@ -201,6 +205,11 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
       const result = await api(session(), 'POST', 'rpc/edit_prompt_text', edit);
       expect(result.status).toBe(200);
       expect(result.body).toMatchObject({ id: mine().promptId, version: prompt!.version });
+      const team = await api(session(), 'POST', 'rpc/list_workspace_members', {
+        p_workspace_id: mine().workspaceId,
+      });
+      expect(team.status).toBe(200);
+      expect(team.body).toEqual(expect.arrayContaining([expect.objectContaining({ role: 'owner' })]));
     });
   });
 
@@ -216,11 +225,13 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
         request: await attempt(tx, (sp) => sp`select public.request_workspace_deletion(${b.workspaceId})`),
         cancel: await attempt(tx, (sp) => sp`select public.cancel_workspace_deletion(${b.workspaceId})`),
         edit: await attempt(tx, (sp) => sp`select public.edit_prompt_text(${b.promptId}, 'Taken', false)`),
+        team: await attempt(tx, (sp) => sp`select * from public.list_workspace_members(${b.workspaceId})`),
       }));
       expect(outcome).toEqual({
         request: { code: '42501' },
         cancel: { code: '42501' },
         edit: { code: 'P0001' },
+        team: { code: '42501' },
       });
     });
 

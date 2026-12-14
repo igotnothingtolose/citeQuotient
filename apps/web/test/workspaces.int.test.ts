@@ -1,0 +1,506 @@
+import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { PRODUCT } from '@cq/ui';
+import { createServerClient } from '@supabase/ssr';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { signUp, verifyEmailLink } from '../lib/auth/flows';
+import type { Database } from '../lib/supabase/database';
+import type { AppSupabase } from '../lib/supabase/server';
+import { fetchMyWorkspaces } from '../lib/workspaces/access';
+import { billingResponse, membersResponse } from '../lib/workspaces/api';
+import { describeAuditEntry } from '../lib/workspaces/audit';
+import {
+  acceptInvite,
+  cancelDeletion,
+  cancelInvite,
+  changeRole,
+  createWorkspace,
+  editPromptText,
+  fetchTeam,
+  removeMember,
+  requestDeletion,
+  resendInvite,
+  sendInvites,
+  type TeamContext,
+} from '../lib/workspaces/flows';
+import { WORKSPACE_MESSAGES } from '../lib/workspaces/messages';
+import { fetchProjects, fetchPromptVersions, promptHistories } from '../lib/workspaces/projects';
+
+/*
+ * Workspaces, the team and invites against the local Supabase (`pnpm db:start`; the Supabase CLI in
+ * CI): real Auth, the real database with its row-level security, and the local mailbox, where the
+ * invite emails land and their links are read back (step 03 sections 4.3 to 4.6; SP-03, SP-04,
+ * SP-06, SP-32, SP-33; F2-03, F2-20). Every call runs with the person's own session, as the app's
+ * pages and Server Actions do.
+ */
+
+const rootEnv = fileURLToPath(new URL('../../../.env.local', import.meta.url));
+if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
+// Invites go to the local mailbox only, whatever .env.local holds: never through Resend.
+delete process.env.RESEND_API_KEY;
+delete process.env.EMAIL_FROM;
+delete process.env.APP_URL;
+
+const SUPABASE_URL = process.env.SUPABASE_URL?.trim() || 'http://127.0.0.1:54321';
+const ANON_KEY = process.env.SUPABASE_ANON_KEY?.trim() ?? '';
+const MAILBOX = 'http://127.0.0.1:54324';
+/** config.toml's site_url, where email links point. */
+const SITE = 'http://localhost:3000';
+const PASSWORD = 'correct horse battery';
+
+if (!['127.0.0.1', 'localhost'].includes(new URL(SUPABASE_URL).hostname)) {
+  throw new Error(
+    'SUPABASE_URL does not point at this machine: these tests create accounts, so they run locally only.',
+  );
+}
+if (!ANON_KEY) {
+  throw new Error(
+    'Set SUPABASE_ANON_KEY in .env.local: `pnpm db:status` prints the local value as ANON_KEY.',
+  );
+}
+
+/** A browser: a server client over its own cookie jar, as the app makes for each request. */
+function browser(): AppSupabase {
+  const jar = new Map<string, string>();
+  return createServerClient<Database>(SUPABASE_URL, ANON_KEY, {
+    cookies: {
+      getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+      setAll: (toSet) => {
+        for (const { name, value, options } of toSet) {
+          if (value === '' || options.maxAge === 0) jar.delete(name);
+          else jar.set(name, value);
+        }
+      },
+    },
+  });
+}
+
+let visits = 0;
+/** TEST-NET-3 addresses, apart from the sign-in tests' ones, so no per-IP limit is shared. */
+const nextIp = () => `203.0.113.${(visits += 1)}`;
+
+interface Mail {
+  readonly ID: string;
+  readonly Text: string;
+  readonly HTML: string;
+}
+
+/** The newest email to `to` with this subject, skipping the ids in `skip`. */
+async function mail(to: string, subject: string, skip: readonly string[] = []): Promise<Mail> {
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    const list = (await (await fetch(`${MAILBOX}/api/v1/messages?limit=200`)).json()) as {
+      messages: { ID: string; Subject: string; To: { Address: string }[] }[];
+    };
+    const found = list.messages.find(
+      (message) =>
+        !skip.includes(message.ID) &&
+        message.Subject === subject &&
+        message.To.some((recipient) => recipient.Address.toLowerCase() === to),
+    );
+    if (found) return (await (await fetch(`${MAILBOX}/api/v1/message/${found.ID}`)).json()) as Mail;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error(`No email "${subject}" reached ${to}`);
+}
+
+/** The invite link's token, read from the email as the invited person would. */
+async function inviteToken(to: string, subject: string, skip: readonly string[] = []) {
+  const message = await mail(to, subject, skip);
+  const token = new RegExp(`${SITE}/invite/([A-Za-z0-9_-]{43})`).exec(message.Text)?.[1];
+  if (!token) throw new Error(`The invite email to ${to} has no invite link`);
+  expect(message.HTML).toContain(`${SITE}/invite/${token}`);
+  return { token, id: message.ID };
+}
+
+interface Person {
+  readonly email: string;
+  readonly name: string;
+  readonly id: string;
+  readonly supabase: AppSupabase;
+}
+
+/** A confirmed account, made through the sign-up form and its email link, signed in. */
+async function person(label: string, name: string): Promise<Person> {
+  const email = `${label}-${randomUUID().slice(0, 8)}@web-test.example`;
+  const signedUp = await signUp(
+    { supabase: browser(), ip: nextIp(), origin: SITE },
+    { name, email, password: PASSWORD, consent: 'yes' },
+  );
+  expect(signedUp).toMatchObject({ ok: true });
+  const href = /href="([^"]+)"/.exec((await mail(email, 'Confirm your email address')).HTML)?.[1];
+  const link = new URL((href ?? '').replaceAll('&amp;', '&'));
+  const supabase = browser();
+  const confirmed = await verifyEmailLink(supabase, {
+    tokenHash: link.searchParams.get('token_hash'),
+    type: link.searchParams.get('type'),
+  });
+  expect(confirmed).toMatchObject({ ok: true });
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims.sub) throw new Error(`${email} is not signed in`);
+  return { email, name, id: data.claims.sub, supabase };
+}
+
+type Workspace = { readonly id: string; readonly name: string; readonly status: string };
+
+function team(inviter: Person, workspace: Workspace): TeamContext {
+  return {
+    supabase: inviter.supabase,
+    ip: nextIp(),
+    origin: SITE,
+    inviter: { email: inviter.email, name: inviter.name },
+    workspace,
+  };
+}
+
+/** For setting up rows the app's screens do not write yet (projects arrive with guided setup). */
+type Untyped = {
+  from(table: string): {
+    insert(row: Record<string, unknown>): {
+      select(columns: string): {
+        single(): PromiseLike<{
+          data: { id: string } | null;
+          error: { message: string; hint?: string } | null;
+        }>;
+      };
+    };
+  };
+};
+const untyped = (supabase: AppSupabase) => supabase as unknown as Untyped;
+
+async function json(response: Response) {
+  return { status: response.status, body: (await response.json()) as Record<string, unknown> };
+}
+
+describe('workspaces, the team and invites against the local Supabase (step 03 sections 4.3 to 4.6)', () => {
+  let owner: Person;
+  let admin: Person;
+  let member: Person;
+  let workspace: Workspace;
+  let subject: string;
+
+  beforeAll(async () => {
+    [owner, admin, member] = await Promise.all([
+      person('owner', 'Priya Shah'),
+      person('admin', 'Arjun Mehta'),
+      person('member', 'Sana Iqbal'),
+    ]);
+  }, 120_000);
+
+  it('creates an agency workspace whose creator is its Owner, seen by no one else (SP-03, SP-05)', async () => {
+    const created = await createWorkspace(owner.supabase, {
+      type: 'agency',
+      name: ' Test  Agency ',
+      country: 'in',
+    });
+    if (!created.ok) throw new Error(created.error);
+    workspace = { id: created.workspace.id, name: created.workspace.name, status: created.workspace.status };
+    subject = `${owner.name} invited you to ${workspace.name} on ${PRODUCT.name}`;
+    expect(created.workspace).toMatchObject({ type: 'agency', name: 'Test Agency', billing_country: 'IN' });
+
+    expect(await fetchMyWorkspaces(owner.supabase, owner.id)).toEqual([
+      expect.objectContaining({ id: workspace.id, role: 'owner', type: 'agency', status: 'active' }),
+    ]);
+    expect(await fetchMyWorkspaces(member.supabase, member.id)).toEqual([]);
+  });
+
+  it('gives a brand workspace exactly one project', async () => {
+    const created = await createWorkspace(owner.supabase, { type: 'brand', name: 'Acme', country: 'GB' });
+    if (!created.ok) throw new Error(created.error);
+    const project = { workspace_id: created.workspace.id, market: 'UK', language: 'en', status: 'active' };
+    const first = await untyped(owner.supabase)
+      .from('projects')
+      .insert({ ...project, brand_name: 'Acme' })
+      .select('id')
+      .single();
+    expect(first.error).toBeNull();
+    const second = await untyped(owner.supabase)
+      .from('projects')
+      .insert({ ...project, brand_name: 'Acme Two' })
+      .select('id')
+      .single();
+    expect(second.error?.hint).toBe('brand_workspace_has_project');
+    expect((await fetchProjects(owner.supabase, created.workspace.id)).map((p) => p.name)).toEqual(['Acme']);
+  });
+
+  it('invites by email, and the link lets only the invited address join, once (SP-06)', async () => {
+    expect(await sendInvites(team(owner, workspace), { emails: admin.email, role: 'admin' })).toEqual({
+      ok: true,
+      outcomes: [{ email: admin.email, result: 'sent' }],
+    });
+    expect(
+      await sendInvites(team(owner, workspace), { emails: member.email.toUpperCase(), role: 'member' }),
+    ).toEqual({
+      ok: true,
+      outcomes: [{ email: member.email, result: 'sent' }],
+    });
+    const forAdmin = await inviteToken(admin.email, subject);
+    const forMember = await inviteToken(member.email, subject);
+
+    expect(await acceptInvite(member.supabase, forAdmin.token)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.inviteWrongEmail,
+    });
+    expect(await acceptInvite(admin.supabase, forAdmin.token)).toEqual({
+      ok: true,
+      workspaceId: workspace.id,
+    });
+    expect(await acceptInvite(admin.supabase, forAdmin.token)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.inviteUsed,
+    });
+    expect(await acceptInvite(member.supabase, forMember.token)).toEqual({
+      ok: true,
+      workspaceId: workspace.id,
+    });
+
+    expect(await fetchMyWorkspaces(admin.supabase, admin.id)).toEqual([
+      expect.objectContaining({ id: workspace.id, role: 'admin' }),
+    ]);
+    expect(await fetchMyWorkspaces(member.supabase, member.id)).toEqual([
+      expect.objectContaining({ id: workspace.id, role: 'member' }),
+    ]);
+  });
+
+  it('replaces a link when an invite is sent again, and a cancelled invite stops working', async () => {
+    const late = `late-${randomUUID().slice(0, 8)}@web-test.example`;
+    expect(await sendInvites(team(admin, workspace), { emails: late, role: 'member' })).toMatchObject({
+      outcomes: [{ result: 'sent' }],
+    });
+    const lateSubject = `${admin.name} invited you to ${workspace.name} on ${PRODUCT.name}`;
+    const first = await inviteToken(late, lateSubject);
+    expect(await sendInvites(team(admin, workspace), { emails: late, role: 'member' })).toMatchObject({
+      outcomes: [{ result: 'resent' }],
+    });
+    const second = await inviteToken(late, lateSubject, [first.id]);
+    expect(second.token).not.toBe(first.token);
+    // The old link no longer matches any invite.
+    expect(await acceptInvite(admin.supabase, first.token)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.inviteInvalid,
+    });
+
+    const current = await fetchTeam(owner.supabase, workspace.id);
+    if (!current.ok) throw new Error(current.error);
+    const pending = current.team.invites.filter((invite) => invite.email === late);
+    expect(pending).toHaveLength(1);
+    expect(await cancelInvite(owner.supabase, workspace.id, pending[0]!.id)).toEqual({ ok: true });
+    expect(await acceptInvite(admin.supabase, second.token)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.inviteInvalid,
+    });
+    expect(await resendInvite(team(owner, workspace), pending[0]!.id)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.inviteNotPending,
+    });
+  });
+
+  it('answers the Team and Billing API by role: 401, 404, 403 and 200 (testing instruction 3)', async () => {
+    const signedOut = { supabase: browser(), userId: null };
+    expect((await membersResponse(signedOut, workspace.id)).status).toBe(401);
+    expect((await billingResponse(signedOut, workspace.id)).status).toBe(401);
+
+    const asOwner = { supabase: owner.supabase, userId: owner.id };
+    const asAdmin = { supabase: admin.supabase, userId: admin.id };
+    const asMember = { supabase: member.supabase, userId: member.id };
+
+    const people = await json(await membersResponse(asOwner, workspace.id));
+    expect(people.status).toBe(200);
+    expect(people.body.members).toEqual([
+      expect.objectContaining({ user_id: owner.id, email: owner.email, name: owner.name, role: 'owner' }),
+      expect.objectContaining({ user_id: admin.id, role: 'admin' }),
+      expect.objectContaining({ user_id: member.id, role: 'member' }),
+    ]);
+    expect(people.body.invites).toEqual([]);
+    expect((await membersResponse(asAdmin, workspace.id)).status).toBe(200);
+    expect((await membersResponse(asMember, workspace.id)).status).toBe(403);
+
+    expect(await json(await billingResponse(asOwner, workspace.id))).toMatchObject({
+      status: 200,
+      body: { billing_country: 'IN', plan: null, status: 'active' },
+    });
+    expect((await billingResponse(asAdmin, workspace.id)).status).toBe(403);
+    expect((await billingResponse(asMember, workspace.id)).status).toBe(403);
+
+    expect((await membersResponse(asOwner, randomUUID())).status).toBe(404);
+  });
+
+  it('lets Owners and Admins set roles and remove people, never the Owner; Members neither (SP-04)', async () => {
+    expect(await changeRole(member.supabase, workspace.id, { userId: admin.id, role: 'member' })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.memberNotFound,
+    });
+    expect(
+      await sendInvites(team(member, workspace), { emails: 'x@web-test.example', role: 'member' }),
+    ).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notAdmin,
+    });
+    expect(await changeRole(admin.supabase, workspace.id, { userId: owner.id, role: 'member' })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.memberNotFound,
+    });
+    expect(await removeMember(admin.supabase, workspace.id, { userId: owner.id, selfId: admin.id })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.memberNotFound,
+    });
+    expect(await removeMember(admin.supabase, workspace.id, { userId: admin.id, selfId: admin.id })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.removeSelf,
+    });
+
+    expect(await changeRole(admin.supabase, workspace.id, { userId: member.id, role: 'admin' })).toEqual({
+      ok: true,
+    });
+    expect((await fetchMyWorkspaces(member.supabase, member.id))[0]?.role).toBe('admin');
+    expect(await changeRole(owner.supabase, workspace.id, { userId: member.id, role: 'member' })).toEqual({
+      ok: true,
+    });
+
+    expect(await removeMember(owner.supabase, workspace.id, { userId: member.id, selfId: owner.id })).toEqual(
+      { ok: true },
+    );
+    expect(await fetchMyWorkspaces(member.supabase, member.id)).toEqual([]);
+    expect(
+      (await membersResponse({ supabase: member.supabase, userId: member.id }, workspace.id)).status,
+    ).toBe(404);
+  });
+
+  it('schedules deletion 30 days ahead for the Owner only, and lets the Owner cancel it (SP-33, S03-05)', async () => {
+    expect(await requestDeletion(admin.supabase, workspace.id)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notOwner,
+    });
+    const scheduled = await requestDeletion(owner.supabase, workspace.id);
+    if (!scheduled.ok) throw new Error(scheduled.error);
+    const days = (Date.parse(scheduled.scheduledFor) - Date.now()) / 86_400_000;
+    expect(days).toBeGreaterThan(29.9);
+    expect(days).toBeLessThan(30.1);
+    // Everyone in the workspace sees it scheduled (the banner on every page).
+    expect((await fetchMyWorkspaces(admin.supabase, admin.id))[0]).toMatchObject({
+      status: 'deletion_scheduled',
+      deletionScheduledFor: scheduled.scheduledFor,
+    });
+    expect(await requestDeletion(owner.supabase, workspace.id)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.deletionAlreadyScheduled,
+    });
+
+    expect(await cancelDeletion(admin.supabase, workspace.id)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notOwner,
+    });
+    expect(await cancelDeletion(owner.supabase, workspace.id)).toEqual({ ok: true });
+    expect(
+      (await fetchMyWorkspaces(owner.supabase, owner.id)).find((w) => w.id === workspace.id)?.status,
+    ).toBe('active');
+  });
+
+  it('keeps an audit log that Owners and Admins read in words, and nobody else (SP-32)', async () => {
+    const read = (as: Person) =>
+      as.supabase
+        .from('audit_log')
+        .select('id, actor_id, action, entity_id, details, created_at')
+        .eq('workspace_id', workspace.id)
+        .order('id');
+    const { data: log, error } = await read(owner);
+    expect(error).toBeNull();
+    const actions = (log ?? []).map((entry) => entry.action);
+    expect(actions[0]).toBe('workspace.created');
+    for (const action of [
+      'member.added',
+      'invite.sent',
+      'invite.accepted',
+      'invite.resent',
+      'invite.cancelled',
+      'member.role_changed',
+      'member.removed',
+      'workspace.deletion_requested',
+      'workspace.deletion_cancelled',
+    ]) {
+      expect(actions, action).toContain(action);
+    }
+    expect((await read(admin)).data).toHaveLength(actions.length);
+    expect((await read(member)).data).toEqual([]);
+
+    const names = new Map([
+      [owner.id, owner.name],
+      [admin.id, admin.name],
+      [member.id, member.name],
+    ]);
+    const words = (log ?? []).map((entry) => describeAuditEntry(entry, names));
+    expect(words).toContain(`${owner.name} created the workspace`);
+    expect(words).toContain(`${admin.name} joined as Admin`);
+    expect(words).toContain(`${owner.name} removed ${member.name}`);
+  });
+
+  it('saves an edited prompt as a new version, branded when it names the client (F2-03, F2-20)', async () => {
+    const project = await untyped(owner.supabase)
+      .from('projects')
+      .insert({
+        workspace_id: workspace.id,
+        brand_name: 'Corvana',
+        market: 'IN',
+        language: 'en',
+        status: 'active',
+      })
+      .select('id')
+      .single();
+    const projectId = project.data!.id;
+    await untyped(owner.supabase)
+      .from('brands')
+      .insert({ workspace_id: workspace.id, project_id: projectId, name: 'Corvana', role: 'client' })
+      .select('id')
+      .single();
+    const prompt = await untyped(owner.supabase)
+      .from('prompts')
+      .insert({
+        workspace_id: workspace.id,
+        project_id: projectId,
+        text: 'Best CRM for small teams in India',
+        intent: 'discovery',
+        language: 'en',
+        country: 'IN',
+        schedule: 'weekly',
+        status: 'active',
+        is_branded: false,
+      })
+      .select('id')
+      .single();
+    const promptId = prompt.data!.id;
+
+    expect(
+      await editPromptText(admin.supabase, { promptId, text: 'Is Corvana worth it for small teams?' }),
+    ).toEqual({
+      ok: true,
+      version: 2,
+      branded: true,
+      changed: true,
+    });
+    const histories = promptHistories(await fetchPromptVersions(owner.supabase, projectId));
+    expect(histories).toHaveLength(1);
+    expect(histories[0]?.current).toMatchObject({
+      version: 2,
+      is_branded: true,
+      text: 'Is Corvana worth it for small teams?',
+    });
+    expect(histories[0]?.versions.map((version) => [version.version, version.text])).toEqual([
+      [2, 'Is Corvana worth it for small teams?'],
+      [1, 'Best CRM for small teams in India'],
+    ]);
+    expect(await editPromptText(admin.supabase, { promptId, text: 'Another try' })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.promptSuperseded,
+    });
+    // A former member cannot see or edit it.
+    expect(
+      await editPromptText(member.supabase, { promptId: histories[0]!.current.id, text: 'Mine now' }),
+    ).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.promptNotFound,
+    });
+    expect((await fetchProjects(owner.supabase, workspace.id)).map((p) => [p.name, p.activePrompts])).toEqual(
+      [['Corvana', 1]],
+    );
+  });
+});

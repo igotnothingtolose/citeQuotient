@@ -75,6 +75,14 @@ const r2Bucket = z
   .string()
   .trim()
   .regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/, 'must be a bucket name: lower-case letters, digits and dashes');
+/** An email address, or "Name <address>" as email headers write it. */
+const mailbox = z
+  .string()
+  .trim()
+  .regex(
+    /^(?:[^<>\p{Cc}]*<[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)$/u,
+    'must be an email address, or a name and an address: Name <name@example.com>',
+  );
 const port = z
   .string()
   .trim()
@@ -188,11 +196,27 @@ export const VARIABLES = {
     schema: nonEmpty,
   },
   RESEND_API_KEY: {
-    description: 'Resend API key for email',
-    needs: {},
-    plannedUse: 'web from step 03; worker once it sends reports and alerts',
+    description:
+      'Resend API key for the emails the app sends itself (invites); without it and EMAIL_FROM, deployments send none',
+    needs: { web: 'optional' },
+    plannedUse: 'worker once it sends reports and alerts',
     secret: true,
     schema: nonEmpty,
+  },
+  EMAIL_FROM: {
+    description:
+      'Sender of those emails, at the domain verified in Resend, e.g. "Name <invites@mail.example.com>"',
+    needs: { web: 'optional' },
+    plannedUse: 'worker once it sends reports and alerts',
+    secret: false,
+    schema: mailbox,
+  },
+  APP_URL: {
+    description:
+      "The app's public address, such as https://app.example.com; links in the app's own emails point there, never at a request's Host header",
+    needs: { web: 'optional' },
+    secret: false,
+    schema: httpUrl,
   },
   SENTRY_DSN: {
     description: "Sentry DSN of this service's own Sentry project",

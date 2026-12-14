@@ -9,20 +9,3 @@
 .brand svg {
   flex: none;
 }
-
-.holding {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 72px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.holding h1 {
-  font-size: 28px;
-}
-
-.holding p {
-  color: var(--ink2);
-}
