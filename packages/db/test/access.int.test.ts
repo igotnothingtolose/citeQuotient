@@ -1,0 +1,677 @@
+import postgres from 'postgres';
+import { afterAll, describe, expect, it } from 'vitest';
+import {
+  DATABASE_URL,
+  asAnon,
+  asUser,
+  createUser,
+  createWorkspace,
+  fillWorkspace,
+  inRolledBackTransaction,
+  sha256Hex,
+  type TestUser,
+  type Tx,
+} from './support';
+
+// Step 03's access rules, checked directly in SQL with each person's JWT claims, exactly as the
+// Data API applies them (SP-05, sections 4.3 to 4.6). Every test runs in a transaction that is
+// rolled back. `pnpm test:rls` also runs the same boundary checks through the Data API.
+
+const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
+afterAll(() => sql.end());
+
+const RLS = /row-level security/;
+const DENIED = /permission denied/;
+
+/** Every table step 03 creates, and how a person from another workspace would try to write to it. */
+interface Boundary {
+  /** Rows of workspace B, as Alice would select them. */
+  readonly select: (tx: Tx, b: Target) => Promise<readonly unknown[]>;
+  readonly insert: (tx: Tx, b: Target) => Promise<unknown>;
+  readonly update: (tx: Tx, b: Target) => Promise<{ count: number }>;
+  readonly remove: (tx: Tx, b: Target) => Promise<{ count: number }>;
+}
+
+interface Target {
+  readonly workspaceId: string;
+  readonly projectId: string;
+  readonly clientBrandId: string;
+  readonly rivalBrandId: string;
+  readonly owner: TestUser;
+}
+
+const BOUNDARIES: Record<string, Boundary> = {
+  workspaces: {
+    select: (tx, b) => tx`select * from public.workspaces where id = ${b.workspaceId}`,
+    insert: (tx) =>
+      tx`insert into public.workspaces (type, name, billing_country) values ('agency', 'x', 'IN')`,
+    update: (tx, b) => tx`update public.workspaces set name = 'taken' where id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.workspaces where id = ${b.workspaceId}`,
+  },
+  members: {
+    select: (tx, b) => tx`select * from public.members where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.members (workspace_id, user_id, role) values (${b.workspaceId}, auth.uid(), 'admin')`,
+    update: (tx, b) => tx`update public.members set role = 'member' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.members where workspace_id = ${b.workspaceId}`,
+  },
+  invites: {
+    select: (tx, b) => tx`select * from public.invites where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.invites (workspace_id, email, role, token_hash)
+         values (${b.workspaceId}, 'intruder@example.com', 'admin', ${sha256Hex('intruder')})`,
+    update: (tx, b) =>
+      tx`update public.invites set token_hash = ${sha256Hex('stolen')} where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.invites where workspace_id = ${b.workspaceId}`,
+  },
+  projects: {
+    select: (tx, b) => tx`select * from public.projects where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.projects (workspace_id, brand_name, market, language)
+         values (${b.workspaceId}, 'x', 'IN', 'en')`,
+    update: (tx, b) =>
+      tx`update public.projects set brand_name = 'taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.projects where workspace_id = ${b.workspaceId}`,
+  },
+  project_domains: {
+    select: (tx, b) => tx`select * from public.project_domains where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.project_domains (workspace_id, project_id, domain)
+         values (${b.workspaceId}, ${b.projectId}, 'intruder.com')`,
+    update: (tx, b) =>
+      tx`update public.project_domains set domain = 'taken.com' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.project_domains where workspace_id = ${b.workspaceId}`,
+  },
+  brands: {
+    select: (tx, b) => tx`select * from public.brands where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.brands (workspace_id, project_id, name, role)
+         values (${b.workspaceId}, ${b.projectId}, 'Intruder', 'rival')`,
+    update: (tx, b) => tx`update public.brands set name = 'Taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.brands where workspace_id = ${b.workspaceId}`,
+  },
+  brand_aliases: {
+    select: (tx, b) => tx`select * from public.brand_aliases where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.brand_aliases (workspace_id, brand_id, alias, script)
+         values (${b.workspaceId}, ${b.clientBrandId}, 'Intruder', 'latin')`,
+    update: (tx, b) =>
+      tx`update public.brand_aliases set alias = 'Taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.brand_aliases where workspace_id = ${b.workspaceId}`,
+  },
+  rival_domains: {
+    select: (tx, b) => tx`select * from public.rival_domains where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.rival_domains (workspace_id, brand_id, domain)
+         values (${b.workspaceId}, ${b.rivalBrandId}, 'intruder.com')`,
+    update: (tx, b) =>
+      tx`update public.rival_domains set domain = 'taken.com' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.rival_domains where workspace_id = ${b.workspaceId}`,
+  },
+  facts: {
+    select: (tx, b) => tx`select * from public.facts where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.facts (workspace_id, project_id, field, value)
+         values (${b.workspaceId}, ${b.projectId}, 'other', 'intruder')`,
+    update: (tx, b) => tx`update public.facts set value = 'taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.facts where workspace_id = ${b.workspaceId}`,
+  },
+  prompts: {
+    select: (tx, b) => tx`select * from public.prompts where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.prompts (workspace_id, project_id, text, intent, language, country)
+         values (${b.workspaceId}, ${b.projectId}, 'intruder', 'discovery', 'en', 'IN')`,
+    update: (tx, b) => tx`update public.prompts set status = 'paused' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.prompts where workspace_id = ${b.workspaceId}`,
+  },
+  audit_log: {
+    select: (tx, b) => tx`select * from public.audit_log where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.audit_log (workspace_id, action, entity) values (${b.workspaceId}, 'forged', 'x')`,
+    update: (tx, b) =>
+      tx`update public.audit_log set action = 'forged' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.audit_log where workspace_id = ${b.workspaceId}`,
+  },
+  consents: {
+    select: (tx, b) => tx`select * from public.consents where user_id = ${b.owner.id}`,
+    insert: (tx, b) =>
+      tx`insert into public.consents (user_id, document, version) values (${b.owner.id}, 'terms', 'forged')`,
+    update: (tx, b) => tx`update public.consents set version = 'forged' where user_id = ${b.owner.id}`,
+    remove: (tx, b) => tx`delete from public.consents where user_id = ${b.owner.id}`,
+  },
+};
+
+/** A write that is refused outright, or that matches no row: either way nothing changes. */
+async function expectNoWrite(tx: Tx, user: TestUser, write: (sql: Tx) => Promise<unknown>) {
+  try {
+    const result = (await asUser(tx, user, write)) as { count?: number };
+    expect(result.count ?? 0).toBe(0);
+  } catch (error) {
+    expect(String(error)).toMatch(/row-level security|permission denied/);
+  }
+}
+
+async function twoWorkspaces(tx: Tx) {
+  const alice = await createUser(tx, 'alice');
+  const bob = await createUser(tx, 'bob');
+  const a = await createWorkspace(tx, alice, 'agency', 'Northlight Digital');
+  const b = await createWorkspace(tx, bob, 'agency', 'Rival Agency');
+  const aRows = await fillWorkspace(tx, alice, a.id);
+  const bRows = await fillWorkspace(tx, bob, b.id);
+  const target: Target = { workspaceId: b.id, owner: bob, ...bRows };
+  return { alice, bob, a, b, aRows, bRows, target };
+}
+
+describe('row-level security across workspaces (SP-05)', () => {
+  it('covers every table in the API schema', async () => {
+    const tables = await sql<{ name: string }[]>`
+      select tablename::text as name from pg_tables where schemaname = 'public' order by 1`;
+    expect(tables.map((t) => t.name)).toEqual(Object.keys(BOUNDARIES).sort());
+  });
+
+  it('gives a person from workspace A zero rows of workspace B, for every table', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { alice, target } = await twoWorkspaces(tx);
+      for (const [table, boundary] of Object.entries(BOUNDARIES)) {
+        const theirs = await boundary.select(tx, target);
+        expect(theirs.length, `${table} holds rows for workspace B`).toBeGreaterThan(0);
+        const seen = await asUser(tx, alice, (as) => boundary.select(as, target));
+        expect(seen, table).toHaveLength(0);
+      }
+    });
+  });
+
+  it('refuses every insert, update and delete that targets workspace B', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { alice, target } = await twoWorkspaces(tx);
+      for (const [table, boundary] of Object.entries(BOUNDARIES)) {
+        await expect(
+          asUser(tx, alice, (as) => boundary.insert(as, target)),
+          table,
+        ).rejects.toThrow(/row-level security|permission denied/);
+        await expectNoWrite(tx, alice, (as) => boundary.update(as, target));
+        await expectNoWrite(tx, alice, (as) => boundary.remove(as, target));
+        // Nothing of B changed.
+        const after = await boundary.select(tx, target);
+        expect(after.length, table).toBeGreaterThan(0);
+      }
+      const [project] = await tx<{ brand_name: string }[]>`
+        select brand_name from public.projects where workspace_id = ${target.workspaceId}`;
+      expect(project?.brand_name).toBe('Corvana CRM');
+    });
+  });
+
+  it('refuses the functions too, saying nothing about the other workspace', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { alice, b, bRows } = await twoWorkspaces(tx);
+      await expect(
+        asUser(tx, alice, (as) => as`select public.edit_prompt_text(${bRows.promptId}, 'taken', false)`),
+      ).rejects.toThrow(/Prompt not found/);
+      await expect(
+        asUser(tx, alice, (as) => as`select public.request_workspace_deletion(${b.id})`),
+      ).rejects.toThrow(/Only the workspace Owner/);
+      await expect(
+        asUser(tx, alice, (as) => as`select public.cancel_workspace_deletion(${b.id})`),
+      ).rejects.toThrow(/Only the workspace Owner/);
+    });
+  });
+
+  it('keeps a row from naming one workspace while belonging to another', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { alice, a, bRows } = await twoWorkspaces(tx);
+      await expect(
+        asUser(
+          tx,
+          alice,
+          (as) => as`insert into public.brands (workspace_id, project_id, name, role)
+                     values (${a.id}, ${bRows.projectId}, 'Sneaky', 'rival')`,
+        ),
+      ).rejects.toThrow(/foreign key/);
+    });
+  });
+
+  it('gives the anonymous key nothing at all', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      await twoWorkspaces(tx);
+      for (const table of Object.keys(BOUNDARIES)) {
+        await expect(
+          asAnon(tx, (as) => as`select * from ${as('public.' + table)}`),
+          table,
+        ).rejects.toThrow(DENIED);
+      }
+      await expect(
+        asAnon(tx, (as) => as`select public.create_workspace('agency', 'x', 'IN')`),
+      ).rejects.toThrow(DENIED);
+      await expect(asAnon(tx, (as) => as`select public.accept_invite('x')`)).rejects.toThrow(DENIED);
+    });
+  });
+});
+
+describe('workspaces (SP-03)', () => {
+  it('makes the creator the Owner and logs the creation', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await createUser(tx, 'alice');
+      const ws = await createWorkspace(tx, alice, 'agency', '  Northlight Digital ');
+      const members = await asUser(tx, alice, (as) => as`select user_id, role from public.members`);
+      expect(members).toEqual([{ user_id: alice.id, role: 'owner' }]);
+      const [row] = await tx`select name, billing_country, status from public.workspaces where id = ${ws.id}`;
+      expect(row).toEqual({ name: 'Northlight Digital', billing_country: 'IN', status: 'active' });
+      const log =
+        await tx`select action, actor_id from public.audit_log where workspace_id = ${ws.id} order by id`;
+      expect(log).toEqual([
+        { action: 'member.added', actor_id: alice.id },
+        { action: 'workspace.created', actor_id: alice.id },
+      ]);
+    });
+  });
+
+  it('lets a brand workspace hold exactly one project', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const tom = await createUser(tx, 'tom');
+      const brand = await createWorkspace(tx, tom, 'brand', 'Brindle Pet Foods');
+      const add = (name: string) =>
+        asUser(
+          tx,
+          tom,
+          (as) => as`insert into public.projects (workspace_id, brand_name, market, language)
+                     values (${brand.id}, ${name}, 'UK', 'en')`,
+        );
+      await add('Brindle Pet Foods');
+      await expect(add('A second brand')).rejects.toThrow(/exactly one project/);
+      // The rule holds for the service role and the seed too, not only for people.
+      await expect(
+        tx.savepoint(
+          (sp) => sp`insert into public.projects (workspace_id, brand_name, market, language)
+                     values (${brand.id}, 'Seeded', 'UK', 'en')`,
+        ),
+      ).rejects.toThrow(/exactly one project/);
+
+      const priya = await createUser(tx, 'priya');
+      const agency = await createWorkspace(tx, priya, 'agency', 'Northlight Digital');
+      for (const name of ['Corvana CRM', 'Halvora Skincare']) {
+        await asUser(
+          tx,
+          priya,
+          (as) => as`insert into public.projects (workspace_id, brand_name, market, language)
+                     values (${agency.id}, ${name}, 'IN', 'en')`,
+        );
+      }
+    });
+  });
+});
+
+describe('roles (SP-04, section 4.3)', () => {
+  async function team(tx: Tx) {
+    const owner = await createUser(tx, 'owner');
+    const admin = await createUser(tx, 'admin');
+    const member = await createUser(tx, 'member');
+    const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+    await tx`insert into public.members (workspace_id, user_id, role) values
+      (${ws.id}, ${admin.id}, 'admin'), (${ws.id}, ${member.id}, 'member')`;
+    return { owner, admin, member, ws };
+  }
+
+  it('keeps Members from inviting, seeing the team, the invites or the audit log', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { member, ws } = await team(tx);
+      await expect(
+        asUser(
+          tx,
+          member,
+          (as) => as`insert into public.invites (workspace_id, email, role, token_hash)
+                     values (${ws.id}, 'friend@example.com', 'member', ${sha256Hex('friend')})`,
+        ),
+      ).rejects.toThrow(RLS);
+      expect(await asUser(tx, member, (as) => as`select user_id from public.members`)).toEqual([
+        { user_id: member.id },
+      ]);
+      expect(await asUser(tx, member, (as) => as`select * from public.invites`)).toHaveLength(0);
+      expect(await asUser(tx, member, (as) => as`select * from public.audit_log`)).toHaveLength(0);
+      const promoted = await asUser(
+        tx,
+        member,
+        (as) => as`update public.members set role = 'admin' where user_id = ${member.id}`,
+      );
+      expect(promoted.count).toBe(0);
+      await expect(
+        asUser(tx, member, (as) => as`select public.request_workspace_deletion(${ws.id})`),
+      ).rejects.toThrow(/Only the workspace Owner/);
+    });
+  });
+
+  it('lets Members work on projects', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { member, ws } = await team(tx);
+      const rows = await fillWorkspace(tx, member, ws.id, { invite: false });
+      expect(rows.promptId).toBeTruthy();
+    });
+  });
+
+  it('keeps Admins from removing or demoting the Owner, or making anyone Owner', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { owner, admin, member, ws } = await team(tx);
+      const removed = await asUser(
+        tx,
+        admin,
+        (as) => as`delete from public.members where workspace_id = ${ws.id} and user_id = ${owner.id}`,
+      );
+      expect(removed.count).toBe(0);
+      const demoted = await asUser(
+        tx,
+        admin,
+        (as) => as`update public.members set role = 'member' where user_id = ${owner.id}`,
+      );
+      expect(demoted.count).toBe(0);
+      await expect(
+        asUser(tx, admin, (as) => as`update public.members set role = 'owner' where user_id = ${member.id}`),
+      ).rejects.toThrow(RLS);
+      await expect(
+        asUser(
+          tx,
+          admin,
+          (as) => as`update public.members set user_id = ${admin.id} where user_id = ${member.id}`,
+        ),
+      ).rejects.toThrow(DENIED);
+      await expect(
+        asUser(tx, admin, (as) => as`select public.request_workspace_deletion(${ws.id})`),
+      ).rejects.toThrow(/Only the workspace Owner/);
+    });
+  });
+
+  it('lets Admins set roles and remove people, and logs each change', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { owner, admin, member, ws } = await team(tx);
+      const changed = await asUser(
+        tx,
+        admin,
+        (as) => as`update public.members set role = 'admin' where user_id = ${member.id}`,
+      );
+      expect(changed.count).toBe(1);
+      const removed = await asUser(
+        tx,
+        owner,
+        (as) => as`delete from public.members where workspace_id = ${ws.id} and user_id = ${member.id}`,
+      );
+      expect(removed.count).toBe(1);
+      const log = await asUser(
+        tx,
+        owner,
+        (as) => as`select action, actor_id, entity_id, details from public.audit_log
+                   where workspace_id = ${ws.id} and action in ('member.role_changed', 'member.removed') order by id`,
+      );
+      expect(log).toEqual([
+        {
+          action: 'member.role_changed',
+          actor_id: admin.id,
+          entity_id: member.id,
+          details: { from: 'member', to: 'admin' },
+        },
+        { action: 'member.removed', actor_id: owner.id, entity_id: member.id, details: { role: 'admin' } },
+      ]);
+    });
+  });
+});
+
+describe('invites (SP-06, section 4.5)', () => {
+  async function invite(
+    tx: Tx,
+    by: TestUser,
+    workspaceId: string,
+    email: string,
+    role: string,
+    token: string,
+  ) {
+    await asUser(
+      tx,
+      by,
+      (as) => as`insert into public.invites (workspace_id, email, role, token_hash)
+                 values (${workspaceId}, ${email}, ${role}, ${sha256Hex(token)})`,
+    );
+  }
+  const accept = (tx: Tx, user: TestUser, token: string) =>
+    asUser(tx, user, async (as) => {
+      const [row] = await as<
+        { workspace_id: string }[]
+      >`select public.accept_invite(${token}) as workspace_id`;
+      return row?.workspace_id;
+    });
+
+  it('adds the invited person with the invited role, once, and logs it', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const arjun = await createUser(tx, 'arjun');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+      await invite(tx, owner, ws.id, arjun.email, 'admin', 'token-for-arjun');
+
+      const [row] = await tx<{ days: number; invited_by: string }[]>`
+        select extract(day from expires_at - created_at)::int as days, invited_by
+        from public.invites where workspace_id = ${ws.id}`;
+      expect(row).toEqual({ days: 7, invited_by: owner.id });
+
+      expect(await accept(tx, arjun, 'token-for-arjun')).toBe(ws.id);
+      const [member] = await tx`select role, invited_by from public.members where user_id = ${arjun.id}`;
+      expect(member).toEqual({ role: 'admin', invited_by: owner.id });
+      await expect(accept(tx, arjun, 'token-for-arjun')).rejects.toThrow(/already been used/);
+
+      const log = await tx<{ action: string }[]>`
+        select action from public.audit_log where workspace_id = ${ws.id} order by id`;
+      expect(log.map((entry) => entry.action)).toEqual([
+        'member.added',
+        'workspace.created',
+        'invite.sent',
+        'member.added',
+        'invite.accepted',
+      ]);
+    });
+  });
+
+  it('refuses expired invites, other people, unknown tokens and owner invites', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const sana = await createUser(tx, 'sana');
+      const stranger = await createUser(tx, 'stranger');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+      await invite(tx, owner, ws.id, sana.email, 'member', 'token-for-sana');
+
+      await expect(accept(tx, stranger, 'token-for-sana')).rejects.toThrow(/different email/);
+      await expect(accept(tx, sana, 'not-a-token')).rejects.toThrow(/not valid/);
+
+      await tx`update public.invites set expires_at = now() - interval '1 second' where workspace_id = ${ws.id}`;
+      await expect(accept(tx, sana, 'token-for-sana')).rejects.toThrow(/expired/);
+
+      await expect(invite(tx, owner, ws.id, 'boss@example.com', 'owner', 'x')).rejects.toThrow(
+        /invites_role_not_owner/,
+      );
+      await expect(
+        asUser(
+          tx,
+          owner,
+          (as) => as`insert into public.invites (workspace_id, email, role, token_hash, expires_at)
+                     values (${ws.id}, 'late@example.com', 'member', ${sha256Hex('late')}, now() + interval '1 year')`,
+        ),
+      ).rejects.toThrow(DENIED);
+    });
+  });
+
+  it('restarts the seven days when the link is sent again, and logs resends and cancellations', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const rohan = await createUser(tx, 'rohan');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+      await invite(tx, owner, ws.id, rohan.email, 'member', 'first-link');
+      await tx`update public.invites set expires_at = now() - interval '1 day' where workspace_id = ${ws.id}`;
+
+      await asUser(
+        tx,
+        owner,
+        (as) =>
+          as`update public.invites set token_hash = ${sha256Hex('second-link')} where workspace_id = ${ws.id}`,
+      );
+      await expect(accept(tx, rohan, 'first-link')).rejects.toThrow(/not valid/);
+      expect(await accept(tx, rohan, 'second-link')).toBe(ws.id);
+
+      await invite(tx, owner, ws.id, 'kabir@example.com', 'member', 'kabir-link');
+      const cancelled = await asUser(
+        tx,
+        owner,
+        (as) => as`delete from public.invites where email = 'kabir@example.com'`,
+      );
+      expect(cancelled.count).toBe(1);
+
+      const log = await tx<{ action: string }[]>`
+        select action from public.audit_log where workspace_id = ${ws.id} and entity = 'invite' order by id`;
+      expect(log.map((entry) => entry.action)).toEqual([
+        'invite.sent',
+        'invite.resent',
+        'invite.accepted',
+        'invite.sent',
+        'invite.cancelled',
+      ]);
+    });
+  });
+});
+
+describe('prompt history (F2-20)', () => {
+  it('turns a text edit into a new version and keeps the old one readable', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await createUser(tx, 'alice');
+      const ws = await createWorkspace(tx, alice, 'agency', 'Northlight Digital');
+      const { promptId } = await fillWorkspace(tx, alice, ws.id);
+
+      const [next] = await asUser(
+        tx,
+        alice,
+        (as) => as<{ id: string; version: number; supersedes_id: string; text: string }[]>`
+          select id, version, supersedes_id, text
+          from public.edit_prompt_text(${promptId}, '  best crm software for startups in india ', false)`,
+      );
+      expect(next).toMatchObject({
+        version: 2,
+        supersedes_id: promptId,
+        text: 'best crm software for startups in india',
+      });
+
+      const versions = await asUser(
+        tx,
+        alice,
+        (as) => as`select version, text, superseded_at is not null as superseded
+                   from public.prompts where workspace_id = ${ws.id} order by version`,
+      );
+      expect(versions).toEqual([
+        { version: 1, text: 'best crm for small business in india', superseded: true },
+        { version: 2, text: 'best crm software for startups in india', superseded: false },
+      ]);
+
+      await expect(
+        asUser(tx, alice, (as) => as`select public.edit_prompt_text(${promptId}, 'again', false)`),
+      ).rejects.toThrow(/current version/);
+      await expect(
+        asUser(tx, alice, (as) => as`update public.prompts set text = 'in place' where id = ${next!.id}`),
+      ).rejects.toThrow(DENIED);
+      await expect(
+        asUser(tx, alice, (as) => as`delete from public.prompts where id = ${next!.id}`),
+      ).rejects.toThrow(DENIED);
+      // Even the service role cannot rewrite history.
+      await expect(
+        tx.savepoint((sp) => sp`update public.prompts set text = 'in place' where id = ${next!.id}`),
+      ).rejects.toThrow(/edit_prompt_text/);
+      await expect(
+        tx.savepoint((sp) => sp`update public.prompts set status = 'paused' where id = ${promptId}`),
+      ).rejects.toThrow(/read-only/);
+      const paused = await asUser(
+        tx,
+        alice,
+        (as) => as`update public.prompts set status = 'paused' where id = ${next!.id}`,
+      );
+      expect(paused.count).toBe(1);
+    });
+  });
+});
+
+describe('workspace deletion (SP-33, section 4.6)', () => {
+  it('lets only the Owner schedule it after 30 days notice, logs it, and lets them cancel', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+      const [scheduled] = await asUser(
+        tx,
+        owner,
+        (as) => as<{ status: string; days: number }[]>`
+          select status, extract(day from deletion_scheduled_for - deletion_requested_at)::int as days
+          from public.request_workspace_deletion(${ws.id})`,
+      );
+      expect(scheduled).toEqual({ status: 'deletion_scheduled', days: 30 });
+      await expect(
+        asUser(tx, owner, (as) => as`select public.request_workspace_deletion(${ws.id})`),
+      ).rejects.toThrow(/already scheduled/);
+
+      const [cancelled] = await asUser(
+        tx,
+        owner,
+        (as) => as<{ status: string }[]>`select status from public.cancel_workspace_deletion(${ws.id})`,
+      );
+      expect(cancelled?.status).toBe('active');
+
+      const log = await asUser(
+        tx,
+        owner,
+        (as) => as<{ action: string; actor_id: string }[]>`
+          select action, actor_id from public.audit_log
+          where workspace_id = ${ws.id} and entity = 'workspace' order by id`,
+      );
+      expect(log).toEqual([
+        { action: 'workspace.created', actor_id: owner.id },
+        { action: 'workspace.deletion_requested', actor_id: owner.id },
+        { action: 'workspace.deletion_cancelled', actor_id: owner.id },
+      ]);
+    });
+  });
+});
+
+describe('the audit log (SP-32)', () => {
+  it('cannot be written, changed or emptied by anyone', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+      await expect(
+        asUser(
+          tx,
+          owner,
+          (as) =>
+            as`insert into public.audit_log (workspace_id, action, entity) values (${ws.id}, 'forged', 'x')`,
+        ),
+      ).rejects.toThrow(DENIED);
+      await expect(asUser(tx, owner, (as) => as`delete from public.audit_log`)).rejects.toThrow(DENIED);
+      await expect(
+        tx.savepoint((sp) => sp`delete from public.audit_log where workspace_id = ${ws.id}`),
+      ).rejects.toThrow(/append-only/);
+      await expect(tx.savepoint((sp) => sp`update public.audit_log set action = 'x'`)).rejects.toThrow(
+        /append-only/,
+      );
+      await expect(tx.savepoint((sp) => sp`truncate public.audit_log`)).rejects.toThrow(/append-only/);
+    });
+  });
+});
+
+describe('consents (SP-33)', () => {
+  it('belong to the person who gave them', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await createUser(tx, 'alice');
+      const bob = await createUser(tx, 'bob');
+      await asUser(
+        tx,
+        alice,
+        (as) =>
+          as`insert into public.consents (document, version) values ('terms', '2026-12-14'), ('privacy', '2026-12-14')`,
+      );
+      const mine = await asUser(
+        tx,
+        alice,
+        (as) => as`select user_id, document, version from public.consents`,
+      );
+      expect(mine).toHaveLength(2);
+      expect(mine.every((row) => row.user_id === alice.id)).toBe(true);
+      expect(await asUser(tx, bob, (as) => as`select * from public.consents`)).toHaveLength(0);
+    });
+  });
+});

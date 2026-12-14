@@ -453,6 +453,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@cq/core':
+        specifier: workspace:*
+        version: link:../core
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@opentelemetry/api@1.10.0)(postgres@3.4.11)

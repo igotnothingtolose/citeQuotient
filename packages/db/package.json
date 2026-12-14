@@ -15,6 +15,7 @@
     "test:integration": "vitest run --config vitest.int.config.ts"
   },
   "dependencies": {
+    "@cq/core": "workspace:*",
     "drizzle-orm": "catalog:",
     "postgres": "catalog:"
   },

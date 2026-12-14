@@ -8,6 +8,20 @@
       "when": 1797179152944,
       "tag": "20261213162552_baseline",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797267133114,
+      "tag": "20261214165213_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797267137460,
+      "tag": "20261214165217_access_rules",
+      "breakpoints": true
     }
   ]
 }
