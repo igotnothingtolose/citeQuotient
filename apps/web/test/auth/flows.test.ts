@@ -153,6 +153,17 @@ describe('signUp', () => {
     });
   });
 
+  it('answers a taken address exactly like a new one, whichever way Auth reports it', async () => {
+    fake.auth.signUp.mockResolvedValueOnce(fail('user_already_exists'));
+    await expect(signUp(ctx, valid)).resolves.toEqual({
+      ok: true,
+      email: 'asha@example.com',
+      method: 'password',
+    });
+    fake.auth.signUp.mockResolvedValueOnce(fail('over_email_send_rate_limit'));
+    await expect(signUp(ctx, valid)).resolves.toEqual({ ok: false, error: MESSAGES.emailJustSent });
+  });
+
   it('marks every field that needs fixing, without calling Supabase', async () => {
     const result = await signUp(ctx, { name: ' ', email: 'asha', password: 'short', consent: null });
     expect(result).toEqual({

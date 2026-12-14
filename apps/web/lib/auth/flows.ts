@@ -156,9 +156,11 @@ export async function signUp(
           password,
           options: { data, emailRedirectTo: callbackUrl(ctx) },
         });
-  if (error) return { ok: false, error: messageFor(error) };
   // An address that already has an account gets no email and the same answer, so the form does
-  // not reveal who has an account.
+  // not reveal who has an account. Auth answers a repeat sign-up of a confirmed address with
+  // `user_already_exists` whenever a project auto-confirms email or phone sign-ups (the local
+  // stack auto-confirms phones by default), and with a dummy success otherwise; both look alike here.
+  if (error && error.code !== 'user_already_exists') return { ok: false, error: messageFor(error) };
   return { ok: true, email, method: password === '' ? 'link' : 'password' };
 }
 
