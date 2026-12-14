@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { repeatPlan } from '../src/commands';
+import { repeatPlan, timingPlan } from '../src/commands';
 import { RunFolder } from '../src/runs';
 import { collectAnswers, mapLimit, postPlan } from '../src/tasks';
 import { fakeClock, FakeDataForSeo, tempDir } from './fakes';
@@ -91,6 +91,28 @@ describe('postPlan', () => {
     await postPlan(repeatPlan(), deps, { ...post, resume: true });
     expect(api.posted.slice(2).map((call) => call.bodies.length)).toEqual([100, 50, 100, 50, 100, 50]);
     expect(folder.loadTasks()).toHaveLength(600);
+  });
+
+  it('sends every call at once when asked, keeping the calls that worked if one fails', async () => {
+    const { api, folder, deps } = setup();
+    const realPost = api.post.bind(api);
+    const started: string[] = [];
+    api.post = (engine, bodies) => {
+      started.push(engine);
+      return engine === 'gemini'
+        ? Promise.reject(new Error('No answer from DataForSEO.'))
+        : realPost(engine, bodies);
+    };
+    const plan = timingPlan();
+    await expect(postPlan(plan, deps, { ...post, parallel: true })).rejects.toThrow(
+      'No answer from DataForSEO. 225 of 300 tasks were posted and saved in tasks.json.',
+    );
+    expect(started).toEqual(['chatgpt', 'gemini', 'ai_overview', 'ai_mode']);
+    const saved = folder.loadTasks();
+    expect(saved).toHaveLength(225);
+    expect(saved.some((t) => t.surface === 'gemini')).toBe(false);
+    // All calls left at the same moment, so every task has the same submit time.
+    expect(new Set(saved.map((t) => t.submitted_at))).toEqual(new Set(['2026-12-14T09:00:00.000Z']));
   });
 
   it('skips the question with --yes, and for the free Sandbox', async () => {

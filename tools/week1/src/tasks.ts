@@ -52,6 +52,8 @@ export interface PostOptions {
   readonly yes: boolean;
   /** Post only the planned tasks that have no pending or collected task yet, after a failed post. */
   readonly resume: boolean;
+  /** Send every task_post call at the same moment, as an audit does (the timing test). */
+  readonly parallel?: boolean;
 }
 
 export interface PostDeps {
@@ -125,43 +127,72 @@ export async function postPlan(
 
   const redone = new Set(todo.map((t) => tagOf(t.promptId, t.engine, t.run)));
   const tasks = existing.filter((t) => !redone.has(tagOf(t.prompt_id, t.surface as Engine, t.run)));
-  let sent = 0;
-  for (const call of postCalls(todo)) {
+  const postCall = async (call: { engine: Engine; tasks: PlannedTask[] }) => {
     const submittedAt = clock.now();
-    let returned: readonly ApiTask[];
-    try {
-      returned = await api.post(
-        call.engine,
-        call.tasks.map((t) => t.body),
-      );
-    } catch (error) {
-      throw new Error(
-        `${error instanceof Error ? error.message : 'task_post failed.'} ${sent} of ${todo.length} tasks were posted ` +
-          `and saved in tasks.json. Check the tasks list in the DataForSEO dashboard, then run post with --resume ` +
-          `to post the other ${todo.length - sent}.`,
-        { cause: error },
-      );
-    }
-    sent += call.tasks.length;
+    const returned = await api.post(
+      call.engine,
+      call.tasks.map((t) => t.body),
+    );
     const postedAt = clock.now();
     const byTag = new Map<string, ApiTask>();
     for (const task of returned) {
       const tag = task.data?.tag;
       if (typeof tag === 'string') byTag.set(tag, task);
     }
-    for (const planned of call.tasks) {
-      const record = recordFor(
+    return call.tasks.map((planned) =>
+      recordFor(
         planned,
         byTag.get(tagOf(planned.promptId, planned.engine, planned.run)),
         submittedAt,
         postedAt,
-      );
-      if (record.status === 'post_error')
-        log(`  ! ${tagOf(planned.promptId, planned.engine, planned.run)}: ${record.message}`);
+      ),
+    );
+  };
+  const keep = (engine: Engine, records: readonly TaskRecord[]) => {
+    for (const record of records) {
+      if (record.status === 'post_error') {
+        log(`  ! ${tagOf(record.prompt_id, engine, record.run)}: ${String(record.message)}`);
+      }
       tasks.push(record);
     }
     folder.saveTasks(tasks);
-    log(`  posted ${call.tasks.length} ${call.engine} tasks`);
+    log(`  posted ${records.length} ${engine} tasks`);
+  };
+
+  const calls = postCalls(todo);
+  let sent = 0;
+  let failure: unknown;
+  if (options.parallel) {
+    // All calls at the same moment, as an audit submits them (the timing test).
+    const settled = await Promise.allSettled(calls.map(postCall));
+    settled.forEach((result, index) => {
+      const call = calls[index];
+      if (!call) return;
+      if (result.status === 'fulfilled') {
+        keep(call.engine, result.value);
+        sent += call.tasks.length;
+      } else {
+        failure ??= result.reason;
+      }
+    });
+  } else {
+    for (const call of calls) {
+      try {
+        keep(call.engine, await postCall(call));
+        sent += call.tasks.length;
+      } catch (error) {
+        failure = error;
+        break;
+      }
+    }
+  }
+  if (failure !== undefined) {
+    throw new Error(
+      `${failure instanceof Error ? failure.message : 'task_post failed.'} ${sent} of ${todo.length} tasks were posted ` +
+        `and saved in tasks.json. Check the tasks list in the DataForSEO dashboard, then run post with --resume ` +
+        `to post the other ${todo.length - sent}.`,
+      { cause: failure },
+    );
   }
   const charged = tasks.reduce((sum, t) => sum + (t.cost ?? 0), 0);
   log(

@@ -25,7 +25,7 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 So a step 02 deployment holds only: web `APP_ENV`, `SENTRY_DSN`; worker `APP_ENV`, `REDIS_URL`, `SENTRY_DSN`; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
 
-The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a service: a founder runs them on their own machine, with `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` typed into that shell with `read -rs` for the session only, never saved in a file.
+The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a service: a founder runs them on their own machine, with `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` typed into that shell with `read -rs` for the session only, never saved in a file. The audit timing test also needs the pingback service's `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN` in that shell, the same way. The tools never print these values and save them only as `REDACTED`.
 
 `PINGBACK_SECRET` travels inside the pingback URL that each priority task sends to DataForSEO, so DataForSEO's task records hold it too. The step 02 tools redact it from every task file they save. Rotate it after a test if it was ever printed or shared.
 

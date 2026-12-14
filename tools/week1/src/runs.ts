@@ -65,6 +65,12 @@ export class RunFolder {
     return JSON.parse(readFileSync(path.join(this.rawDir, file), 'utf8')) as SavedTask;
   }
 
+  /** A file of the run folder, or undefined when it does not exist. */
+  readFile(name: string): string | undefined {
+    const target = path.join(this.dir, name);
+    return existsSync(target) ? readFileSync(target, 'utf8') : undefined;
+  }
+
   writeFile(name: string, content: string): string {
     mkdirSync(this.dir, { recursive: true });
     const target = path.join(this.dir, name);

@@ -22,6 +22,9 @@ export const indianPromptRows = (): PromptRow[] => readCsvFile(path.join(FIXTURE
 /** The 10 US and 10 UK prompts (D to G). */
 export const usUkPromptRows = (): PromptRow[] => readCsvFile(path.join(DATA_DIR, 'prompts_us_uk.csv'));
 
+/** The 25 audit questions of the timing test (section 4.3, approved on 14 Dec 2026), with their intent. */
+export const auditQuestionRows = (): PromptRow[] => readCsvFile(path.join(DATA_DIR, 'audit_questions.csv'));
+
 /** Every brand list: the Indian categories from the fixtures, then the US and UK categories. */
 export const brandRows = (): BrandRow[] => [
   ...readCsvFile(path.join(FIXTURE_DIR, 'brands.csv')),
