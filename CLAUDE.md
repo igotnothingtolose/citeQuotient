@@ -64,7 +64,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `tools/week1/`        | Step 02's DataForSEO commands (`pnpm week1`): the 4-week repeat and the step's tests, with a port of `run_test.py`'s report |
 | `tools/fixtures/`     | Fixture checks: checksum manifest, CSV reader (BOM and CRLF), smoke test                                                    |
 | `tools/build/`        | `cq-bundle` (esbuild) for the worker and pingback, and the image smoke test                                                 |
-| `docs/`               | `roadmap/`, `decisions.md`, `review-checklist.md`, `runbooks/`                                                              |
+| `docs/`               | `roadmap/`, `decisions.md`, `review-checklist.md`, `runbooks/`, `data/` (step 02's results and data report)                 |
 
 Internal packages are TypeScript source. Next.js transpiles them; the worker and pingback are bundled with esbuild, with third-party packages left external.
 
@@ -93,3 +93,4 @@ Tests read DataForSEO answers from `fixtures/` only (`fixtures/README.md` gives 
 - `docs/decisions.md` — every decision, with its date and source.
 - `docs/review-checklist.md` — what every pull request is checked against.
 - `docs/runbooks/` — local development, deployment, secrets.
+- `docs/data/week1-report.md` — step 02's data report: audit timing, the 4-week repeat, the Hindi and mobile tests, the Gate 1 live check, DataForSEO's replies, and the recommendations for D3, D6 and D13. `docs/data/dataforseo-emails.md` holds the three questions for DataForSEO.

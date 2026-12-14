@@ -7,6 +7,8 @@
 
 Only the founders run commands that call DataForSEO (decisions S01-04 and S02-01). Tests never do: they use the stored fixtures and fake calls, and the test set-up blocks the network.
 
+Each run's committed results land in `docs/data/`. Claude writes them up each week in `docs/data/week1-report.md`, the step's data report.
+
 ## Safety
 
 - **Only `repeat post`, `hindi post`, `mobile post`, `gate1 post` and `timing run` spend credit.** Each prints the task count, the estimated cost and the balance, then waits for you to type `yes`. Each refuses when the balance is below the estimate. Every other command is free.
