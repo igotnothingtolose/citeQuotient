@@ -1,6 +1,7 @@
 import { PRODUCT } from '@cq/ui';
 import '@cq/ui/tokens.css';
 import '@cq/ui/base.css';
+import '@cq/ui/controls.css';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Noto_Sans_Devanagari, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
@@ -27,7 +28,7 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: PRODUCT.name,
+  title: { default: PRODUCT.name, template: `%s · ${PRODUCT.name}` },
   // Nothing in the app is for search engines; shared reports must never be indexed (F1-13).
   robots: { index: false, follow: false },
 };

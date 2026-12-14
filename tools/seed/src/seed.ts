@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { LEGAL_VERSIONS } from '@cq/config/legal';
 import { aliasScript, isBrandedPrompt } from '@cq/core';
 import type postgres from 'postgres';
 import { PEOPLE, type BrandSpec, type PersonKey, type ProjectSpec, type WorkspaceSpec } from './data';
@@ -139,10 +140,11 @@ export async function writeSeed(
         where role = 'owner' and user_id = any(${tx.array(owners)}::uuid[])
       )`;
     for (const spec of workspaces) await writeWorkspace(tx, people, spec, summary);
-    // Seeded people skipped sign-up, so their consent is recorded as given to the seed's texts.
+    // Seeded people skipped sign-up, so their consent to the current texts is recorded here; without
+    // it the app would ask them on the consent page first (SP-33).
     for (const userId of Object.values(people)) {
       await tx`insert into public.consents (user_id, document, version)
-               values (${userId}, 'terms', 'seed'), (${userId}, 'privacy', 'seed')
+               values (${userId}, 'terms', ${LEGAL_VERSIONS.terms}), (${userId}, 'privacy', ${LEGAL_VERSIONS.privacy})
                on conflict do nothing`;
     }
   });

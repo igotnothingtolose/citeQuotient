@@ -83,23 +83,26 @@ const port = z
 
 export const VARIABLES = {
   DATABASE_URL: {
-    description: 'Postgres connection string for the Supabase database',
+    description:
+      'Postgres connection string for the Supabase database; it bypasses row-level security, so workers only',
     needs: {},
-    plannedUse: 'web from step 03; worker from step 04',
+    plannedUse: 'worker from step 04',
+    // The web app reaches the database only through the Data API, as the signed-in person (S03-01).
+    forbiddenIn: ['web'],
     secret: true,
     schema: postgresUrl,
   },
   SUPABASE_URL: {
     description: 'Supabase project URL',
-    needs: {},
-    plannedUse: 'web from step 03; worker from step 04',
+    needs: { web: 'deployed' },
+    plannedUse: 'worker from step 04',
     secret: false,
     schema: httpUrl,
   },
   SUPABASE_ANON_KEY: {
-    description: "Supabase anon (publishable) key; the web app acts with the signed-in user's session",
-    needs: {},
-    plannedUse: 'web from step 03',
+    description:
+      "Supabase anon (publishable) key; the web server acts with the signed-in user's session and never sends it to the browser",
+    needs: { web: 'deployed' },
     secret: false,
     schema: nonEmpty,
   },

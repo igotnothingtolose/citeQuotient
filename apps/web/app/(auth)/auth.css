@@ -1,0 +1,178 @@
+/* Sign-in, sign-up and the other account pages, copied from the prototype's auth screens. The
+   prototype's inline styles are named classes here. */
+
+.auth {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  overflow: auto;
+}
+.auth .l {
+  padding: 40px clamp(20px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+.auth .l .banner {
+  margin-bottom: 0;
+}
+.auth .r {
+  background: #07130d;
+  color: #e8f1ec;
+  padding: 48px clamp(20px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.auth .r h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.08;
+  color: #fff;
+}
+.auth .r p {
+  color: #a9bcb2;
+  font-size: 15.5px;
+  max-width: 520px;
+}
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .auth .r {
+    display: none;
+  }
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.auth-brand b {
+  font: 600 17px var(--fd);
+}
+.auth .r .auth-brand b {
+  font-size: 18px;
+  color: #fff;
+}
+.auth-title {
+  font-size: 28px;
+}
+/* The magic-link row: the address field takes the room, the button keeps its size. */
+.auth .row.nowrap input {
+  flex: 1;
+  min-width: 0;
+}
+.auth .row.nowrap .btn {
+  flex: none;
+}
+
+.auth-sample {
+  background: #0f2219;
+  border: 1px solid #1f3a2c;
+  border-radius: 14px;
+  padding: 16px;
+  max-width: 460px;
+}
+.auth-sample .head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #a9bcb2;
+}
+.auth-sample .value {
+  font: 600 36px var(--fd);
+  color: #fff;
+  margin-top: 6px;
+}
+.auth-sample .change {
+  font-size: 13px;
+  color: #43dd96;
+}
+.auth-sample svg {
+  width: 100%;
+  margin-top: 10px;
+}
+.auth .r .auth-note {
+  font-size: 12.5px;
+  color: #7f948a;
+}
+
+.oauth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 600;
+  cursor: pointer;
+}
+.oauth:hover {
+  background: var(--hover);
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mute);
+  font-size: 12.5px;
+}
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.steps span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  padding: 6px 12px 6px 6px;
+  border-radius: 99px;
+  background: var(--sunk);
+}
+.steps span i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  background: var(--line);
+  color: var(--ink2);
+  font-size: 12px;
+}
+.steps span.on {
+  color: var(--ink);
+  background: var(--mist);
+}
+.steps span.on i {
+  background: var(--acc);
+  color: #04170d;
+}
+.steps span.done i {
+  background: var(--ink);
+  color: var(--bg);
+}

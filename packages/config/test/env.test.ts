@@ -166,13 +166,16 @@ describe('validateEnv: the rules', () => {
   });
 });
 
-describe('VARIABLES: what each service uses in step 02 (least privilege, SP-32)', () => {
+describe('VARIABLES: what each service uses in step 03 (least privilege, SP-32)', () => {
   const DSN = 'https://public@o0.ingest.sentry.io/1';
+  const SUPABASE = { SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_ANON_KEY: 'anon-key' };
   const REDIS = 'rediss://default:pw@redis.internal:6380';
   const PINGBACK_SECRET = 'p'.repeat(64);
 
   it('gives each service only the variables it reads today', () => {
     expect(variablesFor('web')).toEqual([
+      { name: 'SUPABASE_URL', need: 'deployed' },
+      { name: 'SUPABASE_ANON_KEY', need: 'deployed' },
       { name: 'SENTRY_DSN', need: 'deployed' },
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
     ]);
@@ -211,7 +214,7 @@ describe('VARIABLES: what each service uses in step 02 (least privilege, SP-32)'
 
   it.each(SERVICES)('requires Sentry for %s once deployed', (service) => {
     // The pingback secret is pingback's own; web must never hold it (tested below).
-    const own = service === 'pingback' ? { PINGBACK_SECRET } : {};
+    const own = service === 'pingback' ? { PINGBACK_SECRET } : service === 'web' ? SUPABASE : {};
     const problems = problemsOf(() => loadEnv(service, { APP_ENV: 'staging', REDIS_URL: REDIS, ...own }));
     expect(namesIn(problems)).toEqual(['SENTRY_DSN']);
   });
@@ -230,6 +233,22 @@ describe('VARIABLES: what each service uses in step 02 (least privilege, SP-32)'
     expect(env.REDIS_URL).toBe(REDIS);
     expect(env.PINGBACK_SECRET).toBe(PINGBACK_SECRET);
     expect(loadEnv('pingback', { APP_ENV: 'development' })).toEqual({ APP_ENV: 'development' });
+  });
+
+  it('requires the Supabase URL and anon key for web once deployed, not locally (step 03)', () => {
+    expect(namesIn(problemsOf(() => loadEnv('web', { APP_ENV: 'staging', SENTRY_DSN: DSN })))).toEqual([
+      'SUPABASE_URL',
+      'SUPABASE_ANON_KEY',
+    ]);
+    expect(loadEnv('web', { APP_ENV: 'production', SENTRY_DSN: DSN, ...SUPABASE })).toEqual({
+      APP_ENV: 'production',
+      SENTRY_DSN: DSN,
+      ...SUPABASE,
+    });
+    expect(loadEnv('web', { APP_ENV: 'development', ...SUPABASE })).toEqual({
+      APP_ENV: 'development',
+      ...SUPABASE,
+    });
   });
 
   it('refuses a guessable pingback secret without echoing it', () => {
@@ -255,6 +274,9 @@ describe('VARIABLES: what each service uses in step 02 (least privilege, SP-32)'
     const web = problemsOf(() =>
       loadEnv('web', {
         ...base,
+        ...SUPABASE,
+        // The database URL bypasses row-level security; web uses the Data API only (S03-01).
+        DATABASE_URL: 'postgresql://postgres:secret@db.abcd.supabase.co:5432/postgres',
         SUPABASE_SERVICE_ROLE_KEY: 'x',
         DATAFORSEO_LOGIN: 'x',
         DATAFORSEO_PASSWORD: 'x',
@@ -262,6 +284,7 @@ describe('VARIABLES: what each service uses in step 02 (least privilege, SP-32)'
       }),
     );
     expect(namesIn(web)).toEqual([
+      'DATABASE_URL',
       'SUPABASE_SERVICE_ROLE_KEY',
       'DATAFORSEO_LOGIN',
       'DATAFORSEO_PASSWORD',

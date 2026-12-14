@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MIGRATIONS_DIR, migrationFiles, readConfigToml } from './paths';
+import { MIGRATIONS_DIR, SUPABASE_DIR, migrationFiles, readConfigToml } from './paths';
 
 interface Journal {
   entries: { idx: number; tag: string }[];
@@ -41,5 +41,26 @@ describe('supabase/config.toml', () => {
 
   it('leaves seeding to pnpm seed, which creates the demo accounts through Auth (S03-09)', () => {
     expect(config).toMatch(/^\[db\.seed\][^[]*?^enabled = false/m);
+  });
+
+  it('confirms email first, with 8-character passwords and 15-minute links (S03-16)', () => {
+    expect(config).toMatch(/^site_url = "http:\/\/localhost:3000"$/m);
+    expect(config).toMatch(/^minimum_password_length = 8$/m);
+    expect(config).toMatch(/^\[auth\.email\][^[]*?^enable_confirmations = true/m);
+    expect(config).toMatch(/^\[auth\.email\][^[]*?^otp_expiry = 900$/m);
+  });
+
+  it('sends our email templates, which link to /auth/confirm with a token hash (S03-16)', () => {
+    const templates = { confirmation: 'email', magic_link: 'email', recovery: 'recovery' } as const;
+    for (const [template, type] of Object.entries(templates)) {
+      const path = new RegExp(
+        `^\\[auth\\.email\\.template\\.${template}\\][^[]*?^content_path = "\\./supabase/(templates/[a-z_]+\\.html)"`,
+        'm',
+      ).exec(config)?.[1];
+      expect(path, template).toBe(`templates/${template}.html`);
+      const html = readFileSync(`${SUPABASE_DIR}${path}`, 'utf8');
+      expect(html).toContain(`{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=${type}`);
+      expect(html).not.toContain('{{ .ConfirmationURL }}');
+    }
   });
 });

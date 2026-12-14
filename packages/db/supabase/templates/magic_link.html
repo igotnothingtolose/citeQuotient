@@ -1,0 +1,5 @@
+<!-- Magic-link sign-in (step 03 section 4.1, decision S03-16). The link opens the app's
+     /auth/confirm page, which signs the person in when they press Continue. -->
+<h2>Your sign-in link</h2>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Sign in</a></p>
+<p>The link works once and expires in 15 minutes. If you did not ask to sign in, you can ignore this email.</p>

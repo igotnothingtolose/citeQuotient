@@ -51,19 +51,23 @@ A founder does this, or Claude with a token the founders create for it and scope
 1. Import the GitHub repository as a Vercel project. **Root Directory:** `apps/web`. The framework (Next.js) is detected; keep the default build and install commands. Vercel installs the pnpm workspace from the repository root.
 2. Project → Settings → Environment Variables:
 
-   | Variable                       | Preview (staging)               | Production   |
-   | ------------------------------ | ------------------------------- | ------------ |
-   | `ENABLE_EXPERIMENTAL_COREPACK` | `1`                             | `1`          |
-   | `APP_ENV`                      | `staging`                       | `production` |
-   | `SENTRY_DSN`                   | DSN of the Sentry `web` project | Same project |
-   | `TEST_ROUTES_TOKEN`            | Only while proving Sentry works | Not set      |
+   | Variable                       | Preview (staging)               | Production           |
+   | ------------------------------ | ------------------------------- | -------------------- |
+   | `ENABLE_EXPERIMENTAL_COREPACK` | `1`                             | `1`                  |
+   | `APP_ENV`                      | `staging`                       | `production`         |
+   | `SENTRY_DSN`                   | DSN of the Sentry `web` project | Same project         |
+   | `SUPABASE_URL`                 | Staging project's Project URL   | Production project's |
+   | `SUPABASE_ANON_KEY`            | Staging project's anon key      | Production project's |
+   | `TEST_ROUTES_TOKEN`            | Only while proving Sentry works | Not set              |
 
-   `ENABLE_EXPERIMENTAL_COREPACK=1` makes Vercel use the pnpm version pinned in `package.json`. Nothing else is entered until a later step starts using it.
+   `ENABLE_EXPERIMENTAL_COREPACK=1` makes Vercel use the pnpm version pinned in `package.json`. The two Supabase values come from Supabase → Project Settings → API (step 03; `docs/runbooks/secrets.md`). Nothing else is entered until a later step starts using it.
 
 3. `apps/web/vercel.json` turns off automatic deployments of `main`, so a merge never reaches production. Pull requests and other branches still get preview deployments (DW-02).
 4. Keep Vercel Authentication on for preview deployments, so only team members can open them.
 
 ### Deploying staging (after the founders approve the step)
+
+Before the first deploy of step 03, set up the staging project's sign-in as `docs/runbooks/auth.md` describes: its Site URL is this branch's address.
 
 The `staging` branch is staging. Move it to the approved commit on `main`:
 

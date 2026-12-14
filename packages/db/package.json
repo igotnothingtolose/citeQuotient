@@ -20,6 +20,7 @@
     "postgres": "catalog:"
   },
   "devDependencies": {
+    "@cq/config": "workspace:*",
     "@types/node": "catalog:",
     "drizzle-kit": "catalog:",
     "typescript": "catalog:",
