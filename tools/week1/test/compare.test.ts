@@ -8,7 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFi
 import path from 'node:path';
 import { ENGINES, type Engine } from '@cq/core';
 import { describe, expect, it } from 'vitest';
-import { hindiPlan, mobilePlan, runCli, SIDE_BY_SIDE, type CliDeps } from '../src/commands';
+import { gate1Plan, hindiPlan, mobilePlan, runCli, SIDE_BY_SIDE, type CliDeps } from '../src/commands';
 import {
   answerLanguage,
   compareSides,
@@ -226,7 +226,7 @@ describe('the Gate 1 comparison (section 4.6)', () => {
     expect(await run('gate1', 'compare', '--week', '3', '--live', newCheck, '--tolerance', '101')).toBe(2);
     expect(lines.at(-1)).toMatch(/^--tolerance is in percentage points/);
     expect(await run('gate1', 'compare', '--tolerance', '10')).toBe(2);
-    expect(lines.at(-1)).toMatch(/^--live and --tolerance go with --week N/);
+    expect(lines.at(-1)).toMatch(/^--live, --tolerance and --capture go with --week N/);
 
     // A week whose capture of the six prompts is the stored one gives the stored figures.
     writeRun(
@@ -243,6 +243,38 @@ describe('the Gate 1 comparison (section 4.6)', () => {
       '| AI Mode | 21/27 = 78% | 78% | meets (floor 68%) | 7/8 = 88% | 88% | meets (floor 78%) |',
     );
     expect(existsSync(path.join(root, 'docs-data', 'gate1', 'week-3', 'gate1_comparison.csv'))).toBe(true);
+  });
+});
+
+describe('the Gate 1 capture, for a live check on a day with no repeat post', () => {
+  it('asks the 6 live-checked prompts as the repeat does', () => {
+    const plan = gate1Plan();
+    expect(plan).toHaveLength(72);
+    expect([...new Set(plan.map((t) => t.promptId))]).toEqual(Object.keys(liveChecks.checks));
+    expect(new Set(plan.map((t) => t.body.location_code))).toEqual(new Set([2356]));
+    expect(new Set(plan.map((t) => `${t.engine} ${String(t.body.device)}`))).toEqual(
+      new Set(['chatgpt undefined', 'gemini undefined', 'ai_overview desktop', 'ai_mode desktop']),
+    );
+  });
+
+  it('plans, then compares the capture with --capture', async () => {
+    const { run, lines, root } = cli();
+    expect(await run('gate1', 'plan', '--week', '4')).toBe(0);
+    expect(lines.slice(0, 2)).toEqual([
+      '72 tasks: 6 prompts; chatgpt 18, gemini 18, ai_overview 18, ai_mode 18; 4 task_post calls',
+      'Estimated cost: $0.0864',
+    ]);
+    const newCheck = path.join(root, 'live_checks_2.json');
+    writeFileSync(newCheck, JSON.stringify(liveChecks));
+    writeRun(
+      path.join(root, 'runs', 'gate1-capture-week-4'),
+      storedTasks.filter((t) => t.prompt_id in liveChecks.checks),
+    );
+    expect(await run('gate1', 'compare', '--week', '4', '--live', newCheck)).toBe(2);
+    expect(lines.at(-1)).toMatch(/repeat-week-4/);
+    expect(await run('gate1', 'compare', '--week', '4', '--live', newCheck, '--capture')).toBe(0);
+    expect(lines.join('\n')).toContain('### Gate 1 live-check comparison: the Gate 1 capture of week 4');
+    expect(lines.join('\n')).toContain('| AI Overviews | 20/27 = 74% | 74% | 14/14 = 100% | 100% |');
   });
 });
 

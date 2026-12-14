@@ -9,7 +9,7 @@ Only the founders run commands that call DataForSEO (decisions S01-04 and S02-01
 
 ## Safety
 
-- **Only `repeat post`, `hindi post`, `mobile post` and `timing run` spend credit.** Each prints the task count, the estimated cost and the balance, then waits for you to type `yes`. Each refuses when the balance is below the estimate. Every other command is free.
+- **Only `repeat post`, `hindi post`, `mobile post`, `gate1 post` and `timing run` spend credit.** Each prints the task count, the estimated cost and the balance, then waits for you to type `yes`. Each refuses when the balance is below the estimate. Every other command is free.
 - **`hindi languages` is free but live.** It reads DataForSEO's languages lists, and so does the check `hindi post` makes first. Only the founders run it.
 - **Credentials** come from `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` in the shell, never from a file; the timing test also needs `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN`. Nothing prints them, and run folders hold them only as `REDACTED`.
 - **`--sandbox`** uses DataForSEO's free Sandbox: dummy answers, the same login, no charge. Use it first to check the commands work.
@@ -222,6 +222,12 @@ pnpm week1 gate1 compare --week 3 --live docs/data/gate1/live_checks_2.json --to
 
 It computes found and trusted for that week and shows each beside the readiness review's figure. With `--tolerance`, it also judges each figure against decision D3, counted in percentage points below the review's published figure; D3's proposal is 10. Without `--tolerance` it shows the figures only, until D3 is decided. The results go to `docs/data/gate1/week-3/`.
 
+**No repeat posted on the day of the check?** Capture the 6 prompts that day instead, asked as the repeat asks them: **72 tasks, $0.09**. Run `pnpm week1 gate1 plan --week 3`, then `post`, `fetch` and `report` with `--week 3`. Then add `--capture` to the comparison:
+
+```bash
+pnpm week1 gate1 compare --week 3 --capture --live docs/data/gate1/live_checks_2.json --tolerance 10
+```
+
 ## Options
 
 | Option                | Meaning                                                                                           |
@@ -229,6 +235,7 @@ It computes found and trusted for that week and shows each beside the readiness 
 | `--week N`            | The repeat week, 1 to 4; each week has its own run folder. With `gate1`: the week to compare      |
 | `--live FILE`         | The new live check, in the format of `live_checks.json` (`gate1`, with `--week`)                  |
 | `--tolerance POINTS`  | Decision D3: how many percentage points below the review's figures a score may fall (`gate1`)     |
+| `--capture`           | Compare the week's Gate 1 capture rather than its repeat run (`gate1 compare`)                    |
 | `--run N`             | The timing run; each run has its own run folder                                                   |
 | `--pingback-host URL` | The pingback service's https address (timing test)                                                |
 | `--sandbox`           | DataForSEO's free Sandbox; its run folders end in `-sandbox` and nothing is copied to `docs/data` |

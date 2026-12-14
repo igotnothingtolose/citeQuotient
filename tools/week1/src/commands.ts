@@ -104,10 +104,14 @@ The Gate 1 live-check comparison (section 4.6):
   pnpm week1 gate1 compare --week N --live FILE           repeat week N against a new live check, beside
                                                           the review's figures; --tolerance POINTS judges
                                                           them (decision D3)
+  pnpm week1 gate1 plan|post|fetch|report --week N        only for a live check on a day with no repeat
+                                                          post: capture the 6 prompts (72 tasks), then
+                                                          compare with --capture
 
 Options: --sandbox (DataForSEO's free Sandbox, dummy answers), --yes (skip the "yes" question),
 --resume (post only what a failed post left out), --poll SECONDS (repeat 60, timing 5),
---sweep SECONDS (timing 30), --max-wait MINUTES (repeat 90, timing 20), --tolerance POINTS (gate1).
+--sweep SECONDS (timing 30), --max-wait MINUTES (repeat 90, timing 20), --tolerance POINTS and
+--capture (gate1 compare).
 Credentials: DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD in the environment; the timing test also
 needs PINGBACK_SECRET and TEST_ROUTES_TOKEN, the values set on the pingback service.`;
 
@@ -145,6 +149,20 @@ export function mobilePlan(): PlannedTask[] {
     device: 'mobile',
     location: 'as-stored',
   });
+}
+
+/** The stored live check (`live_checks.json`): its 6 prompts are the ones Gate 1 checks again. */
+const storedLiveChecks = () =>
+  JSON.parse(readFileSync(path.join(FIXTURE_DIR, 'live_checks.json'), 'utf8')) as LiveChecks;
+
+/**
+ * The Gate 1 capture's tasks (section 4.6), for a live check on a day with no repeat post: the 6
+ * live-checked prompts x 4 engines x 3 runs, asked as the repeat asks them (S02-04).
+ */
+export function gate1Plan(): PlannedTask[] {
+  const checked = new Set(Object.keys(storedLiveChecks().checks));
+  const rows = indianPromptRows().filter((row) => checked.has(row.id ?? ''));
+  return planTasks(marketPrompts(rows, 'IN'), { languageCode: 'en', queue: 'standard', device: 'desktop' });
 }
 
 /**
@@ -310,6 +328,7 @@ const OPTIONS = {
   'pingback-host': { type: 'string' },
   live: { type: 'string' },
   tolerance: { type: 'string' },
+  capture: { type: 'boolean', default: false },
   sandbox: { type: 'boolean', default: false },
   yes: { type: 'boolean', default: false },
   resume: { type: 'boolean', default: false },
@@ -353,7 +372,7 @@ function receiverSettings(host: string | undefined, env: NodeJS.ProcessEnv) {
 
 /** A standard-queue test: the repeat, the Hindi code test or the mobile test. */
 interface StandardTest {
-  readonly name: 'repeat' | 'hindi' | 'mobile';
+  readonly name: 'repeat' | 'hindi' | 'mobile' | 'gate1';
   readonly plan: () => PlannedTask[];
   /** The settings line `plan` prints after the count and cost. */
   readonly settings: string;
@@ -439,7 +458,7 @@ async function runStandard(
       log('\nSurface overview');
       for (const line of overviewLines(report.overview)) log(line);
       const committed = ['summary.csv', 'surface_overview.csv'];
-      if (test.name !== 'repeat') {
+      if (test.name === 'hindi' || test.name === 'mobile') {
         committed.push(...writeComparison(test.name, folder, report));
         log(`\n${folder.readFile(`${test.name}_comparison.md`) ?? ''}`);
       }
@@ -493,6 +512,18 @@ function standardTest(
       prompts: indianPromptRows,
       docsTarget: docs(name),
       args: values.sandbox ? ' --sandbox' : '',
+    };
+  }
+  if (name === 'gate1') {
+    const week = positiveInteger(values.week, 'week');
+    return {
+      name,
+      plan: gate1Plan,
+      settings: `Prompts: the ${Object.keys(storedLiveChecks().checks).length} live-checked prompts (${Object.keys(storedLiveChecks().checks).join(', ')}), asked as the repeat asks them: India 2356 on every engine, en, desktop, standard queue, ${RUNS_PER_CHECK} runs. Only for a live check on a day with no repeat post`,
+      folder: new RunFolder(path.join(deps.runsDir, `gate1-capture-week-${week}${suffix}`), secrets),
+      prompts: indianPromptRows,
+      docsTarget: docs('gate1', `capture-week-${week}`),
+      args: ` --week ${week}${values.sandbox ? ' --sandbox' : ''}`,
     };
   }
   return undefined;
@@ -584,16 +615,14 @@ function tolerancePoints(value: string): number {
 
 /**
  * `gate1 compare`: without --week, the stored answers against the stored live_checks.json, which
- * must give the readiness review's figures (testing instruction 5). With --week N and --live, a
- * repeat week against the new live check, beside the review's figures and, with --tolerance,
- * judged by decision D3.
+ * must give the readiness review's figures (testing instruction 5). With --week N and --live, the
+ * week's capture against the new live check (repeat week N, or with --capture the Gate 1 capture
+ * of week N), beside the review's figures and, with --tolerance, judged by decision D3.
  */
 function runGate1(command: string | undefined, context: Context, secrets: readonly string[]): number {
   const { deps, log, values } = context;
   if (command !== 'compare') throw new UsageError(`unknown command "${command ?? ''}" for gate1`);
-  const storedLive = JSON.parse(
-    readFileSync(path.join(FIXTURE_DIR, 'live_checks.json'), 'utf8'),
-  ) as LiveChecks;
+  const storedLive = storedLiveChecks();
   const reviewFigures = () => {
     const { report } = storedRun();
     return gate1(report.summary, report.overview, storedLive);
@@ -605,9 +634,9 @@ function runGate1(command: string | undefined, context: Context, secrets: readon
   let target: string;
   let against: Gate1Review | undefined;
   if (values.week === undefined) {
-    if (values.live !== undefined || values.tolerance !== undefined) {
+    if (values.live !== undefined || values.tolerance !== undefined || values.capture) {
       throw new UsageError(
-        '--live and --tolerance go with --week N: they read a repeat week against a new live check',
+        '--live, --tolerance and --capture go with --week N: they read a week against a new live check',
       );
     }
     results = reviewFigures();
@@ -620,12 +649,13 @@ function runGate1(command: string | undefined, context: Context, secrets: readon
     if (!values.live)
       throw new UsageError('--live is required with --week: the new live check, live_checks_2.json');
     const points = values.tolerance === undefined ? undefined : tolerancePoints(values.tolerance);
-    folder = new RunFolder(path.join(deps.runsDir, `repeat-week-${week}`), secrets);
+    const captured = values.capture ? `gate1-capture-week-${week}` : `repeat-week-${week}`;
+    folder = new RunFolder(path.join(deps.runsDir, captured), secrets);
     if (!folder.hasTasks()) throw new UsageError(`no tasks in ${folder.tasksPath}`);
     const report = reportFolder(folder, [...indianPromptRows(), ...usUkPromptRows()]);
     live = JSON.parse(readFileSync(path.resolve(values.live), 'utf8')) as LiveChecks;
     results = gate1(report.summary, report.overview, live);
-    answers = `repeat week ${week}`;
+    answers = values.capture ? `the Gate 1 capture of week ${week}` : `repeat week ${week}`;
     target = path.join(deps.docsDataDir, 'gate1', `week-${week}`);
     against = { review: reviewFigures(), ...(points === undefined ? {} : { points }) };
   }
@@ -655,7 +685,7 @@ export async function runCli(argv: readonly string[], deps: CliDeps): Promise<nu
       api: () => DataForSeoApi.fromEnv(deps.env, values.sandbox, deps.fetch),
     };
     if (test === 'timing') return await runTiming(command, context, secrets);
-    if (test === 'gate1') return runGate1(command, context, secrets);
+    if (test === 'gate1' && command === 'compare') return runGate1(command, context, secrets);
     const standard = standardTest(test, values, deps, secrets);
     if (standard) return await runStandard(standard, command, context);
     throw new UsageError(`unknown test "${test}"`);
