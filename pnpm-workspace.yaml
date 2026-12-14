@@ -3,6 +3,7 @@ packages:
   - packages/*
   - tools/build
   - tools/fixtures
+  - tools/seed
   - tools/week1
 
 # One version of each shared dependency across the monorepo.

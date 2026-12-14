@@ -1,0 +1,251 @@
+import postgres from 'postgres';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { BRINDLE_BRAND, NORTHLIGHT, PEOPLE, type Person } from '../src/data';
+import { loadLocalEnvFile, localSupabase, requireKey } from '../src/env';
+import {
+  TABLE_NAMES,
+  asClaims,
+  attackInSql,
+  attempt,
+  fingerprints,
+  loadTarget,
+  refusedInSql,
+  scopeValue,
+  spec,
+  type Row,
+  type TableName,
+  type Target,
+} from './boundaries';
+
+/*
+ * The RLS suite (`pnpm test:rls`; step 03 testing instruction 1, SP-05). It signs in two seeded
+ * people from different workspaces, Priya (Owner of Northlight Digital) and Tom (Owner of the
+ * Brindle Pet Foods brand workspace), and in both directions tries every read and write on every
+ * table across the boundary: through the Data API with their real access token, and directly in
+ * SQL with that token's claims, as the Data API hands them to Postgres. Every attempt must fail,
+ * and the other workspace's rows must be exactly as they were. Needs the local Supabase
+ * (`pnpm db:start`) and `pnpm seed`; the SQL attempts run in transactions that are rolled back.
+ */
+
+loadLocalEnvFile();
+const local = localSupabase();
+const anonKey = requireKey(process.env, 'SUPABASE_ANON_KEY');
+const sql = postgres(local.databaseUrl, { max: 2, onnotice: () => undefined });
+afterAll(() => sql.end());
+
+// Signing in and the Data API ---------------------------------------------------------------------
+
+interface Session {
+  readonly accessToken: string;
+  /** The access token's claims, which the Data API puts in request.jwt.claims. */
+  readonly claims: Row;
+}
+
+async function signIn(person: Person): Promise<Session> {
+  const response = await fetch(new URL('/auth/v1/token?grant_type=password', local.supabaseUrl), {
+    method: 'POST',
+    headers: { apikey: anonKey, 'content-type': 'application/json' },
+    body: JSON.stringify({ email: person.email, password: local.password }),
+  });
+  if (!response.ok) {
+    throw new Error(`Signing in ${person.email} answered ${response.status}: run \`pnpm seed\` first.`);
+  }
+  const { access_token: accessToken } = (await response.json()) as { access_token: string };
+  const payload = accessToken.split('.')[1] ?? '';
+  return { accessToken, claims: JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as Row };
+}
+
+interface ApiResult {
+  readonly status: number;
+  readonly body: unknown;
+}
+
+/** A Data API request as supabase-js sends it: the anon key, plus the session's token if any. */
+async function api(
+  session: Session | null,
+  method: string,
+  path: string,
+  body?: unknown,
+): Promise<ApiResult> {
+  const headers: Record<string, string> = { apikey: anonKey, prefer: 'return=representation' };
+  const bearer = session?.accessToken ?? (anonKey.startsWith('eyJ') ? anonKey : undefined);
+  if (bearer) headers.authorization = `Bearer ${bearer}`;
+  if (body !== undefined) headers['content-type'] = 'application/json';
+  const response = await fetch(new URL(`/rest/v1/${path}`, local.supabaseUrl), {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await response.text();
+  return { status: response.status, body: text === '' ? null : (JSON.parse(text) as unknown) };
+}
+
+const keyFilter = (table: TableName, row: Row) =>
+  spec(table)
+    .key.map((column) => `${column}=eq.${encodeURIComponent(String(row[column]))}`)
+    .join('&');
+
+/** The Data API's error body, matched on the fields given. */
+const apiError = (fields: Row): unknown => expect.objectContaining(fields) as unknown;
+
+/** A refused request: the Data API's status and the Postgres error code behind it. */
+const refused = (status: number, code: string): ApiResult => ({ status, body: apiError({ code }) });
+
+const NONE: ApiResult = { status: 200, body: [] };
+const DENIED = refused(403, '42501');
+
+// The suite -------------------------------------------------------------------------------------
+
+const sessions = {} as Record<'priya' | 'tom', Session>;
+const workspaces = {} as Record<'northlight' | 'brindle', Target>;
+
+beforeAll(async () => {
+  sessions.priya = await signIn(PEOPLE.priya);
+  sessions.tom = await signIn(PEOPLE.tom);
+  workspaces.northlight = await loadTarget(sql, NORTHLIGHT.name, PEOPLE.priya.email);
+  workspaces.brindle = await loadTarget(sql, BRINDLE_BRAND.name, PEOPLE.tom.email);
+});
+
+it('covers every table in the public schema', async () => {
+  const rows = await sql<{ tablename: string }[]>`
+    select tablename from pg_tables where schemaname = 'public' order by tablename`;
+  expect(rows.map((row) => row.tablename)).toEqual([...TABLE_NAMES].sort());
+});
+
+const DIRECTIONS = [
+  {
+    label: 'Priya (Northlight Digital) against the Brindle Pet Foods brand workspace',
+    who: 'priya',
+    own: 'northlight',
+    other: 'brindle',
+  },
+  {
+    label: 'Tom (Brindle Pet Foods) against Northlight Digital',
+    who: 'tom',
+    own: 'brindle',
+    other: 'northlight',
+  },
+] as const;
+
+describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
+  const session = () => sessions[who];
+  const mine = () => workspaces[own];
+  const theirs = () => workspaces[other];
+  let before: Record<TableName, string>;
+
+  beforeAll(async () => {
+    before = await fingerprints(sql, theirs());
+  });
+
+  describe('through the Data API, with the real access token', () => {
+    it('sees the own workspace, so the token is in use', async () => {
+      const result = await api(session(), 'GET', 'workspaces?select=id,name');
+      expect(result.status).toBe(200);
+      const names = (result.body as { name: string }[]).map((row) => row.name);
+      expect(names).toContain(mine().name);
+      expect(names).not.toContain(theirs().name);
+    });
+
+    it.each(TABLE_NAMES)('%s: reads zero rows of the other workspace', async (table) => {
+      const { scope } = spec(table);
+      const value = scopeValue(table, theirs());
+      expect(await api(session(), 'GET', `${table}?select=*&${scope}=eq.${value}`)).toEqual(NONE);
+      const all = await api(session(), 'GET', `${table}?select=${scope}`);
+      expect(all.status).toBe(200);
+      expect((all.body as Row[]).map((row) => row[scope])).not.toContain(value);
+    });
+
+    it.each(TABLE_NAMES)('%s: cannot insert a row into the other workspace', async (table) => {
+      expect(await api(session(), 'POST', table, spec(table).insert(theirs(), mine()))).toEqual(DENIED);
+    });
+
+    it.each(TABLE_NAMES.filter((table) => spec(table).crossInsert))(
+      '%s: cannot point an own row at the other workspace’s rows',
+      async (table) => {
+        const row = spec(table).crossInsert!(theirs(), mine());
+        expect(await api(session(), 'POST', table, row)).toEqual(refused(409, '23503'));
+      },
+    );
+
+    it.each(TABLE_NAMES)('%s: cannot change a row of the other workspace', async (table) => {
+      const { set, outcome } = spec(table).update;
+      const path = `${table}?${keyFilter(table, theirs().rows[table])}`;
+      expect(await api(session(), 'PATCH', path, set)).toEqual(outcome === 'filtered' ? NONE : DENIED);
+    });
+
+    it.each(TABLE_NAMES)('%s: cannot delete a row of the other workspace', async (table) => {
+      const path = `${table}?${keyFilter(table, theirs().rows[table])}`;
+      expect(await api(session(), 'DELETE', path)).toEqual(spec(table).remove === 'filtered' ? NONE : DENIED);
+    });
+
+    it('cannot run the workspace functions on the other workspace', async () => {
+      const workspace = { p_workspace_id: theirs().workspaceId };
+      for (const fn of ['request_workspace_deletion', 'cancel_workspace_deletion']) {
+        expect(await api(session(), 'POST', `rpc/${fn}`, workspace)).toEqual({
+          status: 403,
+          body: apiError({ code: '42501', hint: 'not_owner' }),
+        });
+      }
+      const edit = { p_prompt_id: theirs().promptId, p_text: 'Taken', p_is_branded: false };
+      expect(await api(session(), 'POST', 'rpc/edit_prompt_text', edit)).toEqual({
+        status: 400,
+        body: apiError({ hint: 'prompt_not_found' }),
+      });
+    });
+
+    it('can still run them on the own workspace', async () => {
+      const [prompt] = await sql<{ text: string; is_branded: boolean; version: number }[]>`
+        select text, is_branded, version from public.prompts where id = ${mine().promptId}`;
+      // The same text changes nothing: edit_prompt_text returns the current version as it is.
+      const edit = { p_prompt_id: mine().promptId, p_text: prompt!.text, p_is_branded: prompt!.is_branded };
+      const result = await api(session(), 'POST', 'rpc/edit_prompt_text', edit);
+      expect(result.status).toBe(200);
+      expect(result.body).toMatchObject({ id: mine().promptId, version: prompt!.version });
+    });
+  });
+
+  describe('directly in SQL, with the same token’s claims', () => {
+    it.each(TABLE_NAMES)('%s: zero rows, and every write refused', async (table) => {
+      const outcome = await asClaims(sql, session().claims, (tx) => attackInSql(tx, table, theirs(), mine()));
+      expect(outcome).toEqual(refusedInSql(table));
+    });
+
+    it('cannot run the workspace functions on the other workspace', async () => {
+      const b = theirs();
+      const outcome = await asClaims(sql, session().claims, async (tx) => ({
+        request: await attempt(tx, (sp) => sp`select public.request_workspace_deletion(${b.workspaceId})`),
+        cancel: await attempt(tx, (sp) => sp`select public.cancel_workspace_deletion(${b.workspaceId})`),
+        edit: await attempt(tx, (sp) => sp`select public.edit_prompt_text(${b.promptId}, 'Taken', false)`),
+      }));
+      expect(outcome).toEqual({
+        request: { code: '42501' },
+        cancel: { code: '42501' },
+        edit: { code: 'P0001' },
+      });
+    });
+
+    it('sees the own workspace’s rows', async () => {
+      const rows = await asClaims(
+        sql,
+        session().claims,
+        (tx) => tx<{ workspace_id: string }[]>`select workspace_id from public.projects`,
+      );
+      expect(rows.map((row) => row.workspace_id)).toContain(mine().workspaceId);
+    });
+  });
+
+  it('leaves every row of the other workspace exactly as it was', async () => {
+    expect(await fingerprints(sql, theirs())).toEqual(before);
+  });
+});
+
+describe('with no session (the anon key alone)', () => {
+  it.each(TABLE_NAMES)('%s: refused', async (table) => {
+    expect(await api(null, 'GET', `${table}?select=*`)).toEqual(refused(401, '42501'));
+  });
+
+  it('cannot create a workspace', async () => {
+    const body = { p_type: 'agency', p_name: 'Intruder', p_billing_country: 'IN' };
+    expect(await api(null, 'POST', 'rpc/create_workspace', body)).toEqual(refused(401, '42501'));
+  });
+});

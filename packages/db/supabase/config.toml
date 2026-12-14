@@ -70,7 +70,8 @@ schema_paths = []
 
 [db.seed]
 # If enabled, seeds the database after migrations during a db reset.
-# CiteQuotient: off until step 03 adds the seed data (`pnpm seed`).
+# CiteQuotient: off. The demo data needs real Auth accounts, so `pnpm seed` (tools/seed) writes it
+# through Auth instead of a SQL file (decision S03-09).
 enabled = false
 # Specifies an ordered list of seed files to load during db reset.
 # Supports glob patterns relative to supabase directory: "./seeds/*.sql"

@@ -1,0 +1,21 @@
+{
+  "name": "@cq/seed",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Step 03's seed data (pnpm seed) and the RLS suite that signs in as seeded people (pnpm test:rls). Local Supabase only.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:rls": "vitest run --config vitest.int.config.ts"
+  },
+  "devDependencies": {
+    "@cq/core": "workspace:*",
+    "@cq/fixture-tools": "workspace:*",
+    "@types/node": "catalog:",
+    "postgres": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
