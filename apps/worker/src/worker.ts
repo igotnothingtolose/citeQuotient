@@ -1,9 +1,8 @@
-import { QUEUES, type QueueName } from '@cq/core';
+import { QUEUE_PREFIX, QUEUES, type QueueName } from '@cq/core';
 import { Queue } from 'bullmq';
 import { Redis } from 'ioredis';
 
-/** Prefix of every queue key in Redis, so our keys stand apart in a shared Redis. */
-export const QUEUE_PREFIX = 'cq';
+export { QUEUE_PREFIX };
 
 export interface StartOptions {
   readonly redisUrl: string;

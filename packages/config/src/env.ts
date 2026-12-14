@@ -113,8 +113,8 @@ export const VARIABLES = {
   },
   REDIS_URL: {
     description: 'Redis for the BullMQ queues',
-    needs: { worker: 'always' },
-    plannedUse: 'pingback from step 02; web once it enqueues jobs',
+    needs: { worker: 'always', pingback: 'deployed' },
+    plannedUse: 'web once it enqueues jobs',
     secret: true,
     schema: redisUrl,
   },
@@ -164,8 +164,8 @@ export const VARIABLES = {
   },
   PINGBACK_SECRET: {
     description: 'Token in the pingback URL that DataForSEO calls',
-    needs: {},
-    plannedUse: 'pingback from step 02; worker from step 04',
+    needs: { pingback: 'deployed' },
+    plannedUse: 'worker from step 04',
     forbiddenIn: ['web'],
     secret: true,
     schema: longToken,

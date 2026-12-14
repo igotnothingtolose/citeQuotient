@@ -10,20 +10,22 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 01)
+### Today (step 02)
 
 | Variable                                  | web (Vercel)           | worker (Railway)          | pingback (Railway)          |
 | ----------------------------------------- | ---------------------- | ------------------------- | --------------------------- |
 | `APP_ENV`                                 | always in deployments  | always in deployments     | always in deployments       |
-| `REDIS_URL`                               | —                      | always                    | —                           |
+| `REDIS_URL`                               | —                      | always                    | deployed                    |
+| `PINGBACK_SECRET`                         | **never**              | —                         | deployed                    |
 | `SENTRY_DSN`                              | deployed (web project) | deployed (worker project) | deployed (pingback project) |
 | `TEST_ROUTES_TOKEN`                       | optional               | —                         | optional                    |
 | `PORT`                                    | —                      | —                         | optional (Railway sets it)  |
 | `SUPABASE_SERVICE_ROLE_KEY`               | **never**              | —                         | —                           |
 | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | **never**              | —                         | **never**                   |
-| `PINGBACK_SECRET`                         | **never**              | —                         | —                           |
 
-So a step 01 deployment holds only: web `APP_ENV`, `SENTRY_DSN`; worker `APP_ENV`, `REDIS_URL`, `SENTRY_DSN`; pingback `APP_ENV`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works (remove it afterwards to turn the test routes off).
+So a step 02 deployment holds only: web `APP_ENV`, `SENTRY_DSN`; worker `APP_ENV`, `REDIS_URL`, `SENTRY_DSN`; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
+
+`PINGBACK_SECRET` travels inside the pingback URL that each priority task sends to DataForSEO, so DataForSEO's task records hold it too. The step 02 tools redact it from every task file they save. Rotate it after a test if it was ever printed or shared.
 
 ### Planned
 
@@ -32,10 +34,10 @@ So a step 01 deployment holds only: web `APP_ENV`, `SENTRY_DSN`; worker `APP_ENV
 | `DATABASE_URL`, `SUPABASE_URL`                                           | web from step 03; worker from step 04                     |
 | `SUPABASE_ANON_KEY`                                                      | web from step 03                                          |
 | `SUPABASE_SERVICE_ROLE_KEY`                                              | worker from step 04; never web                            |
-| `REDIS_URL`                                                              | pingback from step 02; web once it enqueues jobs          |
+| `REDIS_URL`                                                              | web once it enqueues jobs                                 |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | worker from step 04; web for PDFs and logos               |
 | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | worker from step 04; never web or pingback                |
-| `PINGBACK_SECRET`                                                        | pingback from step 02; worker from step 04; never web     |
+| `PINGBACK_SECRET`                                                        | worker from step 04; never web                            |
 | `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | worker from step 05                                       |
 | `RESEND_API_KEY`                                                         | web from step 03; worker once it sends reports and alerts |
 | `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                               |

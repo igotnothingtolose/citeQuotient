@@ -166,8 +166,10 @@ describe('validateEnv: the rules', () => {
   });
 });
 
-describe('VARIABLES: what each service uses in step 01 (least privilege, SP-32)', () => {
+describe('VARIABLES: what each service uses in step 02 (least privilege, SP-32)', () => {
   const DSN = 'https://public@o0.ingest.sentry.io/1';
+  const REDIS = 'rediss://default:pw@redis.internal:6380';
+  const PINGBACK_SECRET = 'p'.repeat(64);
 
   it('gives each service only the variables it reads today', () => {
     expect(variablesFor('web')).toEqual([
@@ -179,6 +181,8 @@ describe('VARIABLES: what each service uses in step 01 (least privilege, SP-32)'
       { name: 'SENTRY_DSN', need: 'deployed' },
     ]);
     expect(variablesFor('pingback')).toEqual([
+      { name: 'REDIS_URL', need: 'deployed' },
+      { name: 'PINGBACK_SECRET', need: 'deployed' },
       { name: 'SENTRY_DSN', need: 'deployed' },
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
       { name: 'PORT', need: 'optional' },
@@ -206,10 +210,35 @@ describe('VARIABLES: what each service uses in step 01 (least privilege, SP-32)'
   });
 
   it.each(SERVICES)('requires Sentry for %s once deployed', (service) => {
-    const problems = problemsOf(() =>
-      loadEnv(service, { APP_ENV: 'staging', REDIS_URL: 'rediss://default:pw@redis.internal:6380' }),
-    );
+    // The pingback secret is pingback's own; web must never hold it (tested below).
+    const own = service === 'pingback' ? { PINGBACK_SECRET } : {};
+    const problems = problemsOf(() => loadEnv(service, { APP_ENV: 'staging', REDIS_URL: REDIS, ...own }));
     expect(namesIn(problems)).toEqual(['SENTRY_DSN']);
+  });
+
+  it('requires Redis and the pingback secret for pingback once deployed, not locally (step 02)', () => {
+    expect(namesIn(problemsOf(() => loadEnv('pingback', { APP_ENV: 'staging', SENTRY_DSN: DSN })))).toEqual([
+      'REDIS_URL',
+      'PINGBACK_SECRET',
+    ]);
+    const env = loadEnv('pingback', {
+      APP_ENV: 'staging',
+      SENTRY_DSN: DSN,
+      REDIS_URL: REDIS,
+      PINGBACK_SECRET,
+    });
+    expect(env.REDIS_URL).toBe(REDIS);
+    expect(env.PINGBACK_SECRET).toBe(PINGBACK_SECRET);
+    expect(loadEnv('pingback', { APP_ENV: 'development' })).toEqual({ APP_ENV: 'development' });
+  });
+
+  it('refuses a guessable pingback secret without echoing it', () => {
+    const weak = 'weak-secret';
+    const problems = problemsOf(() =>
+      loadEnv('pingback', { APP_ENV: 'staging', SENTRY_DSN: DSN, REDIS_URL: REDIS, PINGBACK_SECRET: weak }),
+    );
+    expect(problems).toEqual(['PINGBACK_SECRET must be at least 32 characters (try: openssl rand -hex 32)']);
+    expect(problems.join('\n')).not.toContain(weak);
   });
 
   it('does not hand a service the variables of later steps', () => {
@@ -239,7 +268,13 @@ describe('VARIABLES: what each service uses in step 01 (least privilege, SP-32)'
       'PINGBACK_SECRET',
     ]);
     const pingback = problemsOf(() =>
-      loadEnv('pingback', { ...base, DATAFORSEO_LOGIN: 'x', DATAFORSEO_PASSWORD: 'x' }),
+      loadEnv('pingback', {
+        ...base,
+        REDIS_URL: REDIS,
+        PINGBACK_SECRET,
+        DATAFORSEO_LOGIN: 'x',
+        DATAFORSEO_PASSWORD: 'x',
+      }),
     );
     expect(namesIn(pingback)).toEqual(['DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD']);
   });
@@ -278,10 +313,18 @@ describe('VARIABLES: what each service uses in step 01 (least privilege, SP-32)'
 
   it('describes the environment by variable names only', () => {
     const token = 't'.repeat(40);
-    const env = loadEnv('pingback', { APP_ENV: 'staging', SENTRY_DSN: DSN, TEST_ROUTES_TOKEN: token });
+    const env = loadEnv('pingback', {
+      APP_ENV: 'staging',
+      SENTRY_DSN: DSN,
+      REDIS_URL: REDIS,
+      PINGBACK_SECRET,
+      TEST_ROUTES_TOKEN: token,
+    });
     const line = describeEnv('pingback', env);
-    expect(line).toBe('pingback APP_ENV=staging; set: SENTRY_DSN, TEST_ROUTES_TOKEN; not set: PORT');
-    expect(line).not.toContain(token);
+    expect(line).toBe(
+      'pingback APP_ENV=staging; set: REDIS_URL, PINGBACK_SECRET, SENTRY_DSN, TEST_ROUTES_TOKEN; not set: PORT',
+    );
+    for (const secret of [token, PINGBACK_SECRET, 'pw@redis']) expect(line).not.toContain(secret);
   });
 });
 
@@ -317,7 +360,9 @@ describe('EnvFor types (checked by tsc in `pnpm typecheck`)', () => {
     expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('DATAFORSEO_PASSWORD');
     expectTypeOf<EnvFor<'worker'>['REDIS_URL']>().toEqualTypeOf<string>();
     expectTypeOf<EnvFor<'pingback'>['PORT']>().toEqualTypeOf<string | undefined>();
-    expectTypeOf<EnvFor<'pingback'>>().not.toHaveProperty('REDIS_URL');
+    expectTypeOf<EnvFor<'pingback'>['REDIS_URL']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<EnvFor<'pingback'>['PINGBACK_SECRET']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<EnvFor<'pingback'>>().not.toHaveProperty('DATAFORSEO_PASSWORD');
   });
 });
 
