@@ -62,6 +62,12 @@ export function SignUp({
             Use another email
           </button>
         </div>
+        <p className="small muted">
+          Already have an account with this address?{' '}
+          <Link href={signInHref} className="linkbtn">
+            Sign in
+          </Link>
+        </p>
       </>
     );
   }

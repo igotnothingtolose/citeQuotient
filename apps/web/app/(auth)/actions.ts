@@ -115,7 +115,9 @@ export async function confirmEmailLink(_previous: ErrorState, formData: FormData
     type: formData.get('type'),
   });
   if (!result.ok) return { error: result.error };
-  redirect(result.recovery ? '/reset-password' : await takeNext());
+  // Used either way, so a remembered page cannot outlive the link it was meant for.
+  const next = await takeNext();
+  redirect(result.recovery ? '/reset-password' : next);
 }
 
 /** The consent page: records agreement to the current terms and privacy policy (SP-33). */
