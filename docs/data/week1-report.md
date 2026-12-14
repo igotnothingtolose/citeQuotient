@@ -8,17 +8,17 @@ The evidence from step 02's DataForSEO runs (step file section 4.8): timing, the
 
 The founders run every command that calls DataForSEO (S01-04, S02-01).
 
-| Run                 | Command                                                                                                                                           | Answers | Planned cost                          | Status      | Results                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------- | ----------- | -------------------------- |
-| Repeat, week 1      | `pnpm week1 repeat post --week 1`, then `fetch` and `report`                                                                                      | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-1/` |
-| Repeat, week 2      | The same with `--week 2`, on the same weekday                                                                                                     | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-2/` |
-| Repeat, week 3      | The same with `--week 3`                                                                                                                          | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-3/` |
-| Repeat, week 4      | The same with `--week 4`                                                                                                                          | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-4/` |
-| Audit timing, run 1 | `pnpm week1 timing run --run 1 --pingback-host https://pingback-staging.up.railway.app`                                                           | 300     | $0.72, plus $0.004 a Live retry       | Not run yet | `docs/data/timing/run-1/`  |
-| Hindi code          | `pnpm week1 hindi languages`, then `hindi post`, `fetch` and `report`                                                                             | 144     | $0.17                                 | Not run yet | `docs/data/hindi/`         |
-| Google on mobile    | `pnpm week1 mobile post`, then `fetch` and `report`                                                                                               | 180     | $0.22                                 | Not run yet | `docs/data/mobile/`        |
-| Gate 1 live check   | The founders' check into `docs/data/gate1/live_checks_2.json`, then `pnpm week1 gate1 compare --week 3 --live docs/data/gate1/live_checks_2.json` | none    | Free on a repeat day; $0.09 otherwise | Not run yet | `docs/data/gate1/week-3/`  |
-| **All**             |                                                                                                                                                   | 3,024   | **$3.99**, plus Live retries          |             |                            |
+| Run                 | Command                                                                                                                                                           | Answers | Planned cost                          | Status      | Results                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------- | ----------- | -------------------------- |
+| Repeat, week 1      | `pnpm week1 repeat post --week 1`, then `fetch` and `report`                                                                                                      | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-1/` |
+| Repeat, week 2      | The same with `--week 2`, on the same weekday                                                                                                                     | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-2/` |
+| Repeat, week 3      | The same with `--week 3`                                                                                                                                          | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-3/` |
+| Repeat, week 4      | The same with `--week 4`                                                                                                                                          | 600     | $0.72                                 | Not run yet | `docs/data/repeat/week-4/` |
+| Audit timing, run 1 | `pnpm week1 timing run --run 1 --pingback-host https://pingback-staging.up.railway.app`                                                                           | 300     | $0.72, plus $0.004 a Live retry       | Not run yet | `docs/data/timing/run-1/`  |
+| Hindi code          | `pnpm week1 hindi languages`, then `hindi post`, `fetch` and `report`                                                                                             | 144     | $0.17                                 | Not run yet | `docs/data/hindi/`         |
+| Google on mobile    | `pnpm week1 mobile post`, then `fetch` and `report`                                                                                                               | 180     | $0.22                                 | Not run yet | `docs/data/mobile/`        |
+| Gate 1 live check   | In week 3 or 4, the founders' check into `docs/data/gate1/live_checks_2.json`, then `pnpm week1 gate1 compare --week N --live docs/data/gate1/live_checks_2.json` | none    | Free on a repeat day; $0.09 otherwise | Not run yet | `docs/data/gate1/week-N/`  |
+| **All**             |                                                                                                                                                                   | 3,024   | **$3.99**, plus Live retries          |             |                            |
 
 **Spend against the plan.** The acceptance criterion is about $4 for the repeat and tests, plus $0.72 per extra timing run, within 20%. Actual spend, from the DataForSEO dashboard: not yet.
 
@@ -33,9 +33,9 @@ The founders run every command that calls DataForSEO (S01-04, S02-01).
 | AI Overviews | 90/90   | 2:16   | 4:27            | 21:50   | 83/90 (92%)  | 83/90 (92%)  |
 | AI Mode      | 90/90   | 0:36   | 2:18            | 2:19    | 90/90 (100%) | 90/90 (100%) |
 
-On the standard queue, 7 AI Overview answers took longer than 9 minutes. The priority queue and the minute-6 Live retry (F1-08) are what the timing run tests.
+On the standard queue, 7 AI Overview answers were not collected within 9 minutes; the slowest took 21:50. The priority queue and the minute-6 Live retry (F1-08) are what the timing run tests.
 
-**Priority-queue audit, run 1.** Not run yet. It needs the pingback receiver deployed to Railway staging, with `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN` set. Its `timing.md` (per engine: median, 90th percentile and longest time to ready, the share back by minutes 6 and 9, Live retries and their latency, the cost, and the projected audit) goes here.
+**Priority-queue audit, run 1.** Not run yet. It needs the pingback receiver deployed to Railway staging, with `REDIS_URL`, `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN` set. Its `timing.md` (per engine: median, 90th percentile and longest time to ready, the share back by minutes 6 and 9, Live retries and their latency, the cost, and the projected audit) goes here.
 
 ## 2. The 4-week repeat (section 4.1, WK-02)
 
@@ -58,6 +58,8 @@ On the standard queue, 7 AI Overview answers took longer than 9 minutes. The pri
 | 2               |                |                |                |                |
 | 3               |                |                |                |                |
 | 4               |                |                |                |                |
+
+The stored figures are over each engine's 90 answers (30 prompts × 3 runs). Answers with sources: ChatGPT 82, Gemini 68, AI Overviews 88, AI Mode 89.
 
 **Model labels seen.**
 
@@ -126,7 +128,7 @@ The comparison (`docs/data/mobile/mobile_comparison.md`) goes here once the run 
 
 "Found": of the brands seen live, the share the API returned in at least one of its 3 runs. "Trusted": of the brands the API returned in all 3 runs, the share also seen live. Both are computed as `run_test.py compare` computes them.
 
-**The new check, in week 3 or 4: not done yet.** The founders check A01, A03, A07, B01, B04 and C01 in signed-out browsers from India, one ask per engine, on the day a repeat week is posted. They record the brands in `docs/data/gate1/live_checks_2.json`. The comparison, with D3's tolerance once agreed, goes here.
+**The new check, in week 3 or 4: not done yet.** The founders check A01, A03, A07, B01, B04 and C01 in signed-out browsers from India, one ask per engine, on the day a repeat week is posted (or on another day, with the Gate 1 capture). They record the brands in `docs/data/gate1/live_checks_2.json`. The comparison, with D3's tolerance once agreed, goes here.
 
 ## 6. DataForSEO's replies (section 4.7, WK-06)
 
