@@ -220,10 +220,8 @@ function storedRun() {
 export const SIDE_BY_SIDE = ['A10|chatgpt|1', 'B07|gemini|1', 'C10|ai_mode|1'] as const;
 
 function sideBySide(prompts: readonly PromptRow[], hindi: Side, english: Side): string {
-  const excerpt = (text: string | undefined) =>
-    text === undefined
-      ? '(no answer)'
-      : `${[...text].slice(0, 1500).join('')}${[...text].length > 1500 ? ' ...' : ''}`;
+  const answer = (text: string | undefined) =>
+    text === undefined ? '(no answer collected)' : text || '(empty)';
   return [
     '# Hindi code against en: three answers side by side (testing instruction 4)',
     '',
@@ -236,11 +234,11 @@ function sideBySide(prompts: readonly PromptRow[], hindi: Side, english: Side): 
         '',
         '### language_code hi',
         '',
-        excerpt(hindi.texts.get(tag)),
+        answer(hindi.texts.get(tag)),
         '',
         '### language_code en (stored 4 Dec answer)',
         '',
-        excerpt(english.texts.get(tag)),
+        answer(english.texts.get(tag)),
         '',
       ];
     }),
@@ -267,8 +265,8 @@ function writeComparison(kind: 'hindi' | 'mobile', folder: RunFolder, report: Re
       ? 'Hindi language code against en (section 4.4)'
       : 'Google engines on mobile against desktop (section 4.5)',
     hindi
-      ? 'The 12 Hindi and Hinglish prompts with language_code hi, against the stored 4 Dec answers with en. Everything else as the stored run asked: same prompts, locations and queue. Counts are answers out of tasks, or out of answers.'
-      : 'The 30 Indian prompts on mobile, against the stored 4 Dec desktop answers. Everything else as the stored run asked: same prompts, locations, language and queue. "Answer present" on AI Overviews is whether Google showed an AI Overview.',
+      ? 'The 12 Hindi and Hinglish prompts with language_code hi, against the stored 4 Dec answers with en. Everything else as the stored run asked: same prompts, locations and queue.'
+      : 'The 30 Indian prompts on mobile, against the stored 4 Dec desktop answers. Everything else as the stored run asked: same prompts, locations, language and queue.',
     rows,
     labels,
     hindi,

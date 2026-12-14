@@ -387,7 +387,7 @@ function figures(rows: readonly ResultRow[], texts: ReadonlyMap<string, string>)
 }
 
 /**
- * Of the baseline's brands (or cited domains) for each prompt and engine, taken over its
+ * Of the baseline's brands (or cited sources) for each prompt and engine, taken over its
  * collected runs, how many the variant's collected runs also have. A pair the variant collected
  * no answer for is skipped: a failed task is an error, not a brand that went missing.
  */
@@ -405,14 +405,14 @@ function overlap(
     }
     return out;
   };
-  const ours = unions(variant);
+  const variantItems = unions(variant);
   let count = 0;
   let of = 0;
-  for (const [pair, items] of unions(baseline)) {
-    const theirs = ours.get(pair);
-    if (!theirs) continue;
-    of += items.size;
-    count += [...items].filter((item) => theirs.has(item)).length;
+  for (const [pair, baselineItems] of unions(baseline)) {
+    const found = variantItems.get(pair);
+    if (!found) continue;
+    of += baselineItems.size;
+    count += [...baselineItems].filter((item) => found.has(item)).length;
   }
   return { count, of };
 }
@@ -424,7 +424,8 @@ export interface ComparisonRow {
   readonly variant: SideFigures;
   readonly baseline: SideFigures;
   readonly brandsKept: Ratio;
-  readonly domainsKept: Ratio;
+  /** Cited sources: domains, and Google Business Profile citations as gbp:<name>. */
+  readonly sourcesKept: Ratio;
 }
 
 /**
@@ -442,16 +443,16 @@ export function compareSides(variant: Side, baseline: Side, byLanguage: boolean)
     for (const group of groups) {
       const pick = (side: readonly ResultRow[]) =>
         side.filter((row) => row.surface === engine && (group === 'all' || row.language === group));
-      const ours = pick(variant.results);
-      if (ours.length === 0) continue;
-      const theirs = pick(base);
+      const variantRows = pick(variant.results);
+      if (variantRows.length === 0) continue;
+      const baselineRows = pick(base);
       rows.push({
         engine,
         group,
-        variant: figures(ours, variant.texts),
-        baseline: figures(theirs, baseline.texts),
-        brandsKept: overlap(ours, theirs, 'brands'),
-        domainsKept: overlap(ours, theirs, 'cited_sources'),
+        variant: figures(variantRows, variant.texts),
+        baseline: figures(baselineRows, baseline.texts),
+        brandsKept: overlap(variantRows, baselineRows, 'brands'),
+        sourcesKept: overlap(variantRows, baselineRows, 'cited_sources'),
       });
     }
   }
@@ -493,24 +494,26 @@ export function comparisonCsv(
     sides('with_sources', (s) => share(s.withSources, s.present)),
   ];
   const brandsKept = `${b}_brands_also_in_${v}`;
-  const domainsKept = `${b}_domains_also_in_${v}`;
+  const sourcesKept = `${b}_sources_also_in_${v}`;
   return {
     fields: [
       'engine',
       'prompt_language',
       ...columns.flatMap((c) => c.fields),
       brandsKept,
-      domainsKept,
+      sourcesKept,
       `${v}_errors`,
       `${v}_models`,
+      `${b}_models`,
     ],
     rows: rows.map((r) => {
       const row: Record<string, string> = { engine: r.engine, prompt_language: r.group };
       for (const column of columns) Object.assign(row, column.cells(r));
       row[brandsKept] = percent(r.brandsKept);
-      row[domainsKept] = percent(r.domainsKept);
+      row[sourcesKept] = percent(r.sourcesKept);
       row[`${v}_errors`] = r.variant.errors.join('; ');
       row[`${v}_models`] = r.variant.models.join('; ');
+      row[`${b}_models`] = r.baseline.models.join('; ');
       return row;
     }),
   };
@@ -542,7 +545,7 @@ export function comparisonMarkdown(
     'Brands per answer',
     `${b} brands also in ${v}`,
     'With sources',
-    `${b} cited domains also in ${v}`,
+    `${b} cited sources also in ${v}`,
     `${v} errors`,
   ];
   const body = rows.map((r) => {
@@ -566,12 +569,13 @@ export function comparisonMarkdown(
         share(r.variant.withSources, r.variant.present),
         share(r.baseline.withSources, r.baseline.present),
       ),
-      percent(r.domainsKept) || 'none to compare',
+      percent(r.sourcesKept) || 'none to compare',
       errors.length === 0 ? 'none' : `${r.variant.errors.length}: ${errors.join('; ')}`,
     ];
     return `| ${cells.join(' | ')} |`;
   });
-  const models = [...new Set(rows.flatMap((r) => r.variant.models))].sort();
+  const models = (side: (r: ComparisonRow) => SideFigures) =>
+    [...new Set(rows.flatMap((r) => side(r).models))].sort().join(', ') || 'none recorded';
   return [
     `### ${title}`,
     '',
@@ -581,7 +585,7 @@ export function comparisonMarkdown(
     `| ${head.map(() => '---').join(' | ')} |`,
     ...body,
     '',
-    `Answers collected: out of tasks. Answer present: answers with text, out of answers collected; on AI Overviews, whether Google showed one. With sources: answers citing at least one source, out of answers present. "Also in": for each prompt and engine, the ${b} brands (or cited domains) over its 3 runs that the ${v} runs also have.`,
+    `Answers collected: out of tasks. Answer present: answers with text, out of answers collected; on AI Overviews, whether Google showed one. With sources: answers citing at least one source, out of answers present. "Also in": for each prompt and engine, the ${b} brands (or cited sources) over its collected runs that the ${v} runs also have; a pair with no ${v} answer is left out.`,
     ...(withLanguages
       ? [
           '',
@@ -589,7 +593,7 @@ export function comparisonMarkdown(
         ]
       : []),
     '',
-    `Model labels (${v}): ${models.join(', ') || 'none recorded'}.`,
+    `Model labels: ${v} ${models((r) => r.variant)}; ${b} ${models((r) => r.baseline)}.`,
     '',
   ].join('\n');
 }

@@ -384,9 +384,10 @@ describe('one side against the other', () => {
       'hi_with_sources',
       'en_with_sources',
       'en_brands_also_in_hi',
-      'en_domains_also_in_hi',
+      'en_sources_also_in_hi',
       'hi_errors',
       'hi_models',
+      'en_models',
     ]);
     expect(csv.rows[1]).toEqual({
       engine: 'chatgpt',
@@ -406,9 +407,10 @@ describe('one side against the other', () => {
       hi_with_sources: '1/1',
       en_with_sources: '1/2',
       en_brands_also_in_hi: '1/3 (33%)',
-      en_domains_also_in_hi: '1/2 (50%)',
+      en_sources_also_in_hi: '1/2 (50%)',
       hi_errors: 'error 40102 No Search Results.',
       hi_models: 'gpt-6',
+      en_models: 'gpt-6',
     });
     // No answer text on the variant side: nothing to read, rather than a zero rate.
     expect(csv.rows[2]).toMatchObject({
@@ -417,7 +419,7 @@ describe('one side against the other', () => {
       hi_brands_per_answer: '',
       hi_with_sources: '',
       en_brands_also_in_hi: '0/3 (0%)',
-      en_domains_also_in_hi: '',
+      en_sources_also_in_hi: '',
     });
   });
 
@@ -440,12 +442,12 @@ describe('one side against the other', () => {
   it('writes a Markdown table that labels both sides in every cell', () => {
     const markdown = comparisonMarkdown('Hindi', 'intro', rows, ['hi', 'en'], true);
     expect(markdown).toContain(
-      '| Engine | Prompts | Answers collected | Answer present | Devanagari | Hinglish | English | Brands per answer | en brands also in hi | With sources | en cited domains also in hi | hi errors |',
+      '| Engine | Prompts | Answers collected | Answer present | Devanagari | Hinglish | English | Brands per answer | en brands also in hi | With sources | en cited sources also in hi | hi errors |',
     );
     expect(markdown).toContain(
       '| ChatGPT | Hinglish | hi 1/2, en 2/2 | hi 1/1, en 2/2 | hi 1/1, en 0/2 | hi 0/1, en 1/2 | hi 0/1, en 1/2 | hi 2.0, en 1.5 | 1/3 (33%) | hi 1/1, en 1/2 | 1/2 (50%) | 1: error 40102 No Search Results. |',
     );
-    expect(markdown).toContain('Model labels (hi): gpt-6.');
+    expect(markdown).toContain('Model labels: hi gpt-6; en gpt-6.');
     const mobile = comparisonMarkdown(
       'Mobile',
       'intro',
@@ -497,6 +499,27 @@ describe('the Hindi code test (section 4.4)', () => {
       'Not every engine lists the Hindi code, so nothing was posted. See decision D13.',
     );
     expect(services.calls.filter((call) => !call.endsWith('/languages'))).toEqual([]);
+  });
+
+  it('stops on a languages list it cannot read, rather than taking it for a missing language', async () => {
+    const answers: Record<string, unknown> = {
+      [ENDPOINTS.chatgpt.languages]: {
+        status_code: 20000,
+        tasks: [{ status_code: 20000, result: [{ language_name: 'Hindi', language_code: 'hi' }] }],
+      },
+      [ENDPOINTS.gemini.languages]: { status_code: 20000, tasks: [{ status_code: 20000, result: [] }] },
+    };
+    const fetch = (input: string | URL | Request): Promise<Response> => {
+      const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+      const body = answers[url.pathname] ?? { status_code: 40400, status_message: 'Not Found.' };
+      return Promise.resolve(new Response(JSON.stringify(body)));
+    };
+    const { run, lines } = cli({ env: CREDENTIALS, fetch });
+    expect(await run('hindi', 'languages')).toBe(1);
+    expect(lines.at(-1)).toBe("DataForSEO's gemini languages list had no language codes.");
+    answers[ENDPOINTS.gemini.languages] = answers[ENDPOINTS.chatgpt.languages];
+    expect(await run('hindi', 'post', '--yes')).toBe(1);
+    expect(lines.at(-1)).toBe('DataForSEO did not return the ai_overview languages list: Not Found.');
   });
 
   it('posts the 144 tasks with the Hindi code once every engine lists it', async () => {

@@ -156,9 +156,13 @@ export class DataForSeoApi {
       throw new ApiError(`DataForSEO did not return the ${engine} languages list: ${reason}`);
     }
     const result = task.result as ReadonlyArray<{ language_code?: unknown }> | null | undefined;
-    return (result ?? []).flatMap((entry) =>
+    const codes = (result ?? []).flatMap((entry) =>
       typeof entry.language_code === 'string' ? [entry.language_code] : [],
     );
+    // An empty or unreadable list must not read as "Hindi is not listed".
+    if (codes.length === 0)
+      throw new ApiError(`DataForSEO's ${engine} languages list had no language codes.`);
+    return codes;
   }
 
   /** One Live request: the answer comes back in the same call. */

@@ -163,7 +163,7 @@ pnpm week1 hindi report
   - answers collected and answers present;
   - the answer language;
   - brands per answer, and the share of the `en` brands also found;
-  - answers with sources, and the share of cited domains kept;
+  - answers with sources, and the share of cited sources kept;
   - errors and model labels.
 
   It writes `hindi_comparison.csv` and `hindi_comparison.md`. It also writes `side_by_side.md`, which puts three answers next to their `en` counterparts for testing instruction 4: A10 on ChatGPT, B07 on Gemini and C10 on AI Mode. The summaries and the comparison are copied to `docs/data/hindi/`. `side_by_side.md` holds answer text, so it stays in the run folder.
@@ -194,7 +194,7 @@ pnpm week1 mobile report
 
 - AI Overview presence: on AI Overviews, an answer is present when Google showed one;
 - brands per answer, and the share of the desktop brands kept;
-- answers with sources, and the share of cited domains kept;
+- answers with sources, and the share of cited sources kept;
 - errors.
 
 It writes `mobile_comparison.csv` and `mobile_comparison.md` and copies them, with the summaries, to `docs/data/mobile/`.
