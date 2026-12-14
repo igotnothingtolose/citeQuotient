@@ -11,7 +11,12 @@ export interface MarketPrompt {
   readonly id: string;
   readonly prompt: string;
   readonly market: Market;
+  /** The prompt file's google_location_code: where the stored 4 Dec run asked the Google engines. */
+  readonly googleLocationCode?: number;
 }
+
+/** The Google engines. `run_test.py` asked them at the prompt file's code, the LLM scrapers at 2356. */
+export const GOOGLE_ENGINES: ReadonlySet<Engine> = new Set<Engine>(['ai_overview', 'ai_mode']);
 
 export interface PlannedTask {
   readonly promptId: string;
@@ -31,6 +36,12 @@ export interface TaskSettings {
   readonly device?: 'desktop' | 'mobile';
   /** The URL DataForSEO calls when a task finishes; `$id` and `$tag` are filled in by DataForSEO. */
   readonly pingbackUrl?: string;
+  /**
+   * 'country' (the default): every engine at the market's country code, as Phase 1 asks. 'as-stored':
+   * as the stored 4 Dec run asked, so a comparison with it changes one setting only. That puts the
+   * Google engines at the prompt file's code and the LLM scrapers at the country code.
+   */
+  readonly location?: 'country' | 'as-stored';
 }
 
 /** `<prompt>|<engine>|<run>`, the tag `run_test.py` uses; DataForSEO allows 255 characters. */
@@ -56,6 +67,7 @@ export function planTasks(prompts: readonly MarketPrompt[], settings: TaskSettin
     queue = 'standard',
     device,
     pingbackUrl,
+    location = 'country',
   } = settings;
   const tasks: PlannedTask[] = [];
   for (const engine of engines) {
@@ -64,7 +76,10 @@ export function planTasks(prompts: readonly MarketPrompt[], settings: TaskSettin
       for (let run = 1; run <= runs; run++) {
         const body: Record<string, unknown> = {
           keyword: prompt.prompt,
-          location_code: locationCode(prompt.market),
+          location_code:
+            location === 'as-stored' && GOOGLE_ENGINES.has(engine) && prompt.googleLocationCode !== undefined
+              ? prompt.googleLocationCode
+              : locationCode(prompt.market),
           language_code: languageCode,
           priority: queue === 'priority' ? 2 : 1,
           tag: tagOf(prompt.id, engine, run),
@@ -109,6 +124,12 @@ export function marketPrompts(rows: readonly PromptRow[], market?: Market): Mark
     const id = row.id ?? '';
     const prompt = row.prompt ?? '';
     if (!id || !prompt) throw new Error(`a prompt row is missing its id or prompt: ${JSON.stringify(row)}`);
-    return { id, prompt, market: market ?? marketOfLocation(row.google_location_code) };
+    const code = (row.google_location_code ?? '').trim();
+    return {
+      id,
+      prompt,
+      market: market ?? marketOfLocation(code),
+      ...(/^\d+$/.test(code) ? { googleLocationCode: Number(code) } : {}),
+    };
   });
 }

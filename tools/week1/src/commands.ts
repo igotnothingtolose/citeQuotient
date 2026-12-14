@@ -6,8 +6,21 @@
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { RUNS_PER_CHECK } from '@cq/core';
+import { ENGINES, RUNS_PER_CHECK } from '@cq/core';
 import { DataForSeoApi } from './api';
+import {
+  compareSides,
+  comparisonCsv,
+  comparisonMarkdown,
+  gate1,
+  gate1Markdown,
+  GATE1_FIELDS,
+  gate1Rows,
+  type Gate1Result,
+  type Gate1Review,
+  type LiveChecks,
+  type Side,
+} from './compare';
 import { toCsv } from './csv';
 import { dollars } from './engines';
 import {
@@ -20,14 +33,17 @@ import {
 } from './inputs';
 import { marketPrompts, planTasks, tagOf, type PlannedTask } from './plan';
 import {
+  answerText,
   buildReport,
   completenessProblems,
   overviewLines,
   OVERVIEW_FIELDS,
   RESULT_FIELDS,
   SUMMARY_FIELDS,
+  type AnswerResult,
   type PromptRow,
   type Report,
+  type SavedTask,
   type TaskRecord,
 } from './report';
 import { redact, RunFolder } from './runs';
@@ -62,15 +78,17 @@ export interface CliDeps {
 }
 
 export const USAGE = `Step 02 week-1 data validation (docs/roadmap/step-02-week1-data-validation.md).
-Only post and run spend DataForSEO credit; each shows the count, cost and balance and asks for "yes".
+Only post and timing run spend DataForSEO credit; each shows the count, cost and balance and asks for "yes".
 
-The 4-week repeat (section 4.1):
-  pnpm week1 repeat plan   --week N       the week's 600 tasks and their cost; no API call
-  pnpm week1 repeat post   --week N       post them (standard queue)
-  pnpm week1 repeat fetch  --week N       collect the answers (free; waits up to --max-wait minutes, default 90)
-  pnpm week1 repeat report --week N       results.csv, summary.csv, surface_overview.csv, and the
-                                          summaries copied to docs/data/repeat/week-N/ for committing
-  pnpm week1 repeat status --week N       tasks per engine and status
+The 4-week repeat (section 4.1), the Hindi code test (4.4) and the mobile test (4.5):
+  pnpm week1 repeat|hindi|mobile plan      the tasks and their cost; no API call (repeat needs --week N)
+  pnpm week1 repeat|hindi|mobile post      post them (standard queue)
+  pnpm week1 repeat|hindi|mobile fetch     collect the answers (free; waits up to --max-wait minutes, default 90)
+  pnpm week1 repeat|hindi|mobile report    results.csv, summary.csv, surface_overview.csv; hindi and mobile
+                                           also compare with the stored 4 Dec answers; summaries are copied
+                                           to docs/data/ for committing
+  pnpm week1 repeat|hindi|mobile status    tasks per engine and status
+  pnpm week1 hindi languages               whether each engine lists the Hindi code (free; checked before posting)
 
 The audit timing test (section 4.3):
   pnpm week1 timing plan     --run N                      the 300 priority tasks and their cost; no API call
@@ -80,15 +98,53 @@ The audit timing test (section 4.3):
                                                           summaries copied to docs/data/timing/run-N/
   pnpm week1 timing baseline                              the stored 4 Dec standard-queue times
 
+The Gate 1 live-check comparison (section 4.6):
+  pnpm week1 gate1 compare                                the stored answers against live_checks.json:
+                                                          the readiness review's figures
+  pnpm week1 gate1 compare --week N --live FILE           repeat week N against a new live check, beside
+                                                          the review's figures; --tolerance POINTS judges
+                                                          them (decision D3)
+
 Options: --sandbox (DataForSEO's free Sandbox, dummy answers), --yes (skip the "yes" question),
 --resume (post only what a failed post left out), --poll SECONDS (repeat 60, timing 5),
---sweep SECONDS (timing 30), --max-wait MINUTES (repeat 90, timing 20).
+--sweep SECONDS (timing 30), --max-wait MINUTES (repeat 90, timing 20), --tolerance POINTS (gate1).
 Credentials: DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD in the environment; the timing test also
 needs PINGBACK_SECRET and TEST_ROUTES_TOKEN, the values set on the pingback service.`;
+
+// ---------------------------------------------------------------------------------------------
+// The plans
+// ---------------------------------------------------------------------------------------------
 
 /** The 4-week repeat's tasks: 50 prompts x 4 engines x 3 runs, country level, en, desktop, standard queue. */
 export function repeatPlan(): PlannedTask[] {
   return planTasks(repeatPrompts(), { languageCode: 'en', queue: 'standard', device: 'desktop' });
+}
+
+/**
+ * The Hindi code test's tasks (section 4.4): the 12 Hindi and Hinglish prompts x 4 engines x 3
+ * runs, asked as the stored 4 Dec run asked them but with the Hindi language code.
+ */
+export function hindiPlan(): PlannedTask[] {
+  const rows = indianPromptRows().filter((row) => row.language !== 'en');
+  return planTasks(marketPrompts(rows, 'IN'), {
+    languageCode: 'hi',
+    queue: 'standard',
+    location: 'as-stored',
+  });
+}
+
+/**
+ * The mobile test's tasks (section 4.5): the 30 Indian prompts x AI Overviews and AI Mode x 3
+ * runs, asked as the stored 4 Dec run asked them but on mobile.
+ */
+export function mobilePlan(): PlannedTask[] {
+  return planTasks(marketPrompts(indianPromptRows(), 'IN'), {
+    engines: ['ai_overview', 'ai_mode'],
+    languageCode: 'en',
+    queue: 'standard',
+    device: 'mobile',
+    location: 'as-stored',
+  });
 }
 
 /**
@@ -104,8 +160,9 @@ export function timingPlan(pingback?: string): PlannedTask[] {
   });
 }
 
-/** Every prompt row a repeat report can meet: the Indian prompts, then the US and UK prompts. */
-const repeatPromptRows = (): PromptRow[] => [...indianPromptRows(), ...usUkPromptRows()];
+// ---------------------------------------------------------------------------------------------
+// Reports
+// ---------------------------------------------------------------------------------------------
 
 export function reportFolder(folder: RunFolder, prompts: readonly PromptRow[]): Report {
   return buildReport({
@@ -131,6 +188,97 @@ function copyForCommit(folder: RunFolder, target: string, names: readonly string
   return `${target}/ (${names.join(', ')}: commit these)`;
 }
 
+/** Each collected answer's text by tag (prompt|engine|run), for the script comparison. */
+function answerTexts(
+  tasks: readonly TaskRecord[],
+  readAnswer: (file: string) => SavedTask,
+): Map<string, string> {
+  const texts = new Map<string, string>();
+  for (const task of tasks) {
+    if (task.status !== 'done' || !task.file) continue;
+    const saved = readAnswer(task.file);
+    const result: AnswerResult = (saved.result && saved.result.length > 0 ? saved.result[0] : {}) ?? {};
+    texts.set(`${task.prompt_id}|${task.surface}|${task.run}`, answerText(task.surface, result));
+  }
+  return texts;
+}
+
+/** The stored 4 Dec run's tasks, read straight from the fixtures (never written to). */
+const storedTasks = () =>
+  JSON.parse(readFileSync(path.join(FIXTURE_DIR, 'tasks.json'), 'utf8')) as TaskRecord[];
+
+/** The stored 4 Dec run with its report, the baseline of the Hindi, mobile and Gate 1 comparisons. */
+function storedRun() {
+  const tasks = storedTasks();
+  const readAnswer = (file: string) =>
+    JSON.parse(readFileSync(path.join(FIXTURE_DIR, 'raw', file), 'utf8')) as SavedTask;
+  const report = buildReport({ tasks, prompts: indianPromptRows(), brands: brandRows(), readAnswer });
+  return { tasks, readAnswer, report };
+}
+
+/** Three answers for testing instruction 4's side-by-side reading: Hindi, Hinglish and Hindi prompts on three engines. */
+export const SIDE_BY_SIDE = ['A10|chatgpt|1', 'B07|gemini|1', 'C10|ai_mode|1'] as const;
+
+function sideBySide(prompts: readonly PromptRow[], hindi: Side, english: Side): string {
+  const excerpt = (text: string | undefined) =>
+    text === undefined
+      ? '(no answer)'
+      : `${[...text].slice(0, 1500).join('')}${[...text].length > 1500 ? ' ...' : ''}`;
+  return [
+    '# Hindi code against en: three answers side by side (testing instruction 4)',
+    '',
+    'Answer text stays in this run folder: it is never committed.',
+    '',
+    ...SIDE_BY_SIDE.flatMap((tag) => {
+      const [id] = tag.split('|');
+      return [
+        `## ${tag}: ${prompts.find((p) => p.id === id)?.prompt ?? ''}`,
+        '',
+        '### language_code hi',
+        '',
+        excerpt(hindi.texts.get(tag)),
+        '',
+        '### language_code en (stored 4 Dec answer)',
+        '',
+        excerpt(english.texts.get(tag)),
+        '',
+      ];
+    }),
+  ].join('\n');
+}
+
+/** The Hindi or mobile comparison with the stored answers: writes it, and returns the files to commit. */
+function writeComparison(kind: 'hindi' | 'mobile', folder: RunFolder, report: Report): string[] {
+  const stored = storedRun();
+  const hindi = kind === 'hindi';
+  const labels: [string, string] = hindi ? ['hi', 'en'] : ['mobile', 'desktop'];
+  const variant: Side = {
+    results: report.results,
+    texts: answerTexts(folder.loadTasks(), (file) => folder.readAnswer(file)),
+  };
+  const baseline: Side = {
+    results: stored.report.results,
+    texts: answerTexts(stored.tasks, stored.readAnswer),
+  };
+  const rows = compareSides(variant, baseline, hindi);
+  const csv = comparisonCsv(rows, labels, hindi);
+  const markdown = comparisonMarkdown(
+    hindi
+      ? 'Hindi language code against en (section 4.4)'
+      : 'Google engines on mobile against desktop (section 4.5)',
+    hindi
+      ? 'The 12 Hindi and Hinglish prompts with language_code hi, against the stored 4 Dec answers with en. Everything else as the stored run asked: same prompts, locations and queue. Counts are answers out of tasks, or out of answers.'
+      : 'The 30 Indian prompts on mobile, against the stored 4 Dec desktop answers. Everything else as the stored run asked: same prompts, locations, language and queue. "Answer present" on AI Overviews is whether Google showed an AI Overview.',
+    rows,
+    labels,
+    hindi,
+  );
+  folder.writeFile(`${kind}_comparison.csv`, toCsv(csv.rows, csv.fields));
+  folder.writeFile(`${kind}_comparison.md`, markdown);
+  if (hindi) folder.writeFile('side_by_side.md', sideBySide(indianPromptRows(), variant, baseline));
+  return [`${kind}_comparison.csv`, `${kind}_comparison.md`];
+}
+
 const TIMING_RUN_FILE = 'timing_run.json';
 
 /** Writes a timing run's report files; returns its Markdown and the list of files written. */
@@ -154,10 +302,16 @@ export function writeTimingReport(folder: RunFolder, run: number, docsTarget: st
   return [markdown, `Wrote ${written.join(', ')}`];
 }
 
+// ---------------------------------------------------------------------------------------------
+// The command line
+// ---------------------------------------------------------------------------------------------
+
 const OPTIONS = {
   week: { type: 'string' },
   run: { type: 'string' },
   'pingback-host': { type: 'string' },
+  live: { type: 'string' },
+  tolerance: { type: 'string' },
   sandbox: { type: 'boolean', default: false },
   yes: { type: 'boolean', default: false },
   resume: { type: 'boolean', default: false },
@@ -166,6 +320,8 @@ const OPTIONS = {
   'max-wait': { type: 'string' },
   help: { type: 'boolean', default: false },
 } as const;
+
+type Values = ReturnType<typeof parseArgs<{ options: typeof OPTIONS; allowPositionals: true }>>['values'];
 
 class UsageError extends Error {}
 
@@ -197,6 +353,292 @@ function receiverSettings(host: string | undefined, env: NodeJS.ProcessEnv) {
   return { host, token, testToken };
 }
 
+/** A standard-queue test: the repeat, the Hindi code test or the mobile test. */
+interface StandardTest {
+  readonly name: 'repeat' | 'hindi' | 'mobile';
+  readonly plan: () => PlannedTask[];
+  /** The settings line `plan` prints after the count and cost. */
+  readonly settings: string;
+  readonly folder: RunFolder;
+  /** The prompt rows its report needs. */
+  readonly prompts: () => PromptRow[];
+  /** Where its committed files go; undefined for the Sandbox. */
+  readonly docsTarget: string | undefined;
+  /** The options to repeat in the next command, e.g. " --week 1". */
+  readonly args: string;
+}
+
+interface Context {
+  readonly deps: CliDeps;
+  readonly log: (line: string) => void;
+  readonly values: Values;
+  readonly api: () => DataForSeoApi;
+}
+
+/** Whether each engine lists the Hindi code; posting the Hindi test checks this first. */
+async function hindiLanguageCheck({ api, log }: Context): Promise<boolean> {
+  const client = api();
+  let all = true;
+  for (const engine of ENGINES) {
+    const codes = await client.languages(engine);
+    const listed = codes.includes('hi');
+    all &&= listed;
+    log(`  ${engine.padEnd(12)} ${listed ? 'lists hi' : `does not list hi (${codes.length} codes listed)`}`);
+  }
+  return all;
+}
+
+async function runStandard(
+  test: StandardTest,
+  command: string | undefined,
+  context: Context,
+): Promise<number> {
+  const { deps, log, values, api } = context;
+  const { folder } = test;
+  switch (command) {
+    case 'plan':
+      for (const line of planSummary(test.plan())) log(line);
+      log(test.settings);
+      return 0;
+    case 'languages':
+      if (test.name !== 'hindi') break;
+      log(
+        (await hindiLanguageCheck(context))
+          ? 'Every engine lists the Hindi code.'
+          : 'Not every engine lists the Hindi code.',
+      );
+      return 0;
+    case 'post':
+      if (test.name === 'hindi' && !values.sandbox) {
+        log('Checking that every engine lists the Hindi code (free) ...');
+        if (!(await hindiLanguageCheck(context))) {
+          throw new Error('Not every engine lists the Hindi code, so nothing was posted. See decision D13.');
+        }
+      }
+      await postPlan(
+        test.plan(),
+        { api: api(), folder, confirm: deps.confirm, log, clock: deps.clock },
+        { sandbox: values.sandbox, yes: values.yes, resume: values.resume },
+      );
+      log(`Next: pnpm week1 ${test.name} fetch${test.args}`);
+      return 0;
+    case 'fetch':
+      await collectAnswers(
+        { api: api(), folder, log, clock: deps.clock },
+        {
+          pollSeconds: positiveInteger(values.poll ?? '60', 'poll'),
+          maxWaitMinutes: positiveInteger(values['max-wait'] ?? '90', 'max-wait'),
+        },
+      );
+      return 0;
+    case 'status':
+      for (const line of statusLines(folder.loadTasks())) log(line);
+      return 0;
+    case 'report': {
+      if (!folder.hasTasks()) throw new UsageError(`no tasks in ${folder.tasksPath}`);
+      const report = reportFolder(folder, test.prompts());
+      const written = writeReport(folder, report);
+      log('\nSurface overview');
+      for (const line of overviewLines(report.overview)) log(line);
+      const committed = ['summary.csv', 'surface_overview.csv'];
+      if (test.name !== 'repeat') {
+        committed.push(...writeComparison(test.name, folder, report));
+        log(`\n${folder.readFile(`${test.name}_comparison.md`) ?? ''}`);
+      }
+      if (test.docsTarget) written.push(copyForCommit(folder, test.docsTarget, committed));
+      const problems = completenessProblems(report.results, test.plan(), RUNS_PER_CHECK);
+      log(
+        problems.length === 0
+          ? `\nComplete: every prompt has ${RUNS_PER_CHECK} of ${RUNS_PER_CHECK} runs on every engine.`
+          : `\n${problems.length} prompt and engine pairs are short of ${RUNS_PER_CHECK} runs:\n${problems.map((p) => `  ${p}`).join('\n')}`,
+      );
+      log(`\nWrote ${written.join(', ')}`);
+      return 0;
+    }
+  }
+  throw new UsageError(`unknown command "${command ?? ''}" for ${test.name}`);
+}
+
+function standardTest(
+  name: string,
+  values: Values,
+  deps: CliDeps,
+  secrets: readonly string[],
+): StandardTest | undefined {
+  const suffix = values.sandbox ? '-sandbox' : '';
+  const docs = (...parts: string[]) => (values.sandbox ? undefined : path.join(deps.docsDataDir, ...parts));
+  if (name === 'repeat') {
+    const week = positiveInteger(values.week, 'week');
+    const prompts = repeatPrompts();
+    const markets = ['IN', 'US', 'UK'].map(
+      (market) => `${market} ${prompts.filter((p) => p.market === market).length} prompts`,
+    );
+    return {
+      name,
+      plan: repeatPlan,
+      settings: `Markets: ${markets.join(', ')}; country-level location codes; en; desktop; standard queue; ${RUNS_PER_CHECK} runs`,
+      folder: new RunFolder(path.join(deps.runsDir, `repeat-week-${week}${suffix}`), secrets),
+      prompts: () => [...indianPromptRows(), ...usUkPromptRows()],
+      docsTarget: docs('repeat', `week-${week}`),
+      args: ` --week ${week}${values.sandbox ? ' --sandbox' : ''}`,
+    };
+  }
+  if (name === 'hindi' || name === 'mobile') {
+    return {
+      name,
+      plan: name === 'hindi' ? hindiPlan : mobilePlan,
+      settings:
+        name === 'hindi'
+          ? 'Prompts: the 12 Hindi and Hinglish prompts (A07-A10, B07-B10, C07-C10); language_code hi; all 4 engines; otherwise as the stored 4 Dec run (its locations, no device, standard queue); 3 runs'
+          : 'Prompts: the 30 Indian prompts; AI Overviews and AI Mode on mobile; otherwise as the stored 4 Dec run (its locations, en, standard queue); 3 runs',
+      folder: new RunFolder(path.join(deps.runsDir, `${name}${suffix}`), secrets),
+      prompts: indianPromptRows,
+      docsTarget: docs(name),
+      args: values.sandbox ? ' --sandbox' : '',
+    };
+  }
+  return undefined;
+}
+
+async function runTiming(
+  command: string | undefined,
+  context: Context,
+  secrets: readonly string[],
+): Promise<number> {
+  const { deps, log, values, api } = context;
+  if (command === 'baseline') {
+    log(storedBaseline(storedTasks()));
+    return 0;
+  }
+  const run = positiveInteger(values.run, 'run');
+  const folder = new RunFolder(
+    path.join(deps.runsDir, `timing-run-${run}${values.sandbox ? '-sandbox' : ''}`),
+    secrets,
+  );
+  const docsTarget = values.sandbox ? undefined : path.join(deps.docsDataDir, 'timing', `run-${run}`);
+  switch (command) {
+    case 'plan': {
+      const plan = timingPlan();
+      for (const line of planSummary(plan)) log(line);
+      log(
+        `Questions: ${new Set(plan.map((t) => t.promptId)).size} for ${AUDIT_BRAND} (discovery, comparison, problem, price, brand); India 2356; en; desktop; priority queue with pingbacks; ${RUNS_PER_CHECK} runs; the 4 calls sent together`,
+      );
+      log(
+        `Straggler rule: at minute 6 each missing answer is re-requested in Live mode, ${dollars(40)} each (at most ${dollars(40 * plan.length)} if every answer were missing)`,
+      );
+      return 0;
+    }
+    case 'run':
+    case 'watch': {
+      const settings = receiverSettings(values['pingback-host'], deps.env);
+      const client = api();
+      const read = receiverReader(settings.host, settings.testToken, deps.fetch);
+      const plan = timingPlan(pingbackUrl(settings.host, settings.token));
+      const watchOptions = {
+        pollSeconds: positiveInteger(values.poll ?? '5', 'poll'),
+        sweepSeconds: positiveInteger(values.sweep ?? '30', 'sweep'),
+        maxWaitSeconds: 60 * positiveInteger(values['max-wait'] ?? '20', 'max-wait'),
+      };
+      if (command === 'run') {
+        log(`Checking the pingback receiver at ${new URL(settings.host).origin} ...`);
+        const info = await checkReceiver(settings.host, settings.token, read, deps.fetch, deps.clock);
+        log(
+          `The receiver took a test pingback and listed it; its clock is ${String(info.clock_offset_seconds)} s from this machine's.`,
+        );
+        if (!folder.readFile(TIMING_RUN_FILE)) {
+          folder.writeFile(TIMING_RUN_FILE, JSON.stringify(info, null, 2));
+        }
+        await postPlan(
+          plan,
+          { api: client, folder, confirm: deps.confirm, log, clock: deps.clock },
+          { sandbox: values.sandbox, yes: values.yes, resume: values.resume, parallel: true },
+        );
+      }
+      await watchTiming(
+        {
+          api: client,
+          readPingbacks: read,
+          folder,
+          log,
+          clock: deps.clock,
+          bodies: new Map(plan.map((t) => [tagOf(t.promptId, t.engine, t.run), t.body])),
+        },
+        watchOptions,
+      );
+      for (const line of writeTimingReport(folder, run, docsTarget)) log(line);
+      return 0;
+    }
+    case 'report':
+      if (!folder.hasTasks()) throw new UsageError(`no tasks in ${folder.tasksPath}`);
+      for (const line of writeTimingReport(folder, run, docsTarget)) log(line);
+      return 0;
+  }
+  throw new UsageError(`unknown command "${command ?? ''}" for timing`);
+}
+
+/** D3's tolerance: how many percentage points below the review's figure a score may fall. */
+function tolerancePoints(value: string): number {
+  if (!/^\d+$/.test(value) || Number(value) > 100) {
+    throw new UsageError('--tolerance is in percentage points, a whole number from 0 to 100');
+  }
+  return Number(value);
+}
+
+/**
+ * `gate1 compare`: without --week, the stored answers against the stored live_checks.json, which
+ * must give the readiness review's figures (testing instruction 5). With --week N and --live, a
+ * repeat week against the new live check, beside the review's figures and, with --tolerance,
+ * judged by decision D3.
+ */
+function runGate1(command: string | undefined, context: Context, secrets: readonly string[]): number {
+  const { deps, log, values } = context;
+  if (command !== 'compare') throw new UsageError(`unknown command "${command ?? ''}" for gate1`);
+  const storedLive = JSON.parse(
+    readFileSync(path.join(FIXTURE_DIR, 'live_checks.json'), 'utf8'),
+  ) as LiveChecks;
+  const reviewFigures = () => {
+    const { report } = storedRun();
+    return gate1(report.summary, report.overview, storedLive);
+  };
+  let results: Gate1Result[];
+  let live: LiveChecks;
+  let answers: string;
+  let folder: RunFolder;
+  let target: string;
+  let against: Gate1Review | undefined;
+  if (values.week === undefined) {
+    if (values.live !== undefined || values.tolerance !== undefined) {
+      throw new UsageError(
+        '--live and --tolerance go with --week N: they read a repeat week against a new live check',
+      );
+    }
+    results = reviewFigures();
+    live = storedLive;
+    answers = 'the stored 4 Dec 2026 run';
+    folder = new RunFolder(path.join(deps.runsDir, 'gate1-stored'), secrets);
+    target = path.join(deps.docsDataDir, 'gate1', 'stored-2026-12-04');
+  } else {
+    const week = positiveInteger(values.week, 'week');
+    if (!values.live)
+      throw new UsageError('--live is required with --week: the new live check, live_checks_2.json');
+    const points = values.tolerance === undefined ? undefined : tolerancePoints(values.tolerance);
+    folder = new RunFolder(path.join(deps.runsDir, `repeat-week-${week}`), secrets);
+    if (!folder.hasTasks()) throw new UsageError(`no tasks in ${folder.tasksPath}`);
+    const report = reportFolder(folder, [...indianPromptRows(), ...usUkPromptRows()]);
+    live = JSON.parse(readFileSync(path.resolve(values.live), 'utf8')) as LiveChecks;
+    results = gate1(report.summary, report.overview, live);
+    answers = `repeat week ${week}`;
+    target = path.join(deps.docsDataDir, 'gate1', `week-${week}`);
+    against = { review: reviewFigures(), ...(points === undefined ? {} : { points }) };
+  }
+  const markdown = gate1Markdown(`Gate 1 live-check comparison: ${answers}`, results, live, answers, against);
+  folder.writeFile('gate1_comparison.csv', toCsv(gate1Rows(results), GATE1_FIELDS));
+  folder.writeFile('gate1.md', markdown);
+  log(markdown);
+  log(`Wrote ${copyForCommit(folder, target, ['gate1_comparison.csv', 'gate1.md'])}`);
+  return 0;
+}
+
 /** Runs one command; returns the process exit code. */
 export async function runCli(argv: readonly string[], deps: CliDeps): Promise<number> {
   const secrets = runSecrets(deps.env);
@@ -208,142 +650,16 @@ export async function runCli(argv: readonly string[], deps: CliDeps): Promise<nu
       log(USAGE);
       return values.help ? 0 : 1;
     }
-    const api = () => DataForSeoApi.fromEnv(deps.env, values.sandbox, deps.fetch);
-    const suffix = values.sandbox ? '-sandbox' : '';
-
-    if (test === 'repeat') {
-      const week = positiveInteger(values.week, 'week');
-      const folder = new RunFolder(path.join(deps.runsDir, `repeat-week-${week}${suffix}`), secrets);
-      switch (command) {
-        case 'plan': {
-          for (const line of planSummary(repeatPlan())) log(line);
-          const prompts = repeatPrompts();
-          const markets = ['IN', 'US', 'UK'].map(
-            (market) => `${market} ${prompts.filter((p) => p.market === market).length} prompts`,
-          );
-          log(
-            `Markets: ${markets.join(', ')}; country-level location codes; en; desktop; standard queue; ${RUNS_PER_CHECK} runs`,
-          );
-          return 0;
-        }
-        case 'post':
-          await postPlan(
-            repeatPlan(),
-            { api: api(), folder, confirm: deps.confirm, log, clock: deps.clock },
-            { sandbox: values.sandbox, yes: values.yes, resume: values.resume },
-          );
-          log(`Next: pnpm week1 repeat fetch --week ${week}${values.sandbox ? ' --sandbox' : ''}`);
-          return 0;
-        case 'fetch':
-          await collectAnswers(
-            { api: api(), folder, log, clock: deps.clock },
-            {
-              pollSeconds: positiveInteger(values.poll ?? '60', 'poll'),
-              maxWaitMinutes: positiveInteger(values['max-wait'] ?? '90', 'max-wait'),
-            },
-          );
-          return 0;
-        case 'status':
-          for (const line of statusLines(folder.loadTasks())) log(line);
-          return 0;
-        case 'report': {
-          if (!folder.hasTasks()) throw new UsageError(`no tasks in ${folder.tasksPath}`);
-          const report = reportFolder(folder, repeatPromptRows());
-          const written = writeReport(folder, report);
-          log('\nSurface overview');
-          for (const line of overviewLines(report.overview)) log(line);
-          if (!values.sandbox) {
-            written.push(
-              copyForCommit(folder, path.join(deps.docsDataDir, 'repeat', `week-${week}`), [
-                'summary.csv',
-                'surface_overview.csv',
-              ]),
-            );
-          }
-          const problems = completenessProblems(report.results, repeatPlan(), RUNS_PER_CHECK);
-          log(
-            problems.length === 0
-              ? `\nComplete: every prompt has ${RUNS_PER_CHECK} of ${RUNS_PER_CHECK} runs on every engine.`
-              : `\n${problems.length} prompt and engine pairs are short of ${RUNS_PER_CHECK} runs:\n${problems.map((p) => `  ${p}`).join('\n')}`,
-          );
-          log(`\nWrote ${written.join(', ')}`);
-          return 0;
-        }
-        default:
-          throw new UsageError(`unknown command "${command ?? ''}" for repeat`);
-      }
-    }
-
-    if (test === 'timing') {
-      if (command === 'baseline') {
-        const stored = JSON.parse(readFileSync(path.join(FIXTURE_DIR, 'tasks.json'), 'utf8')) as TaskRecord[];
-        log(storedBaseline(stored));
-        return 0;
-      }
-      const run = positiveInteger(values.run, 'run');
-      const folder = new RunFolder(path.join(deps.runsDir, `timing-run-${run}${suffix}`), secrets);
-      const docsTarget = values.sandbox ? undefined : path.join(deps.docsDataDir, 'timing', `run-${run}`);
-      switch (command) {
-        case 'plan': {
-          const plan = timingPlan();
-          for (const line of planSummary(plan)) log(line);
-          log(
-            `Questions: ${new Set(plan.map((t) => t.promptId)).size} for ${AUDIT_BRAND} (discovery, comparison, problem, price, brand); India 2356; en; desktop; priority queue with pingbacks; ${RUNS_PER_CHECK} runs; the 4 calls sent together`,
-          );
-          log(
-            `Straggler rule: at minute 6 each missing answer is re-requested in Live mode, ${dollars(40)} each (at most ${dollars(40 * plan.length)} if every answer were missing)`,
-          );
-          return 0;
-        }
-        case 'run':
-        case 'watch': {
-          const settings = receiverSettings(values['pingback-host'], deps.env);
-          const client = api();
-          const read = receiverReader(settings.host, settings.testToken, deps.fetch);
-          const plan = timingPlan(pingbackUrl(settings.host, settings.token));
-          const watchOptions = {
-            pollSeconds: positiveInteger(values.poll ?? '5', 'poll'),
-            sweepSeconds: positiveInteger(values.sweep ?? '30', 'sweep'),
-            maxWaitSeconds: 60 * positiveInteger(values['max-wait'] ?? '20', 'max-wait'),
-          };
-          if (command === 'run') {
-            log(`Checking the pingback receiver at ${new URL(settings.host).origin} ...`);
-            const info = await checkReceiver(settings.host, settings.token, read, deps.fetch, deps.clock);
-            log(
-              `The receiver took a test pingback and listed it; its clock is ${String(info.clock_offset_seconds)} s from this machine's.`,
-            );
-            if (!folder.readFile(TIMING_RUN_FILE)) {
-              folder.writeFile(TIMING_RUN_FILE, JSON.stringify(info, null, 2));
-            }
-            await postPlan(
-              plan,
-              { api: client, folder, confirm: deps.confirm, log, clock: deps.clock },
-              { sandbox: values.sandbox, yes: values.yes, resume: values.resume, parallel: true },
-            );
-          }
-          await watchTiming(
-            {
-              api: client,
-              readPingbacks: read,
-              folder,
-              log,
-              clock: deps.clock,
-              bodies: new Map(plan.map((t) => [tagOf(t.promptId, t.engine, t.run), t.body])),
-            },
-            watchOptions,
-          );
-          for (const line of writeTimingReport(folder, run, docsTarget)) log(line);
-          return 0;
-        }
-        case 'report':
-          if (!folder.hasTasks()) throw new UsageError(`no tasks in ${folder.tasksPath}`);
-          for (const line of writeTimingReport(folder, run, docsTarget)) log(line);
-          return 0;
-        default:
-          throw new UsageError(`unknown command "${command ?? ''}" for timing`);
-      }
-    }
-
+    const context: Context = {
+      deps,
+      log,
+      values,
+      api: () => DataForSeoApi.fromEnv(deps.env, values.sandbox, deps.fetch),
+    };
+    if (test === 'timing') return await runTiming(command, context, secrets);
+    if (test === 'gate1') return runGate1(command, context, secrets);
+    const standard = standardTest(test, values, deps, secrets);
+    if (standard) return await runStandard(standard, command, context);
     throw new UsageError(`unknown test "${test}"`);
   } catch (error) {
     if (error instanceof UsageError) {
