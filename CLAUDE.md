@@ -47,23 +47,24 @@ These rules come from the founders and override anything else in this file or th
 
 Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prettier, Vitest. Web: Next.js 16 with React 19. Database: Supabase Postgres, Drizzle ORM 0.45, migrations applied by the Supabase CLI. Queues: BullMQ 6 on Redis. Errors: Sentry 11.
 
-| Path                  | What it is                                                                                                       |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `apps/web`            | Next.js on Vercel: screens, report pages, API routes, sign-in callbacks                                          |
-| `apps/worker`         | Node workers on Railway (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync |
-| `apps/pingback`       | Small always-on HTTP service on Railway that receives DataForSEO pingbacks                                       |
-| `packages/core`       | Metric layer and shared types: pure functions, no I/O                                                            |
-| `packages/adapters`   | DataForSEO adapters, one per engine                                                                              |
-| `packages/extraction` | Alias matcher, LLM interface, citation classification                                                            |
-| `packages/db`         | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                          |
-| `packages/ui`         | Components and design tokens shared by the app and report pages                                                  |
-| `packages/emails`     | Email templates                                                                                                  |
-| `packages/config`     | Environment loading and validation; plan definitions later                                                       |
-| `fixtures/`           | Real DataForSEO answers from 4–5 Dec 2026 and Sandbox dummies, guarded by a checksum manifest                    |
-| `tools/run_test/`     | The original `run_test.py`, kept for the week-1 repeat (step 02)                                                 |
-| `tools/fixtures/`     | Fixture checks: checksum manifest, CSV reader (BOM and CRLF), smoke test                                         |
-| `tools/build/`        | `cq-bundle` (esbuild) for the worker and pingback, and the image smoke test                                      |
-| `docs/`               | `roadmap/`, `decisions.md`, `review-checklist.md`, `runbooks/`                                                   |
+| Path                  | What it is                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`            | Next.js on Vercel: screens, report pages, API routes, sign-in callbacks                                                     |
+| `apps/worker`         | Node workers on Railway (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync            |
+| `apps/pingback`       | Small always-on HTTP service on Railway that receives DataForSEO pingbacks                                                  |
+| `packages/core`       | Metric layer and shared types: pure functions, no I/O                                                                       |
+| `packages/adapters`   | DataForSEO adapters, one per engine                                                                                         |
+| `packages/extraction` | Alias matcher, LLM interface, citation classification                                                                       |
+| `packages/db`         | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                     |
+| `packages/ui`         | Components and design tokens shared by the app and report pages                                                             |
+| `packages/emails`     | Email templates                                                                                                             |
+| `packages/config`     | Environment loading and validation; plan definitions later                                                                  |
+| `fixtures/`           | Real DataForSEO answers from 4–5 Dec 2026 and Sandbox dummies, guarded by a checksum manifest                               |
+| `tools/run_test/`     | The original `run_test.py`, kept unchanged as the reference `tools/week1` reproduces (S02-03)                               |
+| `tools/week1/`        | Step 02's DataForSEO commands (`pnpm week1`): the 4-week repeat and the step's tests, with a port of `run_test.py`'s report |
+| `tools/fixtures/`     | Fixture checks: checksum manifest, CSV reader (BOM and CRLF), smoke test                                                    |
+| `tools/build/`        | `cq-bundle` (esbuild) for the worker and pingback, and the image smoke test                                                 |
+| `docs/`               | `roadmap/`, `decisions.md`, `review-checklist.md`, `runbooks/`                                                              |
 
 Internal packages are TypeScript source. Next.js transpiles them; the worker and pingback are bundled with esbuild, with third-party packages left external.
 
@@ -81,6 +82,7 @@ Internal packages are TypeScript source. Next.js transpiles them; the worker and
 | `pnpm build`                                         | Build every app                                                                                                                             |
 | `pnpm check`                                         | Type check, lint, format check and unit tests in one go                                                                                     |
 | `pnpm fixtures:verify`                               | Check `fixtures/` (and `tools/run_test/`) against `fixtures/MANIFEST.sha256`; `pnpm test` includes it                                       |
+| `pnpm week1 <test> <command>`                        | Step 02's DataForSEO runs (`tools/week1/README.md`). Only `post` spends credit, and only the founders run it (S02-01)                       |
 
 Tests read DataForSEO answers from `fixtures/` only (`fixtures/README.md` gives their provenance and caveats); seeding the database from them (`pnpm seed`) arrives in step 03. Local services and the full list of commands are in `docs/runbooks/local-development.md`.
 
