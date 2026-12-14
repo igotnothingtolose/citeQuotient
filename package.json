@@ -19,6 +19,7 @@
     "format:check": "prettier --check .",
     "test": "turbo run test",
     "test:integration": "turbo run test:integration",
+    "test:rls": "pnpm --filter @cq/seed test:rls",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "redis:start": "docker start cq-redis >/dev/null 2>&1 || docker run -d --name cq-redis -p 127.0.0.1:6379:6379 redis:8-alpine",
     "redis:stop": "docker stop cq-redis",
@@ -27,6 +28,7 @@
     "db:status": "supabase status --workdir packages/db",
     "db:reset": "supabase db reset --workdir packages/db",
     "db:generate": "pnpm --filter @cq/db generate",
+    "seed": "tsx tools/seed/src/cli.ts",
     "fixtures:verify": "pnpm --filter @cq/fixture-tools verify",
     "fixtures:manifest": "pnpm --filter @cq/fixture-tools manifest",
     "week1": "tsx tools/week1/src/cli.ts"

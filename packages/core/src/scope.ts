@@ -55,3 +55,7 @@ export function isEngine(value: string): value is Engine {
 export function isMarket(value: string): value is Market {
   return (MARKETS as readonly string[]).includes(value);
 }
+
+export function isLanguage(value: string): value is Language {
+  return (LANGUAGES as readonly string[]).includes(value);
+}

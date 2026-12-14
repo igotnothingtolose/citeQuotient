@@ -10,6 +10,7 @@ import {
   QUEUES,
   RUNS_PER_CHECK,
   isEngine,
+  isLanguage,
   isMarket,
 } from '../src';
 
@@ -34,6 +35,8 @@ describe('Phase 1 scope guardrails', () => {
 
   it('supports English, Hindi and Hinglish prompts (SC-03)', () => {
     expect(LANGUAGES).toEqual(['en', 'hi', 'hinglish']);
+    expect(isLanguage('hinglish')).toBe(true);
+    expect(isLanguage('ta')).toBe(false);
   });
 
   it('runs every prompt 3 times per engine (F2-19)', () => {

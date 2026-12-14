@@ -97,11 +97,42 @@ jobs:
         with:
           version: 2.117.0
 
-      - name: Start the local Supabase database and apply the migrations
-        run: supabase db start --workdir packages/db
+      # The RLS suite signs in through Auth and uses the Data API, so the whole local stack starts,
+      # less Studio and its metadata service (decision S03-11).
+      - name: Start the local Supabase and apply the migrations
+        run: supabase start --workdir packages/db -x studio,postgres-meta
+
+      # The local stack's keys are the CLI's public defaults, not secrets; they are masked anyway.
+      - name: Export the local Supabase URL and keys
+        run: |
+          status="$(supabase status -o env --workdir packages/db)"
+          read_var() { printf '%s\n' "$status" | sed -n "s/^$1=//p" | tr -d '"'; }
+          api_url="$(read_var API_URL)"
+          anon_key="$(read_var ANON_KEY)"
+          service_role_key="$(read_var SERVICE_ROLE_KEY)"
+          if [ -z "$api_url" ] || [ -z "$anon_key" ] || [ -z "$service_role_key" ]; then
+            echo "supabase status printed no API_URL, ANON_KEY or SERVICE_ROLE_KEY" >&2
+            exit 1
+          fi
+          echo "::add-mask::$anon_key"
+          echo "::add-mask::$service_role_key"
+          {
+            echo "SUPABASE_URL=$api_url"
+            echo "SUPABASE_ANON_KEY=$anon_key"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$service_role_key"
+          } >> "$GITHUB_ENV"
 
       - name: Integration tests
         run: pnpm test:integration
+
+      # Twice: the second run must replace the first without errors.
+      - name: Seed the demo data (pnpm seed)
+        run: |
+          pnpm seed
+          pnpm seed
+
+      - name: RLS suite (pnpm test:rls)
+        run: pnpm test:rls
 
   secrets:
     name: Secret scan (gitleaks)

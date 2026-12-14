@@ -39,7 +39,7 @@ describe('supabase/config.toml', () => {
     expect(example).toContain(`SUPABASE_URL=http://127.0.0.1:${port('api')}`);
   });
 
-  it('keeps seeding off until step 03 adds seed data', () => {
+  it('leaves seeding to pnpm seed, which creates the demo accounts through Auth (S03-09)', () => {
     expect(config).toMatch(/^\[db\.seed\][^[]*?^enabled = false/m);
   });
 });

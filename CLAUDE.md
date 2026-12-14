@@ -63,6 +63,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `tools/run_test/`     | The original `run_test.py`, kept unchanged as the reference `tools/week1` reproduces (S02-03)                               |
 | `tools/week1/`        | Step 02's DataForSEO commands (`pnpm week1`): the 4-week repeat and the step's tests, with a port of `run_test.py`'s report |
 | `tools/fixtures/`     | Fixture checks: checksum manifest, CSV reader (BOM and CRLF), smoke test                                                    |
+| `tools/seed/`         | Step 03's demo data (`pnpm seed`, local only) and the RLS suite (`pnpm test:rls`)                                           |
 | `tools/build/`        | `cq-bundle` (esbuild) for the worker and pingback, and the image smoke test                                                 |
 | `docs/`               | `roadmap/`, `decisions.md`, `review-checklist.md`, `runbooks/`, `data/` (step 02's results and data report)                 |
 
@@ -77,14 +78,16 @@ Internal packages are TypeScript source. Next.js transpiles them; the worker and
 | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | Static checks, as CI runs them                                                                                                                                                                              |
 | `pnpm test`                                          | Unit tests (`*.test.ts`), no services needed                                                                                                                                                                |
 | `pnpm test:integration`                              | Integration tests (`*.int.test.ts`) against local Redis and Supabase (`pnpm redis:start`, `pnpm db:start`)                                                                                                  |
+| `pnpm test:rls`                                      | The RLS suite: two seeded people try every read and write across the workspace boundary, through the Data API and in SQL (`pnpm seed` first)                                                                |
 | `pnpm db:start` / `pnpm db:stop` / `pnpm db:reset`   | Local Supabase in Docker; `db:reset` rebuilds the local database from the migrations                                                                                                                        |
 | `pnpm db:generate`                                   | Write a migration for a change to `packages/db/src/schema.ts`; `--custom --name=<name>` for hand-written SQL. Never edit a merged migration                                                                 |
+| `pnpm seed`                                          | Fill the local Supabase with step 03's demo data and accounts (`tools/seed/README.md`); refuses anything but a local database                                                                               |
 | `pnpm build`                                         | Build every app                                                                                                                                                                                             |
 | `pnpm check`                                         | Type check, lint, format check and unit tests in one go                                                                                                                                                     |
 | `pnpm fixtures:verify`                               | Check `fixtures/` (and `tools/run_test/`) against `fixtures/MANIFEST.sha256`; `pnpm test` includes it                                                                                                       |
 | `pnpm week1 <test> <command>`                        | Step 02's DataForSEO runs (`tools/week1/README.md`). Only `repeat post`, `hindi post`, `mobile post`, `gate1 post` and `timing run` spend credit; only the founders run them and `hindi languages` (S02-01) |
 
-Tests read DataForSEO answers from `fixtures/` only (`fixtures/README.md` gives their provenance and caveats); seeding the database from them (`pnpm seed`) arrives in step 03. Local services and the full list of commands are in `docs/runbooks/local-development.md`.
+Tests read DataForSEO answers from `fixtures/` only (`fixtures/README.md` gives their provenance and caveats); `pnpm seed` builds the local demo data partly from them. Local services and the full list of commands are in `docs/runbooks/local-development.md`.
 
 ## Pointers
 

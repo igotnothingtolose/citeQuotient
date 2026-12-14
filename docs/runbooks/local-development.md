@@ -13,7 +13,7 @@
 
 ## Environment
 
-Copy `.env.example` to `.env.local` at the repository root; every service reads that one file. `docs/runbooks/secrets.md` says which service needs what. Today only the worker's `REDIS_URL` is required locally, and `.env.example` already points it at the local Redis below; each later step adds the variables it starts using (the database and Supabase keys from step 03). Outside services (R2, DataForSEO, LLMs, Resend, Sentry) stay optional in development, where tests use `fixtures/`.
+Copy `.env.example` to `.env.local` at the repository root; every service reads that one file. `docs/runbooks/secrets.md` says which service needs what. Today only the worker's `REDIS_URL` is required locally, and `.env.example` already points it at the local Redis below; each later step adds the variables it starts using. `.env.example` already points `DATABASE_URL` and `SUPABASE_URL` at the local Supabase; after the first `pnpm db:start`, copy the `ANON_KEY` and `SERVICE_ROLE_KEY` that `pnpm db:status` prints into `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` (the seed and the RLS suite need them). Outside services (R2, DataForSEO, LLMs, Resend, Sentry) stay optional in development, where tests use `fixtures/`.
 
 ## Local services
 
@@ -35,6 +35,10 @@ The tables, their row-level security and policies are written in Drizzle in `pac
 3. Read the generated SQL, apply it locally with `pnpm db:reset`, and commit the migration together with its `meta/` files.
 
 Never edit or delete a migration once it is merged: add a new one. CI fails when the schema changed without a migration, when a migration bypassed drizzle-kit, or when any table or view in the API schemas could be read without row-level security. Staging gets the migrations through the "Database migrations" workflow, after the founders approve (`docs/runbooks/deployment.md`).
+
+## Demo data
+
+`pnpm seed` fills the local database with step 03's demo data: Northlight Digital with its team and four fictional clients, a workspace with the three real-data projects from `fixtures/`, and the Brindle Pet Foods brand workspace. Sign in as `priya@northlight.example` (Owner) or `tom@brindle.example` (brand Owner) with the password `northlight-demo`. Running it again replaces what it wrote; it refuses to run against anything but the local Supabase. `tools/seed/README.md` lists every account.
 
 ## Running the apps
 
@@ -66,5 +70,6 @@ Run one package's script with a filter, for example `pnpm --filter @cq/core test
 
 - Unit tests are named `*.test.ts` and run in CI on every pull request. They never call paid APIs.
 - Integration tests are named `*.int.test.ts` and run against local services (`pnpm test:integration`; start them first with `pnpm redis:start` and `pnpm db:start`).
+- The RLS suite (`pnpm test:rls`) signs in two seeded people from different workspaces and tries every read and write across the boundary, through the Data API and in SQL. Run `pnpm seed` first.
 - DataForSEO data in tests always comes from `fixtures/`. Never call the live API from a test, and never run `tools/run_test/run_test.py` from one: its `post` command spends DataForSEO credit.
 - `fixtures/README.md` records where the data came from and its caveats. `pnpm fixtures:verify` checks every file against `fixtures/MANIFEST.sha256` (`pnpm test` includes this check). Captured files are never edited: new data goes into a new dated folder, followed by `pnpm fixtures:manifest`.
