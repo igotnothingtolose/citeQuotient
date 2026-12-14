@@ -314,9 +314,15 @@ importers:
       '@sentry/node':
         specifier: 'catalog:'
         version: 11.27.0(rollup@4.70.2)
+      bullmq:
+        specifier: 'catalog:'
+        version: 6.7.14(ioredis@6.1.1)
       hono:
         specifier: 'catalog:'
         version: 5.0.2
+      ioredis:
+        specifier: 'catalog:'
+        version: 6.1.1
     devDependencies:
       '@cq/build-tools':
         specifier: workspace:*
@@ -324,6 +330,9 @@ importers:
       '@cq/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@cq/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5

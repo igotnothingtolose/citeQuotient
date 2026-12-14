@@ -124,10 +124,12 @@ A founder does this, or Claude with a Railway project token the founders create 
    | worker   | `REDIS_URL`         | `${{Redis.REDIS_URL}}`: a reference to the Redis service's private URL |
    | worker   | `SENTRY_DSN`        | DSN of the Sentry `worker` project                                     |
    | pingback | `APP_ENV`           | `staging`                                                              |
+   | pingback | `REDIS_URL`         | `${{Redis.REDIS_URL}}`, as on worker (from step 02)                    |
+   | pingback | `PINGBACK_SECRET`   | `openssl rand -hex 32`; staging's own value (from step 02)             |
    | pingback | `SENTRY_DSN`        | DSN of the Sentry `pingback` project                                   |
-   | pingback | `TEST_ROUTES_TOKEN` | Only while proving Sentry works                                        |
+   | pingback | `TEST_ROUTES_TOKEN` | Only while proving Sentry works or running the step 02 timing test     |
 
-   Railway sets `PORT` itself. Nothing else is entered until a later step starts using it (`docs/runbooks/secrets.md`).
+   Railway sets `PORT` itself. Nothing else is entered until a later step starts using it (`docs/runbooks/secrets.md`). From step 02, pingback refuses to start in staging without `REDIS_URL` and `PINGBACK_SECRET`.
 
 6. On `pingback`, Settings → Networking → **Generate Domain**, for a public `*.up.railway.app` HTTPS address.
 
@@ -159,6 +161,38 @@ To prove error reporting:
 
 - **pingback:** set `TEST_ROUTES_TOKEN`, redeploy, then `curl -s -X POST -H "x-test-token: <token>" https://<pingback-domain>/debug/sentry-test`. Remove the token afterwards.
 - **worker:** `railway ssh --service worker --environment staging`, then `node dist/sentry-test.js` inside the container. It prints the event id.
+
+### Checking the DataForSEO pingback route (from step 02)
+
+Step 02's testing instruction 2, run by a founder after deploying pingback with `REDIS_URL`, `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN` set. Read the two secrets into the shell without echoing them, so they stay out of the terminal and its history; paste each value when asked:
+
+```bash
+read -rs PINGBACK_SECRET
+```
+
+```bash
+read -rs TEST_ROUTES_TOKEN
+```
+
+1. A fake task id with the wrong token answers `401` and queues nothing:
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' "https://<pingback-domain>/dataforseo/pingback?token=wrong&id=check-1&tag=check"
+   ```
+
+2. The same id with the right token answers `200`:
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' "https://<pingback-domain>/dataforseo/pingback?token=$PINGBACK_SECRET&id=check-1&tag=check"
+   ```
+
+3. Exactly one item is queued: this lists one pingback, `check-1`. Repeat step 2 and it still lists one.
+
+   ```bash
+   curl -s -H "x-test-token: $TEST_ROUTES_TOKEN" "https://<pingback-domain>/debug/pingbacks"
+   ```
+
+pingback's logs show one JSON line per call (`dataforseo_pingback_rejected`, then `dataforseo_pingback`), with the receive time and never the token. The `check-1` job stays on the `collect` queue, which nothing processes until step 04. Step 04 clears the step 02 jobs before its processor starts. Remove `TEST_ROUTES_TOKEN` once the step 02 timing test is done.
 
 Each error appears in that service's Sentry project with environment `staging`.
 

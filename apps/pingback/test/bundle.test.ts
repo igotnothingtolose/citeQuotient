@@ -11,7 +11,7 @@ describe('package layout for bundling (decision S01-16)', () => {
   it('keeps workspace packages out of the runtime dependencies, because they are bundled', () => {
     expect(Object.keys(pkg.dependencies ?? {}).filter((name) => name.startsWith('@cq/'))).toEqual([]);
     expect(Object.keys(pkg.devDependencies ?? {})).toEqual(
-      expect.arrayContaining(['@cq/build-tools', '@cq/config']),
+      expect.arrayContaining(['@cq/build-tools', '@cq/config', '@cq/core']),
     );
   });
 });

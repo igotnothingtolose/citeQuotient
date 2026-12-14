@@ -15,6 +15,13 @@ export const QUEUES = [
 
 export type QueueName = (typeof QUEUES)[number];
 
+/**
+ * Prefix of every queue key in Redis, so our keys stand apart in a shared Redis. Every service
+ * that touches a queue uses it: the worker declares the queues, the pingback service adds
+ * `collect` jobs (step 02).
+ */
+export const QUEUE_PREFIX = 'cq';
+
 export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   submit: 'Post tasks to DataForSEO, up to 100 a call',
   collect: 'Fetch finished tasks after a pingback or a sweep',

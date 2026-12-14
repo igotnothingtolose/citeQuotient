@@ -9,16 +9,20 @@
     "build": "cq-bundle src/main.ts",
     "start": "node --env-file-if-exists=../../.env.local --enable-source-maps dist/main.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.int.config.ts"
   },
   "dependencies": {
     "@hono/node-server": "catalog:",
     "@sentry/node": "catalog:",
-    "hono": "catalog:"
+    "bullmq": "catalog:",
+    "hono": "catalog:",
+    "ioredis": "catalog:"
   },
   "devDependencies": {
     "@cq/build-tools": "workspace:*",
     "@cq/config": "workspace:*",
+    "@cq/core": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

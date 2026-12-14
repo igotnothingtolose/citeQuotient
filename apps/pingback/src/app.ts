@@ -1,5 +1,6 @@
-import { testRouteAllowed, type EnvFor, type TestErrorResult } from '@cq/config';
+import { testRouteAllowed, tokensMatch, type EnvFor, type TestErrorResult } from '@cq/config';
 import { Hono } from 'hono';
+import type { PingbackStore } from './pingbacks';
 
 export interface AppDeps {
   readonly env: EnvFor<'pingback'>;
@@ -7,15 +8,48 @@ export interface AppDeps {
   readonly sendTestError: () => Promise<TestErrorResult>;
   /** Reports an unexpected error. */
   readonly reportError: (error: unknown) => void;
+  /** The `collect` queue. Absent only when REDIS_URL is unset, which config allows in local development. */
+  readonly pingbacks?: PingbackStore;
+  /** Writes one log line; defaults to console.info. */
+  readonly log?: (line: string) => void;
+  /** The clock; tests fix it. */
+  readonly now?: () => Date;
+  /** How long a pingback may wait for the queue before it is answered 503. */
+  readonly queueTimeoutMs?: number;
 }
 
 const NO_STORE = { 'cache-control': 'no-store' };
 
+/** DataForSEO task ids are UUID-like. This also lets through the fake ids of the staging check, and nothing that could upset a queue key. */
+const TASK_ID = /^[A-Za-z0-9-]{1,64}$/;
+
+/** DataForSEO caps a tag at 255 characters. */
+export const MAX_TAG_LENGTH = 255;
+
+/** Half of DataForSEO's 10 seconds: a pingback is always answered in time, even when Redis hangs. */
+export const QUEUE_TIMEOUT_MS = 5_000;
+
+/** The most pingbacks one /debug/pingbacks call returns: a timing run has 300, plus repeats. */
+export const PINGBACK_LIST_LIMIT = 2_000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`the queue did not answer within ${ms} ms`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 /**
- * The pingback service's routes. Step 01 has the health check and the Sentry test route; step 02
- * adds the route DataForSEO calls when a task finishes.
+ * The pingback service's routes: the health check, the Sentry test route, the route DataForSEO
+ * calls when a task finishes (step 02, hardened in step 04), and a read-only list of received
+ * pingbacks for the step 02 timing test.
  */
-export function createApp({ env, sendTestError, reportError }: AppDeps): Hono {
+export function createApp(deps: AppDeps): Hono {
+  const { env, sendTestError, reportError, pingbacks } = deps;
+  const log = deps.log ?? ((line: string) => console.info(line));
+  const now = deps.now ?? (() => new Date());
+  const queueTimeoutMs = deps.queueTimeoutMs ?? QUEUE_TIMEOUT_MS;
   const app = new Hono();
 
   // Liveness for Railway's health check and the uptime monitor; reveals nothing about configuration.
@@ -25,6 +59,83 @@ export function createApp({ env, sendTestError, reportError }: AppDeps): Hono {
   app.post('/debug/sentry-test', async (c) => {
     if (!testRouteAllowed(env, c.req.header('x-test-token'))) return c.text('Not Found', 404);
     return c.json(await sendTestError(), 200, NO_STORE);
+  });
+
+  /**
+   * DataForSEO calls this with GET when a task finishes. Its pingback URL is
+   * `/dataforseo/pingback?token=<PINGBACK_SECRET>&id=$id&tag=$tag`, and DataForSEO fills in $id and
+   * $tag. The token sits in the query string, which Sentry never records (S01-12), not in the
+   * path, which it would. Every outcome is logged as one JSON line, without the token.
+   */
+  app.get('/dataforseo/pingback', async (c) => {
+    const receivedAt = now().toISOString();
+
+    if (!tokensMatch(c.req.query('token'), env.PINGBACK_SECRET)) {
+      log(
+        JSON.stringify({ event: 'dataforseo_pingback_rejected', reason: 'token', received_at: receivedAt }),
+      );
+      return c.text('Unauthorized', 401, NO_STORE);
+    }
+
+    const taskId = c.req.query('id') ?? '';
+    const tag = c.req.query('tag') ?? '';
+    if (!TASK_ID.test(taskId) || tag.length > MAX_TAG_LENGTH) {
+      log(
+        JSON.stringify({
+          event: 'dataforseo_pingback_rejected',
+          reason: 'task id or tag',
+          received_at: receivedAt,
+        }),
+      );
+      return c.text('Bad Request', 400, NO_STORE);
+    }
+
+    try {
+      if (!pingbacks) throw new Error('pingback received, but REDIS_URL is not set, so it cannot be queued');
+      const { duplicate } = await withTimeout(pingbacks.record({ taskId, tag, receivedAt }), queueTimeoutMs);
+      log(
+        JSON.stringify({
+          event: 'dataforseo_pingback',
+          task_id: taskId,
+          tag,
+          received_at: receivedAt,
+          duplicate,
+        }),
+      );
+      return c.text('OK', 200, NO_STORE);
+    } catch (error) {
+      // A non-200 answer makes DataForSEO record the failed pingback, so the task can be recovered.
+      reportError(error);
+      log(JSON.stringify({ event: 'dataforseo_pingback_failed', task_id: taskId, received_at: receivedAt }));
+      return c.text('Service Unavailable', 503, NO_STORE);
+    }
+  });
+
+  /**
+   * The pingbacks received since `since` (ISO 8601), for the step 02 timing test run from a
+   * laptop, which cannot reach Railway's private Redis. Off, answering 404 like the Sentry test
+   * route, unless TEST_ROUTES_TOKEN is set and sent in x-test-token. Returns task ids, tags and
+   * times only: nothing from the answers.
+   */
+  app.get('/debug/pingbacks', async (c) => {
+    if (!testRouteAllowed(env, c.req.header('x-test-token'))) return c.text('Not Found', 404);
+    const since = c.req.query('since');
+    const sinceMs = since === undefined ? 0 : Date.parse(since);
+    if (Number.isNaN(sinceMs)) return c.text('Bad Request: since must be an ISO 8601 time', 400, NO_STORE);
+    if (!pingbacks) return c.text('Service Unavailable: REDIS_URL is not set', 503, NO_STORE);
+
+    const received = await pingbacks.list(new Date(sinceMs), PINGBACK_LIST_LIMIT);
+    return c.json(
+      {
+        pingbacks: received.map((pingback) => ({
+          task_id: pingback.taskId,
+          tag: pingback.tag,
+          received_at: pingback.receivedAt,
+        })),
+      },
+      200,
+      NO_STORE,
+    );
   });
 
   app.notFound((c) => c.text('Not Found', 404));
