@@ -7,7 +7,7 @@ Where the Phase 1 build stands, step by step, checked against the step files in 
 | Step                                 | Status                                                                                                                                                                                                           |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 01 Foundations and delivery workflow | **Code complete and merged** (PR #1). 5 of 12 acceptance criteria met, 2 partly met; the rest wait on platform setup (Vercel, Supabase and Sentry; Railway is set up but not deployed) and founder confirmations |
-| 02 Week-1 data validation            | Go-ahead given on 14 Dec 2026; starts in a new session. Coded with fixtures and the Sandbox only; its live runs wait for a DataForSEO top-up (S02-01)                                                            |
+| 02 Week-1 data validation            | Go-ahead given on 14 Dec 2026; starts in a new session. Coded with the stored fixtures and fake calls only; its live runs and the Sandbox wait for the founders (S02-01)                                         |
 | 03–16                                | Not started                                                                                                                                                                                                      |
 
 ## Step 01 — Foundations and delivery workflow
