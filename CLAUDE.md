@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Read this first in every session. It holds the product, the rules that never bend, the commands, and how work moves from a branch to production. Decisions live in `docs/decisions.md`; the plan lives in `docs/roadmap/`.
+Read this first in every session. It holds the product, the rules that never bend, the commands, and how work moves from a branch to production. Decisions live in `docs/decisions.md`, the plan in `docs/roadmap/`, and where the build stands, with what is left in the current step, in `IMPLEMENTATION_STATUS.md`.
 
 ## Product
 
@@ -33,12 +33,13 @@ If a task seems to need one of these, stop and ask the founders.
 These rules come from the founders and override anything else in this file or the roadmap.
 
 - **Step by step.** Build exactly one roadmap step at a time, in order, from its file in `docs/roadmap/`. Cross-check against the requirements report and the prototype. Do not improvise or reorder steps.
-- **Stop between steps.** When a step is done, report and ask the founders for permission before starting the next one. Never start the next step on your own.
+- **Stop between steps.** When a step is done, update `IMPLEMENTATION_STATUS.md`, report, and ask the founders for permission before starting the next one. Never start the next step on your own.
 - **Pull requests.** Never push to `main`. Work on a branch, one requirement area per pull request, tests in the same pull request, requirement IDs in the description, using `.github/pull_request_template.md`.
 - **Review and merge.** Claude reviews every pull request against `docs/review-checklist.md`, posts the findings as a pull-request comment, fixes what it finds, and squash-merges once CI is green and the checklist passes.
 - **Deploy only on approval.** Merging does not deploy. After a step's pull requests are merged, ask the founders; deploy that step only after their go-ahead. Production deploys always need a founder's approval, and only founders hold production keys.
-- **DataForSEO costs money.** Never call the live DataForSEO API (or spend its balance) on your own: no automatic API tests. Tests and CI use the stored fixtures in `fixtures/`. The founders run live DataForSEO checks themselves.
-- **Free tiers for now.** GitHub, Vercel, Railway, Supabase, Cloudflare, Sentry, Resend and UptimeRobot all run on free plans until the founders decide otherwise.
+- **DataForSEO costs money.** Never call the live DataForSEO API (or spend its balance) on your own: no automatic API tests. Tests and CI use the stored fixtures in `fixtures/`. The founders run live DataForSEO checks themselves. The free Sandbox uses the same API login, so the founders run it too.
+- **No DataForSEO top-up for now (decision S02-01).** Step 02 is built and tested with the stored fixtures and fake calls only; its live runs wait until the founders top up. `IMPLEMENTATION_STATUS.md` lists them.
+- **Free tiers for now, except Railway.** GitHub, Vercel, Supabase, Cloudflare, Sentry, Resend and UptimeRobot run on free plans until the founders decide otherwise. Railway runs on its Hobby plan (decision S01-24). Its service settings are entered by hand to match each `railway.json`, so change both together (S01-25).
 - Record every decision made during a step in `docs/decisions.md` (and here if it changes a rule).
 - Never print or commit secrets; never read `.env` files other than `.env.example`.
 
@@ -85,6 +86,7 @@ Tests read DataForSEO answers from `fixtures/` only (`fixtures/README.md` gives 
 
 ## Pointers
 
+- `IMPLEMENTATION_STATUS.md` — where the build stands: each step's status, test results, open issues, and what is left in the current step. Read it before starting work.
 - `docs/roadmap/` — the Phase 1 plan: `00-README.md`, the brief, the requirements traceability and one file per step.
 - `docs/decisions.md` — every decision, with its date and source.
 - `docs/review-checklist.md` — what every pull request is checked against.

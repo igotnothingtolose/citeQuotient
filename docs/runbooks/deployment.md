@@ -99,16 +99,23 @@ Vercel's free Hobby plan is for non-commercial personal use, and Vercel may use 
 
 ## Worker and pingback on Railway
 
-Both services are Docker images built from `apps/worker/Dockerfile` and `apps/pingback/Dockerfile` (decision S01-16), with the settings in each service's `railway.json`. The worker runs the BullMQ queues on Railway's Redis; the pingback service is the public HTTPS endpoint DataForSEO will call from step 02.
+Both services are Docker images built from `apps/worker/Dockerfile` and `apps/pingback/Dockerfile` (decision S01-16), with the settings in each service's `railway.json`, entered by hand in Railway (decision S01-25). The worker runs the BullMQ queues on Railway's Redis; the pingback service is the public HTTPS endpoint DataForSEO will call from step 02.
 
 ### One-time setup
 
-A founder does this, or Claude with a Railway project token the founders create for it.
+A founder does this, or Claude with a Railway project token the founders create for it. Staging was set up on 14 Dec 2026 by Claude, in the Railway dashboard a founder had signed in to: project `citequotient`, Railway's default region (US West), pingback domain https://pingback-staging.up.railway.app, nothing deployed yet.
 
 1. Create a Railway project and an environment named `staging`. The `production` environment stays empty until production is created, before pilots.
 2. In `staging`, add a **Redis** database from Railway's templates.
 3. Add two empty services, `worker` and `pingback`. Do **not** connect them to the GitHub repository: deployments then happen only when we run `railway up`, so merging never deploys (decision S01-17).
-4. In each service's settings, set the config file path to `/apps/worker/railway.json` or `/apps/pingback/railway.json`. That file names the Dockerfile, the restart policy and, for pingback, the `/health` check.
+4. Enter each service's settings by hand, copying its `railway.json` (decision S01-25): Railway's Config as Code no longer accepts new services, so a config file path cannot be set.
+
+   - **Build:** builder Dockerfile; Dockerfile path `/apps/worker/Dockerfile` or `/apps/pingback/Dockerfile`.
+   - **Deploy:** restart policy On Failure with 10 retries; Teardown on, with 15 s draining (overlap left at 0).
+   - **pingback only:** health check path `/health`, with a 60 s timeout.
+
+   When a `railway.json` changes, make the same change in Railway before the next deploy.
+
 5. Variables (staging):
 
    | Service  | Variable            | Value                                                                  |
@@ -125,6 +132,8 @@ A founder does this, or Claude with a Railway project token the founders create 
 6. On `pingback`, Settings → Networking → **Generate Domain**, for a public `*.up.railway.app` HTTPS address.
 
 ### Deploying staging (after the founders approve the step)
+
+Once per machine: install the CLI (`brew install railway`); a founder signs in with `railway login`; then run `railway link` and choose the `citequotient` project and its `staging` environment.
 
 From a clean checkout of the approved commit of `main`, at the repository root:
 
