@@ -3,6 +3,8 @@ import { iso, type Db } from './db';
 /** Pages are kept 30 days by normalised URL (SP-25, SP-37); robots.txt 24 hours. */
 export const PAGE_CACHE_DAYS = 30;
 export const ROBOTS_CACHE_HOURS = 24;
+const DAY_MS = 86_400_000;
+const HOUR_MS = 3_600_000;
 
 export type FetchMethod = 'own' | 'content_parsing' | 'content_parsing_js';
 export type PageStatus = 'ok' | 'pdf' | 'video' | 'not_checked';
@@ -29,20 +31,31 @@ export interface PageRecord {
   readonly expires_at: string;
 }
 
-const PAGE_COLUMNS = `normalized_url, url, final_url, method, status, reason, http_status, content_type, title, text,
-  json_ld, truncated, bytes, elapsed_ms, cost_micros::float8 as cost_micros, fetched_at, expires_at`;
+const PAGE_COLUMNS = `id, normalized_url, url, final_url, method, status, reason, http_status, content_type, title,
+  text, json_ld, truncated, bytes, elapsed_ms, cost_micros::float8 as cost_micros, fetched_at, expires_at`;
 
-/** The cached page, if it was fetched in the past 30 days. */
-export async function cachedPage(db: Db, normalizedUrl: string, now: Date): Promise<PageRecord | null> {
-  const [row] = await db<PageRecord[]>`
+export interface StoredPage extends PageRecord {
+  readonly id: string;
+}
+
+/** The cached page, while it is still fresh: 30 days for a page, less for a "not checked" result. */
+export async function cachedPage(db: Db, normalizedUrl: string, now: Date): Promise<StoredPage | null> {
+  const [row] = await db<StoredPage[]>`
     select ${db.unsafe(PAGE_COLUMNS)} from public.pages
     where normalized_url = ${normalizedUrl} and expires_at > ${iso(now)}`;
   return row ?? null;
 }
 
-/** Stores a fetched page for 30 days, replacing an expired copy; returns its id. */
-export async function savePage(db: Db, page: Omit<PageRecord, 'expires_at'>): Promise<string> {
-  const expires = new Date(Date.parse(page.fetched_at) + PAGE_CACHE_DAYS * 86_400_000);
+/**
+ * Stores a fetch's result, replacing an older copy, and returns its id. A page is kept 30 days;
+ * the fetcher keeps a "not checked" result for less (`keepMs`), so a fixed block clears sooner.
+ */
+export async function savePage(
+  db: Db,
+  page: Omit<PageRecord, 'expires_at'>,
+  keepMs: number = PAGE_CACHE_DAYS * DAY_MS,
+): Promise<string> {
+  const expires = new Date(Date.parse(page.fetched_at) + keepMs);
   const [row] = await db<{ id: string }[]>`
     insert into public.pages (normalized_url, url, final_url, method, status, reason, http_status, content_type,
                               title, text, json_ld, truncated, bytes, elapsed_ms, cost_micros, currency, fetched_at,
@@ -83,8 +96,11 @@ export async function logFetch(db: Db, entry: FetchLogEntry): Promise<void> {
             ${entry.elapsedMs}, ${entry.costMicros}, 'USD', ${iso(entry.fetchedAt)})`;
 }
 
+/**
+ * A robots.txt as the fetcher found it: `http_status` 2xx with the file's `body`; 4xx (no file),
+ * which allows every path; 429, 5xx or null (not reachable), which allows none (RFC 9309).
+ */
 export interface RobotsRecord {
-  /** The file as served; null when there is none, which allows every path. */
   readonly body: string | null;
   readonly http_status: number | null;
 }
@@ -95,8 +111,15 @@ export async function cachedRobots(db: Db, origin: string, now: Date): Promise<R
   return row ?? null;
 }
 
-export async function saveRobots(db: Db, origin: string, robots: RobotsRecord, now: Date): Promise<void> {
-  const expires = new Date(now.getTime() + ROBOTS_CACHE_HOURS * 3_600_000);
+/** Keeps a robots.txt 24 hours; the fetcher keeps one it could not reach for less (`keepMs`). */
+export async function saveRobots(
+  db: Db,
+  origin: string,
+  robots: RobotsRecord,
+  now: Date,
+  keepMs: number = ROBOTS_CACHE_HOURS * HOUR_MS,
+): Promise<void> {
+  const expires = new Date(now.getTime() + keepMs);
   await db`
     insert into public.robots_cache (origin, body, http_status, fetched_at, expires_at)
     values (${origin}, ${robots.body}, ${robots.http_status}, ${iso(now)}, ${iso(expires)})

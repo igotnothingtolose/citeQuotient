@@ -1,8 +1,13 @@
 import { fileURLToPath } from 'node:url';
 import { DataForSeoClient, FolderRawStore, R2RawStore, microsFromDollars, type RawStore } from '@cq/adapters';
 import { describeEnv, loadEnvOrExit, sentryOptions, type EnvFor } from '@cq/config';
+import { botUserAgent } from '@cq/core';
+import { submissionsPaused } from '@cq/db/pipeline';
 import * as Sentry from '@sentry/node';
 import postgres from 'postgres';
+import type { FetcherDeps } from './fetcher/fetcher';
+import { fetchPageJob } from './fetcher/job';
+import { databasePageStore } from './fetcher/store';
 import { pingbackUrlFor, type PipelineContext } from './pipeline/context';
 import { startWorker } from './worker';
 
@@ -70,11 +75,23 @@ if (!dataforseo || !pingbackUrl) {
   console.info('worker: DataForSEO or PINGBACK_URL is not set, so tasks wait unposted (local development)');
 }
 
+// The page fetcher names itself and its /bot page on the web app (SP-25); APP_URL is set once
+// deployed, and locally the bot page is the local web app's.
+const fetcher: FetcherDeps = {
+  store: databasePageStore(db),
+  userAgent: botUserAgent(env.APP_URL ?? 'http://localhost:3000'),
+  contentParsing: dataforseo ? (request) => dataforseo.contentParsing(request) : null,
+  contentParsingPaused: () => submissionsPaused(db),
+  now: () => new Date(),
+  log: console,
+};
+
 try {
   const worker = await startWorker({
     redisUrl: env.REDIS_URL,
     pipeline: {
       context,
+      fetchPage: (data) => fetchPageJob(fetcher, data),
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });
       },
