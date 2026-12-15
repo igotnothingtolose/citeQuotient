@@ -33,8 +33,11 @@ async function team(tx: Tx) {
   await tx`update auth.users set raw_user_meta_data = ${tx.json({ full_name: ' Asha Rao ' })} where id = ${owner.id}`;
   await tx`update auth.users set raw_user_meta_data = ${tx.json({ name: 'Ravi Menon' })} where id = ${admin.id}`;
   const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
-  await tx`insert into public.members (workspace_id, user_id, role) values
-    (${ws.id}, ${admin.id}, 'admin'), (${ws.id}, ${member.id}, 'member')`;
+  // They join one after the other: inside one transaction now() is the same for every row, and the
+  // list orders people who joined at the same moment by their random user ids.
+  await tx`insert into public.members (workspace_id, user_id, role, created_at) values
+    (${ws.id}, ${admin.id}, 'admin', now() + interval '1 minute'),
+    (${ws.id}, ${member.id}, 'member', now() + interval '2 minutes')`;
   return { owner, admin, member, ws };
 }
 
