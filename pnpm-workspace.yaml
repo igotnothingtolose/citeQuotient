@@ -37,6 +37,7 @@ catalog:
   react-dom: 19.3.1
   tsx: 4.23.15
   turbo: 2.11.14
+  tldts: 7.6.6
   # TypeScript 7 is not yet supported by typescript-eslint or eslint-config-next (both need <6.1).
   typescript: 6.0.3
   typescript-eslint: 8.75.0

@@ -107,13 +107,8 @@ export class AliasMatcher {
 
   constructor(brands: readonly TrackedBrand[]) {
     for (const brand of brands) {
-      // The brand's name counts as an alias; a listed alias that folds to the same text replaces
-      // it, with its own rules (seeded names carry brands.csv's match_case).
-      const byFolded = new Map<string, AliasSpec>();
-      byFolded.set(fold(brand.name).trim(), { alias: brand.name });
-      for (const spec of brand.aliases) byFolded.set(fold(spec.alias).trim(), spec);
-      for (const [folded, spec] of byFolded) {
-        if (folded !== '') this.add(this.toPattern(brand.id, spec, folded));
+      for (const spec of brandAliases(brand)) {
+        this.add(this.toPattern(brand.id, spec, fold(spec.alias).trim()));
       }
     }
     this.link();
@@ -240,11 +235,31 @@ export class AliasMatcher {
   }
 
   private validOn(pattern: Pattern, on: string | null): boolean {
-    if (on === null) return true;
-    if (pattern.validFrom !== null && on < pattern.validFrom) return false;
-    if (pattern.validTo !== null && on > pattern.validTo) return false;
-    return true;
+    return aliasValidOn(pattern, on);
   }
+}
+
+/**
+ * A brand's aliases: its name counts as one, and a listed alias that folds to the same text
+ * replaces it with its own rules (seeded names carry brands.csv's match_case). One per spelling.
+ */
+export function brandAliases(brand: TrackedBrand): AliasSpec[] {
+  const byFolded = new Map<string, AliasSpec>();
+  byFolded.set(fold(brand.name).trim(), { alias: brand.name });
+  for (const spec of brand.aliases) byFolded.set(fold(spec.alias).trim(), spec);
+  byFolded.delete('');
+  return [...byFolded.values()];
+}
+
+/** Whether an alias counts on a day (`YYYY-MM-DD`); with no day, every alias counts. */
+export function aliasValidOn(
+  spec: { readonly validFrom?: string | null; readonly validTo?: string | null },
+  on: string | null | undefined,
+): boolean {
+  if (on === null || on === undefined) return true;
+  const from = spec.validFrom ?? null;
+  const to = spec.validTo ?? null;
+  return (from === null || on >= from) && (to === null || on <= to);
 }
 
 /** Overlapping matches resolve to the leftmost, then the longest; the rest are dropped. */
