@@ -1,8 +1,53 @@
-import { QUEUE_PREFIX, QUEUES, type QueueName } from '@cq/core';
-import { Queue } from 'bullmq';
+import { JOB_NAMES, JOB_RETENTION, JOB_RETRIES, QUEUE_PREFIX, QUEUES, type QueueName } from '@cq/core';
+import { recordDeadLetter, type QueueSnapshot } from '@cq/db/pipeline';
+import { DelayedError, Queue, UnrecoverableError, Worker, type Job } from 'bullmq';
 import { Redis } from 'ioredis';
+import { collectTask } from './pipeline/collect';
+import type { CollectJobData, Enqueue, NewJob, PipelineContext } from './pipeline/context';
+import { monitor, type QueueOps } from './pipeline/monitor';
+import { RECOVER_EVERY_MS, SWEEP_EVERY_MS, recoverFailedPingbacks, sweep } from './pipeline/recovery';
+import { submitDue } from './pipeline/submit';
 
 export { QUEUE_PREFIX };
+
+/** Concurrency per queue, sized for the service each one calls (SP-08). */
+export const CONCURRENCY = {
+  /** One task_post at a time, so claims never race; each carries up to 100 tasks. */
+  submit: 1,
+  /** task_get calls in parallel; DataForSEO allows 2,000 calls a minute. */
+  collect: 10,
+  /** Pages from many sites at once; each site is asked once per page. */
+  fetch: 5,
+  alert: 1,
+} as const satisfies Partial<Record<QueueName, number>>;
+
+/** The queues a step-04 processor works; extract, metrics, report and billing-sync come later. */
+export const PROCESSED_QUEUES = Object.keys(CONCURRENCY) as QueueName[];
+
+/** Repeatable jobs (SP-08): steps 08 and 13 add the check and report schedules. */
+export const SCHEDULES = [
+  { queue: 'submit', name: JOB_NAMES.submitDue, every: 30_000 },
+  { queue: 'collect', name: JOB_NAMES.sweep, every: SWEEP_EVERY_MS },
+  { queue: 'collect', name: JOB_NAMES.recover, every: RECOVER_EVERY_MS },
+  { queue: 'alert', name: JOB_NAMES.monitor, every: 5 * 60_000 },
+] as const satisfies ReadonlyArray<{ queue: QueueName; name: string; every: number }>;
+
+const SCHEDULED: ReadonlySet<string> = new Set(SCHEDULES.map((schedule) => schedule.name));
+
+/** A pingback whose task DataForSEO still has queued is looked at again a minute later, 10 times at most. */
+const PINGBACK_WAIT_MS = 60_000;
+const PINGBACK_MAX_WAITS = 10;
+
+export interface PipelineSetup {
+  /** What the jobs use, except the queues, which the worker supplies. */
+  readonly context: Omit<PipelineContext, 'enqueue'>;
+  /** The page fetcher's job (section 4.10). */
+  readonly fetchPage?: (data: unknown) => Promise<unknown>;
+  /** Sends a job's error to Sentry (errors only, S01-12). */
+  readonly report: (error: unknown, where: { readonly queue: string; readonly job: string }) => void;
+  /** Registers the repeatable schedules; tests run the jobs themselves. */
+  readonly schedules?: boolean;
+}
 
 export interface StartOptions {
   readonly redisUrl: string;
@@ -11,22 +56,25 @@ export interface StartOptions {
   /** How long to wait for Redis at start-up before giving up. */
   readonly connectTimeoutMs?: number;
   readonly log?: Pick<Console, 'info' | 'error'>;
+  /** The collection pipeline's processors; without it the worker only declares the queues. */
+  readonly pipeline?: PipelineSetup;
 }
 
 export interface StartedWorker {
   readonly queues: ReadonlyMap<QueueName, Queue>;
+  readonly workers: ReadonlyMap<QueueName, Worker>;
   stop(): Promise<void>;
 }
 
 /**
- * Connects to Redis and declares every queue (SP-07: workers behind a queue). Step 01 builds the
- * structure only; step 04 adds the processors. Throws when Redis cannot be reached, so the
- * platform restarts the service instead of leaving it half-started.
+ * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the step 04
+ * processors and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
   const { redisUrl, prefix = QUEUE_PREFIX, connectTimeoutMs = 10_000, log = console } = options;
 
-  // BullMQ needs maxRetriesPerRequest: null for the blocking commands its workers will use.
+  // BullMQ needs maxRetriesPerRequest: null for the blocking commands its workers use.
   const connection = new Redis(redisUrl, {
     maxRetriesPerRequest: null,
     lazyConnect: true,
@@ -44,13 +92,206 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
   }
 
   const queues = new Map(QUEUES.map((name) => [name, new Queue(name, { connection, prefix })] as const));
-  log.info(`worker ready: ${queues.size} queues (${QUEUES.join(', ')}); their processors arrive in step 04`);
+  const workers = new Map<QueueName, Worker>();
+
+  if (options.pipeline) {
+    const setup = options.pipeline;
+    const ctx: PipelineContext = { ...setup.context, enqueue: enqueueOn(queues) };
+    const ops = queueOps(queues);
+    const processors: Partial<Record<QueueName, (job: Job, token?: string) => Promise<unknown>>> = {
+      submit: (job) => (job.name === JOB_NAMES.submitDue ? submitDue(ctx) : unknownJob(job)),
+      collect: (job, token) => collectProcessor(ctx, job, token),
+      alert: (job) => (job.name === JOB_NAMES.monitor ? monitor(ctx, ops) : unknownJob(job)),
+    };
+    if (setup.fetchPage) {
+      const fetchPage = setup.fetchPage;
+      processors.fetch = (job) => (job.name === JOB_NAMES.fetchPage ? fetchPage(job.data) : unknownJob(job));
+    }
+    const reporter = throttledReporter(setup.report);
+    for (const [name, processor] of Object.entries(processors) as [
+      QueueName,
+      NonNullable<(typeof processors)[QueueName]>,
+    ][]) {
+      const worker = new Worker(name, processor, {
+        connection,
+        prefix,
+        concurrency: CONCURRENCY[name as keyof typeof CONCURRENCY],
+      });
+      worker.on('failed', (job, error) => {
+        if (!job) return;
+        void onFailed(ctx, name, job, error, reporter).catch((cause: unknown) =>
+          log.error(
+            `worker: a failed ${name} job was not recorded (${cause instanceof Error ? cause.message : 'error'})`,
+          ),
+        );
+      });
+      worker.on('error', (error) => log.error(`worker ${name}: ${error.message}`));
+      workers.set(name, worker);
+    }
+    if (setup.schedules !== false) await registerSchedules(queues);
+  }
+
+  log.info(
+    `worker ready: ${queues.size} queues (${QUEUES.join(', ')}); processing ${[...workers.keys()].join(', ') || 'none'}`,
+  );
 
   return {
     queues,
+    workers,
     async stop() {
+      await Promise.all([...workers.values()].map((worker) => worker.close()));
       await Promise.all([...queues.values()].map((queue) => queue.close()));
       await connection.quit();
+    },
+  };
+}
+
+async function collectProcessor(ctx: PipelineContext, job: Job, token?: string): Promise<unknown> {
+  switch (job.name) {
+    case JOB_NAMES.sweep:
+      return sweep(ctx);
+    case JOB_NAMES.recover:
+      return recoverFailedPingbacks(ctx);
+    case JOB_NAMES.pingback:
+    case JOB_NAMES.sweepTask:
+    case JOB_NAMES.recoverTask: {
+      const data = job.data as CollectJobData & { readonly waits?: number };
+      const outcome = await collectTask(ctx, data);
+      // Sweeps come back on their own; a pingback whose task is still queued is looked at again.
+      if (outcome.outcome === 'waiting' && job.name === JOB_NAMES.pingback) {
+        const waits = (data.waits ?? 0) + 1;
+        if (waits <= PINGBACK_MAX_WAITS) {
+          await job.updateData({ ...data, waits });
+          await job.moveToDelayed(Date.now() + PINGBACK_WAIT_MS, token);
+          throw new DelayedError();
+        }
+      }
+      return outcome;
+    }
+    default:
+      return unknownJob(job);
+  }
+}
+
+function unknownJob(job: Job): never {
+  throw new UnrecoverableError(`no processor for ${job.queueName} job "${job.name}"`);
+}
+
+/**
+ * A job failed. A one-off job that has used every attempt is mirrored to `dead_letters` for
+ * /admin (SP-08); scheduled jobs simply run again at their next time. Sentry hears of both.
+ */
+async function onFailed(
+  ctx: PipelineContext,
+  queue: QueueName,
+  job: Job,
+  error: Error,
+  report: (error: unknown, where: { queue: string; job: string }) => void,
+): Promise<void> {
+  const final = job.attemptsMade >= (job.opts.attempts ?? 1) || error instanceof UnrecoverableError;
+  if (SCHEDULED.has(job.name)) {
+    report(error, { queue, job: job.name });
+    return;
+  }
+  if (!final) return;
+  report(error, { queue, job: job.name });
+  await recordDeadLetter(
+    ctx.db,
+    {
+      queue,
+      jobId: job.id ?? '',
+      jobName: job.name,
+      data: job.data,
+      error: error.message,
+      attempts: job.attemptsMade,
+    },
+    ctx.now(),
+  );
+}
+
+/** The same error from the same job is reported at most once an hour, so a refused login cannot flood Sentry. */
+function throttledReporter(
+  report: PipelineSetup['report'],
+): (error: unknown, where: { queue: string; job: string }) => void {
+  const last = new Map<string, number>();
+  return (error, where) => {
+    const key = `${where.queue}|${where.job}|${error instanceof Error ? error.message : String(error)}`;
+    const now = Date.now();
+    if ((last.get(key) ?? 0) > now - 3_600_000) return;
+    last.set(key, now);
+    report(error, where);
+  };
+}
+
+function enqueueOn(queues: ReadonlyMap<QueueName, Queue>): Enqueue {
+  const add = async (name: QueueName, jobs: readonly NewJob<unknown>[]) => {
+    if (jobs.length === 0) return;
+    const queue = queues.get(name);
+    if (!queue) throw new Error(`no ${name} queue`);
+    // A job id already in the queue is not added again (SP-08).
+    await queue.addBulk(
+      jobs.map((job) => ({
+        name: job.name,
+        data: job.data,
+        opts: { jobId: job.jobId, ...JOB_RETRIES, ...JOB_RETENTION },
+      })),
+    );
+  };
+  return {
+    collect: (jobs) => add('collect', jobs),
+    extract: (jobs) => add('extract', jobs),
+  };
+}
+
+/** Upserts each schedule: restarting the worker never adds a second one. */
+export async function registerSchedules(queues: ReadonlyMap<QueueName, Queue>): Promise<void> {
+  for (const schedule of SCHEDULES) {
+    await queues.get(schedule.queue)?.upsertJobScheduler(
+      schedule.name,
+      { every: schedule.every },
+      {
+        name: schedule.name,
+        opts: { attempts: 1, removeOnComplete: { count: 100 }, removeOnFail: { count: 100 } },
+      },
+    );
+  }
+}
+
+function queueOps(queues: ReadonlyMap<QueueName, Queue>): QueueOps {
+  const job = async (queue: string, jobId: string) => queues.get(queue as QueueName)?.getJob(jobId);
+  return {
+    async stats() {
+      const now = Date.now();
+      const out: Record<string, QueueSnapshot> = {};
+      for (const [name, queue] of queues) {
+        const counts = await queue.getJobCounts('waiting', 'prioritized', 'active', 'delayed', 'failed');
+        const oldest = await queue.getJobs(['waiting', 'prioritized'], 0, 0, true);
+        // Waiting since it was added, its delay ran out, or its last attempt started.
+        const since = oldest.map((j) => Math.max(j.timestamp + (j.delay || 0), j.processedOn ?? 0));
+        const first = since.length > 0 ? Math.min(...since) : null;
+        out[name] = {
+          waiting: (counts.waiting ?? 0) + (counts.prioritized ?? 0),
+          active: counts.active ?? 0,
+          delayed: counts.delayed ?? 0,
+          failed: counts.failed ?? 0,
+          oldest_waiting_seconds: first === null ? null : Math.max(0, Math.round((now - first) / 1000)),
+          processed: (PROCESSED_QUEUES as readonly string[]).includes(name),
+        };
+      }
+      return out;
+    },
+    async retry(queue, jobId) {
+      const found = await job(queue, jobId);
+      if (!found) return false;
+      if (await found.isFailed())
+        await found.retry('failed', { resetAttemptsMade: true, resetAttemptsStarted: true });
+      return true;
+    },
+    async discard(queue, jobId) {
+      const found = await job(queue, jobId);
+      if (!found) return false;
+      await found.remove();
+      return true;
     },
   };
 }

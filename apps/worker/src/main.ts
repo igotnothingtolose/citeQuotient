@@ -1,5 +1,9 @@
-import { describeEnv, loadEnvOrExit, sentryOptions } from '@cq/config';
+import { fileURLToPath } from 'node:url';
+import { DataForSeoClient, FolderRawStore, R2RawStore, microsFromDollars, type RawStore } from '@cq/adapters';
+import { describeEnv, loadEnvOrExit, sentryOptions, type EnvFor } from '@cq/config';
 import * as Sentry from '@sentry/node';
+import postgres from 'postgres';
+import { pingbackUrlFor, type PipelineContext } from './pipeline/context';
 import { startWorker } from './worker';
 
 // Validate the environment first: a misconfigured worker exits with status 1 (step 01 section 4.6).
@@ -7,8 +11,75 @@ const env = loadEnvOrExit('worker');
 Sentry.init(sentryOptions('worker', env));
 console.info(describeEnv('worker', env));
 
+/**
+ * Raw answers go to R2 once deployed; locally, without R2, to .data/ in the repository, laid out
+ * as the bucket is: the keys already start with raw/, so files land in .data/raw/dataforseo/...
+ */
+function rawStore(env: EnvFor<'worker'>): RawStore {
+  if (env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET) {
+    return new R2RawStore({
+      accountId: env.R2_ACCOUNT_ID,
+      accessKeyId: env.R2_ACCESS_KEY_ID,
+      secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+      bucket: env.R2_BUCKET,
+      fetch,
+    });
+  }
+  return new FolderRawStore(fileURLToPath(new URL('../../../.data', import.meta.url)));
+}
+
+// The service connection bypasses row-level security: workers only (SP-05). prepare: false keeps it
+// working through Supabase's transaction pooler as well as its session pooler.
+const db = postgres(env.DATABASE_URL, {
+  max: 10,
+  prepare: false,
+  onnotice: () => undefined,
+  connection: { application_name: 'cq-worker' },
+});
+
+const dataforseo =
+  env.DATAFORSEO_LOGIN && env.DATAFORSEO_PASSWORD
+    ? new DataForSeoClient({ login: env.DATAFORSEO_LOGIN, password: env.DATAFORSEO_PASSWORD, fetch })
+    : null;
+const pingbackUrl =
+  env.PINGBACK_URL && env.PINGBACK_SECRET ? pingbackUrlFor(env.PINGBACK_URL, env.PINGBACK_SECRET) : null;
+
+const context: Omit<PipelineContext, 'enqueue'> = {
+  db,
+  dataforseo,
+  raw: rawStore(env),
+  pingbackUrl,
+  secrets: env.PINGBACK_SECRET ? [env.PINGBACK_SECRET] : [],
+  // Each alert reaches the founders once, as a new Sentry issue that Sentry emails them; never
+  // customers (SP-31). The message holds figures only, never answer text (SP-33).
+  notify: (alert) => {
+    Sentry.captureMessage(`[${alert.kind}] ${alert.message}`, {
+      level: 'warning',
+      fingerprint: ['ops-alert', alert.kind, alert.subject, alert.id],
+      tags: { ops_alert: alert.kind },
+    });
+  },
+  settings: {
+    dailyBudgetMicros: microsFromDollars(Number(env.DAILY_SPEND_BUDGET_USD ?? '5')),
+    balanceAlertMicros: microsFromDollars(Number(env.BALANCE_ALERT_USD ?? '10')),
+  },
+  now: () => new Date(),
+  log: console,
+};
+if (!dataforseo || !pingbackUrl) {
+  console.info('worker: DataForSEO or PINGBACK_URL is not set, so tasks wait unposted (local development)');
+}
+
 try {
-  const worker = await startWorker({ redisUrl: env.REDIS_URL });
+  const worker = await startWorker({
+    redisUrl: env.REDIS_URL,
+    pipeline: {
+      context,
+      report: (error, where) => {
+        Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });
+      },
+    },
+  });
 
   let stopping = false;
   const stop = async (signal: NodeJS.Signals): Promise<void> => {
@@ -17,6 +88,7 @@ try {
     console.info(`worker stopping (${signal})`);
     try {
       await worker.stop();
+      await db.end({ timeout: 5 });
     } finally {
       await Sentry.close(2000);
       process.exit(0);
@@ -27,6 +99,7 @@ try {
 } catch (error) {
   Sentry.captureException(error);
   console.error(error instanceof Error ? error.message : 'worker failed to start');
+  await db.end({ timeout: 1 });
   await Sentry.close(2000);
   process.exit(1);
 }

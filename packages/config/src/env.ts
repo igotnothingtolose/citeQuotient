@@ -83,6 +83,11 @@ const mailbox = z
     /^(?:[^<>\p{Cc}]*<[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)$/u,
     'must be an email address, or a name and an address: Name <name@example.com>',
   );
+/** An amount in US dollars, such as 5 or 2.50. */
+const dollars = z
+  .string()
+  .trim()
+  .regex(/^\d{1,6}(?:\.\d{1,6})?$/, 'must be an amount in US dollars, such as 5 or 2.50');
 const port = z
   .string()
   .trim()
@@ -93,8 +98,7 @@ export const VARIABLES = {
   DATABASE_URL: {
     description:
       'Postgres connection string for the Supabase database; it bypasses row-level security, so workers only',
-    needs: {},
-    plannedUse: 'worker from step 04',
+    needs: { worker: 'always' },
     // The web app reaches the database only through the Data API, as the signed-in person (S03-01).
     forbiddenIn: ['web'],
     secret: true,
@@ -103,7 +107,7 @@ export const VARIABLES = {
   SUPABASE_URL: {
     description: 'Supabase project URL',
     needs: { web: 'deployed' },
-    plannedUse: 'worker from step 04',
+    plannedUse: 'worker when a later step needs the Supabase API; step 04 uses DATABASE_URL',
     secret: false,
     schema: httpUrl,
   },
@@ -117,7 +121,7 @@ export const VARIABLES = {
   SUPABASE_SERVICE_ROLE_KEY: {
     description: 'Supabase service-role key; bypasses row-level security, so workers only (SP-05)',
     needs: {},
-    plannedUse: 'worker from step 04',
+    plannedUse: 'worker when a later step needs the Supabase API; step 04 uses DATABASE_URL',
     forbiddenIn: ['web'],
     secret: true,
     schema: nonEmpty,
@@ -131,55 +135,72 @@ export const VARIABLES = {
   },
   R2_ACCOUNT_ID: {
     description: 'Cloudflare account ID that owns the R2 bucket',
-    needs: {},
-    plannedUse: 'worker from step 04; web for PDFs and logos',
+    needs: { worker: 'deployed' },
+    plannedUse: 'web for PDFs and logos',
     secret: false,
     schema: nonEmpty,
   },
   R2_ACCESS_KEY_ID: {
     description: 'R2 access key ID',
-    needs: {},
-    plannedUse: 'worker from step 04; web for PDFs and logos',
+    needs: { worker: 'deployed' },
+    plannedUse: 'web for PDFs and logos',
     secret: true,
     schema: nonEmpty,
   },
   R2_SECRET_ACCESS_KEY: {
     description: 'R2 secret access key',
-    needs: {},
-    plannedUse: 'worker from step 04; web for PDFs and logos',
+    needs: { worker: 'deployed' },
+    plannedUse: 'web for PDFs and logos',
     secret: true,
     schema: nonEmpty,
   },
   R2_BUCKET: {
     description: 'R2 bucket for raw answers, PDFs and logos (<name>-staging or <name>-prod)',
-    needs: {},
-    plannedUse: 'worker from step 04; web for PDFs and logos',
+    needs: { worker: 'deployed' },
+    plannedUse: 'web for PDFs and logos',
     secret: false,
     schema: r2Bucket,
   },
   DATAFORSEO_LOGIN: {
     description: 'DataForSEO API login; workers only',
-    needs: {},
-    plannedUse: 'worker from step 04',
+    needs: { worker: 'deployed' },
     forbiddenIn: ['web', 'pingback'],
     secret: true,
     schema: nonEmpty,
   },
   DATAFORSEO_PASSWORD: {
     description: 'DataForSEO API password, rotated before first use (brief B1); workers only',
-    needs: {},
-    plannedUse: 'worker from step 04',
+    needs: { worker: 'deployed' },
     forbiddenIn: ['web', 'pingback'],
     secret: true,
     schema: nonEmpty,
   },
   PINGBACK_SECRET: {
     description: 'Token in the pingback URL that DataForSEO calls',
-    needs: { pingback: 'deployed' },
-    plannedUse: 'worker from step 04',
+    needs: { worker: 'deployed', pingback: 'deployed' },
     forbiddenIn: ['web'],
     secret: true,
     schema: longToken,
+  },
+  PINGBACK_URL: {
+    description:
+      'Public address of the pingback service, such as https://pingback.example.com; each task asks DataForSEO to call <PINGBACK_URL>/dataforseo/pingback',
+    needs: { worker: 'deployed' },
+    secret: false,
+    schema: httpUrl,
+  },
+  DAILY_SPEND_BUDGET_USD: {
+    description:
+      'Daily spend on DataForSEO, page fetching and the LLMs, in US dollars, at which the founders are alerted (default 5)',
+    needs: { worker: 'optional' },
+    secret: false,
+    schema: dollars,
+  },
+  BALANCE_ALERT_USD: {
+    description: 'DataForSEO balance, in US dollars, below which the founders are alerted (default 10)',
+    needs: { worker: 'optional' },
+    secret: false,
+    schema: dollars,
   },
   ANTHROPIC_API_KEY: {
     description: 'Anthropic API key (extraction candidate, drafting, narratives)',
@@ -213,8 +234,8 @@ export const VARIABLES = {
   },
   APP_URL: {
     description:
-      "The app's public address, such as https://app.example.com; links in the app's own emails point there, never at a request's Host header",
-    needs: { web: 'optional' },
+      "The app's public address, such as https://app.example.com; links in the app's own emails point there, never at a request's Host header, and the page fetcher's user agent names its /bot page",
+    needs: { web: 'optional', worker: 'deployed' },
     secret: false,
     schema: httpUrl,
   },

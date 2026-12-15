@@ -1,0 +1,30 @@
+import type postgres from 'postgres';
+
+/**
+ * The workers' database access for the collection pipeline (step 04). It runs on the service
+ * connection (`DATABASE_URL`), which bypasses row-level security, so it is for workers and tools
+ * only, never the web app (S03-01).
+ */
+
+/** A connection or a transaction: anything that runs one statement. */
+export type Db = postgres.ISql;
+
+/** A connection that can open transactions. */
+export type Pool = postgres.Sql;
+
+/**
+ * Runs `work` atomically: in a new transaction on a connection, or in a savepoint inside a
+ * transaction the caller already holds, so these steps also compose into larger ones.
+ */
+export async function atomic<T>(db: Db, work: (tx: postgres.TransactionSql) => Promise<T>): Promise<T> {
+  const target = db as Partial<postgres.Sql> & Partial<postgres.TransactionSql>;
+  if (typeof target.savepoint === 'function') return (await target.savepoint(work)) as T;
+  if (typeof target.begin === 'function') return (await target.begin(work)) as T;
+  throw new TypeError('atomic needs a connection or a transaction');
+}
+
+/** Times go to the database as ISO strings in UTC. */
+export const iso = (at: Date): string => at.toISOString();
+
+export const HOUR_MS = 60 * 60 * 1000;
+export const MINUTE_MS = 60 * 1000;

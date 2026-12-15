@@ -41,3 +41,6 @@ packages/db/supabase/.temp/
 
 # Step 02 run folders: raw DataForSEO answers go to R2, never into git
 tools/week1/runs/
+
+# Raw answers the worker writes locally when R2 is not configured (step 04).
+.data/

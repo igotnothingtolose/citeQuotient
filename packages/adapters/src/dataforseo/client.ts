@@ -47,17 +47,34 @@ export interface ClientOptions {
 export class DataForSeoError extends Error {
   /** HTTP status, when DataForSEO answered at all. */
   readonly httpStatus: number | undefined;
+  /**
+   * DataForSEO's own status code for the whole call, when its answer carried one: 40200 or 40210
+   * (balance too low), 40207 (IP not allowed) and 40205 (hourly duplicate limit) decide what the
+   * submit worker does next (section 4.5).
+   */
+  readonly statusCode: number | undefined;
   /** True when a task_post may have reached DataForSEO even though no answer came back. */
   readonly outcomeUnknown: boolean;
 
   constructor(
     message: string,
-    options: { cause?: unknown; httpStatus?: number; outcomeUnknown?: boolean } = {},
+    options: { cause?: unknown; httpStatus?: number; statusCode?: number; outcomeUnknown?: boolean } = {},
   ) {
     super(message, { cause: options.cause });
     this.name = 'DataForSeoError';
     this.httpStatus = options.httpStatus;
+    this.statusCode = options.statusCode;
     this.outcomeUnknown = options.outcomeUnknown ?? false;
+  }
+}
+
+/** DataForSEO's status code from an error answer's body, if it has one; nothing else is read. */
+async function statusCodeOf(response: Response): Promise<number | undefined> {
+  try {
+    const body = (await response.json()) as { status_code?: unknown };
+    return typeof body.status_code === 'number' ? body.status_code : undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -142,10 +159,15 @@ export class DataForSeoClient {
         continue;
       }
       if (response.status === 401 || response.status === 403) {
-        // The body is not echoed: nothing about the credentials reaches a log.
-        throw new DataForSeoError(`DataForSEO refused the login (HTTP ${response.status}).`, {
-          httpStatus: response.status,
-        });
+        // Only the status code is read from the body, never echoed: nothing about the credentials
+        // reaches a log. 40207 means the calling IP is not on the account's allow-list.
+        const statusCode = await statusCodeOf(response);
+        throw new DataForSeoError(
+          statusCode === 40207
+            ? `DataForSEO refused this server's IP address (40207, HTTP ${response.status}).`
+            : `DataForSEO refused the login (HTTP ${response.status}).`,
+          { httpStatus: response.status, statusCode },
+        );
       }
       if (response.status >= 500 || response.status === 429) {
         lastError = new DataForSeoError(`HTTP ${response.status} on ${path}`, {
@@ -165,9 +187,11 @@ export class DataForSeoClient {
         continue;
       }
       if (!response.ok) {
-        throw new DataForSeoError(`HTTP ${response.status} on ${method} ${path}`, {
-          httpStatus: response.status,
-        });
+        const statusCode = await statusCodeOf(response);
+        throw new DataForSeoError(
+          `HTTP ${response.status}${statusCode === undefined ? '' : ` (${statusCode})`} on ${method} ${path}`,
+          { httpStatus: response.status, statusCode },
+        );
       }
       try {
         return (await response.json()) as DfsResponse;
@@ -198,6 +222,7 @@ export class DataForSeoClient {
     if (response.status_code !== 20000) {
       throw new DataForSeoError(
         `task_post for ${engine} refused: ${response.status_code ?? 'no status'} ${response.status_message ?? ''}`.trim(),
+        { statusCode: response.status_code },
       );
     }
     return response.tasks ?? [];

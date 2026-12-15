@@ -32,3 +32,47 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   alert: 'Run the alert rules after a check',
   'billing-sync': 'Sync subscriptions and usage with the payment providers',
 };
+
+/**
+ * The jobs on each queue (step 04 section 4.7). Repeatable jobs are registered by the worker; the
+ * pingback service adds `pingback` jobs to `collect`; step 08 and step 13 add their own schedules.
+ */
+export const JOB_NAMES = {
+  /** submit, every 30 seconds: post every due task, up to 100 a call. */
+  submitDue: 'submit-due',
+  /** collect: one finished task, after DataForSEO's pingback (added by the pingback service). */
+  pingback: 'dataforseo-pingback',
+  /** collect: one task the sweeper found without a pingback, or never collected. */
+  sweepTask: 'dataforseo-sweep',
+  /** collect: one task whose pingback failed, from DataForSEO's error log. */
+  recoverTask: 'dataforseo-recover',
+  /** collect, every 5 minutes: the sweeper. */
+  sweep: 'sweep',
+  /** collect, every 30 minutes: read DataForSEO's error log of failed pingbacks. */
+  recover: 'recover-error-log',
+  /** extract: one answer for one linked project; step 05 adds the processor. */
+  extract: 'extract-answer',
+  /** fetch: one page for the page fetcher. */
+  fetchPage: 'fetch-page',
+  /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */
+  monitor: 'monitor',
+} as const;
+
+/**
+ * Retries for one-off jobs (SP-08): 5 attempts, backing off exponentially from 30 seconds with
+ * jitter. A job that fails every attempt stays in BullMQ's failed set and is listed in /admin's
+ * dead letters, where a founder retries or discards it.
+ */
+export const JOB_RETRIES = {
+  attempts: 5,
+  backoff: { type: 'exponential', delay: 30_000, jitter: 0.5 },
+} as const;
+
+/**
+ * How long finished jobs are kept, in seconds: completed ones a week (the step 02 timing test
+ * lists pingbacks; a repeated pingback within the week is recognised), failed ones 30 days.
+ */
+export const JOB_RETENTION = {
+  removeOnComplete: { age: 7 * 86_400 },
+  removeOnFail: { age: 30 * 86_400 },
+} as const;

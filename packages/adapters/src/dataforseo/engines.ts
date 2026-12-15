@@ -92,17 +92,8 @@ export function providerLanguageCode(language: Language): string {
   return PROVIDER_LANGUAGE_CODES[language];
 }
 
-/** Dollars from millionths of a dollar, for display and the admin view: 1200 -> "$0.0012". */
-export function formatMicros(micros: number): string {
-  const sign = micros < 0 ? '-' : '';
-  const abs = Math.abs(Math.round(micros));
-  const whole = Math.floor(abs / 1_000_000);
-  const fraction = String(abs % 1_000_000)
-    .padStart(6, '0')
-    .replace(/0+$/, '')
-    .padEnd(2, '0');
-  return `${sign}$${whole}.${fraction}`;
-}
+/** Dollars from millionths of a dollar (1200 -> "$0.0012"); one formatter, in the metric layer (SP-34). */
+export { formatMicros } from '@cq/core';
 
 /** Millionths of a dollar from a dollar amount DataForSEO returns (a JSON number such as 0.0012). */
 export function microsFromDollars(dollars: unknown): number {

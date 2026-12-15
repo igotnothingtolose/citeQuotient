@@ -468,16 +468,16 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
 
 export async function removePipelineRows(sql: Sql, rows: PipelineRows): Promise<void> {
   await sql.begin(async (tx) => {
-    await tx`delete from public.usage_events where answer_id = any(${rows.answerIds}::uuid[])`;
-    await tx`delete from public.answer_links where task_id = any(${rows.taskIds}::uuid[])`;
-    await tx`delete from public.checks where id = any(${rows.checkIds}::uuid[])`;
-    await tx`delete from public.answers where id = any(${rows.answerIds}::uuid[])`;
-    await tx`delete from public.tasks where id = any(${rows.taskIds}::uuid[])`;
+    await tx`delete from public.usage_events where answer_id = any(${tx.array(rows.answerIds)}::uuid[])`;
+    await tx`delete from public.answer_links where task_id = any(${tx.array(rows.taskIds)}::uuid[])`;
+    await tx`delete from public.checks where id = any(${tx.array(rows.checkIds)}::uuid[])`;
+    await tx`delete from public.answers where id = any(${tx.array(rows.answerIds)}::uuid[])`;
+    await tx`delete from public.tasks where id = any(${tx.array(rows.taskIds)}::uuid[])`;
     for (const { table, id } of rows.other) {
       const [name, column = 'id'] = table.split(':') as [string, string?];
       await tx`delete from ${tx(`public.${name}`)} where ${tx(column)}::text = ${id}`;
     }
-    await tx`delete from public.platform_admins where user_id = any(${rows.userIds}::uuid[])`;
-    await tx`delete from auth.users where id = any(${rows.userIds}::uuid[])`;
+    await tx`delete from public.platform_admins where user_id = any(${tx.array(rows.userIds)}::uuid[])`;
+    await tx`delete from auth.users where id = any(${tx.array(rows.userIds)}::uuid[])`;
   });
 }

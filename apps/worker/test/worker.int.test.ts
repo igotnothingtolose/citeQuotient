@@ -1,10 +1,34 @@
 import { randomUUID } from 'node:crypto';
-import { QUEUES } from '@cq/core';
-import { afterEach, describe, expect, it } from 'vitest';
-import { startWorker, type StartedWorker } from '../src/worker';
+import { JOB_NAMES, JOB_RETRIES, QUEUES } from '@cq/core';
+import { DATABASE_URL, inRolledBackTransaction, type Tx } from '@cq/db/testing';
+import type { Job, Queue } from 'bullmq';
+import postgres from 'postgres';
+import { afterAll, afterEach, describe, expect, it } from 'vitest';
+import { submitDue } from '../src/pipeline/submit';
+import {
+  PROCESSED_QUEUES,
+  SCHEDULES,
+  registerSchedules,
+  startWorker,
+  type StartedWorker,
+} from '../src/worker';
+import { harness, quiet, trackedPrompt } from './harness';
+
+// BullMQ on a real Redis: `pnpm redis:start` locally, a service container in CI. The pipeline tests
+// also need the local Supabase database, and run inside a transaction that is rolled back.
 
 const REDIS_URL = process.env.REDIS_URL ?? 'redis://127.0.0.1:6379';
-const quiet = { info: () => undefined, error: () => undefined };
+const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
+afterAll(() => sql.end());
+
+async function settled(job: Job | undefined, timeoutMs = 15_000): Promise<string> {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    const state = (await job?.getState()) ?? 'unknown';
+    if (state === 'completed' || state === 'failed' || Date.now() > deadline) return state;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+}
 
 describe('startWorker (needs Redis)', () => {
   let worker: StartedWorker | undefined;
@@ -20,6 +44,7 @@ describe('startWorker (needs Redis)', () => {
   it('declares every queue on a working Redis connection', async () => {
     worker = await startWorker({ redisUrl: REDIS_URL, prefix: `cq-test-${randomUUID()}`, log: quiet });
     expect([...worker.queues.keys()]).toEqual([...QUEUES]);
+    expect(worker.workers.size).toBe(0);
 
     const submit = worker.queues.get('submit');
     await submit?.add('probe', { step: 1 });
@@ -29,5 +54,68 @@ describe('startWorker (needs Redis)', () => {
   it('stops cleanly, closing the queues and the connection', async () => {
     const started = await startWorker({ redisUrl: REDIS_URL, prefix: `cq-test-${randomUUID()}`, log: quiet });
     await expect(started.stop()).resolves.toBeUndefined();
+  });
+
+  it('registers each schedule once, however often the worker starts', async () => {
+    worker = await startWorker({ redisUrl: REDIS_URL, prefix: `cq-test-${randomUUID()}`, log: quiet });
+    await registerSchedules(worker.queues);
+    await registerSchedules(worker.queues);
+    const schedulers: string[] = [];
+    for (const queue of worker.queues.values()) {
+      for (const scheduler of await queue.getJobSchedulers())
+        schedulers.push(`${queue.name}:${scheduler.key}`);
+    }
+    expect(schedulers.sort()).toEqual(SCHEDULES.map((s) => `${s.queue}:${s.name}`).sort());
+  });
+
+  it('collects a pingback job end to end, and lists a job that failed for good as a dead letter', async () => {
+    await inRolledBackTransaction(sql, async (tx: Tx) => {
+      const h = harness(tx);
+      await trackedPrompt(tx, 'alice');
+      await submitDue(h.ctx);
+      const [providerTaskId, posted] = [...h.fake.posted][0]!;
+      h.fake.ready(providerTaskId);
+
+      worker = await startWorker({
+        redisUrl: REDIS_URL,
+        prefix: `cq-test-${randomUUID()}`,
+        log: quiet,
+        pipeline: { context: h.ctx, report: () => undefined, schedules: false },
+      });
+      expect([...worker.workers.keys()].sort()).toEqual(['alert', 'collect', 'submit']);
+      expect(PROCESSED_QUEUES).toEqual(['submit', 'collect', 'fetch', 'alert']);
+      const collect = worker.queues.get('collect') as Queue;
+      // As the pingback service adds it (apps/pingback/src/pingbacks.ts).
+      const job = await collect.add(
+        JOB_NAMES.pingback,
+        {
+          taskId: providerTaskId,
+          tag: (posted.body as { tag: string }).tag,
+          receivedAt: new Date().toISOString(),
+        },
+        { jobId: `dataforseo-${providerTaskId}`, ...JOB_RETRIES },
+      );
+      expect(await settled(job)).toBe('completed');
+      const [answer] = await tx`
+        select a.status from public.answers a join public.tasks t on t.id = a.task_id
+        where t.provider_task_id = ${providerTaskId}`;
+      expect(answer).toEqual({ status: 'ok' });
+      expect(await worker.queues.get('extract')?.getJobCounts('waiting')).toEqual({ waiting: 1 });
+
+      // A job no processor knows fails at once, and is mirrored to dead_letters for /admin.
+      const bad = await collect.add('no-such-job', {}, { jobId: `bad-${randomUUID()}`, ...JOB_RETRIES });
+      expect(await settled(bad)).toBe('failed');
+      let letters: unknown[] = [];
+      for (let i = 0; i < 50 && letters.length === 0; i++) {
+        letters = [
+          ...(await tx`select queue, job_name, state from public.dead_letters where job_id = ${bad.id ?? ''}`),
+        ];
+        if (letters.length === 0) await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      expect(letters).toEqual([{ queue: 'collect', job_name: 'no-such-job', state: 'dead' }]);
+      await Promise.all([...worker.queues.values()].map((queue) => queue.obliterate({ force: true })));
+      await worker.stop();
+      worker = undefined;
+    });
   });
 });

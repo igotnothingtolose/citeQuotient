@@ -9,3 +9,4 @@ export * from './dataforseo/adapters';
 export * from './dataforseo/client';
 export * from './dataforseo/engines';
 export * from './dataforseo/status';
+export * from './storage';
