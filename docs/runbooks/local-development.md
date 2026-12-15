@@ -42,6 +42,8 @@ Never edit or delete a migration once it is merged: add a new one. CI fails when
 
 `pnpm import:fixtures` then loads the 360 stored DataForSEO answers into the three real-data projects, through the same adapters and pipeline steps as the worker (step 04): 30 complete checks, 90 answers per engine, raw files in `.data/raw/dataforseo/`. Nothing is sent to DataForSEO. Run it again after every `pnpm seed`, which replaces those projects.
 
+`pnpm metrics:recompute --project demo-crm-india` computes and stores a demo project's metric values (step 06) and sets them beside the stored answers' `summary.csv`; `pnpm noise:estimate` measures ρ and σ from the weekly checks in the local database. With `pnpm dev` running, the worker computes a project's week on its own a minute after its checks close or their extractions change. `tools/seed/README.md` describes both commands.
+
 ## Signing in locally
 
 The web app signs people in through the local Supabase, so it needs `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `.env.local` (above) and `pnpm db:start`. Without them its pages still open, signed out, and the sign-in forms fail with a message saying what to set.

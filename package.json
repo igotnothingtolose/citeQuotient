@@ -31,6 +31,8 @@
     "db:generate": "pnpm --filter @cq/db generate",
     "seed": "tsx tools/seed/src/cli.ts",
     "import:fixtures": "tsx tools/seed/src/import-cli.ts",
+    "metrics:recompute": "tsx tools/seed/src/metrics-cli.ts",
+    "noise:estimate": "tsx tools/seed/src/noise-cli.ts",
     "pipeline:smoke": "tsx apps/worker/src/smoke/cli.ts",
     "fetcher:try": "tsx apps/worker/src/fetcher/try-cli.ts",
     "fixtures:verify": "pnpm --filter @cq/fixture-tools verify",
