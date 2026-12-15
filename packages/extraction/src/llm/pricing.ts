@@ -47,8 +47,8 @@ export const PRICES: Readonly<Record<string, ModelPrices>> = {
   },
 };
 
-/** The per-answer budget the step holds the extraction model to (SP-24). */
-export const EXTRACTION_BUDGET_MICROS = 500;
+/** The per-answer budget the step holds the extraction model to (SP-24), kept in the metric layer. */
+export { EXTRACTION_BUDGET_MICROS } from '@cq/core';
 
 /**
  * What a call cost, in millionths of a dollar, rounded to a whole millionth. A model the table does

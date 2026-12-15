@@ -1,0 +1,22 @@
+{
+  "name": "@cq/extraction-eval",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Step 05's model test: labelling sheets, the accuracy report per model and engine, and the local review tool, over the 360 stored answers.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cq/adapters": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@cq/extraction": "workspace:*",
+    "@cq/fixture-tools": "workspace:*",
+    "@cq/week1": "workspace:*",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

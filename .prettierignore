@@ -22,6 +22,10 @@ docs/data/timing/
 docs/data/hindi/
 docs/data/mobile/
 docs/data/gate1/
+
+# Step 05's model test, committed as `pnpm extraction:eval` writes it (tools/extraction-eval/README.md)
+docs/data/extraction-accuracy.md
+tools/extraction-eval/runs/
 phase1-roadmap_1/
 
 # Supabase CLI files

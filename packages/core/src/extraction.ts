@@ -27,6 +27,22 @@ export type LlmTiming = (typeof LLM_TIMINGS)[number];
 export const LLM_PROVIDERS = ['anthropic', 'google'] as const;
 export type LlmProvider = (typeof LLM_PROVIDERS)[number];
 
+/**
+ * The accuracy bars extraction must pass per engine before its numbers reach a customer (step 05
+ * section 4.7, Gate 1): brand precision and recall on the 360 labelled answers (SP-21), and
+ * sentiment agreement with the founders' labels (SP-22). Hindi and Hinglish are reported
+ * separately. An engine below a brand bar falls under decision D8; one below the sentiment bar
+ * keeps its phrases and holds its labels (SP-22).
+ */
+export const EXTRACTION_GATES = {
+  brandPrecision: 0.95,
+  brandRecall: 0.9,
+  sentimentAgreement: 0.8,
+} as const;
+
+/** What the extraction model may cost per answer, in millionths of a US dollar ($0.0005, SP-24). */
+export const EXTRACTION_BUDGET_MICROS = 500;
+
 // The extraction as the `extractions` row stores it --------------------------------------------
 // JSON in snake_case, like every other column, so a row read through the Data API (screens, step 06)
 // has the same shape as the one the extract worker wrote. Offsets count UTF-16 code units of the
