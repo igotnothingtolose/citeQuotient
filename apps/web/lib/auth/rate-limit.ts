@@ -3,12 +3,12 @@ import type { AppSupabase } from '../supabase/server';
 
 /**
  * App-level limits on sign-in and email-link requests, per IP address and per email address
- * (SP-32, step 03 section 4.1, decision S03-14). Supabase Auth's own limits stay on as well, but
+ * (SP-32, step 03 section 4.1, decision S03-14), and on invite emails (decision S03-19). Supabase Auth's own limits stay on as well, but
  * Auth sees the web server's address rather than the visitor's, so these are the per-visitor ones.
  * The counts live in the database (`record_auth_attempt`), keyed by SHA-256 hashes of the address.
  */
 
-export type AuthAction = 'password' | 'email-link' | 'oauth';
+export type AuthAction = 'password' | 'email-link' | 'oauth' | 'invite';
 
 export interface Limit {
   /** Attempts allowed in one window; the next one is refused until the window ends. */
@@ -22,6 +22,9 @@ export const AUTH_LIMITS: Readonly<Record<AuthAction, { ip: Limit; email?: Limit
   // Magic links, sign-up confirmations and password resets each send an email.
   'email-link': { ip: { max: 20, windowSeconds: 60 * 60 }, email: { max: 5, windowSeconds: 60 * 60 } },
   oauth: { ip: { max: 30, windowSeconds: 15 * 60 } },
+  // Invite emails, counted per inviter's address (decision S03-19): a busy agency onboarding its
+  // team has room; an account sending our emails to strangers does not.
+  invite: { ip: { max: 100, windowSeconds: 60 * 60 }, email: { max: 50, windowSeconds: 60 * 60 } },
 };
 
 export interface Visitor {

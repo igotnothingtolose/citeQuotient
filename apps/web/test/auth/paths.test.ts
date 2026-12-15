@@ -17,6 +17,8 @@ describe('isPublicPath', () => {
     }
     expect(isPublicPath('/auth/confirm')).toBe(true);
     expect(isPublicPath('/auth/callback')).toBe(true);
+    // An invite link says what to do to accept it, signed in or not (SP-06).
+    expect(isPublicPath('/invite/abc')).toBe(true);
   });
 
   it('keeps everything else behind a session', () => {
@@ -28,6 +30,9 @@ describe('isPublicPath', () => {
       '/sign-in-now',
       '/terms/x',
       '/auth',
+      '/invite',
+      '/workspaces/new',
+      '/w/6f1c2a3b-0000-4000-8000-000000000001/team',
     ]) {
       expect(isPublicPath(path), path).toBe(false);
     }
@@ -41,6 +46,7 @@ describe('isPublicPath', () => {
 describe('safeNextPath', () => {
   it('keeps a path inside the app, with its query and fragment', () => {
     expect(safeNextPath('/projects/7?tab=prompts#top')).toBe('/projects/7?tab=prompts#top');
+    expect(safeNextPath('/invite/abc_DEF-123')).toBe('/invite/abc_DEF-123');
     expect(safeNextPath('/')).toBe('/');
   });
 

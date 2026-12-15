@@ -246,3 +246,275 @@ textarea:focus {
   background: var(--bad-bg);
   border-color: transparent;
 }
+
+/* Page heads, cards, grids (the prototype's app pages) */
+.ph {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.ph .t {
+  flex: 1 1 360px;
+}
+.ph h1 {
+  font-size: 28px;
+  line-height: 1.12;
+}
+.ph .sub {
+  color: var(--mute);
+  margin-top: 6px;
+  font-size: 14px;
+}
+.ph .acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--acc-ink);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.card-h .t {
+  flex: 1 1 260px;
+}
+.card-h h3 {
+  font-size: 16px;
+}
+.card-h p {
+  color: var(--mute);
+  font-size: 13.5px;
+  margin-top: 3px;
+}
+.stack > * + * {
+  margin-top: 16px;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid > .card + .card {
+  margin-top: 0;
+}
+.g2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .g2,
+  .g3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tags and pills */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  background: var(--line2);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.tag.b {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.tag.acc {
+  background: var(--mist);
+  color: var(--acc-ink);
+}
+.tag.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.tag.info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 99px;
+  padding: 1px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.pill.p-up {
+  background: var(--mist);
+  color: var(--acc-ink);
+}
+.pill.p-down {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* Tables */
+.tblwrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.tbl th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--mute);
+  font-size: 12.5px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  background: var(--panel);
+}
+.tbl td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line2);
+  vertical-align: middle;
+}
+.tbl tr:last-child td {
+  border-bottom: 0;
+}
+.tbl select {
+  min-height: 36px;
+  font-size: 14px;
+  padding: 6px 30px 6px 10px;
+  background-position: right 10px center;
+  width: auto;
+}
+.tbl .dim td {
+  color: var(--faint);
+}
+.tblwrap .tbl th:first-child,
+.tblwrap .tbl td:first-child {
+  padding-left: 16px;
+}
+.tblwrap .tbl th:last-child,
+.tblwrap .tbl td:last-child {
+  padding-right: 16px;
+}
+@media (max-width: 600px) {
+  table.tbl {
+    font-size: 13px;
+  }
+}
+
+/* Key-value lists, empty states */
+.kv {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) minmax(0, 1fr);
+  gap: 8px 16px;
+  font-size: 13.5px;
+  margin: 0;
+}
+.kv dt {
+  color: var(--mute);
+}
+.kv dd {
+  margin: 0;
+  font-weight: 500;
+}
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--mute);
+}
+.empty h3 {
+  color: var(--ink);
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.empty p {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Choice cards (workspace type, later plans) */
+.plancard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+.plancard b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plancard[aria-pressed='true'],
+.plancard:has(input:checked) {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
+.plancard:has(input:focus-visible) {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* Dialogs: the prototype's modal, on the native <dialog> element */
+dialog.modal {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+}
+dialog.modal::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+.modal-h {
+  padding: 18px 20px 6px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.modal-h h3 {
+  flex: 1;
+  font-size: 18px;
+}
+.modal-b {
+  padding: 8px 20px;
+}
+.modal-f {
+  padding: 14px 20px 18px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}

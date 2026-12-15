@@ -1,0 +1,235 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { text } from '../../lib/auth/input';
+import { MESSAGES } from '../../lib/auth/messages';
+import { clientIpFrom, originFrom } from '../../lib/auth/request';
+import { getSessionUser, type SessionUser } from '../../lib/auth/session';
+import { emailLinkOrigin, emailTransport } from '../../lib/email/send';
+import { createClient, type AppSupabase } from '../../lib/supabase/server';
+import { fetchMyWorkspaces, type WorkspaceSummary } from '../../lib/workspaces/access';
+import { rememberWorkspace } from '../../lib/workspaces/cookie';
+import {
+  acceptInvite,
+  cancelDeletion,
+  cancelInvite,
+  changeRole,
+  createWorkspace,
+  editPromptText,
+  removeMember,
+  requestDeletion,
+  resendInvite,
+  sendInvites,
+  type InviteResult,
+  type TeamContext,
+} from '../../lib/workspaces/flows';
+import { isUuid } from '../../lib/workspaces/ids';
+import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
+import type { FormState, InviteFormState, WorkspaceFormState } from './states';
+
+/*
+ * Server Actions for the app's pages. Each is a public POST endpoint: it finds the signed-in
+ * person and their membership itself, and the database checks every change again with their own
+ * session (SP-05). They say what happened in the words of lib/workspaces/messages.
+ */
+
+interface Caller {
+  readonly user: SessionUser;
+  readonly supabase: AppSupabase;
+  readonly workspace: WorkspaceSummary;
+}
+
+/** The signed-in person and the workspace the form names, if they belong to it. */
+async function callerFor(formData: FormData): Promise<Caller | FormState> {
+  const user = await getSessionUser();
+  if (!user) return { error: MESSAGES.sessionExpired };
+  const workspaceId = formData.get('workspaceId');
+  if (!isUuid(workspaceId)) return { error: WORKSPACE_MESSAGES.unavailable };
+  const supabase = await createClient();
+  const workspace = (await fetchMyWorkspaces(supabase, user.id)).find(
+    (candidate) => candidate.id === workspaceId.toLowerCase(),
+  );
+  if (!workspace) return { error: WORKSPACE_MESSAGES.notYours };
+  return { user, supabase, workspace };
+}
+
+const isCaller = (value: Caller | FormState): value is Caller => 'workspace' in value;
+
+/** Every page of the workspace shows fresh data after a change (the shell shows deletion too). */
+function refresh(workspaceId: string): void {
+  revalidatePath(`/w/${workspaceId}`, 'layout');
+}
+
+// Workspaces -----------------------------------------------------------------------------------------
+
+/** The workspace switcher. */
+export async function switchWorkspace(formData: FormData): Promise<void> {
+  const user = await getSessionUser();
+  if (!user) redirect('/sign-in');
+  const workspaceId = formData.get('workspaceId');
+  const workspaces = await fetchMyWorkspaces(await createClient(), user.id);
+  const workspace = workspaces.find((candidate) => candidate.id === workspaceId);
+  if (!workspace) redirect('/');
+  await rememberWorkspace(workspace.id);
+  redirect(`/w/${workspace.id}`);
+}
+
+/** Sign-up's Workspace step, and "Create a workspace" later. */
+export async function createWorkspaceAction(
+  _previous: WorkspaceFormState,
+  formData: FormData,
+): Promise<WorkspaceFormState> {
+  const input = {
+    type: text(formData.get('type')),
+    name: text(formData.get('name')),
+    country: text(formData.get('country')),
+  };
+  // What was typed and chosen comes back with any error, so the form shows it again.
+  const values = {
+    type: input.type.slice(0, 10),
+    name: input.name.slice(0, 120),
+    country: input.country.slice(0, 2),
+  };
+  const user = await getSessionUser();
+  if (!user) return { error: MESSAGES.sessionExpired, values };
+  const result = await createWorkspace(await createClient(), input);
+  if (!result.ok)
+    return { error: result.error, fields: 'fields' in result ? result.fields : undefined, values };
+  await rememberWorkspace(result.workspace.id);
+  redirect(`/w/${result.workspace.id}`);
+}
+
+export async function requestDeletionAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await requestDeletion(caller.supabase, caller.workspace.id);
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Deletion is scheduled.' };
+}
+
+export async function cancelDeletionAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await cancelDeletion(caller.supabase, caller.workspace.id);
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Deletion is cancelled. The workspace stays.' };
+}
+
+// The team -----------------------------------------------------------------------------------------
+
+/** What sending invites needs, or why this server cannot send them. */
+async function teamContext(caller: Caller): Promise<TeamContext | FormState> {
+  const requestHeaders = await headers();
+  const origin = emailLinkOrigin(originFrom(requestHeaders));
+  if (!origin || !emailTransport()) return { error: WORKSPACE_MESSAGES.emailNotSetUp };
+  return {
+    supabase: caller.supabase,
+    ip: clientIpFrom(requestHeaders),
+    origin,
+    inviter: { email: caller.user.email, name: caller.user.name },
+    workspace: { id: caller.workspace.id, name: caller.workspace.name, status: caller.workspace.status },
+  };
+}
+
+const RESULT_WORDS: Readonly<Record<InviteResult, string>> = {
+  sent: 'Invite sent.',
+  resent: 'A new invite link was sent. The old one no longer works.',
+  member: 'Already in this workspace.',
+  not_emailed: 'The invite was saved but the email did not go out. Use Resend in the list.',
+  limited: 'Too many invites for now. Try again in an hour.',
+  failed: WORKSPACE_MESSAGES.unavailable,
+};
+
+export async function inviteAction(_previous: InviteFormState, formData: FormData): Promise<InviteFormState> {
+  // What was typed and chosen comes back with any error, so the dialog shows it again.
+  const typed = {
+    emails: text(formData.get('emails')).slice(0, 5000),
+    role: formData.get('role') === 'admin' ? ('admin' as const) : ('member' as const),
+  };
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return { ...caller, ...typed };
+  const ctx = await teamContext(caller);
+  if (!('origin' in ctx)) return { ...ctx, ...typed };
+  const result = await sendInvites(ctx, { emails: typed.emails, role: formData.get('role') });
+  if (!result.ok)
+    return { error: result.error, fields: 'fields' in result ? result.fields : undefined, ...typed };
+  refresh(caller.workspace.id);
+  return { outcomes: result.outcomes };
+}
+
+export async function resendInviteAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const ctx = await teamContext(caller);
+  if (!('origin' in ctx)) return ctx;
+  const result = await resendInvite(ctx, formData.get('inviteId'));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return result.result === 'resent'
+    ? { notice: RESULT_WORDS.resent }
+    : { error: RESULT_WORDS[result.result] };
+}
+
+export async function cancelInviteAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await cancelInvite(caller.supabase, caller.workspace.id, formData.get('inviteId'));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Invite cancelled. Its link no longer works.' };
+}
+
+export async function changeRoleAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await changeRole(caller.supabase, caller.workspace.id, {
+    userId: formData.get('userId'),
+    role: formData.get('role'),
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Role changed.' };
+}
+
+export async function removeMemberAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await removeMember(caller.supabase, caller.workspace.id, {
+    userId: formData.get('userId'),
+    selfId: caller.user.id,
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Removed. They lost access straight away.' };
+}
+
+/** Accepting an invite from its link; the person must be signed in with the invited address. */
+export async function acceptInviteAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const user = await getSessionUser();
+  if (!user) return { error: MESSAGES.sessionExpired };
+  const result = await acceptInvite(await createClient(), formData.get('token'));
+  if (!result.ok) return { error: result.error };
+  await rememberWorkspace(result.workspaceId);
+  redirect(`/w/${result.workspaceId}`);
+}
+
+// Prompts ------------------------------------------------------------------------------------------
+
+export async function editPromptAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await editPromptText(caller.supabase, {
+    promptId: formData.get('promptId'),
+    text: formData.get('text'),
+  });
+  if (!result.ok) return { error: result.error };
+  if (!result.changed) return { notice: 'Nothing to save: the text is the same.' };
+  refresh(caller.workspace.id);
+  return {
+    notice: `Saved as version ${result.version}${result.branded ? ', a branded prompt' : ''}. The old version stays in its history.`,
+  };
+}

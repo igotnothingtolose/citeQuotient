@@ -1,0 +1,132 @@
+import type { Metadata } from 'next';
+import { formatDate, formatDateTime } from '../../../../../lib/format';
+import { createClient } from '../../../../../lib/supabase/server';
+import { requireWorkspace } from '../../../../../lib/workspaces/access';
+import { describeAuditEntry } from '../../../../../lib/workspaces/audit';
+import { countryName } from '../../../../../lib/workspaces/countries';
+import { fetchTeam } from '../../../../../lib/workspaces/flows';
+import { ROLE_LABELS, canDeleteWorkspace, canManageTeam } from '../../../../../lib/workspaces/roles';
+import { DeleteWorkspace } from '../../../settings-forms';
+import { PageHead } from '../../../shell/parts';
+
+export const metadata: Metadata = { title: 'Settings' };
+
+/** How many audit-log entries the page shows, newest first. */
+const AUDIT_ENTRIES = 50;
+
+/**
+ * The workspace's details, "Delete this workspace" for the Owner (SP-33, section 4.6), and the
+ * audit log for Owners and Admins (SP-32). Branding, alert channels and report schedules join this
+ * page with their features.
+ */
+export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/settings'>) {
+  const { workspaceId } = await props.params;
+  const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/settings`);
+  const supabase = await createClient();
+  const showLog = canManageTeam(workspace.role);
+  const [log, team] = showLog
+    ? await Promise.all([
+        supabase
+          .from('audit_log')
+          .select('id, actor_id, action, entity_id, details, created_at')
+          .eq('workspace_id', workspace.id)
+          .order('id', { ascending: false })
+          .limit(AUDIT_ENTRIES),
+        fetchTeam(supabase, workspace.id),
+      ])
+    : [null, null];
+  if (log?.error) throw new Error(`The audit log could not be read: ${log.error.message}`);
+  const names = new Map(
+    team?.ok
+      ? team.team.members.map((member) => [member.user_id, member.full_name ?? member.email] as const)
+      : [],
+  );
+  const scheduled = workspace.status === 'deletion_scheduled' && workspace.deletionScheduledFor;
+
+  return (
+    <div className="wrap">
+      <PageHead
+        title="Settings"
+        sub="This workspace’s details. Branding, alert channels and report schedules come later."
+      />
+      <div className="grid g2">
+        <section className="card">
+          <div className="card-h">
+            <div className="t">
+              <h3>Workspace</h3>
+            </div>
+          </div>
+          <dl className="kv">
+            <dt>Name</dt>
+            <dd>{workspace.name}</dd>
+            <dt>Type</dt>
+            <dd>{workspace.type === 'agency' ? 'Agency: client projects' : 'Brand: one project'}</dd>
+            <dt>Billing country</dt>
+            <dd>{countryName(workspace.billingCountry)}</dd>
+            <dt>Created</dt>
+            <dd>{formatDate(workspace.createdAt)}</dd>
+            <dt>Your role</dt>
+            <dd>{ROLE_LABELS[workspace.role]}</dd>
+          </dl>
+        </section>
+        <section className="card">
+          <div className="card-h">
+            <div className="t">
+              <h3>Delete this workspace</h3>
+              <p>Deletion happens 30 days after the Owner asks, and the Owner can cancel until then.</p>
+            </div>
+          </div>
+          {scheduled ? (
+            <p>
+              <b>Deletion is scheduled for {formatDate(scheduled)}.</b>{' '}
+              {canDeleteWorkspace(workspace.role)
+                ? 'Cancel it from the banner above if you change your mind.'
+                : 'Ask the Owner if this workspace should stay.'}
+            </p>
+          ) : canDeleteWorkspace(workspace.role) ? (
+            <DeleteWorkspace workspaceId={workspace.id} name={workspace.name} />
+          ) : (
+            <p className="small muted">Only the workspace’s Owner can delete it.</p>
+          )}
+        </section>
+      </div>
+      {showLog && log ? (
+        <section className="card mt16">
+          <div className="card-h">
+            <div className="t">
+              <h3>Audit log</h3>
+              <p>
+                Who joined, changed roles, was invited or removed, and deletion requests. Entries cannot be
+                changed or removed. The latest {AUDIT_ENTRIES} are shown.
+              </p>
+            </div>
+          </div>
+          {log.data.length === 0 ? (
+            <p className="small muted">No entries yet.</p>
+          ) : (
+            <div className="tblwrap">
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>When</th>
+                    <th>What happened</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {log.data.map((entry) => (
+                    <tr key={entry.id}>
+                      <td className="small muted" style={{ whiteSpace: 'nowrap' }}>
+                        {formatDateTime(entry.created_at)}
+                      </td>
+                      <td>{describeAuditEntry(entry, names)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ) : null}
+    </div>
+  );
+}

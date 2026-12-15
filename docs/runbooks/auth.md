@@ -45,7 +45,7 @@ Supabase's built-in sender only delivers to the project team's own addresses, a 
 2. In Resend, create an API key with sending access to that domain only.
 3. In Supabase, turn on custom SMTP: host `smtp.resend.com`, port `465`, username `resend`, password that API key, sender address `no-reply@<domain>`, sender name the product name.
 
-Acceptance criterion: magic-link and invite emails arrive from our domain and pass SPF, DKIM and DMARC (step 03 section 7). Check with the email's headers (Gmail: ⋮ → Show original).
+Acceptance criterion: magic-link and invite emails arrive from our domain and pass SPF, DKIM and DMARC (step 03 section 7). Check with the email's headers (Gmail: ⋮ → Show original). Invites are the app's own emails: section 7 sets them up.
 
 ## 5. Rate limits (Authentication → Rate Limits)
 
@@ -70,11 +70,22 @@ The Google button appears only once Google is on here (the app reads the project
 
 Until Google verifies the branding, which needs the domain (D1) and the final legal pages (brief B8), the app is in testing: only test users added under Audience can sign in with Google (up to 100).
 
-## 7. Checks on staging (step 03 section 8, instruction 2)
+## 7. Invite emails (Vercel → Environment Variables)
+
+The Team page's invites are sent by the web app through Resend's API, not by Supabase (decision S03-19). Once the sending domain is verified (section 4, step 1):
+
+1. In Resend, create a second API key with sending access to that domain only, for the web app. Keeping it apart from Supabase's SMTP key means either can be rotated alone.
+2. In Vercel, for Preview (staging) and Production: `RESEND_API_KEY` that key, `EMAIL_FROM` the sender, such as `<product name> <invites@<domain>>`, and `APP_URL` the deployment's own address (staging's branch address, or production's domain). Invite links point at `APP_URL`, never at the address a request claims.
+3. Redeploy, then invite yourself from the Team page: the email should come from the sending domain, pass SPF, DKIM and DMARC, and its link should open `APP_URL`/invite/….
+
+Each inviter can send 50 invite emails an hour, and each IP address 100 (the app's own limits), inside Resend's plan (section 5). Invite links work once and expire after 7 days; sending an invite again replaces the link.
+
+## 8. Checks on staging (step 03 section 8, instruction 2)
 
 1. Sign up three times: with a Google account, with a magic link, and with a password.
 2. The password account cannot sign in before its confirmation link is used.
 3. Each new account lands on the app after agreeing to the terms. Accounts made with Google or a first magic link see the consent page first.
 4. Each email's headers show SPF, DKIM and DMARC passing.
+5. An invite from the Team page arrives from the sending domain, and its link opens staging's `APP_URL` (section 7).
 
 Locally, `config.toml` sets all of the above except Google and SMTP: emails land in the test mailbox at http://127.0.0.1:54324 (`docs/runbooks/local-development.md`), and the Google button stays hidden.

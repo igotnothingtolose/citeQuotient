@@ -2,13 +2,14 @@
 
 Where the Phase 1 build stands, step by step, checked against the step files in `docs/roadmap/`. Updated at the end of every step review; decisions themselves live in `docs/decisions.md`.
 
-**Last review:** 14 Dec 2026, Step 02, in a checkout of `step-02/data-report` branched from `main` at `8c43e01`. **Last update:** 14 Dec 2026, end of Step 02's coding: PRs #3 to #7, decisions S02-02 to S02-07, and the founders' tasks to close the step.
+**Last review:** 15 Dec 2026, Step 03, on `step-03/workspaces-and-shell` (PR #11), branched from `main` at `52c5dce`. **Last update:** 15 Dec 2026, end of Step 03's coding: PRs #8 to #11, decisions S03-01 to S03-22, and the founders' tasks to close the step.
 
-| Step                                 | Status                                                                                                                                                                                                                                           |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 01 Foundations and delivery workflow | **Code complete and merged** (PR #1). 5 of 12 acceptance criteria met, 2 partly met; the rest wait on platform setup (Vercel, Supabase and Sentry; Railway is set up but not deployed) and founder confirmations                                 |
-| 02 Week-1 data validation            | **Code complete and merged** (PRs #3 to #7), with the stored fixtures and fake calls only (S02-01). 0 of 9 acceptance criteria met: all need the live runs, which wait for the founders' top-up, the R2 bucket and the receiver's staging deploy |
-| 03–16                                | Not started. Step 03 waits for the founders' go-ahead                                                                                                                                                                                            |
+| Step                                   | Status                                                                                                                                                                                                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 01 Foundations and delivery workflow   | **Code complete and merged** (PR #1). 5 of 12 acceptance criteria met, 2 partly met; the rest wait on platform setup (Vercel, Supabase and Sentry; Railway is set up but not deployed) and founder confirmations                                 |
+| 02 Week-1 data validation              | **Code complete and merged** (PRs #3 to #7), with the stored fixtures and fake calls only (S02-01). 0 of 9 acceptance criteria met: all need the live runs, which wait for the founders' top-up, the R2 bucket and the receiver's staging deploy |
+| 03 Accounts, workspaces and data model | **Code complete and merged** (PRs #8 to #11). 8 of 10 acceptance criteria met in CI against the local Supabase stack; the other 2 need the staging project, Google sign-in and the sending domain (D1), which wait for the founders              |
+| 04–16                                  | Not started. Step 04 waits for the founders' go-ahead                                                                                                                                                                                            |
 
 ## Step 01 — Foundations and delivery workflow
 
@@ -322,6 +323,131 @@ The founders run every command that calls DataForSEO (S01-04, S02-01); Claude pr
 
 **What waiting costs:** the 4-week clock starts with the first live repeat run. Until four weeks of repeat data exist, step 06 uses the requirements' defaults (ρ 0.6, DEFF 2.2), "real change" verdicts and share-of-voice alerts stay in their learning state, and Gate 1's timing and live-check evidence waits. Each week without the top-up moves these back a week.
 
-## Next step: Step 03 — Accounts, workspaces and data model
+## Step 03 — Accounts, workspaces and data model
 
-**Waiting for the founders' go-ahead; nothing of it is started.** Step 03 depends on step 01 alone, so it need not wait for step 02's live runs, which can carry on beside it through the 4-week repeat.
+**Code complete and merged** (PRs #8 to #11). Everything was built and tested against Supabase's local stack. In CI that is the whole stack: Auth, its mailbox and the Data API. On this Mac, which has no Docker, the database tests ran on a Postgres stand-in. 8 of the 10 acceptance criteria are met in CI. The other 2 need the staging project, Google sign-in and the sending domain, which wait for the founders (see "To close Step 03").
+
+### What was built
+
+| Area                                  | What exists                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schema and RLS (`packages/db`, #8)    | Workspaces, members, invites, projects, domains, brands and aliases, rival domains, facts, prompts with their versions, consents and the audit log. Every table has RLS keyed on workspace membership, and writes check the role (SP-05, S03-03). Changes that touch several rows are database functions the signed-in person calls (S03-01). A brand workspace holds one project (S03-08); the audit log is append-only (S03-07); earlier prompt versions are read-only (S03-06) |
+| Seed and RLS suite (`tools/seed`, #9) | `pnpm seed`, local only: Northlight Digital with its team, the prototype's four clients and 93 tracked questions; a workspace with the three real-data projects from `fixtures/`; the Brindle Pet Foods brand workspace (S03-09, S03-10). `pnpm test:rls`: two seeded people read, insert, update and delete on every table across the boundary, through the Data API with real tokens, in SQL with their claims, and with no session (S03-11)                                    |
+| Sign-in (`apps/web`, #10)             | Google, magic link, and email and password, all from the web app's server (S03-13). Passwords are confirmed by email first, and there is a password reset. The app has its own per-visitor limits (S03-14). Consent to the terms and privacy policy is stored with versions at sign-up, and anyone without it sees a consent page (S03-15). Email links cannot be used up by mail scanners (S03-16). The screens follow the prototype (S03-17)                                    |
+| Workspaces and the shell (#11)        | The Workspace step: agency or brand, name and billing country (S03-20). Pages live under `/w/<workspace id>/` with the prototype's sidebar, workspace and client switchers, account menu and phone navigation. Sections that later steps build show empty states saying what will appear (S03-21)                                                                                                                                                                                 |
+| Team and invites (#11)                | The Team page for Owners and Admins: people, pending and expired invites, roles and removal, never touching the Owner (S03-18). Invites go by email through Resend, with single-use links to `APP_URL` that work for 7 days. They can be resent or cancelled and are limited per inviter and per IP address. The invite page is public (S03-19). The Team and Billing API routes answer 401, 404, 403 or 200                                                                      |
+| Deletion and the audit log (#11)      | "Delete this workspace" for the Owner: 30 days' notice, a banner on every page, and cancelling until then (S03-05). Settings shows the audit log, in words, to Owners and Admins                                                                                                                                                                                                                                                                                                  |
+| Prompts (#11)                         | Non-branded and branded prompts listed apart, each with its version history. Editing the text saves version n+1, and the server decides whether it is branded (S03-12, S03-22)                                                                                                                                                                                                                                                                                                    |
+| Settings and runbooks                 | `SUPABASE_URL` and `SUPABASE_ANON_KEY` for the web app; `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL`, optional until the sending domain exists. `docs/runbooks/auth.md` sets up a hosted project: URLs, templates, SMTP, limits, Google and invite email                                                                                                                                                                                                                          |
+
+### Pull requests
+
+| PR  | Merge commit  | What it holds                                                                                             |
+| --- | ------------- | --------------------------------------------------------------------------------------------------------- |
+| #8  | `1e1f6dd`     | Core schema and row-level security (SP-03, SP-05, F2-01, F2-02)                                           |
+| #9  | `cbbb038`     | Seed data and the RLS suite (SP-05, F2-01, F2-02, F2-03)                                                  |
+| #10 | `52c5dce`     | Sign-in, sign-up and consent (SP-02, SP-05, SP-32, SP-33)                                                 |
+| #11 | (this update) | Workspaces, team, invites, deletion, the audit log on screen, prompt versions, the app shell, this status |
+
+Each pull request carries Claude's checklist review as a comment, and CI was green before each merge. On #11 the review found two problems: a refused form could lose what the person had chosen, and an edited prompt moved to the bottom of its list. CI found two tests that expected the wrong order: the Team list's order held only by chance, and the database logs a new workspace's Owner before its creation. All four are fixed in #11.
+
+### Important technical decisions
+
+All are in `docs/decisions.md` (S03-01 to S03-22). These change or settle what the step file asks for:
+
+| Decision       | What it changes                                                                                                                                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S03-01, S03-13 | The web app reaches the database only through the Data API, as the signed-in person, from its server; it gets no `DATABASE_URL`, which step 01 had planned for it. The browser never calls Supabase                                |
+| S03-03         | The role matrix (section 4.3, a proposal) is enforced in the database. Only the Owner asks for deletion; Owners and Admins invite and set roles but never touch the Owner; nobody can be made Owner until billing brings transfers |
+| S03-04, S03-19 | Invites: hashed single-use tokens, 7 days (a proposal), one pending invite per address. The web app emails them through Resend and links only to `APP_URL`, never to an address a request names                                    |
+| S03-05         | Deletion is scheduled 30 days ahead (a proposal). The job that deletes comes with step 15                                                                                                                                          |
+| S03-06         | Prompt versions are rows linked by `supersedes_id`, with a `superseded_at` column that section 4.2 does not list                                                                                                                   |
+| S03-08         | Projects are archived, not deleted, in step 03                                                                                                                                                                                     |
+| S03-14         | Sign-in limits per visitor are the app's own, counted in Postgres under hashes, because Auth sees only the server's address                                                                                                        |
+| S03-15         | Consent versions are dated placeholders until brief item B8                                                                                                                                                                        |
+| S03-20         | The Workspace step asks for the billing country, which the schema needs                                                                                                                                                            |
+| S03-21         | URLs carry the workspace id. Integrations (Phase 2) and Branding (step 13) are left out of the shell                                                                                                                               |
+
+### Test results (15 Dec 2026)
+
+Run on `step-03/workspaces-and-shell` at `a709831`, with Node 24.24.0 and pnpm 12.29.0:
+
+| Check                | Command                                                         | Result                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Type check           | `pnpm typecheck`                                                | Pass: 13 of 13 tasks                                                                                                                          |
+| Lint                 | `pnpm lint`                                                     | Pass: no errors, no warnings                                                                                                                  |
+| Formatting           | `pnpm format:check`                                             | Pass                                                                                                                                          |
+| Unit tests           | `pnpm test --force`                                             | Pass: 521 tests in 52 files (web 176, week1 174, config 62, pingback 27, fixture tools 23, db 16, seed 13, core 13, ui 9, emails 5, worker 3) |
+| Database integration | `vitest.int.config.ts` in `packages/db`, on a Postgres stand-in | Pass: 33 tests in 4 files; the team tests 6 times in a row                                                                                    |
+| Build                | `pnpm build`, with a marker as the service-role key             | Pass: web, worker, pingback                                                                                                                   |
+| Bundle               | `pnpm --filter @cq/web check:bundle`                            | Pass: the key is absent from the web app's source and build, marker included                                                                  |
+
+The web app's integration tests, `pnpm seed` and `pnpm test:rls` need the local Supabase stack in Docker, so they run in CI only. On GitHub Actions, every pull request of the step ran the type check, lint, unit tests, the build with the bundle check, the integration tests (the database, the web app, `pnpm seed` twice and the RLS suite), gitleaks and the service images, and was merged only when all passed.
+
+### Acceptance criteria (step file section 7)
+
+| #   | Criterion                                                                                                   | Status    | Evidence                                                                                                                                              |
+| --- | ----------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | On staging, sign-up and sign-in with Google, magic link, and email and password; passwords verified first   | Not met   | Built (#10). Magic link and password pass in CI on the local stack (`apps/web/test/auth.int.test.ts`). Staging and Google wait for the founders       |
+| 2   | Magic-link and invite emails come from our sending domain and pass SPF, DKIM and DMARC                      | Not met   | Waits for D1, then Resend and the settings in `docs/runbooks/auth.md` sections 4 and 7                                                                |
+| 3   | An agency or a brand workspace can be created; a brand workspace holds exactly one project                  | Met in CI | The Workspace step; `apps/web/test/workspaces.int.test.ts` creates both and is refused a second brand project; a trigger enforces it in the database  |
+| 4   | A Member cannot invite or open billing; an Admin cannot remove the Owner                                    | Met in CI | Hidden in the navigation, "no access" pages, API 403s, and refusals in the database (`workspaces.int.test.ts`, `packages/db/test/access.int.test.ts`) |
+| 5   | RLS suite: across workspaces, zero rows and no writes, through the API and in SQL with the user's JWT       | Met in CI | `pnpm test:rls` (S03-11), after `pnpm seed`                                                                                                           |
+| 6   | The service-role key is absent from the web bundle (automated check)                                        | Met       | `check:bundle` after a build with a marker, in CI and above                                                                                           |
+| 7   | Editing a prompt's text creates a new version; the old version stays readable                               | Met in CI | `edit_prompt_text`; the Prompts page's version history; `workspaces.int.test.ts` edits to version 2                                                   |
+| 8   | Invites expire, are single-use and are logged; member changes and deletion requests appear in the audit log | Met in CI | `access.int.test.ts` (expiry, single use) and `workspaces.int.test.ts` (email, link, replacement, cancelling, the log in words)                       |
+| 9   | Consent to the terms and privacy policy is stored with versions at sign-up                                  | Met in CI | `packages/db/test/sign-in.int.test.ts` and `auth.int.test.ts`                                                                                         |
+| 10  | `pnpm seed` creates the fictional agency, the three real-data projects and a brand workspace without errors | Met in CI | CI runs it twice; the second run replaces the first                                                                                                   |
+
+### Testing instructions (step file section 8)
+
+| #   | Instruction                                                                                                 | Result                                                                                                                                      |
+| --- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Run the RLS suite                                                                                           | Pass in CI                                                                                                                                  |
+| 2   | On staging, sign up with Google, a magic link and a password; check SPF, DKIM and DMARC                     | Waits for the staging project, Google and the domain                                                                                        |
+| 3   | Invite a second founder as Member; the Members and Billing pages are hidden and their API routes return 403 | Pass in CI on the local stack (`workspaces.int.test.ts`); on staging once deployed, with invite email set up                                |
+| 4   | Edit a seeded prompt's text; two versions exist                                                             | Pass in CI with a new prompt. With seeded data, locally: `pnpm seed`, sign in as Priya, Prompts, "Edit prompt" (the seed runs only locally) |
+| 5   | Request deletion as Owner; the audit-log entry and the scheduled state                                      | Pass in CI; Settings shows both                                                                                                             |
+
+### Requirements coverage
+
+| ID    | Status                | Note                                                                                                                                           |
+| ----- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| SP-02 | Partly                | All three ways are built; Google needs the founders' OAuth client, and nothing is on staging yet                                               |
+| SP-03 | Done for step 03      | Workspace, members with roles, projects, prompts, rivals, aliases, facts; checks and answers come with steps 04 and 05                         |
+| SP-04 | Done                  | Owner, Admin and Member, in the database and on screen; Client viewer is shown as "coming later" (Phase 2)                                     |
+| SP-05 | Done                  | RLS on every table, the RLS suite in CI, and no service key in the web app                                                                     |
+| SP-06 | Done                  | Invites by email; single sign-on comes later                                                                                                   |
+| SP-29 | Partly                | Invite emails go through Resend once the domain (D1) and keys are set; sign-in emails once Supabase's SMTP points at Resend                    |
+| SP-32 | Partly (step 15 adds) | RLS, sign-in limits, and the audit log for deletions and membership; billing joins it in step 15                                               |
+| SP-33 | Partly                | Purpose shown, consent recorded with versions, deletion scheduled on request. The job that deletes comes with step 15; legal texts wait for B8 |
+| F2-01 | Schema done           | The setup screens are step 07's                                                                                                                |
+| F2-02 | Schema done           | The Prompts page lists the fields; scheduling is step 08's                                                                                     |
+| F2-03 | Partly (step 08 adds) | Branded prompts are recognised and listed apart; their own panel of numbers comes with tracking                                                |
+| F2-20 | Done                  | Every version stays readable on the Prompts page                                                                                               |
+
+### Issues and notes for later steps
+
+| #   | Kind                | Issue                                                                                                                                                                   | Suggested fix                                                                                                                                        |
+| --- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | CI                  | Supabase's local ports (543xx) lie inside Linux's range for outgoing connections, so `supabase start` can fail now and then with "address already in use" (once on #11) | If it happens again, reserve the ports in the integration job before `supabase start`: `sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329` |
+| 2   | Local testing       | This Mac has no Docker, so the web app's integration tests, the seed and the RLS suite have run only in CI                                                              | Install Docker Desktop to run them locally                                                                                                           |
+| 3   | Hand-off to step 07 | Only the seed creates projects and prompts; the Prompts page edits the text only                                                                                        | Guided setup adds both, with the other prompt fields                                                                                                 |
+| 4   | Hand-off to step 15 | Deletion is scheduled but nothing deletes yet; Usage and billing shows only the billing country                                                                         | Step 15's deletion job, plans and invoices                                                                                                           |
+| 5   | Open proposals      | Role permissions beyond "Owner holds billing", the 7-day invite expiry and the 30-day deletion notice are proposals (section 10)                                        | Founders confirm or adjust                                                                                                                           |
+| 6   | Email limits        | Resend's free plan sends 100 emails a day, shared by invites and sign-in emails                                                                                         | Enough for staging; review before pilots                                                                                                             |
+
+### To close Step 03
+
+| Task                                                                                                                                                                                              | Who                   | Needed for                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------------------------- |
+| Create the staging Supabase project and the `STAGING_DATABASE_URL` secret (`docs/runbooks/deployment.md`)                                                                                         | Founders              | Everything on staging             |
+| Set up its Auth as `docs/runbooks/auth.md` sections 1 to 6 describe: URLs, email sign-in, templates, rate limits, and Google with an OAuth client the founders own                                | Founders              | Criterion 1, instruction 2        |
+| Decide D1 (the domain). Verify it in Resend (SPF, DKIM, DMARC), point Supabase's SMTP at Resend, and set `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL` in Vercel (auth.md sections 4 and 7)        | Founders              | Criterion 2, instructions 2 and 3 |
+| Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in Vercel                                                                                                                                              | Founders              | The staging deploy                |
+| Approve applying the migrations and deploying step 03 to staging. Claude then runs the migrations workflow and moves the `staging` branch; the founders run testing instructions 2, 3 and 5 there | Founders, then Claude | Criteria 1 and 2                  |
+| Confirm or adjust the proposals: role permissions, 7-day invites, 30-day deletion notice                                                                                                          | Founders              | Section 10                        |
+
+## Next step: Step 04 — Collection pipeline
+
+**Waiting for the founders' go-ahead; nothing of it is started.** It needs step 01 (Railway, R2, secrets), step 03 (projects and prompts) and the DataForSEO key, and it calls DataForSEO, so its live checks wait for the top-up (S02-01).
