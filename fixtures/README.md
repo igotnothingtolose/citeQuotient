@@ -14,6 +14,7 @@ Real test data that every step tests against, copied from the founders' test-dat
 | `dataforseo-2026-12-04/live_checks.json`                                   | What 6 prompts (A01, A03, A07, B01, B04, C01) showed on the live sites, asked once each in signed-out browsers from Noida on 4–5 December 2026                                 |
 | `dataforseo-2026-12-04/comparison.csv`                                     | `run_test.py compare`: DataForSEO against the live checks, and the failed Bright Data trial (Bright Data was dropped, decision R-02)                                           |
 | `dataforseo-sandbox/raw/*.json`                                            | DataForSEO Sandbox answers under the same 360 names. **Dummy data**: for contract tests of the response shape only, never for numbers                                          |
+| `spec-examples/worked-examples.json`                                       | The requirements' worked examples (step 06 section 5) as test vectors for the metric layer in `packages/core`, with their inputs and expected values                           |
 | `MANIFEST.sha256`                                                          | SHA-256 of every file above and of `tools/run_test/run_test.py` and its `README.md`                                                                                            |
 
 ## Labels (step 05)

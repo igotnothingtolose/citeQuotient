@@ -7,3 +7,4 @@ export * from './bot';
 export * from './urls';
 export * from './citations';
 export * from './extraction';
+export * from './metrics';

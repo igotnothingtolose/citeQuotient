@@ -1,0 +1,271 @@
+import { RUNS_PER_CHECK, type Engine } from '../scope';
+import { answersState, brandsOnce, isValid, type BrandRole, type MetricAnswer } from './input';
+import { numberValue, stateValue, type MetricState, type MetricValue } from './value';
+
+/*
+ * Who wins each question (F1, F4; step 06 section 4.3; F4-02, F4-04, F4-10): presence, the winner
+ * rule and its ties, client and rival labels, gaps, gap rate, head-to-head, open questions and the
+ * new-brand threshold. A cell is one prompt on one engine in one check.
+ */
+
+/** One brand's presence in a cell. */
+export interface CellBrand {
+  readonly key: string;
+  readonly brand_id: string | null;
+  readonly name: string;
+  readonly role: BrandRole;
+  /** Valid runs that name it. */
+  readonly k: number;
+  /** Mean position over the runs that name it; null when no run does. */
+  readonly average_position: number | null;
+}
+
+export interface Cell {
+  readonly prompt_id: string;
+  readonly engine: Engine;
+  /** Why the cell has no value (no AI Overview, not enough runs, …), or null. */
+  readonly state: MetricState | null;
+  /** Valid runs in the cell. */
+  readonly runs: number;
+  /** Every brand named in at least one valid run, best average position first. */
+  readonly brands: readonly CellBrand[];
+}
+
+/** π_b(p, e) = k ÷ 3. */
+export const presence = (k: number, runs: number = RUNS_PER_CHECK): number => k / runs;
+
+/** Present in at least 2 of 3 runs: the bar for a win and for a gap. */
+export const WIN_PRESENCE = 2 / 3;
+const EPSILON = 1e-9;
+
+/** Builds a cell from the answers of one prompt on one engine. */
+export function cellOf(prompt_id: string, engine: Engine, answers: readonly MetricAnswer[]): Cell {
+  const valid = answers.filter(isValid);
+  const sums = new Map<string, { brand: CellBrand; positions: number[] }>();
+  for (const answer of valid) {
+    for (const brand of brandsOnce(answer)) {
+      const known = sums.get(brand.key);
+      if (known) known.positions.push(brand.position);
+      else
+        sums.set(brand.key, {
+          brand: {
+            key: brand.key,
+            brand_id: brand.brand_id,
+            name: brand.name,
+            role: brand.role,
+            k: 0,
+            average_position: null,
+          },
+          positions: [brand.position],
+        });
+    }
+  }
+  const brands = [...sums.values()]
+    .map(({ brand, positions }) => ({
+      ...brand,
+      k: positions.length,
+      average_position: positions.reduce((a, b) => a + b, 0) / positions.length,
+    }))
+    .sort(
+      (a, b) =>
+        (a.average_position ?? Infinity) - (b.average_position ?? Infinity) ||
+        b.k - a.k ||
+        a.name.localeCompare(b.name),
+    );
+  return { prompt_id, engine, state: answersState(answers), runs: valid.length, brands };
+}
+
+export const brandInCell = (cell: Cell, key: string): CellBrand | undefined =>
+  cell.brands.find((brand) => brand.key === key);
+
+const kIn = (cell: Cell, key: string): number => brandInCell(cell, key)?.k ?? 0;
+
+export interface Winner {
+  /** One brand, or several when the win is shared. */
+  readonly brands: readonly CellBrand[];
+  readonly shared: boolean;
+}
+
+/**
+ * The winner rule (F1, F4-02): among brands with π ≥ 2/3, the best (lowest) average position;
+ * ties go to the higher share of voice (in one cell, the brand named in more runs), then the win
+ * is shared. Null when nobody qualifies, or the cell has no value.
+ */
+export function winnerOf(cell: Cell): Winner | null {
+  if (cell.state) return null;
+  const candidates = cell.brands.filter(
+    (brand) => presence(brand.k) >= WIN_PRESENCE - EPSILON && brand.average_position !== null,
+  );
+  if (candidates.length === 0) return null;
+  const best = Math.min(...candidates.map((brand) => brand.average_position ?? Infinity));
+  const atBest = candidates.filter((brand) => (brand.average_position ?? Infinity) - best < EPSILON);
+  const mostRuns = Math.max(...atBest.map((brand) => brand.k));
+  const winners = atBest.filter((brand) => brand.k === mostRuns);
+  return { brands: winners, shared: winners.length > 1 };
+}
+
+export const winsCell = (cell: Cell, key: string): boolean =>
+  winnerOf(cell)?.brands.some((brand) => brand.key === key) ?? false;
+
+/** F4-04's client labels. */
+export const CLIENT_LABELS = ['strong', 'weak', 'missing', 'open'] as const;
+export type ClientLabel = (typeof CLIENT_LABELS)[number];
+
+export const CLIENT_LABEL_NAMES: Readonly<Record<ClientLabel, string>> = {
+  strong: 'Strong',
+  weak: 'Weak',
+  missing: 'Missing',
+  open: 'Open',
+};
+
+/**
+ * Open (no winner); Strong (the client wins, alone or shared); Weak (another brand wins, the client
+ * is named in 1–3 runs); Missing (another brand wins, the client in no run). Null for a cell with
+ * no value, which keeps its own state.
+ */
+export function clientLabel(cell: Cell, clientKey: string): ClientLabel | null {
+  if (cell.state) return null;
+  const winner = winnerOf(cell);
+  if (!winner) return 'open';
+  if (winner.brands.some((brand) => brand.key === clientKey)) return 'strong';
+  return kIn(cell, clientKey) > 0 ? 'weak' : 'missing';
+}
+
+/** Step 11's per-rival labels; `even` is the exact tie the requirements leave open (decision S06-09). */
+export const RIVAL_LABELS = [
+  'they_win_you_absent',
+  'they_rank_higher',
+  'you_rank_higher',
+  'even',
+  'you_win',
+  'nobody_wins',
+] as const;
+export type RivalLabel = (typeof RIVAL_LABELS)[number];
+
+export const RIVAL_LABEL_NAMES: Readonly<Record<RivalLabel, string>> = {
+  they_win_you_absent: "They win, you're absent",
+  they_rank_higher: 'Both present, they rank higher',
+  you_rank_higher: 'Both present, you rank higher',
+  even: 'Both present, level',
+  you_win: 'You win',
+  nobody_wins: 'Nobody wins',
+};
+
+/** Which of two brands present in a cell ranks higher: better average position, then more runs. */
+function compareInCell(a: CellBrand, b: CellBrand): number {
+  const byPosition = (a.average_position ?? Infinity) - (b.average_position ?? Infinity);
+  if (Math.abs(byPosition) > EPSILON) return byPosition;
+  return b.k - a.k;
+}
+
+/** A rival against the client in one cell. */
+export function rivalLabel(cell: Cell, rivalKey: string, clientKey: string): RivalLabel | null {
+  if (cell.state) return null;
+  const rival = brandInCell(cell, rivalKey);
+  const client = brandInCell(cell, clientKey);
+  if (rival && presence(rival.k) >= WIN_PRESENCE - EPSILON && !client) return 'they_win_you_absent';
+  if (rival && client) {
+    const order = compareInCell(rival, client);
+    return order < 0 ? 'they_rank_higher' : order > 0 ? 'you_rank_higher' : 'even';
+  }
+  if (winsCell(cell, clientKey)) return 'you_win';
+  return 'nobody_wins';
+}
+
+/** A gap (F4-10): the rival in at least 2 runs, the client in none. */
+export const isGap = (cell: Cell, rivalKey: string, clientKey: string): boolean =>
+  !cell.state && presence(kIn(cell, rivalKey)) >= WIN_PRESENCE - EPSILON && kIn(cell, clientKey) === 0;
+
+/**
+ * Gap rate = G_r ÷ (P × E): the cells passed are every non-branded prompt on every engine, so a
+ * cell with no value still counts in P × E. "No non-branded prompts" when there are none.
+ */
+export function gapRate(cells: readonly Cell[], rivalKey: string, clientKey: string): MetricValue {
+  if (cells.length === 0) return stateValue('no_non_branded_prompts');
+  const gaps = cells.filter((cell) => isGap(cell, rivalKey, clientKey)).length;
+  return numberValue({ value: gaps / cells.length, numerator: gaps, denominator: cells.length });
+}
+
+/**
+ * Head-to-head H_r = cells where both appear and the rival ranks higher ÷ cells where both appear.
+ * "Not mentioned" when they never appear together.
+ */
+export function headToHead(cells: readonly Cell[], rivalKey: string, clientKey: string): MetricValue {
+  let both = 0;
+  let rivalHigher = 0;
+  for (const cell of cells) {
+    if (cell.state) continue;
+    const rival = brandInCell(cell, rivalKey);
+    const client = brandInCell(cell, clientKey);
+    if (!rival || !client) continue;
+    both += 1;
+    if (compareInCell(rival, client) < 0) rivalHigher += 1;
+  }
+  if (both === 0) return stateValue('not_mentioned');
+  return numberValue({ value: rivalHigher / both, numerator: rivalHigher, denominator: both });
+}
+
+/** Open questions: cells with a value and no winner, the cheapest to win (F4-10). */
+export const openQuestions = (cells: readonly Cell[]): Cell[] =>
+  cells.filter((cell) => !cell.state && winnerOf(cell) === null);
+
+/** Counts of each client label over the cells with a value. */
+export function clientLabelCounts(cells: readonly Cell[], clientKey: string): Record<ClientLabel, number> {
+  const counts: Record<ClientLabel, number> = { strong: 0, weak: 0, missing: 0, open: 0 };
+  for (const cell of cells) {
+    const label = clientLabel(cell, clientKey);
+    if (label) counts[label] += 1;
+  }
+  return counts;
+}
+
+/** A brand enters the new-brand queue at f ≥ 2% of valid answers, or in 3 or more prompts. */
+export const NEW_BRAND_SHARE = 0.02;
+export const NEW_BRAND_PROMPTS = 3;
+/** F7 alerts on a new rival only if it was under 1% in each of the previous 4 weeks. */
+export const NEW_RIVAL_PREVIOUS_SHARE = 0.01;
+export const NEW_RIVAL_PREVIOUS_WEEKS = 4;
+
+export interface NewBrandSignal {
+  /** f = valid answers naming the brand ÷ valid answers. */
+  readonly f: number | null;
+  readonly answers: number;
+  readonly prompts: number;
+  readonly queued: boolean;
+}
+
+export function newBrandSignal(input: {
+  readonly named: number;
+  readonly valid: number;
+  readonly prompts: number;
+}): NewBrandSignal {
+  const f = input.valid > 0 ? input.named / input.valid : null;
+  return {
+    f,
+    answers: input.named,
+    prompts: input.prompts,
+    queued: (f !== null && f >= NEW_BRAND_SHARE) || input.prompts >= NEW_BRAND_PROMPTS,
+  };
+}
+
+/** The same signal from answers: a brand's key, counted over valid answers and distinct prompts. */
+export function newBrandSignalOf(answers: readonly MetricAnswer[], key: string): NewBrandSignal {
+  const valid = answers.filter(isValid);
+  const naming = valid.filter((answer) => brandsOnce(answer).some((brand) => brand.key === key));
+  return newBrandSignal({
+    named: naming.length,
+    valid: valid.length,
+    prompts: new Set(naming.map((answer) => answer.prompt_id)).size,
+  });
+}
+
+/**
+ * F7's new-rival condition: queued now, and under 1% in each of the previous weeks (up to 4) that
+ * have a value. Needs at least one previous week to call the brand new (rule logic in step 14).
+ */
+export function newRivalAlert(current: NewBrandSignal, previousShares: readonly (number | null)[]): boolean {
+  const previous = previousShares
+    .slice(-NEW_RIVAL_PREVIOUS_WEEKS)
+    .filter((share): share is number => share !== null);
+  return current.queued && previous.length > 0 && previous.every((share) => share < NEW_RIVAL_PREVIOUS_SHARE);
+}

@@ -58,6 +58,13 @@ export const JOB_NAMES = {
   extractBatchPoll: 'extract-batch-poll',
   /** extract, every minute: recompute the past extractions of projects whose lists changed (F3-14). */
   extractRecompute: 'extract-recompute',
+  /**
+   * metrics, every minute: compute the project weeks whose requests have been quiet for a moment
+   * (a check closed, or an extraction of a closed check changed) and store their values (step 06).
+   */
+  metricsDue: 'metrics-due',
+  /** metrics, monthly: re-estimate the noise parameters from the tracked weekly checks (F7-10). */
+  noiseEstimate: 'noise-estimate',
   /** fetch: one page for the page fetcher. */
   fetchPage: 'fetch-page',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */

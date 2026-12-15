@@ -1,0 +1,600 @@
+import { ENGINES, type Engine } from '../scope';
+import { SENTIMENTS } from '../extraction';
+import { rateVerdict, meanVerdict, NOISE_BAND_SIGMAS } from './change';
+import {
+  cellOf,
+  clientLabel,
+  clientLabelCounts,
+  gapRate,
+  headToHead,
+  isGap,
+  openQuestions,
+  rivalLabel,
+  winnerOf,
+  type Cell,
+} from './gaps';
+import { basisOf, type MetricAnswer } from './input';
+import { modelAnnotations, splitEngines, labelsByEngine } from './labels';
+import type { NoiseParams } from './noise';
+import { varianceOf } from './stats';
+import {
+  averagePosition,
+  citationRate,
+  citationShare,
+  citedNotNamed,
+  coverage,
+  designEffectFor,
+  mentionRate,
+  positionMoments,
+  sentimentShare,
+  shareOfVoice,
+  sourceMix,
+  SOURCE_TYPES,
+  type MetricOptions,
+  type SourceType,
+} from './tracking';
+import { numberValue, stateValue, withVerdict, type MetricBasis, type MetricValue } from './value';
+
+/*
+ * Materialisation (step 06 section 4.6): after a check closes, the `metrics` job turns a project's
+ * closed checks of one week into rows: values per prompt, engine and check date, and roll-ups by
+ * project, engine, intent, language and week (F2-09), with the F4 cells per check for step 11.
+ * Pure, so the worker, the recompute command and the tests all produce the same rows.
+ */
+
+export const METRIC_NAMES = [
+  'mention_rate',
+  'share_of_voice',
+  'share_of_voice_weighted',
+  'average_position',
+  'citation_rate',
+  'citation_share',
+  'sentiment_positive',
+  'sentiment_neutral',
+  'sentiment_negative',
+  'cited_not_named',
+  'coverage',
+  'source_business_profile',
+  'source_own',
+  'source_rival',
+  'source_community',
+  'source_third_party',
+  'cell',
+  'gap_rate',
+  'head_to_head',
+  'client_labels',
+  'open_questions',
+  'model_two_labels',
+  'model_label_changed',
+] as const;
+export type MetricName = (typeof METRIC_NAMES)[number];
+
+/** prompt: one prompt on one engine (or all engines) in one check; week: a roll-up of the week. */
+export const METRIC_GRAINS = ['prompt', 'week'] as const;
+export type MetricGrain = (typeof METRIC_GRAINS)[number];
+
+/** The metrics that get a verdict against last week (F2-11). */
+export const VERDICT_METRICS: ReadonlySet<MetricName> = new Set([
+  'mention_rate',
+  'share_of_voice',
+  'average_position',
+  'citation_rate',
+  'citation_share',
+  'sentiment_positive',
+  'sentiment_neutral',
+  'sentiment_negative',
+]);
+
+export interface PromptInfo {
+  readonly id: string;
+  readonly intent: string;
+  readonly language: string;
+  /** Names the client (F2-03): out of the headline numbers, in its own panel. */
+  readonly branded: boolean;
+}
+
+export interface CheckInput {
+  readonly id: string;
+  readonly prompt_id: string;
+  /** The day the check was scheduled for, `YYYY-MM-DD` (UTC). */
+  readonly checked_on: string;
+  /** Partial checks give values but no verdicts (F2-20, F7-09). */
+  readonly status: 'complete' | 'partial';
+  /** Every requested answer of the check: each engine × run, missing ones included. */
+  readonly answers: readonly MetricAnswer[];
+}
+
+/** A stored week-grain row of an earlier week, as verdicts read it. */
+export interface HistoryRow {
+  readonly week: string;
+  readonly engine: Engine | null;
+  readonly intent: string | null;
+  readonly language: string | null;
+  readonly branded: boolean;
+  readonly brand_id: string | null;
+  readonly model_label: string | null;
+  readonly metric: string;
+  readonly value: number | null;
+  readonly numerator: number | null;
+  readonly denominator: number | null;
+  readonly detail: Readonly<Record<string, unknown>> | null;
+}
+
+export interface ProjectWeekInput {
+  /** The week's Monday, `YYYY-MM-DD`. */
+  readonly week: string;
+  readonly clientBrandId: string;
+  readonly rivalBrandIds: readonly string[];
+  readonly prompts: ReadonlyMap<string, PromptInfo>;
+  /** The project's closed checks of the week. */
+  readonly checks: readonly CheckInput[];
+  /** Week-grain rows of up to the 4 previous weeks. */
+  readonly history: readonly HistoryRow[];
+  readonly noise: NoiseParams;
+}
+
+export interface MetricRow {
+  readonly grain: MetricGrain;
+  readonly week: string;
+  readonly check_id: string | null;
+  readonly checked_on: string | null;
+  readonly prompt_id: string | null;
+  /** Null: every engine together. */
+  readonly engine: Engine | null;
+  readonly intent: string | null;
+  readonly language: string | null;
+  readonly branded: boolean;
+  /** The tracked brand the value is about; null for values about the answers themselves. */
+  readonly brand_id: string | null;
+  /** Set only on the rows of an engine split by model label (SP-36). */
+  readonly model_label: string | null;
+  readonly metric: MetricName;
+  readonly result: MetricValue;
+  /** The 2σ band the verdict used, when there was one. */
+  readonly noise_band: number | null;
+  readonly detail: Readonly<Record<string, unknown>> | null;
+}
+
+/** The identity of a series across weeks. */
+export const seriesKey = (row: {
+  readonly engine: Engine | null;
+  readonly intent: string | null;
+  readonly language: string | null;
+  readonly branded: boolean;
+  readonly brand_id: string | null;
+  readonly model_label: string | null;
+  readonly metric: string;
+}): string =>
+  [
+    row.engine ?? '*',
+    row.intent ?? '*',
+    row.language ?? '*',
+    row.branded ? 'branded' : 'headline',
+    row.brand_id ?? '*',
+    row.model_label ?? '*',
+    row.metric,
+  ].join('\u0000');
+
+interface Scope {
+  readonly engine: Engine | null;
+  readonly intent: string | null;
+  readonly language: string | null;
+  readonly branded: boolean;
+  readonly model_label: string | null;
+}
+
+interface TaggedAnswer {
+  readonly answer: MetricAnswer;
+  readonly prompt: PromptInfo;
+  readonly partial: boolean;
+}
+
+const SOURCE_METRICS: Readonly<Record<SourceType, MetricName>> = {
+  business_profile: 'source_business_profile',
+  own: 'source_own',
+  rival: 'source_rival',
+  community: 'source_community',
+  third_party: 'source_third_party',
+};
+
+const SENTIMENT_METRICS = {
+  positive: 'sentiment_positive',
+  neutral: 'sentiment_neutral',
+  negative: 'sentiment_negative',
+} as const satisfies Record<(typeof SENTIMENTS)[number], MetricName>;
+
+/** Rows for one project's week: per prompt and check, and the roll-ups. */
+export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
+  const options: MetricOptions = { rho: input.noise.rho };
+  const client = input.clientBrandId;
+  const rows: MetricRow[] = [];
+  const tagged: TaggedAnswer[] = [];
+
+  for (const check of input.checks) {
+    const prompt = input.prompts.get(check.prompt_id);
+    if (!prompt) continue;
+    for (const answer of check.answers) tagged.push({ answer, prompt, partial: check.status === 'partial' });
+    rows.push(...promptRows(input, check, prompt, options));
+  }
+
+  const headline = tagged.filter((entry) => !entry.prompt.branded);
+  const branded = tagged.filter((entry) => entry.prompt.branded);
+  const scopes: Scope[] = [];
+  const base = { intent: null, language: null, model_label: null } as const;
+  for (const engine of [null, ...ENGINES]) scopes.push({ ...base, engine, branded: false });
+  for (const intent of distinct(headline.map((entry) => entry.prompt.intent)))
+    scopes.push({ ...base, engine: null, intent, branded: false });
+  for (const language of distinct(headline.map((entry) => entry.prompt.language)))
+    scopes.push({ ...base, engine: null, language, branded: false });
+  if (branded.length > 0)
+    for (const engine of [null, ...ENGINES]) scopes.push({ ...base, engine, branded: true });
+  const splits = splitEngines(headline.map((entry) => entry.answer));
+  for (const [engine, labels] of splits)
+    for (const label of labels) scopes.push({ ...base, engine, branded: false, model_label: label });
+
+  const history = new Map<string, HistoryRow[]>();
+  for (const row of [...input.history].sort((a, b) => a.week.localeCompare(b.week))) {
+    if (row.week >= input.week) continue;
+    const key = seriesKey(row);
+    history.set(key, [...(history.get(key) ?? []), row]);
+  }
+
+  for (const scope of scopes) {
+    const inScope = (scope.branded ? branded : headline).filter(
+      (entry) =>
+        (scope.engine === null || entry.answer.engine === scope.engine) &&
+        (scope.intent === null || entry.prompt.intent === scope.intent) &&
+        (scope.language === null || entry.prompt.language === scope.language) &&
+        (scope.model_label === null || entry.answer.model_label === scope.model_label),
+    );
+    const answers = inScope.map((entry) => entry.answer);
+    const partial = inScope.some((entry) => entry.partial);
+    const row = (
+      metric: MetricName,
+      brand_id: string | null,
+      result: MetricValue,
+      detail: Record<string, unknown> | null = null,
+    ): void => {
+      rows.push(
+        withChange(input, history, answers, partial, {
+          grain: 'week',
+          week: input.week,
+          check_id: null,
+          checked_on: null,
+          prompt_id: null,
+          ...scope,
+          brand_id,
+          metric,
+          result,
+          noise_band: null,
+          detail,
+        }),
+      );
+    };
+
+    // No non-branded prompts at all: the headline reads so, by engine and overall (F2-04).
+    if (!scope.branded && headline.length === 0) {
+      if (scope.intent === null && scope.language === null)
+        for (const metric of CLIENT_METRICS) row(metric, client, stateValue('no_non_branded_prompts'));
+      continue;
+    }
+    if (answers.length === 0) continue;
+
+    row('mention_rate', client, mentionRate(answers, client, options));
+    row('share_of_voice', client, shareOfVoice(answers, client, options));
+    row('share_of_voice_weighted', client, shareOfVoice(answers, client, { ...options, weighted: true }));
+    const position = averagePosition(answers, client, options);
+    row('average_position', client, position, momentsDetail(answers, client));
+    row('citation_rate', client, citationRate(answers, options));
+    row('citation_share', client, citationShare(answers, options));
+    for (const sentiment of SENTIMENTS)
+      row(SENTIMENT_METRICS[sentiment], client, sentimentShare(answers, client, sentiment, options));
+    row('cited_not_named', client, citedNotNamed(answers, client, options));
+    if (scope.model_label !== null) continue;
+
+    row('coverage', null, coverage(answers));
+    const basis = basisOf(answers);
+    const mix = sourceMix(answers);
+    for (const type of SOURCE_TYPES) {
+      row(
+        SOURCE_METRICS[type],
+        null,
+        mix.total === 0
+          ? stateValue('not_checked', basis)
+          : numberValue(
+              { value: mix.byType[type] / mix.total, numerator: mix.byType[type], denominator: mix.total },
+              basis,
+            ),
+        type === 'third_party' ? { subtypes: mix.bySubtype } : null,
+      );
+    }
+
+    // Rivals, and the F4 summary, by engine and overall.
+    if (scope.branded || scope.intent !== null || scope.language !== null) continue;
+    for (const rival of input.rivalBrandIds) {
+      row('mention_rate', rival, mentionRate(answers, rival, options));
+      row('share_of_voice', rival, shareOfVoice(answers, rival, options));
+      row('average_position', rival, averagePosition(answers, rival, options), momentsDetail(answers, rival));
+    }
+    const scoped = cellsOf(input, scope.engine);
+    const cells = scoped.map((entry) => entry.cell);
+    const cellBasis = basisOf(scoped.flatMap((entry) => entry.answers));
+    for (const rival of input.rivalBrandIds) {
+      row('gap_rate', rival, withBasis(gapRate(cells, rival, client), cellBasis));
+      row('head_to_head', rival, withBasis(headToHead(cells, rival, client), cellBasis), {
+        source_types_behind_wins: sourceMixBehindWins(scoped, rival),
+      });
+    }
+    const counts = clientLabelCounts(cells, client);
+    const labelled = counts.strong + counts.weak + counts.missing + counts.open;
+    row(
+      'client_labels',
+      client,
+      labelled === 0
+        ? stateValue('not_checked', cellBasis)
+        : numberValue(
+            { value: counts.strong / labelled, numerator: counts.strong, denominator: labelled },
+            cellBasis,
+          ),
+      { counts },
+    );
+    const open = openQuestions(cells);
+    row(
+      'open_questions',
+      null,
+      labelled === 0
+        ? stateValue('not_checked', cellBasis)
+        : numberValue(
+            { value: open.length / labelled, numerator: open.length, denominator: labelled },
+            cellBasis,
+          ),
+      { cells: open.map((cell) => ({ prompt_id: cell.prompt_id, engine: cell.engine })) },
+    );
+  }
+
+  // Model-label annotations (SP-36): two labels this week, or a change from last week.
+  const previousLabels = labelsFromHistory(input);
+  for (const annotation of modelAnnotations(
+    labelsByEngine(headline.map((entry) => entry.answer)),
+    previousLabels,
+  )) {
+    rows.push({
+      grain: 'week',
+      week: input.week,
+      check_id: null,
+      checked_on: null,
+      prompt_id: null,
+      engine: annotation.engine,
+      intent: null,
+      language: null,
+      branded: false,
+      brand_id: null,
+      model_label: null,
+      metric: annotation.kind === 'two_labels' ? 'model_two_labels' : 'model_label_changed',
+      result: numberValue({ value: annotation.labels.length }),
+      noise_band: null,
+      detail: { kind: annotation.kind, labels: annotation.labels, previous: annotation.previous },
+    });
+  }
+  return rows;
+}
+
+/** The client metrics of every headline roll-up. */
+const CLIENT_METRICS: readonly MetricName[] = [
+  'mention_rate',
+  'share_of_voice',
+  'share_of_voice_weighted',
+  'average_position',
+  'citation_rate',
+  'citation_share',
+  'sentiment_positive',
+  'sentiment_neutral',
+  'sentiment_negative',
+  'cited_not_named',
+];
+
+function distinct(values: readonly string[]): string[] {
+  return [...new Set(values)].sort();
+}
+
+const momentsDetail = (answers: readonly MetricAnswer[], key: string): Record<string, number> => {
+  const moments = positionMoments(answers, key);
+  return { sum_sq: moments.sum_sq };
+};
+
+/** Per prompt, engine and check date: the client's values, coverage, and the F4 cell. */
+function promptRows(
+  input: ProjectWeekInput,
+  check: CheckInput,
+  prompt: PromptInfo,
+  options: MetricOptions,
+): MetricRow[] {
+  const client = input.clientBrandId;
+  const rows: MetricRow[] = [];
+  for (const engine of [null, ...ENGINES]) {
+    const answers =
+      engine === null ? check.answers : check.answers.filter((answer) => answer.engine === engine);
+    if (answers.length === 0) continue;
+    const row = (
+      metric: MetricName,
+      brand_id: string | null,
+      result: MetricValue,
+      detail: Record<string, unknown> | null = null,
+    ): MetricRow => ({
+      grain: 'prompt',
+      week: input.week,
+      check_id: check.id,
+      checked_on: check.checked_on,
+      prompt_id: prompt.id,
+      engine,
+      intent: prompt.intent,
+      language: prompt.language,
+      branded: prompt.branded,
+      brand_id,
+      model_label: null,
+      metric,
+      result,
+      noise_band: null,
+      detail,
+    });
+    rows.push(
+      row('mention_rate', client, mentionRate(answers, client, options)),
+      row('share_of_voice', client, shareOfVoice(answers, client, options)),
+      row(
+        'average_position',
+        client,
+        averagePosition(answers, client, options),
+        momentsDetail(answers, client),
+      ),
+      row('citation_rate', client, citationRate(answers, options)),
+      row('coverage', null, coverage(answers)),
+    );
+    if (engine === null) continue;
+    const cell = cellOf(prompt.id, engine, answers);
+    rows.push(row('cell', null, withBasis(cellValue(cell), basisOf(answers)), cellDetail(input, cell)));
+  }
+  return rows;
+}
+
+/** Gives a value computed from cells or counts the basis of the answers behind it (DR-02). */
+const withBasis = (result: MetricValue, basis: MetricBasis): MetricValue => ({ ...result, ...basis });
+
+/** A cell's row value: its valid runs, or its state. */
+function cellValue(cell: Cell): MetricValue {
+  return cell.state ? stateValue(cell.state) : numberValue({ value: cell.runs });
+}
+
+/** What step 11 reads from a cell: every brand's presence, the winner and the labels. */
+function cellDetail(input: ProjectWeekInput, cell: Cell): Record<string, unknown> {
+  const client = input.clientBrandId;
+  const winner = winnerOf(cell);
+  return {
+    runs: cell.runs,
+    brands: cell.brands.map((brand) => ({
+      key: brand.key,
+      brand_id: brand.brand_id,
+      name: brand.name,
+      role: brand.role,
+      k: brand.k,
+      average_position: brand.average_position,
+    })),
+    winners: winner?.brands.map((brand) => brand.key) ?? [],
+    shared: winner?.shared ?? false,
+    client_label: clientLabel(cell, client),
+    rival_labels: Object.fromEntries(
+      input.rivalBrandIds.map((rival) => [rival, rivalLabel(cell, rival, client)]),
+    ),
+    gaps: input.rivalBrandIds.filter((rival) => isGap(cell, rival, client)),
+  };
+}
+
+/**
+ * One cell per non-branded prompt and engine (one engine, or every engine), from the latest closed
+ * check of each prompt in the week, with the answers behind it.
+ */
+function cellsOf(
+  input: ProjectWeekInput,
+  engine: Engine | null,
+): { readonly cell: Cell; readonly answers: readonly MetricAnswer[] }[] {
+  const latest = new Map<string, CheckInput>();
+  for (const check of input.checks) {
+    if (input.prompts.get(check.prompt_id)?.branded !== false) continue;
+    const known = latest.get(check.prompt_id);
+    if (!known || known.checked_on < check.checked_on) latest.set(check.prompt_id, check);
+  }
+  const cells: { cell: Cell; answers: MetricAnswer[] }[] = [];
+  for (const promptId of [...latest.keys()].sort()) {
+    const check = latest.get(promptId);
+    if (!check) continue;
+    for (const each of engine === null ? ENGINES : [engine]) {
+      const answers = check.answers.filter((answer) => answer.engine === each);
+      if (answers.length > 0) cells.push({ cell: cellOf(promptId, each, answers), answers });
+    }
+  }
+  return cells;
+}
+
+/** F4's "source types behind wins": the source mix of the answers in the cells the rival wins. */
+function sourceMixBehindWins(
+  cells: readonly { readonly cell: Cell; readonly answers: readonly MetricAnswer[] }[],
+  rival: string,
+): Record<string, unknown> {
+  const won = cells.filter(({ cell }) => winnerOf(cell)?.brands.some((brand) => brand.key === rival));
+  const mix = sourceMix(won.flatMap(({ answers }) => answers));
+  return { cells: won.length, total: mix.total, by_type: mix.byType, by_subtype: mix.bySubtype };
+}
+
+/** Last week's disclosed labels per engine, read from its stored rows. */
+function labelsFromHistory(input: ProjectWeekInput): Map<Engine, string[]> {
+  const weeks = input.history.map((row) => row.week).filter((week) => week < input.week);
+  const last = weeks.sort().at(-1);
+  const labels = new Map<Engine, string[]>();
+  if (!last) return labels;
+  for (const row of input.history) {
+    if (row.week !== last || row.metric !== 'coverage' || row.engine === null || row.branded) continue;
+    if (row.intent !== null || row.language !== null || row.model_label !== null) continue;
+    const listed = row.detail?.labels;
+    if (Array.isArray(listed))
+      labels.set(row.engine, listed.filter((l): l is string => typeof l === 'string').sort());
+  }
+  return labels;
+}
+
+/** Adds last week's comparison: the verdict, and the band it used (F2-11, section 4.7). */
+function withChange(
+  input: ProjectWeekInput,
+  history: ReadonlyMap<string, readonly HistoryRow[]>,
+  answers: readonly MetricAnswer[],
+  partial: boolean,
+  row: MetricRow,
+): MetricRow {
+  // Coverage rows carry the week's disclosed labels, so next week can see a change of model.
+  if (row.metric === 'coverage' && row.engine !== null) {
+    const labels = labelsByEngine(answers).get(row.engine) ?? [];
+    return { ...row, detail: { ...(row.detail ?? {}), labels } };
+  }
+  if (!VERDICT_METRICS.has(row.metric) || row.result.value === null || partial) return row;
+  const past = (history.get(seriesKey(row)) ?? []).filter((entry) => entry.value !== null);
+  const last = past.at(-1);
+  const sigma = input.noise.sigma(row.engine ?? 'all', row.metric);
+  const band = sigma === null ? null : NOISE_BAND_SIGMAS * sigma;
+  const lastWeek = previousWeek(input.week);
+  if (!last || last.week !== lastWeek)
+    return { ...row, result: withVerdict(row.result, 'baseline'), noise_band: band };
+  const deff = designEffectFor(answers, input.noise.rho);
+  const values = past.slice(-4).map((entry) => entry.value ?? 0);
+  if (row.metric === 'average_position') {
+    const current = {
+      count: row.result.denominator ?? 0,
+      sum: row.result.numerator ?? 0,
+      sum_sq: sumSq(row.detail),
+    };
+    const before = { count: last.denominator ?? 0, sum: last.numerator ?? 0, sum_sq: sumSq(last.detail) };
+    if (current.count === 0 || before.count === 0) return row;
+    const verdict = meanVerdict({ current, previous: before, deff, history: values, sigma });
+    return { ...row, result: withVerdict(row.result, verdict.verdict), noise_band: band };
+  }
+  const current = { x: row.result.numerator ?? 0, n: row.result.denominator ?? 0 };
+  const before = { x: last.numerator ?? 0, n: last.denominator ?? 0 };
+  if (current.n <= 0 || before.n <= 0) return row;
+  const verdict = rateVerdict({ current, previous: before, deff, history: values, sigma });
+  return { ...row, result: withVerdict(row.result, verdict.verdict), noise_band: band };
+}
+
+const sumSq = (detail: Readonly<Record<string, unknown>> | null): number => {
+  const value = detail?.sum_sq;
+  return typeof value === 'number' ? value : 0;
+};
+
+/** The Monday before a `YYYY-MM-DD` Monday. */
+export function previousWeek(week: string): string {
+  const date = new Date(`${week}T00:00:00Z`);
+  return new Date(date.getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** For tests and screens: the spread of positions behind an average-position row. */
+export function positionSpread(row: Pick<MetricRow, 'result' | 'detail'>): number | null {
+  const count = row.result.denominator ?? 0;
+  if (count < 2) return null;
+  return Math.sqrt(varianceOf({ count, sum: row.result.numerator ?? 0, sum_sq: sumSq(row.detail) }));
+}
