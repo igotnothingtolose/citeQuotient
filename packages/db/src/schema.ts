@@ -1,4 +1,17 @@
-import { ANSWER_STATUSES, ENGINES, LANGUAGES, MARKETS, PROVIDER_QUEUES, PROVIDERS } from '@cq/core';
+import {
+  ANSWER_STATUSES,
+  CITATION_CLASSES,
+  ENGINES,
+  EXTRACTION_STATUSES,
+  FACT_FIELDS,
+  LANGUAGES,
+  LLM_PROVIDERS,
+  LLM_TIMINGS,
+  MARKETS,
+  PROVIDER_QUEUES,
+  PROVIDERS,
+  SOURCE_SUBTYPES,
+} from '@cq/core';
 import { sql } from 'drizzle-orm';
 import {
   bigint,
@@ -65,14 +78,7 @@ export const brandRole = pgEnum('brand_role', ['client', 'rival']);
 /** Who named the brand: a person, the client's website, AI answers, or a file import (the demo data). */
 export const brandSource = pgEnum('brand_source', ['user', 'website', 'answers', 'import']);
 export const aliasScript = pgEnum('alias_script', ['latin', 'devanagari']);
-export const factField = pgEnum('fact_field', [
-  'price',
-  'plan',
-  'location',
-  'service',
-  'founding_year',
-  'other',
-]);
+export const factField = pgEnum('fact_field', FACT_FIELDS);
 export const factSource = pgEnum('fact_source', ['website', 'user']);
 export const promptIntent = pgEnum('prompt_intent', ['discovery', 'comparison', 'problem', 'price', 'brand']);
 export const promptSchedule = pgEnum('prompt_schedule', ['weekly', 'daily']);
@@ -876,6 +882,237 @@ export const consents = pgTable(
   ],
 );
 
+// Step 05: extraction ----------------------------------------------------------------------------
+// One extraction per answer and project (section 4.4): the brands the answer names in order, how
+// it describes them, its sources classified for the project, the flags and the wrong-fact claims.
+// The workers write extractions; members read them, without the LLM record and its cost. When a
+// project's brands, aliases, rivals, domains, labels or facts change, a trigger files a recompute
+// request that the workers turn into re-mapped extractions (F3-14, F4-07).
+
+export const extractionStatus = pgEnum('extraction_status', EXTRACTION_STATUSES);
+export const llmTiming = pgEnum('llm_timing', LLM_TIMINGS);
+export const llmProvider = pgEnum('llm_provider', LLM_PROVIDERS);
+export const citationClass = pgEnum('citation_class', CITATION_CLASSES);
+export const sourceSubtype = pgEnum('source_subtype', SOURCE_SUBTYPES);
+/**
+ * A provider batch's life: `submitted` (the provider has it; the poll job asks until it ends),
+ * `ended` (its results are read and applied), or `failed` (the provider refused or lost it; its
+ * extractions went back to wait for the next batch).
+ */
+export const llmBatchState = pgEnum('llm_batch_state', ['submitted', 'ended', 'failed']);
+
+/**
+ * One weekly batch sent to the extraction model's batch API (SP-23, SP-37, F2-19). `items` lists
+ * each extraction in the order sent, with the short brand ids and facts sheet its request used, so
+ * results map back to the brands as they were (Gemini returns results by position).
+ */
+export const llmBatches = pgTable(
+  'llm_batches',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    provider: llmProvider().notNull(),
+    model: text().notNull(),
+    provider_batch_id: text().notNull(),
+    state: llmBatchState().notNull().default('submitted'),
+    /** [{extraction_id, ids: {b1: brand id, ...}, facts_hash}], in the order sent. */
+    items: jsonb().notNull(),
+    item_count: integer().notNull(),
+    submitted_at: at().notNull().defaultNow(),
+    polled_at: at(),
+    poll_count: integer().notNull().default(0),
+    ended_at: at(),
+    error: text(),
+  },
+  (t) => [
+    uniqueIndex('llm_batches_provider_batch_key').on(t.provider, t.provider_batch_id),
+    index('llm_batches_open_idx')
+      .on(t.submitted_at)
+      .where(sql`${t.state} = 'submitted'`),
+    check('llm_batches_items_array', sql`jsonb_typeof(${t.items}) = 'array'`),
+    check(
+      'llm_batches_item_count',
+      sql`${t.item_count} = jsonb_array_length(${t.items}) and ${t.item_count} > 0`,
+    ),
+    check('llm_batches_ended', sql`(${t.state} = 'submitted') = (${t.ended_at} is null)`),
+  ],
+);
+
+export const extractions = pgTable(
+  'extractions',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    answer_id: uuid()
+      .notNull()
+      .references(() => answers.id),
+    extractor_version: text().notNull(),
+    status: extractionStatus().notNull(),
+    /** The model whose output the extraction uses, as its provider labels it; null without one. */
+    llm_model: text(),
+    llm_timing: llmTiming(),
+    /** [{position, brand_id, name, role, first_offset, mention_count, spans, sentiment, phrases, found_by}] */
+    brands: jsonb().notNull().default([]),
+    /** Doubtful alias matches no stage confirmed: [{brand_id, alias, start, end, reason}]. */
+    review: jsonb().notNull().default([]),
+    /** Brands the project does not track, for step 11's queue (F4-11): [{name, first_offset, seen_by}]. */
+    new_brands: jsonb().notNull().default([]),
+    /** Statements about the client checked against its facts sheet: [{fact_field, claimed_value, contradicts, quote}]. */
+    claims: jsonb().notNull().default([]),
+    /** Every citation, classified for the project (F3-05 to F3-07). */
+    citations: jsonb().notNull().default([]),
+    /** Cited websites, each host once per class and brand, for domain shares (F3-06). */
+    domains: jsonb().notNull().default([]),
+    no_sources: boolean().notNull(),
+    cited_not_named: boolean().notNull(),
+    named_not_cited: boolean().notNull(),
+    /** Workers only: the skip rule, every call, the stored model output a recompute re-maps, why it failed. */
+    llm: jsonb().notNull(),
+    /** The facts sheet the claims were judged against; a change needs a new LLM call. */
+    facts_hash: text().notNull(),
+    /**
+     * A recompute asked for a new LLM call: the facts sheet changed, or an answer the skip rule
+     * passed now names a tracked brand. The row keeps its re-mapped content, and counts, until the
+     * call's result replaces it.
+     */
+    llm_queued: boolean().notNull().default(false),
+    /** The batch a weekly answer (or a queued call) waits for. */
+    batch_id: uuid().references(() => llmBatches.id, { onDelete: 'set null' }),
+    /** What this extraction's LLM calls cost, for the founders' cost view (WK-05). */
+    cost_micros: micros(),
+    currency: currency(),
+    /** When the content was last computed: extracted, or re-mapped by a recompute. */
+    extracted_at: at().notNull().defaultNow(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'extractions_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('extractions_answer_project_key').on(t.answer_id, t.project_id),
+    index('extractions_project_id_idx').on(t.project_id),
+    index('extractions_waiting_idx')
+      .on(t.created_at)
+      .where(sql`${t.status} = 'pending_llm' or ${t.llm_queued}`),
+    index('extractions_batch_id_idx')
+      .on(t.batch_id)
+      .where(sql`${t.batch_id} is not null`),
+    check('extractions_brands_array', sql`jsonb_typeof(${t.brands}) = 'array'`),
+    check('extractions_review_array', sql`jsonb_typeof(${t.review}) = 'array'`),
+    check('extractions_new_brands_array', sql`jsonb_typeof(${t.new_brands}) = 'array'`),
+    check('extractions_claims_array', sql`jsonb_typeof(${t.claims}) = 'array'`),
+    check('extractions_citations_array', sql`jsonb_typeof(${t.citations}) = 'array'`),
+    check('extractions_domains_array', sql`jsonb_typeof(${t.domains}) = 'array'`),
+    check('extractions_llm_object', sql`jsonb_typeof(${t.llm}) = 'object'`),
+    check(
+      'extractions_batch_only_waiting',
+      sql`${t.batch_id} is null or ${t.status} = 'pending_llm' or ${t.llm_queued}`,
+    ),
+    check('extractions_model_with_timing', sql`(${t.llm_model} is null) = (${t.llm_timing} is null)`),
+    check('extractions_cost_not_negative', sql`${t.cost_micros} >= 0`),
+  ],
+);
+
+/**
+ * A project's own labels for domains (F3-14), overriding every built-in rule: a partner's site as
+ * the client's, a site as a rival's, or a directory as a review site. Labels belong to the project
+ * and change only its own extractions.
+ */
+export const projectDomainLabels = pgTable(
+  'project_domain_labels',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    domain: text().notNull(),
+    class: citationClass().notNull(),
+    /** The rival the domain belongs to; for an own label, a sub-brand (empty means the client). */
+    brand_id: uuid(),
+    /** For a third-party label: what kind of site it is (empty means other). */
+    subtype: sourceSubtype(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'project_domain_labels_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'project_domain_labels_brand_fk',
+      columns: [t.brand_id, t.project_id],
+      foreignColumns: [brands.id, brands.project_id],
+    }).onDelete('cascade'),
+    uniqueIndex('project_domain_labels_project_domain_key').on(t.project_id, t.domain),
+    check('project_domain_labels_domain_format', sql`${t.domain} ~ ${sql.raw(`'${HOST_NAME}'`)}`),
+    check('project_domain_labels_rival_brand', sql`${t.class} <> 'rival' or ${t.brand_id} is not null`),
+    check('project_domain_labels_brand_class', sql`${t.brand_id} is null or ${t.class} in ('own', 'rival')`),
+    check('project_domain_labels_subtype_class', sql`${t.subtype} is null or ${t.class} = 'third_party'`),
+  ],
+);
+
+/**
+ * What the per-domain classifier learned about a site no list or project knows (F3-12): asked
+ * once, kept for every project. Sites are public, so the cache is shared; only workers use it.
+ */
+export const domainClasses = pgTable(
+  'domain_classes',
+  {
+    site: text().primaryKey(),
+    class: citationClass().notNull(),
+    subtype: sourceSubtype(),
+    model: text().notNull(),
+    classified_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    check('domain_classes_site_format', sql`${t.site} ~ ${sql.raw(`'${HOST_NAME}'`)}`),
+    check('domain_classes_learned_class', sql`${t.class} in ('community', 'third_party')`),
+    check('domain_classes_subtype_class', sql`${t.subtype} is null or ${t.class} = 'third_party'`),
+  ],
+);
+
+/**
+ * A project's past extractions to recompute (F3-14, F4-07), filed by triggers when its brands,
+ * aliases, rivals, domains, labels or facts change. A burst of edits shares one open request;
+ * `needs_llm` marks a facts change, the one change that needs new LLM calls.
+ */
+export const extractionRecomputes = pgTable(
+  'extraction_recomputes',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    needs_llm: boolean().notNull().default(false),
+    /** The tables whose changes filed or joined the request. */
+    reasons: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    requested_at: at().notNull().defaultNow(),
+    started_at: at(),
+    finished_at: at(),
+    extractions_updated: integer(),
+    llm_calls_queued: integer(),
+    error: text(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'extraction_recomputes_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('extraction_recomputes_open_key')
+      .on(t.project_id)
+      .where(sql`${t.started_at} is null`),
+    index('extraction_recomputes_waiting_idx')
+      .on(t.requested_at)
+      .where(sql`${t.finished_at} is null`),
+    check('extraction_recomputes_finished', sql`${t.finished_at} is null or ${t.started_at} is not null`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -913,3 +1150,9 @@ export type FetchMethod = (typeof fetchMethod.enumValues)[number];
 export type PageStatus = (typeof pageStatus.enumValues)[number];
 export type AlertKind = (typeof alertKind.enumValues)[number];
 export type DeadLetterState = (typeof deadLetterState.enumValues)[number];
+export type LlmBatch = typeof llmBatches.$inferSelect;
+export type ExtractionRow = typeof extractions.$inferSelect;
+export type ProjectDomainLabel = typeof projectDomainLabels.$inferSelect;
+export type DomainClass = typeof domainClasses.$inferSelect;
+export type ExtractionRecompute = typeof extractionRecomputes.$inferSelect;
+export type LlmBatchState = (typeof llmBatchState.enumValues)[number];

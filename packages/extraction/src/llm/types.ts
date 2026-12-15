@@ -1,4 +1,4 @@
-import type { LlmTiming } from '@cq/core';
+import type { LlmProvider, LlmTiming } from '@cq/core';
 
 /**
  * One model interface with an Anthropic and a Google implementation, so the extraction model is
@@ -11,7 +11,7 @@ import type { LlmTiming } from '@cq/core';
 export const EXTRACTION_MODELS = ['haiku-5.5', 'gemini-2.5-flash-lite'] as const;
 export type ExtractionModelId = (typeof EXTRACTION_MODELS)[number];
 
-export type Provider = 'anthropic' | 'google';
+export type Provider = LlmProvider;
 
 /** A JSON schema in the subset both providers' structured output accept. */
 export type JsonSchema = Readonly<Record<string, unknown>>;

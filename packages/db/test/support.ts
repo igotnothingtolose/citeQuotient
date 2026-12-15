@@ -174,6 +174,35 @@ export async function fillPipeline(
   return { taskId: task!.id, answerId: answer!.id, checkId: check!.id, linkId: link!.id };
 }
 
+/**
+ * Step 05's rows for one collected run: the answer's extraction for the project, a domain label
+ * (which files a recompute request, since the project now has an extraction), a learned domain and
+ * a provider batch, as the workers and a member write them.
+ */
+export async function fillExtraction(
+  tx: Tx,
+  workspaceId: string,
+  rows: { readonly projectId: string },
+  run: { readonly answerId: string },
+): Promise<void> {
+  await tx`
+    insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, llm_model,
+                                    llm_timing, brands, no_sources, cited_not_named, named_not_cited, llm,
+                                    facts_hash, cost_micros)
+    values (${workspaceId}, ${rows.projectId}, ${run.answerId}, '05.1', 'complete', 'claude-haiku-5-5', 'realtime',
+            ${tx.json([{ position: 1, brand_id: null, name: 'Corvana', role: 'client' }])}, false, false, false,
+            ${tx.json({ skipped: false, calls: [], output: null, factsHash: 'abc', failure: null })}, 'abc', 210)`;
+  await tx`
+    insert into public.project_domain_labels (workspace_id, project_id, domain, class, subtype)
+    values (${workspaceId}, ${rows.projectId}, ${`${randomUUID().slice(0, 8)}.example`}, 'third_party', 'directory')`;
+  await tx`
+    insert into public.domain_classes (site, class, subtype, model)
+    values (${`${randomUUID().slice(0, 8)}.example`}, 'third_party', 'news', 'claude-haiku-5-5')`;
+  await tx`
+    insert into public.llm_batches (provider, model, provider_batch_id, items, item_count)
+    values ('anthropic', 'claude-haiku-5-5', ${`msgbatch_${randomUUID()}`}, '[{}]', 1)`;
+}
+
 /** The workers' and founders' own rows: page cache, robots.txt, alerts, snapshots, dead letters. */
 export async function fillOperations(tx: Tx, founder: TestUser): Promise<void> {
   const url = `https://example.com/${randomUUID()}`;

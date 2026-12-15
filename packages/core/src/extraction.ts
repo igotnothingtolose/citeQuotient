@@ -19,3 +19,7 @@ export type ExtractionStatus = (typeof EXTRACTION_STATUSES)[number];
 /** How an LLM call was made: in real time (daily prompts, audits) or through a batch (weekly checks, F2-19). */
 export const LLM_TIMINGS = ['realtime', 'batch'] as const;
 export type LlmTiming = (typeof LLM_TIMINGS)[number];
+
+/** The providers behind the extraction model interface (SP-24). */
+export const LLM_PROVIDERS = ['anthropic', 'google'] as const;
+export type LlmProvider = (typeof LLM_PROVIDERS)[number];

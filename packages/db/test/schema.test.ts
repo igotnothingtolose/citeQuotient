@@ -1,6 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { LEGAL_DOCUMENTS } from '@cq/config/legal';
-import { ANSWER_STATUSES, ENGINES, LANGUAGES, MARKETS, PROVIDER_QUEUES, PROVIDERS } from '@cq/core';
+import {
+  ANSWER_STATUSES,
+  CITATION_CLASSES,
+  ENGINES,
+  EXTRACTION_STATUSES,
+  FACT_FIELDS,
+  LANGUAGES,
+  LLM_PROVIDERS,
+  LLM_TIMINGS,
+  MARKETS,
+  PROVIDER_QUEUES,
+  PROVIDERS,
+  SOURCE_SUBTYPES,
+} from '@cq/core';
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
 import * as schema from '../src/schema';
@@ -48,25 +61,33 @@ const STEP_04_SHARED = [
   'tasks',
 ];
 
+/** Step 05's tables that a workspace owns: its extractions, its domain labels, its recomputes. */
+const STEP_05_WORKSPACE = ['extraction_recomputes', 'extractions', 'project_domain_labels'];
+
+/** Step 05's tables for the workers alone: the shared domain cache and the provider batches. */
+const STEP_05_SHARED = ['domain_classes', 'llm_batches'];
+
+const SHARED = [...STEP_04_SHARED, ...STEP_05_SHARED];
+
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (step 03 and step 04, section 4.2 of each)', () => {
+describe('the schema (steps 03 to 05)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
-      [...STEP_03, ...STEP_04_WORKSPACE, ...STEP_04_SHARED].sort(),
+      [...STEP_03, ...STEP_04_WORKSPACE, ...STEP_05_WORKSPACE, ...SHARED].sort(),
     );
   });
 
   it('puts workspace_id on every table a workspace owns; consents belong to a person', () => {
-    for (const table of tables.filter((t) => !STEP_04_SHARED.includes(t.name))) {
+    for (const table of tables.filter((t) => !SHARED.includes(t.name))) {
       const key = table.name === 'workspaces' ? 'id' : table.name === 'consents' ? 'user_id' : 'workspace_id';
       expect(
         table.columns.map((column) => column.name),
         table.name,
       ).toContain(key);
     }
-    for (const name of STEP_04_SHARED) expect(columnsOf(name), name).not.toContain('workspace_id');
+    for (const name of SHARED) expect(columnsOf(name), name).not.toContain('workspace_id');
   });
 
   it('stores the model label, capture time and raw file on every answer (SP-36, SP-12)', () => {
@@ -79,6 +100,7 @@ describe('the schema (step 03 and step 04, section 4.2 of each)', () => {
     const costed = tables.filter((table) => table.columns.some((column) => column.name === 'cost_micros'));
     expect(costed.map((table) => table.name).sort()).toEqual([
       'answers',
+      'extractions',
       'page_fetches',
       'pages',
       'tasks',
@@ -96,6 +118,28 @@ describe('the schema (step 03 and step 04, section 4.2 of each)', () => {
     expect(schema.provider.enumValues).toEqual([...PROVIDERS]);
     expect(schema.answerStatus.enumValues).toEqual([...ANSWER_STATUSES]);
     expect(schema.providerQueue.enumValues).toEqual([...PROVIDER_QUEUES]);
+  });
+
+  it('takes extraction statuses, timings, providers, source classes and fact fields from @cq/core', () => {
+    expect(schema.extractionStatus.enumValues).toEqual([...EXTRACTION_STATUSES]);
+    expect(schema.llmTiming.enumValues).toEqual([...LLM_TIMINGS]);
+    expect(schema.llmProvider.enumValues).toEqual([...LLM_PROVIDERS]);
+    expect(schema.citationClass.enumValues).toEqual([...CITATION_CLASSES]);
+    expect(schema.sourceSubtype.enumValues).toEqual([...SOURCE_SUBTYPES]);
+    expect(schema.factField.enumValues).toEqual([...FACT_FIELDS]);
+  });
+
+  it('keeps what a recompute needs on every extraction (section 4.4)', () => {
+    expect(columnsOf('extractions')).toEqual(
+      expect.arrayContaining([
+        'extractor_version',
+        'llm_model',
+        'status',
+        'llm',
+        'facts_hash',
+        'cost_micros',
+      ]),
+    );
   });
 
   it('enables row-level security on every table in a migration (SP-05)', () => {
