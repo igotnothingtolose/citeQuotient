@@ -4,7 +4,7 @@ Read this first in every session. It holds the product, the rules that never ben
 
 ## Product
 
-CiteQuotient (working name; the domain, decision D1, is still open) shows agencies and brands how AI answer engines talk about them. Phase 1 is one loop of 8 features — F1 Instant audit, F2 Tracking, F3 Evidence, F4 Competitor gaps, F5 Source gaps and fixes, F6 Client reports, F7 Alerts, F8 Onboarding, usage and billing — that lets an agency audit a prospect, track a client, see the evidence, act on gaps and report the results. It measures **4 engines** (ChatGPT, Gemini, Google AI Overviews, Google AI Mode) in **3 markets** (India, US, UK) with prompts in English, Hindi and Hinglish, **at country level** (SC-01, SC-02, SC-03). Answers come from DataForSEO for all four engines.
+CiteQuotient (domain `citequotient.com`, decision FD-01) shows agencies and brands how AI answer engines talk about them. Phase 1 is one loop of 8 features — F1 Instant audit, F2 Tracking, F3 Evidence, F4 Competitor gaps, F5 Source gaps and fixes, F6 Client reports, F7 Alerts, F8 Onboarding, usage and billing — that lets an agency audit a prospect, track a client, see the evidence, act on gaps and report the results. It measures **4 engines** (ChatGPT, Gemini, Google AI Overviews, Google AI Mode) in **3 markets** (India, US, UK) with prompts in English, Hindi and Hinglish, **at country level** (SC-01, SC-02, SC-03). Answers come from DataForSEO for all four engines.
 
 The clickable prototype is the visual specification: https://claude.ai/artifact/Bw1sQy4BKpQNCigu9eU5hV. Screens must match it. The requirements are the Phase 1 Implementation Report (rev 130): https://claude.ai/artifact/1MLhBg4t5iHDvWWCH6dyU3.
 

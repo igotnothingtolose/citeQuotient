@@ -121,7 +121,7 @@ Both services are Docker images built from `apps/worker/Dockerfile` and `apps/pi
 
 ### One-time setup
 
-A founder does this, or Claude with a Railway project token the founders create for it. Staging was set up on 14 Dec 2026 by Claude, in the Railway dashboard a founder had signed in to: project `citequotient`, Railway's default region (US West), pingback domain https://pingback-staging.up.railway.app, nothing deployed yet.
+A founder does this, or Claude with a Railway project token the founders create for it. Staging was set up on 14 Dec 2026 by Claude, in the Railway dashboard a founder had signed in to: project `citequotient`, Railway's default region (US West), pingback domain https://pingback-staging.up.railway.app, nothing deployed yet. The founders decided on 16 Dec 2026 to move it to Southeast Asia (Singapore), nearest to Supabase in Mumbai, before the first deploy (FD-20): set each service's region in its settings.
 
 1. Create a Railway project and an environment named `staging`. The `production` environment stays empty until production is created, before pilots.
 2. In `staging`, add a **Redis** database from Railway's templates.
