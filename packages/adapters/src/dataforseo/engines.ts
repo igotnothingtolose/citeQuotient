@@ -74,6 +74,13 @@ export const PRICE_MICROS: Readonly<Record<ProviderQueue, Readonly<Record<Engine
   live: { chatgpt: 4000, gemini: 4000, ai_overview: 4000, ai_mode: 4000 },
 };
 
+/**
+ * Content Parsing, the page fetcher's fallback (step 04 section 4.10, SP-26): $0.00015 a page,
+ * $0.0015 with JavaScript, in millionths of a dollar. The cost recorded is the one DataForSEO
+ * returns; these list prices stand in only when a response carries none.
+ */
+export const CONTENT_PARSING_MICROS = { plain: 150, javascript: 1500 } as const;
+
 /** DataForSEO accepts at most 100 tasks in one task_post call (SP-10). */
 export const POST_BATCH = 100;
 

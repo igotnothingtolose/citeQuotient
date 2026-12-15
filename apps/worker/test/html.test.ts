@@ -1,0 +1,176 @@
+import { describe, expect, it } from 'vitest';
+import {
+  decodeBody,
+  decodeEntities,
+  looksLikeChallenge,
+  looksLikeChallengeText,
+  parseHtml,
+  parseJsonLd,
+  readHtml,
+} from '../src/fetcher/html';
+
+const ARTICLE = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Best CRM for small agencies &ndash; Example</title>
+  <meta name="description" content="How we compared five CRMs.">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Best CRM"}</script>
+  <script type="application/ld+json"><!-- {"@type":"Organization","name":"Example",} --></script>
+  <script type="application/ld+json">{ not json at all </script>
+  <script src="/app.js"></script>
+  <style>body { color: red }</style>
+</head>
+<body>
+  <header class="site-header"><a href="/">Home</a> <a href="/blog">Blog</a></header>
+  <nav><ul><li><a href="/a">Products</a></li><li><a href="/b">Pricing</a></li></ul></nav>
+  <div id="cookie-banner">We use cookies. <button>Accept</button></div>
+  <main>
+    <article>
+      <header><h1>Best CRM for small agencies</h1></header>
+      <p>We compared five CRMs on price, support &amp; reporting.</p>
+      <p>Our pick costs <b>$12</b> a month&nbsp;per seat.</p>
+      <ul><li>Fast setup</li><li>Good reports</li></ul>
+      <table><tr><th>Plan</th><th>Price</th></tr><tr><td>Starter</td><td>$12</td></tr></table>
+      <div class="share-buttons social"><a href="/x">Share</a><a href="/y">Tweet</a><a href="/z">Mail</a></div>
+      <pre>line one
+line two</pre>
+    </article>
+    <aside>Related: <a href="/other">Other post</a></aside>
+  </main>
+  <footer>© Example 2026 · <a href="/terms">Terms</a></footer>
+  <script>window.track && window.track();</script>
+</body>
+</html>`;
+
+describe('reader mode (SP-25)', () => {
+  const page = readHtml(ARTICLE);
+
+  it('keeps the main text and drops navigation, headers, footers, sidebars, banners and scripts', () => {
+    expect(page.text).toBe(
+      [
+        'Best CRM for small agencies',
+        'We compared five CRMs on price, support & reporting.',
+        'Our pick costs $12 a month per seat.',
+        '- Fast setup',
+        '- Good reports',
+        'Plan | Price',
+        'Starter | $12',
+        'line one',
+        'line two',
+      ].join('\n'),
+    );
+    for (const furniture of ['Home', 'Products', 'cookies', 'Related', 'Terms', 'Share', 'track', 'color']) {
+      expect(page.text).not.toContain(furniture);
+    }
+  });
+
+  it('reads the title, description and og:type', () => {
+    expect(page.title).toBe('Best CRM for small agencies – Example');
+    expect(page.description).toBe('How we compared five CRMs.');
+    expect(page.ogType).toBe('article');
+  });
+
+  it('parses every JSON-LD block that is JSON, forgiving comments and trailing commas', () => {
+    expect(page.jsonLd).toEqual([
+      { '@context': 'https://schema.org', '@type': 'Article', headline: 'Best CRM' },
+      { '@type': 'Organization', name: 'Example' },
+    ]);
+    expect(parseJsonLd('//<![CDATA[\n{"@type":"FAQPage"}\n//]]>')).toEqual([{ '@type': 'FAQPage' }]);
+    expect(parseJsonLd('{"description":"two\nlines"}')).toEqual([{ description: 'two lines' }]);
+    expect(parseJsonLd('')).toEqual([]);
+  });
+
+  it('counts scripts that run code, not data blocks', () => {
+    expect(page.scripts).toBe(2);
+  });
+
+  it('reads the body when there is no <main>, and one big <article> when there is one', () => {
+    const noMain = readHtml(
+      '<html><body><div class="menu"><a href="/1">One</a><a href="/2">Two</a><a href="/3">Three</a></div><p>Plain body text.</p></body></html>',
+    );
+    expect(noMain.text).toBe('Plain body text.');
+    const listing = readHtml(
+      `<body><article><p>${'a '.repeat(40)}</p></article><article><p>${'b '.repeat(40)}</p></article></body>`,
+    );
+    expect(listing.text).toContain('a a');
+    expect(listing.text).toContain('b b');
+  });
+
+  it('keeps a form that wraps the whole page, but drops a short one', () => {
+    const wrapped = readHtml(
+      `<body><form id="aspnetForm"><p>${'Real content. '.repeat(50)}</p></form><form><input name="q"> Search</form></body>`,
+    );
+    expect(wrapped.text).toContain('Real content.');
+    expect(wrapped.text).not.toContain('Search');
+  });
+
+  it('drops hidden elements', () => {
+    const page = readHtml(
+      '<body><p>Shown.</p><p hidden>Hidden.</p><div style="display: none">Gone.</div><p aria-hidden="true">Aria.</p></body>',
+    );
+    expect(page.text).toBe('Shown.');
+  });
+
+  it('copes with broken markup: unclosed paragraphs and list items, stray end tags, deep nesting', () => {
+    const broken = readHtml('<body><p>One<p>Two<ul><li>A<li>B</ul></div></span><div><p>Three</body>');
+    expect(broken.text).toBe('One\nTwo\n- A\n- B\nThree');
+    const deep = readHtml(`<body>${'<div>'.repeat(5000)}Deep text${'</div>'.repeat(5000)}</body>`);
+    expect(deep.text).toBe('Deep text');
+  });
+
+  it('never parses the inside of script, style or svg as markup', () => {
+    const root = parseHtml(
+      '<body><script>if (a < b) document.write("<p>fake</p>")</script><svg><text>Logo</text></svg><p>Real</p></body>',
+    );
+    expect(readHtml('<body><script>document.write("<p>fake</p>")</script><p>Real</p></body>').text).toBe(
+      'Real',
+    );
+    expect(JSON.stringify(root)).not.toContain('"tag":"text"');
+  });
+
+  it('falls back to og:title, then the first heading, for the title', () => {
+    expect(
+      readHtml('<head><meta property="og:title" content="OG title"></head><body><h1>H</h1></body>').title,
+    ).toBe('OG title');
+    expect(readHtml('<body><h1>Heading title</h1></body>').title).toBe('Heading title');
+  });
+});
+
+describe('character references and character sets', () => {
+  it('decodes numeric and common named references, and leaves unknown names alone', () => {
+    expect(decodeEntities('&lt;b&gt; &amp; &#169; &#xA9; &eacute; &rsquo; &#150; &notaname; &amp')).toBe(
+      '<b> & © © é ’ – &notaname; &',
+    );
+    expect(decodeEntities('a=1&b=2')).toBe('a=1&b=2');
+  });
+
+  it('reads the charset from the header, a <meta> tag or a byte-order mark', () => {
+    const latin = Buffer.from('<meta charset="windows-1252"><p>caf\xe9 \x93quoted\x94</p>', 'latin1');
+    expect(decodeBody(latin, 'text/html')).toContain('café “quoted”');
+    expect(decodeBody(Buffer.from('caf\xe9', 'latin1'), 'text/html; charset=ISO-8859-1')).toBe('café');
+    expect(decodeBody(Buffer.from('\ufeffhello', 'utf8'), 'text/html; charset=windows-1252')).toBe('hello');
+    expect(decodeBody(Buffer.from('नमस्ते', 'utf8'), null)).toBe('नमस्ते');
+    expect(decodeBody(Buffer.from('x', 'utf8'), 'text/html; charset=no-such-charset')).toBe('x');
+  });
+});
+
+describe('bot challenges', () => {
+  it('recognises challenge pages, not ordinary pages that load the same services', () => {
+    expect(looksLikeChallenge({ 'cf-mitigated': 'challenge' }, '')).toBe(true);
+    expect(looksLikeChallenge({}, '<html><head><title>Just a moment...</title></head></html>')).toBe(true);
+    expect(looksLikeChallenge({}, '<script src="https://geo.captcha-delivery.com/captcha/"></script>')).toBe(
+      true,
+    );
+    expect(
+      looksLikeChallenge(
+        {},
+        '<p>Hello</p><script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script>',
+      ),
+    ).toBe(false);
+    expect(looksLikeChallenge({}, `<p>${'Just a moment... '.repeat(10_000)}</p>`)).toBe(false);
+    expect(looksLikeChallengeText('Verifying you are human. This may take a few seconds.')).toBe(true);
+    expect(looksLikeChallengeText('Our CRM costs $12 a month.')).toBe(false);
+  });
+});
