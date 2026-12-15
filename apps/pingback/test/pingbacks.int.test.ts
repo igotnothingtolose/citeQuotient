@@ -59,6 +59,9 @@ describe('the pingback store on the collect queue (needs Redis)', () => {
       expect(await queue.getJobCounts('waiting')).toEqual({ waiting: 1 });
       const job = await queue.getJob(collectJobId('task-1'));
       expect(job?.name).toBe(PINGBACK_JOB);
+      // The worker's collect job retries with exponential back-off before it is a dead letter (SP-08).
+      expect(job?.opts.attempts).toBe(5);
+      expect(job?.opts.backoff).toMatchObject({ type: 'exponential', delay: 30_000 });
       expect(job?.data).toEqual({
         taskId: 'task-1',
         tag: 'Q01|chatgpt|1',

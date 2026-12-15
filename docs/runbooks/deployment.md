@@ -149,6 +149,21 @@ A founder does this, or Claude with a Railway project token the founders create 
 
    Railway sets `PORT` itself. Nothing else is entered until a later step starts using it (`docs/runbooks/secrets.md`). From step 02, pingback refuses to start in staging without `REDIS_URL` and `PINGBACK_SECRET`.
 
+   From step 04 the worker also needs these, entered before its step 04 deploy (it refuses to start in staging without them):
+
+   | Service | Variable                                      | Value                                                                                                      |
+   | ------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+   | worker  | `DATABASE_URL`                                | The staging Supabase connection string (Supabase → Connect → session pooler); it bypasses RLS: worker only |
+   | worker  | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`           | From the R2 token on `citequotient-staging` (below)                                                        |
+   | worker  | `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`           | The token's secret; `citequotient-staging`                                                                 |
+   | worker  | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`     | The founders' DataForSEO API login; rotate the password first (brief B1)                                   |
+   | worker  | `PINGBACK_SECRET`                             | The same value as pingback's: the worker puts it in each task's pingback URL                               |
+   | worker  | `PINGBACK_URL`                                | pingback's public address, `https://pingback-staging.up.railway.app`                                       |
+   | worker  | `APP_URL`                                     | The web app's public address; the page fetcher's user agent names `<APP_URL>/bot`                          |
+   | worker  | `DAILY_SPEND_BUDGET_USD`, `BALANCE_ALERT_USD` | Optional: the daily spend and the balance that alert the founders (5 and 10 when unset)                    |
+
+   Leave DataForSEO's IP allow-list off: Railway's Hobby plan has no fixed outbound addresses (step 04, risks). The rotated key and the spend and balance alerts are the guard until then.
+
 6. On `pingback`, Settings → Networking → **Generate Domain**, for a public `*.up.railway.app` HTTPS address.
 
 ### Deploying staging (after the founders approve the step)
@@ -173,7 +188,9 @@ railway up --service pingback --environment staging
 curl -s https://<pingback-domain>/health
 ```
 
-The answer is `{"status":"ok","service":"pingback"}`. The worker's logs end with `worker ready: 8 queues (...)`. A configuration problem stops either service with the variable names in its logs, and Railway restarts it up to 10 times.
+The answer is `{"status":"ok","service":"pingback"}`. The worker's logs end with `worker ready: 8 queues (...); processing submit, collect, alert, fetch` (from step 04). A configuration problem stops either service with the variable names in its logs, and Railway restarts it up to 10 times.
+
+From step 04 the worker posts every due task every 30 seconds, sweeps for missing pingbacks every 5 minutes, reads DataForSEO's error log every 30 minutes, and writes what `/admin` shows every 5 minutes. Each founder alert (low balance, payment required, IP refused, daily spend, failure rate per engine, queue delay) arrives as a new issue in the Sentry `worker` project, tagged `ops_alert`: keep the project's alert rule "a new issue is created → email" on, with the founders as recipients.
 
 To prove error reporting:
 
@@ -210,7 +227,7 @@ read -rs TEST_ROUTES_TOKEN
    curl -s -H "x-test-token: $TEST_ROUTES_TOKEN" "https://<pingback-domain>/debug/pingbacks"
    ```
 
-pingback's logs show one JSON line per call (`dataforseo_pingback_rejected`, then `dataforseo_pingback`), with the receive time and never the token. The `check-1` job stays on the `collect` queue, which nothing processes until step 04. Step 04 clears the step 02 jobs before its processor starts. Remove `TEST_ROUTES_TOKEN` once the step 02 timing test is done.
+pingback's logs show one JSON line per call (`dataforseo_pingback_rejected`, then `dataforseo_pingback`), with the receive time and never the token. The `check-1` job stays on the `collect` queue until step 04's worker runs: it then completes each step 02 job (this check's and the timing test's) as "not ours", because no task of ours has its id or tag, without calling DataForSEO; nothing needs clearing by hand. Remove `TEST_ROUTES_TOKEN` once the step 02 timing test is done.
 
 Each error appears in that service's Sentry project with environment `staging`.
 
@@ -225,7 +242,7 @@ A founder does this in the Cloudflare dashboard.
 1. Turn on R2. Cloudflare may ask for a payment method even for use inside the free allowance; the build stays far inside it.
 2. Create the bucket `citequotient-staging`, with location hint Asia-Pacific and the Standard storage class. Leave public access off: no `r2.dev` address and no custom domain.
 3. When step 02 needs it, create an R2 API token with **Object Read & Write** on `citequotient-staging` only. Cloudflare shows the secret access key once: keep it in the founders' password manager.
-4. Do not enter the values anywhere yet. A service receives `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` only when it starts reading them (`docs/runbooks/secrets.md`): the worker, in Railway's staging environment, in step 04.
+4. A service receives `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` only when it starts reading them (`docs/runbooks/secrets.md`): the worker, in Railway's staging environment, from step 04. The worker writes each raw DataForSEO answer to `raw/dataforseo/<engine>/<yyyy>/<mm>/<dd>/<task id>.json` before storing the answer.
 
 Production gets its own bucket, `citequotient-prod`, and its own token before pilots.
 

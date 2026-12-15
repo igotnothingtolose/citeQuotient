@@ -1,4 +1,4 @@
-import { QUEUE_PREFIX, type QueueName } from '@cq/core';
+import { JOB_NAMES, JOB_RETENTION, JOB_RETRIES, QUEUE_PREFIX, type QueueName } from '@cq/core';
 import { Queue, type JobType } from 'bullmq';
 import { Redis } from 'ioredis';
 
@@ -12,7 +12,7 @@ export interface Pingback {
 
 /**
  * Where pingbacks go: the `collect` queue, whose jobs fetch the finished task (SP-09). Step 02
- * only fills the queue; step 04 adds the processor that fetches each task.
+ * filled the queue; step 04's worker fetches each task, retrying with back-off (SP-08).
  */
 export interface PingbackStore {
   /** Queues one fetch per task id: a repeated pingback for the same task queues nothing new. */
@@ -23,7 +23,7 @@ export interface PingbackStore {
 }
 
 export const PINGBACK_QUEUE: QueueName = 'collect';
-export const PINGBACK_JOB = 'dataforseo-pingback';
+export const PINGBACK_JOB = JOB_NAMES.pingback;
 
 /** Every state a job can be in, so `list` still finds a pingback once step 04's processor has run it. */
 const LISTED_STATES: JobType[] = ['waiting', 'prioritized', 'delayed', 'active', 'completed', 'failed'];
@@ -77,7 +77,7 @@ export async function openPingbackStore(options: StoreOptions): Promise<Pingback
       const jobId = collectJobId(pingback.taskId);
       if (await queue.getJob(jobId)) return { duplicate: true };
       // Two simultaneous repeats can both get here; BullMQ still keeps one job per id.
-      await queue.add(PINGBACK_JOB, pingback, { jobId });
+      await queue.add(PINGBACK_JOB, pingback, { jobId, ...JOB_RETRIES, ...JOB_RETENTION });
       return { duplicate: false };
     },
 

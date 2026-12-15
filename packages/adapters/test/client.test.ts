@@ -243,6 +243,28 @@ describe('DataForSeoClient', () => {
     expect((posted as DataForSeoError).outcomeUnknown).toBe(true);
   });
 
+  it('reports the status code of a refused call, so the submit worker can pause or back off', async () => {
+    const refusedPost = async (answer: Response) =>
+      (await client(fakeFetch([answer]).fetch)
+        .postTasks('chatgpt', [{ keyword: 'q' }])
+        .catch((e: unknown) => e)) as DataForSeoError;
+    // Balance too low, as a whole-call status in an HTTP 200 answer and as HTTP 402.
+    expect(
+      (await refusedPost(json({ status_code: 40200, status_message: 'Payment Required.' }))).statusCode,
+    ).toBe(40200);
+    const payment = await refusedPost(
+      json({ status_code: 40210, status_message: 'Insufficient funds.' }, 402),
+    );
+    expect(payment).toMatchObject({ httpStatus: 402, statusCode: 40210, outcomeUnknown: false });
+    // An IP outside the allow-list, which DataForSEO answers with HTTP 403.
+    const ip = await refusedPost(json({ status_code: 40207, status_message: 'Access denied.' }, 403));
+    expect(ip).toMatchObject({ httpStatus: 403, statusCode: 40207 });
+    expect(ip.message).toBe("DataForSEO refused this server's IP address (40207, HTTP 403).");
+    // A refused login says nothing more than its HTTP status.
+    const login = await refusedPost(new Response('not json', { status: 401 }));
+    expect(login).toMatchObject({ httpStatus: 401, statusCode: undefined });
+  });
+
   it('reads the balance in millionths of a dollar', async () => {
     const { fetch, calls } = fakeFetch([
       json({ status_code: 20000, tasks: [{ result: [{ money: { balance: 49.8932 } }] }] }),

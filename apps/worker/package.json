@@ -16,12 +16,15 @@
   "dependencies": {
     "@sentry/node": "catalog:",
     "bullmq": "catalog:",
-    "ioredis": "catalog:"
+    "ioredis": "catalog:",
+    "postgres": "catalog:"
   },
   "devDependencies": {
+    "@cq/adapters": "workspace:*",
     "@cq/build-tools": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
+    "@cq/db": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

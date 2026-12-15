@@ -5,7 +5,9 @@
   "description": "Supabase Postgres: Drizzle schema, SQL migrations, RLS policies and checks, typed queries.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./pipeline": "./src/pipeline/index.ts",
+    "./testing": "./test/support.ts"
   },
   "scripts": {
     "generate": "drizzle-kit generate",
@@ -15,6 +17,7 @@
     "test:integration": "vitest run --config vitest.int.config.ts"
   },
   "dependencies": {
+    "@cq/adapters": "workspace:*",
     "@cq/core": "workspace:*",
     "drizzle-orm": "catalog:",
     "postgres": "catalog:"

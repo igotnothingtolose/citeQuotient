@@ -10,41 +10,44 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 03)
+### Today (step 04)
 
-| Variable                                  | web (Vercel)           | worker (Railway)          | pingback (Railway)          |
-| ----------------------------------------- | ---------------------- | ------------------------- | --------------------------- |
-| `APP_ENV`                                 | always in deployments  | always in deployments     | always in deployments       |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY`       | deployed               | —                         | —                           |
-| `REDIS_URL`                               | —                      | always                    | deployed                    |
-| `PINGBACK_SECRET`                         | **never**              | —                         | deployed                    |
-| `SENTRY_DSN`                              | deployed (web project) | deployed (worker project) | deployed (pingback project) |
-| `RESEND_API_KEY`, `EMAIL_FROM`, `APP_URL` | optional (invites)     | —                         | —                           |
-| `TEST_ROUTES_TOKEN`                       | optional               | —                         | optional                    |
-| `PORT`                                    | —                      | —                         | optional (Railway sets it)  |
-| `DATABASE_URL`                            | **never**              | —                         | —                           |
-| `SUPABASE_SERVICE_ROLE_KEY`               | **never**              | —                         | —                           |
-| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | **never**              | —                         | **never**                   |
+| Variable                                                                 | web (Vercel)           | worker (Railway)          | pingback (Railway)          |
+| ------------------------------------------------------------------------ | ---------------------- | ------------------------- | --------------------------- |
+| `APP_ENV`                                                                | always in deployments  | always in deployments     | always in deployments       |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                      | deployed               | —                         | —                           |
+| `DATABASE_URL`                                                           | **never**              | always                    | —                           |
+| `REDIS_URL`                                                              | —                      | always                    | deployed                    |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | —                      | deployed                  | —                           |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | **never**              | deployed                  | **never**                   |
+| `PINGBACK_SECRET`                                                        | **never**              | deployed                  | deployed                    |
+| `PINGBACK_URL`                                                           | —                      | deployed                  | —                           |
+| `DAILY_SPEND_BUDGET_USD`, `BALANCE_ALERT_USD`                            | —                      | optional (5 and 10)       | —                           |
+| `SENTRY_DSN`                                                             | deployed (web project) | deployed (worker project) | deployed (pingback project) |
+| `APP_URL`                                                                | optional (invites)     | deployed (bot page)       | —                           |
+| `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | —                         | —                           |
+| `TEST_ROUTES_TOKEN`                                                      | optional               | —                         | optional                    |
+| `PORT`                                                                   | —                      | —                         | optional (Railway sets it)  |
+| `SUPABASE_SERVICE_ROLE_KEY`                                              | **never**              | —                         | —                           |
 
-So a step 03 deployment holds only: web `APP_ENV`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SENTRY_DSN`, and `RESEND_API_KEY` with `EMAIL_FROM` and `APP_URL` once the sending domain is verified (decision S03-19; until then the Team page says invite emails are not set up); worker `APP_ENV`, `REDIS_URL`, `SENTRY_DSN`; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
+So a step 04 deployment holds: web `APP_ENV`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SENTRY_DSN`, and `RESEND_API_KEY` with `EMAIL_FROM` and `APP_URL` once the sending domain is verified (decision S03-19; until then the Team page says invite emails are not set up); worker `APP_ENV`, `DATABASE_URL`, `REDIS_URL`, the four `R2_*` variables, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PINGBACK_SECRET` (the same value as pingback's), `PINGBACK_URL`, `APP_URL` and `SENTRY_DSN`, with `DAILY_SPEND_BUDGET_USD` and `BALANCE_ALERT_USD` when the defaults do not suit; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
 
-The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a service: a founder runs them on their own machine, with `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` typed into that shell with `read -rs` for the session only, never saved in a file. The audit timing test also needs the pingback service's `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN` in that shell, the same way. The tools never print these values and save them only as `REDACTED`.
+The worker's `DATABASE_URL` is the Supabase project's connection string from Supabase → Connect (the session pooler, port 5432, user `postgres.<project-ref>`): it bypasses row-level security, so it is entered for the worker only. `PINGBACK_URL` is the pingback service's public Railway address, such as `https://pingback-production.up.railway.app`; the worker adds `/dataforseo/pingback?token=…` itself. `APP_URL` on the worker is the app's public address, named in the page fetcher's user agent (`CiteQuotientBot/1.0 (+<APP_URL>/bot)`). Locally the worker needs only `DATABASE_URL` and `REDIS_URL`: without DataForSEO credentials it posts nothing, and without R2 it writes raw answers under `.data/raw/`.
 
-`PINGBACK_SECRET` travels inside the pingback URL that each priority task sends to DataForSEO, so DataForSEO's task records hold it too. The step 02 tools redact it from every task file they save. Rotate it after a test if it was ever printed or shared.
+The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a service: a founder runs them on their own machine, with `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` typed into that shell with `read -rs` for the session only, never saved in a file. The audit timing test also needs the pingback service's `PINGBACK_SECRET` and `TEST_ROUTES_TOKEN` in that shell, the same way. The tools never print these values and save them only as `REDACTED`. `pnpm pipeline:smoke` (step 04) needs only the staging `DATABASE_URL` in that shell: it asks for runs, and the staging worker posts them.
+
+`PINGBACK_SECRET` travels inside the pingback URL that each task sends to DataForSEO, so DataForSEO's task records hold it too. The step 02 tools and the step 04 worker replace it with `REDACTED` in every raw file they save. Rotate it (on the worker and pingback together) after a test if it was ever printed or shared.
 
 ### Planned
 
-| Variable                                                                 | Planned use                                            |
-| ------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `DATABASE_URL`, `SUPABASE_URL`                                           | worker from step 04; `DATABASE_URL` never web (S03-01) |
-| `SUPABASE_SERVICE_ROLE_KEY`                                              | worker from step 04; never web                         |
-| `REDIS_URL`                                                              | web once it enqueues jobs                              |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | worker from step 04; web for PDFs and logos            |
-| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | worker from step 04; never web or pingback             |
-| `PINGBACK_SECRET`                                                        | worker from step 04; never web                         |
-| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | worker from step 05                                    |
-| `RESEND_API_KEY`, `EMAIL_FROM`                                           | worker once it sends reports and alerts                |
-| `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                            |
+| Variable                                                                 | Planned use                                                                                                   |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`                              | worker when a later step needs the Supabase API; the service-role key never web (step 04 uses `DATABASE_URL`) |
+| `REDIS_URL`                                                              | web once it enqueues jobs                                                                                     |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | web for PDFs and logos                                                                                        |
+| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | worker from step 05                                                                                           |
+| `RESEND_API_KEY`, `EMAIL_FROM`                                           | worker once it sends reports and alerts                                                                       |
+| `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                                                                                   |
 
 `APP_ENV` is `staging` for Vercel previews, the staging branch and Railway's staging environment, and `production` for production. A build running with `NODE_ENV=production` and no `APP_ENV` refuses to start rather than fall back to development's lenient rules.
 

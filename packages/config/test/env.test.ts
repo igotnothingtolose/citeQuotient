@@ -166,11 +166,23 @@ describe('validateEnv: the rules', () => {
   });
 });
 
-describe('VARIABLES: what each service uses in step 03 (least privilege, SP-32)', () => {
+describe('VARIABLES: what each service uses in step 04 (least privilege, SP-32)', () => {
   const DSN = 'https://public@o0.ingest.sentry.io/1';
   const SUPABASE = { SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_ANON_KEY: 'anon-key' };
   const REDIS = 'rediss://default:pw@redis.internal:6380';
   const PINGBACK_SECRET = 'p'.repeat(64);
+  const LOCAL_DB = 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
+  const WORKER_DEPLOYED = {
+    R2_ACCOUNT_ID: 'a'.repeat(32),
+    R2_ACCESS_KEY_ID: 'r2-access-key-id',
+    R2_SECRET_ACCESS_KEY: 'r2-secret',
+    R2_BUCKET: 'citequotient-staging',
+    DATAFORSEO_LOGIN: 'login',
+    DATAFORSEO_PASSWORD: 'password',
+    PINGBACK_SECRET,
+    PINGBACK_URL: 'https://pingback.example.com',
+    APP_URL: 'https://app.example.com',
+  };
 
   it('gives each service only the variables it reads today', () => {
     expect(variablesFor('web')).toEqual([
@@ -183,7 +195,19 @@ describe('VARIABLES: what each service uses in step 03 (least privilege, SP-32)'
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
     ]);
     expect(variablesFor('worker')).toEqual([
+      { name: 'DATABASE_URL', need: 'always' },
       { name: 'REDIS_URL', need: 'always' },
+      { name: 'R2_ACCOUNT_ID', need: 'deployed' },
+      { name: 'R2_ACCESS_KEY_ID', need: 'deployed' },
+      { name: 'R2_SECRET_ACCESS_KEY', need: 'deployed' },
+      { name: 'R2_BUCKET', need: 'deployed' },
+      { name: 'DATAFORSEO_LOGIN', need: 'deployed' },
+      { name: 'DATAFORSEO_PASSWORD', need: 'deployed' },
+      { name: 'PINGBACK_SECRET', need: 'deployed' },
+      { name: 'PINGBACK_URL', need: 'deployed' },
+      { name: 'DAILY_SPEND_BUDGET_USD', need: 'optional' },
+      { name: 'BALANCE_ALERT_USD', need: 'optional' },
+      { name: 'APP_URL', need: 'deployed' },
       { name: 'SENTRY_DSN', need: 'deployed' },
     ]);
     expect(variablesFor('pingback')).toEqual([
@@ -203,21 +227,48 @@ describe('VARIABLES: what each service uses in step 03 (least privilege, SP-32)'
     }
   });
 
-  it('boots web and pingback locally with nothing set, and the worker with Redis only', () => {
+  it('boots web and pingback locally with nothing set, and the worker with Redis and the database only', () => {
     expect(loadEnv('web', {})).toEqual({ APP_ENV: 'development' });
     expect(loadEnv('pingback', {})).toEqual({ APP_ENV: 'development' });
-    expect(loadEnv('worker', { REDIS_URL: 'redis://127.0.0.1:6379' })).toEqual({
+    expect(loadEnv('worker', { REDIS_URL: 'redis://127.0.0.1:6379', DATABASE_URL: LOCAL_DB })).toEqual({
       APP_ENV: 'development',
       REDIS_URL: 'redis://127.0.0.1:6379',
+      DATABASE_URL: LOCAL_DB,
     });
-    expect(problemsOf(() => loadEnv('worker', {}))).toEqual([
-      'REDIS_URL is missing: Redis for the BullMQ queues',
+    expect(namesIn(problemsOf(() => loadEnv('worker', {})))).toEqual(['DATABASE_URL', 'REDIS_URL']);
+  });
+
+  it('requires DataForSEO, R2, the pingback address and secret and the app URL for the worker once deployed (step 04)', () => {
+    const local = { REDIS_URL: REDIS, DATABASE_URL: LOCAL_DB };
+    expect(
+      namesIn(problemsOf(() => loadEnv('worker', { APP_ENV: 'staging', SENTRY_DSN: DSN, ...local }))),
+    ).toEqual([
+      'R2_ACCOUNT_ID',
+      'R2_ACCESS_KEY_ID',
+      'R2_SECRET_ACCESS_KEY',
+      'R2_BUCKET',
+      'DATAFORSEO_LOGIN',
+      'DATAFORSEO_PASSWORD',
+      'PINGBACK_SECRET',
+      'PINGBACK_URL',
+      'APP_URL',
     ]);
+    const env = loadEnv('worker', { APP_ENV: 'production', SENTRY_DSN: DSN, ...local, ...WORKER_DEPLOYED });
+    expect(env.DATAFORSEO_LOGIN).toBe('login');
+    expect(env.DAILY_SPEND_BUDGET_USD).toBeUndefined();
+    expect(loadEnv('worker', { ...local, DAILY_SPEND_BUDGET_USD: '0.05' }).DAILY_SPEND_BUDGET_USD).toBe(
+      '0.05',
+    );
   });
 
   it.each(SERVICES)('requires Sentry for %s once deployed', (service) => {
-    // The pingback secret is pingback's own; web must never hold it (tested below).
-    const own = service === 'pingback' ? { PINGBACK_SECRET } : service === 'web' ? SUPABASE : {};
+    // The pingback secret is pingback's and the worker's; web must never hold it (tested below).
+    const own =
+      service === 'pingback'
+        ? { PINGBACK_SECRET }
+        : service === 'web'
+          ? SUPABASE
+          : { DATABASE_URL: LOCAL_DB, ...WORKER_DEPLOYED };
     const problems = problemsOf(() => loadEnv(service, { APP_ENV: 'staging', REDIS_URL: REDIS, ...own }));
     expect(namesIn(problems)).toEqual(['SENTRY_DSN']);
   });
@@ -322,6 +373,12 @@ describe('VARIABLES: what each service uses in step 03 (least privilege, SP-32)'
     { name: 'TOKEN_ENCRYPTION_KEY', value: Buffer.alloc(16, 1).toString('base64'), expected: /32 bytes/ },
     { name: 'SENTRY_DSN', value: DSN, expected: true },
     { name: 'SENTRY_DSN', value: 'sentry-dsn', expected: /must be a URL/ },
+    { name: 'PINGBACK_URL', value: 'https://pingback.example.com', expected: true },
+    { name: 'PINGBACK_URL', value: 'pingback.example.com', expected: /http:\/\/ or https:\/\// },
+    { name: 'DAILY_SPEND_BUDGET_USD', value: '5', expected: true },
+    { name: 'DAILY_SPEND_BUDGET_USD', value: '0.25', expected: true },
+    { name: 'DAILY_SPEND_BUDGET_USD', value: '-1', expected: /amount in US dollars/ },
+    { name: 'BALANCE_ALERT_USD', value: 'ten', expected: /amount in US dollars/ },
     { name: 'PORT', value: '8080', expected: true },
     { name: 'PORT', value: '70000', expected: /between 1 and 65535/ },
     { name: 'PORT', value: 'eighty', expected: /port number/ },
@@ -385,6 +442,8 @@ describe('EnvFor types (checked by tsc in `pnpm typecheck`)', () => {
     expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('SUPABASE_SERVICE_ROLE_KEY');
     expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('DATAFORSEO_PASSWORD');
     expectTypeOf<EnvFor<'worker'>['REDIS_URL']>().toEqualTypeOf<string>();
+    expectTypeOf<EnvFor<'worker'>['DATABASE_URL']>().toEqualTypeOf<string>();
+    expectTypeOf<EnvFor<'worker'>['DATAFORSEO_PASSWORD']>().toEqualTypeOf<string | undefined>();
     expectTypeOf<EnvFor<'pingback'>['PORT']>().toEqualTypeOf<string | undefined>();
     expectTypeOf<EnvFor<'pingback'>['REDIS_URL']>().toEqualTypeOf<string | undefined>();
     expectTypeOf<EnvFor<'pingback'>['PINGBACK_SECRET']>().toEqualTypeOf<string | undefined>();

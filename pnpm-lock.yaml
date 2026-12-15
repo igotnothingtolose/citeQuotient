@@ -412,7 +412,13 @@ importers:
       ioredis:
         specifier: 'catalog:'
         version: 6.1.1
+      postgres:
+        specifier: 'catalog:'
+        version: 3.4.11
     devDependencies:
+      '@cq/adapters':
+        specifier: workspace:*
+        version: link:../../packages/adapters
       '@cq/build-tools':
         specifier: workspace:*
         version: link:../../tools/build
@@ -422,6 +428,9 @@ importers:
       '@cq/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@cq/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5
@@ -484,6 +493,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@cq/adapters':
+        specifier: workspace:*
+        version: link:../adapters
       '@cq/core':
         specifier: workspace:*
         version: link:../core
