@@ -2,15 +2,21 @@
   "name": "@cq/extraction",
   "version": "0.0.0",
   "private": true,
-  "description": "Alias matcher, LLM interface and citation classification (SP-18 to SP-20).",
+  "description": "Extraction (step 05): the alias matcher, citation classification and the LLM pass (SP-18 to SP-24).",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "typescript": "catalog:"
+    "@cq/adapters": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@cq/fixture-tools": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
