@@ -1,0 +1,286 @@
+import type { Engine } from '@cq/core';
+import { ENDPOINTS, type ErrorLogApi } from './engines';
+
+/**
+ * The DataForSEO client the workers use, ported from `run_test.py`'s `Api` by way of step 02's
+ * `tools/week1` (WK-07). Credentials come from the caller; they are never logged or put in an
+ * error message. Every test passes a fake `fetch`: nothing in this repository calls the live API
+ * or the Sandbox on its own (CLAUDE.md, decision S02-01).
+ */
+
+export const LIVE_API = 'https://api.dataforseo.com';
+export const SANDBOX_API = 'https://sandbox.dataforseo.com';
+
+/** One task in a DataForSEO response: the raw shape the adapters read. */
+export interface DfsTask {
+  readonly id?: string;
+  readonly status_code?: number;
+  readonly status_message?: string;
+  readonly cost?: number;
+  readonly result_count?: number;
+  readonly path?: readonly string[];
+  readonly data?: Readonly<Record<string, unknown>>;
+  readonly result?: readonly unknown[] | null;
+  readonly [key: string]: unknown;
+}
+
+export interface DfsResponse {
+  readonly status_code?: number;
+  readonly status_message?: string;
+  readonly cost?: number;
+  readonly tasks?: readonly DfsTask[];
+}
+
+export interface ClientOptions {
+  readonly login: string;
+  readonly password: string;
+  /** The free Sandbox, which returns dummy data and charges nothing; founders run it (S02-01). */
+  readonly sandbox?: boolean;
+  readonly fetch: typeof fetch;
+  readonly sleep?: (ms: number) => Promise<void>;
+  /** ChatGPT and Gemini Live calls can take up to 120 seconds. */
+  readonly timeoutMs?: number;
+  readonly attempts?: number;
+}
+
+/** A call DataForSEO refused or that never completed; the message never holds credentials. */
+export class DataForSeoError extends Error {
+  /** HTTP status, when DataForSEO answered at all. */
+  readonly httpStatus: number | undefined;
+  /** True when a task_post may have reached DataForSEO even though no answer came back. */
+  readonly outcomeUnknown: boolean;
+
+  constructor(
+    message: string,
+    options: { cause?: unknown; httpStatus?: number; outcomeUnknown?: boolean } = {},
+  ) {
+    super(message, { cause: options.cause });
+    this.name = 'DataForSeoError';
+    this.httpStatus = options.httpStatus;
+    this.outcomeUnknown = options.outcomeUnknown ?? false;
+  }
+}
+
+/** One failed pingback in the account's error log (`POST /v3/{api}/errors`). */
+export interface ErrorLogEntry {
+  /** DataForSEO's task id. */
+  readonly id: string;
+  readonly datetime: string | null;
+  readonly function: string | null;
+  readonly error_code: number | null;
+  readonly error_message: string | null;
+  readonly http_url: string | null;
+  readonly http_code: number | null;
+}
+
+export interface ContentParsingRequest {
+  readonly url: string;
+  /** Renders the page in a browser first: about ten times the price ($0.0015 a page). */
+  readonly enableJavascript: boolean;
+  readonly userAgent?: string;
+}
+
+/** "2026-12-04 17:55:04 +00:00", the time format DataForSEO reads and writes. */
+export function dfsTime(at: Date): string {
+  return `${at.toISOString().slice(0, 19).replace('T', ' ')} +00:00`;
+}
+
+/** An ISO time in UTC from DataForSEO's "2026-12-04 17:55:04 +00:00"; null if unreadable. */
+export function isoFromDfsTime(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const match = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) ([+-]\d{2}):?(\d{2})$/.exec(value.trim());
+  const at = match ? new Date(`${match[1]}T${match[2]}${match[3]}:${match[4]}`) : new Date(Number.NaN);
+  return Number.isNaN(at.getTime()) ? null : at.toISOString();
+}
+
+export class DataForSeoClient {
+  readonly base: string;
+  private readonly authorization: string;
+  private readonly options: ClientOptions;
+
+  constructor(options: ClientOptions) {
+    if (!options.login || !options.password) {
+      throw new DataForSeoError('DataForSEO needs DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD.');
+    }
+    this.options = options;
+    this.base = options.sandbox ? SANDBOX_API : LIVE_API;
+    this.authorization = `Basic ${Buffer.from(`${options.login}:${options.password}`).toString('base64')}`;
+  }
+
+  /**
+   * One API call, retried up to 3 times on server errors and rate limits, and on network errors
+   * unless `retryNetworkErrors` is false: a task_post whose answer is lost may still have created
+   * (and charged for) its tasks, so it is never sent again blindly.
+   */
+  async call(
+    method: 'GET' | 'POST',
+    path: string,
+    body?: unknown,
+    { retryNetworkErrors = true }: { readonly retryNetworkErrors?: boolean } = {},
+  ): Promise<DfsResponse> {
+    const { attempts = 3, timeoutMs = 130_000 } = this.options;
+    const sleep = this.options.sleep ?? ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
+    let lastError: unknown;
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      let response: Response;
+      try {
+        response = await this.options.fetch(this.base + path, {
+          method,
+          headers: { Authorization: this.authorization, 'Content-Type': 'application/json' },
+          body: body === undefined ? undefined : JSON.stringify(body),
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+      } catch (error) {
+        if (!retryNetworkErrors) {
+          throw new DataForSeoError(
+            `No answer from DataForSEO to ${method} ${path}, so it may or may not have gone through.`,
+            { cause: error, outcomeUnknown: true },
+          );
+        }
+        lastError = error;
+        if (attempt < attempts) await sleep(1000 * 2 ** attempt);
+        continue;
+      }
+      if (response.status === 401 || response.status === 403) {
+        // The body is not echoed: nothing about the credentials reaches a log.
+        throw new DataForSeoError(`DataForSEO refused the login (HTTP ${response.status}).`, {
+          httpStatus: response.status,
+        });
+      }
+      if (response.status >= 500 || response.status === 429) {
+        lastError = new DataForSeoError(`HTTP ${response.status} on ${path}`, {
+          httpStatus: response.status,
+        });
+        if (!retryNetworkErrors && response.status >= 500) {
+          // A 5xx on task_post can still have created tasks; the pipeline reconciles by tag.
+          throw new DataForSeoError(
+            `HTTP ${response.status} on ${method} ${path}; it may have gone through.`,
+            {
+              httpStatus: response.status,
+              outcomeUnknown: true,
+            },
+          );
+        }
+        if (attempt < attempts) await sleep(1000 * 2 ** attempt);
+        continue;
+      }
+      if (!response.ok) {
+        throw new DataForSeoError(`HTTP ${response.status} on ${method} ${path}`, {
+          httpStatus: response.status,
+        });
+      }
+      try {
+        return (await response.json()) as DfsResponse;
+      } catch (error) {
+        throw new DataForSeoError(`DataForSEO sent an unreadable answer to ${method} ${path}`, {
+          cause: error,
+          outcomeUnknown: method === 'POST',
+        });
+      }
+    }
+    throw new DataForSeoError(`${method} ${path} failed after ${attempts} attempts`, { cause: lastError });
+  }
+
+  /**
+   * Posts up to 100 tasks for one engine (SP-10) and returns one entry per task, in order. The
+   * call is never retried: the unique key and the tag recover the outcome instead.
+   */
+  async postTasks(
+    engine: Engine,
+    bodies: readonly Readonly<Record<string, unknown>>[],
+  ): Promise<readonly DfsTask[]> {
+    if (bodies.length === 0) return [];
+    if (bodies.length > 100) throw new RangeError('DataForSEO accepts at most 100 tasks per call');
+    const response = await this.call('POST', ENDPOINTS[engine].post, bodies, { retryNetworkErrors: false });
+    if (response.status_code !== 20000) {
+      throw new DataForSeoError(
+        `task_post for ${engine} refused: ${response.status_code ?? 'no status'} ${response.status_message ?? ''}`.trim(),
+      );
+    }
+    return response.tasks ?? [];
+  }
+
+  /** The task as task_get returns it: 20000 with the result once ready, 40601 or 40602 while waiting. */
+  async getTask(engine: Engine, providerTaskId: string): Promise<DfsTask> {
+    const response = await this.call('GET', ENDPOINTS[engine].get(providerTaskId));
+    return (
+      response.tasks?.[0] ?? { status_code: response.status_code, status_message: response.status_message }
+    );
+  }
+
+  /** One Live request (step 10's stragglers): the answer comes back in the same call. */
+  async live(engine: Engine, body: Readonly<Record<string, unknown>>): Promise<DfsTask> {
+    const response = await this.call('POST', ENDPOINTS[engine].live, [body], { retryNetworkErrors: false });
+    return (
+      response.tasks?.[0] ?? { status_code: response.status_code, status_message: response.status_message }
+    );
+  }
+
+  /** The account balance in millionths of a dollar, or null when DataForSEO does not say. Free. */
+  async balanceMicros(): Promise<number | null> {
+    const response = await this.call('GET', '/v3/appendix/user_data');
+    const result = response.tasks?.[0]?.result?.[0] as { money?: { balance?: unknown } } | undefined;
+    const balance = result?.money?.balance;
+    return typeof balance === 'number' && Number.isFinite(balance) ? Math.round(balance * 1_000_000) : null;
+  }
+
+  /**
+   * Failed pingbacks from the account's error log for one API section, over at most the past 7
+   * days, as DataForSEO keeps them (SP-11). Free.
+   */
+  async failedPingbacks(
+    api: ErrorLogApi,
+    window: { readonly from: Date; readonly to: Date },
+    { offset = 0, limit = 1000 }: { readonly offset?: number; readonly limit?: number } = {},
+  ): Promise<{ readonly entries: readonly ErrorLogEntry[]; readonly total: number }> {
+    const response = await this.call('POST', `/v3/${api}/errors`, [
+      {
+        limit,
+        offset,
+        filtered_function: 'pingback_url',
+        datetime_from: dfsTime(window.from),
+        datetime_to: dfsTime(window.to),
+      },
+    ]);
+    const task = response.tasks?.[0];
+    if (response.status_code !== 20000 || task?.status_code !== 20000) {
+      throw new DataForSeoError(
+        `The ${api} error log was not returned: ${task?.status_code ?? response.status_code ?? 'no status'}`,
+      );
+    }
+    const entries: ErrorLogEntry[] = [];
+    for (const item of task.result ?? []) {
+      const row = item as Record<string, unknown>;
+      if (typeof row.id !== 'string') continue;
+      entries.push({
+        id: row.id,
+        datetime: typeof row.datetime === 'string' ? row.datetime : null,
+        function: typeof row.function === 'string' ? row.function : null,
+        error_code: typeof row.error_code === 'number' ? row.error_code : null,
+        error_message: typeof row.error_message === 'string' ? row.error_message : null,
+        http_url: typeof row.http_url === 'string' ? row.http_url : null,
+        http_code: typeof row.http_code === 'number' ? row.http_code : null,
+      });
+    }
+    return { entries, total: typeof task.result_count === 'number' ? task.result_count : entries.length };
+  }
+
+  /**
+   * DataForSEO Content Parsing for one page our own fetcher could not read (SP-26):
+   * $0.00015 a page, $0.0015 with JavaScript.
+   */
+  async contentParsing(request: ContentParsingRequest): Promise<DfsTask> {
+    const body: Record<string, unknown> = {
+      url: request.url,
+      markdown_view: true,
+      enable_javascript: request.enableJavascript,
+    };
+    if (request.userAgent) body.custom_user_agent = request.userAgent;
+    const response = await this.call('POST', '/v3/on_page/content_parsing/live', [body], {
+      retryNetworkErrors: false,
+    });
+    return (
+      response.tasks?.[0] ?? { status_code: response.status_code, status_message: response.status_message }
+    );
+  }
+}

@@ -53,7 +53,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `apps/worker`         | Node workers on Railway (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync            |
 | `apps/pingback`       | Small always-on HTTP service on Railway that receives DataForSEO pingbacks                                                  |
 | `packages/core`       | Metric layer and shared types: pure functions, no I/O                                                                       |
-| `packages/adapters`   | DataForSEO adapters, one per engine                                                                                         |
+| `packages/adapters`   | DataForSEO client and adapters, one per engine, writing the common answer record; cache keys, unique keys and tags          |
 | `packages/extraction` | Alias matcher, LLM interface, citation classification                                                                       |
 | `packages/db`         | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                     |
 | `packages/ui`         | Components and design tokens shared by the app and report pages                                                             |
@@ -79,6 +79,7 @@ Internal packages are TypeScript source. Next.js transpiles them; the worker and
 | `pnpm test`                                          | Unit tests (`*.test.ts`), no services needed                                                                                                                                                                |
 | `pnpm test:integration`                              | Integration tests (`*.int.test.ts`) against local Redis and Supabase (`pnpm redis:start`, `pnpm db:start`)                                                                                                  |
 | `pnpm test:rls`                                      | The RLS suite: two seeded people try every read and write across the workspace boundary, through the Data API and in SQL (`pnpm seed` first)                                                                |
+| `pnpm test:adapters`                                 | The adapters' golden tests on the 360 stored answers (checked against `run_test.py`'s results.csv) and contract tests on the stored Sandbox answers                                                         |
 | `pnpm db:start` / `pnpm db:stop` / `pnpm db:reset`   | Local Supabase in Docker; `db:reset` rebuilds the local database from the migrations                                                                                                                        |
 | `pnpm db:generate`                                   | Write a migration for a change to `packages/db/src/schema.ts`; `--custom --name=<name>` for hand-written SQL. Never edit a merged migration                                                                 |
 | `pnpm seed`                                          | Fill the local Supabase with step 03's demo data and accounts (`tools/seed/README.md`); refuses anything but a local database                                                                               |

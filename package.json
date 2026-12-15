@@ -20,6 +20,7 @@
     "test": "turbo run test",
     "test:integration": "turbo run test:integration",
     "test:rls": "pnpm --filter @cq/seed test:rls",
+    "test:adapters": "pnpm --filter @cq/adapters test",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "redis:start": "docker start cq-redis >/dev/null 2>&1 || docker run -d --name cq-redis -p 127.0.0.1:6379:6379 redis:8-alpine",
     "redis:stop": "docker stop cq-redis",
