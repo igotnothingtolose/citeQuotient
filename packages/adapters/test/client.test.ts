@@ -223,6 +223,26 @@ describe('DataForSeoClient', () => {
     expect(error.message).not.toContain('not-a-real-password');
   });
 
+  it('keeps the body out of the error when an answer is not JSON (SP-33)', async () => {
+    // V8 quotes about ten characters either side of a JSON fault, and Sentry sends an error's cause.
+    const body = '{"tasks":[{"result":[{"markdown":The best marketing agency in Noida is Acme Digital"}]}]}';
+    const { fetch } = fakeFetch([new Response(body, { status: 200 })]);
+    const error = (await client(fetch)
+      .getTask('chatgpt', 't')
+      .catch((e: unknown) => e)) as DataForSeoError;
+    expect(error).toBeInstanceOf(DataForSeoError);
+    expect(error.message).toBe(
+      'DataForSEO sent an unreadable answer to GET /v3/ai_optimization/chat_gpt/llm_scraper/task_get/advanced/t (SyntaxError)',
+    );
+    expect(error.cause).toBeUndefined();
+    expect(JSON.stringify({ message: error.message, cause: error.cause })).not.toMatch(/best|Acme|markdown/);
+
+    const posted = await client(fakeFetch([new Response('<!DOCTYPE html>', { status: 200 })]).fetch)
+      .postTasks('gemini', [{ keyword: 'q' }])
+      .catch((e: unknown) => e);
+    expect((posted as DataForSeoError).outcomeUnknown).toBe(true);
+  });
+
   it('reads the balance in millionths of a dollar', async () => {
     const { fetch, calls } = fakeFetch([
       json({ status_code: 20000, tasks: [{ result: [{ money: { balance: 49.8932 } }] }] }),

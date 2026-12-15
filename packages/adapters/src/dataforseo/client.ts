@@ -172,8 +172,11 @@ export class DataForSeoClient {
       try {
         return (await response.json()) as DfsResponse;
       } catch (error) {
-        throw new DataForSeoError(`DataForSEO sent an unreadable answer to ${method} ${path}`, {
-          cause: error,
+        // Only the parser's error name goes on, never its message or the error itself: V8 quotes
+        // the characters around the fault, which can be answer text, and Sentry reports an
+        // error's cause too (SP-33: Sentry is a third party).
+        const kind = error instanceof Error ? error.name : 'unknown error';
+        throw new DataForSeoError(`DataForSEO sent an unreadable answer to ${method} ${path} (${kind})`, {
           outcomeUnknown: method === 'POST',
         });
       }
