@@ -11,9 +11,12 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run"
   },
+  "dependencies": {
+    "@cq/core": "workspace:*",
+    "tldts": "catalog:"
+  },
   "devDependencies": {
     "@cq/adapters": "workspace:*",
-    "@cq/core": "workspace:*",
     "@cq/fixture-tools": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
