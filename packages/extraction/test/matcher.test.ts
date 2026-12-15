@@ -133,7 +133,10 @@ describe('AliasMatcher', () => {
     ]);
     const result = matcher.match('Apex is popular.');
     expect(result.mentions).toEqual([]);
-    expect(result.review.map((item) => item.reason)).toEqual(['shared_alias']);
+    expect(result.review.map((item) => [item.brandId, item.reason, item.start, item.end])).toEqual([
+      ['Apex CRM', 'shared_alias', 0, 4],
+      ['Apex Labs', 'shared_alias', 0, 4],
+    ]);
   });
 
   it('does not count a brand named only in a link target, a citation chip or an image', () => {

@@ -5,3 +5,7 @@ export * from './domains';
 export * from './lists';
 export * from './profiles';
 export * from './classify';
+export * from './llm';
+export * from './prompt';
+export * from './extract';
+export * from './domain-classifier';
