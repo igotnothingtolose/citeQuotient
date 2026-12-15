@@ -479,6 +479,7 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
     });
     const histories = promptHistories(await fetchPromptVersions(owner.supabase, projectId));
     expect(histories).toHaveLength(1);
+    expect(histories[0]?.id).toBe(promptId);
     expect(histories[0]?.current).toMatchObject({
       version: 2,
       is_branded: true,

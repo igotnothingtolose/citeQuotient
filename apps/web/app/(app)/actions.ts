@@ -81,25 +81,22 @@ export async function createWorkspaceAction(
   _previous: WorkspaceFormState,
   formData: FormData,
 ): Promise<WorkspaceFormState> {
-  const user = await getSessionUser();
-  if (!user) return { error: MESSAGES.sessionExpired };
   const input = {
     type: text(formData.get('type')),
     name: text(formData.get('name')),
     country: text(formData.get('country')),
   };
+  // What was typed and chosen comes back with any error, so the form shows it again.
+  const values = {
+    type: input.type.slice(0, 10),
+    name: input.name.slice(0, 120),
+    country: input.country.slice(0, 2),
+  };
+  const user = await getSessionUser();
+  if (!user) return { error: MESSAGES.sessionExpired, values };
   const result = await createWorkspace(await createClient(), input);
-  if (!result.ok) {
-    return {
-      error: result.error,
-      fields: 'fields' in result ? result.fields : undefined,
-      values: {
-        type: input.type.slice(0, 10),
-        name: input.name.slice(0, 120),
-        country: input.country.slice(0, 2),
-      },
-    };
-  }
+  if (!result.ok)
+    return { error: result.error, fields: 'fields' in result ? result.fields : undefined, values };
   await rememberWorkspace(result.workspace.id);
   redirect(`/w/${result.workspace.id}`);
 }
@@ -148,14 +145,18 @@ const RESULT_WORDS: Readonly<Record<InviteResult, string>> = {
 };
 
 export async function inviteAction(_previous: InviteFormState, formData: FormData): Promise<InviteFormState> {
+  // What was typed and chosen comes back with any error, so the dialog shows it again.
+  const typed = {
+    emails: text(formData.get('emails')).slice(0, 5000),
+    role: formData.get('role') === 'admin' ? ('admin' as const) : ('member' as const),
+  };
   const caller = await callerFor(formData);
-  if (!isCaller(caller)) return caller;
-  const emails = text(formData.get('emails')).slice(0, 5000);
+  if (!isCaller(caller)) return { ...caller, ...typed };
   const ctx = await teamContext(caller);
-  if (!('origin' in ctx)) return { ...ctx, emails };
-  const result = await sendInvites(ctx, { emails, role: formData.get('role') });
+  if (!('origin' in ctx)) return { ...ctx, ...typed };
+  const result = await sendInvites(ctx, { emails: typed.emails, role: formData.get('role') });
   if (!result.ok)
-    return { error: result.error, fields: 'fields' in result ? result.fields : undefined, emails };
+    return { error: result.error, fields: 'fields' in result ? result.fields : undefined, ...typed };
   refresh(caller.workspace.id);
   return { outcomes: result.outcomes };
 }

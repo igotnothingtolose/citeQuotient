@@ -26,6 +26,7 @@ export function InviteButton({ workspaceId, emailReady }: { workspaceId: string;
   const emailsId = useId();
   const roleId = useId();
   const done = state.outcomes !== undefined;
+  const role = state.role ?? 'member';
 
   return (
     <>
@@ -96,7 +97,8 @@ export function InviteButton({ workspaceId, emailReady }: { workspaceId: string;
           </div>
           <div className="field">
             <label htmlFor={roleId}>Role</label>
-            <select id={roleId} name="role" defaultValue="member">
+            {/* Keyed on the role to show: see RoleSelect. */}
+            <select id={roleId} name="role" key={role} defaultValue={role}>
               <option value="member">Member</option>
               <option value="admin">Admin</option>
               <option disabled>Client viewer (coming later)</option>
@@ -131,7 +133,14 @@ export function RoleSelect({
     <form action={formAction}>
       <input type="hidden" name="workspaceId" value={workspaceId} />
       <input type="hidden" name="userId" value={userId} />
+      {/*
+       * React resets a form once its action ends, and a select goes back to the option it was
+       * first drawn with: React does not apply a new defaultValue to a select already on the page.
+       * The key draws a new select when the role changes, so a change that worked stays shown and
+       * one that was refused goes back.
+       */}
       <select
+        key={role}
         name="role"
         defaultValue={role}
         aria-label={`Role for ${name}`}

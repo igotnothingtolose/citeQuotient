@@ -39,8 +39,8 @@ function PromptRows({
           </tr>
         </thead>
         <tbody>
-          {prompts.map(({ current, versions }) => (
-            <tr key={current.id} className={current.status === 'paused' ? 'dim' : undefined}>
+          {prompts.map(({ id, current, versions }) => (
+            <tr key={id} className={current.status === 'paused' ? 'dim' : undefined}>
               <td style={{ minWidth: 240 }}>
                 <b lang={current.language === 'hi' ? 'hi' : undefined}>{current.text}</b>
                 <div className="row mt8" style={{ gap: 6 }}>

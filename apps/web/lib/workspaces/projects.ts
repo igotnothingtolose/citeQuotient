@@ -83,15 +83,21 @@ export async function fetchPromptVersions(supabase: AppSupabase, projectId: stri
 }
 
 export interface PromptHistory {
+  /** The first version's id: it stays the same however often the prompt is edited. */
+  readonly id: string;
   /** The version people see and edit: the one nothing has superseded. */
   readonly current: PromptRow;
   /** Every version, newest first, the current one included. */
   readonly versions: readonly PromptRow[];
 }
 
-/** Groups versions into prompts by following `supersedes_id` back to each first version (F2-20). */
+/**
+ * Groups versions into prompts by following `supersedes_id` back to each first version (F2-20),
+ * in the order the first versions were made, so an edited prompt keeps its place in the list.
+ */
 export function promptHistories(rows: readonly PromptRow[]): PromptHistory[] {
   const byId = new Map(rows.map((row) => [row.id, row]));
+  const position = new Map(rows.map((row, index) => [row.id, index]));
   return rows
     .filter((row) => row.superseded_at === null)
     .map((current) => {
@@ -101,8 +107,9 @@ export function promptHistories(rows: readonly PromptRow[]): PromptHistory[] {
         versions.push(row);
         row = row.supersedes_id ? byId.get(row.supersedes_id) : undefined;
       }
-      return { current, versions };
-    });
+      return { id: versions[versions.length - 1]?.id ?? current.id, current, versions };
+    })
+    .sort((a, b) => (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0));
 }
 
 /**

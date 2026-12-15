@@ -18,6 +18,11 @@ export function WorkspaceForm({
   const [state, formAction, pending] = useActionState(createWorkspaceAction, NOT_YET);
   const [type, setType] = useState(state.values?.type === 'brand' ? 'brand' : 'agency');
   const agency = type === 'agency';
+  const country = state.values?.country || defaultCountry;
+  // React resets the form once its action ends: each control goes back to its default. So the
+  // cards' defaults follow the choice (React does not keep a controlled radio's default in step),
+  // and the country menu is drawn again with the country that came back (React does not apply a
+  // new defaultValue to a select already on the page).
   return (
     <form action={formAction} className="stack" noValidate>
       {state.error ? <Banner tone="bad">{state.error}</Banner> : null}
@@ -29,7 +34,7 @@ export function WorkspaceForm({
             name="type"
             value="agency"
             className="sr"
-            checked={agency}
+            defaultChecked={agency}
             onChange={() => setType('agency')}
           />
           <b>Agency</b>
@@ -44,7 +49,7 @@ export function WorkspaceForm({
             name="type"
             value="brand"
             className="sr"
-            checked={!agency}
+            defaultChecked={!agency}
             onChange={() => setType('brand')}
           />
           <b>Brand</b>
@@ -71,10 +76,11 @@ export function WorkspaceForm({
       <div className="field">
         <label htmlFor="ws-country">Billing country</label>
         <select
+          key={country}
           id="ws-country"
           name="country"
           required
-          defaultValue={state.values?.country || defaultCountry}
+          defaultValue={country}
           aria-invalid={state.fields?.country ? true : undefined}
           aria-describedby="country-hint"
         >

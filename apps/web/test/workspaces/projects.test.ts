@@ -32,9 +32,21 @@ describe('promptHistories (F2-20)', () => {
       prompt('a3', 3, 'a2', false),
     ];
     const histories = promptHistories(rows);
-    expect(histories.map((history) => history.current.id)).toEqual(['b1', 'a3']);
-    expect(histories[1]?.versions.map((version) => version.id)).toEqual(['a3', 'a2', 'a1']);
-    expect(histories[0]?.versions.map((version) => version.id)).toEqual(['b1']);
+    expect(histories[0]?.versions.map((version) => version.id)).toEqual(['a3', 'a2', 'a1']);
+    expect(histories[1]?.versions.map((version) => version.id)).toEqual(['b1']);
+  });
+
+  it('keeps an edited prompt in its place, under the id of its first version', () => {
+    // Rows come oldest first: prompt a was made before b, then edited twice after b was made.
+    const rows = [
+      prompt('a1', 1, null, true),
+      prompt('b1', 1, null, false),
+      prompt('a2', 2, 'a1', true),
+      prompt('a3', 3, 'a2', false),
+    ];
+    const histories = promptHistories(rows);
+    expect(histories.map((history) => history.current.id)).toEqual(['a3', 'b1']);
+    expect(histories.map((history) => history.id)).toEqual(['a1', 'b1']);
   });
 
   it('stops on a broken chain rather than loop', () => {

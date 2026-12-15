@@ -19,6 +19,7 @@ export interface WorkspaceFormState extends FormState {
 export interface InviteFormState extends FormState {
   readonly fields?: { readonly emails?: string; readonly role?: string };
   readonly outcomes?: readonly InviteOutcome[];
-  /** What was typed, shown again after an error. */
+  /** What was typed and chosen, shown again after an error. */
   readonly emails?: string;
+  readonly role?: 'admin' | 'member';
 }
