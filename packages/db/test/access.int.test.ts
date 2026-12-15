@@ -6,6 +6,7 @@ import {
   asUser,
   createUser,
   createWorkspace,
+  fillExtraction,
   fillOperations,
   fillPipeline,
   fillWorkspace,
@@ -252,6 +253,52 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx) => tx`update public.dead_letters set state = 'retry_requested'`,
     remove: (tx) => tx`delete from public.dead_letters`,
   },
+  extractions: {
+    select: (tx, b) => tx`select id, status from public.extractions where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, no_sources,
+                                         cited_not_named, named_not_cited, llm, facts_hash)
+         values (${b.workspaceId}, ${b.projectId}, ${b.answerId}, 'x', 'complete', true, false, false, '{}', 'x')`,
+    update: (tx, b) =>
+      tx`update public.extractions set status = 'llm_failed' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.extractions where workspace_id = ${b.workspaceId}`,
+  },
+  project_domain_labels: {
+    select: (tx, b) =>
+      tx`select id, domain from public.project_domain_labels where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.project_domain_labels (workspace_id, project_id, domain, class)
+         values (${b.workspaceId}, ${b.projectId}, 'forged.example', 'community')`,
+    update: (tx, b) =>
+      tx`update public.project_domain_labels set class = 'community', subtype = null where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.project_domain_labels where workspace_id = ${b.workspaceId}`,
+  },
+  extraction_recomputes: {
+    select: (tx, b) =>
+      tx`select id, reasons from public.extraction_recomputes where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.extraction_recomputes (workspace_id, project_id) values (${b.workspaceId}, ${b.projectId})`,
+    update: (tx, b) =>
+      tx`update public.extraction_recomputes set needs_llm = true where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.extraction_recomputes where workspace_id = ${b.workspaceId}`,
+  },
+  domain_classes: {
+    serviceOnly: true,
+    select: (tx) => tx`select site from public.domain_classes`,
+    insert: (tx) =>
+      tx`insert into public.domain_classes (site, class, model) values ('forged.example', 'community', 'x')`,
+    update: (tx) => tx`update public.domain_classes set class = 'community', subtype = null`,
+    remove: (tx) => tx`delete from public.domain_classes`,
+  },
+  llm_batches: {
+    serviceOnly: true,
+    select: (tx) => tx`select id from public.llm_batches`,
+    insert: (tx) =>
+      tx`insert into public.llm_batches (provider, model, provider_batch_id, items, item_count)
+         values ('anthropic', 'x', 'forged', '[{}]', 1)`,
+    update: (tx) => tx`update public.llm_batches set error = 'forged'`,
+    remove: (tx) => tx`delete from public.llm_batches`,
+  },
 };
 
 /** A write that is refused outright, or that matches no row: either way nothing changes. */
@@ -273,6 +320,7 @@ async function twoWorkspaces(tx: Tx) {
   const bRows = await fillWorkspace(tx, bob, b.id);
   // Bob is also a founder here, so every operations table has a row Alice must not see.
   const bPipeline = await fillPipeline(tx, b.id, bRows);
+  await fillExtraction(tx, b.id, bRows, bPipeline);
   await fillOperations(tx, bob);
   const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };

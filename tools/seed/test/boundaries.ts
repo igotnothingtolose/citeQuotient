@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table step 03 creates, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 05 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -221,6 +221,84 @@ export const TABLES = {
     update: { set: { quantity: 9 }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 05: a workspace's extractions and recompute requests, which only the workers write, and
+  // its projects' domain labels, which members edit.
+  extractions: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'answer_id',
+      'extractor_version',
+      'status',
+      'llm_model',
+      'llm_timing',
+      'brands',
+      'review',
+      'new_brands',
+      'claims',
+      'citations',
+      'domains',
+      'no_sources',
+      'cited_not_named',
+      'named_not_cited',
+      'llm_queued',
+      'extracted_at',
+      'created_at',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      answer_id: b.workspaceId,
+      extractor_version: 'intruder',
+      status: 'complete',
+      no_sources: true,
+      cited_not_named: false,
+      named_not_cited: false,
+      llm: {},
+      facts_hash: 'intruder',
+    }),
+    update: { set: { status: 'llm_failed' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  project_domain_labels: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      domain: 'intruder.example',
+      class: 'community',
+    }),
+    crossInsert: (b, a) => ({
+      workspace_id: a.workspaceId,
+      project_id: b.projectId,
+      domain: 'intruder.example',
+      class: 'community',
+    }),
+    update: { set: { domain: 'taken.example' }, outcome: 'filtered' },
+    remove: 'filtered',
+  },
+  extraction_recomputes: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'needs_llm',
+      'reasons',
+      'requested_at',
+      'started_at',
+      'finished_at',
+      'extractions_updated',
+    ],
+    insert: (b) => ({ workspace_id: b.workspaceId, project_id: b.projectId }),
+    update: { set: { needs_llm: true }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -236,7 +314,14 @@ export const readableColumns = (table: TableName): string => spec(table).columns
  * tables show rows only to the founders listed in `platform_admins`.
  */
 export const SHARED_TABLES = ['answers'] as const;
-export const WORKER_TABLES = ['tasks', 'pages', 'page_fetches', 'robots_cache'] as const;
+export const WORKER_TABLES = [
+  'tasks',
+  'pages',
+  'page_fetches',
+  'robots_cache',
+  'domain_classes',
+  'llm_batches',
+] as const;
 export const FOUNDER_TABLES = [
   'platform_admins',
   'ops_flags',
@@ -381,6 +466,9 @@ export async function fingerprints(sql: Sql, target: Target): Promise<Record<Tab
 // Step 04's rows for the suite ------------------------------------------------------------------
 
 export interface PipelineRows {
+  /** The last recompute request before the suite's rows, so the ones they file can be removed. */
+  readonly recomputeFloor: number;
+  readonly projectIds: string[];
   readonly taskIds: string[];
   readonly checkIds: string[];
   readonly answerIds: string[];
@@ -390,12 +478,23 @@ export interface PipelineRows {
 
 /**
  * Commits one collected run for each workspace (a task, its answer, a check, the link and a usage
- * event) and one row in every workers' and founders' table, so each table the suite covers holds
- * something to protect; `removePipelineRows` deletes them again. The task is marked failed so no
- * worker ever posts it. The founder is a throwaway account that is neither Priya nor Tom.
+ * event, then the answer's extraction and a domain label, which files a recompute request) and one
+ * row in every workers' and founders' table, so each table the suite covers holds something to
+ * protect; `removePipelineRows` deletes them again. The task is marked failed so no worker ever
+ * posts it. The founder is a throwaway account that is neither Priya nor Tom.
  */
 export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[]): Promise<PipelineRows> {
-  const rows: PipelineRows = { taskIds: [], checkIds: [], answerIds: [], userIds: [], other: [] };
+  const [floor] = await sql<{ id: number }[]>`
+    select coalesce(max(id), 0)::int as id from public.extraction_recomputes`;
+  const rows: PipelineRows = {
+    recomputeFloor: floor!.id,
+    projectIds: [],
+    taskIds: [],
+    checkIds: [],
+    answerIds: [],
+    userIds: [],
+    other: [],
+  };
   await sql.begin(async (tx) => {
     for (const workspaceId of workspaceIds) {
       const [prompt] = await tx<{ project_id: string; id: string; text: string }[]>`
@@ -428,6 +527,15 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         returning id`;
       await tx`insert into public.usage_events (workspace_id, project_id, kind, answer_id, source)
                values (${workspaceId}, ${prompt.project_id}, 'answer', ${answer!.id}, ${`answer_link:${link!.id}`})`;
+      await tx`
+        insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, no_sources,
+                                        cited_not_named, named_not_cited, llm, facts_hash)
+        values (${workspaceId}, ${prompt.project_id}, ${answer!.id}, 'rls-suite', 'complete', true, false, false,
+                '{}', 'rls-suite')`;
+      await tx`
+        insert into public.project_domain_labels (workspace_id, project_id, domain, class)
+        values (${workspaceId}, ${prompt.project_id}, ${`rls-suite-${randomUUID().slice(0, 8)}.example`}, 'community')`;
+      rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);
       rows.answerIds.push(answer!.id);
@@ -453,6 +561,11 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
       insert into public.dead_letters (queue, job_id, job_name, error, attempts)
       values ('collect', ${url}, 'collect', 'RLS suite', 1) returning id`;
     await tx`insert into public.ops_flags (key) values (${`rls-suite:${url}`})`;
+    const site = `rls-suite-${randomUUID().slice(0, 8)}.example`;
+    await tx`insert into public.domain_classes (site, class, model) values (${site}, 'community', 'rls-suite')`;
+    const [batch] = await tx<{ id: string }[]>`
+      insert into public.llm_batches (provider, model, provider_batch_id, state, items, item_count, ended_at)
+      values ('anthropic', 'rls-suite', ${`rls-suite:${url}`}, 'failed', '[{}]', 1, now()) returning id::text`;
     rows.other.push(
       { table: 'page_fetches', id: fetchRow!.id },
       { table: 'pages', id: page!.id },
@@ -461,6 +574,8 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
       { table: 'dead_letters', id: dead!.id },
       { table: 'robots_cache:origin', id: url },
       { table: 'ops_flags:key', id: `rls-suite:${url}` },
+      { table: 'domain_classes:site', id: site },
+      { table: 'llm_batches', id: batch!.id },
     );
   });
   return rows;
@@ -468,6 +583,11 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
 
 export async function removePipelineRows(sql: Sql, rows: PipelineRows): Promise<void> {
   await sql.begin(async (tx) => {
+    await tx`delete from public.project_domain_labels
+             where project_id = any(${tx.array(rows.projectIds)}::uuid[]) and domain like 'rls-suite-%'`;
+    await tx`delete from public.extractions where answer_id = any(${tx.array(rows.answerIds)}::uuid[])`;
+    await tx`delete from public.extraction_recomputes
+             where project_id = any(${tx.array(rows.projectIds)}::uuid[]) and id > ${rows.recomputeFloor}`;
     await tx`delete from public.usage_events where answer_id = any(${tx.array(rows.answerIds)}::uuid[])`;
     await tx`delete from public.answer_links where task_id = any(${tx.array(rows.taskIds)}::uuid[])`;
     await tx`delete from public.checks where id = any(${tx.array(rows.checkIds)}::uuid[])`;
