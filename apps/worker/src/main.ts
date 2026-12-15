@@ -3,9 +3,11 @@ import { DataForSeoClient, FolderRawStore, R2RawStore, microsFromDollars, type R
 import { describeEnv, loadEnvOrExit, sentryOptions, type EnvFor } from '@cq/config';
 import { botUserAgent } from '@cq/core';
 import { submissionsPaused } from '@cq/db/pipeline';
+import { createExtractionModel } from '@cq/extraction';
 import * as Sentry from '@sentry/node';
 import postgres from 'postgres';
 import type { FetcherDeps } from './fetcher/fetcher';
+import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
 import { databasePageStore } from './fetcher/store';
 import { pingbackUrlFor, type PipelineContext } from './pipeline/context';
@@ -87,12 +89,20 @@ const fetcher: FetcherDeps = {
   log: console,
 };
 
+// The extraction model (D7) and every provider with a key, so a batch sent before a model change is
+// still read. Each client gets its key explicitly and never falls back to a sign-in on the machine.
+const models = extractionModels(env, createExtractionModel);
+if (!models.current) {
+  console.info('worker: no key for the extraction model, so answers are extracted without the LLM pass');
+}
+
 try {
   const worker = await startWorker({
     redisUrl: env.REDIS_URL,
     pipeline: {
       context,
       fetchPage: (data) => fetchPageJob(fetcher, data),
+      models,
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });
       },

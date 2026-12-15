@@ -4,6 +4,9 @@
   "private": true,
   "description": "Node workers (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync.",
   "type": "module",
+  "exports": {
+    "./extract": "./src/extract/extract.ts"
+  },
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
     "build": "cq-bundle src/main.ts src/sentry-test.ts",
@@ -25,6 +28,7 @@
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/db": "workspace:*",
+    "@cq/extraction": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

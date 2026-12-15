@@ -29,6 +29,8 @@ Needs `pnpm seed` first. Loads the 360 stored answers in `fixtures/dataforseo-20
 fixtures/dataforseo-2026-12-04: 360 raw files; 360 answers stored, 0 already there; 30 checks. In the database: chatgpt 90, gemini 90, ai_overview 90, ai_mode 90.
 ```
 
+**Extraction (step 05).** The import ends by extracting every imported answer for its demo project, as the local worker would but without a model: the alias stage, the citation classes and the source flags, each answer labelled "LLM unavailable" (ChatGPT answers that name no tracked brand are skipped by the skip rule, as the worker skips them). No LLM is called, whatever keys `.env.local` holds, and no LLM cost is recorded. Answers already extracted are left as they are. With the local worker running (`pnpm dev`), edit a demo project's rivals or aliases and the worker's recompute job updates these extractions within a minute or two, with no LLM call (step 05 testing instruction 3).
+
 **Nothing is sent to DataForSEO**: the command builds no DataForSEO client and every task it writes is already collected, so a local worker never posts one. Every raw file must be listed in the run folder's `tasks.json` with the same task id, or nothing is imported. Run it again at any time: answers already stored are linked, never stored twice, and their raw files are written again if `.data/` was cleared. After `pnpm seed` replaces the demo workspace, run it again to link the new projects. Its local-only guard is the seed's (decision S03-09).
 
 **A week of the 4-week repeat** (`tools/week1`, section 4.2 of step 02) is imported the same way from its run folder. If the folder is only in R2, copy it down first with the read command of `tools/week1/README.md` ("Uploading a week to R2"), the other way round:
@@ -41,7 +43,7 @@ aws s3 sync s3://citequotient-staging/repeat/week-1/ tools/week1/runs/repeat-wee
 pnpm import:fixtures --run tools/week1/runs/repeat-week-1
 ```
 
-`--run` can be given more than once. Prompts that no demo project asks (the repeat's US and UK prompts, D01 to G10) are named and skipped. Runs listed in `tasks.json` without a raw file (refused when posted, or never returned) are named and not imported: their check stays open, and the local worker closes it as partial with its run count, as it would a live one (F2-20). Extraction of the imported answers comes with step 05. Decision S04-23.
+`--run` can be given more than once. Prompts that no demo project asks (the repeat's US and UK prompts, D01 to G10) are named and skipped. Runs listed in `tasks.json` without a raw file (refused when posted, or never returned) are named and not imported: their check stays open, and the local worker closes it as partial with its run count, as it would a live one (F2-20). Decision S04-23.
 
 ## `pnpm test:rls`
 
