@@ -9,3 +9,4 @@ export * from './llm';
 export * from './prompt';
 export * from './extract';
 export * from './domain-classifier';
+export * from './record';

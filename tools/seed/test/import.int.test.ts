@@ -5,7 +5,13 @@ import postgres from 'postgres';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { PEOPLE, type PersonKey } from '../src/data';
 import { LOCAL_DATABASE_URL } from '../src/env';
-import { demoPrompts, importAnswers, readRunFolder, type DemoWorkspace } from '../src/import';
+import {
+  demoPrompts,
+  extractImported,
+  importAnswers,
+  readRunFolder,
+  type DemoWorkspace,
+} from '../src/import';
 import { REAL_DATA_DIR, realDataWorkspace } from '../src/real-data';
 import { writeWorkspace, type SeedSummary } from '../src/seed';
 
@@ -144,6 +150,29 @@ describe('pnpm import:fixtures (step 04 section 4.11)', () => {
         select count(*)::int as events, coalesce(sum(quantity), 0)::int as answers
         from public.usage_events where workspace_id = ${workspace.id} and kind = 'answer'`;
       expect(usage).toEqual({ events: 360, answers: 360 });
+
+      // Step 05: each answer is extracted for its project without a model: the alias stage and
+      // the citation classes, labelled "LLM unavailable" or skipped by the skip rule. No LLM cost.
+      const projectIds = [...new Set([...prompts.values()].flat().map((prompt) => prompt.projectId))];
+      const extraction = await extractImported(tx, projectIds);
+      expect(extraction.extracted).toBe(360);
+      const extractions = await tx<
+        { status: string; skipped: boolean; llm_model: string | null; engine: string }[]
+      >`
+        select e.status, (e.llm->>'skipped')::boolean as skipped, e.llm_model, a.engine
+        from public.extractions e join public.answers a on a.id = e.answer_id
+        where e.workspace_id = ${workspace.id}`;
+      expect(extractions).toHaveLength(360);
+      for (const row of extractions) {
+        expect(row.llm_model).toBeNull();
+        expect(row.status).toBe(row.skipped ? 'complete' : 'llm_unavailable');
+        if (row.skipped) expect(row.engine).toBe('chatgpt');
+      }
+      const [llm] = await tx<{ events: number }[]>`
+        select count(*)::int as events from public.usage_events
+        where workspace_id = ${workspace.id} and kind = 'llm_call'`;
+      expect(llm).toEqual({ events: 0 });
+      expect(await extractImported(tx, projectIds)).toEqual({ extracted: 0, byStatus: {} });
 
       // Importing the same folder again stores nothing twice.
       const again = await importAnswers(tx, folder.answers, prompts, raw);

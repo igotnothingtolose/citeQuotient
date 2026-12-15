@@ -82,8 +82,8 @@ describe('startWorker (needs Redis)', () => {
         log: quiet,
         pipeline: { context: h.ctx, report: () => undefined, schedules: false },
       });
-      expect([...worker.workers.keys()].sort()).toEqual(['alert', 'collect', 'submit']);
-      expect(PROCESSED_QUEUES).toEqual(['submit', 'collect', 'fetch', 'alert']);
+      expect([...worker.workers.keys()].sort()).toEqual(['alert', 'collect', 'extract', 'submit']);
+      expect(PROCESSED_QUEUES).toEqual(['submit', 'collect', 'extract', 'fetch', 'alert']);
       const collect = worker.queues.get('collect') as Queue;
       // As the pingback service adds it (apps/pingback/src/pingbacks.ts).
       const job = await collect.add(
@@ -96,11 +96,22 @@ describe('startWorker (needs Redis)', () => {
         { jobId: `dataforseo-${providerTaskId}`, ...JOB_RETRIES },
       );
       expect(await settled(job)).toBe('completed');
-      const [answer] = await tx`
-        select a.status from public.answers a join public.tasks t on t.id = a.task_id
+      const [answer] = await tx<{ id: string; status: string }[]>`
+        select a.id, a.status from public.answers a join public.tasks t on t.id = a.task_id
         where t.provider_task_id = ${providerTaskId}`;
-      expect(answer).toEqual({ status: 'ok' });
-      expect(await worker.queues.get('extract')?.getJobCounts('waiting')).toEqual({ waiting: 1 });
+      expect(answer?.status).toBe('ok');
+      // The collector queued the answer for extraction, which ran without a model (none is set up
+      // here): the alias stage alone, labelled "LLM unavailable", or skipped by the skip rule when
+      // a ChatGPT answer names no tracked brand (step 05).
+      const [link] = await tx<{ project_id: string }[]>`
+        select project_id from public.answer_links where answer_id = ${answer!.id} limit 1`;
+      const extract = await worker.queues.get('extract')?.getJob(`extract-${answer!.id}-${link!.project_id}`);
+      expect(await settled(extract)).toBe('completed');
+      const [extraction] = await tx<{ status: string; skipped: boolean; llm_model: string | null }[]>`
+        select status, (llm->>'skipped')::boolean as skipped, llm_model from public.extractions
+        where answer_id = ${answer!.id} and project_id = ${link!.project_id}`;
+      expect(extraction?.llm_model).toBeNull();
+      expect(extraction?.status).toBe(extraction?.skipped ? 'complete' : 'llm_unavailable');
 
       // A job no processor knows fails at once, and is mirrored to dead_letters for /admin.
       const bad = await collect.add('no-such-job', {}, { jobId: `bad-${randomUUID()}`, ...JOB_RETRIES });

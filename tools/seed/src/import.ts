@@ -11,6 +11,7 @@ import {
 } from '@cq/adapters';
 import { DEVICES, ENGINES, RUNS_PER_CHECK, type Device, type Engine } from '@cq/core';
 import { atomic, findTask, iso, openCheck, requestRuns, storeAnswer, type Db } from '@cq/db/pipeline';
+import { NO_MODELS, extractAnswer } from '@cq/worker/extract';
 import { PEOPLE } from './data';
 import { REAL_DATA_WORKSPACE_NAME } from './real-data';
 
@@ -350,4 +351,44 @@ async function answersPerEngine(db: Db, answers: readonly FolderAnswer[]): Promi
     group by a.engine`;
   for (const row of rows) counts[row.engine] = row.answers;
   return counts;
+}
+
+export interface ExtractionSummary {
+  /** Answer and project pairs extracted now; pairs extracted before are left as they are. */
+  readonly extracted: number;
+  readonly byStatus: Readonly<Record<string, number>>;
+}
+
+/**
+ * Extracts the imported answers for the demo projects (step 05), as the local worker would, but
+ * without a model: the alias stage, citation classes and source flags, each answer labelled "LLM
+ * unavailable" (or skipped by the skip rule). No LLM and no DataForSEO call is made, so no cost is
+ * recorded. A project's later list edits recompute these extractions in the local worker (F3-14).
+ */
+export async function extractImported(
+  db: Db,
+  projectIds: readonly string[],
+  now: () => Date = () => new Date(),
+): Promise<ExtractionSummary> {
+  if (projectIds.length === 0) return { extracted: 0, byStatus: {} };
+  const pairs = await db<{ answer_id: string; project_id: string; workspace_id: string }[]>`
+    select distinct l.answer_id, l.project_id, l.workspace_id
+    from public.answer_links l join public.answers a on a.id = l.answer_id
+    where l.project_id = any(${db.array([...projectIds])}::uuid[]) and a.status = 'ok'
+      and not exists (select 1 from public.extractions e
+                      where e.answer_id = l.answer_id and e.project_id = l.project_id)
+    order by l.project_id, l.answer_id`;
+  const quiet = { info: () => undefined, warn: () => undefined, error: () => undefined };
+  const byStatus: Record<string, number> = {};
+  let extracted = 0;
+  for (const pair of pairs) {
+    const result = await extractAnswer(
+      { db, models: NO_MODELS, now, log: quiet },
+      { answerId: pair.answer_id, projectId: pair.project_id, workspaceId: pair.workspace_id },
+    );
+    if (result.outcome !== 'extracted') continue;
+    extracted += 1;
+    byStatus[result.status] = (byStatus[result.status] ?? 0) + 1;
+  }
+  return { extracted, byStatus };
 }

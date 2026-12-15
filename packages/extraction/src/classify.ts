@@ -1,4 +1,4 @@
-import type { CitationClass, CitationKind, SourceSubtype } from '@cq/core';
+import type { CitationClass, CitationKind, ClassifiedBy, SourceSubtype } from '@cq/core';
 import { belongsTo, siteOf, withinDomain, withinPath, type Site } from './domains';
 import { listedSource } from './lists';
 import type { TrackedBrand } from './matcher';
@@ -66,15 +66,7 @@ export interface ProjectSources {
 }
 
 /** Which rule classified a citation. */
-export type ClassifiedBy =
-  | 'label'
-  | 'own_domain'
-  | 'rival_domain'
-  | 'community_list'
-  | 'profile'
-  | 'source_list'
-  | 'learned'
-  | 'default';
+export type { ClassifiedBy };
 
 export interface ClassifiedCitation {
   readonly position: number;

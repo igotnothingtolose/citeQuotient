@@ -50,8 +50,14 @@ export const JOB_NAMES = {
   sweep: 'sweep',
   /** collect, every 30 minutes: read DataForSEO's error log of failed pingbacks. */
   recover: 'recover-error-log',
-  /** extract: one answer for one linked project; step 05 adds the processor. */
+  /** extract: one answer for one linked project (step 05). */
   extract: 'extract-answer',
+  /** extract, every 15 minutes: send the answers waiting for the LLM in one provider batch (SP-23). */
+  extractBatchSubmit: 'extract-batch-submit',
+  /** extract, every 10 minutes: read finished batches and apply their results. */
+  extractBatchPoll: 'extract-batch-poll',
+  /** extract, every minute: recompute the past extractions of projects whose lists changed (F3-14). */
+  extractRecompute: 'extract-recompute',
   /** fetch: one page for the page fetcher. */
   fetchPage: 'fetch-page',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */

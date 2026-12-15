@@ -437,6 +437,9 @@ importers:
       '@cq/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@cq/extraction':
+        specifier: workspace:*
+        version: link:../../packages/extraction
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5
@@ -630,6 +633,9 @@ importers:
       '@cq/fixture-tools':
         specifier: workspace:*
         version: link:../fixtures
+      '@cq/worker':
+        specifier: workspace:*
+        version: link:../../apps/worker
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5

@@ -1,3 +1,6 @@
+import type { CitationKind } from './answers';
+import type { CitationClass, SourceSubtype } from './citations';
+
 /** How an answer presents a brand (SP-20). */
 export const SENTIMENTS = ['positive', 'neutral', 'negative'] as const;
 export type Sentiment = (typeof SENTIMENTS)[number];
@@ -23,3 +26,96 @@ export type LlmTiming = (typeof LLM_TIMINGS)[number];
 /** The providers behind the extraction model interface (SP-24). */
 export const LLM_PROVIDERS = ['anthropic', 'google'] as const;
 export type LlmProvider = (typeof LLM_PROVIDERS)[number];
+
+// The extraction as the `extractions` row stores it --------------------------------------------
+// JSON in snake_case, like every other column, so a row read through the Data API (screens, step 06)
+// has the same shape as the one the extract worker wrote. Offsets count UTF-16 code units of the
+// answer's markdown, as JavaScript strings do.
+
+/** One place an answer names a brand. */
+export interface StoredSpan {
+  /** The alias that matched, or the name as the LLM gave it. */
+  readonly alias: string;
+  readonly start: number;
+  readonly end: number;
+}
+
+/** A brand the answer names, in order of first mention (F3-11). */
+export interface StoredBrand {
+  /** 1-based rank among every brand the answer names, unknown brands included. */
+  readonly position: number;
+  /** The tracked brand; null for a brand the project does not track. */
+  readonly brand_id: string | null;
+  readonly name: string;
+  readonly role: 'client' | 'rival' | 'unknown';
+  readonly first_offset: number;
+  readonly mention_count: number;
+  readonly spans: readonly StoredSpan[];
+  /** Null when not checked: no LLM result, or the LLM did not describe the brand (SP-35). */
+  readonly sentiment: Sentiment | null;
+  /** Up to three phrases, word for word from the answer (SP-20). */
+  readonly phrases: readonly string[];
+  readonly found_by: 'alias' | 'llm' | 'both';
+}
+
+/** A doubtful alias match waiting for a person; never in metrics. */
+export interface StoredReviewItem extends StoredSpan {
+  readonly brand_id: string;
+  readonly reason: 'no_context_word' | 'shared_alias';
+}
+
+/** A brand for step 11's new-brand queue (F4-11). */
+export interface StoredNewBrand {
+  readonly name: string;
+  readonly first_offset: number | null;
+  readonly seen_by: readonly ('llm' | 'chatgpt')[];
+}
+
+/** A statement about the client checked against its facts sheet; `contradicts` is a wrong fact. */
+export interface StoredClaim {
+  readonly fact_field: FactField;
+  readonly claimed_value: string;
+  readonly contradicts: boolean;
+  /** The sentence, word for word from the answer. */
+  readonly quote: string;
+}
+
+/** Which rule classified a citation (section 4.3). */
+export type ClassifiedBy =
+  | 'label'
+  | 'own_domain'
+  | 'rival_domain'
+  | 'community_list'
+  | 'profile'
+  | 'source_list'
+  | 'learned'
+  | 'default';
+
+/** One citation of the answer, classified for the project (F3-05). */
+export interface StoredCitation {
+  readonly position: number;
+  readonly kind: CitationKind;
+  readonly title: string | null;
+  /** The cleaned URL: tracking parameters and redirect wrappers removed. */
+  readonly url: string | null;
+  /** The URL as the engine gave it, when cleaning changed it. */
+  readonly source_url: string | null;
+  readonly host: string | null;
+  readonly site: string | null;
+  readonly class: CitationClass;
+  readonly brand_id: string | null;
+  readonly subtype: SourceSubtype | null;
+  readonly by: ClassifiedBy;
+  /** A business profile that may be one of these brands, waiting for review. */
+  readonly review_brand_ids: readonly string[] | null;
+}
+
+/** A cited website, once per host, class and brand however many of its URLs the answer cites (F3-06). */
+export interface StoredDomain {
+  readonly host: string;
+  readonly site: string;
+  readonly class: CitationClass;
+  readonly brand_id: string | null;
+  readonly subtype: SourceSubtype | null;
+  readonly urls: number;
+}

@@ -5,14 +5,15 @@ import { ENGINES } from '@cq/core';
 import { REPO_ROOT } from '@cq/fixture-tools';
 import postgres from 'postgres';
 import { loadLocalEnvFile, localSupabase } from './env';
-import { demoPrompts, importAnswers, readRunFolder } from './import';
+import { demoPrompts, extractImported, importAnswers, readRunFolder } from './import';
 import { REAL_DATA_DIR } from './real-data';
 
 /*
  * `pnpm import:fixtures [--run <folder>]...` (step 04 section 4.11): the stored answers, or the
  * given run folders such as a week of the 4-week repeat, into the local Supabase, linked to the
  * real-data demo projects of `pnpm seed`. Raw files go where the local worker keeps them
- * (.data/raw). Nothing is sent to DataForSEO. Run it again at any time: it stores nothing twice.
+ * (.data/raw), and the answers are extracted without the LLM (step 05). Nothing is sent to
+ * DataForSEO or to an LLM. Run it again at any time: it stores and extracts nothing twice.
  */
 
 /**
@@ -60,8 +61,18 @@ try {
       );
     }
   }
+  const projectIds = [...new Set([...prompts.values()].flat().map((prompt) => prompt.projectId))];
+  const extraction = await extractImported(sql, projectIds);
+  const statuses = Object.entries(extraction.byStatus)
+    .map(([status, count]) => `${status} ${count}`)
+    .join(', ');
   console.log(
-    `Raw files are in ${path.relative(REPO_ROOT, path.join(LOCAL_RAW_ROOT, 'raw'))}. Nothing was sent to DataForSEO.`,
+    `Extracted ${extraction.extracted} answers without the LLM${statuses ? ` (${statuses})` : ''}; ` +
+      'answers extracted before were left as they are.',
+  );
+  console.log(
+    `Raw files are in ${path.relative(REPO_ROOT, path.join(LOCAL_RAW_ROOT, 'raw'))}. ` +
+      'Nothing was sent to DataForSEO or to an LLM.',
   );
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

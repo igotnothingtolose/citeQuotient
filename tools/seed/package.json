@@ -16,6 +16,7 @@
     "@cq/core": "workspace:*",
     "@cq/db": "workspace:*",
     "@cq/fixture-tools": "workspace:*",
+    "@cq/worker": "workspace:*",
     "@types/node": "catalog:",
     "postgres": "catalog:",
     "tsx": "catalog:",

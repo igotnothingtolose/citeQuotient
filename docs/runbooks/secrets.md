@@ -10,7 +10,7 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 04)
+### Today (step 05)
 
 | Variable                                                                 | web (Vercel)           | worker (Railway)          | pingback (Railway)          |
 | ------------------------------------------------------------------------ | ---------------------- | ------------------------- | --------------------------- |
@@ -23,6 +23,8 @@ Least privilege: a service is given a variable only from the step that builds wh
 | `PINGBACK_SECRET`                                                        | **never**              | deployed                  | deployed                    |
 | `PINGBACK_URL`                                                           | —                      | deployed                  | —                           |
 | `DAILY_SPEND_BUDGET_USD`, `BALANCE_ALERT_USD`                            | —                      | optional (5 and 10)       | —                           |
+| `EXTRACTION_MODEL`                                                       | —                      | optional (`haiku-5.5`)    | —                           |
+| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | **never**              | optional (step 05)        | **never**                   |
 | `SENTRY_DSN`                                                             | deployed (web project) | deployed (worker project) | deployed (pingback project) |
 | `APP_URL`                                                                | optional (invites)     | deployed (bot page)       | —                           |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | —                         | —                           |
@@ -38,6 +40,8 @@ The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a se
 
 `PINGBACK_SECRET` travels inside the pingback URL that each task sends to DataForSEO, so DataForSEO's task records hold it too. The step 02 tools and the step 04 worker replace it with `REDACTED` in every raw file they save. Rotate it (on the worker and pingback together) after a test if it was ever printed or shared.
 
+From step 05 the worker reads `EXTRACTION_MODEL` and the key of that model's provider: `ANTHROPIC_API_KEY` for `haiku-5.5` (the default), `GEMINI_API_KEY` for `gemini-2.5-flash-lite`. Both stay optional: without the key, extraction keeps the alias stage, the citation classes and the source flags, labels each answer "LLM unavailable" and makes no call, so a deployment without them works and costs nothing. The founders choose the model from the step 05 eval (decision D7), create the key in the account they choose, and enter it in Railway's worker settings only. The worker builds each client with that key alone, so it never falls back to a sign-in saved on the machine. Leave the other provider's key in place for a day after switching models, so a batch already sent is still read.
+
 ### Planned
 
 | Variable                                                                 | Planned use                                                                                                   |
@@ -45,7 +49,6 @@ The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a se
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`                              | worker when a later step needs the Supabase API; the service-role key never web (step 04 uses `DATABASE_URL`) |
 | `REDIS_URL`                                                              | web once it enqueues jobs                                                                                     |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | web for PDFs and logos                                                                                        |
-| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | worker from step 05                                                                                           |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                           | worker once it sends reports and alerts                                                                       |
 | `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                                                                                   |
 

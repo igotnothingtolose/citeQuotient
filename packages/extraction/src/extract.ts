@@ -123,6 +123,18 @@ export interface LlmRecord {
   readonly factsHash: string;
   /** Why there is no output: "LLM failed" reasons, or "no model configured". */
   readonly failure: string | null;
+  /** Which of `calls` produced `output`; null without output. */
+  readonly answeredBy: number | null;
+}
+
+/**
+ * What an LLM request was built from: the short ids it named brands by and the facts sheet it
+ * carried. A weekly batch keeps it, so results map back to the brands as they were at submission
+ * even if the brand list changed while the batch ran.
+ */
+export interface RequestContext {
+  readonly ids: Readonly<Record<string, string>>;
+  readonly factsHash: string;
 }
 
 export interface Extraction {
@@ -175,6 +187,23 @@ export class ProjectExtractor {
     this.factsHash = factsHash(project.facts);
   }
 
+  /** The short brand ids and facts sheet this project's requests carry now. */
+  get requestContext(): RequestContext {
+    return { ids: Object.fromEntries(this.prompt.ids), factsHash: this.factsHash };
+  }
+
+  /**
+   * Registered domains the answer cites that no list, label or cached classification knows, for the
+   * per-domain classifier (F3-12). Ask before extracting, then fill the cache the extractor reads.
+   */
+  unseenSites(answer: AnswerInput): readonly string[] {
+    return this.sources.classify(answer.citations, {
+      named: new Set(),
+      ...(this.options.learned ? { learned: this.options.learned } : {}),
+      on: answer.capturedOn ?? null,
+    }).unseenSites;
+  }
+
   prepare(answer: AnswerInput): PreparedAnswer {
     const text = answer.markdown ?? '';
     const alias = this.matcher.match(text, { on: answer.capturedOn ?? null });
@@ -199,24 +228,32 @@ export class ProjectExtractor {
   /**
    * The extraction from LLM outcomes gathered elsewhere: a batch result, then the real-time retry
    * if it was invalid. Fewer than two invalid outcomes and no valid one means the caller has a
-   * retry left, so pass every outcome there is.
+   * retry left, so pass every outcome there is. `context` is what a batch request was built from;
+   * without it, the project as it is now.
    */
   finish(
     answer: AnswerInput,
     prepared: PreparedAnswer,
     outcomes: readonly LlmOutcome[],
-    options: { readonly unavailable?: boolean } = {},
+    options: {
+      readonly unavailable?: boolean;
+      readonly context?: RequestContext;
+      /** Why the calls ended without output, when the provider itself failed (an outage). */
+      readonly failure?: string;
+    } = {},
   ): Extraction {
     const calls = outcomes.map(callOf);
+    const ids = options.context ? new Map(Object.entries(options.context.ids)) : this.prompt.ids;
     let output: StoredLlmOutput | null = null;
-    for (const outcome of outcomes) {
+    let answeredBy: number | null = null;
+    for (const [index, outcome] of outcomes.entries()) {
       const parsed = outcome.status === 'ok' ? readModelOutput(outcome.json) : null;
       if (parsed) {
+        answeredBy = index;
         output = {
           brands: parsed.brands.map((item) => ({
             name: item.name,
-            brandId:
-              item.matched_brand_id === null ? null : (this.prompt.ids.get(item.matched_brand_id) ?? null),
+            brandId: item.matched_brand_id === null ? null : (ids.get(item.matched_brand_id) ?? null),
             sentiment: item.sentiment,
             phrases: item.phrases,
           })),
@@ -239,14 +276,22 @@ export class ProjectExtractor {
       } else {
         status = 'llm_failed';
         failure =
-          outcomes
-            .map((outcome) =>
+          [
+            ...outcomes.map((outcome) =>
               outcome.status === 'invalid' ? outcome.reason : 'output does not match the schema',
-            )
-            .join('; ') || 'no output';
+            ),
+            ...(options.failure ? [options.failure] : []),
+          ].join('; ') || 'no output';
       }
     }
-    const llm: LlmRecord = { skipped: prepared.skip, calls, output, factsHash: this.factsHash, failure };
+    const llm: LlmRecord = {
+      skipped: prepared.skip,
+      calls,
+      output,
+      factsHash: options.context?.factsHash ?? this.factsHash,
+      failure,
+      answeredBy,
+    };
     return this.assemble(answer, prepared.alias, llm, status);
   }
 
@@ -259,6 +304,7 @@ export class ProjectExtractor {
       output: null,
       factsHash: this.factsHash,
       failure: null,
+      answeredBy: null,
     };
     return this.assemble(answer, prepared.alias, llm, 'pending_llm');
   }

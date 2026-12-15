@@ -166,7 +166,7 @@ describe('validateEnv: the rules', () => {
   });
 });
 
-describe('VARIABLES: what each service uses in step 04 (least privilege, SP-32)', () => {
+describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)', () => {
   const DSN = 'https://public@o0.ingest.sentry.io/1';
   const SUPABASE = { SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_ANON_KEY: 'anon-key' };
   const REDIS = 'rediss://default:pw@redis.internal:6380';
@@ -207,6 +207,9 @@ describe('VARIABLES: what each service uses in step 04 (least privilege, SP-32)'
       { name: 'PINGBACK_URL', need: 'deployed' },
       { name: 'DAILY_SPEND_BUDGET_USD', need: 'optional' },
       { name: 'BALANCE_ALERT_USD', need: 'optional' },
+      { name: 'EXTRACTION_MODEL', need: 'optional' },
+      { name: 'ANTHROPIC_API_KEY', need: 'optional' },
+      { name: 'GEMINI_API_KEY', need: 'optional' },
       { name: 'APP_URL', need: 'deployed' },
       { name: 'SENTRY_DSN', need: 'deployed' },
     ]);
@@ -335,6 +338,9 @@ describe('VARIABLES: what each service uses in step 04 (least privilege, SP-32)'
         DATAFORSEO_LOGIN: 'x',
         DATAFORSEO_PASSWORD: 'x',
         PINGBACK_SECRET: 'x'.repeat(40),
+        // The LLM keys spend money on every call: the worker's alone (step 05).
+        ANTHROPIC_API_KEY: 'x',
+        GEMINI_API_KEY: 'x',
       }),
     );
     expect(namesIn(web)).toEqual([
@@ -343,6 +349,8 @@ describe('VARIABLES: what each service uses in step 04 (least privilege, SP-32)'
       'DATAFORSEO_LOGIN',
       'DATAFORSEO_PASSWORD',
       'PINGBACK_SECRET',
+      'ANTHROPIC_API_KEY',
+      'GEMINI_API_KEY',
     ]);
     const pingback = problemsOf(() =>
       loadEnv('pingback', {
@@ -351,9 +359,10 @@ describe('VARIABLES: what each service uses in step 04 (least privilege, SP-32)'
         PINGBACK_SECRET,
         DATAFORSEO_LOGIN: 'x',
         DATAFORSEO_PASSWORD: 'x',
+        ANTHROPIC_API_KEY: 'x',
       }),
     );
-    expect(namesIn(pingback)).toEqual(['DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD']);
+    expect(namesIn(pingback)).toEqual(['DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD', 'ANTHROPIC_API_KEY']);
   });
 
   const formats: ReadonlyArray<{ name: VariableName; value: string; expected: true | RegExp }> = [
@@ -379,6 +388,9 @@ describe('VARIABLES: what each service uses in step 04 (least privilege, SP-32)'
     { name: 'DAILY_SPEND_BUDGET_USD', value: '0.25', expected: true },
     { name: 'DAILY_SPEND_BUDGET_USD', value: '-1', expected: /amount in US dollars/ },
     { name: 'BALANCE_ALERT_USD', value: 'ten', expected: /amount in US dollars/ },
+    { name: 'EXTRACTION_MODEL', value: 'haiku-5.5', expected: true },
+    { name: 'EXTRACTION_MODEL', value: 'gemini-2.5-flash-lite', expected: true },
+    { name: 'EXTRACTION_MODEL', value: 'gpt-4o', expected: /haiku-5\.5/ },
     { name: 'PORT', value: '8080', expected: true },
     { name: 'PORT', value: '70000', expected: /between 1 and 65535/ },
     { name: 'PORT', value: 'eighty', expected: /port number/ },
@@ -448,6 +460,9 @@ describe('EnvFor types (checked by tsc in `pnpm typecheck`)', () => {
     expectTypeOf<EnvFor<'pingback'>['REDIS_URL']>().toEqualTypeOf<string | undefined>();
     expectTypeOf<EnvFor<'pingback'>['PINGBACK_SECRET']>().toEqualTypeOf<string | undefined>();
     expectTypeOf<EnvFor<'pingback'>>().not.toHaveProperty('DATAFORSEO_PASSWORD');
+    expectTypeOf<EnvFor<'worker'>['ANTHROPIC_API_KEY']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('ANTHROPIC_API_KEY');
+    expectTypeOf<EnvFor<'web'>>().not.toHaveProperty('GEMINI_API_KEY');
   });
 });
 

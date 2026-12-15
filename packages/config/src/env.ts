@@ -202,17 +202,27 @@ export const VARIABLES = {
     secret: false,
     schema: dollars,
   },
+  EXTRACTION_MODEL: {
+    description:
+      'The model for the extraction LLM pass (decision D7): haiku-5.5 (Anthropic) or gemini-2.5-flash-lite (Google); default haiku-5.5',
+    needs: { worker: 'optional' },
+    secret: false,
+    // The ids of EXTRACTION_MODELS in @cq/extraction; the worker's tests keep the two in step.
+    schema: z.enum(['haiku-5.5', 'gemini-2.5-flash-lite']),
+  },
   ANTHROPIC_API_KEY: {
-    description: 'Anthropic API key (extraction candidate, drafting, narratives)',
-    needs: {},
-    plannedUse: 'worker from step 05',
+    description:
+      'Anthropic API key: the extraction model when EXTRACTION_MODEL is haiku-5.5 (later drafting and narratives); workers only',
+    needs: { worker: 'optional' },
+    forbiddenIn: ['web', 'pingback'],
     secret: true,
     schema: nonEmpty,
   },
   GEMINI_API_KEY: {
-    description: 'Google Gemini API key (extraction candidate)',
-    needs: {},
-    plannedUse: 'worker from step 05',
+    description:
+      'Google Gemini API key: the extraction model when EXTRACTION_MODEL is gemini-2.5-flash-lite; workers only',
+    needs: { worker: 'optional' },
+    forbiddenIn: ['web', 'pingback'],
     secret: true,
     schema: nonEmpty,
   },
