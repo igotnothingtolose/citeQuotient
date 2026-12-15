@@ -111,7 +111,7 @@ async function extraction(tx: Tx, answerId: string, projectId: string) {
       status: string;
       llm_model: string | null;
       llm_timing: string | null;
-      brands: { name: string; role: string | null; found_by: string; sentiment: string | null }[];
+      brands: { name: string; role: string; found_by: string; sentiment: string | null }[];
       new_brands: { name: string }[];
       citations: { site: string; class: string; subtype: string | null }[];
       llm: { skipped: boolean; failure: string | null; calls: unknown[] };
@@ -383,7 +383,7 @@ describe('recompute when a project changes its lists (F3-14, F4-07)', () => {
       await extractAnswer(deps, { answerId, projectId: alice.projectId, workspaceId: alice.workspaceId });
       const before = await extraction(tx, answerId, alice.projectId);
       expect(before!.brands.map((brand) => [brand.name, brand.role])).toEqual([
-        ['Briskly', null],
+        ['Briskly', 'unknown'],
         ['Corvana', 'client'],
       ]);
       expect(before!.new_brands.map((brand) => brand.name)).toEqual(['Briskly']);
