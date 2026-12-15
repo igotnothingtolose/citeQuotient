@@ -183,11 +183,16 @@ export class AliasMatcher {
     for (const candidate of leftmostLongest(candidates)) {
       const { pattern, start, end } = candidate;
       const span = originalRange(text, start, end);
-      const rival = candidates.find(
-        (other) => other.start === start && other.end === end && other.pattern.brandId !== pattern.brandId,
-      );
-      if (rival) {
-        review.push({ brandId: pattern.brandId, alias: pattern.alias, ...span, reason: 'shared_alias' });
+      // A name two tracked brands share could be either: each goes to review, for the LLM pass or
+      // a person to settle.
+      const sharing = candidates.filter((other) => other.start === start && other.end === end);
+      const brandIds = [...new Set(sharing.map((other) => other.pattern.brandId))];
+      if (brandIds.length > 1) {
+        for (const brandId of brandIds) {
+          const alias =
+            sharing.find((other) => other.pattern.brandId === brandId)?.pattern.alias ?? pattern.alias;
+          review.push({ brandId, alias, ...span, reason: 'shared_alias' });
+        }
         continue;
       }
       if (pattern.contextWords.length > 0 && !hasContextWord(text.folded, start, end, pattern.contextWords)) {

@@ -11,6 +11,7 @@ packages:
 # pnpm refuses releases younger than its minimumReleaseAge (a supply-chain guard): pick a
 # version older than that rather than adding it to minimumReleaseAgeExclude.
 catalog:
+  '@anthropic-ai/sdk': 1.19.0
   '@eslint/js': 10.0.1
   '@hono/node-server': 2.1.11
   '@sentry/core': 11.27.0
