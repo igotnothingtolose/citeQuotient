@@ -1,0 +1,342 @@
+import { randomUUID } from 'node:crypto';
+import {
+  ENGINES,
+  RUNS_PER_CHECK,
+  materialiseWeek,
+  metricRowOf,
+  seriesKey,
+  type Engine,
+  type MetricRow,
+  type StoredBrand,
+  type StoredMetricValue,
+} from '@cq/core';
+import postgres from 'postgres';
+import { afterAll, describe, expect, it } from 'vitest';
+import {
+  addWeeks,
+  claimMetricRequest,
+  computeMetricWeek,
+  currentNoiseParams,
+  estimateNoiseFromChecks,
+  finishMetricRequest,
+  metricProject,
+  projectWeekInput,
+  requestMetricWeeks,
+  storeNoiseEstimates,
+  weeksReading,
+} from '../src/pipeline';
+import {
+  DATABASE_URL,
+  asUser,
+  createUser,
+  createWorkspace,
+  fillWorkspace,
+  inRolledBackTransaction,
+  sha256Hex,
+  type Tx,
+} from './support';
+
+// Step 06's tables (section 4.6; SP-05, SP-34). A check closing, or an extraction of one of its
+// answers changing, files one request for the project's week; the metrics job computes the week
+// with the metric layer and stores every row, which members read back exactly as computed. Noise
+// parameters are stored only after four weeks of data. Every test runs in a transaction that is
+// rolled back; weeks are in 2031, away from any seeded data.
+
+const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
+afterAll(() => sql.end());
+
+const DENIED = /permission denied/;
+const WEEK = '2031-01-13';
+const NOW = new Date('2031-01-20T08:00:00Z');
+
+async function customer(tx: Tx, name: string, workspace: string) {
+  const user = await createUser(tx, name);
+  const ws = await createWorkspace(tx, user, 'agency', workspace);
+  const rows = await fillWorkspace(tx, user, ws.id, { invite: false });
+  return { user, ws, rows };
+}
+
+type Customer = Awaited<ReturnType<typeof customer>>;
+
+const MODEL: Readonly<Record<Engine, string | null>> = {
+  chatgpt: 'gpt-6',
+  gemini: 'gemini-3-pro',
+  ai_overview: null,
+  ai_mode: null,
+};
+
+const brand = (position: number, brandId: string, name: string, role: 'client' | 'rival'): StoredBrand => ({
+  position,
+  brand_id: brandId,
+  name,
+  role,
+  first_offset: position * 10,
+  mention_count: 1,
+  spans: [],
+  sentiment: null,
+  phrases: [],
+  found_by: 'alias',
+});
+
+/**
+ * One check of the customer's prompt in a week (Tuesday 06:00 UTC), with every engine's 3 runs
+ * collected and extracted: the client named where `named` says so, the rival always. Closed as
+ * complete unless `open`.
+ */
+async function weekCheck(
+  tx: Tx,
+  c: Customer,
+  week: string,
+  named: (engine: Engine, run: number) => boolean,
+  { open = false } = {},
+): Promise<{ readonly checkId: string; readonly answerIds: string[] }> {
+  const scheduled = `${week}T00:00:00Z`;
+  const [check] = await tx<{ id: string }[]>`
+    insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
+    values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId},
+            ${scheduled}::timestamptz + interval '1 day 6 hours', ${ENGINES.length * RUNS_PER_CHECK})
+    returning id`;
+  const answerIds: string[] = [];
+  for (const engine of ENGINES) {
+    const cacheKey = sha256Hex(randomUUID());
+    for (let run = 1; run <= RUNS_PER_CHECK; run += 1) {
+      const [task] = await tx<{ id: string }[]>`
+        insert into public.tasks (unique_key, provider_task_id, engine, queue, run_index, cache_key, prompt_text,
+                                  location_code, language_code, device, state, posted_at, fetched_at, status_code)
+        values (${`${cacheKey}.r${run}.a1`}, ${randomUUID()}, ${engine}, 'standard', ${run}, ${cacheKey},
+                'best crm for small business in india', 2356, 'en', 'desktop', 'collected', now(), now(), 20000)
+        returning id`;
+      const [answer] = await tx<{ id: string }[]>`
+        insert into public.answers (task_id, provider, engine, model_label, location_code, language_code, device,
+                                    captured_at, prompt_text, cache_key, run_index, status, markdown, raw_object_key,
+                                    raw_bytes)
+        values (${task!.id}, 'dataforseo', ${engine}, ${MODEL[engine]}, 2356, 'en', 'desktop', now(),
+                'best crm for small business in india', ${cacheKey}, ${run}, 'ok', 'An answer.',
+                ${`raw/dataforseo/${engine}/2031/01/${randomUUID()}.json`}, 100)
+        returning id`;
+      await tx`
+        insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
+                                         cache_key, task_id, answer_id, answered_at)
+        values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId}, ${check!.id}, ${engine}, ${run}, ${cacheKey},
+                ${task!.id}, ${answer!.id}, now())`;
+      const brands = named(engine, run)
+        ? [
+            brand(1, c.rows.clientBrandId, 'Corvana', 'client'),
+            brand(2, c.rows.rivalBrandId, 'PipeLoop', 'rival'),
+          ]
+        : [brand(1, c.rows.rivalBrandId, 'PipeLoop', 'rival')];
+      await tx`
+        insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, brands,
+                                        no_sources, cited_not_named, named_not_cited, llm, facts_hash)
+        values (${c.ws.id}, ${c.rows.projectId}, ${answer!.id}, '05.1', 'complete', ${JSON.stringify(brands)}::jsonb,
+                true, false, false, '{}', 'none')`;
+      answerIds.push(answer!.id);
+    }
+  }
+  if (!open)
+    await tx`update public.checks set status = 'complete', runs_returned = runs_expected, closed_at = now()
+             where id = ${check!.id}`;
+  return { checkId: check!.id, answerIds };
+}
+
+const requests = (tx: Tx, projectId: string) =>
+  tx<{ week: string; reasons: string[]; started: boolean }[]>`
+    select to_char(week, 'YYYY-MM-DD') as week, reasons, started_at is not null as started
+    from public.metric_requests where project_id = ${projectId} order by id`;
+
+/** The rows as the Data API returns them: JSON, dates as `YYYY-MM-DD`. */
+async function storedRows(as: Tx, projectId: string, week: string): Promise<MetricRow[]> {
+  const rows = await as<{ row: StoredMetricValue }[]>`
+    select to_jsonb(m) - 'id' - 'computed_at' as row from public.metric_values m
+    where project_id = ${projectId} and week = ${week}::date`;
+  return rows.map(({ row }) => metricRowOf(row));
+}
+
+const rowKey = (row: MetricRow): string =>
+  [row.grain, row.check_id ?? '', row.prompt_id ?? '', seriesKey(row)].join('|');
+const sorted = (rows: readonly MetricRow[]): MetricRow[] =>
+  [...rows].sort((a, b) => rowKey(a).localeCompare(rowKey(b)));
+
+describe('metric requests (section 4.6)', () => {
+  it('are filed when a check closes, and joined by its extractions; open checks file none', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const { checkId, answerIds } = await weekCheck(tx, alice, WEEK, () => true, { open: true });
+      expect(await requests(tx, alice.rows.projectId)).toEqual([]);
+
+      await tx`update public.checks set status = 'partial', runs_returned = 11, closed_at = now() where id = ${checkId}`;
+      expect(await requests(tx, alice.rows.projectId)).toEqual([
+        { week: WEEK, reasons: ['checks'], started: false },
+      ]);
+
+      await tx`update public.extractions set status = 'llm_failed' where answer_id = ${answerIds[0]!}`;
+      expect(await requests(tx, alice.rows.projectId)).toEqual([
+        { week: WEEK, reasons: ['checks', 'extractions'], started: false },
+      ]);
+    });
+  });
+
+  it('are claimed once quiet, oldest week first, and finished with their outcome', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      // Requests a local database already holds are set aside for this transaction.
+      await tx`update public.metric_requests set started_at = now(), finished_at = now() where finished_at is null`;
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const project = { projectId: alice.rows.projectId, workspaceId: alice.ws.id };
+      await requestMetricWeeks(tx, project, [WEEK, addWeeks(WEEK, -1)], 'recompute');
+      const now = new Date();
+      const options = { staleBefore: new Date(now.getTime() - 3_600_000), now };
+      expect(
+        await claimMetricRequest(tx, { ...options, quietBefore: new Date(now.getTime() - 3_600_000) }),
+      ).toBeNull();
+      const claimed = await claimMetricRequest(tx, {
+        ...options,
+        quietBefore: new Date(now.getTime() + 60_000),
+      });
+      expect(claimed).toMatchObject({ projectId: alice.rows.projectId, week: addWeeks(WEEK, -1) });
+      await finishMetricRequest(tx, claimed!.id, { rows: 12, error: null }, now);
+      const [row] = await tx<{ rows_written: number; finished: boolean }[]>`
+        select rows_written, finished_at is not null as finished from public.metric_requests where id = ${claimed!.id}`;
+      expect(row).toEqual({ rows_written: 12, finished: true });
+    });
+  });
+});
+
+describe('metric values (section 4.6, criteria 6 and 8)', () => {
+  it('hold per-prompt values, the F4 cells and the roll-ups of a closed check, as the metric layer computes them', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      // The client in runs 1 and 2 on every engine: a mention rate of 2 of 3 per engine.
+      const { checkId } = await weekCheck(tx, alice, WEEK, (_, run) => run <= 2);
+      const project = await metricProject(tx, alice.rows.projectId);
+      const input = await projectWeekInput(tx, project!, WEEK);
+      const expected = materialiseWeek(input!);
+
+      const computed = await computeMetricWeek(tx, alice.rows.projectId, WEEK, NOW);
+      expect(computed).toEqual({ week: WEEK, rows: expected.length, skipped: false });
+
+      // Members read exactly the computed rows: the app, a report snapshot and the alert rules all
+      // start from these (criterion 8).
+      const read = await asUser(tx, alice.user, (as) => storedRows(as, alice.rows.projectId, WEEK));
+      expect(sorted(read)).toEqual(sorted(expected));
+
+      const perPrompt = read.filter((row) => row.grain === 'prompt');
+      expect(perPrompt.every((row) => row.check_id === checkId && row.checked_on === '2031-01-14')).toBe(
+        true,
+      );
+      const chatgpt = perPrompt.find(
+        (row) =>
+          row.metric === 'mention_rate' &&
+          row.engine === 'chatgpt' &&
+          row.brand_id === alice.rows.clientBrandId,
+      );
+      expect(chatgpt?.result).toMatchObject({ value: 2 / 3, numerator: 2, denominator: 3, runs: 3 });
+      expect(chatgpt?.result.model_labels).toEqual([{ engine: 'chatgpt', label: 'gpt-6' }]);
+      expect(perPrompt.filter((row) => row.metric === 'cell').map((row) => row.engine)).toEqual(
+        expect.arrayContaining([...ENGINES]),
+      );
+      const rollups = read.filter((row) => row.grain === 'week' && row.metric === 'mention_rate');
+      for (const scope of [
+        { engine: null, intent: null, language: null },
+        { engine: 'gemini', intent: null, language: null },
+        { engine: null, intent: 'discovery', language: null },
+        { engine: null, intent: null, language: 'en' },
+      ])
+        expect(
+          rollups.some((row) => Object.entries(scope).every(([k, v]) => row[k as keyof MetricRow] === v)),
+        ).toBe(true);
+      const headline = rollups.find(
+        (row) =>
+          row.engine === null &&
+          row.intent === null &&
+          row.language === null &&
+          row.brand_id === alice.rows.clientBrandId,
+      );
+      expect(headline?.result).toMatchObject({
+        value: 8 / 12,
+        n_valid: 12,
+        n_requested: 12,
+        verdict: 'baseline',
+      });
+    });
+  });
+
+  it('keep each workspace to itself and leave writing to the workers', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      await weekCheck(tx, alice, WEEK, () => true);
+      await computeMetricWeek(tx, alice.rows.projectId, WEEK, NOW);
+      expect(await asUser(tx, bob.user, (as) => as`select id from public.metric_values`)).toEqual([]);
+      expect(await asUser(tx, bob.user, (as) => as`select id from public.metric_requests`)).toEqual([]);
+      await expect(
+        asUser(tx, alice.user, (as) => as`update public.metric_values set value = 1`),
+      ).rejects.toThrow(DENIED);
+      await expect(asUser(tx, alice.user, (as) => as`delete from public.metric_values`)).rejects.toThrow(
+        DENIED,
+      );
+      await expect(
+        asUser(tx, alice.user, (as) => as`select error from public.metric_requests`),
+      ).rejects.toThrow(DENIED);
+      expect(await asUser(tx, alice.user, (as) => as`select id from public.noise_params`)).toEqual([]);
+    });
+  });
+
+  it('replace a week as a whole, and give verdicts against the week before', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const before = addWeeks(WEEK, -1);
+      await weekCheck(tx, alice, before, () => true);
+      await weekCheck(tx, alice, WEEK, () => true);
+      const first = await computeMetricWeek(tx, alice.rows.projectId, before, NOW);
+      const again = await computeMetricWeek(tx, alice.rows.projectId, before, NOW);
+      expect(again.rows).toBe(first.rows);
+      await computeMetricWeek(tx, alice.rows.projectId, WEEK, NOW);
+      expect(await weeksReading(tx, alice.rows.projectId, before)).toEqual([WEEK]);
+
+      const verdicts = await tx<{ week: string; verdict: string | null }[]>`
+        select to_char(week, 'YYYY-MM-DD') as week, verdict from public.metric_values
+        where project_id = ${alice.rows.projectId} and grain = 'week' and metric = 'mention_rate'
+          and engine is null and intent is null and language is null and brand_id = ${alice.rows.clientBrandId}
+        order by week`;
+      // The same 12 of 12 both weeks: no significant move.
+      expect(verdicts).toEqual([
+        { week: before, verdict: 'baseline' },
+        { week: WEEK, verdict: 'within_normal_swing' },
+      ]);
+      const [count] = await tx<{ rows: number }[]>`
+        select count(*)::int as rows from public.metric_values
+        where project_id = ${alice.rows.projectId} and week = ${before}::date`;
+      expect(count?.rows).toBe(first.rows);
+    });
+  });
+});
+
+describe('noise parameters (section 4.4, criterion 7)', () => {
+  it('are estimated from four weeks of tracked checks and stored only then', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const weeks = [-3, -2, -1, 0].map((offset) => addWeeks(WEEK, offset));
+      // The client is named in 1, 2, 3 and then 1 of the 3 runs: σ has changes to measure.
+      for (const [index, week] of weeks.entries())
+        await weekCheck(tx, alice, week, (_, run) => run <= ([1, 2, 3, 1][index] ?? 0));
+
+      const three = await estimateNoiseFromChecks(tx, { until: weeks[3]! });
+      expect(three.weeks).toEqual(weeks.slice(0, 3));
+      await expect(storeNoiseEstimates(tx, three.estimates, 'tracking', NOW)).rejects.toThrow(/4 weeks/);
+
+      const four = await estimateNoiseFromChecks(tx, { until: addWeeks(WEEK, 1) });
+      expect(four.weeks).toEqual(weeks);
+      expect(four.projects).toBe(1);
+      expect(four.estimates).toHaveLength((ENGINES.length + 1) * 5);
+      const chatgpt = four.estimates.find((e) => e.engine === 'chatgpt' && e.metric === 'mention_rate');
+      expect(chatgpt?.sigma_changes).toBeGreaterThan(0);
+      expect(await storeNoiseEstimates(tx, four.estimates, 'tracking', NOW)).toBe(four.estimates.length);
+      expect((await currentNoiseParams(tx)).sigma('chatgpt', 'mention_rate')).toBe(chatgpt?.sigma);
+
+      // A later estimate takes over.
+      const later = four.estimates.map((e) => ({ ...e, sigma: 0.123 }));
+      await storeNoiseEstimates(tx, later, 'repeat', new Date(NOW.getTime() + 86_400_000));
+      expect((await currentNoiseParams(tx)).sigma('chatgpt', 'mention_rate')).toBe(0.123);
+    });
+  });
+});

@@ -7,6 +7,7 @@ import {
   createUser,
   createWorkspace,
   fillExtraction,
+  fillMetrics,
   fillOperations,
   fillPipeline,
   fillWorkspace,
@@ -282,6 +283,33 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.extraction_recomputes set needs_llm = true where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.extraction_recomputes where workspace_id = ${b.workspaceId}`,
   },
+  metric_values: {
+    select: (tx, b) => tx`select id, value from public.metric_values where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.metric_values (workspace_id, project_id, week, grain, metric, value, runs, n_valid,
+                                           n_requested)
+         values (${b.workspaceId}, ${b.projectId}, '2026-12-14', 'week', 'mention_rate', 0.9, 3, 1, 1)`,
+    update: (tx, b) => tx`update public.metric_values set value = 0.99 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.metric_values where workspace_id = ${b.workspaceId}`,
+  },
+  metric_requests: {
+    select: (tx, b) =>
+      tx`select id, week, reasons from public.metric_requests where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.metric_requests (workspace_id, project_id, week)
+         values (${b.workspaceId}, ${b.projectId}, '2026-12-14')`,
+    update: (tx, b) =>
+      tx`update public.metric_requests set started_at = now() where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.metric_requests where workspace_id = ${b.workspaceId}`,
+  },
+  noise_params: {
+    select: (tx) => tx`select id, rho, sigma from public.noise_params`,
+    insert: (tx) =>
+      tx`insert into public.noise_params (engine, metric, rho_clusters, sigma_changes, weeks, source)
+         values ('chatgpt', 'mention_rate', 0, 0, 4, 'tracking')`,
+    update: (tx) => tx`update public.noise_params set sigma = 0`,
+    remove: (tx) => tx`delete from public.noise_params`,
+  },
   domain_classes: {
     serviceOnly: true,
     select: (tx) => tx`select site from public.domain_classes`,
@@ -321,6 +349,7 @@ async function twoWorkspaces(tx: Tx) {
   // Bob is also a founder here, so every operations table has a row Alice must not see.
   const bPipeline = await fillPipeline(tx, b.id, bRows);
   await fillExtraction(tx, b.id, bRows, bPipeline);
+  await fillMetrics(tx, b.id, bRows, bPipeline);
   await fillOperations(tx, bob);
   const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };

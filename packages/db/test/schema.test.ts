@@ -10,9 +10,14 @@ import {
   LLM_PROVIDERS,
   LLM_TIMINGS,
   MARKETS,
+  METRIC_GRAINS,
+  METRIC_NAMES,
+  METRIC_STATES,
+  NOISE_METRICS,
   PROVIDER_QUEUES,
   PROVIDERS,
   SOURCE_SUBTYPES,
+  VERDICTS,
 } from '@cq/core';
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
@@ -67,15 +72,21 @@ const STEP_05_WORKSPACE = ['extraction_recomputes', 'extractions', 'project_doma
 /** Step 05's tables for the workers alone: the shared domain cache and the provider batches. */
 const STEP_05_SHARED = ['domain_classes', 'llm_batches'];
 
-const SHARED = [...STEP_04_SHARED, ...STEP_05_SHARED];
+/** Step 06's tables that a workspace owns: its metric values and the requests that compute them. */
+const STEP_06_WORKSPACE = ['metric_requests', 'metric_values'];
+
+/** Step 06's platform-wide noise parameters, from every workspace's answers (no workspace data). */
+const STEP_06_SHARED = ['noise_params'];
+
+const SHARED = [...STEP_04_SHARED, ...STEP_05_SHARED, ...STEP_06_SHARED];
 
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 05)', () => {
+describe('the schema (steps 03 to 06)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
-      [...STEP_03, ...STEP_04_WORKSPACE, ...STEP_05_WORKSPACE, ...SHARED].sort(),
+      [...STEP_03, ...STEP_04_WORKSPACE, ...STEP_05_WORKSPACE, ...STEP_06_WORKSPACE, ...SHARED].sort(),
     );
   });
 
@@ -127,6 +138,49 @@ describe('the schema (steps 03 to 05)', () => {
     expect(schema.citationClass.enumValues).toEqual([...CITATION_CLASSES]);
     expect(schema.sourceSubtype.enumValues).toEqual([...SOURCE_SUBTYPES]);
     expect(schema.factField.enumValues).toEqual([...FACT_FIELDS]);
+  });
+
+  it('takes metric names, grains, states, verdicts and noise metrics from @cq/core (SP-34)', () => {
+    expect(schema.metricName.enumValues).toEqual([...METRIC_NAMES]);
+    expect(schema.metricGrain.enumValues).toEqual([...METRIC_GRAINS]);
+    expect(schema.metricState.enumValues).toEqual([...METRIC_STATES]);
+    expect(schema.metricVerdict.enumValues).toEqual([...VERDICTS]);
+    expect(schema.noiseMetric.enumValues).toEqual([...NOISE_METRICS]);
+    expect(schema.noiseEngine.enumValues).toEqual([...ENGINES, 'all']);
+  });
+
+  it('stores every metric with what it is based on and the model labels behind it (DR-02, SP-35, SP-36)', () => {
+    expect(columnsOf('metric_values')).toEqual(
+      expect.arrayContaining([
+        'value',
+        'state',
+        'numerator',
+        'denominator',
+        'range_low',
+        'range_high',
+        'bootstrap_low',
+        'interval_low',
+        'runs',
+        'n_valid',
+        'n_requested',
+        'coverage',
+        'model_labels',
+        'model_label',
+        'verdict',
+        'noise_band',
+      ]),
+    );
+    expect(columnsOf('noise_params')).toEqual(
+      expect.arrayContaining([
+        'engine',
+        'metric',
+        'rho',
+        'sigma',
+        'rho_clusters',
+        'sigma_changes',
+        'estimated_at',
+      ]),
+    );
   });
 
   it('keeps what a recompute needs on every extraction (section 4.4)', () => {

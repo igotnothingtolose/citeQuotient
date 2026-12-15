@@ -8,9 +8,14 @@ import {
   LLM_PROVIDERS,
   LLM_TIMINGS,
   MARKETS,
+  METRIC_GRAINS,
+  METRIC_NAMES,
+  METRIC_STATES,
+  NOISE_METRICS,
   PROVIDER_QUEUES,
   PROVIDERS,
   SOURCE_SUBTYPES,
+  VERDICTS,
 } from '@cq/core';
 import { sql } from 'drizzle-orm';
 import {
@@ -18,6 +23,7 @@ import {
   boolean,
   check,
   date,
+  doublePrecision,
   foreignKey,
   index,
   integer,
@@ -1113,6 +1119,198 @@ export const extractionRecomputes = pgTable(
   ],
 );
 
+// Metric layer (step 06) --------------------------------------------------------------------------
+
+export const metricGrain = pgEnum('metric_grain', METRIC_GRAINS);
+export const metricName = pgEnum('metric_name', METRIC_NAMES);
+export const metricState = pgEnum('metric_state', METRIC_STATES);
+export const metricVerdict = pgEnum('metric_verdict', VERDICTS);
+/** Noise parameters per engine, and for every engine together. */
+export const noiseEngine = pgEnum('noise_engine', [...ENGINES, 'all']);
+export const noiseMetric = pgEnum('noise_metric', NOISE_METRICS);
+/** Where an estimate came from: the 4-week repeat's run folders, or the tracked checks themselves. */
+export const noiseSource = pgEnum('noise_source', ['repeat', 'tracking']);
+
+/**
+ * Every number the screens, reports and alerts read (step 06 section 4.6; SP-34): one row per
+ * metric of a project's week, either per prompt version, engine and check (`grain` prompt) or
+ * rolled up by project, engine, intent, language and week (`grain` week). A null engine, intent
+ * or language means "all"; `model_label` is set only on the rows of an engine split by label
+ * (SP-36). Each row holds the MetricValue of `packages/core`: a value or a state, its counts and
+ * intervals, what it is based on and its verdict. The metrics job replaces a project's week as a
+ * whole, so a row is never edited.
+ */
+export const metricValues = pgTable(
+  'metric_values',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    /** The Monday of the week (UTC). */
+    week: date({ mode: 'string' }).notNull(),
+    grain: metricGrain().notNull(),
+    check_id: uuid(),
+    /** The day the check was scheduled for. */
+    checked_on: date({ mode: 'string' }),
+    prompt_version_id: uuid(),
+    engine: engine(),
+    intent: promptIntent(),
+    language: language(),
+    /** The branded panel's rows (F2-04); headline rows are false. */
+    branded: boolean().notNull().default(false),
+    /** The tracked brand the value is about; null for values about the answers themselves. */
+    brand_id: uuid(),
+    model_label: text(),
+    metric: metricName().notNull(),
+    value: doublePrecision(),
+    state: metricState(),
+    numerator: doublePrecision(),
+    denominator: doublePrecision(),
+    range_low: doublePrecision(),
+    range_high: doublePrecision(),
+    bootstrap_low: doublePrecision(),
+    bootstrap_high: doublePrecision(),
+    interval_low: doublePrecision(),
+    interval_high: doublePrecision(),
+    runs: smallint().notNull(),
+    n_valid: integer().notNull(),
+    n_requested: integer().notNull(),
+    coverage: doublePrecision(),
+    /** [{engine, label}], label null where the engine discloses none. */
+    model_labels: jsonb().notNull().default([]),
+    llm_failed: integer().notNull().default(0),
+    llm_unavailable: integer().notNull().default(0),
+    pending: integer().notNull().default(0),
+    verdict: metricVerdict(),
+    /** The 2σ band the verdict was checked against, in the metric's unit. */
+    noise_band: doublePrecision(),
+    /** What a metric needs beyond a value: an F4 cell, label counts, a source breakdown, moments. */
+    detail: jsonb(),
+    computed_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'metric_values_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'metric_values_check_fk',
+      columns: [t.check_id, t.project_id],
+      foreignColumns: [checks.id, checks.project_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'metric_values_prompt_fk',
+      columns: [t.prompt_version_id, t.project_id],
+      foreignColumns: [prompts.id, prompts.project_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'metric_values_brand_fk',
+      columns: [t.brand_id, t.project_id],
+      foreignColumns: [brands.id, brands.project_id],
+    }).onDelete('cascade'),
+    unique('metric_values_series_key')
+      .on(
+        t.project_id,
+        t.week,
+        t.grain,
+        t.check_id,
+        t.engine,
+        t.intent,
+        t.language,
+        t.branded,
+        t.brand_id,
+        t.model_label,
+        t.metric,
+      )
+      .nullsNotDistinct(),
+    index('metric_values_project_week_idx').on(t.project_id, t.week),
+    index('metric_values_check_id_idx').on(t.check_id),
+    check('metric_values_value_or_state', sql`(${t.value} is null) <> (${t.state} is null)`),
+    check(
+      'metric_values_grain_scope',
+      sql`(${t.grain} = 'prompt') = (${t.check_id} is not null and ${t.prompt_version_id} is not null and ${t.checked_on} is not null)`,
+    ),
+    check('metric_values_week_monday', sql`extract(isodow from ${t.week}) = 1`),
+    check(
+      'metric_values_counts',
+      sql`${t.runs} >= 0 and ${t.n_valid} >= 0 and ${t.n_requested} >= ${t.n_valid}`,
+    ),
+    check('metric_values_verdict_value', sql`${t.verdict} is null or ${t.value} is not null`),
+  ],
+);
+
+/**
+ * A project's week to compute again (section 4.6), filed by triggers when one of its checks closes
+ * or the extraction of one of its closed checks' answers is written or changed. A burst of changes
+ * shares one open request per project and week; the metrics job takes it once it has been quiet
+ * for a moment, so it runs after the extractions rather than in the middle of them.
+ */
+export const metricRequests = pgTable(
+  'metric_requests',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    /** The Monday of the week (UTC). */
+    week: date({ mode: 'string' }).notNull(),
+    /** The tables whose changes filed or joined the request. */
+    reasons: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    requested_at: at().notNull().defaultNow(),
+    started_at: at(),
+    finished_at: at(),
+    rows_written: integer(),
+    error: text(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'metric_requests_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('metric_requests_open_key')
+      .on(t.project_id, t.week)
+      .where(sql`${t.started_at} is null`),
+    index('metric_requests_waiting_idx')
+      .on(t.requested_at)
+      .where(sql`${t.finished_at} is null`),
+    check('metric_requests_week_monday', sql`extract(isodow from ${t.week}) = 1`),
+    check('metric_requests_finished', sql`${t.finished_at} is null or ${t.started_at} is not null`),
+  ],
+);
+
+/**
+ * Noise parameters (step 06 section 4.4; F7-10): ρ per engine and σ_repeat per engine and metric,
+ * estimated first from the 4-week repeat and again each month from the tracked checks. Every
+ * estimate is kept; the latest per engine and metric is the one in use. Platform-wide numbers, so
+ * no workspace: only the workers read and write them, and each metric row stores the band it used.
+ */
+export const noiseParams = pgTable(
+  'noise_params',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    engine: noiseEngine().notNull(),
+    metric: noiseMetric().notNull(),
+    rho: doublePrecision(),
+    sigma: doublePrecision(),
+    /** The sample sizes: clusters behind ρ, week-to-week changes behind σ. */
+    rho_clusters: integer().notNull(),
+    sigma_changes: integer().notNull(),
+    weeks: smallint().notNull(),
+    source: noiseSource().notNull(),
+    estimated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    index('noise_params_latest_idx').on(t.engine, t.metric, t.estimated_at),
+    check('noise_params_rho_range', sql`${t.rho} is null or ${t.rho} between 0 and 1`),
+    check('noise_params_sigma_positive', sql`${t.sigma} is null or ${t.sigma} >= 0`),
+    check('noise_params_sizes', sql`${t.rho_clusters} >= 0 and ${t.sigma_changes} >= 0 and ${t.weeks} >= 0`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -1156,3 +1354,6 @@ export type ProjectDomainLabel = typeof projectDomainLabels.$inferSelect;
 export type DomainClass = typeof domainClasses.$inferSelect;
 export type ExtractionRecompute = typeof extractionRecomputes.$inferSelect;
 export type LlmBatchState = (typeof llmBatchState.enumValues)[number];
+export type MetricValueRow = typeof metricValues.$inferSelect;
+export type NoiseParamRow = typeof noiseParams.$inferSelect;
+export type MetricRequest = typeof metricRequests.$inferSelect;

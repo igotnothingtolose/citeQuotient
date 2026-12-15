@@ -203,6 +203,31 @@ export async function fillExtraction(
     values ('anthropic', 'claude-haiku-5-5', ${`msgbatch_${randomUUID()}`}, '[{}]', 1)`;
 }
 
+/**
+ * Step 06's rows for one collected run: its check closed as partial (which files a metric request
+ * for its week), a stored metric value for its prompt, and a set of noise parameters, as the
+ * workers write them.
+ */
+export async function fillMetrics(
+  tx: Tx,
+  workspaceId: string,
+  rows: { readonly projectId: string; readonly promptId: string; readonly clientBrandId: string },
+  run: { readonly checkId: string },
+): Promise<void> {
+  await tx`update public.checks set status = 'partial', runs_returned = 1, closed_at = now() where id = ${run.checkId}`;
+  await tx`
+    insert into public.metric_values (workspace_id, project_id, week, grain, check_id, checked_on, prompt_version_id,
+                                      engine, brand_id, metric, value, numerator, denominator, runs, n_valid,
+                                      n_requested)
+    select ${workspaceId}, ${rows.projectId}, date_trunc('week', c.scheduled_for at time zone 'UTC')::date, 'prompt',
+           c.id, (c.scheduled_for at time zone 'UTC')::date, ${rows.promptId}, 'chatgpt', ${rows.clientBrandId},
+           'mention_rate', 1, 1, 1, 1, 1, 12
+    from public.checks c where c.id = ${run.checkId}`;
+  await tx`
+    insert into public.noise_params (engine, metric, rho, sigma, rho_clusters, sigma_changes, weeks, source)
+    values ('chatgpt', 'mention_rate', 0.55, 0.02, 120, 90, 4, 'repeat')`;
+}
+
 /** The workers' and founders' own rows: page cache, robots.txt, alerts, snapshots, dead letters. */
 export async function fillOperations(tx: Tx, founder: TestUser): Promise<void> {
   const url = `https://example.com/${randomUUID()}`;
