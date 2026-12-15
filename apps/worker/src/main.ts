@@ -11,7 +11,10 @@ const env = loadEnvOrExit('worker');
 Sentry.init(sentryOptions('worker', env));
 console.info(describeEnv('worker', env));
 
-/** Raw answers go to R2 once deployed; locally, without R2, to .data/raw/ in the repository. */
+/**
+ * Raw answers go to R2 once deployed; locally, without R2, to .data/ in the repository, laid out
+ * as the bucket is: the keys already start with raw/, so files land in .data/raw/dataforseo/...
+ */
 function rawStore(env: EnvFor<'worker'>): RawStore {
   if (env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET) {
     return new R2RawStore({
@@ -22,7 +25,7 @@ function rawStore(env: EnvFor<'worker'>): RawStore {
       fetch,
     });
   }
-  return new FolderRawStore(fileURLToPath(new URL('../../../.data/raw', import.meta.url)));
+  return new FolderRawStore(fileURLToPath(new URL('../../../.data', import.meta.url)));
 }
 
 // The service connection bypasses row-level security: workers only (SP-05). prepare: false keeps it
