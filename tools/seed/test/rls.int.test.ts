@@ -3,15 +3,22 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BRINDLE_BRAND, NORTHLIGHT, PEOPLE, type Person } from '../src/data';
 import { loadLocalEnvFile, localSupabase, requireKey } from '../src/env';
 import {
+  FOUNDER_TABLES,
+  SHARED_TABLES,
   TABLE_NAMES,
+  WORKER_TABLES,
+  addPipelineRows,
   asClaims,
   attackInSql,
   attempt,
   fingerprints,
   loadTarget,
+  readableColumns,
   refusedInSql,
+  removePipelineRows,
   scopeValue,
   spec,
+  type PipelineRows,
   type Row,
   type TableName,
   type Target,
@@ -99,17 +106,31 @@ const DENIED = refused(403, '42501');
 const sessions = {} as Record<'priya' | 'tom', Session>;
 const workspaces = {} as Record<'northlight' | 'brindle', Target>;
 
+let pipelineRows: PipelineRows | undefined;
+
 beforeAll(async () => {
   sessions.priya = await signIn(PEOPLE.priya);
   sessions.tom = await signIn(PEOPLE.tom);
+  const ids = await sql<{ id: string }[]>`
+    select id from public.workspaces where name in (${NORTHLIGHT.name}, ${BRINDLE_BRAND.name})`;
+  pipelineRows = await addPipelineRows(
+    sql,
+    ids.map((row) => row.id),
+  );
   workspaces.northlight = await loadTarget(sql, NORTHLIGHT.name, PEOPLE.priya.email);
   workspaces.brindle = await loadTarget(sql, BRINDLE_BRAND.name, PEOPLE.tom.email);
+});
+
+afterAll(async () => {
+  if (pipelineRows) await removePipelineRows(sql, pipelineRows);
 });
 
 it('covers every table in the public schema', async () => {
   const rows = await sql<{ tablename: string }[]>`
     select tablename from pg_tables where schemaname = 'public' order by tablename`;
-  expect(rows.map((row) => row.tablename)).toEqual([...TABLE_NAMES].sort());
+  expect(rows.map((row) => row.tablename)).toEqual(
+    [...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES].sort(),
+  );
 });
 
 const DIRECTIONS = [
@@ -149,7 +170,9 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
     it.each(TABLE_NAMES)('%s: reads zero rows of the other workspace', async (table) => {
       const { scope } = spec(table);
       const value = scopeValue(table, theirs());
-      expect(await api(session(), 'GET', `${table}?select=*&${scope}=eq.${value}`)).toEqual(NONE);
+      expect(
+        await api(session(), 'GET', `${table}?select=${readableColumns(table)}&${scope}=eq.${value}`),
+      ).toEqual(NONE);
       const all = await api(session(), 'GET', `${table}?select=${scope}`);
       expect(all.status).toBe(200);
       expect((all.body as Row[]).map((row) => row[scope])).not.toContain(value);
@@ -250,10 +273,66 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
   });
 });
 
-describe('with no session (the anon key alone)', () => {
-  it.each(TABLE_NAMES)('%s: refused', async (table) => {
-    expect(await api(null, 'GET', `${table}?select=*`)).toEqual(refused(401, '42501'));
+describe('step 04: tables outside any workspace', () => {
+  const people = ['priya', 'tom'] as const;
+
+  it.each(people)('%s reads answers only through the own workspace’s links', async (who) => {
+    const own = who === 'priya' ? workspaces.northlight : workspaces.brindle;
+    const other = who === 'priya' ? workspaces.brindle : workspaces.northlight;
+    const linked = async (workspaceId: string) => {
+      const [row] = await sql<{ answer_id: string }[]>`
+        select answer_id from public.answer_links where workspace_id = ${workspaceId} and answer_id is not null limit 1`;
+      return row!.answer_id;
+    };
+    const theirs = await linked(other.workspaceId);
+    const mine = await linked(own.workspaceId);
+    expect(await api(sessions[who], 'GET', `answers?select=id&id=eq.${theirs}`)).toEqual(NONE);
+    const all = await api(sessions[who], 'GET', 'answers?select=id');
+    const ids = (all.body as Row[]).map((row) => row.id);
+    expect(ids).toContain(mine);
+    expect(ids).not.toContain(theirs);
+    // The task behind an answer, its raw file and its cost are not the reader's to see.
+    expect(
+      await api(sessions[who], 'GET', `answers?select=task_id,raw_object_key,cost_micros&id=eq.${mine}`),
+    ).toEqual(DENIED);
+    expect(await api(sessions[who], 'PATCH', `answers?id=eq.${mine}`, { markdown: 'Taken' })).toEqual(DENIED);
   });
+
+  it.each(people.flatMap((who) => WORKER_TABLES.map((table) => [who, table] as const)))(
+    '%s cannot read %s at all',
+    async (who, table) => {
+      expect(await api(sessions[who], 'GET', `${table}?select=*`)).toEqual(DENIED);
+    },
+  );
+
+  it.each(people.flatMap((who) => FOUNDER_TABLES.map((table) => [who, table] as const)))(
+    '%s sees no rows of %s, which only the founders read',
+    async (who, table) => {
+      const [{ rows } = { rows: 0 }] = await sql<{ rows: number }[]>`
+        select count(*)::int as rows from ${sql(`public.${table}`)}`;
+      expect(rows, `${table} holds rows`).toBeGreaterThan(0);
+      expect(await api(sessions[who], 'GET', `${table}?select=*`)).toEqual(NONE);
+    },
+  );
+
+  it.each(people)('%s cannot act as a founder', async (who) => {
+    expect(await api(sessions[who], 'POST', 'rpc/resume_submissions', {})).toEqual(DENIED);
+    const action = { p_id: '00000000-0000-4000-8000-000000000000', p_action: 'retry' };
+    expect(await api(sessions[who], 'POST', 'rpc/request_dead_letter_action', action)).toEqual(DENIED);
+    expect(await api(sessions[who], 'POST', 'rpc/resolve_ops_alert', { p_id: action.p_id })).toEqual(DENIED);
+    const paused = await api(sessions[who], 'POST', 'rpc/collection_paused', {});
+    expect(paused.status).toBe(200);
+    expect(typeof paused.body).toBe('boolean');
+  });
+});
+
+describe('with no session (the anon key alone)', () => {
+  it.each([...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES])(
+    '%s: refused',
+    async (table) => {
+      expect(await api(null, 'GET', `${table}?select=*`)).toEqual(refused(401, '42501'));
+    },
+  );
 
   it('cannot create a workspace', async () => {
     const body = { p_type: 'agency', p_name: 'Intruder', p_billing_country: 'IN' };

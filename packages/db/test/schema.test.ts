@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { LEGAL_DOCUMENTS } from '@cq/config/legal';
-import { LANGUAGES, MARKETS } from '@cq/core';
+import { ANSWER_STATUSES, ENGINES, LANGUAGES, MARKETS, PROVIDER_QUEUES, PROVIDERS } from '@cq/core';
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
 import * as schema from '../src/schema';
@@ -13,32 +13,89 @@ const migrations = migrationFiles()
   .map((file) => readFileSync(`${MIGRATIONS_DIR}${file}`, 'utf8'))
   .join('\n');
 
-describe('the step 03 schema (section 4.2)', () => {
-  it('has the tables the step lists', () => {
-    expect(tables.map((table) => table.name).sort()).toEqual([
-      'audit_log',
-      'brand_aliases',
-      'brands',
-      'consents',
-      'facts',
-      'invites',
-      'members',
-      'project_domains',
-      'projects',
-      'prompts',
-      'rival_domains',
-      'workspaces',
-    ]);
+const STEP_03 = [
+  'audit_log',
+  'brand_aliases',
+  'brands',
+  'consents',
+  'facts',
+  'invites',
+  'members',
+  'project_domains',
+  'projects',
+  'prompts',
+  'rival_domains',
+  'workspaces',
+];
+
+/** Step 04's tables that a workspace owns: its checks, its links to shared answers, its usage. */
+const STEP_04_WORKSPACE = ['answer_links', 'checks', 'usage_events'];
+
+/**
+ * Step 04's tables that belong to no workspace: answers are shared across customers (SP-16) and
+ * reached through `answer_links`; the rest are the workers' and the founders' (SP-31).
+ */
+const STEP_04_SHARED = [
+  'answers',
+  'dead_letters',
+  'ops_alerts',
+  'ops_flags',
+  'ops_snapshots',
+  'page_fetches',
+  'pages',
+  'platform_admins',
+  'robots_cache',
+  'tasks',
+];
+
+const columnsOf = (name: string) =>
+  tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
+
+describe('the schema (step 03 and step 04, section 4.2 of each)', () => {
+  it('has the tables the steps list', () => {
+    expect(tables.map((table) => table.name).sort()).toEqual(
+      [...STEP_03, ...STEP_04_WORKSPACE, ...STEP_04_SHARED].sort(),
+    );
   });
 
-  it('puts workspace_id on every table but consents, which belong to a person', () => {
-    for (const table of tables) {
+  it('puts workspace_id on every table a workspace owns; consents belong to a person', () => {
+    for (const table of tables.filter((t) => !STEP_04_SHARED.includes(t.name))) {
       const key = table.name === 'workspaces' ? 'id' : table.name === 'consents' ? 'user_id' : 'workspace_id';
       expect(
         table.columns.map((column) => column.name),
         table.name,
       ).toContain(key);
     }
+    for (const name of STEP_04_SHARED) expect(columnsOf(name), name).not.toContain('workspace_id');
+  });
+
+  it('stores the model label, capture time and raw file on every answer (SP-36, SP-12)', () => {
+    expect(columnsOf('answers')).toEqual(
+      expect.arrayContaining(['model_label', 'captured_at', 'raw_object_key', 'engine', 'status']),
+    );
+  });
+
+  it('keeps every cost in whole micros with its currency (S04-02)', () => {
+    const costed = tables.filter((table) => table.columns.some((column) => column.name === 'cost_micros'));
+    expect(costed.map((table) => table.name).sort()).toEqual([
+      'answers',
+      'page_fetches',
+      'pages',
+      'tasks',
+      'usage_events',
+    ]);
+    for (const table of costed) {
+      const cost = table.columns.find((column) => column.name === 'cost_micros')!;
+      expect(cost.getSQLType(), table.name).toBe('bigint');
+      expect(columnsOf(table.name), table.name).toContain('currency');
+    }
+  });
+
+  it('takes engines, providers, answer statuses and queues from @cq/core', () => {
+    expect(schema.engine.enumValues).toEqual([...ENGINES]);
+    expect(schema.provider.enumValues).toEqual([...PROVIDERS]);
+    expect(schema.answerStatus.enumValues).toEqual([...ANSWER_STATUSES]);
+    expect(schema.providerQueue.enumValues).toEqual([...PROVIDER_QUEUES]);
   });
 
   it('enables row-level security on every table in a migration (SP-05)', () => {

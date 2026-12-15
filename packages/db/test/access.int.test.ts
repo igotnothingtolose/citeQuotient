@@ -6,6 +6,8 @@ import {
   asUser,
   createUser,
   createWorkspace,
+  fillOperations,
+  fillPipeline,
   fillWorkspace,
   inRolledBackTransaction,
   sha256Hex,
@@ -23,8 +25,10 @@ afterAll(() => sql.end());
 const RLS = /row-level security/;
 const DENIED = /permission denied/;
 
-/** Every table step 03 creates, and how a person from another workspace would try to write to it. */
+/** Every table, and how a person from another workspace would try to write to it. */
 interface Boundary {
+  /** Only the workers (service role) or the founders read it: the Data API refuses the table outright. */
+  readonly serviceOnly?: true;
   /** Rows of workspace B, as Alice would select them. */
   readonly select: (tx: Tx, b: Target) => Promise<readonly unknown[]>;
   readonly insert: (tx: Tx, b: Target) => Promise<unknown>;
@@ -34,6 +38,11 @@ interface Boundary {
 
 interface Target {
   readonly workspaceId: string;
+  readonly promptId: string;
+  readonly taskId: string;
+  readonly answerId: string;
+  readonly checkId: string;
+  readonly linkId: string;
   readonly projectId: string;
   readonly clientBrandId: string;
   readonly rivalBrandId: string;
@@ -139,6 +148,110 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx, b) => tx`update public.consents set version = 'forged' where user_id = ${b.owner.id}`,
     remove: (tx, b) => tx`delete from public.consents where user_id = ${b.owner.id}`,
   },
+
+  // Step 04: the collection pipeline. Answers carry no workspace; B's answer is linked only to B.
+  tasks: {
+    serviceOnly: true,
+    select: (tx, b) => tx`select id from public.tasks where id = ${b.taskId}`,
+    insert: (tx) =>
+      tx`insert into public.tasks (unique_key, engine, queue, run_index, cache_key, prompt_text, location_code,
+                                   language_code, device)
+         values ('forged', 'chatgpt', 'standard', 1, ${sha256Hex('forged')}, 'x', 2356, 'en', 'desktop')`,
+    update: (tx, b) => tx`update public.tasks set state = 'failed' where id = ${b.taskId}`,
+    remove: (tx, b) => tx`delete from public.tasks where id = ${b.taskId}`,
+  },
+  answers: {
+    select: (tx, b) => tx`select id, markdown from public.answers where id = ${b.answerId}`,
+    insert: (tx, b) =>
+      tx`insert into public.answers (task_id, provider, engine, location_code, language_code, device, prompt_text,
+                                     cache_key, run_index, status, raw_object_key, raw_bytes)
+         values (${b.taskId}, 'dataforseo', 'chatgpt', 2356, 'en', 'desktop', 'x', ${sha256Hex('x')}, 1, 'error', 'x', 1)`,
+    update: (tx, b) => tx`update public.answers set markdown = 'forged' where id = ${b.answerId}`,
+    remove: (tx, b) => tx`delete from public.answers where id = ${b.answerId}`,
+  },
+  checks: {
+    select: (tx, b) => tx`select * from public.checks where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
+         values (${b.workspaceId}, ${b.projectId}, ${b.promptId}, now() + interval '1 day', 12)`,
+    update: (tx, b) => tx`update public.checks set runs_returned = 0 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.checks where workspace_id = ${b.workspaceId}`,
+  },
+  answer_links: {
+    select: (tx, b) =>
+      tx`select id, answer_id from public.answer_links where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
+                                          cache_key, task_id)
+         values (${b.workspaceId}, ${b.projectId}, ${b.promptId}, ${b.checkId}, 'gemini', 1, ${sha256Hex('x')}, ${b.taskId})`,
+    update: (tx, b) =>
+      tx`update public.answer_links set answer_id = null where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.answer_links where workspace_id = ${b.workspaceId}`,
+  },
+  usage_events: {
+    select: (tx, b) =>
+      tx`select id, kind, quantity from public.usage_events where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.usage_events (workspace_id, kind, source) values (${b.workspaceId}, 'answer', 'forged')`,
+    update: (tx, b) => tx`update public.usage_events set quantity = 9 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.usage_events where workspace_id = ${b.workspaceId}`,
+  },
+  pages: {
+    serviceOnly: true,
+    select: (tx) => tx`select id from public.pages`,
+    insert: (tx) =>
+      tx`insert into public.pages (normalized_url, url, method, status, expires_at)
+         values ('https://forged.example/', 'https://forged.example/', 'own', 'ok', now())`,
+    update: (tx) => tx`update public.pages set text = 'forged'`,
+    remove: (tx) => tx`delete from public.pages`,
+  },
+  page_fetches: {
+    serviceOnly: true,
+    select: (tx) => tx`select id from public.page_fetches`,
+    insert: (tx) =>
+      tx`insert into public.page_fetches (url, method, status) values ('https://forged.example/', 'own', 'ok')`,
+    update: (tx) => tx`update public.page_fetches set url = 'forged'`,
+    remove: (tx) => tx`delete from public.page_fetches`,
+  },
+  robots_cache: {
+    serviceOnly: true,
+    select: (tx) => tx`select origin from public.robots_cache`,
+    insert: (tx) =>
+      tx`insert into public.robots_cache (origin, expires_at) values ('https://forged.example', now())`,
+    update: (tx) => tx`update public.robots_cache set body = 'forged'`,
+    remove: (tx) => tx`delete from public.robots_cache`,
+  },
+  platform_admins: {
+    select: (tx) => tx`select * from public.platform_admins`,
+    insert: (tx) => tx`insert into public.platform_admins (user_id) values (auth.uid())`,
+    update: (tx) => tx`update public.platform_admins set note = 'forged'`,
+    remove: (tx) => tx`delete from public.platform_admins`,
+  },
+  ops_flags: {
+    select: (tx) => tx`select * from public.ops_flags`,
+    insert: (tx) => tx`insert into public.ops_flags (key) values ('forged')`,
+    update: (tx) => tx`update public.ops_flags set value = '{}'`,
+    remove: (tx) => tx`delete from public.ops_flags`,
+  },
+  ops_alerts: {
+    select: (tx) => tx`select * from public.ops_alerts`,
+    insert: (tx) => tx`insert into public.ops_alerts (kind, message) values ('balance_low', 'forged')`,
+    update: (tx) => tx`update public.ops_alerts set resolved_at = now()`,
+    remove: (tx) => tx`delete from public.ops_alerts`,
+  },
+  ops_snapshots: {
+    select: (tx) => tx`select * from public.ops_snapshots`,
+    insert: (tx) => tx`insert into public.ops_snapshots (queues) values ('{}')`,
+    update: (tx) => tx`update public.ops_snapshots set dead_letters = 0`,
+    remove: (tx) => tx`delete from public.ops_snapshots`,
+  },
+  dead_letters: {
+    select: (tx) => tx`select * from public.dead_letters`,
+    insert: (tx) =>
+      tx`insert into public.dead_letters (queue, job_id, job_name, error, attempts) values ('x', 'x', 'x', 'x', 1)`,
+    update: (tx) => tx`update public.dead_letters set state = 'retry_requested'`,
+    remove: (tx) => tx`delete from public.dead_letters`,
+  },
 };
 
 /** A write that is refused outright, or that matches no row: either way nothing changes. */
@@ -158,7 +271,10 @@ async function twoWorkspaces(tx: Tx) {
   const b = await createWorkspace(tx, bob, 'agency', 'Rival Agency');
   const aRows = await fillWorkspace(tx, alice, a.id);
   const bRows = await fillWorkspace(tx, bob, b.id);
-  const target: Target = { workspaceId: b.id, owner: bob, ...bRows };
+  // Bob is also a founder here, so every operations table has a row Alice must not see.
+  const bPipeline = await fillPipeline(tx, b.id, bRows);
+  await fillOperations(tx, bob);
+  const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };
 }
 
@@ -175,6 +291,13 @@ describe('row-level security across workspaces (SP-05)', () => {
       for (const [table, boundary] of Object.entries(BOUNDARIES)) {
         const theirs = await boundary.select(tx, target);
         expect(theirs.length, `${table} holds rows for workspace B`).toBeGreaterThan(0);
+        if (boundary.serviceOnly) {
+          await expect(
+            asUser(tx, alice, (as) => boundary.select(as, target)),
+            table,
+          ).rejects.toThrow(DENIED);
+          continue;
+        }
         const seen = await asUser(tx, alice, (as) => boundary.select(as, target));
         expect(seen, table).toHaveLength(0);
       }
