@@ -4,8 +4,9 @@ import type { ReactNode } from 'react';
 import './public.css';
 
 /**
- * The public pages (step 03 section 4.7): terms, privacy, refunds, contact and pricing. Google's
- * OAuth consent screen and Razorpay's live-mode activation both look for them.
+ * The public pages (step 03 section 4.7): terms, privacy, refunds, contact and pricing, which
+ * Google's OAuth consent screen and Razorpay's live-mode activation both look for, and the page
+ * fetcher's /bot page (step 04).
  */
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (

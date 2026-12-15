@@ -84,6 +84,7 @@ export function fakeDb() {
       eq: (column: string, value: unknown) => filter('eq', column, value),
       neq: (column: string, value: unknown) => filter('neq', column, value),
       is: (column: string, value: unknown) => filter('is', column, value),
+      not: (column: string, operator: string, value: unknown) => filter(`not.${operator}`, column, value),
       in: (column: string, value: unknown) => filter('in', column, value),
       order: (column: string, value?: unknown) => filter('order', column, value),
       limit: (count: number) => filter('limit', 'limit', count),

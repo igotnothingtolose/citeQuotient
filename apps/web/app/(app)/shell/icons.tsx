@@ -59,6 +59,8 @@ const PATHS = {
   down: <path d="m6 9 6 6 6-6" />,
   right: <path d="m9 18 6-6-6-6" />,
   x: <path d="M18 6 6 18M6 6l12 12" />,
+  arrowl: <path d="M19 12H5M12 19l-7-7 7-7" />,
+  shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
   check: <path d="M20 6 9 17l-5-5" />,
   warn: (
     <>

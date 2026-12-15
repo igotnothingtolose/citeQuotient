@@ -4,6 +4,14 @@ import { fileURLToPath } from 'node:url';
 import { PRODUCT } from '@cq/ui';
 import { createServerClient } from '@supabase/ssr';
 import { beforeAll, describe, expect, it } from 'vitest';
+import {
+  ADMIN_MESSAGES,
+  fetchOpsView,
+  isPlatformAdmin,
+  requestDeadLetterAction,
+  resolveAlert,
+  resumeSubmissions,
+} from '../lib/admin/ops';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
 import type { Database } from '../lib/supabase/database';
 import type { AppSupabase } from '../lib/supabase/server';
@@ -31,8 +39,8 @@ import { fetchProjects, fetchPromptVersions, promptHistories } from '../lib/work
  * Workspaces, the team and invites against the local Supabase (`pnpm db:start`; the Supabase CLI in
  * CI): real Auth, the real database with its row-level security, and the local mailbox, where the
  * invite emails land and their links are read back (step 03 sections 4.3 to 4.6; SP-03, SP-04,
- * SP-06, SP-32, SP-33; F2-03, F2-20). Every call runs with the person's own session, as the app's
- * pages and Server Actions do.
+ * SP-06, SP-32, SP-33; F2-03, F2-20), and the founders' console of step 04, run by a customer.
+ * Every call runs with the person's own session, as the app's pages and Server Actions do.
  */
 
 const rootEnv = fileURLToPath(new URL('../../../.env.local', import.meta.url));
@@ -504,5 +512,32 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
     expect((await fetchProjects(owner.supabase, workspace.id)).map((p) => [p.name, p.activePrompts])).toEqual(
       [['Corvana', 1]],
     );
+  });
+});
+
+describe('the founders’ console against the local Supabase (step 04 section 4.7)', () => {
+  let customer: Person;
+
+  beforeAll(async () => {
+    customer = await person('customer', 'Meera Nair');
+  }, 60_000);
+
+  it('runs every /admin query and function on the real schema, and shows a customer nothing (SP-05, SP-31)', async () => {
+    // A wrong column or argument fails here even though the rows are hidden.
+    expect(await isPlatformAdmin(customer.supabase, customer.id)).toBe(false);
+    expect(await fetchOpsView(customer.supabase, new Date())).toEqual({
+      snapshot: null,
+      pause: null,
+      openAlerts: [],
+      resolvedAlerts: [],
+      deadLetters: [],
+      moreDeadLetters: false,
+      settledDeadLetters: [],
+    });
+    const refused = { ok: false, error: ADMIN_MESSAGES.notFounder };
+    const nothing = '00000000-0000-4000-8000-000000000000';
+    expect(await requestDeadLetterAction(customer.supabase, nothing, 'retry')).toEqual(refused);
+    expect(await resumeSubmissions(customer.supabase)).toEqual(refused);
+    expect(await resolveAlert(customer.supabase, nothing)).toEqual(refused);
   });
 });

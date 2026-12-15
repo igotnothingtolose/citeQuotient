@@ -71,6 +71,7 @@ describe('proxy (step 03 section 4.1)', () => {
       '/auth/confirm?token_hash=x&type=email',
       '/terms',
       '/pricing',
+      '/bot',
     ]) {
       expect(passesThrough(await updateSession(request(path))), path).toBe(true);
     }
