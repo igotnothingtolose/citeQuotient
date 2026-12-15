@@ -406,7 +406,8 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
     const { data: log, error } = await read(owner);
     expect(error).toBeNull();
     const actions = (log ?? []).map((entry) => entry.action);
-    expect(actions[0]).toBe('workspace.created');
+    // Creating a workspace adds its Owner, then logs the creation, as packages/db's tests pin.
+    expect(actions.slice(0, 2)).toEqual(['member.added', 'workspace.created']);
     for (const action of [
       'member.added',
       'invite.sent',
