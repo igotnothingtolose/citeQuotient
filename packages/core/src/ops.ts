@@ -28,6 +28,15 @@ export interface EngineOutcomes {
   readonly failed: number;
 }
 
+/**
+ * The `ops_flags` key that pauses every submission after DataForSEO answers 40200, 40210 or 40207;
+ * the founders' `resume_submissions` clears it. The workers and /admin both read it.
+ */
+export const SUBMISSIONS_PAUSED_FLAG = 'submissions_paused';
+
+/** How often the workers' monitor checks the alerts and writes the snapshot /admin shows. */
+export const MONITOR_EVERY_SECONDS = 5 * 60;
+
 /** The rolling window for failure rates. */
 export const FAILURE_RATE_WINDOW_HOURS = 6;
 /** Below this many finished tasks a rate says too little to alert on. */

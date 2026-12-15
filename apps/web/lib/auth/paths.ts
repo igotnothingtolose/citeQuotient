@@ -12,6 +12,8 @@ const PUBLIC_PAGES = new Set([
   '/refunds',
   '/contact',
   '/pricing',
+  // The page fetcher's user agent links here, for site owners who find it in their logs (SP-25).
+  '/bot',
 ]);
 
 /**

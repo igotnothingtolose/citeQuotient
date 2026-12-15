@@ -1,8 +1,8 @@
-import { ENGINES, type Engine, type EngineOutcomes } from '@cq/core';
+import { ENGINES, SUBMISSIONS_PAUSED_FLAG, type Engine, type EngineOutcomes } from '@cq/core';
 import { iso, type Db } from './db';
 
 /** The switch that stops every submission after 40200, 40210 or 40207 (section 4.5). */
-export const PAUSE_FLAG = 'submissions_paused';
+export const PAUSE_FLAG = SUBMISSIONS_PAUSED_FLAG;
 /** How far the error-log recovery has read DataForSEO's failed pingbacks. */
 export const ERROR_LOG_FLAG = 'error_log_read_until';
 

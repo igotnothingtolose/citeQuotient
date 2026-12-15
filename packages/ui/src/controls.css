@@ -372,6 +372,45 @@ textarea:focus {
   color: var(--warn);
 }
 
+/* Stat tiles, the two-to-one grid and code text, as the prototype's dashboards use them */
+.statgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.stat {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.stat .k {
+  font-size: 12.5px;
+  color: var(--mute);
+  font-weight: 600;
+}
+.stat .v {
+  font: 600 22px/1.15 var(--fd);
+  margin-top: 3px;
+}
+.stat .d {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.g21 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+@media (max-width: 1100px) {
+  .g21 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
 /* Tables */
 .tblwrap {
   overflow-x: auto;
@@ -401,6 +440,10 @@ textarea:focus {
 }
 .tbl tr:last-child td {
   border-bottom: 0;
+}
+.tbl td.r,
+.tbl th.r {
+  text-align: right;
 }
 .tbl select {
   min-height: 36px;

@@ -12,6 +12,7 @@ describe('isPublicPath', () => {
       '/refunds',
       '/contact',
       '/pricing',
+      '/bot',
     ]) {
       expect(isPublicPath(path), path).toBe(true);
     }
@@ -29,6 +30,8 @@ describe('isPublicPath', () => {
       '/settings',
       '/sign-in-now',
       '/terms/x',
+      '/bot/x',
+      '/admin',
       '/auth',
       '/invite',
       '/workspaces/new',

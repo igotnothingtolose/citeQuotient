@@ -20,6 +20,9 @@ export type PromptIntent = 'discovery' | 'comparison' | 'problem' | 'price' | 'b
 export type PromptSchedule = 'weekly' | 'daily';
 export type PromptStatus = 'active' | 'paused';
 export type BrandRole = 'client' | 'rival';
+export type AlertKind =
+  'balance_low' | 'payment_required' | 'ip_not_allowed' | 'failure_rate' | 'queue_delay' | 'daily_spend';
+export type DeadLetterState = 'dead' | 'retry_requested' | 'discard_requested' | 'retried' | 'discarded';
 
 type Never = { [_ in never]: never };
 
@@ -149,6 +152,60 @@ export type TeamMemberRow = {
   last_sign_in_at: string | null;
 };
 
+// Step 04: the founders' operations tables, which /admin reads. Row-level security shows their rows
+// to the people in platform_admins and to no one else; the workers write them.
+
+export type PlatformAdminRow = {
+  user_id: string;
+  note: string | null;
+  created_at: string;
+};
+
+export type OpsFlagRow = {
+  key: string;
+  value: Record<string, unknown>;
+  updated_at: string;
+};
+
+export type OpsAlertRow = {
+  id: string;
+  kind: AlertKind;
+  subject: string;
+  message: string;
+  details: Record<string, unknown>;
+  raised_at: string;
+  last_seen_at: string;
+  times_seen: number;
+  resolved_at: string | null;
+};
+
+/** What the workers' monitor saw; `queues` and `failure_rates` are JSON in the worker's shape. */
+export type OpsSnapshotRow = {
+  id: number;
+  taken_at: string;
+  queues: Record<string, unknown>;
+  balance_micros: number | null;
+  daily_spend_micros: number;
+  daily_budget_micros: number | null;
+  failure_rates: Record<string, unknown>;
+  dead_letters: number;
+};
+
+export type DeadLetterRow = {
+  id: string;
+  queue: string;
+  job_id: string;
+  job_name: string;
+  data: Record<string, unknown>;
+  error: string;
+  attempts: number;
+  failed_at: string;
+  state: DeadLetterState;
+  requested_by: string | null;
+  requested_at: string | null;
+  resolved_at: string | null;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -189,6 +246,12 @@ export type Database = {
       /** Text changes only through edit_prompt_text, which keeps the history (F2-20). */
       prompts: ReadOnly<PromptRow>;
       audit_log: ReadOnly<AuditLogRow>;
+      platform_admins: ReadOnly<PlatformAdminRow>;
+      /** The founders change these only through the functions below. */
+      ops_flags: ReadOnly<OpsFlagRow>;
+      ops_alerts: ReadOnly<OpsAlertRow>;
+      ops_snapshots: ReadOnly<OpsSnapshotRow>;
+      dead_letters: ReadOnly<DeadLetterRow>;
     };
     Views: Never;
     Functions: {
@@ -208,6 +271,14 @@ export type Database = {
         Returns: PromptRow;
       };
       list_workspace_members: { Args: { p_workspace_id: string }; Returns: TeamMemberRow[] };
+      /** Founders only: the workers' monitor applies the decision to the queue (decision S04-08). */
+      request_dead_letter_action: {
+        Args: { p_id: string; p_action: 'retry' | 'discard' };
+        Returns: undefined;
+      };
+      /** Founders only: lifts the pause after 40200, 40210 or 40207 and resolves its alerts. */
+      resume_submissions: { Args: Record<PropertyKey, never>; Returns: undefined };
+      resolve_ops_alert: { Args: { p_id: string }; Returns: undefined };
     };
     Enums: {
       consent_document: LegalDocument;
@@ -222,6 +293,8 @@ export type Database = {
       prompt_schedule: PromptSchedule;
       prompt_status: PromptStatus;
       brand_role: BrandRole;
+      alert_kind: AlertKind;
+      dead_letter_state: DeadLetterState;
     };
     CompositeTypes: Never;
   };

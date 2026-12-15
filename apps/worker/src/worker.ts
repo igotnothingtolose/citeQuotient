@@ -1,4 +1,12 @@
-import { JOB_NAMES, JOB_RETENTION, JOB_RETRIES, QUEUE_PREFIX, QUEUES, type QueueName } from '@cq/core';
+import {
+  JOB_NAMES,
+  JOB_RETENTION,
+  JOB_RETRIES,
+  MONITOR_EVERY_SECONDS,
+  QUEUE_PREFIX,
+  QUEUES,
+  type QueueName,
+} from '@cq/core';
 import { recordDeadLetter, type QueueSnapshot } from '@cq/db/pipeline';
 import { DelayedError, Queue, UnrecoverableError, Worker, type Job } from 'bullmq';
 import { Redis } from 'ioredis';
@@ -29,7 +37,7 @@ export const SCHEDULES = [
   { queue: 'submit', name: JOB_NAMES.submitDue, every: 30_000 },
   { queue: 'collect', name: JOB_NAMES.sweep, every: SWEEP_EVERY_MS },
   { queue: 'collect', name: JOB_NAMES.recover, every: RECOVER_EVERY_MS },
-  { queue: 'alert', name: JOB_NAMES.monitor, every: 5 * 60_000 },
+  { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string; every: number }>;
 
 const SCHEDULED: ReadonlySet<string> = new Set(SCHEDULES.map((schedule) => schedule.name));

@@ -41,3 +41,17 @@
 .public footer {
   margin-top: 24px;
 }
+.public .wrap ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.public .wrap li + li {
+  margin-top: 4px;
+}
+.public pre {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--sunk);
+  white-space: pre-wrap;
+}
