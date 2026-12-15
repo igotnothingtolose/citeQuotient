@@ -40,6 +40,10 @@ jobs:
         run: pnpm typecheck
 
       - name: Lint
+        # Type-aware linting of the whole monorepo outgrew Node's default heap on this runner (about
+        # 2 GB) with step 04's code: the lint already took 46 s at step 03, then ran out of memory.
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: pnpm lint
 
       - name: Formatting
