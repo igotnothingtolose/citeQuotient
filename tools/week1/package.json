@@ -4,6 +4,10 @@
   "private": true,
   "description": "Step 02 week-1 data validation: the 4-week repeat, the audit timing test, the Hindi and mobile tests and the Gate 1 comparison.",
   "type": "module",
+  "exports": {
+    "./compare": "./src/compare.ts",
+    "./csv": "./src/csv.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run"

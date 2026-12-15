@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
   - tools/build
+  - tools/extraction-eval
   - tools/fixtures
   - tools/seed
   - tools/week1

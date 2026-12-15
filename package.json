@@ -35,7 +35,10 @@
     "fetcher:try": "tsx apps/worker/src/fetcher/try-cli.ts",
     "fixtures:verify": "pnpm --filter @cq/fixture-tools verify",
     "fixtures:manifest": "pnpm --filter @cq/fixture-tools manifest",
-    "week1": "tsx tools/week1/src/cli.ts"
+    "week1": "tsx tools/week1/src/cli.ts",
+    "extraction:sheets": "tsx tools/extraction-eval/src/cli-sheets.ts",
+    "extraction:eval": "tsx tools/extraction-eval/src/cli-eval.ts",
+    "extraction:review": "tsx tools/extraction-eval/src/cli-review.ts"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

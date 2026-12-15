@@ -16,6 +16,10 @@ Real test data that every step tests against, copied from the founders' test-dat
 | `dataforseo-sandbox/raw/*.json`                                            | DataForSEO Sandbox answers under the same 360 names. **Dummy data**: for contract tests of the response shape only, never for numbers                                          |
 | `MANIFEST.sha256`                                                          | SHA-256 of every file above and of `tools/run_test/run_test.py` and its `README.md`                                                                                            |
 
+## Labels (step 05)
+
+`labels/brands.csv` and `labels/sentiment.csv` will hold the founders' labels for step 05's model test: the true brands of each stored answer in order, and about 200 sentiment labels. `pnpm extraction:sheets` writes the sheets to fill in; `tools/extraction-eval/README.md` says how. Like every file here, they are guarded by the manifest once committed.
+
 ## Provenance and caveats
 
 - **Captured on 4–5 December 2026.** The 360 tasks were posted at 17:53 UTC on 4 December and all were fetched by 18:15 UTC (`tasks.json`), on the Standard queue, for $0.432 in all. The live checks were made on 4–5 December.
