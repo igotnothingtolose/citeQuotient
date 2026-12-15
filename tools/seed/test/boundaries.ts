@@ -1,3 +1,4 @@
+import { createHash, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
@@ -37,6 +38,8 @@ export interface TableSpec {
   readonly crossInsert?: (b: Target, attacker: Target) => Row;
   readonly update: { readonly set: Row; readonly outcome: Outcome };
   readonly remove: Outcome;
+  /** The columns a signed-in person may read, where the table grants only some (step 04). */
+  readonly columns?: readonly string[];
 }
 
 const HASH = 'f'.repeat(64);
@@ -167,11 +170,80 @@ export const TABLES = {
     update: { set: { version: 'taken' }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 04: a workspace's checks, links to shared answers and usage. Only the workers write them.
+  checks: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      prompt_version_id: b.promptId,
+      scheduled_for: '2030-01-01T00:00:00Z',
+      runs_expected: 12,
+    }),
+    update: { set: { runs_returned: 0 }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  answer_links: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'prompt_version_id',
+      'check_id',
+      'audit_id',
+      'engine',
+      'run_index',
+      'answer_id',
+      'answered_at',
+      'created_at',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      prompt_version_id: b.promptId,
+      audit_id: b.workspaceId,
+      engine: 'chatgpt',
+      run_index: 1,
+      cache_key: HASH,
+      task_id: b.workspaceId,
+    }),
+    update: { set: { answer_id: null }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  usage_events: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: ['id', 'workspace_id', 'project_id', 'kind', 'quantity', 'occurred_at'],
+    insert: (b) => ({ workspace_id: b.workspaceId, kind: 'answer', source: 'intruder' }),
+    update: { set: { quantity: 9 }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
 export const TABLE_NAMES = Object.keys(TABLES) as TableName[];
 export const spec = (table: TableName): TableSpec => TABLES[table];
+
+/** What a signed-in person selects from a table: every column, or the ones it grants. */
+export const readableColumns = (table: TableName): string => spec(table).columns?.join(',') ?? '*';
+
+/**
+ * Step 04's tables that belong to no workspace. Answers are shared and read only through the
+ * reader's own links; the workers' tables are refused to every signed-in person; the operations
+ * tables show rows only to the founders listed in `platform_admins`.
+ */
+export const SHARED_TABLES = ['answers'] as const;
+export const WORKER_TABLES = ['tasks', 'pages', 'page_fetches', 'robots_cache'] as const;
+export const FOUNDER_TABLES = [
+  'platform_admins',
+  'ops_flags',
+  'ops_alerts',
+  'ops_snapshots',
+  'dead_letters',
+] as const;
 
 /** The value of the table's scope column that marks a row as the target's. */
 export const scopeValue = (table: TableName, target: Target): string =>
@@ -230,7 +302,8 @@ const whereKey = (tx: Tx, table: TableName, row: Row) => {
 /** Everything a person from `attacker` tries on one table of `b`, directly in SQL. */
 export async function attackInSql(tx: Tx, table: TableName, b: Target, attacker: Target) {
   const { insert, crossInsert, update, scope } = spec(table);
-  const visible = await tx`select * from ${table$(tx, table)} where ${tx(scope)} = ${scopeValue(table, b)}`;
+  const visible =
+    await tx`select ${tx.unsafe(readableColumns(table))} from ${table$(tx, table)} where ${tx(scope)} = ${scopeValue(table, b)}`;
   return {
     rows: visible.length,
     insert: await attempt(tx, (sp) => sp`insert into ${table$(sp, table)} ${sp(insert(b, attacker))}`),
@@ -303,4 +376,108 @@ export async function fingerprints(sql: Sql, target: Target): Promise<Record<Tab
     result[table] = `${row!.rows} rows, ${row!.digest}`;
   }
   return result;
+}
+
+// Step 04's rows for the suite ------------------------------------------------------------------
+
+export interface PipelineRows {
+  readonly taskIds: string[];
+  readonly checkIds: string[];
+  readonly answerIds: string[];
+  readonly userIds: string[];
+  readonly other: Array<{ readonly table: string; readonly id: string }>;
+}
+
+/**
+ * Commits one collected run for each workspace (a task, its answer, a check, the link and a usage
+ * event) and one row in every workers' and founders' table, so each table the suite covers holds
+ * something to protect; `removePipelineRows` deletes them again. The task is marked failed so no
+ * worker ever posts it. The founder is a throwaway account that is neither Priya nor Tom.
+ */
+export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[]): Promise<PipelineRows> {
+  const rows: PipelineRows = { taskIds: [], checkIds: [], answerIds: [], userIds: [], other: [] };
+  await sql.begin(async (tx) => {
+    for (const workspaceId of workspaceIds) {
+      const [prompt] = await tx<{ project_id: string; id: string; text: string }[]>`
+        select project_id, id, text from public.prompts
+        where workspace_id = ${workspaceId} and superseded_at is null order by created_at, id limit 1`;
+      if (!prompt) throw new Error('A seeded workspace has no prompt: run `pnpm seed`.');
+      const cacheKey = createHash('sha256').update(`rls-suite:${workspaceId}`).digest('hex');
+      const [task] = await tx<{ id: string }[]>`
+        insert into public.tasks (unique_key, engine, queue, run_index, cache_key, prompt_text, location_code,
+                                  language_code, device, state, status_message)
+        values (${`${cacheKey}.r1.a1.${randomUUID()}`}, 'chatgpt', 'standard', 1, ${cacheKey}, ${prompt.text}, 2356,
+                'en', 'desktop', 'failed', 'RLS suite row, never posted')
+        returning id`;
+      const [answer] = await tx<{ id: string }[]>`
+        insert into public.answers (task_id, provider, engine, location_code, language_code, device, prompt_text,
+                                    cache_key, run_index, status, raw_object_key, raw_bytes)
+        values (${task!.id}, 'dataforseo', 'chatgpt', 2356, 'en', 'desktop', ${prompt.text}, ${cacheKey}, 1,
+                'error', 'raw/rls-suite/none.json', 1)
+        returning id`;
+      const [check] = await tx<{ id: string }[]>`
+        insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected,
+                                   runs_returned, status, closed_at)
+        values (${workspaceId}, ${prompt.project_id}, ${prompt.id}, '2000-01-01T00:00:00Z', 1, 1, 'complete', now())
+        returning id`;
+      const [link] = await tx<{ id: string }[]>`
+        insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
+                                         cache_key, task_id, answer_id, answered_at)
+        values (${workspaceId}, ${prompt.project_id}, ${prompt.id}, ${check!.id}, 'chatgpt', 1, ${cacheKey},
+                ${task!.id}, ${answer!.id}, now())
+        returning id`;
+      await tx`insert into public.usage_events (workspace_id, project_id, kind, answer_id, source)
+               values (${workspaceId}, ${prompt.project_id}, 'answer', ${answer!.id}, ${`answer_link:${link!.id}`})`;
+      rows.taskIds.push(task!.id);
+      rows.checkIds.push(check!.id);
+      rows.answerIds.push(answer!.id);
+    }
+    const founder = randomUUID();
+    await tx`insert into auth.users (id, email, aud, role)
+             values (${founder}, ${`rls-founder.${founder.slice(0, 8)}@example.com`}, 'authenticated', 'authenticated')`;
+    rows.userIds.push(founder);
+    await tx`insert into public.platform_admins (user_id, note) values (${founder}, 'RLS suite')`;
+    const url = `https://rls-suite.example/${randomUUID()}`;
+    const [page] = await tx<{ id: string }[]>`
+      insert into public.pages (normalized_url, url, method, status, expires_at)
+      values (${url}, ${url}, 'own', 'ok', now() + interval '1 day') returning id`;
+    const [fetchRow] = await tx<{ id: string }[]>`
+      insert into public.page_fetches (page_id, url, method, status) values (${page!.id}, ${url}, 'own', 'ok')
+      returning id::text`;
+    await tx`insert into public.robots_cache (origin, expires_at) values (${url}, now() + interval '1 day')`;
+    const [alert] = await tx<{ id: string }[]>`
+      insert into public.ops_alerts (kind, subject, message) values ('queue_delay', ${url}, 'RLS suite') returning id`;
+    const [snapshot] = await tx<{ id: string }[]>`
+      insert into public.ops_snapshots (queues) values ('{}') returning id::text`;
+    const [dead] = await tx<{ id: string }[]>`
+      insert into public.dead_letters (queue, job_id, job_name, error, attempts)
+      values ('collect', ${url}, 'collect', 'RLS suite', 1) returning id`;
+    await tx`insert into public.ops_flags (key) values (${`rls-suite:${url}`})`;
+    rows.other.push(
+      { table: 'page_fetches', id: fetchRow!.id },
+      { table: 'pages', id: page!.id },
+      { table: 'ops_alerts', id: alert!.id },
+      { table: 'ops_snapshots', id: snapshot!.id },
+      { table: 'dead_letters', id: dead!.id },
+      { table: 'robots_cache:origin', id: url },
+      { table: 'ops_flags:key', id: `rls-suite:${url}` },
+    );
+  });
+  return rows;
+}
+
+export async function removePipelineRows(sql: Sql, rows: PipelineRows): Promise<void> {
+  await sql.begin(async (tx) => {
+    await tx`delete from public.usage_events where answer_id = any(${rows.answerIds}::uuid[])`;
+    await tx`delete from public.answer_links where task_id = any(${rows.taskIds}::uuid[])`;
+    await tx`delete from public.checks where id = any(${rows.checkIds}::uuid[])`;
+    await tx`delete from public.answers where id = any(${rows.answerIds}::uuid[])`;
+    await tx`delete from public.tasks where id = any(${rows.taskIds}::uuid[])`;
+    for (const { table, id } of rows.other) {
+      const [name, column = 'id'] = table.split(':') as [string, string?];
+      await tx`delete from ${tx(`public.${name}`)} where ${tx(column)}::text = ${id}`;
+    }
+    await tx`delete from public.platform_admins where user_id = any(${rows.userIds}::uuid[])`;
+    await tx`delete from auth.users where id = any(${rows.userIds}::uuid[])`;
+  });
 }

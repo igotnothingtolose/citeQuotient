@@ -42,6 +42,17 @@ gh workflow run db-migrate.yml --ref main -f apply=true
 
 The run's log names each migration it applied, and the project's Database → Migrations page lists every applied version. A free project pauses after a week without activity (decision S01-01): restore it from the dashboard before running the workflow.
 
+### Founders' access to `/admin` (from step 04)
+
+`/admin` and the operations tables open only to people listed in `public.platform_admins` (decision S04-07). Nothing in the app adds anyone to it. After signing up in the environment, a founder adds their own account in the Supabase dashboard's SQL editor:
+
+```sql
+insert into public.platform_admins (user_id, note)
+select id, 'founder' from auth.users where email = '<the founder''s sign-in email>';
+```
+
+`delete from public.platform_admins where user_id = '<id>';` takes the access away again. Each environment (local, staging, production) has its own list; `pnpm seed` adds none.
+
 ## Web app on Vercel
 
 ### One-time setup

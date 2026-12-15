@@ -123,3 +123,72 @@ export async function fillWorkspace(tx: Tx, user: TestUser, workspaceId: string,
     return { projectId, clientBrandId: client!.id, rivalBrandId: rival!.id, promptId: prompt!.id };
   });
 }
+
+export interface PipelineRows {
+  readonly taskId: string;
+  readonly answerId: string;
+  readonly checkId: string;
+  readonly linkId: string;
+}
+
+const hex64 = (seed: string) => sha256Hex(seed);
+
+/**
+ * One run of one check, collected: a task, its answer, the check, the link and a usage event, as
+ * the workers write them with the service connection (step 04). `prompt` is the prompt version.
+ */
+export async function fillPipeline(
+  tx: Tx,
+  workspaceId: string,
+  rows: { readonly projectId: string; readonly promptId: string },
+  { engine = 'chatgpt', cacheKey = hex64(randomUUID()), runIndex = 1 } = {},
+): Promise<PipelineRows> {
+  const [task] = await tx<{ id: string }[]>`
+    insert into public.tasks (unique_key, provider_task_id, engine, queue, run_index, cache_key, prompt_text,
+                              location_code, language_code, device, state, posted_at, fetched_at, status_code, cost_micros)
+    values (${`${cacheKey}.r${runIndex}.a1`}, ${randomUUID()}, ${engine}, 'standard', ${runIndex}, ${cacheKey},
+            'best crm for small business in india', 2356, 'en', 'desktop', 'collected', now(), now(), 20000, 1200)
+    returning id`;
+  const [answer] = await tx<{ id: string }[]>`
+    insert into public.answers (task_id, provider, engine, model_label, location_code, language_code, device, captured_at,
+                                prompt_text, cache_key, run_index, status, markdown, citations, raw_object_key, raw_bytes,
+                                cost_micros)
+    values (${task!.id}, 'dataforseo', ${engine}, 'gpt-6', 2356, 'en', 'desktop', now(),
+            'best crm for small business in india', ${cacheKey}, ${runIndex}, 'ok', 'Corvana is a CRM.',
+            ${tx.json([{ url: 'https://corvana.com/', domain: 'corvana.com', title: 'Corvana', kind: 'website', position: 1 }])},
+            ${`raw/dataforseo/${engine}/2026/12/15/${randomUUID()}.json`}, 1234, 1200)
+    returning id`;
+  const [check] = await tx<{ id: string }[]>`
+    insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
+    values (${workspaceId}, ${rows.projectId}, ${rows.promptId}, date_trunc('hour', now()), 12)
+    returning id`;
+  const [link] = await tx<{ id: string }[]>`
+    insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
+                                     cache_key, task_id, answer_id, answered_at)
+    values (${workspaceId}, ${rows.projectId}, ${rows.promptId}, ${check!.id}, ${engine}, ${runIndex},
+            ${cacheKey}, ${task!.id}, ${answer!.id}, now())
+    returning id`;
+  await tx`
+    insert into public.usage_events (workspace_id, project_id, kind, quantity, cost_micros, answer_id, source)
+    values (${workspaceId}, ${rows.projectId}, 'answer', 1, 1200, ${answer!.id}, ${`answer_link:${link!.id}`})`;
+  return { taskId: task!.id, answerId: answer!.id, checkId: check!.id, linkId: link!.id };
+}
+
+/** The workers' and founders' own rows: page cache, robots.txt, alerts, snapshots, dead letters. */
+export async function fillOperations(tx: Tx, founder: TestUser): Promise<void> {
+  const url = `https://example.com/${randomUUID()}`;
+  const [page] = await tx<{ id: string }[]>`
+    insert into public.pages (normalized_url, url, method, status, http_status, text, expires_at)
+    values (${url}, ${url}, 'own', 'ok', 200, 'Example', now() + interval '30 days') returning id`;
+  await tx`insert into public.page_fetches (page_id, url, method, status, http_status)
+           values (${page!.id}, ${url}, 'own', 'ok', 200)`;
+  await tx`insert into public.robots_cache (origin, body, http_status, expires_at)
+           values (${`https://${randomUUID()}.example.com`}, 'User-agent: *', 200, now() + interval '1 day')`;
+  await tx`insert into public.platform_admins (user_id, note) values (${founder.id}, 'test') on conflict do nothing`;
+  await tx`insert into public.ops_flags (key, value) values ('submissions_paused', '{"code": 40210}')
+           on conflict (key) do nothing`;
+  await tx`insert into public.ops_alerts (kind, subject, message) values ('failure_rate', 'gemini', 'Gemini failing')`;
+  await tx`insert into public.ops_snapshots (queues, daily_spend_micros) values ('{}', 1200)`;
+  await tx`insert into public.dead_letters (queue, job_id, job_name, error, attempts)
+           values ('collect', ${randomUUID()}, 'collect', 'boom', 8)`;
+}

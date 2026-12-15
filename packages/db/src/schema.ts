@@ -1,4 +1,4 @@
-import { LANGUAGES, MARKETS } from '@cq/core';
+import { ANSWER_STATUSES, ENGINES, LANGUAGES, MARKETS, PROVIDER_QUEUES, PROVIDERS } from '@cq/core';
 import { sql } from 'drizzle-orm';
 import {
   bigint,
@@ -12,6 +12,7 @@ import {
   pgEnum,
   pgTable,
   primaryKey,
+  smallint,
   text,
   timestamp,
   unique,
@@ -389,6 +390,448 @@ export const prompts = pgTable(
   ],
 );
 
+// Collection pipeline (step 04) -------------------------------------------------------------------
+//
+// Answers are shared across customers (SP-16): one DataForSEO task and one answer serve every
+// project that asks the same question in the same hour, so `tasks` and `answers` carry no
+// workspace. A workspace reaches an answer only through its own `answer_links`; nothing it can read
+// names another workspace's links, or the cost split that would reveal them. `tasks`, the page
+// cache and the operations tables are for the workers (service role) and the founders' /admin.
+
+export const engine = pgEnum('engine', ENGINES);
+export const provider = pgEnum('provider', PROVIDERS);
+export const providerQueue = pgEnum('provider_queue', PROVIDER_QUEUES);
+export const answerStatus = pgEnum('answer_status', ANSWER_STATUSES);
+/**
+ * A task's life: `pending` (to post, from `not_before`), `posting` (claimed by the submit worker),
+ * `posted` (DataForSEO has it), `collected` (its answer is stored) or `failed` (ended without an
+ * answer: refused at posting, replaced by a retry, or never heard of again).
+ */
+export const taskState = pgEnum('task_state', ['pending', 'posting', 'posted', 'collected', 'failed']);
+export const checkStatus = pgEnum('check_status', ['open', 'complete', 'partial']);
+export const usageKind = pgEnum('usage_kind', ['answer', 'page_fetch', 'llm_call', 'audit']);
+/** How the page fetcher read a page (SP-25, SP-26). */
+export const fetchMethod = pgEnum('fetch_method', ['own', 'content_parsing', 'content_parsing_js']);
+/** What the fetcher got: text, a labelled PDF or video, or "not checked" with a reason (SP-35). */
+export const pageStatus = pgEnum('page_status', ['ok', 'pdf', 'video', 'not_checked']);
+export const alertKind = pgEnum('alert_kind', [
+  'balance_low',
+  'payment_required',
+  'ip_not_allowed',
+  'failure_rate',
+  'queue_delay',
+  'daily_spend',
+]);
+export const deadLetterState = pgEnum('dead_letter_state', [
+  'dead',
+  'retry_requested',
+  'discard_requested',
+  'retried',
+  'discarded',
+]);
+
+/** Whole millionths of a currency unit (decision S04-02): DataForSEO's $0.0012 is 1,200. */
+const micros = () => bigint({ mode: 'number' }).notNull().default(0);
+const currency = () => text().notNull().default('USD');
+
+/**
+ * One DataForSEO task: one run of one question on one engine in one hour. The unique key (cache
+ * key, run, attempt) means a re-sent job finds the task already there and posts nothing (SP-08).
+ * Our id travels in the task's tag, so a pingback can be matched even before the provider's id is
+ * stored.
+ */
+export const tasks = pgTable(
+  'tasks',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    unique_key: text().notNull(),
+    provider: provider().notNull().default('dataforseo'),
+    provider_task_id: text(),
+    engine: engine().notNull(),
+    queue: providerQueue().notNull(),
+    run_index: smallint().notNull(),
+    /** 1, or 2 for the single retry after a search engine error (40101). */
+    attempt: smallint().notNull().default(1),
+    retry_of: uuid(),
+    cache_key: text().notNull(),
+    prompt_text: text().notNull(),
+    location_code: integer().notNull(),
+    language_code: text().notNull(),
+    device: text().notNull(),
+    state: taskState().notNull().default('pending'),
+    /** Not posted before this time: a back-off after 40205 or a failed call. */
+    not_before: at(),
+    post_attempts: smallint().notNull().default(0),
+    claimed_at: at(),
+    posted_at: at(),
+    pingback_at: at(),
+    fetched_at: at(),
+    fetch_count: integer().notNull().default(0),
+    status_code: integer(),
+    status_message: text(),
+    cost_micros: micros(),
+    currency: currency(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('tasks_unique_key_key').on(t.unique_key),
+    uniqueIndex('tasks_provider_task_id_key')
+      .on(t.provider, t.provider_task_id)
+      .where(sql`${t.provider_task_id} is not null`),
+    foreignKey({ name: 'tasks_retry_of_fk', columns: [t.retry_of], foreignColumns: [t.id] }),
+    index('tasks_state_idx').on(t.state, t.engine, t.queue),
+    index('tasks_cache_key_idx').on(t.cache_key, t.run_index),
+    index('tasks_posted_at_idx').on(t.posted_at),
+    check('tasks_run_index_range', sql`${t.run_index} between 1 and 20`),
+    check('tasks_attempt_range', sql`${t.attempt} between 1 and 2`),
+    check('tasks_cache_key_format', sql`${t.cache_key} ~ '^[0-9a-f]{64}$'`),
+    check('tasks_prompt_text_length', sql`char_length(btrim(${t.prompt_text})) between 1 and 500`),
+    check('tasks_cost_not_negative', sql`${t.cost_micros} >= 0`),
+  ],
+);
+
+/**
+ * The common answer record (step 04 section 4.2, SP-13, F3-01): one row per collected task, whatever
+ * the engine. The raw response is stored first, at `raw_object_key` (SP-12); brands and flags are
+ * added per project by step 05.
+ */
+export const answers = pgTable(
+  'answers',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    task_id: uuid()
+      .notNull()
+      .references(() => tasks.id),
+    provider: provider().notNull(),
+    engine: engine().notNull(),
+    /** The model the provider reports; empty for the Google engines, which report none (S04-01). */
+    model_label: text(),
+    location_code: integer().notNull(),
+    language_code: text().notNull(),
+    device: text().notNull(),
+    captured_at: at(),
+    prompt_text: text().notNull(),
+    cache_key: text().notNull(),
+    run_index: smallint().notNull(),
+    status: answerStatus().notNull(),
+    status_code: integer(),
+    status_message: text(),
+    markdown: text().notNull().default(''),
+    /** [{url, domain, title, kind: website | business_profile, position}] */
+    citations: jsonb().notNull().default([]),
+    fanout_queries: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    /** ChatGPT's own brand list: [{title, category}]. */
+    provider_brand_entities: jsonb().notNull().default([]),
+    /** ChatGPT's local-business lists: [{title, domain, url, address, phone, rating, reviews_count}]. */
+    local_businesses: jsonb().notNull().default([]),
+    searched_domains: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    check_url: text(),
+    raw_object_key: text().notNull(),
+    raw_bytes: integer().notNull(),
+    cost_micros: micros(),
+    currency: currency(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('answers_task_id_key').on(t.task_id),
+    index('answers_cache_key_idx').on(t.cache_key, t.run_index),
+    check('answers_citations_array', sql`jsonb_typeof(${t.citations}) = 'array'`),
+    check('answers_entities_array', sql`jsonb_typeof(${t.provider_brand_entities}) = 'array'`),
+    check('answers_local_businesses_array', sql`jsonb_typeof(${t.local_businesses}) = 'array'`),
+    check('answers_raw_bytes_positive', sql`${t.raw_bytes} > 0`),
+    check('answers_ok_has_text', sql`${t.status} <> 'ok' or char_length(${t.markdown}) > 0`),
+  ],
+);
+
+/**
+ * One check: every run of one prompt version on every engine, scheduled for one time (F2-08).
+ * Complete when every run has returned or ended in a handled status; partial when runs are still
+ * missing 24 hours after posting, with its run count (F2-20).
+ */
+export const checks = pgTable(
+  'checks',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    prompt_version_id: uuid().notNull(),
+    scheduled_for: at().notNull(),
+    posted_at: at().notNull().defaultNow(),
+    closed_at: at(),
+    status: checkStatus().notNull().default('open'),
+    runs_expected: smallint().notNull(),
+    runs_returned: smallint().notNull().default(0),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'checks_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'checks_prompt_fk',
+      columns: [t.prompt_version_id, t.project_id],
+      foreignColumns: [prompts.id, prompts.project_id],
+    }).onDelete('cascade'),
+    unique('checks_id_project_id_key').on(t.id, t.project_id),
+    uniqueIndex('checks_prompt_scheduled_key').on(t.prompt_version_id, t.scheduled_for),
+    index('checks_project_id_idx').on(t.project_id),
+    index('checks_open_idx')
+      .on(t.posted_at)
+      .where(sql`${t.status} = 'open'`),
+    check(
+      'checks_runs_range',
+      sql`${t.runs_expected} >= 1 and ${t.runs_returned} between 0 and ${t.runs_expected}`,
+    ),
+    check('checks_closed_state', sql`(${t.status} = 'open') = (${t.closed_at} is null)`),
+  ],
+);
+
+/**
+ * Which project waits for, or received, which answer (section 4.2). A project's run is linked to a
+ * task; when the task's answer arrives, every waiting link gets it. Each link belongs to a check or
+ * to an audit (step 10 adds the audits table and its foreign key).
+ */
+export const answerLinks = pgTable(
+  'answer_links',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    prompt_version_id: uuid().notNull(),
+    check_id: uuid(),
+    audit_id: uuid(),
+    engine: engine().notNull(),
+    run_index: smallint().notNull(),
+    cache_key: text().notNull(),
+    task_id: uuid()
+      .notNull()
+      .references(() => tasks.id),
+    answer_id: uuid().references(() => answers.id),
+    answered_at: at(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'answer_links_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'answer_links_prompt_fk',
+      columns: [t.prompt_version_id, t.project_id],
+      foreignColumns: [prompts.id, prompts.project_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'answer_links_check_fk',
+      columns: [t.check_id, t.project_id],
+      foreignColumns: [checks.id, checks.project_id],
+    }).onDelete('cascade'),
+    uniqueIndex('answer_links_check_run_key')
+      .on(t.check_id, t.engine, t.run_index)
+      .where(sql`${t.check_id} is not null`),
+    uniqueIndex('answer_links_audit_run_key')
+      .on(t.audit_id, t.engine, t.run_index)
+      .where(sql`${t.audit_id} is not null`),
+    index('answer_links_task_id_idx').on(t.task_id),
+    index('answer_links_answer_id_idx').on(t.answer_id),
+    index('answer_links_project_id_idx').on(t.project_id),
+    check('answer_links_check_or_audit', sql`(${t.check_id} is null) <> (${t.audit_id} is null)`),
+    check('answer_links_answered', sql`(${t.answer_id} is null) = (${t.answered_at} is null)`),
+  ],
+);
+
+/**
+ * Usage for the meter (step 15, F8-21): answers collected per linked project and page fetches. The
+ * cost is for the founders' cost view only: a shared answer's cost is split evenly across its
+ * links (a proposal), which would reveal sharing, so customers never read it. `source` makes each
+ * event idempotent.
+ */
+export const usageEvents = pgTable(
+  'usage_events',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    workspace_id: uuid()
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    project_id: uuid(),
+    kind: usageKind().notNull(),
+    quantity: integer().notNull().default(1),
+    cost_micros: micros(),
+    currency: currency(),
+    answer_id: uuid().references(() => answers.id),
+    source: text().notNull(),
+    occurred_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'usage_events_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('usage_events_source_key').on(t.source),
+    index('usage_events_workspace_occurred_idx').on(t.workspace_id, t.occurred_at),
+    index('usage_events_answer_id_idx').on(t.answer_id),
+    check('usage_events_quantity_positive', sql`${t.quantity} > 0`),
+    check('usage_events_cost_not_negative', sql`${t.cost_micros} >= 0`),
+  ],
+);
+
+/** The page fetcher's 30-day cache, one row per normalised URL (SP-25, SP-37). */
+export const pages = pgTable(
+  'pages',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    normalized_url: text().notNull(),
+    url: text().notNull(),
+    final_url: text(),
+    method: fetchMethod().notNull(),
+    status: pageStatus().notNull(),
+    /** Why a page is "not checked": robots, blocked, login, not_found, http_error, timeout ... */
+    reason: text(),
+    http_status: integer(),
+    content_type: text(),
+    title: text(),
+    /** The main text in reader mode, at most what the 2 MB cap let through. */
+    text: text(),
+    json_ld: jsonb().notNull().default([]),
+    truncated: boolean().notNull().default(false),
+    bytes: integer().notNull().default(0),
+    elapsed_ms: integer().notNull().default(0),
+    cost_micros: micros(),
+    currency: currency(),
+    fetched_at: at().notNull().defaultNow(),
+    expires_at: at().notNull(),
+  },
+  (t) => [
+    uniqueIndex('pages_normalized_url_key').on(t.normalized_url),
+    check('pages_json_ld_array', sql`jsonb_typeof(${t.json_ld}) = 'array'`),
+    check('pages_reason_when_not_checked', sql`(${t.status} = 'not_checked') = (${t.reason} is not null)`),
+  ],
+);
+
+/** Every fetch the fetcher made, for spend and failure rates: method, status, time and cost. */
+export const pageFetches = pgTable(
+  'page_fetches',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    page_id: uuid().references(() => pages.id, { onDelete: 'set null' }),
+    url: text().notNull(),
+    method: fetchMethod().notNull(),
+    status: pageStatus().notNull(),
+    reason: text(),
+    http_status: integer(),
+    elapsed_ms: integer().notNull().default(0),
+    cost_micros: micros(),
+    currency: currency(),
+    fetched_at: at().notNull().defaultNow(),
+  },
+  (t) => [index('page_fetches_fetched_at_idx').on(t.fetched_at)],
+);
+
+/** robots.txt per origin, kept 24 hours (SP-25). */
+export const robotsCache = pgTable('robots_cache', {
+  origin: text().primaryKey(),
+  /** The file as served; null when there is none (every path allowed) or it could not be read. */
+  body: text(),
+  http_status: integer(),
+  fetched_at: at().notNull().defaultNow(),
+  expires_at: at().notNull(),
+});
+
+// Operations: the founders' /admin view (step 04 sections 4.7 and 4.8) ------------------------------
+
+/** The founders, who see /admin. Added by hand with SQL (docs/runbooks/deployment.md). */
+export const platformAdmins = pgTable('platform_admins', {
+  user_id: uuid()
+    .primaryKey()
+    .references(() => authUsers.id, { onDelete: 'cascade' }),
+  note: text(),
+  created_at: createdAt(),
+});
+
+/** Switches the workers obey, such as the pause on submissions after 40200 or 40210. */
+export const opsFlags = pgTable('ops_flags', {
+  key: text().primaryKey(),
+  value: jsonb().notNull().default({}),
+  updated_at: at().notNull().defaultNow(),
+});
+
+/**
+ * Alerts to the founders, never to customers (SP-31): one open alert per kind and subject (the
+ * engine or queue it is about; empty for account-wide alerts such as the balance).
+ */
+export const opsAlerts = pgTable(
+  'ops_alerts',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    kind: alertKind().notNull(),
+    subject: text().notNull().default(''),
+    message: text().notNull(),
+    details: jsonb().notNull().default({}),
+    raised_at: at().notNull().defaultNow(),
+    last_seen_at: at().notNull().defaultNow(),
+    times_seen: integer().notNull().default(1),
+    resolved_at: at(),
+  },
+  (t) => [
+    uniqueIndex('ops_alerts_one_open')
+      .on(t.kind, t.subject)
+      .where(sql`${t.resolved_at} is null`),
+    index('ops_alerts_raised_at_idx').on(t.raised_at.desc()),
+  ],
+);
+
+/** What the workers saw at one moment: queues, balance, spend and failure rates, for /admin. */
+export const opsSnapshots = pgTable(
+  'ops_snapshots',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    taken_at: at().notNull().defaultNow(),
+    /** {queue: {waiting, active, delayed, failed, oldest_waiting_seconds}} */
+    queues: jsonb().notNull().default({}),
+    balance_micros: bigint({ mode: 'number' }),
+    daily_spend_micros: bigint({ mode: 'number' }).notNull().default(0),
+    daily_budget_micros: bigint({ mode: 'number' }),
+    /** {engine: {finished, failed, rate}} over the rolling window. */
+    failure_rates: jsonb().notNull().default({}),
+    dead_letters: integer().notNull().default(0),
+  },
+  (t) => [index('ops_snapshots_taken_at_idx').on(t.taken_at.desc())],
+);
+
+/** Jobs that kept failing (SP-08), mirrored from BullMQ so /admin can inspect, retry or discard them. */
+export const deadLetters = pgTable(
+  'dead_letters',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    queue: text().notNull(),
+    job_id: text().notNull(),
+    job_name: text().notNull(),
+    data: jsonb().notNull().default({}),
+    error: text().notNull(),
+    attempts: integer().notNull(),
+    failed_at: at().notNull().defaultNow(),
+    state: deadLetterState().notNull().default('dead'),
+    requested_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    requested_at: at(),
+    resolved_at: at(),
+  },
+  (t) => [
+    uniqueIndex('dead_letters_open_job_key')
+      .on(t.queue, t.job_id)
+      .where(sql`${t.state} in ('dead', 'retry_requested', 'discard_requested')`),
+    index('dead_letters_failed_at_idx').on(t.failed_at.desc()),
+  ],
+);
+
 // Records -----------------------------------------------------------------------------------------
 
 /**
@@ -454,3 +897,19 @@ export type PromptIntent = (typeof promptIntent.enumValues)[number];
 export type BrandRole = (typeof brandRole.enumValues)[number];
 export type FactField = (typeof factField.enumValues)[number];
 export type ConsentDocument = (typeof consentDocument.enumValues)[number];
+export type Task = typeof tasks.$inferSelect;
+export type Answer = typeof answers.$inferSelect;
+export type Check = typeof checks.$inferSelect;
+export type AnswerLink = typeof answerLinks.$inferSelect;
+export type UsageEvent = typeof usageEvents.$inferSelect;
+export type Page = typeof pages.$inferSelect;
+export type OpsAlert = typeof opsAlerts.$inferSelect;
+export type OpsSnapshot = typeof opsSnapshots.$inferSelect;
+export type DeadLetter = typeof deadLetters.$inferSelect;
+export type TaskState = (typeof taskState.enumValues)[number];
+export type CheckStatus = (typeof checkStatus.enumValues)[number];
+export type UsageKind = (typeof usageKind.enumValues)[number];
+export type FetchMethod = (typeof fetchMethod.enumValues)[number];
+export type PageStatus = (typeof pageStatus.enumValues)[number];
+export type AlertKind = (typeof alertKind.enumValues)[number];
+export type DeadLetterState = (typeof deadLetterState.enumValues)[number];
