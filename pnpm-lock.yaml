@@ -584,12 +584,18 @@ importers:
 
   tools/seed:
     devDependencies:
+      '@cq/adapters':
+        specifier: workspace:*
+        version: link:../../packages/adapters
       '@cq/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@cq/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@cq/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@cq/fixture-tools':
         specifier: workspace:*
         version: link:../fixtures

@@ -90,11 +90,14 @@ export function realDataProjects(brandsCsv: string, promptsCsv: string): Project
   });
 }
 
+/** The name of the workspace that holds them; `pnpm import:fixtures` finds the projects by it. */
+export const REAL_DATA_WORKSPACE_NAME = 'Real-data demo';
+
 /** The workspace that holds the three real-data projects; Priya owns it, so she has two. */
 export function realDataWorkspace(dir = REAL_DATA_DIR): WorkspaceSpec {
   return {
     type: 'agency',
-    name: 'Real-data demo',
+    name: REAL_DATA_WORKSPACE_NAME,
     billingCountry: 'IN',
     owner: 'priya',
     members: [],

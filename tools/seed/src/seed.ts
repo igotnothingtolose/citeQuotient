@@ -88,7 +88,7 @@ async function writeProject(tx: Tx, workspaceId: string, project: ProjectSpec, s
   summary.prompts += project.prompts.length;
 }
 
-async function writeWorkspace(
+export async function writeWorkspace(
   tx: Tx,
   people: Readonly<Record<PersonKey, string>>,
   spec: WorkspaceSpec,

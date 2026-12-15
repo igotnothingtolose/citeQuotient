@@ -19,6 +19,7 @@ console.info(describeEnv('worker', env));
 /**
  * Raw answers go to R2 once deployed; locally, without R2, to .data/ in the repository, laid out
  * as the bucket is: the keys already start with raw/, so files land in .data/raw/dataforseo/...
+ * (`pnpm import:fixtures` writes there too).
  */
 function rawStore(env: EnvFor<'worker'>): RawStore {
   if (env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET) {

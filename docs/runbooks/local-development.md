@@ -40,6 +40,8 @@ Never edit or delete a migration once it is merged: add a new one. CI fails when
 
 `pnpm seed` fills the local database with step 03's demo data: Northlight Digital with its team and four fictional clients, a workspace with the three real-data projects from `fixtures/`, and the Brindle Pet Foods brand workspace. Sign in as `priya@northlight.example` (Owner) or `tom@brindle.example` (brand Owner) with the password `northlight-demo`. Running it again replaces what it wrote; it refuses to run against anything but the local Supabase. `tools/seed/README.md` lists every account.
 
+`pnpm import:fixtures` then loads the 360 stored DataForSEO answers into the three real-data projects, through the same adapters and pipeline steps as the worker (step 04): 30 complete checks, 90 answers per engine, raw files in `.data/raw/dataforseo/`. Nothing is sent to DataForSEO. Run it again after every `pnpm seed`, which replaces those projects.
+
 ## Signing in locally
 
 The web app signs people in through the local Supabase, so it needs `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `.env.local` (above) and `pnpm db:start`. Without them its pages still open, signed out, and the sign-in forms fail with a message saying what to set.
@@ -56,7 +58,8 @@ The web app signs people in through the local Supabase, so it needs `SUPABASE_UR
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm dev`                             | Web on http://localhost:3000, pingback on http://localhost:8080, and the worker, in watch mode                                                                  |
 | `pnpm --filter @cq/web dev`            | The web app alone                                                                                                                                               |
-| `pnpm --filter @cq/worker dev`         | The worker alone; needs `pnpm redis:start`                                                                                                                      |
+| `pnpm --filter @cq/worker dev`         | The worker alone; needs `pnpm redis:start`. Without DataForSEO credentials it posts nothing, and without R2 it keeps raw answers in `.data/` (ignored by git)   |
+| `pnpm fetcher:try <url> ...`           | Runs the page fetcher on the pages given and shows what it stored. Content Parsing stays off unless the shell holds a DataForSEO login (founders only)          |
 | `pnpm --filter @cq/pingback dev`       | The pingback service alone. With `REDIS_URL` set, as `.env.example` sets it, it needs `pnpm redis:start`; without it, the DataForSEO pingback route answers 503 |
 | `pnpm --filter @cq/worker sentry:test` | After `pnpm build`: sends one test error to the worker's Sentry project (needs `SENTRY_DSN`)                                                                    |
 
