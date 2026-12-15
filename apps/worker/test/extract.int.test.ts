@@ -141,7 +141,7 @@ describe('extract-answer: real time for daily prompts and audits (F2-19)', () =>
       const { deps } = await depsFor(tx, withModel(model));
       const answerId = await answer(tx, alice, {
         markdown: 'PipeLoop is fine, but Corvana suits small teams best.',
-        urls: ['https://corvana.com/pricing', 'https://www.g2.com/products/corvana', 'https://pipeloop.com/'],
+        urls: ['https://corvana.com/pricing', 'https://www.crmreviewhub.in/corvana', 'https://pipeloop.com/'],
       });
 
       const result = await extractAnswer(deps, {
@@ -162,16 +162,16 @@ describe('extract-answer: real time for daily prompts and audits (F2-19)', () =>
       ]);
       expect(row!.citations.map((citation) => [citation.site, citation.class, citation.subtype])).toEqual([
         ['corvana.com', 'own', null],
-        ['g2.com', 'third_party', 'review_site'],
+        ['crmreviewhub.in', 'third_party', 'review_site'],
         ['pipeloop.com', 'rival', null],
       ]);
       // One domain call and one extraction call, each a usage event (WK-05).
       expect(await llmUsage(tx, alice.workspaceId)).toEqual({ events: 2, cost: 240 });
       expect(row!.cost_micros).toBe(120);
       const [learned] =
-        await tx`select site, class, subtype, model from public.domain_classes where site = 'g2.com'`;
+        await tx`select site, class, subtype, model from public.domain_classes where site = 'crmreviewhub.in'`;
       expect(learned).toEqual({
-        site: 'g2.com',
+        site: 'crmreviewhub.in',
         class: 'third_party',
         subtype: 'review_site',
         model: 'claude-haiku-5-5',
@@ -186,8 +186,8 @@ describe('extract-answer: real time for daily prompts and audits (F2-19)', () =>
       // Another workspace citing the same site reads the cache: no second domain call.
       const bob = await project(tx, 'bob', 'daily');
       const other = await answer(tx, bob, {
-        markdown: 'Corvana is listed on G2.',
-        urls: ['https://www.g2.com/'],
+        markdown: 'Corvana is reviewed there.',
+        urls: ['https://crmreviewhub.in/'],
       });
       await extractAnswer(deps, { answerId: other, projectId: bob.projectId, workspaceId: bob.workspaceId });
       expect(model.domainCalls).toBe(1);

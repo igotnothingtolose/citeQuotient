@@ -508,11 +508,11 @@ export async function openBatches(db: Db): Promise<OpenBatch[]> {
       model: string;
       provider_batch_id: string;
       items: BatchItemRecord[];
-      submitted_at: string;
+      submitted_at: Date;
       poll_count: number;
     }[]
   >`
-    select id, provider, model, provider_batch_id, items, submitted_at::text, poll_count
+    select id, provider, model, provider_batch_id, items, submitted_at, poll_count
     from public.llm_batches where state = 'submitted' order by submitted_at`;
   return rows.map((row) => ({
     id: row.id,
@@ -520,7 +520,7 @@ export async function openBatches(db: Db): Promise<OpenBatch[]> {
     model: row.model,
     providerBatchId: row.provider_batch_id,
     items: row.items,
-    submittedAt: row.submitted_at,
+    submittedAt: row.submitted_at.toISOString(),
     pollCount: row.poll_count,
   }));
 }
