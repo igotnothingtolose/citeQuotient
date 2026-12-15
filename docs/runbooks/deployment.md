@@ -231,6 +231,36 @@ pingback's logs show one JSON line per call (`dataforseo_pingback_rejected`, the
 
 Each error appears in that service's Sentry project with environment `staging`.
 
+### Step 04's live checks (founders only, after the staging deploy)
+
+These spend DataForSEO credit, so only a founder runs them, and only once the balance is topped up (decision S02-01). They need step 04 on staging: the migrations applied, the worker with `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PINGBACK_SECRET`, `PINGBACK_URL`, `APP_URL` and the four `R2_*` variables, the pingback service running, and the founder in `platform_admins` ("Founders' access to `/admin`", above). Read the staging database's connection string (the worker's `DATABASE_URL`) into the shell without echoing it:
+
+```bash
+read -rs DATABASE_URL && export DATABASE_URL
+```
+
+1. **Smoke run** (testing instruction 2; acceptance criterion 3). Two workspaces of yours ask the same 2 prompts on every engine, 3 runs each, on the standard queue: 24 tasks, about $0.03. The command shows the plan and asks you to type `yes`; the worker posts the tasks within 30 seconds:
+
+   ```bash
+   pnpm pipeline:smoke --owner <your email>
+   ```
+
+   It prints a line whenever something changes and stops once every check has closed (30 minutes at most; `--wait <minutes>` changes that). Watch `/admin` meanwhile: the queues, the spend and the balance move. The report lists, per engine, the answers, their statuses and model labels, how many tasks a pingback brought in, the cost, and two raw files. Open both in the R2 dashboard (bucket `citequotient-staging`): each must have been uploaded before the time the report gives for its answer row.
+
+2. **Pingback service down** (instruction 3; criterion 4). Run the smoke again in a later hour with `--wait 60`. As soon as it says "24 new tasks", stop the pingback service in Railway, and deploy it again 10 minutes later ("Deploying staging", above). Every check must still close as complete: the report's "Collected after a pingback" count drops, and the sweeper (every 5 minutes, for tasks posted more than 15 minutes ago) and the error-log reader (every 30 minutes) collect the rest.
+
+3. **One set of tasks for two workspaces** (instruction 4; criterion 7). Each smoke run is this test: its report says "24 DataForSEO tasks served 48 links". In DataForSEO's dashboard, the task log for that hour must show 24 tasks, not 48. Running the smoke twice in the same hour posts nothing new.
+
+4. **The page fetcher on real pages** (instruction 5). From any machine, with no DataForSEO login in the shell, so Content Parsing stays off:
+
+   ```bash
+   pnpm fetcher:try <a page whose robots.txt disallows all bots> <a page over 2 MB> <a PDF> <a page that needs JavaScript>
+   ```
+
+   Expect "not checked: robots", "cut at the 2 MB cap", "labelled PDF, not parsed" and "not checked" with the reason, then run it again: each page comes "from the cache". To see the Content Parsing fallback on a page that answers 403 or a bot challenge, read the DataForSEO login into the shell too (`read -rs DATAFORSEO_LOGIN && export DATAFORSEO_LOGIN`, the same for `DATAFORSEO_PASSWORD`): it costs $0.00015, or $0.0015 with JavaScript, per page. With `DATABASE_URL` unset it uses the local database.
+
+5. **Spend alert** (instruction 6). Set `DAILY_SPEND_BUDGET_USD` on the staging worker to `0.01`, redeploy it, and run a smoke: within 5 minutes of the spend passing the budget, the "Daily spend" alert shows on `/admin` and arrives as a Sentry issue email. Put the budget back afterwards.
+
 ## Storage on Cloudflare R2
 
 R2 holds raw answers, PDFs and logos (decision R-05). Nothing in step 01 reads it. Step 02 keeps the weekly repeat's raw files in the staging bucket under `repeat/week-N/` (about 100 MB for the whole step), and the worker uses the bucket from step 04.

@@ -144,6 +144,13 @@ jobs:
           pnpm seed
           pnpm seed
 
+      # The 360 stored answers into the seeded real-data projects, twice as well: the second import
+      # must store nothing again. Nothing is sent to DataForSEO (step 04 section 4.11).
+      - name: Import the stored answers (pnpm import:fixtures)
+        run: |
+          pnpm import:fixtures
+          pnpm import:fixtures
+
       - name: RLS suite (pnpm test:rls)
         run: pnpm test:rls
 

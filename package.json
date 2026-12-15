@@ -30,6 +30,9 @@
     "db:reset": "supabase db reset --workdir packages/db",
     "db:generate": "pnpm --filter @cq/db generate",
     "seed": "tsx tools/seed/src/cli.ts",
+    "import:fixtures": "tsx tools/seed/src/import-cli.ts",
+    "pipeline:smoke": "tsx apps/worker/src/smoke/cli.ts",
+    "fetcher:try": "tsx apps/worker/src/fetcher/try-cli.ts",
     "fixtures:verify": "pnpm --filter @cq/fixture-tools verify",
     "fixtures:manifest": "pnpm --filter @cq/fixture-tools manifest",
     "week1": "tsx tools/week1/src/cli.ts"

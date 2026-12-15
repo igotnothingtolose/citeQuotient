@@ -7,11 +7,14 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "test:rls": "vitest run --config vitest.int.config.ts"
+    "test:rls": "vitest run --config vitest.int.config.ts",
+    "test:integration": "vitest run --config vitest.import.config.ts"
   },
   "devDependencies": {
+    "@cq/adapters": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
+    "@cq/db": "workspace:*",
     "@cq/fixture-tools": "workspace:*",
     "@types/node": "catalog:",
     "postgres": "catalog:",
