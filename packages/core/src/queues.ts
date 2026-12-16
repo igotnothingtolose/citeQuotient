@@ -67,6 +67,8 @@ export const JOB_NAMES = {
   noiseEstimate: 'noise-estimate',
   /** fetch: one page for the page fetcher. */
   fetchPage: 'fetch-page',
+  /** fetch, every 2 seconds: guided setup's domain and rival checks, filed by the web app (step 07). */
+  setupDue: 'setup-due',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */
   monitor: 'monitor',
 } as const;

@@ -49,6 +49,7 @@ export const WORKSPACE_MESSAGES = {
     'You’ve reached your plan’s daily prompts. Upgrade for more, or keep this prompt weekly.',
   limitAudits: 'You’ve used your plan’s audits for now. Upgrade for more.',
   freeAuditRateAccount: 'You’ve started as many free audits as we allow in a day. Try again tomorrow.',
+  setupRate: 'You’ve run as many site checks as we allow in an hour. Try again in a few minutes.',
   freeAuditRateDomain: 'That domain has had as many free audits as we allow in a day. Try again tomorrow.',
   auditDomain: 'Enter the domain to audit.',
 } as const;
@@ -112,6 +113,8 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.freeAuditRateDomain;
     case 'audit_domain':
       return WORKSPACE_MESSAGES.auditDomain;
+    case 'setup_rate':
+      return WORKSPACE_MESSAGES.setupRate;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }

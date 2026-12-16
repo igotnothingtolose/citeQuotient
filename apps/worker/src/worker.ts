@@ -42,6 +42,9 @@ export const PROCESSED_QUEUES = Object.keys(CONCURRENCY) as QueueName[];
 /** A repeatable job's timing: every so many milliseconds, or a cron pattern in UTC. */
 export type ScheduleTiming = { readonly every: number } | { readonly pattern: string };
 
+/** How often the setup job looks for guided setup's requests. */
+export const SETUP_EVERY_MS = 2_000;
+
 /** Repeatable jobs (SP-08): steps 08 and 13 add the check and report schedules. */
 export const SCHEDULES = [
   { queue: 'submit', name: JOB_NAMES.submitDue, every: 30_000 },
@@ -53,6 +56,8 @@ export const SCHEDULES = [
   { queue: 'metrics', name: JOB_NAMES.metricsDue, every: 60_000 },
   /** The 1st of every month at 03:00 UTC (decision S06-15). */
   { queue: 'metrics', name: JOB_NAMES.noiseEstimate, pattern: '0 3 1 * *' },
+  /** Guided setup waits on these checks, so they are looked for every 2 seconds (step 07). */
+  { queue: 'fetch', name: JOB_NAMES.setupDue, every: SETUP_EVERY_MS },
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
@@ -67,6 +72,8 @@ export interface PipelineSetup {
   readonly context: Omit<PipelineContext, 'enqueue'>;
   /** The page fetcher's job (section 4.10). */
   readonly fetchPage?: (data: unknown) => Promise<unknown>;
+  /** Guided setup's domain and rival checks (step 07 section 4.2). */
+  readonly setupDue?: () => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
   readonly models?: ExtractionModels;
   /** Sends a job's error to Sentry (errors only, S01-12). */
@@ -94,7 +101,7 @@ export interface StartedWorker {
 
 /**
  * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the processors of
- * steps 04 to 06 and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * steps 04 to 07 and their schedules. Throws when Redis cannot be reached, so the platform restarts
  * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
@@ -132,9 +139,13 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
       metrics: (job) => metricsProcessor({ db: ctx.db, now: ctx.now, log: ctx.log }, job),
       alert: (job) => (job.name === JOB_NAMES.monitor ? monitor(ctx, ops) : unknownJob(job)),
     };
-    if (setup.fetchPage) {
-      const fetchPage = setup.fetchPage;
-      processors.fetch = (job) => (job.name === JOB_NAMES.fetchPage ? fetchPage(job.data) : unknownJob(job));
+    if (setup.fetchPage || setup.setupDue) {
+      const { fetchPage, setupDue } = setup;
+      processors.fetch = (job) => {
+        if (job.name === JOB_NAMES.fetchPage && fetchPage) return fetchPage(job.data);
+        if (job.name === JOB_NAMES.setupDue && setupDue) return setupDue();
+        return unknownJob(job);
+      };
     }
     const reporter = throttledReporter(setup.report);
     for (const [name, processor] of Object.entries(processors) as [

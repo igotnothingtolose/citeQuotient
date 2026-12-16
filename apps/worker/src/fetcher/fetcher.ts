@@ -87,6 +87,11 @@ export interface FetchPageRequest {
   readonly projectId?: string | null;
   /** Names the request, so a retried job records its usage once. */
   readonly usageSource?: string;
+  /**
+   * Reads the page again when the stored copy is older than this. Guided setup's checks (step 07)
+   * look at a site as it is now: a domain parked last week may be live today.
+   */
+  readonly maxAgeMs?: number;
 }
 
 export interface FetchPageResult {
@@ -142,7 +147,12 @@ export async function fetchPage(deps: FetcherDeps, request: FetchPageRequest): P
   if (refusal) return untried(refusal);
   const normalizedUrl = normalizeUrl(url);
 
-  const cached = await deps.store.cachedPage(normalizedUrl, now);
+  const stored = await deps.store.cachedPage(normalizedUrl, now);
+  const cached =
+    stored &&
+    (request.maxAgeMs === undefined || now.getTime() - Date.parse(stored.fetched_at) <= request.maxAgeMs)
+      ? stored
+      : null;
   if (cached) {
     await recordUsage(deps, request, 0, now);
     return {
