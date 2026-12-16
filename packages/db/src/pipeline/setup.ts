@@ -1,18 +1,22 @@
-import { iso, MINUTE_MS, type Db } from './db';
+import { atomic, iso, MINUTE_MS, type Db } from './db';
+import type { MeteredCall } from './extractions';
 
 /**
  * Guided setup's requests to the worker (step 07 section 4.2): the web app files them, the setup
- * job takes pending ones, runs the check and writes the verdict. A request whose worker stopped
- * mid-way is taken again after two minutes, three times at most; requests are kept 7 days.
+ * job takes pending ones, runs the check or asks the LLM, and writes the answer. A request whose
+ * worker stopped mid-way is taken again after two minutes, three times at most; requests are kept
+ * 7 days.
  */
 
-export type SetupRequestKind = 'domain' | 'rival';
+export type SetupRequestKind = 'domain' | 'rival' | 'aliases' | 'facts';
 
 export interface ClaimedSetupRequest {
   readonly id: string;
   readonly workspaceId: string;
   readonly kind: SetupRequestKind;
   readonly input: string;
+  /** What an alias or facts request asks about, as filed: data to check before use. */
+  readonly params: unknown;
   /** This attempt's number, from 1. */
   readonly attempts: number;
 }
@@ -37,6 +41,7 @@ export async function claimSetupRequests(db: Db, now: Date, limit: number): Prom
       workspace_id: string;
       kind: SetupRequestKind;
       input: string;
+      params: unknown;
       attempts: number;
       created_at: Date;
     }[]
@@ -48,7 +53,7 @@ export async function claimSetupRequests(db: Db, now: Date, limit: number): Prom
       order by created_at, id
       limit ${limit}
       for update skip locked)
-    returning id, workspace_id, kind, input, attempts, created_at`;
+    returning id, workspace_id, kind, input, params, attempts, created_at`;
   // An update returns its rows in no particular order: oldest first, as they were chosen.
   rows.sort((a, b) => a.created_at.getTime() - b.created_at.getTime() || a.id.localeCompare(b.id));
   return rows.map((row) => ({
@@ -56,18 +61,39 @@ export async function claimSetupRequests(db: Db, now: Date, limit: number): Prom
     workspaceId: row.workspace_id,
     kind: row.kind,
     input: row.input,
+    params: row.params,
     attempts: Number(row.attempts),
   }));
 }
 
-/** Stores a request's result; false when it was no longer running (another attempt finished it). */
-export async function finishSetupRequest(db: Db, id: string, result: unknown, now: Date): Promise<boolean> {
-  const rows = await db`
-    update public.setup_requests
-    set state = 'done', result = ${db.json(result as Parameters<Db['json']>[0])}, finished_at = ${iso(now)}
-    where id = ${id} and state = 'running'
-    returning id`;
-  return rows.length === 1;
+/**
+ * Stores a request's result, with a usage event for each LLM call it made (F8-21), in one
+ * transaction; false when it was no longer running (another attempt finished it). The calls are
+ * metered either way: they were made.
+ */
+export async function finishSetupRequest(
+  db: Db,
+  id: string,
+  result: unknown,
+  now: Date,
+  calls: readonly MeteredCall[] = [],
+): Promise<boolean> {
+  return atomic(db, async (tx) => {
+    const rows = await tx<{ id: string }[]>`
+      update public.setup_requests
+      set state = 'done', result = ${tx.json(result as Parameters<Db['json']>[0])}, finished_at = ${iso(now)}
+      where id = ${id} and state = 'running'
+      returning id`;
+    for (const call of calls) {
+      await tx`
+        insert into public.usage_events (workspace_id, project_id, kind, quantity, cost_micros, currency, source,
+                                         occurred_at)
+        select workspace_id, null, 'llm_call', 1, ${call.costMicros}, 'USD', ${call.source}, ${iso(now)}
+        from public.setup_requests where id = ${id}
+        on conflict (source) do nothing`;
+    }
+    return rows.length === 1;
+  });
 }
 
 /** A request whose attempt failed, back in the queue for the next run. */

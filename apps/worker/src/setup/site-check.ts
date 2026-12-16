@@ -98,17 +98,19 @@ export function dnsResolver(options: ResolverOptions = {}): (host: string) => Pr
 export const SETUP_PAGE_MAX_AGE_MS = 60_000;
 
 /**
- * The home page through the page fetcher: stored in the page cache (a later facts sheet reads it
- * again), with a usage event for the workspace (F8-21), as the fetcher stored it.
+ * A page through the page fetcher, as guided setup reads it: stored in the page cache, with a
+ * usage event for the workspace under `usageSource` (F8-21), re-read when the stored copy is older
+ * than `maxAgeMs`.
  */
-export function fetcherHomePage(fetcher: FetcherDeps): SiteCheckDeps['readHomePage'] {
-  return async (url, request) => {
-    const result = await fetchPage(fetcher, {
-      url,
-      workspaceId: request.workspaceId,
-      usageSource: `setup:${request.id}`,
-      maxAgeMs: SETUP_PAGE_MAX_AGE_MS,
-    });
+export type SetupPageReader = (
+  url: string,
+  workspaceId: string,
+  usageSource: string,
+) => Promise<HomePageRead>;
+
+export function fetcherPageReader(fetcher: FetcherDeps, maxAgeMs: number): SetupPageReader {
+  return async (url, workspaceId, usageSource) => {
+    const result = await fetchPage(fetcher, { url, workspaceId, usageSource, maxAgeMs });
     const stored = result.normalizedUrl
       ? await fetcher.store.cachedPage(result.normalizedUrl, fetcher.now())
       : null;
@@ -133,4 +135,13 @@ export function fetcherHomePage(fetcher: FetcherDeps): SiteCheckDeps['readHomePa
       text: stored.text,
     };
   };
+}
+
+/**
+ * The home page through the page fetcher: stored in the page cache (the facts sheet reads it
+ * again), with a usage event for the workspace (F8-21), as the fetcher stored it.
+ */
+export function fetcherHomePage(fetcher: FetcherDeps): SiteCheckDeps['readHomePage'] {
+  const read = fetcherPageReader(fetcher, SETUP_PAGE_MAX_AGE_MS);
+  return (url, request) => read(url, request.workspaceId, `setup:${request.id}`);
 }

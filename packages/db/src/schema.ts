@@ -1394,15 +1394,16 @@ export const noiseParams = pgTable(
 // Guided setup (step 07) --------------------------------------------------------------------------
 
 /** What guided setup asks the worker to look at (section 4.2): a client's own domain, or a rival's. */
-export const setupRequestKind = pgEnum('setup_request_kind', ['domain', 'rival']);
+export const setupRequestKind = pgEnum('setup_request_kind', ['domain', 'rival', 'aliases', 'facts']);
 export const setupRequestState = pgEnum('setup_request_state', ['pending', 'running', 'done', 'failed']);
 
 /**
- * Guided setup's requests to the worker (step 07 section 4.2; F8-02, F8-03). The web app reaches no
- * queue and makes no lookups of its own, so it files what a person typed here; the worker's setup
- * job takes pending rows within seconds, runs the DNS lookup and the page fetcher, and writes its
- * verdict to `result` (`SiteCheck` in `@cq/onboarding`). Members read their workspace's rows; only
- * the worker writes results. Rows are kept 7 days.
+ * Guided setup's requests to the worker (step 07 section 4.2; F8-02 to F8-05). The web app reaches
+ * no queue, makes no lookups and calls no LLM of its own, so it files what a person typed here; the
+ * worker's setup job takes pending rows within seconds and writes its answer to `result`: a domain
+ * or rival check (`SiteCheck` in `@cq/onboarding`), the LLM's check of brand names (`aliases`,
+ * with the names in `params`) or the facts read from a site (`facts`). Members read their
+ * workspace's rows; only the worker writes results. Rows are kept 7 days.
  */
 export const setupRequests = pgTable(
   'setup_requests',
@@ -1414,6 +1415,8 @@ export const setupRequests = pgTable(
     kind: setupRequestKind().notNull(),
     /** What the person typed, as they typed it. */
     input: text().notNull(),
+    /** What an alias or facts request asks about: the names and category, or the site (step 07). */
+    params: jsonb(),
     state: setupRequestState().notNull().default('pending'),
     result: jsonb(),
     requested_by: uuid()
@@ -1434,6 +1437,10 @@ export const setupRequests = pgTable(
     check('setup_requests_input_length', sql`char_length(${t.input}) between 1 and 500`),
     check('setup_requests_result', sql`(${t.state} = 'done') = (${t.result} is not null)`),
     check('setup_requests_attempts', sql`${t.attempts} >= 0`),
+    check(
+      'setup_requests_params',
+      sql`${t.params} is null or (jsonb_typeof(${t.params}) = 'object' and octet_length(${t.params}::text) <= 8000)`,
+    ),
   ],
 );
 

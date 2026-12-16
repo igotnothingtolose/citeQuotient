@@ -12,7 +12,14 @@ import { fetchPageJob } from './fetcher/job';
 import { databasePageStore } from './fetcher/store';
 import { pingbackUrlFor, type PipelineContext } from './pipeline/context';
 import { setupJob } from './setup/setup';
-import { checkSite, dnsResolver, fetcherHomePage, type SiteCheckDeps } from './setup/site-check';
+import {
+  checkSite,
+  dnsResolver,
+  fetcherHomePage,
+  fetcherPageReader,
+  type SiteCheckDeps,
+} from './setup/site-check';
+import { checkNames, FACTS_PAGE_MAX_AGE_MS, suggestFacts, type SuggestDeps } from './setup/suggest';
 import { startWorker } from './worker';
 
 // Validate the environment first: a misconfigured worker exits with status 1 (step 01 section 4.6).
@@ -91,26 +98,35 @@ const fetcher: FetcherDeps = {
   log: console,
 };
 
-// Guided setup's domain and rival checks (step 07): a DNS lookup, then the home page through the
-// page fetcher, so the checks obey robots.txt and never reach a private network as every read does.
-const siteChecks: SiteCheckDeps = {
-  resolve: dnsResolver(),
-  readHomePage: fetcherHomePage(fetcher),
-  now: () => new Date(),
-};
-const setupDue = setupJob({
-  db,
-  checkSite: (request) => checkSite(siteChecks, request),
-  now: () => new Date(),
-  log: console,
-});
-
 // The extraction model (D7) and every provider with a key, so a batch sent before a model change is
 // still read. Each client gets its key explicitly and never falls back to a sign-in on the machine.
 const models = extractionModels(env, createExtractionModel);
 if (!models.current) {
   console.info('worker: no key for the extraction model, so answers are extracted without the LLM pass');
 }
+
+// Guided setup's domain and rival checks (step 07): a DNS lookup, then the home page through the
+// page fetcher, so the checks obey robots.txt and never reach a private network as every read does.
+// Its alias and facts suggestions ask the extraction model, and read pages through the fetcher too.
+const siteChecks: SiteCheckDeps = {
+  resolve: dnsResolver(),
+  readHomePage: fetcherHomePage(fetcher),
+  now: () => new Date(),
+};
+const suggestions: SuggestDeps = {
+  model: models.current,
+  readPage: fetcherPageReader(fetcher, FACTS_PAGE_MAX_AGE_MS),
+  now: () => new Date(),
+  log: console,
+};
+const setupDue = setupJob({
+  db,
+  checkSite: (request) => checkSite(siteChecks, request),
+  checkNames: (request) => checkNames(suggestions, request),
+  suggestFacts: (request) => suggestFacts(suggestions, request),
+  now: () => new Date(),
+  log: console,
+});
 
 try {
   const worker = await startWorker({

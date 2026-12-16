@@ -5,7 +5,9 @@
   "description": "Extraction (step 05): the alias matcher, citation classification and the LLM pass (SP-18 to SP-24).",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./matcher": "./src/matcher.ts",
+    "./text": "./src/text.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",

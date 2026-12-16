@@ -427,6 +427,42 @@ describe('step 07: guided setup’s site checks', () => {
       await sql`delete from public.setup_requests where workspace_id = ${own} and input = 'rivalco.com/crm'`;
     }
   });
+
+  it('lets a member ask for alias and facts suggestions with what they are about (F8-04, F8-05)', async () => {
+    const own = workspaces.northlight.workspaceId;
+    try {
+      const names = await api(sessions.priya, 'POST', 'setup_requests', {
+        workspace_id: own,
+        kind: 'aliases',
+        input: 'Corvana CRM',
+        params: { names: ['Corvana', 'Corvana CRM'], category: 'CRM software' },
+      });
+      expect(names.status).toBe(201);
+      expect((names.body as Row[])[0]).toMatchObject({
+        kind: 'aliases',
+        params: { names: ['Corvana', 'Corvana CRM'], category: 'CRM software' },
+        state: 'pending',
+      });
+      const facts = await api(sessions.priya, 'POST', 'setup_requests', {
+        workspace_id: own,
+        kind: 'facts',
+        input: 'corvana.com',
+        params: { site: 'corvana.com' },
+      });
+      expect(facts.status).toBe(201);
+      // Brindle's owner files nothing for Northlight.
+      expect(
+        await api(sessions.tom, 'POST', 'setup_requests', {
+          workspace_id: own,
+          kind: 'facts',
+          input: 'corvana.com',
+          params: { site: 'corvana.com' },
+        }),
+      ).toEqual(DENIED);
+    } finally {
+      await sql`delete from public.setup_requests where workspace_id = ${own} and kind in ('aliases', 'facts')`;
+    }
+  });
 });
 
 describe('with no session (the anon key alone)', () => {

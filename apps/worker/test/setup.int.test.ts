@@ -1,4 +1,11 @@
-import { readSiteCheck, siteCheckSummary, type DnsOutcome } from '@cq/onboarding';
+import {
+  readFactsResult,
+  readNameChecksResult,
+  readSiteCheck,
+  siteCheckSummary,
+  type DnsOutcome,
+  type HomePageRead,
+} from '@cq/onboarding';
 import { DNS_FIXTURES, SITE_FIXTURES, type SiteFixtureHost } from '@cq/onboarding/testing';
 import {
   DATABASE_URL,
@@ -6,6 +13,7 @@ import {
   createUser,
   createWorkspace,
   fillSetup,
+  fillSuggestion,
   inRolledBackTransaction,
   type Tx,
 } from '@cq/db/testing';
@@ -13,7 +21,9 @@ import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import { SETUP_BATCH, setupJob } from '../src/setup/setup';
 import { checkSite, type SiteCheckDeps, type SiteRequest } from '../src/setup/site-check';
+import { checkNames, suggestFacts, type SuggestDeps } from '../src/setup/suggest';
 import { quiet } from './harness';
+import { ScriptedModel } from './scripted-model';
 
 // The setup job against the database (step 07 section 4.2): checks filed as the web app files them,
 // answered with DNS and home pages from the recorded fixtures, and read back as the screens read
@@ -115,6 +125,119 @@ describe('setup-due', () => {
       expect(seen.map((request) => request.id)).toEqual([id, id, id]);
       const [row] = await tx`select state, result, attempts from public.setup_requests where id = ${id}`;
       expect(row).toEqual({ state: 'failed', result: null, attempts: 3 });
+    });
+  });
+});
+
+describe('setup-due’s suggestions (F8-04, F8-05)', () => {
+  const home: HomePageRead = {
+    status: 'ok',
+    reason: null,
+    method: 'own',
+    httpStatus: 200,
+    finalUrl: 'https://corvana.com/',
+    title: 'Corvana CRM',
+    text: 'Sales software for growing teams. Plans from ₹999 a month.',
+  };
+
+  it('answers alias and facts requests with the model, and meters each call for the workspace', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { priya, ws, now } = await start(tx);
+      const aliases = await fillSuggestion(tx, priya, ws.id, 'aliases', {
+        names: ['Corvana', 'Corvana CRM'],
+        category: 'CRM software',
+      });
+      const facts = await fillSuggestion(tx, priya, ws.id, 'facts', { site: 'corvana.com' }, 'corvana.com');
+      const model = new ScriptedModel([
+        {
+          json: {
+            names: [
+              { name: 'Corvana', devanagari: ['कोर्वाना'], generic: false },
+              { name: 'Corvana CRM', devanagari: ['कोर्वाना सीआरएम'], generic: false },
+            ],
+          },
+        },
+        'invalid',
+        { json: { facts: [{ field: 'price', value: '₹999 a month', page: 'home', sure: true }] } },
+      ]);
+      const deps: SuggestDeps = {
+        model,
+        readPage: (url) =>
+          Promise.resolve(
+            url === 'https://corvana.com/'
+              ? home
+              : {
+                  ...home,
+                  status: 'not_checked',
+                  reason: 'not_found',
+                  httpStatus: 404,
+                  title: null,
+                  text: null,
+                },
+          ),
+        now,
+        log: quiet,
+      };
+      const job = setupJob({
+        db: tx,
+        checkSite: () => Promise.reject(new Error('no site checks here')),
+        checkNames: (request) => checkNames(deps, request),
+        suggestFacts: (request) => suggestFacts(deps, request),
+        now,
+        log: quiet,
+      });
+      expect(await job()).toMatchObject({ claimed: 2, done: 2, failed: 0 });
+
+      const rows = await asUser(
+        tx,
+        priya,
+        (as) => as<{ id: string; state: string; result: unknown }[]>`
+          select id, state, result from public.setup_requests where id in (${aliases}, ${facts})`,
+      );
+      const byId = new Map(rows.map((row) => [row.id, row]));
+      // Devanagari spellings are suggestions in the answer; nothing is saved as an alias yet.
+      expect(readNameChecksResult(byId.get(aliases)?.result)).toMatchObject({
+        llm: 'ok',
+        model: 'claude-haiku-5-5',
+        names: [{ name: 'Corvana', devanagari: ['कोर्वाना'] }, { name: 'Corvana CRM' }],
+      });
+      expect(readFactsResult(byId.get(facts)?.result)).toMatchObject({
+        llm: 'ok',
+        facts: [{ field: 'price', value: '₹999 a month', sourceUrl: 'https://corvana.com/', sure: true }],
+      });
+      const usage = await tx<{ source: string; project_id: string | null }[]>`
+        select source, project_id from public.usage_events
+        where workspace_id = ${ws.id} and kind = 'llm_call' order by source`;
+      expect(usage).toEqual(
+        [`llm_call:setup:${aliases}:1:0`, `llm_call:setup:${facts}:1:0`, `llm_call:setup:${facts}:1:1`]
+          .sort()
+          .map((source) => ({ source, project_id: null })),
+      );
+    });
+  });
+
+  it('fails a request whose params cannot be used at once, without retrying it', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { priya, ws, now } = await start(tx);
+      const id = await fillSuggestion(tx, priya, ws.id, 'aliases', { names: [] });
+      const model = new ScriptedModel([]);
+      const deps: SuggestDeps = {
+        model,
+        readPage: () => Promise.reject(new Error('unused')),
+        now,
+        log: quiet,
+      };
+      const job = setupJob({
+        db: tx,
+        checkSite: () => Promise.reject(new Error('unused')),
+        checkNames: (request) => checkNames(deps, request),
+        now,
+        log: quiet,
+      });
+      expect(await job()).toMatchObject({ claimed: 1, done: 0, failed: 1 });
+      const [row] = await tx`select state, attempts from public.setup_requests where id = ${id}`;
+      expect(row).toEqual({ state: 'failed', attempts: 1 });
+      expect(model.requests).toEqual([]);
     });
   });
 });
