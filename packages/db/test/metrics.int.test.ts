@@ -155,6 +155,22 @@ async function storedRows(as: Tx, projectId: string, week: string): Promise<Metr
   return rows.map(({ row }) => metricRowOf(row));
 }
 
+/**
+ * A number as the database prints a double here: 15 significant digits (extra_float_digits 0). Values
+ * are stored exactly but read back so, so a value read can differ from the computed one after its
+ * 15th digit; every reader (screens, reports, alerts) reads the same printed value.
+ */
+const printed = (value: number): number => Number(value.toPrecision(15));
+
+/** Every number in a value, as `printed`. */
+function asPrinted(value: unknown): unknown {
+  if (typeof value === 'number') return printed(value);
+  if (Array.isArray(value)) return value.map((entry: unknown) => asPrinted(entry));
+  if (value !== null && typeof value === 'object')
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, asPrinted(entry)]));
+  return value;
+}
+
 const rowKey = (row: MetricRow): string =>
   [row.grain, row.check_id ?? '', row.prompt_id ?? '', seriesKey(row)].join('|');
 const sorted = (rows: readonly MetricRow[]): MetricRow[] =>
@@ -220,7 +236,7 @@ describe('metric values (section 4.6, criteria 6 and 8)', () => {
       // Members read exactly the computed rows: the app, a report snapshot and the alert rules all
       // start from these (criterion 8).
       const read = await asUser(tx, alice.user, (as) => storedRows(as, alice.rows.projectId, WEEK));
-      expect(sorted(read)).toEqual(sorted(expected));
+      expect(asPrinted(sorted(read))).toEqual(asPrinted(sorted(expected)));
 
       const perPrompt = read.filter((row) => row.grain === 'prompt');
       expect(perPrompt.every((row) => row.check_id === checkId && row.checked_on === '2031-01-14')).toBe(
@@ -232,7 +248,7 @@ describe('metric values (section 4.6, criteria 6 and 8)', () => {
           row.engine === 'chatgpt' &&
           row.brand_id === alice.rows.clientBrandId,
       );
-      expect(chatgpt?.result).toMatchObject({ value: 2 / 3, numerator: 2, denominator: 3, runs: 3 });
+      expect(chatgpt?.result).toMatchObject({ value: printed(2 / 3), numerator: 2, denominator: 3, runs: 3 });
       expect(chatgpt?.result.model_labels).toEqual([{ engine: 'chatgpt', label: 'gpt-6' }]);
       expect(perPrompt.filter((row) => row.metric === 'cell').map((row) => row.engine)).toEqual(
         expect.arrayContaining([...ENGINES]),
@@ -255,7 +271,7 @@ describe('metric values (section 4.6, criteria 6 and 8)', () => {
           row.brand_id === alice.rows.clientBrandId,
       );
       expect(headline?.result).toMatchObject({
-        value: 8 / 12,
+        value: printed(8 / 12),
         n_valid: 12,
         n_requested: 12,
         verdict: 'baseline',
@@ -334,7 +350,7 @@ describe('noise parameters (section 4.4, criterion 7)', () => {
       const chatgpt = four.estimates.find((e) => e.engine === 'chatgpt' && e.metric === 'mention_rate');
       expect(chatgpt?.sigma_changes).toBeGreaterThan(0);
       expect(await storeNoiseEstimates(tx, four.estimates, 'tracking', NOW)).toBe(four.estimates.length);
-      expect((await currentNoiseParams(tx)).sigma('chatgpt', 'mention_rate')).toBe(chatgpt?.sigma);
+      expect((await currentNoiseParams(tx)).sigma('chatgpt', 'mention_rate')).toBe(asPrinted(chatgpt?.sigma));
 
       // A later estimate takes over.
       const later = four.estimates.map((e) => ({ ...e, sigma: 0.123 }));
