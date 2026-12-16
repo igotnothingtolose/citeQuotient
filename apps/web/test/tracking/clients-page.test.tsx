@@ -16,7 +16,11 @@ import { table } from './table';
 const access = vi.hoisted(() => ({ requireWorkspace: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
 const projects = vi.hoisted(() => ({ listProjects: vi.fn() }));
-const navigation = vi.hoisted(() => ({ search: new URLSearchParams() }));
+const navigation = vi.hoisted(() => ({
+  search: new URLSearchParams(),
+  pathname: '/',
+  segments: [] as string[],
+}));
 vi.mock('../../lib/workspaces/access', () => access);
 vi.mock('../../lib/supabase/server', () => server);
 vi.mock('../../lib/workspaces/projects', () => projects);
@@ -28,10 +32,16 @@ vi.mock('next/navigation', () => ({
     throw new Error(`redirect:${path}`);
   },
   useSearchParams: () => navigation.search,
+  usePathname: () => navigation.pathname,
+  useSelectedLayoutSegments: () => navigation.segments,
 }));
+// The shell's forms post to server actions; the switcher test only renders it.
+vi.mock('../../app/(auth)/actions', () => ({ signOut: vi.fn() }));
+vi.mock('../../app/(app)/actions', () => ({ switchWorkspace: vi.fn() }));
 
 const { default: AllClients } = await import('../../app/(app)/w/[workspaceId]/projects/page');
 const { ClientMenu } = await import('../../app/(app)/shell/client-menu');
+const { Shell } = await import('../../app/(app)/shell/shell');
 
 const W = '6f1c2a3b-0000-4000-8000-000000000001';
 const HALVORA = '0d0d0d0d-0000-4000-8000-000000000001';
@@ -217,5 +227,62 @@ describe('the client switcher (F2-15)', () => {
 
   it('carries nothing when there is nothing to carry', () => {
     expect(menu()).toContain(`href="/w/${W}/projects/${P.halvora}"`);
+  });
+});
+
+describe('the shell’s client switcher (F2-15, section 4.7)', () => {
+  const shell = (type: 'agency' | 'brand') => {
+    navigation.search = new URLSearchParams('week=2026-11-30&engine=gemini');
+    navigation.segments = ['projects', P.corvana];
+    navigation.pathname = `/w/${W}/projects/${P.corvana}`;
+    const workspace = {
+      id: W,
+      name: type === 'agency' ? 'Northlight Digital' : 'Brindle Pet Foods',
+      type,
+      roleLabel: 'Member',
+      colour: '#000',
+      initials: 'ND',
+    };
+    return renderToStaticMarkup(
+      <Shell
+        workspace={workspace}
+        workspaces={[workspace]}
+        projects={[
+          {
+            id: P.corvana,
+            name: 'Corvana CRM',
+            detail: 'corvana.com · India',
+            colour: '#000',
+            initials: 'CC',
+          },
+          {
+            id: P.halvora,
+            name: 'Halvora Skincare',
+            detail: 'halvora.in · India',
+            colour: '#000',
+            initials: 'HS',
+          },
+        ]}
+        canManageTeam={false}
+        canManageBilling={false}
+        me={{ name: 'Priya', email: 'priya@example.com', colour: '#000', initials: 'P' }}
+      >
+        <p>Page</p>
+      </Shell>,
+    );
+  };
+
+  it('gives an agency the switcher, carrying the filters and dates to the next client', () => {
+    const html = shell('agency');
+    expect(html).toContain('popoverTarget="client-menu"');
+    expect(html).toContain('id="client-menu"');
+    expect(html).toContain(`href="/w/${W}/projects/${P.halvora}?week=2026-11-30&amp;engine=gemini"`);
+  });
+
+  it('gives a brand workspace none: its one project is always its own brand', () => {
+    const html = shell('brand');
+    expect(html).not.toContain('client-menu');
+    expect(html).not.toContain('All clients');
+    expect(html).toContain('<span class="switch static">');
   });
 });
