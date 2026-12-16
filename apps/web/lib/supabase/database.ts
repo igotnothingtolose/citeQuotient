@@ -356,9 +356,29 @@ export type Database = {
       projects: ReadOnly<ProjectRow>;
       project_domains: ReadOnly<ProjectDomainRow>;
       brands: ReadOnly<BrandRow>;
-      brand_aliases: ReadOnly<BrandAliasRow>;
-      /** Text changes only through edit_prompt_text, which keeps the history (F2-20). */
-      prompts: ReadOnly<PromptRow>;
+      brand_aliases: {
+        Row: BrandAliasRow;
+        /** Project setup's Aliases card (step 08): the client's names after guided setup. */
+        Insert: {
+          workspace_id: string;
+          brand_id: string;
+          alias: string;
+          script: 'latin' | 'devanagari';
+          match_case?: boolean;
+        };
+        Update: Never;
+        Relationships: [];
+      };
+      prompts: {
+        Row: PromptRow;
+        Insert: Never;
+        /**
+         * Re-marking by the client's names (step 08, F2-03). Text changes only through
+         * edit_prompt_text, which keeps the history (F2-20).
+         */
+        Update: { is_branded?: boolean };
+        Relationships: [];
+      };
       audit_log: ReadOnly<AuditLogRow>;
       setup_requests: {
         Row: SetupRequestRow;

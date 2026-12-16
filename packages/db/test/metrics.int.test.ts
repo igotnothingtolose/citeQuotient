@@ -330,6 +330,70 @@ describe('metric values (section 4.6, criteria 6 and 8)', () => {
   });
 });
 
+describe('re-marked prompts (step 08 section 4.2, F2-03)', () => {
+  it('keep each check’s mark, and restart the series with a marker in the week the prompt moved', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const before = addWeeks(WEEK, -1);
+      await weekCheck(tx, alice, before, () => true);
+      // Between the two checks an alias made the prompt branded.
+      await tx`update public.prompts set is_branded = true where id = ${alice.rows.promptId}`;
+      await weekCheck(tx, alice, WEEK, () => true);
+      const marks = await tx<{ is_branded: boolean }[]>`
+        select is_branded from public.checks where project_id = ${alice.rows.projectId} order by scheduled_for`;
+      expect(marks).toEqual([{ is_branded: false }, { is_branded: true }]);
+
+      await computeMetricWeek(tx, alice.rows.projectId, before, NOW);
+      await computeMetricWeek(tx, alice.rows.projectId, WEEK, NOW);
+      const rows = await tx<
+        {
+          week: string;
+          metric: string;
+          branded: boolean;
+          state: string | null;
+          verdict: string | null;
+          detail: unknown;
+        }[]
+      >`
+        select to_char(week, 'YYYY-MM-DD') as week, metric::text as metric, branded, state::text as state, verdict,
+               case when metric = 'branded_remarked' then detail end as detail
+        from public.metric_values
+        where project_id = ${alice.rows.projectId} and grain = 'week' and engine is null and intent is null
+          and language is null and model_label is null
+          and (metric = 'branded_remarked' or (metric = 'mention_rate' and brand_id = ${alice.rows.clientBrandId}))
+        order by week, metric::text, branded`;
+      expect(rows).toEqual([
+        {
+          week: before,
+          metric: 'mention_rate',
+          branded: false,
+          state: null,
+          verdict: 'baseline',
+          detail: null,
+        },
+        {
+          week: WEEK,
+          metric: 'branded_remarked',
+          branded: false,
+          state: null,
+          verdict: null,
+          detail: { left: [alice.rows.promptId], joined: [] },
+        },
+        // Its only prompt is branded now: the headline says so rather than showing a number (F2-04).
+        {
+          week: WEEK,
+          metric: 'mention_rate',
+          branded: false,
+          state: 'no_non_branded_prompts',
+          verdict: null,
+          detail: null,
+        },
+        { week: WEEK, metric: 'mention_rate', branded: true, state: null, verdict: 'baseline', detail: null },
+      ]);
+    });
+  });
+});
+
 describe('noise parameters (section 4.4, criterion 7)', () => {
   it('are estimated from four weeks of tracked checks and stored only then', async () => {
     await inRolledBackTransaction(sql, async (tx) => {

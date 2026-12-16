@@ -665,6 +665,11 @@ export const checks = pgTable(
     status: checkStatus().notNull().default('open'),
     runs_expected: smallint().notNull(),
     runs_returned: smallint().notNull().default(0),
+    /**
+     * Whether the prompt was branded when the check was opened, set by the database from the
+     * prompt version (step 08, F2-03): re-marking a prompt moves it at its next check.
+     */
+    is_branded: boolean().notNull().default(false),
     created_at: createdAt(),
   },
   (t) => [

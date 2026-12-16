@@ -39,6 +39,7 @@ import {
   type TeamContext,
 } from '../lib/workspaces/flows';
 import { WORKSPACE_MESSAGES } from '../lib/workspaces/messages';
+import { addClientAlias, fetchClientNames, removeClientAlias } from '../lib/workspaces/aliases';
 import { fetchProjects, fetchPromptVersions, promptHistories } from '../lib/workspaces/projects';
 import {
   fileFactsRead,
@@ -602,6 +603,79 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
     expect((await fetchProjects(owner.supabase, workspace.id)).map((p) => [p.name, p.activePrompts])).toEqual(
       [['Corvana', 1]],
     );
+  });
+
+  it('re-marks the project’s prompts when an alias is added or removed (F2-03, step 08)', async () => {
+    const [project] = await fetchProjects(owner.supabase, workspace.id);
+    const projectId = project!.id;
+    const prompt = await untyped(owner.supabase)
+      .from('prompts')
+      .insert({
+        workspace_id: workspace.id,
+        project_id: projectId,
+        text: 'Is Halvex One worth it for a small team?',
+        intent: 'discovery',
+        language: 'en',
+        country: 'IN',
+        schedule: 'weekly',
+        status: 'active',
+        is_branded: false,
+      })
+      .select('id')
+      .single();
+    const promptId = prompt.data!.id;
+    const marked = async () =>
+      (await fetchPromptVersions(owner.supabase, projectId)).find((row) => row.id === promptId)?.is_branded;
+
+    expect(
+      await addClientAlias(admin.supabase, { projectId, alias: '  Halvex   One ', matchCase: null }),
+    ).toEqual({
+      ok: true,
+      alias: 'Halvex One',
+      branded: 1,
+      unbranded: 0,
+    });
+    expect(await marked()).toBe(true);
+    const names = await fetchClientNames(owner.supabase, projectId);
+    expect(names?.aliases.map((alias) => [alias.alias, alias.script, alias.match_case])).toEqual([
+      ['Halvex One', 'latin', false],
+    ]);
+    // The same name twice, or the brand's own name, is refused.
+    for (const alias of ['halvex one', 'CORVANA'])
+      expect(await addClientAlias(admin.supabase, { projectId, alias, matchCase: null })).toEqual({
+        ok: false,
+        error: WORKSPACE_MESSAGES.aliasTaken,
+      });
+    // Someone outside the workspace learns nothing.
+    expect(await addClientAlias(member.supabase, { projectId, alias: 'Mine', matchCase: null })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.projectNotFound,
+    });
+
+    const aliasId = names!.aliases[0]!.id;
+    expect(await removeClientAlias(admin.supabase, { projectId, aliasId })).toEqual({
+      ok: true,
+      alias: 'Halvex One',
+      branded: 0,
+      unbranded: 1,
+    });
+    expect(await marked()).toBe(false);
+    expect(await removeClientAlias(admin.supabase, { projectId, aliasId })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.aliasNotFound,
+    });
+
+    // Both re-markings are in the audit log, by the Admin who changed the aliases.
+    const { data: audit } = await owner.supabase
+      .from('audit_log')
+      .select('action, actor_id, entity_id')
+      .eq('workspace_id', workspace.id)
+      .eq('entity', 'prompt')
+      .order('id');
+    expect(audit).toEqual([
+      { action: 'prompt.marked_branded', actor_id: admin.id, entity_id: promptId },
+      { action: 'prompt.marked_not_branded', actor_id: admin.id, entity_id: promptId },
+    ]);
   });
 });
 

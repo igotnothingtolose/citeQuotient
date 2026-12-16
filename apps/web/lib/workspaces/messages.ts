@@ -30,6 +30,11 @@ export const WORKSPACE_MESSAGES = {
   promptText: 'Enter the prompt, up to 500 characters.',
   promptNotFound: 'That prompt is not in this project.',
   promptSuperseded: 'Someone edited this prompt since you opened it. Reload to see the new version.',
+  // Step 08: the client's names after setup.
+  projectNotFound: 'That project is not in this workspace, or it has no client brand yet.',
+  aliasText: 'Enter a name of up to 120 characters on one line.',
+  aliasTaken: 'That name already counts as the client.',
+  aliasNotFound: 'That alias is no longer on the project. Reload to see its names.',
   // Step 07: plans, limits and the free-plan controls.
   emailNotVerified: 'Confirm your email address first: open the link we sent you, then try again.',
   emailInvalid: 'Your account’s email address cannot start a free plan. Write to us and we will sort it out.',

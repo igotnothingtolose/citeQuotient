@@ -23,6 +23,7 @@ import {
   type NoiseParts,
   type ProjectWeekInput,
   type PromptInfo,
+  type PromptPresence,
   type StoredBrand,
   type StoredCitation,
 } from '@cq/core';
@@ -91,6 +92,7 @@ interface CheckRow {
   status: 'complete' | 'partial';
   intent: string;
   language: string;
+  /** Whether the prompt was branded when the check was opened (step 08, F2-03). */
   is_branded: boolean;
   schedule: 'weekly' | 'daily';
 }
@@ -139,7 +141,7 @@ async function closedChecks(db: Db, projectId: string, from: string, to: string)
     select c.id, c.prompt_version_id,
            to_char(c.scheduled_for at time zone 'UTC', 'YYYY-MM-DD') as checked_on,
            to_char(date_trunc('week', c.scheduled_for at time zone 'UTC'), 'YYYY-MM-DD') as week,
-           c.status, p.intent, p.language, p.is_branded, p.schedule
+           c.status, p.intent, p.language, c.is_branded, p.schedule
     from public.checks c
     join public.prompts p on p.id = c.prompt_version_id
     where c.project_id = ${projectId} and c.status <> 'open'
@@ -177,10 +179,32 @@ export async function checksOfWeek(
       prompt_id: row.prompt_version_id,
       checked_on: row.checked_on,
       status: row.status,
+      branded: row.is_branded,
       answers: byCheck.get(row.id) ?? [],
     };
   });
   return { checks, prompts };
+}
+
+/**
+ * Where each prompt version's closed checks of the week before counted, so a re-marked prompt
+ * restarts the series (F2-03).
+ */
+export async function lastWeekPresence(
+  db: Db,
+  projectId: string,
+  week: string,
+): Promise<Map<string, PromptPresence>> {
+  const rows = await db<{ prompt_version_id: string; headline: boolean; branded: boolean }[]>`
+    select prompt_version_id, bool_or(not is_branded) as headline, bool_or(is_branded) as branded
+    from public.checks
+    where project_id = ${projectId} and status <> 'open'
+      and scheduled_for >= ${startOf(addWeeks(week, -1))}::timestamptz
+      and scheduled_for < ${startOf(week)}::timestamptz
+    group by prompt_version_id`;
+  return new Map(
+    rows.map((row) => [row.prompt_version_id, { headline: row.headline, branded: row.branded }]),
+  );
 }
 
 /** The week-grain rows of the weeks before, as the verdicts read them. */
@@ -221,6 +245,7 @@ export async function projectWeekInput(
     prompts,
     checks,
     history: await metricHistory(db, project.projectId, week),
+    lastWeek: await lastWeekPresence(db, project.projectId, week),
     noise: noise ?? (await currentNoiseParams(db)),
   };
 }

@@ -111,6 +111,8 @@ describe('messages for database refusals', () => {
     'bad_bucket',
     'bad_window',
     'prompt_text_immutable',
+    // Step 08: a check's branded mark, which only the workers write.
+    'check_mark_kept',
   ]);
 
   it('give every hint the screens can meet its own words', () => {

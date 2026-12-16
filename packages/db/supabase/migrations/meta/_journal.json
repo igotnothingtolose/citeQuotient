@@ -155,6 +155,20 @@
       "when": 1797444720585,
       "tag": "20261216181200_schedule_access",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797445587322,
+      "tag": "20261216182627_branded",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797445591346,
+      "tag": "20261216182631_branded_access",
+      "breakpoints": true
     }
   ]
 }
