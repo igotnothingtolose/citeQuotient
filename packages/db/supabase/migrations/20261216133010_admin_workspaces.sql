@@ -1,4 +1,4 @@
--- Step 07: the founders' workspace tools on /admin (section 4.6; G2, FD-10, decision S07-08).
+-- Step 07: the founders' workspace tools on /admin (section 4.6; G2, FD-10, decision S07-18).
 --
 -- The founders see every workspace with its Owner, plan and usage against the plan's limits; set
 -- up a pilot workspace for an agency whose Owner has signed up; move a workspace to another plan
