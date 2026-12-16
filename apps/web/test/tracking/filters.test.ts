@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'vitest';
+import {
+  NO_FILTERS,
+  addWeeks,
+  answersHref,
+  carriedQuery,
+  filterQuery,
+  mondayOf,
+  parseAnswersQuery,
+  parseFilters,
+  weekOf,
+} from '../../lib/tracking/filters';
+
+const PROMPT = '0d0d0d0d-0000-4000-8000-00000000000A';
+const BRAND = '0c0c0c0c-0000-4000-8000-000000000002';
+
+describe('the tracking filters in the address (F2-12, F2-15)', () => {
+  it('reads engine, intent, language, prompt, dates and the trend’s metric', () => {
+    expect(
+      parseFilters({
+        week: '2026-11-30',
+        engine: 'gemini',
+        intent: 'comparison',
+        language: 'hi',
+        prompt: PROMPT,
+        weeks: '26',
+        metric: 'citation_rate',
+      }),
+    ).toEqual({
+      week: '2026-11-30',
+      engine: 'gemini',
+      intent: 'comparison',
+      language: 'hi',
+      prompt: PROMPT.toLowerCase(),
+      weeks: 26,
+      metric: 'citation_rate',
+    });
+  });
+
+  it('drops anything malformed, so an edited address shows the default view', () => {
+    expect(
+      parseFilters({
+        week: '2026-12-01',
+        engine: 'perplexity',
+        intent: 'navigational',
+        language: 'fr',
+        prompt: 'not-a-uuid',
+        weeks: '7',
+        metric: 'raw_answers',
+      }),
+    ).toEqual(NO_FILTERS);
+    expect(parseFilters(new URLSearchParams('week=2026-02-30&weeks=12'))).toEqual(NO_FILTERS);
+    expect(parseFilters({ engine: ['chatgpt', 'gemini'] }).engine).toBe('chatgpt');
+  });
+
+  it('writes the query with the defaults left out', () => {
+    expect(filterQuery(NO_FILTERS)).toBe('');
+    expect(filterQuery(NO_FILTERS, { engine: 'ai_mode', weeks: 52 })).toBe('?engine=ai_mode&weeks=52');
+    const filters = parseFilters({ week: '2026-11-30', intent: 'price', metric: 'average_position' });
+    expect(parseFilters(new URLSearchParams(filterQuery(filters).slice(1)))).toEqual(filters);
+  });
+
+  it('carries the filters and dates to another client, but not a prompt of this one', () => {
+    expect(
+      carriedQuery({ week: '2026-11-30', engine: 'chatgpt', language: 'en', prompt: PROMPT, weeks: '8' }),
+    ).toBe('?week=2026-11-30&engine=chatgpt&language=en&weeks=8');
+  });
+
+  it('counts weeks Monday to Sunday in UTC', () => {
+    expect(mondayOf('2026-11-30')).toBe('2026-11-30');
+    expect(mondayOf('2026-11-29')).toBeNull();
+    expect(addWeeks('2026-11-30', -1)).toBe('2026-11-23');
+    expect(addWeeks('2026-12-28', 1)).toBe('2027-01-04');
+    expect(weekOf(new Date('2026-12-06T23:59:59Z'))).toBe('2026-11-30');
+    expect(weekOf(new Date('2026-12-07T00:00:00Z'))).toBe('2026-12-07');
+  });
+});
+
+describe('the address of the answers behind a number (F2-17)', () => {
+  it('keeps a phrase only with its brand, and a sane page', () => {
+    expect(parseAnswersQuery({ phrase: 'affordable' }).phrase).toBeNull();
+    expect(parseAnswersQuery({ brand: BRAND, phrase: 'affordable', page: '3' })).toMatchObject({
+      brand: BRAND,
+      phrase: 'affordable',
+      page: 3,
+    });
+    expect(parseAnswersQuery({ page: '-1' }).page).toBe(1);
+    expect(parseAnswersQuery({ page: '1.5' }).page).toBe(1);
+    expect(parseAnswersQuery({ brand: BRAND, phrase: 'x'.repeat(201) }).phrase).toBeNull();
+    expect(parseAnswersQuery({ branded: '1' }).branded).toBe(true);
+  });
+
+  it('links with only what the number was computed over', () => {
+    expect(answersHref('/w/a/projects/b', {})).toBe('/w/a/projects/b/answers');
+    expect(
+      answersHref('/w/a/projects/b', {
+        week: '2026-11-30',
+        engine: 'gemini',
+        brand: BRAND,
+        phrase: 'generous free plan',
+      }),
+    ).toBe(`/w/a/projects/b/answers?week=2026-11-30&engine=gemini&brand=${BRAND}&phrase=generous+free+plan`);
+    expect(answersHref('/w/a/projects/b', { phrase: 'orphan', branded: true, page: 2 })).toBe(
+      '/w/a/projects/b/answers?branded=1&page=2',
+    );
+  });
+});

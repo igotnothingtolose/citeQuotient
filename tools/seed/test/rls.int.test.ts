@@ -327,6 +327,52 @@ describe('step 04: tables outside any workspace', () => {
   });
 });
 
+describe('step 08: the answers behind a number (F2-17)', () => {
+  const people = ['priya', 'tom'] as const;
+  /** The suite's own check of a workspace (addPipelineRows), with its project. */
+  const suiteCheck = async (workspaceId: string) => {
+    const [row] = await sql<{ id: string; project_id: string }[]>`
+      select id, project_id from public.checks
+      where workspace_id = ${workspaceId} and scheduled_for = '2000-01-01T00:00:00Z' limit 1`;
+    return row!;
+  };
+
+  it.each(people)('%s lists only the own workspace’s answers', async (who) => {
+    const own = who === 'priya' ? workspaces.northlight : workspaces.brindle;
+    const other = who === 'priya' ? workspaces.brindle : workspaces.northlight;
+    const mine = await suiteCheck(own.workspaceId);
+    const theirs = await suiteCheck(other.workspaceId);
+    const ask = (projectId: string, checkId: string) => ({ p_project_id: projectId, p_check_ids: [checkId] });
+    expect(await api(sessions[who], 'POST', 'rpc/answers_behind', ask(theirs.project_id, theirs.id))).toEqual(
+      NONE,
+    );
+    expect(await api(sessions[who], 'POST', 'rpc/answers_behind', ask(mine.project_id, theirs.id))).toEqual(
+      NONE,
+    );
+    const result = await api(sessions[who], 'POST', 'rpc/answers_behind', ask(mine.project_id, mine.id));
+    expect(result.status).toBe(200);
+    expect(result.body).toEqual([
+      expect.objectContaining({
+        check_id: mine.id,
+        engine: 'chatgpt',
+        run_index: 1,
+        status: 'error',
+        total: 1,
+      }),
+    ]);
+  });
+
+  it('refuses the list without a session', async () => {
+    const check = await suiteCheck(workspaces.northlight.workspaceId);
+    expect(
+      await api(null, 'POST', 'rpc/answers_behind', {
+        p_project_id: check.project_id,
+        p_check_ids: [check.id],
+      }),
+    ).toEqual(refused(401, '42501'));
+  });
+});
+
 describe('step 07: the plans', () => {
   const PUBLIC_PLANS = ['brand', 'free', 'growth', 'scale', 'starter', 'trial'];
   const ids = (result: ApiResult) => (result.body as Row[]).map((row) => String(row.id)).sort();

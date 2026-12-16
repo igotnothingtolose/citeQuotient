@@ -9,6 +9,25 @@ const PATHS = {
     </>
   ),
   zap: <path d="M13 2 4 14h7l-1 8 9-12h-7z" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7.5" />
+      <path d="m21 21-4.3-4.3" />
+    </>
+  ),
+  download: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />,
+  trendup: (
+    <>
+      <path d="m23 6-9.5 9.5-5-5L1 18" />
+      <path d="M17 6h6v6" />
+    </>
+  ),
+  trenddown: (
+    <>
+      <path d="m23 18-9.5-9.5-5 5L1 6" />
+      <path d="M17 18h6v-6" />
+    </>
+  ),
   bell: (
     <>
       <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />

@@ -1,0 +1,351 @@
+/* The tracking screens (step 08): tiles, filters, the trend, bars and the prompt table's cells, as
+   the prototype draws them. Controls and tables shared with other screens live in packages/ui. */
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.filters select {
+  width: auto;
+  min-width: 150px;
+}
+.filters .note {
+  flex-basis: 100%;
+}
+.searchbox {
+  position: relative;
+}
+.searchbox svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mute);
+  pointer-events: none;
+}
+.searchbox input {
+  padding-left: 36px;
+}
+
+.pill.p-flat {
+  background: var(--line2);
+  color: var(--mute);
+}
+.pill.p-dash {
+  border: 1px dashed var(--r2);
+  color: var(--mute);
+}
+.pill.p-line {
+  border-color: var(--line);
+  color: var(--ink2);
+  background: var(--panel);
+}
+
+/* Metric tiles */
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+a.tile:hover {
+  border-color: var(--r2);
+}
+.tile .tl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink2);
+  font-size: 13.5px;
+}
+.tile .tv {
+  font: 600 32px/1.05 var(--fd);
+  letter-spacing: -0.02em;
+}
+.tile .tv.state {
+  font-size: 22px;
+  color: var(--mute);
+}
+.tile .tr {
+  font-size: 13px;
+  color: var(--mute);
+}
+.tile .tc {
+  display: flex;
+  align-items: center;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line2);
+  font-size: 13px;
+}
+.tile .tc b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Metric cells in tables (all clients) */
+.metric-cell .v {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.metric-cell .ch {
+  display: block;
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 1px;
+}
+.clients-tbl .pill {
+  font-size: 12px;
+  padding: 0 8px;
+}
+.clients-tbl td:first-child {
+  min-width: 220px;
+}
+.tbl tr.click {
+  cursor: pointer;
+}
+.tbl tr.click:hover td {
+  background: var(--hover);
+}
+.rowlink {
+  color: inherit;
+  text-decoration: none;
+}
+.rowlink:hover b {
+  text-decoration: underline;
+}
+
+/* The prompt table's cells: how many runs named the client */
+.runs {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+.runs i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--r4);
+  display: block;
+}
+.runs i.on {
+  background: var(--acc);
+}
+.kcell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+a.kcell:hover {
+  background: var(--hover);
+}
+.kcell.na {
+  color: var(--faint);
+  font-style: italic;
+}
+
+/* Legends and bars */
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) 58px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13.5px;
+  color: inherit;
+  text-decoration: none;
+}
+a.bar:hover .nm {
+  text-decoration: underline;
+}
+.bar .track {
+  height: 14px;
+  background: var(--line2);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.bar .fill {
+  display: block;
+  height: 100%;
+  background: var(--r2);
+  border-radius: 0 4px 4px 0;
+}
+.bar.me .fill {
+  background: var(--acc);
+}
+.bar.me .nm {
+  font-weight: 700;
+  color: var(--acc-ink);
+}
+.bar .val {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.bar-note {
+  margin: -4px 0 2px;
+}
+.stackbar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line2);
+}
+.stackbar i {
+  display: block;
+  height: 100%;
+}
+.phrase {
+  cursor: pointer;
+  margin: 2px 4px 2px 0;
+  text-decoration: none;
+  color: var(--ink2);
+}
+.phrase:hover {
+  border-color: var(--r2);
+}
+
+/* The trend chart */
+.chart {
+  width: 100%;
+  position: relative;
+}
+.chart svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: auto;
+}
+.chart text {
+  font-family: var(--f);
+  font-size: 12px;
+  fill: var(--mute);
+}
+.chart .end-label {
+  font-weight: 700;
+  fill: var(--acc-ink);
+}
+.chart .marker-letter {
+  font-weight: 700;
+  fill: var(--ink);
+}
+.chart .crosshair {
+  stroke: var(--r2);
+  stroke-width: 1;
+}
+.tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+  box-shadow: var(--shadow);
+  z-index: 5;
+}
+.events {
+  display: grid;
+  grid-template-columns: 24px 60px minmax(0, 1fr);
+  gap: 6px 8px;
+  align-items: start;
+  font-size: 13px;
+}
+.events .pill {
+  justify-content: center;
+  min-width: 24px;
+  padding: 0;
+}
+@media (max-width: 760px) {
+  .g4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .g4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The answers behind a number (F2-17): plain text until step 09's evidence card renders it. */
+.answer {
+  border-top: 1px solid var(--line2);
+  padding: 14px 0;
+}
+.answer:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.answer summary {
+  cursor: pointer;
+  color: var(--ink2);
+}
+.answer-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 480px;
+  overflow: auto;
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--mist);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.pager {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}

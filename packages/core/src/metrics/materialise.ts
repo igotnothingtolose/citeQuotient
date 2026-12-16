@@ -459,17 +459,42 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
   return rows;
 }
 
-/** The checks of a daily prompt up to and including `end`, oldest first: its last 3 days (S06-06). */
-function dailyChecksTo(input: ProjectWeekInput, end: CheckInput, withEarlier: boolean): CheckInput[] {
-  const pool = withEarlier ? [...(input.earlier ?? []), ...input.checks] : input.checks;
+/** A check as the week's roll-ups pick it: which prompt, which day. */
+export interface CheckOfWeek {
+  readonly id: string;
+  readonly prompt_id: string;
+  readonly checked_on: string;
+}
+
+const checkOrder = (a: CheckOfWeek, b: CheckOfWeek): number =>
+  a.checked_on.localeCompare(b.checked_on) || a.id.localeCompare(b.id);
+
+/**
+ * The checks a prompt's own row for check `end` reads, oldest first: that check, or for a daily
+ * prompt its last 3 days up to and including it (S06-06). The answers screen lists the same checks'
+ * answers behind a prompt's number.
+ */
+export function promptRowChecks<T extends CheckOfWeek>(pool: readonly T[], end: T, daily: boolean): T[] {
+  if (!daily) return [end];
   return pool
     .filter(
       (check) =>
         check.prompt_id === end.prompt_id &&
         (check.checked_on < end.checked_on || (check.checked_on === end.checked_on && check.id <= end.id)),
     )
-    .sort((a, b) => a.checked_on.localeCompare(b.checked_on) || a.id.localeCompare(b.id))
+    .sort(checkOrder)
     .slice(-DAILY_WINDOW_CHECKS);
+}
+
+/** A prompt's latest check among these (the one its row of the week shows), or undefined. */
+export function latestCheck<T extends CheckOfWeek>(checks: readonly T[]): T | undefined {
+  return [...checks].sort(checkOrder).at(-1);
+}
+
+/** The checks of a daily prompt up to and including `end`, oldest first: its last 3 days (S06-06). */
+function dailyChecksTo(input: ProjectWeekInput, end: CheckInput, withEarlier: boolean): CheckInput[] {
+  const pool = withEarlier ? [...(input.earlier ?? []), ...input.checks] : input.checks;
+  return promptRowChecks(pool, end, true);
 }
 
 const isDaily = (input: ProjectWeekInput, check: CheckInput): boolean =>
@@ -482,28 +507,39 @@ function answersOfCheck(input: ProjectWeekInput, check: CheckInput): readonly Me
 }
 
 /**
+ * The checks a week's roll-ups read (S06-06): every check of a weekly prompt, and of a daily prompt
+ * its last 3 checks of the week, oldest first. The answers screen lists the same checks' answers.
+ */
+export function rollupChecks<T extends CheckOfWeek>(
+  checks: readonly T[],
+  isDailyPrompt: (promptId: string) => boolean,
+): T[] {
+  const weekly: T[] = [];
+  const daily = new Map<string, T[]>();
+  for (const check of checks) {
+    if (!isDailyPrompt(check.prompt_id)) weekly.push(check);
+    else daily.set(check.prompt_id, [...(daily.get(check.prompt_id) ?? []), check]);
+  }
+  const days = [...daily.keys()]
+    .sort()
+    .flatMap((prompt) => [...(daily.get(prompt) ?? [])].sort(checkOrder).slice(-DAILY_WINDOW_CHECKS));
+  return [...weekly, ...days];
+}
+
+/**
  * The answers each check gives the week's roll-ups: every check of a weekly prompt, and of a daily
  * prompt its last 3 days of the week, as runs 1 to 3, so a daily prompt weighs as much as a weekly
  * one (S06-06).
  */
 function weekAnswers(input: ProjectWeekInput): { check: CheckInput; answers: readonly MetricAnswer[] }[] {
   const out: { check: CheckInput; answers: readonly MetricAnswer[] }[] = [];
-  const latestDaily = new Map<string, CheckInput>();
-  for (const check of input.checks) {
-    if (!isDaily(input, check)) {
-      out.push({ check, answers: check.answers });
-      continue;
-    }
-    const known = latestDaily.get(check.prompt_id);
-    if (
-      !known ||
-      known.checked_on < check.checked_on ||
-      (known.checked_on === check.checked_on && known.id < check.id)
-    )
-      latestDaily.set(check.prompt_id, check);
+  const picked = rollupChecks(input.checks, (prompt) => input.prompts.get(prompt)?.schedule === 'daily');
+  const daily = new Map<string, CheckInput[]>();
+  for (const check of picked) {
+    if (!isDaily(input, check)) out.push({ check, answers: check.answers });
+    else daily.set(check.prompt_id, [...(daily.get(check.prompt_id) ?? []), check]);
   }
-  for (const end of [...latestDaily.values()].sort((a, b) => a.prompt_id.localeCompare(b.prompt_id))) {
-    const days = dailyChecksTo(input, end, false);
+  for (const days of daily.values()) {
     const window = dailyWindow(days.map((day) => day.answers));
     let offset = 0;
     for (const day of days) {
