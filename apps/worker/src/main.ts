@@ -116,6 +116,7 @@ const siteChecks: SiteCheckDeps = {
 const suggestions: SuggestDeps = {
   model: models.current,
   readPage: fetcherPageReader(fetcher, FACTS_PAGE_MAX_AGE_MS),
+  resolve: siteChecks.resolve,
   now: () => new Date(),
   log: console,
 };

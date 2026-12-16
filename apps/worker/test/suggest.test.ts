@@ -68,11 +68,16 @@ function tableReader(pages: Readonly<Record<string, HomePageRead>>) {
   return { read, reads };
 }
 
-function depsWith(model: LanguageModel | null, readPage: SetupPageReader = tableReader({}).read) {
+function depsWith(
+  model: LanguageModel | null,
+  readPage: SetupPageReader = tableReader({}).read,
+  resolve: SuggestDeps['resolve'] = () => Promise.resolve('resolves'),
+) {
   const warnings: string[] = [];
   const deps: SuggestDeps = {
     model,
     readPage,
+    resolve,
     now: () => NOW,
     log: { warn: (line: string) => warnings.push(line) },
   };
@@ -235,6 +240,19 @@ describe('the facts sheet (F8-05)', () => {
       claimed('facts', { site: 'corvana.com' }),
     );
     expect(reads.slice(1).every((r) => r.url.startsWith('https://www.corvana.com/'))).toBe(true);
+  });
+
+  it('reads the www name when only it has an address, as the domain check does', async () => {
+    const WWW = 'https://www.oldbrand.in/';
+    const { read, reads } = tableReader({ [WWW]: page(WWW, 'Old Brand', 'Furniture made in Jaipur.') });
+    const resolve = (host: string) =>
+      Promise.resolve(host === 'www.oldbrand.in' ? ('resolves' as const) : ('unresolvable' as const));
+    const { result } = await suggestFacts(
+      depsWith(new ScriptedModel([{ json: { facts: [] } }]), read, resolve).deps,
+      claimed('facts', { site: 'oldbrand.in' }),
+    );
+    expect(reads[0]?.url).toBe(WWW);
+    expect(readFactsResult(result)?.pages[0]).toMatchObject({ page: 'home', status: 'ok', url: WWW });
   });
 
   it('asks nothing when the home page cannot be read, and says why (SP-35)', async () => {

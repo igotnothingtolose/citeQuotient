@@ -37,20 +37,25 @@ export async function checkSite(deps: SiteCheckDeps, request: SiteRequest): Prom
   const input = parseSiteInput(request.input);
   if (!input.ok) return refusedCheck({ ...base, now: deps.now() }, input);
 
-  let host = input.host;
-  let dns = await deps.resolve(host);
-  if (dns === 'unresolvable') {
-    // Some sites have an address only for their www name.
-    const www = `www.${input.host}`;
-    if ((await deps.resolve(www)) === 'resolves') {
-      host = www;
-      dns = 'resolves';
-    }
-  }
+  const { host, dns } = await reachableHost(deps.resolve, input.host);
   if (dns !== 'resolves') return unresolvedCheck({ ...base, now: deps.now() }, input, dns);
 
   const page = await deps.readHomePage(`https://${host}/`, request);
   return pageCheck({ ...base, now: deps.now() }, input, host, page);
+}
+
+/**
+ * The name a site answers on: its own, or its `www.` name when only that has an address, as some
+ * sites have. The facts read starts from the same name, so a site the check accepted is read.
+ */
+export async function reachableHost(
+  resolve: (host: string) => Promise<DnsOutcome>,
+  host: string,
+): Promise<{ readonly host: string; readonly dns: DnsOutcome }> {
+  const dns = await resolve(host);
+  if (dns !== 'unresolvable') return { host, dns };
+  const www = `www.${host}`;
+  return (await resolve(www)) === 'resolves' ? { host: www, dns: 'resolves' } : { host, dns };
 }
 
 const NOT_FOUND_CODES = new Set(['ENOTFOUND', 'ENODATA', 'EAI_NONAME', 'EAI_NODATA', 'EAI_FAIL']);

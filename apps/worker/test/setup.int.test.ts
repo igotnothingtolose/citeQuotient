@@ -162,6 +162,7 @@ describe('setup-due’s suggestions (F8-04, F8-05)', () => {
       ]);
       const deps: SuggestDeps = {
         model,
+        resolve,
         readPage: (url) =>
           Promise.resolve(
             url === 'https://corvana.com/'
@@ -223,6 +224,7 @@ describe('setup-due’s suggestions (F8-04, F8-05)', () => {
       const model = new ScriptedModel([]);
       const deps: SuggestDeps = {
         model,
+        resolve,
         readPage: () => Promise.reject(new Error('unused')),
         now,
         log: quiet,

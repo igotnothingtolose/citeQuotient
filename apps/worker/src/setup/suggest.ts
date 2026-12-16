@@ -8,6 +8,7 @@ import {
   readFactsParams,
   readNameCheckParams,
   readNameChecks,
+  type DnsOutcome,
   type FactPageRead,
   type FactsResult,
   type HomePageRead,
@@ -15,7 +16,7 @@ import {
   type NameChecksResult,
   type ReadPage,
 } from '@cq/onboarding';
-import type { SetupPageReader } from './site-check';
+import { reachableHost, type SetupPageReader } from './site-check';
 
 /**
  * Guided setup's suggestions that need the LLM (step 07 section 4.2), which the web app cannot
@@ -40,6 +41,8 @@ export interface SuggestDeps {
   /** The extraction model (D7); null without its key. */
   readonly model: LanguageModel | null;
   readonly readPage: SetupPageReader;
+  /** DNS, as the domain check looks sites up. */
+  readonly resolve: (host: string) => Promise<DnsOutcome>;
   readonly now: () => Date;
   readonly log: Pick<Console, 'warn'>;
 }
@@ -107,8 +110,9 @@ const sameUrl = (a: string | null, b: string | null): boolean => {
 };
 
 /**
- * The facts sheet from the client's site (F8-05): its home page, then its about and pricing pages
- * at their usual addresses on the site the home page ended on, each read by the page fetcher
+ * The facts sheet from the client's site (F8-05): its home page (on its `www.` name when only that
+ * has an address, as the domain check reads it), then its about and pricing pages at their usual
+ * addresses on the site the home page ended on, each read by the page fetcher
  * (robots.txt, private-network guard, cache, usage events), then one LLM call over what was read.
  * Pages that could not be read are listed "not checked" with the fetcher's reason (SP-35).
  */
@@ -117,7 +121,8 @@ export async function suggestFacts(deps: SuggestDeps, request: ClaimedSetupReque
   if (!params) throw new BadSetupRequest('a facts request needs a site');
   const source = (name: string) => `setup:${request.id}:${name}`;
 
-  const homeUrl = `https://${params.site}/`;
+  const { host } = await reachableHost(deps.resolve, params.site);
+  const homeUrl = `https://${host}/`;
   const home = await deps.readPage(homeUrl, request.workspaceId, source('home'));
   const pages: FactPageRead[] = [
     {
