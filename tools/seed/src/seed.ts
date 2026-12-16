@@ -99,6 +99,9 @@ export async function writeWorkspace(
   const [workspace] = await tx<{ id: string }[]>`
     select id from public.create_workspace(${spec.type}, ${spec.name}, ${spec.billingCountry})`;
   const workspaceId = workspace!.id;
+  // The seed puts its workspaces on paid plans directly, as the founders' /admin does: people choose
+  // only the trial or the Free plan themselves until payment arrives (step 15).
+  await tx`update public.workspaces set plan_id = ${spec.plan}, plan_started_at = now() where id = ${workspaceId}`;
   for (const member of spec.members) {
     await tx`insert into public.members (workspace_id, user_id, role, invited_by)
              values (${workspaceId}, ${people[member.person]}, ${member.role}, ${ownerId})`;

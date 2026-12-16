@@ -78,6 +78,20 @@
       "when": 1797370483657,
       "tag": "20261215213443_metrics_access",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797401003358,
+      "tag": "20261216060323_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797401011896,
+      "tag": "20261216060331_plans_access",
+      "breakpoints": true
     }
   ]
 }

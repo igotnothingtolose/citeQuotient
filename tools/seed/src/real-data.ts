@@ -99,6 +99,7 @@ export function realDataWorkspace(dir = REAL_DATA_DIR): WorkspaceSpec {
     type: 'agency',
     name: REAL_DATA_WORKSPACE_NAME,
     billingCountry: 'IN',
+    plan: 'starter',
     owner: 'priya',
     members: [],
     pendingInvites: [],

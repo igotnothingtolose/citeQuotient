@@ -52,6 +52,13 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
         : `${actor} asked to delete the workspace`;
     case 'workspace.deletion_cancelled':
       return `${actor} cancelled the workspace’s deletion`;
+    case 'plan.chosen': {
+      const ends = typeof details.ends_at === 'string' ? `, ending ${formatDate(details.ends_at)}` : '';
+      const plan = textOf(details.plan_name, 'new');
+      return details.plan === 'trial'
+        ? `${actor} started the ${plan}${ends}`
+        : `${actor} chose the ${plan} plan${ends}`;
+    }
     default:
       return `${actor}: ${entry.action}`;
   }

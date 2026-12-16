@@ -1,0 +1,713 @@
+import { randomUUID } from 'node:crypto';
+import postgres from 'postgres';
+import { afterAll, describe, expect, it } from 'vitest';
+import {
+  DATABASE_URL,
+  asAnon,
+  asUser,
+  createUser,
+  createWorkspace,
+  inRolledBackTransaction,
+  type TestUser,
+  type Tx,
+} from './support';
+
+// Step 07's plans, their limits and the free-plan controls, checked in SQL with each person's JWT
+// claims as the Data API applies them (F8-08, F8-17, F8-20; sections 4.3 to 4.5 and 4.8). Every test
+// runs in a transaction that is rolled back.
+
+const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
+afterAll(() => sql.end());
+
+interface Refusal {
+  readonly hint: string;
+  readonly message: string;
+  readonly detail?: Record<string, unknown>;
+}
+
+/** The refusal a statement meets, with its detail read as JSON; throws if it succeeds. */
+async function refusal(work: Promise<unknown>): Promise<Refusal> {
+  try {
+    await work;
+  } catch (error) {
+    const { hint, message, detail } = error as { hint?: string; message: string; detail?: string };
+    if (!hint) throw error;
+    return { hint, message, ...(detail ? { detail: JSON.parse(detail) as Record<string, unknown> } : {}) };
+  }
+  throw new Error('The statement was not refused');
+}
+
+/** As postgres, the seed or the workers would run it, in a savepoint so a refusal leaves `tx` usable. */
+const asService = <T>(tx: Tx, work: (sp: Tx) => Promise<T>): Promise<T> => tx.savepoint(work) as Promise<T>;
+
+/** As a security-definer function runs for a signed-in person: their claims, the owner's rights. */
+async function asDefiner<T>(tx: Tx, user: TestUser, work: (sp: Tx) => Promise<T>): Promise<T> {
+  return (await tx.savepoint(async (sp) => {
+    const claims = JSON.stringify({ sub: user.id, role: 'authenticated' });
+    await sp`select set_config('request.jwt.claims', ${claims}, true)`;
+    const result = await work(sp);
+    await sp`select set_config('request.jwt.claims', '', true)`;
+    return result;
+  })) as T;
+}
+
+const addProject = (tx: Tx, user: TestUser, workspaceId: string, name: string) =>
+  asUser(
+    tx,
+    user,
+    (as) => as<{ id: string }[]>`
+      insert into public.projects (workspace_id, brand_name, market, language)
+      values (${workspaceId}, ${name}, 'IN', 'en') returning id`,
+  ).then(([row]) => row!.id);
+
+const addPrompt = (
+  tx: Tx,
+  user: TestUser,
+  workspaceId: string,
+  projectId: string,
+  text: string,
+  schedule: 'weekly' | 'daily' = 'weekly',
+) =>
+  asUser(
+    tx,
+    user,
+    (as) => as<{ id: string }[]>`
+      insert into public.prompts (workspace_id, project_id, text, intent, language, country, schedule)
+      values (${workspaceId}, ${projectId}, ${text}, 'discovery', 'en', 'IN', ${schedule}) returning id`,
+  ).then(([row]) => row!.id);
+
+const setLimits = (tx: Tx, workspaceId: string, limits: Record<string, number | null>) =>
+  tx`update public.workspaces set custom_limits = ${tx.json(limits)} where id = ${workspaceId}`;
+
+const usage = (tx: Tx, user: TestUser, workspaceId: string) =>
+  asUser(tx, user, (as) => as`select * from public.plan_usage(${workspaceId})`).then(([row]) => row!);
+
+const tracks = (tx: Tx, workspaceId: string) =>
+  tx<{ tracks: boolean }[]>`select private.plan_allows_tracking(${workspaceId}) as tracks`.then(
+    ([row]) => row!.tracks,
+  );
+
+const PUBLIC_PLANS = ['free', 'brand', 'starter', 'growth', 'scale'];
+
+describe('plans as data (F8-20, section 4.3)', () => {
+  it('holds the strategy table’s prices and limits, GBP left empty (G3)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const plans = await tx`
+        select id, name, kind, audience, is_public, self_serve, price_inr_minor::integer as inr,
+               price_usd_minor::integer as usd, price_gbp_minor::integer as gbp, projects_limit,
+               prompts_limit, daily_prompts_limit, audits_limit, tracking, white_label, days
+        from public.plans order by sort`;
+      const row = (
+        id: string,
+        name: string,
+        kind: string,
+        audience: string,
+        listed: [isPublic: boolean, selfServe: boolean],
+        prices: [inr: number | null, usd: number | null],
+        limits: [
+          projects: number | null,
+          prompts: number | null,
+          daily: number | null,
+          audits: number | null,
+        ],
+        flags: [tracking: boolean, whiteLabel: boolean, days: number | null],
+      ) => ({
+        id,
+        name,
+        kind,
+        audience,
+        is_public: listed[0],
+        self_serve: listed[1],
+        inr: prices[0],
+        usd: prices[1],
+        gbp: null,
+        projects_limit: limits[0],
+        prompts_limit: limits[1],
+        daily_prompts_limit: limits[2],
+        audits_limit: limits[3],
+        tracking: flags[0],
+        white_label: flags[1],
+        days: flags[2],
+      });
+      expect(plans).toEqual([
+        row('free', 'Free', 'free', 'brand', [true, true], [0, 0], [0, 0, 0, 3], [false, false, null]),
+        row(
+          'brand',
+          'Brand',
+          'paid',
+          'brand',
+          [true, true],
+          [299_900, 3_900],
+          [1, 25, 0, 0],
+          [true, false, null],
+        ),
+        row(
+          'starter',
+          'Agency Starter',
+          'paid',
+          'agency',
+          [true, true],
+          [999_900, 11_900],
+          [5, 100, 0, 10],
+          [true, true, null],
+        ),
+        row(
+          'growth',
+          'Agency Growth',
+          'paid',
+          'agency',
+          [true, true],
+          [2_499_900, 29_900],
+          [15, 300, 30, 15],
+          [true, true, null],
+        ),
+        row(
+          'scale',
+          'Agency Scale',
+          'custom',
+          'agency',
+          [true, false],
+          [null, null],
+          [40, null, null, null],
+          [true, true, null],
+        ),
+        row('trial', '14-day trial', 'trial', 'any', [false, true], [0, 0], [1, 25, 0, 1], [true, false, 14]),
+        row('pilot', 'Pilot', 'pilot', 'agency', [false, false], [0, 0], [3, 100, 0, 10], [true, true, 30]),
+      ]);
+    });
+  });
+
+  it('shows the public plans to anyone and every plan to signed-in people; no one changes them', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const ids = (rows: readonly { id: string }[]) => rows.map((plan) => plan.id);
+      expect(
+        ids(await asAnon(tx, (as) => as<{ id: string }[]>`select id from public.plans order by sort`)),
+      ).toEqual(PUBLIC_PLANS);
+      const alice = await createUser(tx, 'alice');
+      expect(
+        ids(await asUser(tx, alice, (as) => as<{ id: string }[]>`select id from public.plans order by sort`)),
+      ).toEqual([...PUBLIC_PLANS, 'trial', 'pilot']);
+      for (const write of [
+        (as: Tx) => as`update public.plans set projects_limit = 999`,
+        (as: Tx) => as`delete from public.plans where id = 'starter'`,
+        (as: Tx) => as`insert into public.plans (id, name, kind, audience, sort, tracking, white_label, blurb)
+                       values ('forged', 'Forged', 'paid', 'any', 1, true, true, 'x')`,
+      ]) {
+        await expect(asUser(tx, alice, write)).rejects.toThrow(/permission denied/);
+        await expect(asAnon(tx, write)).rejects.toThrow(/permission denied/);
+      }
+    });
+  });
+});
+
+describe('choosing a plan at sign-up (F8-01, section 4.1)', () => {
+  it('starts the 14-day trial for the Owner once, logged, and needs no card', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner', { confirmed: true, domain: 'northlight.test' });
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', null);
+      const [chosen] = await asUser(
+        tx,
+        owner,
+        (as) => as<{ plan_id: string; plan_started_at: Date; plan_ends_at: Date }[]>`
+          select plan_id, plan_started_at, plan_ends_at from public.choose_plan(${ws.id}, 'trial')`,
+      );
+      expect(chosen!.plan_id).toBe('trial');
+      expect(chosen!.plan_ends_at.getTime() - chosen!.plan_started_at.getTime()).toBe(14 * 86_400_000);
+      const [logged] = await tx`
+        select actor_id, details from public.audit_log where workspace_id = ${ws.id} and action = 'plan.chosen'`;
+      expect(logged).toEqual({
+        actor_id: owner.id,
+        details: { plan: 'trial', plan_name: '14-day trial', ends_at: expect.any(String) as unknown },
+      });
+      expect(
+        await refusal(asUser(tx, owner, (as) => as`select public.choose_plan(${ws.id}, 'trial')`)),
+      ).toMatchObject({ hint: 'plan_already_chosen' });
+    });
+  });
+
+  it('refuses what a person may not choose: paid plans before payment, others’ plans, others’ workspaces', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner', { confirmed: true, domain: 'halvora.test' });
+      const admin = await createUser(tx, 'admin', { confirmed: true, domain: 'halvora.test' });
+      const outsider = await createUser(tx, 'outsider', { confirmed: true, domain: 'elsewhere.test' });
+      const agency = await createWorkspace(tx, owner, 'agency', 'Halvora Agency', null);
+      await tx`insert into public.members (workspace_id, user_id, role) values (${agency.id}, ${admin.id}, 'admin')`;
+      const choose = (user: TestUser, plan: string, workspaceId = agency.id) =>
+        refusal(asUser(tx, user, (as) => as`select public.choose_plan(${workspaceId}, ${plan})`));
+
+      expect(await choose(owner, 'starter')).toMatchObject({ hint: 'payment_required' });
+      expect(await choose(owner, 'scale')).toMatchObject({ hint: 'plan_unavailable' });
+      expect(await choose(owner, 'pilot')).toMatchObject({ hint: 'plan_unavailable' });
+      expect(await choose(owner, 'free')).toMatchObject({ hint: 'plan_unavailable' }); // a brand plan
+      expect(await choose(owner, 'nothing')).toMatchObject({ hint: 'plan_unavailable' });
+      expect(await choose(admin, 'trial')).toMatchObject({ hint: 'not_owner' });
+      expect(await choose(outsider, 'trial')).toMatchObject({ hint: 'not_owner' });
+      await expect(asAnon(tx, (as) => as`select public.choose_plan(${agency.id}, 'trial')`)).rejects.toThrow(
+        /permission denied/,
+      );
+
+      const unverified = await createUser(tx, 'unverified', { domain: 'quillmark.test' });
+      const theirs = await createWorkspace(tx, unverified, 'brand', 'Quillmark', null);
+      expect(await choose(unverified, 'free', theirs.id)).toMatchObject({ hint: 'email_not_verified' });
+
+      await asUser(tx, owner, (as) => as`select public.request_workspace_deletion(${agency.id})`);
+      expect(await choose(owner, 'trial')).toMatchObject({ hint: 'workspace_unavailable' });
+      const [row] = await tx`select plan_id from public.workspaces where id = ${agency.id}`;
+      expect(row).toEqual({ plan_id: null });
+    });
+  });
+});
+
+describe('free-plan abuse controls (F8-17, section 4.5)', () => {
+  it('gives a company domain one free workspace, the trial and the Free plan alike', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const asha = await createUser(tx, 'asha', { confirmed: true, domain: 'corvana.test' });
+      const ravi = await createUser(tx, 'ravi', { confirmed: true, domain: 'Corvana.TEST' });
+      const first = await createWorkspace(tx, asha, 'agency', 'Corvana Agency', null);
+      const second = await createWorkspace(tx, ravi, 'brand', 'Corvana', null);
+      await asUser(tx, asha, (as) => as`select public.choose_plan(${first.id}, 'trial')`);
+      expect(
+        await refusal(asUser(tx, ravi, (as) => as`select public.choose_plan(${second.id}, 'free')`)),
+      ).toMatchObject({ hint: 'free_workspace_taken' });
+      expect(
+        await refusal(asUser(tx, ravi, (as) => as`select public.choose_plan(${second.id}, 'trial')`)),
+      ).toMatchObject({ hint: 'free_workspace_taken' });
+
+      // Kept as a hash, never as the address or the domain.
+      const claims = await tx<{ claim_key: string }[]>`
+        select claim_key from private.free_workspace_claims where workspace_id = ${first.id}`;
+      expect(claims).toEqual([{ claim_key: expect.stringMatching(/^domain:[0-9a-f]{64}$/) as unknown }]);
+    });
+  });
+
+  it('counts one address at public providers, so name+tag and Gmail’s dots are the same person', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const tag = randomUUID().slice(0, 8);
+      const person = async (label: string, email: string) => {
+        const user = await createUser(tx, label, { confirmed: true, domain: 'gmail.com' });
+        await tx`update auth.users set email = ${email} where id = ${user.id}`;
+        return { ...user, email };
+      };
+      const priya = await person('priya', `priyashah${tag}@gmail.com`);
+      const again = await person('again', `Priya.Shah${tag}+trial@googlemail.com`);
+      const neighbour = await person('neighbour', `sana${tag}@gmail.com`);
+      const trial = async (user: TestUser) => {
+        const ws = await createWorkspace(tx, user, 'agency', `Agency ${user.id.slice(0, 4)}`, null);
+        return asUser(tx, user, (as) => as`select public.choose_plan(${ws.id}, 'trial')`);
+      };
+      await trial(priya);
+      expect(await refusal(trial(again))).toMatchObject({ hint: 'free_workspace_taken' });
+      await expect(trial(neighbour)).resolves.toBeDefined();
+      const [key] = await tx<{ key: string }[]>`select private.free_email_key(${priya.email}) as key`;
+      expect(key!.key).toMatch(/^address:[0-9a-f]{64}$/);
+    });
+  });
+
+  it('starts an audit only with a verified email and an audit left, and rate-limits free audits', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const audit = (user: TestUser, workspaceId: string, domain: string) =>
+        asDefiner(tx, user, (sp) => sp`select private.claim_audit(${workspaceId}, ${domain})`);
+      const recordAudit = (workspaceId: string) =>
+        tx`insert into public.usage_events (workspace_id, kind, quantity, cost_micros, source)
+           values (${workspaceId}, 'audit', 1, 0, ${`audit:${randomUUID()}`})`;
+
+      // Email verification first (step 03), on any plan.
+      const unverified = await createUser(tx, 'unverified');
+      const growth = await createWorkspace(tx, unverified, 'agency', 'Unverified Agency');
+      expect(await refusal(audit(unverified, growth.id, 'corvana.com'))).toMatchObject({
+        hint: 'email_not_verified',
+      });
+
+      // The trial's one audit, over its whole length.
+      const owner = await createUser(tx, 'owner', { confirmed: true, domain: 'brindle.test' });
+      const ws = await createWorkspace(tx, owner, 'agency', 'Brindle Agency', null);
+      await asUser(tx, owner, (as) => as`select public.choose_plan(${ws.id}, 'trial')`);
+      await audit(owner, ws.id, 'corvana.com');
+      await recordAudit(ws.id);
+      const limit = await refusal(audit(owner, ws.id, 'halvora.com'));
+      expect(limit).toMatchObject({ hint: 'limit_audits', message: 'Audit limit reached on 14-day trial' });
+      expect(limit.detail).toMatchObject({ limit: 1, used: 1, plan: '14-day trial' });
+      expect(await usage(tx, owner, ws.id)).toMatchObject({ audits_limit: 1, audits_used: 1 });
+
+      // Free audits: three a day per account, and three a day per audited domain, whoever asks.
+      const free = await createUser(tx, 'free', { confirmed: true, domain: 'quillmark.test' });
+      const freeWs = await createWorkspace(tx, free, 'brand', 'Quillmark', 'free');
+      for (const domain of ['a.example', 'b.example', 'c.example']) await audit(free, freeWs.id, domain);
+      expect(await refusal(audit(free, freeWs.id, 'd.example'))).toMatchObject({
+        hint: 'free_audit_rate_account',
+      });
+      for (const label of ['one', 'two']) {
+        const someone = await createUser(tx, label, { confirmed: true, domain: `${label}.test` });
+        const theirs = await createWorkspace(tx, someone, 'brand', `Brand ${label}`, 'free');
+        await audit(someone, theirs.id, 'popular.example');
+      }
+      const third = await createUser(tx, 'third', { confirmed: true, domain: 'third.test' });
+      const thirdWs = await createWorkspace(tx, third, 'brand', 'Brand three', 'free');
+      await audit(third, thirdWs.id, 'Popular.example ');
+      const fourth = await createUser(tx, 'fourth', { confirmed: true, domain: 'fourth.test' });
+      const fourthWs = await createWorkspace(tx, fourth, 'brand', 'Brand four', 'free');
+      expect(await refusal(audit(fourth, fourthWs.id, 'popular.example'))).toMatchObject({
+        hint: 'free_audit_rate_domain',
+      });
+
+      // Paid plans have their monthly allowance and no rate limit.
+      const paid = await createUser(tx, 'paid', { confirmed: true });
+      const paidWs = await createWorkspace(tx, paid, 'agency', 'Paid Agency', 'growth');
+      for (let i = 0; i < 5; i += 1) await audit(paid, paidWs.id, 'popular.example');
+      const [rows] = await tx<{ n: number }[]>`
+        select count(*)::int as n from private.free_audits where workspace_id = ${paidWs.id}`;
+      expect(rows!.n).toBe(0);
+
+      // Not for people outside the workspace, nor callable from the Data API.
+      expect(await refusal(audit(fourth, paidWs.id, 'x.example'))).toMatchObject({ hint: 'not_member' });
+      await expect(
+        asUser(tx, paid, (as) => as`select private.claim_audit(${paidWs.id}, 'x.example')`),
+      ).rejects.toThrow(/permission denied/);
+    });
+  });
+});
+
+describe('limits on projects and prompts (section 4.4, F8-08)', () => {
+  it('refuses a sixth project on Agency Starter with the numbers for the upgrade prompt', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const member = await createUser(tx, 'member');
+      const outsider = await createUser(tx, 'outsider');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'starter');
+      await createWorkspace(tx, outsider, 'agency', 'Elsewhere');
+      await tx`insert into public.members (workspace_id, user_id, role) values (${ws.id}, ${member.id}, 'member')`;
+      const ids: string[] = [];
+      for (let i = 1; i <= 5; i += 1) ids.push(await addProject(tx, owner, ws.id, `Client ${i}`));
+
+      const sixth = await refusal(addProject(tx, owner, ws.id, 'Client 6'));
+      expect(sixth).toEqual({
+        hint: 'limit_projects',
+        message: 'Project limit reached on Agency Starter',
+        detail: { limit: 5, used: 5, plan: 'Agency Starter' },
+      });
+      // Everyone is bound: Members, and the service role the seed and the workers use.
+      expect(await refusal(addProject(tx, member, ws.id, 'Client 6'))).toMatchObject({
+        hint: 'limit_projects',
+      });
+      expect(
+        await refusal(
+          asService(
+            tx,
+            (sp) => sp`insert into public.projects (workspace_id, brand_name, market, language)
+                       values (${ws.id}, 'Client 6', 'IN', 'en')`,
+          ),
+        ),
+      ).toMatchObject({ hint: 'limit_projects' });
+      // Someone outside meets row-level security, which says nothing about the limit.
+      await expect(addProject(tx, outsider, ws.id, 'Sneaky')).rejects.toThrow(/row-level security/);
+
+      // Pausing keeps the place; archiving frees it, and bringing the project back needs one.
+      await asUser(tx, owner, (as) => as`update public.projects set status = 'paused' where id = ${ids[0]!}`);
+      expect(await refusal(addProject(tx, owner, ws.id, 'Client 6'))).toMatchObject({
+        hint: 'limit_projects',
+      });
+      await asUser(
+        tx,
+        owner,
+        (as) => as`update public.projects set status = 'archived' where id = ${ids[1]!}`,
+      );
+      await addProject(tx, owner, ws.id, 'Client 6');
+      expect(
+        await refusal(
+          asUser(tx, owner, (as) => as`update public.projects set status = 'active' where id = ${ids[1]!}`),
+        ),
+      ).toMatchObject({ hint: 'limit_projects' });
+      // Changing anything else about an existing project is not adding one.
+      await asUser(
+        tx,
+        owner,
+        (as) => as`update public.projects set brand_name = 'Renamed' where id = ${ids[2]!}`,
+      );
+      expect(await usage(tx, owner, ws.id)).toMatchObject({ projects_limit: 5, projects_used: 5 });
+    });
+  });
+
+  it('counts the current versions of active prompts, so editing and pausing never cost a place', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'growth');
+      await setLimits(tx, ws.id, { prompts: 2 });
+      const project = await addProject(tx, owner, ws.id, 'Corvana');
+      const first = await addPrompt(tx, owner, ws.id, project, 'best crm for small business in india');
+      await addPrompt(tx, owner, ws.id, project, 'corvana vs pipeloop');
+      expect(await refusal(addPrompt(tx, owner, ws.id, project, 'cheapest crm in india'))).toEqual({
+        hint: 'limit_prompts',
+        message: 'Prompt limit reached on Agency Growth',
+        detail: { limit: 2, used: 2, plan: 'Agency Growth' },
+      });
+
+      // A new version takes the old one's place (F2-20).
+      const [edited] = await asUser(
+        tx,
+        owner,
+        (as) =>
+          as<
+            { id: string }[]
+          >`select id from public.edit_prompt_text(${first}, 'best crm for startups in india', false)`,
+      );
+      expect(edited!.id).not.toBe(first);
+
+      // Pausing frees a place; resuming needs one again.
+      await asUser(
+        tx,
+        owner,
+        (as) => as`update public.prompts set status = 'paused' where id = ${edited!.id}`,
+      );
+      await addPrompt(tx, owner, ws.id, project, 'cheapest crm in india');
+      expect(
+        await refusal(
+          asUser(tx, owner, (as) => as`update public.prompts set status = 'active' where id = ${edited!.id}`),
+        ),
+      ).toMatchObject({ hint: 'limit_prompts' });
+      // A paused prompt's new version stays paused, so editing it costs nothing either.
+      await asUser(
+        tx,
+        owner,
+        (as) => as`select public.edit_prompt_text(${edited!.id}, 'best crm for founders', false)`,
+      );
+      expect(await usage(tx, owner, ws.id)).toMatchObject({ prompts_limit: 2, prompts_used: 2 });
+    });
+  });
+
+  it('allows daily prompts only up to the plan’s daily limit: none on Starter, 30 on Growth', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const starter = await createWorkspace(tx, owner, 'agency', 'Starter Agency', 'starter');
+      const starterProject = await addProject(tx, owner, starter.id, 'Corvana');
+      expect(
+        await refusal(addPrompt(tx, owner, starter.id, starterProject, 'best crm in india', 'daily')),
+      ).toEqual({
+        hint: 'limit_daily_prompts',
+        message: 'Daily prompt limit reached on Agency Starter',
+        detail: { limit: 0, used: 0, plan: 'Agency Starter' },
+      });
+      const weekly = await addPrompt(tx, owner, starter.id, starterProject, 'best crm in india');
+      expect(
+        await refusal(
+          asUser(tx, owner, (as) => as`update public.prompts set schedule = 'daily' where id = ${weekly}`),
+        ),
+      ).toMatchObject({ hint: 'limit_daily_prompts' });
+
+      const growth = await createWorkspace(tx, owner, 'agency', 'Growth Agency', 'growth');
+      await setLimits(tx, growth.id, { daily_prompts: 1 });
+      const project = await addProject(tx, owner, growth.id, 'Halvora');
+      await addPrompt(tx, owner, growth.id, project, 'best sunscreen in india', 'daily');
+      const second = await addPrompt(tx, owner, growth.id, project, 'halvora reviews');
+      expect(
+        await refusal(
+          asUser(tx, owner, (as) => as`update public.prompts set schedule = 'daily' where id = ${second}`),
+        ),
+      ).toMatchObject({ hint: 'limit_daily_prompts', detail: { limit: 1, used: 1, plan: 'Agency Growth' } });
+      expect(await usage(tx, owner, growth.id)).toMatchObject({
+        daily_prompts_limit: 1,
+        daily_prompts_used: 1,
+      });
+    });
+  });
+
+  it('frees an archived project’s prompts, and brings them back only if they fit', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'growth');
+      await setLimits(tx, ws.id, { prompts: 2 });
+      const old = await addProject(tx, owner, ws.id, 'Old client');
+      await addPrompt(tx, owner, ws.id, old, 'best crm in india');
+      await addPrompt(tx, owner, ws.id, old, 'corvana pricing');
+      await asUser(tx, owner, (as) => as`update public.projects set status = 'archived' where id = ${old}`);
+      const current = await addProject(tx, owner, ws.id, 'New client');
+      await addPrompt(tx, owner, ws.id, current, 'best sunscreen in india');
+      expect(
+        await refusal(
+          asUser(tx, owner, (as) => as`update public.projects set status = 'active' where id = ${old}`),
+        ),
+      ).toMatchObject({
+        hint: 'limit_prompts',
+        detail: { limit: 2, used: 1, adding: 2, plan: 'Agency Growth' },
+      });
+    });
+  });
+
+  it('never stops what already runs when the limits fall below it (F8-08)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'starter');
+      const projects = [
+        await addProject(tx, owner, ws.id, 'Corvana'),
+        await addProject(tx, owner, ws.id, 'Halvora'),
+      ];
+      const prompt = await addPrompt(tx, owner, ws.id, projects[0]!, 'best crm in india');
+      await setLimits(tx, ws.id, { projects: 1, prompts: 0 });
+
+      const [counts] = await tx`
+        select (select count(*)::int from public.projects where workspace_id = ${ws.id} and status = 'active') as projects,
+               (select count(*)::int from public.prompts where workspace_id = ${ws.id} and status = 'active') as prompts`;
+      expect(counts).toEqual({ projects: 2, prompts: 1 });
+      expect(await tracks(tx, ws.id)).toBe(true);
+      // Existing rows still change as before; only adding is refused.
+      await asUser(
+        tx,
+        owner,
+        (as) => as`select public.edit_prompt_text(${prompt}, 'best crm for startups', false)`,
+      );
+      await asUser(
+        tx,
+        owner,
+        (as) => as`update public.projects set brand_name = 'Corvana CRM' where id = ${projects[0]!}`,
+      );
+      expect(await refusal(addProject(tx, owner, ws.id, 'Brindle'))).toMatchObject({
+        hint: 'limit_projects',
+      });
+      expect(await usage(tx, owner, ws.id)).toMatchObject({
+        projects_limit: 1,
+        projects_used: 2,
+        prompts_limit: 0,
+        prompts_used: 1,
+      });
+    });
+  });
+});
+
+describe('no plan, and the end of a trial or pilot (section 4.8)', () => {
+  it('adds nothing to a workspace without a plan, and tracks nothing there', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'New Agency', null);
+      expect(await refusal(addProject(tx, owner, ws.id, 'Corvana'))).toEqual({
+        hint: 'no_plan',
+        message: 'Choose a plan first',
+      });
+      expect(await tracks(tx, ws.id)).toBe(false);
+      expect(await usage(tx, owner, ws.id)).toMatchObject({
+        plan_id: null,
+        projects_used: 0,
+        audits_used: 0,
+        period_start: null,
+      });
+    });
+  });
+
+  it('pauses tracking when a trial ends, keeps the data, and adds nothing until a plan is chosen', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner', { confirmed: true, domain: 'ended.test' });
+      const ws = await createWorkspace(tx, owner, 'agency', 'Trial Agency', null);
+      await asUser(tx, owner, (as) => as`select public.choose_plan(${ws.id}, 'trial')`);
+      const project = await addProject(tx, owner, ws.id, 'Corvana');
+      await addPrompt(tx, owner, ws.id, project, 'best crm in india');
+      expect(await tracks(tx, ws.id)).toBe(true);
+
+      await tx`update public.workspaces
+               set plan_started_at = now() - interval '15 days', plan_ends_at = now() - interval '1 day'
+               where id = ${ws.id}`;
+      expect(await tracks(tx, ws.id)).toBe(false);
+      expect(await refusal(addPrompt(tx, owner, ws.id, project, 'corvana reviews'))).toEqual({
+        hint: 'plan_ended',
+        message: '14-day trial has ended',
+      });
+      expect(
+        await refusal(asDefiner(tx, owner, (sp) => sp`select private.claim_audit(${ws.id}, 'corvana.com')`)),
+      ).toMatchObject({ hint: 'plan_ended' });
+      const [kept] = await tx`
+        select (select count(*)::int from public.projects where workspace_id = ${ws.id}) as projects,
+               (select count(*)::int from public.prompts where workspace_id = ${ws.id}) as prompts`;
+      expect(kept).toEqual({ projects: 1, prompts: 1 });
+      expect(await usage(tx, owner, ws.id)).toMatchObject({
+        plan_id: 'trial',
+        ended: true,
+        projects_used: 1,
+      });
+    });
+  });
+
+  it('tracks only on plans that track: not on Free', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const free = await createWorkspace(tx, owner, 'brand', 'Brindle', 'free');
+      const paid = await createWorkspace(tx, owner, 'brand', 'Quillmark', 'brand');
+      expect(await tracks(tx, free.id)).toBe(false);
+      expect(await tracks(tx, paid.id)).toBe(true);
+      expect(await refusal(addProject(tx, owner, free.id, 'Brindle'))).toMatchObject({
+        hint: 'limit_projects',
+        detail: { limit: 0, used: 0, plan: 'Free' },
+      });
+    });
+  });
+});
+
+describe('plan_usage and the audit period', () => {
+  it('shows a workspace’s plan and usage to its members only', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const member = await createUser(tx, 'member');
+      const outsider = await createUser(tx, 'outsider');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'starter');
+      await tx`insert into public.members (workspace_id, user_id, role) values (${ws.id}, ${member.id}, 'member')`;
+      const project = await addProject(tx, owner, ws.id, 'Corvana');
+      await addPrompt(tx, owner, ws.id, project, 'best crm in india');
+      await tx`insert into public.usage_events (workspace_id, kind, quantity, cost_micros, source)
+               values (${ws.id}, 'audit', 1, 0, ${`audit:${randomUUID()}`})`;
+      expect(await usage(tx, member, ws.id)).toMatchObject({
+        plan_id: 'starter',
+        plan_name: 'Agency Starter',
+        kind: 'paid',
+        tracking: true,
+        white_label: true,
+        ended: false,
+        projects_limit: 5,
+        prompts_limit: 100,
+        daily_prompts_limit: 0,
+        audits_limit: 10,
+        projects_used: 1,
+        prompts_used: 1,
+        daily_prompts_used: 0,
+        audits_used: 1,
+      });
+      expect(await refusal(usage(tx, outsider, ws.id))).toMatchObject({ hint: 'not_member' });
+      await expect(asAnon(tx, (as) => as`select * from public.plan_usage(${ws.id})`)).rejects.toThrow(
+        /permission denied/,
+      );
+    });
+  });
+
+  it('runs monthly from the day the plan started, the last day of shorter months included', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'starter');
+      await tx`update public.workspaces set plan_started_at = '2026-01-31T10:00:00Z' where id = ${ws.id}`;
+      const period = async (at: string) => {
+        const [row] = await tx<{ period_start: Date; period_end: Date }[]>`
+          select period_start, period_end from private.plan_period(${ws.id}, ${at}::timestamptz)`;
+        return [row!.period_start.toISOString(), row!.period_end.toISOString()];
+      };
+      expect(await period('2026-01-31T10:00:00Z')).toEqual([
+        '2026-01-31T10:00:00.000Z',
+        '2026-02-28T10:00:00.000Z',
+      ]);
+      expect(await period('2026-02-28T12:00:00Z')).toEqual([
+        '2026-02-28T10:00:00.000Z',
+        '2026-03-31T10:00:00.000Z',
+      ]);
+      expect(await period('2026-03-15T00:00:00Z')).toEqual([
+        '2026-02-28T10:00:00.000Z',
+        '2026-03-31T10:00:00.000Z',
+      ]);
+      expect(await period('2026-12-16T00:00:00Z')).toEqual([
+        '2026-11-30T10:00:00.000Z',
+        '2026-12-31T10:00:00.000Z',
+      ]);
+
+      // A trial's or pilot's audits last its whole length.
+      await tx`update public.workspaces
+               set plan_id = 'pilot', plan_started_at = '2026-12-01T00:00:00Z', plan_ends_at = '2026-12-31T00:00:00Z'
+               where id = ${ws.id}`;
+      expect(await period('2026-12-16T00:00:00Z')).toEqual([
+        '2026-12-01T00:00:00.000Z',
+        '2026-12-31T00:00:00.000Z',
+      ]);
+    });
+  });
+});

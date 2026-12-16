@@ -31,6 +31,8 @@ const DENIED = /permission denied/;
 interface Boundary {
   /** Only the workers (service role) or the founders read it: the Data API refuses the table outright. */
   readonly serviceOnly?: true;
+  /** Everyone reads it and no one writes it: step 07's plans (plans.int.test.ts checks who reads what). */
+  readonly everyoneReads?: true;
   /** Rows of workspace B, as Alice would select them. */
   readonly select: (tx: Tx, b: Target) => Promise<readonly unknown[]>;
   readonly insert: (tx: Tx, b: Target) => Promise<unknown>;
@@ -318,6 +320,15 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx) => tx`update public.domain_classes set class = 'community', subtype = null`,
     remove: (tx) => tx`delete from public.domain_classes`,
   },
+  plans: {
+    everyoneReads: true,
+    select: (tx) => tx`select id from public.plans`,
+    insert: (tx) =>
+      tx`insert into public.plans (id, name, kind, audience, sort, tracking, white_label, blurb)
+         values ('forged', 'Forged', 'paid', 'any', 1, true, true, 'x')`,
+    update: (tx) => tx`update public.plans set projects_limit = 999`,
+    remove: (tx) => tx`delete from public.plans`,
+  },
   llm_batches: {
     serviceOnly: true,
     select: (tx) => tx`select id from public.llm_batches`,
@@ -375,6 +386,7 @@ describe('row-level security across workspaces (SP-05)', () => {
           ).rejects.toThrow(DENIED);
           continue;
         }
+        if (boundary.everyoneReads) continue;
         const seen = await asUser(tx, alice, (as) => boundary.select(as, target));
         expect(seen, table).toHaveLength(0);
       }
@@ -436,7 +448,8 @@ describe('row-level security across workspaces (SP-05)', () => {
   it('gives the anonymous key nothing at all', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       await twoWorkspaces(tx);
-      for (const table of Object.keys(BOUNDARIES)) {
+      for (const [table, boundary] of Object.entries(BOUNDARIES)) {
+        if (boundary.everyoneReads) continue;
         await expect(
           asAnon(tx, (as) => as`select * from ${as('public.' + table)}`),
           table,

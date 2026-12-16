@@ -12,6 +12,8 @@ import {
   METRIC_NAMES,
   METRIC_STATES,
   NOISE_METRICS,
+  PLAN_AUDIENCES,
+  PLAN_KINDS,
   PROVIDER_QUEUES,
   PROVIDERS,
   SOURCE_SUBTYPES,
@@ -90,10 +92,70 @@ export const promptIntent = pgEnum('prompt_intent', ['discovery', 'comparison', 
 export const promptSchedule = pgEnum('prompt_schedule', ['weekly', 'daily']);
 export const promptStatus = pgEnum('prompt_status', ['active', 'paused']);
 export const consentDocument = pgEnum('consent_document', ['terms', 'privacy']);
+/** What a plan is (step 07 section 4.3): free, paid, a custom deal, the trial or a pilot. */
+export const planKind = pgEnum('plan_kind', PLAN_KINDS);
+export const planAudience = pgEnum('plan_audience', PLAN_AUDIENCES);
 
 // Workspaces and people ---------------------------------------------------------------------------
 
-/** An agency or a brand account (SP-03). Plans and their limits arrive in step 07. */
+/**
+ * The plans and their limits, held as data so prices and limits change without code (step 07
+ * section 4.3; F8-20, R-23, FD-02). Prices are monthly, in minor units (paise, cents, pence), before
+ * GST; GBP prices stay empty until the founders set them (gap G3). A null limit is not limited:
+ * Agency Scale's limits are set per deal, on the workspace.
+ */
+export const plans = pgTable(
+  'plans',
+  {
+    id: text().primaryKey(),
+    name: text().notNull(),
+    kind: planKind().notNull(),
+    audience: planAudience().notNull(),
+    sort: smallint().notNull(),
+    /** Listed on the public /pricing page. */
+    is_public: boolean().notNull().default(false),
+    /** A person may choose it at sign-up; paid plans still need payment, which step 15 adds. */
+    self_serve: boolean().notNull().default(false),
+    price_inr_minor: bigint({ mode: 'number' }),
+    price_usd_minor: bigint({ mode: 'number' }),
+    price_gbp_minor: bigint({ mode: 'number' }),
+    projects_limit: integer(),
+    prompts_limit: integer(),
+    daily_prompts_limit: integer(),
+    /** Audits a month; over the whole trial or pilot for plans that end. */
+    audits_limit: integer(),
+    /** False for the Free audit plan: audits only, nothing tracked. */
+    tracking: boolean().notNull(),
+    white_label: boolean().notNull(),
+    /** How long a trial or pilot lasts; null for plans that renew. */
+    days: smallint(),
+    blurb: text().notNull(),
+    features: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    created_at: createdAt(),
+    updated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    check('plans_id_format', sql`${t.id} ~ '^[a-z][a-z0-9_]{1,31}$'`),
+    check('plans_name_length', sql`char_length(btrim(${t.name})) between 1 and 60`),
+    check(
+      'plans_prices_not_negative',
+      sql`coalesce(${t.price_inr_minor}, 0) >= 0 and coalesce(${t.price_usd_minor}, 0) >= 0 and coalesce(${t.price_gbp_minor}, 0) >= 0`,
+    ),
+    check(
+      'plans_limits_not_negative',
+      sql`coalesce(${t.projects_limit}, 0) >= 0 and coalesce(${t.prompts_limit}, 0) >= 0 and coalesce(${t.daily_prompts_limit}, 0) >= 0 and coalesce(${t.audits_limit}, 0) >= 0`,
+    ),
+    check(
+      'plans_days_for_timed_plans',
+      sql`(${t.days} is not null) = (${t.kind} in ('trial', 'pilot')) and coalesce(${t.days}, 1) > 0`,
+    ),
+  ],
+);
+
+/** An agency or a brand account (SP-03), on one plan (step 07). */
 export const workspaces = pgTable(
   'workspaces',
   {
@@ -102,8 +164,17 @@ export const workspaces = pgTable(
     name: text().notNull(),
     /** ISO 3166-1 alpha-2 code (GB for the United Kingdom); it decides tax and currency in step 15. */
     billing_country: text().notNull(),
-    /** The plan's key; the plans table and its foreign key arrive in step 07. */
-    plan_id: text(),
+    /** Null until the Owner chooses a plan or starts the trial at sign-up (step 07). */
+    plan_id: text().references(() => plans.id, { onDelete: 'restrict' }),
+    /** When the current plan started: audit allowances count from here, month by month. */
+    plan_started_at: at(),
+    /** When a trial or pilot ends; then tracking pauses and the data is kept (step 07 section 4.8). */
+    plan_ends_at: at(),
+    /**
+     * Limits the founders set for this workspace over its plan's, for a custom deal such as Agency
+     * Scale: `{"projects": 40, "prompts": 600, "daily_prompts": 60, "audits": 30}`, any of them.
+     */
+    custom_limits: jsonb(),
     status: workspaceStatus().notNull().default('active'),
     /** Set together when the Owner asks for deletion (SP-33); cleared if they cancel. */
     deletion_requested_at: at(),
@@ -117,6 +188,15 @@ export const workspaces = pgTable(
       'workspaces_deletion_state',
       sql`(${t.status} = 'deletion_scheduled') = (${t.deletion_requested_at} is not null and ${t.deletion_scheduled_for} is not null)`,
     ),
+    check(
+      'workspaces_plan_dates',
+      sql`(${t.plan_id} is not null or (${t.plan_started_at} is null and ${t.plan_ends_at} is null)) and (${t.plan_ends_at} is null or ${t.plan_started_at} is not null)`,
+    ),
+    check(
+      'workspaces_custom_limits_object',
+      sql`${t.custom_limits} is null or jsonb_typeof(${t.custom_limits}) = 'object'`,
+    ),
+    index('workspaces_plan_id_idx').on(t.plan_id),
   ],
 );
 

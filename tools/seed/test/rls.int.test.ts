@@ -4,6 +4,7 @@ import { BRINDLE_BRAND, NORTHLIGHT, PEOPLE, type Person } from '../src/data';
 import { loadLocalEnvFile, localSupabase, requireKey } from '../src/env';
 import {
   FOUNDER_TABLES,
+  PUBLIC_TABLES,
   SHARED_TABLES,
   TABLE_NAMES,
   WORKER_TABLES,
@@ -129,7 +130,7 @@ it('covers every table in the public schema', async () => {
   const rows = await sql<{ tablename: string }[]>`
     select tablename from pg_tables where schemaname = 'public' order by tablename`;
   expect(rows.map((row) => row.tablename)).toEqual(
-    [...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES].sort(),
+    [...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES, ...PUBLIC_TABLES].sort(),
   );
 });
 
@@ -323,6 +324,65 @@ describe('step 04: tables outside any workspace', () => {
     const paused = await api(sessions[who], 'POST', 'rpc/collection_paused', {});
     expect(paused.status).toBe(200);
     expect(typeof paused.body).toBe('boolean');
+  });
+});
+
+describe('step 07: the plans', () => {
+  const PUBLIC_PLANS = ['brand', 'free', 'growth', 'scale', 'starter'];
+  const ids = (result: ApiResult) => (result.body as Row[]).map((row) => String(row.id)).sort();
+
+  it('shows the public plans to anyone, for /pricing', async () => {
+    const result = await api(null, 'GET', 'plans?select=id');
+    expect(result.status).toBe(200);
+    expect(ids(result)).toEqual(PUBLIC_PLANS);
+  });
+
+  it.each(['priya', 'tom'] as const)('shows %s every plan, the trial and the pilot included', async (who) => {
+    const result = await api(sessions[who], 'GET', 'plans?select=id');
+    expect(result.status).toBe(200);
+    expect(ids(result)).toEqual([...PUBLIC_PLANS, 'pilot', 'trial'].sort());
+  });
+
+  it('lets no one change a plan or add one', async () => {
+    const plan = { id: 'intruder', name: 'Intruder', kind: 'paid', audience: 'any', sort: 1, tracking: true };
+    expect(await api(null, 'POST', 'plans', { ...plan, white_label: true, blurb: 'x' })).toEqual(
+      refused(401, '42501'),
+    );
+    expect(await api(null, 'PATCH', 'plans?id=eq.starter', { projects_limit: 999 })).toEqual(
+      refused(401, '42501'),
+    );
+    expect(await api(sessions.priya, 'POST', 'plans', { ...plan, white_label: true, blurb: 'x' })).toEqual(
+      DENIED,
+    );
+    expect(await api(sessions.priya, 'PATCH', 'plans?id=eq.starter', { projects_limit: 999 })).toEqual(
+      DENIED,
+    );
+    expect(await api(sessions.priya, 'DELETE', 'plans?id=eq.starter')).toEqual(DENIED);
+    const [starter] = await sql<
+      { projects_limit: number }[]
+    >`select projects_limit from public.plans where id = 'starter'`;
+    expect(starter!.projects_limit).toBe(5);
+  });
+
+  it('keeps each workspace’s plan and usage to its own members', async () => {
+    const brindle = { p_workspace_id: workspaces.brindle.workspaceId };
+    expect(await api(sessions.priya, 'POST', 'rpc/plan_usage', brindle)).toEqual({
+      status: 403,
+      body: apiError({ code: '42501', hint: 'not_member' }),
+    });
+    expect(await api(sessions.priya, 'POST', 'rpc/choose_plan', { ...brindle, p_plan_id: 'trial' })).toEqual({
+      status: 403,
+      body: apiError({ code: '42501', hint: 'not_owner' }),
+    });
+    const own = await api(sessions.tom, 'POST', 'rpc/plan_usage', brindle);
+    expect(own.status).toBe(200);
+    expect(own.body).toEqual([expect.objectContaining({ plan_id: 'brand', projects_used: 1 })]);
+  });
+
+  it('refuses the plan functions without a session', async () => {
+    expect(
+      await api(null, 'POST', 'rpc/plan_usage', { p_workspace_id: workspaces.brindle.workspaceId }),
+    ).toEqual(refused(401, '42501'));
   });
 });
 
