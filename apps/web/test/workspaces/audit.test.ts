@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeAuditEntry, type AuditEntry } from '../../lib/workspaces/audit';
+import { OUR_TEAM, auditNames, describeAuditEntry, type AuditEntry } from '../../lib/workspaces/audit';
 
 const names = new Map([
   ['u1', 'Priya Shah'],
@@ -60,6 +60,70 @@ describe('the audit log in words (SP-32)', () => {
       'Priya Shah chose the Free plan',
     ],
     [entry('billing.changed', null, null), 'The system: billing.changed'],
+  ])('%#: %s', (row, words) => {
+    expect(describeAuditEntry(row, names)).toBe(words);
+  });
+});
+
+describe('the founders’ changes from /admin in the log (step 07 section 4.6)', () => {
+  const founder = 'f1';
+  const pilot = [
+    entry('member.added', founder, 'u1', { role: 'owner' }),
+    entry('pilot.created', founder, 'w1', {
+      name: 'Northlight Digital',
+      plan: 'pilot',
+      plan_name: 'Pilot',
+      ends_at: '2027-01-15T09:00:00Z',
+    }),
+  ];
+
+  it('reads as our team, never as a stranger, in a pilot set up for its Owner', () => {
+    const told = auditNames(pilot, names);
+    expect(pilot.map((row) => describeAuditEntry(row, told))).toEqual([
+      `${OUR_TEAM} added Priya Shah as Owner`,
+      `${OUR_TEAM} set up the workspace on the Pilot plan, ending 15 Jan 2027`,
+    ]);
+    // Without one of our changes in the log, an unknown author stays unknown.
+    expect(auditNames([pilot[0]!], names).has(founder)).toBe(false);
+  });
+
+  it.each([
+    [
+      entry('plan.set_by_founders', founder, 'w1', {
+        from: 'pilot',
+        plan: 'starter',
+        plan_name: 'Agency Starter',
+        ends_at: null,
+        custom_limits: null,
+      }),
+      `${OUR_TEAM} moved the workspace to the Agency Starter plan`,
+    ],
+    [
+      entry('plan.set_by_founders', founder, 'w1', {
+        plan: 'scale',
+        plan_name: 'Agency Scale',
+        custom_limits: { prompts: 1200 },
+      }),
+      `${OUR_TEAM} moved the workspace to the Agency Scale plan, with its own limits`,
+    ],
+    [
+      entry('plan.set_by_founders', founder, 'w1', {
+        plan: 'trial',
+        plan_name: '14-day trial',
+        ends_at: '2026-12-30T09:00:00Z',
+      }),
+      `${OUR_TEAM} moved the workspace to the 14-day trial, ending 30 Dec 2026`,
+    ],
+    [
+      entry('plan.extended', founder, 'w1', {
+        plan: 'trial',
+        plan_name: '14-day trial',
+        from: '2026-12-30T09:00:00Z',
+        ends_at: '2027-01-13T09:00:00Z',
+        days: 14,
+      }),
+      `${OUR_TEAM} extended the 14-day trial to 13 Jan 2027`,
+    ],
   ])('%#: %s', (row, words) => {
     expect(describeAuditEntry(row, names)).toBe(words);
   });

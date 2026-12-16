@@ -740,3 +740,231 @@ describe('plan_usage and the audit period', () => {
     });
   });
 });
+
+describe('the founders’ workspace tools on /admin (section 4.6, Gate 2)', () => {
+  /** A founder: a person listed in platform_admins. */
+  async function founder(tx: Tx): Promise<TestUser> {
+    const person = await createUser(tx, 'founder', { confirmed: true });
+    await tx`insert into public.platform_admins (user_id) values (${person.id})`;
+    return person;
+  }
+
+  const DAY = 86_400_000;
+  const nowOf = (tx: Tx) => tx<{ now: Date }[]>`select now() as now`.then(([row]) => row!.now.getTime());
+
+  const createPilot = (tx: Tx, user: TestUser, email: string, name = 'Northlight Digital', country = 'IN') =>
+    asUser(
+      tx,
+      user,
+      (as) => as<{ id: string }[]>`
+        select public.admin_create_pilot_workspace(${email}, ${name}, ${country}) as id`,
+    ).then(([row]) => row!.id);
+
+  const setPlan = (
+    tx: Tx,
+    user: TestUser,
+    workspaceId: string,
+    planId: string,
+    days: number | null = null,
+    limits: unknown = null,
+  ) =>
+    asUser(
+      tx,
+      user,
+      (as) => as`select plan_id, plan_started_at, plan_ends_at, custom_limits
+                 from public.admin_set_plan(${workspaceId}, ${planId}, ${days},
+                                            ${limits === null ? null : as.json(limits as never)})`,
+    ).then(([row]) => row!);
+
+  const extend = (tx: Tx, user: TestUser, workspaceId: string, days: number) =>
+    asUser(
+      tx,
+      user,
+      (as) => as<{ plan_ends_at: Date }[]>`
+        select plan_ends_at from public.admin_extend_plan(${workspaceId}, ${days})`,
+    ).then(([row]) => row!.plan_ends_at.getTime());
+
+  it('sets up a pilot workspace with 3 client projects and white-label for a confirmed account', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const us = await founder(tx);
+      const owner = await createUser(tx, 'agency', { confirmed: true, domain: 'northlight.example' });
+      const id = await createPilot(tx, us, ` ${owner.email.toUpperCase()} `, '  Northlight   Digital ', 'in');
+
+      const [workspace] = await tx<
+        { type: string; name: string; billing_country: string; plan_id: string; days: number }[]
+      >`
+        select type, name, billing_country, plan_id,
+               extract(epoch from plan_ends_at - plan_started_at)::integer / 86400 as days
+        from public.workspaces where id = ${id}`;
+      expect(workspace).toEqual({
+        type: 'agency',
+        name: 'Northlight Digital',
+        billing_country: 'IN',
+        plan_id: 'pilot',
+        days: 30,
+      });
+      // The Owner sees it when they sign in, with the pilot's terms.
+      expect(
+        await asUser(
+          tx,
+          owner,
+          (as) => as`select id, role from public.workspaces w join public.members m
+                                           on m.workspace_id = w.id where m.user_id = ${owner.id}`,
+        ),
+      ).toEqual([{ id, role: 'owner' }]);
+      expect(await usage(tx, owner, id)).toMatchObject({
+        plan_id: 'pilot',
+        kind: 'pilot',
+        white_label: true,
+        tracking: true,
+        ended: false,
+        projects_limit: 3,
+        prompts_limit: 100,
+        audits_limit: 10,
+      });
+      for (const name of ['Corvana', 'Plum', 'Brindle']) await addProject(tx, owner, id, name);
+      expect(await refusal(addProject(tx, owner, id, 'Halvora'))).toMatchObject({ hint: 'limit_projects' });
+      // The log says who did it: the founder set up the pilot, then added its Owner.
+      expect(
+        await tx`select action, actor_id, entity_id from public.audit_log where workspace_id = ${id} order by id`,
+      ).toEqual([
+        { action: 'pilot.created', actor_id: us.id, entity_id: id },
+        { action: 'member.added', actor_id: us.id, entity_id: owner.id },
+      ]);
+    });
+  });
+
+  it('refuses an address without a confirmed account, and anyone but the founders', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const us = await founder(tx);
+      const unconfirmed = await createUser(tx, 'unconfirmed');
+      const owner = await createUser(tx, 'agency', { confirmed: true });
+      const customer = await createUser(tx, 'customer', { confirmed: true });
+      const name = `Never Made ${randomUUID().slice(0, 8)}`;
+      for (const email of [unconfirmed.email, 'nobody@nowhere.example', '']) {
+        expect(await refusal(createPilot(tx, us, email, name))).toMatchObject({ hint: 'owner_unknown' });
+      }
+      expect(await refusal(createPilot(tx, us, owner.email, ' '))).toMatchObject({ hint: 'invalid_name' });
+      expect(await refusal(createPilot(tx, us, owner.email, name, 'India'))).toMatchObject({
+        hint: 'invalid_country',
+      });
+      expect(await refusal(createPilot(tx, customer, owner.email, name))).toMatchObject({
+        hint: 'not_founder',
+      });
+      await expect(
+        asAnon(tx, (as) => as`select public.admin_create_pilot_workspace(${owner.email}, 'X', 'IN')`),
+      ).rejects.toThrow(/permission denied/);
+      expect(await tx`select id from public.workspaces where name = ${name}`).toEqual([]);
+    });
+  });
+
+  it('changes a plan by hand, with a deal’s own limits, and extends a trial or pilot', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const us = await founder(tx);
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Lakeview Media', 'starter');
+      const now = await nowOf(tx);
+
+      // An Agency Scale deal: 1,200 prompts and audits not limited, over the plan's own.
+      expect(await setPlan(tx, us, ws.id, 'scale', null, { prompts: 1200, audits: null })).toMatchObject({
+        plan_id: 'scale',
+        plan_ends_at: null,
+        custom_limits: { prompts: 1200, audits: null },
+      });
+      expect(await usage(tx, owner, ws.id)).toMatchObject({
+        projects_limit: 40,
+        prompts_limit: 1200,
+        audits_limit: null,
+      });
+
+      // Back to a trial: 14 days from today, the deal's limits gone; then 7 days longer.
+      const trial = await setPlan(tx, us, ws.id, 'trial');
+      expect(trial).toMatchObject({ plan_id: 'trial', custom_limits: null });
+      expect((trial.plan_ends_at as Date).getTime() - now).toBe(14 * DAY);
+      expect(await extend(tx, us, ws.id, 7)).toBe(now + 21 * DAY);
+      // Once it has ended, an extension counts from today and tracking starts again (section 4.8).
+      await tx`update public.workspaces set plan_ends_at = now() - interval '3 days' where id = ${ws.id}`;
+      expect(await tracks(tx, ws.id)).toBe(false);
+      expect(await extend(tx, us, ws.id, 14)).toBe(now + 14 * DAY);
+      expect(await tracks(tx, ws.id)).toBe(true);
+      // A pilot of its own length.
+      expect(((await setPlan(tx, us, ws.id, 'pilot', 45)).plan_ends_at as Date).getTime() - now).toBe(
+        45 * DAY,
+      );
+
+      expect(
+        await tx`select action, details ->> 'plan' as plan from public.audit_log
+                 where workspace_id = ${ws.id} and actor_id = ${us.id} order by id`,
+      ).toEqual([
+        { action: 'plan.set_by_founders', plan: 'scale' },
+        { action: 'plan.set_by_founders', plan: 'trial' },
+        { action: 'plan.extended', plan: 'trial' },
+        { action: 'plan.extended', plan: 'trial' },
+        { action: 'plan.set_by_founders', plan: 'pilot' },
+      ]);
+    });
+  });
+
+  it('refuses a plan the workspace cannot have, days or limits that make no sense, and non-founders', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const us = await founder(tx);
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Lakeview Media', 'starter');
+      const brand = await createWorkspace(tx, owner, 'brand', 'Plum', 'brand');
+      const hint = async (work: Promise<unknown>) => (await refusal(work)).hint;
+
+      expect(await hint(setPlan(tx, us, ws.id, 'brand'))).toBe('plan_unavailable');
+      expect(await hint(setPlan(tx, us, brand.id, 'pilot'))).toBe('plan_unavailable');
+      expect(await hint(setPlan(tx, us, ws.id, 'nope'))).toBe('plan_unavailable');
+      expect(await hint(setPlan(tx, us, ws.id, 'starter', 30))).toBe('invalid_days');
+      expect(await hint(setPlan(tx, us, ws.id, 'trial', 0))).toBe('invalid_days');
+      for (const limits of [{ seats: 3 }, { prompts: -1 }, { prompts: 1.5 }, { prompts: '10' }, [1]]) {
+        expect(await hint(setPlan(tx, us, ws.id, 'scale', null, limits))).toBe('invalid_limits');
+      }
+      expect(await hint(setPlan(tx, us, randomUUID(), 'starter'))).toBe('workspace_not_found');
+      expect(await hint(extend(tx, us, ws.id, 14))).toBe('plan_has_no_end');
+      expect(await hint(extend(tx, us, ws.id, 0))).toBe('invalid_days');
+      expect(await hint(setPlan(tx, owner, ws.id, 'scale'))).toBe('not_founder');
+      expect(await hint(extend(tx, owner, ws.id, 14))).toBe('not_founder');
+      const [row] = await tx`select plan_id, custom_limits from public.workspaces where id = ${ws.id}`;
+      expect(row).toEqual({ plan_id: 'starter', custom_limits: null });
+    });
+  });
+
+  it('shows the founders every workspace with its Owner and usage, and no one else', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const us = await founder(tx);
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'starter');
+      await addProject(tx, owner, ws.id, 'Corvana');
+      const rows = await asUser(
+        tx,
+        us,
+        (as) => as`select * from public.admin_workspaces() where id = ${ws.id}`,
+      );
+      expect(rows).toEqual([
+        expect.objectContaining({
+          name: 'Northlight Digital',
+          type: 'agency',
+          status: 'active',
+          owner_email: owner.email,
+          plan_id: 'starter',
+          plan_name: 'Agency Starter',
+          projects_limit: 5,
+          projects_used: 1,
+          prompts_used: 0,
+          audits_used: 0,
+          custom_limits: null,
+        }),
+      ]);
+      expect(
+        await refusal(asUser(tx, owner, (as) => as`select * from public.admin_workspaces()`)),
+      ).toMatchObject({
+        hint: 'not_founder',
+      });
+      await expect(asAnon(tx, (as) => as`select * from public.admin_workspaces()`)).rejects.toThrow(
+        /permission denied/,
+      );
+    });
+  });
+});

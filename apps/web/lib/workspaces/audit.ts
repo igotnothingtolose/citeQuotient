@@ -1,3 +1,4 @@
+import { PRODUCT } from '@cq/ui';
 import { formatDate } from '../format';
 import type { AuditLogRow, MemberRole } from '../supabase/database';
 import { ROLE_LABELS } from './roles';
@@ -17,6 +18,42 @@ const roleLabel = (value: unknown): string =>
 
 const textOf = (value: unknown, fallback: string): string =>
   typeof value === 'string' && value !== '' ? value : fallback;
+
+/** Who the founders' changes from /admin read as (step 07 section 4.6). */
+export const OUR_TEAM = `The ${PRODUCT.name} team`;
+
+/** The founders' changes from /admin: pilots set up, plans changed by hand, trials extended. */
+const FOUNDER_ACTIONS: ReadonlySet<string> = new Set([
+  'pilot.created',
+  'plan.set_by_founders',
+  'plan.extended',
+]);
+
+/**
+ * The names the log is told with: the current team's, and our team's for whoever made one of the
+ * founders' changes, so a pilot's "added Priya Shah as Owner" reads as ours, not a stranger's.
+ */
+export function auditNames(
+  entries: readonly AuditEntry[],
+  team: ReadonlyMap<string, string>,
+): ReadonlyMap<string, string> {
+  const names = new Map(team);
+  for (const entry of entries) {
+    if (entry.actor_id && FOUNDER_ACTIONS.has(entry.action) && !names.has(entry.actor_id)) {
+      names.set(entry.actor_id, OUR_TEAM);
+    }
+  }
+  return names;
+}
+
+/** "the 14-day trial" or "the Agency Starter plan". */
+const planWords = (details: AuditEntry['details']): string =>
+  details.plan === 'trial'
+    ? `the ${textOf(details.plan_name, 'trial')}`
+    : `the ${textOf(details.plan_name, 'new')} plan`;
+
+const endingOf = (details: AuditEntry['details']): string =>
+  typeof details.ends_at === 'string' ? `, ending ${formatDate(details.ends_at)}` : '';
 
 /** "Asha Rao invited ravi@example.com as Member", given each current member's name by id. */
 export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string, string>): string {
@@ -59,6 +96,17 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
         ? `${actor} started the ${plan}${ends}`
         : `${actor} chose the ${plan} plan${ends}`;
     }
+    case 'pilot.created':
+      return `${OUR_TEAM} set up the workspace on ${planWords(details)}${endingOf(details)}`;
+    case 'plan.set_by_founders': {
+      const limits =
+        details.custom_limits && typeof details.custom_limits === 'object' ? ', with its own limits' : '';
+      return `${OUR_TEAM} moved the workspace to ${planWords(details)}${endingOf(details)}${limits}`;
+    }
+    case 'plan.extended':
+      return typeof details.ends_at === 'string'
+        ? `${OUR_TEAM} extended ${planWords(details)} to ${formatDate(details.ends_at)}`
+        : `${OUR_TEAM} extended ${planWords(details)}`;
     default:
       return `${actor}: ${entry.action}`;
   }

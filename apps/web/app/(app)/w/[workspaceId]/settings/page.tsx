@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { formatDate, formatDateTime } from '../../../../../lib/format';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
-import { describeAuditEntry } from '../../../../../lib/workspaces/audit';
+import { auditNames, describeAuditEntry } from '../../../../../lib/workspaces/audit';
 import { countryName } from '../../../../../lib/workspaces/countries';
 import { fetchTeam } from '../../../../../lib/workspaces/flows';
 import { ROLE_LABELS, canDeleteWorkspace, canManageTeam } from '../../../../../lib/workspaces/roles';
@@ -36,10 +36,13 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
       ])
     : [null, null];
   if (log?.error) throw new Error(`The audit log could not be read: ${log.error.message}`);
-  const names = new Map(
-    team?.ok
-      ? team.team.members.map((member) => [member.user_id, member.full_name ?? member.email] as const)
-      : [],
+  const names = auditNames(
+    log?.data ?? [],
+    new Map(
+      team?.ok
+        ? team.team.members.map((member) => [member.user_id, member.full_name ?? member.email] as const)
+        : [],
+    ),
   );
   const scheduled = workspace.status === 'deletion_scheduled' && workspace.deletionScheduledFor;
 

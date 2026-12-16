@@ -384,6 +384,31 @@ describe('step 07: the plans', () => {
       await api(null, 'POST', 'rpc/plan_usage', { p_workspace_id: workspaces.brindle.workspaceId }),
     ).toEqual(refused(401, '42501'));
   });
+
+  it('keeps the founders’ workspace tools to the founders, even for a workspace’s own Owner (section 4.6)', async () => {
+    const own = workspaces.northlight.workspaceId;
+    const calls: [string, Record<string, unknown>][] = [
+      ['rpc/admin_workspaces', {}],
+      ['rpc/admin_set_plan', { p_workspace_id: own, p_plan_id: 'scale', p_limits: { prompts: 100000 } }],
+      ['rpc/admin_extend_plan', { p_workspace_id: own, p_days: 365 }],
+      [
+        'rpc/admin_create_pilot_workspace',
+        { p_owner_email: PEOPLE.priya.email, p_name: 'Intruder', p_billing_country: 'IN' },
+      ],
+    ];
+    for (const [path, body] of calls) {
+      expect(await api(sessions.priya, 'POST', path, body)).toEqual({
+        status: 403,
+        body: apiError({ code: '42501', hint: 'not_founder' }),
+      });
+      expect(await api(null, 'POST', path, body)).toEqual(refused(401, '42501'));
+    }
+    const [row] = await sql<{ plan_id: string | null; custom_limits: unknown }[]>`
+      select plan_id, custom_limits from public.workspaces where id = ${own}`;
+    expect(row!.custom_limits).toBeNull();
+    expect(row!.plan_id).not.toBe('scale');
+    expect(await sql`select id from public.workspaces where name = 'Intruder'`).toEqual([]);
+  });
 });
 
 describe('step 07: guided setup’s site checks', () => {

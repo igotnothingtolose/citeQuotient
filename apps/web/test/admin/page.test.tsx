@@ -2,6 +2,7 @@ import { QUEUES } from '@cq/core';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
+import { PLANS, usageRow } from '../workspaces/plan-rows';
 
 const session = vi.hoisted(() => ({ requireConsentedUser: vi.fn(), getSessionUser: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
@@ -78,6 +79,8 @@ describe('/admin', () => {
     server.createClient.mockResolvedValue(db.client);
     session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
     db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
+    db.onRpc('admin_workspaces', { data: [], error: null });
+    db.on('plans', 'select', { data: PLANS, error: null });
   });
 
   it('asks for a signed-in person, and is not there for anyone but the founders', async () => {
@@ -160,5 +163,97 @@ describe('/admin', () => {
     db.on('ops_snapshots', 'select', { data: [snapshot({ taken_at: ago(20) })], error: null });
     const html = await render();
     expect(html).toContain('This snapshot is 20m 00s old.');
+  });
+});
+
+describe('/admin: workspaces, pilots and plans (step 07 section 4.6)', () => {
+  const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+  const workspace = (
+    id: string,
+    name: string,
+    type: 'agency' | 'brand',
+    usage: ReturnType<typeof usageRow>,
+    extra: Record<string, unknown> = {},
+  ) => ({
+    ...usage,
+    id,
+    name,
+    type,
+    status: 'active',
+    billing_country: 'IN',
+    created_at: daysAgo(10),
+    owner_email: `owner@${name.toLowerCase().replace(/\s+/g, '')}.example`,
+    custom_limits: null,
+    ...extra,
+  });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    db = fakeDb();
+    server.createClient.mockResolvedValue(db.client);
+    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
+    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
+    db.on('plans', 'select', { data: PLANS, error: null });
+  });
+
+  it('lists every workspace with its Owner, plan and usage against the limits', async () => {
+    db.onRpc('admin_workspaces', {
+      data: [
+        workspace(
+          'w-pilot',
+          'Northlight Digital',
+          'agency',
+          usageRow('pilot', daysAgo(10), { projects_used: 2, prompts_used: 40, audits_used: 3 }),
+        ),
+        workspace('w-scale', 'Lakeview Media', 'agency', usageRow('scale', daysAgo(40)), {
+          custom_limits: { prompts: 1200, audits: null },
+        }),
+        workspace('w-new', 'Brindle', 'brand', {
+          ...usageRow('brand', daysAgo(1)),
+          plan_id: null,
+          plan_name: null,
+          kind: null,
+          started_at: null,
+          ends_at: null,
+          period_start: null,
+          period_end: null,
+        }),
+      ],
+      error: null,
+    });
+    const html = await render();
+    expect(html).toContain('href="#workspaces"');
+    expect(html).toContain('Northlight Digital');
+    expect(html).toContain('owner@northlightdigital.example');
+    expect(html).toContain('Pilot · 20 days left');
+    expect(html).toContain('White-label');
+    expect(html).toContain('2 of 3 client projects');
+    expect(html).toContain('40 of 100 prompts');
+    expect(html).toContain('3 of 10 audits');
+    expect(html).toContain('Own limits: 1,200 prompts, audits not limited');
+    expect(html).toContain('Nothing can be added until the workspace has a plan.');
+    expect(html.match(/>Change plan</g)?.length).toBe(3 * 2);
+    // Only the pilot has an end to extend.
+    expect(html).toContain('The pilot ends on');
+    expect(html.match(/>Extend</g)?.length).toBe(2);
+    // An agency is offered the agency plans and the trial; a brand the brand plans.
+    expect(html).toContain('<option value="scale">Agency Scale</option>');
+    expect(html).toContain(
+      '<option value="free" selected="">Free</option><option value="brand">Brand</option>',
+    );
+    expect(html).not.toContain('<option value="brand">Brand</option><option value="starter">');
+  });
+
+  it('sets up pilots on the pilot plan’s terms, from the plans table', async () => {
+    db.onRpc('admin_workspaces', { data: [], error: null });
+    const html = await render();
+    expect(html).toContain('No workspaces yet');
+    expect(html).toContain('New pilot workspace');
+    expect(html).toContain(
+      'free for 30 days: 3 client projects, 100 prompts, 10 audits, white-label reports',
+    );
+    expect(html).toContain('Its Owner signs up and confirms their email first.');
+    expect(html).toContain('<option value="IN" selected="">India</option>');
+    expect(html).toContain('Create pilot workspace');
   });
 });
