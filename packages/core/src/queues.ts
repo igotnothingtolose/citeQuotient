@@ -35,11 +35,16 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
 
 /**
  * The jobs on each queue (step 04 section 4.7). Repeatable jobs are registered by the worker; the
- * pingback service adds `pingback` jobs to `collect`; step 08 and step 13 add their own schedules.
+ * pingback service adds `pingback` jobs to `collect`; step 13 adds the report schedule.
  */
 export const JOB_NAMES = {
   /** submit, every 30 seconds: post every due task, up to 100 a call. */
   submitDue: 'submit-due',
+  /**
+   * submit, every minute: open the tracking checks due in this hour (and catch up on the past
+   * day's), each prompt in its weekly slot or at the daily hour, and request their runs (step 08).
+   */
+  checksDue: 'checks-due',
   /** collect: one finished task, after DataForSEO's pingback (added by the pingback service). */
   pingback: 'dataforseo-pingback',
   /** collect: one task the sweeper found without a pingback, or never collected. */

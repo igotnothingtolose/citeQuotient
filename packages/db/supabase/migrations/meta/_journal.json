@@ -141,6 +141,20 @@
       "when": 1797427810560,
       "tag": "20261216133010_admin_workspaces",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797444715899,
+      "tag": "20261216181155_schedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797444720585,
+      "tag": "20261216181200_schedule_access",
+      "breakpoints": true
     }
   ]
 }

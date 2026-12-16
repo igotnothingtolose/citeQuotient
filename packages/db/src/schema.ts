@@ -1450,6 +1450,31 @@ export const setupRequests = pgTable(
   ],
 );
 
+// Tracking schedule (step 08) ---------------------------------------------------------------------
+
+/**
+ * The weekly slot of each question tracked anywhere (step 08 section 4.1; F2-07, SP-16): the prompt
+ * as keyed, location, language and device (`slotKey` in `@cq/adapters`), and the hour of the week,
+ * from 0 for Monday 00:00 UTC, its weekly checks run in. The first project to ask a question gives
+ * it its own slot; every later project asking it is placed in that hour, so their runs share one
+ * set of DataForSEO tasks. The scheduler alone reads and writes it: the Data API sees no rows, so
+ * nobody can learn who else tracks a prompt.
+ */
+export const scheduleSlots = pgTable(
+  'schedule_slots',
+  {
+    slot_key: text().primaryKey(),
+    hour_of_week: smallint().notNull(),
+    created_at: createdAt(),
+    /** The last hour a check was opened in this slot, so unused slots can be told apart. */
+    last_used_at: at(),
+  },
+  (t) => [
+    check('schedule_slots_key', sql`${t.slot_key} ~ '^[0-9a-f]{64}$'`),
+    check('schedule_slots_hour', sql`${t.hour_of_week} between 0 and 167`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -1497,3 +1522,4 @@ export type MetricValueRow = typeof metricValues.$inferSelect;
 export type NoiseParamRow = typeof noiseParams.$inferSelect;
 export type MetricRequest = typeof metricRequests.$inferSelect;
 export type SetupRequest = typeof setupRequests.$inferSelect;
+export type ScheduleSlot = typeof scheduleSlots.$inferSelect;

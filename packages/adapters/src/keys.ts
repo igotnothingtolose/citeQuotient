@@ -37,6 +37,24 @@ export function cacheKey(request: AnswerRequest, at: Date): string {
   return createHash('sha256').update(JSON.stringify(parts)).digest('hex');
 }
 
+/**
+ * The question a check asks, whatever the engine and the hour: the prompt as keyed, location,
+ * language and device. The scheduler places every project asking the same question in the same
+ * hour (step 08, F2-07), so their cache keys match and the answers are fetched once (SP-16).
+ */
+export function slotKey(
+  request: Pick<AnswerRequest, 'prompt_text' | 'location_code' | 'language_code' | 'device'>,
+): string {
+  const parts = [
+    'slot',
+    promptForKey(request.prompt_text),
+    request.location_code,
+    request.language_code,
+    request.device,
+  ];
+  return createHash('sha256').update(JSON.stringify(parts)).digest('hex');
+}
+
 export function uniqueKey(cache: string, runIndex: number, attempt = 1): string {
   if (!/^[0-9a-f]{64}$/.test(cache)) throw new RangeError('uniqueKey needs a cache key');
   if (!Number.isInteger(runIndex) || runIndex < 1) throw new RangeError('runIndex starts at 1');

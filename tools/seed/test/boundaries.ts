@@ -362,6 +362,7 @@ export const WORKER_TABLES = [
   'robots_cache',
   'domain_classes',
   'llm_batches',
+  'schedule_slots',
 ] as const;
 /** Step 07's plans: anyone reads the public ones (for /pricing), signed-in people every one; no one writes. */
 export const PUBLIC_TABLES = ['plans'] as const;
