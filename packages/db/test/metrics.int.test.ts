@@ -65,6 +65,9 @@ const MODEL: Readonly<Record<Engine, string | null>> = {
   ai_mode: null,
 };
 
+/** A jsonb parameter: postgres.js encodes the value itself, so it must not be a JSON string already. */
+const jsonb = (tx: Tx, value: unknown) => tx.json(value as postgres.JSONValue);
+
 const brand = (position: number, brandId: string, name: string, role: 'client' | 'rival'): StoredBrand => ({
   position,
   brand_id: brandId,
@@ -128,8 +131,8 @@ async function weekCheck(
       await tx`
         insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, brands,
                                         no_sources, cited_not_named, named_not_cited, llm, facts_hash)
-        values (${c.ws.id}, ${c.rows.projectId}, ${answer!.id}, '05.1', 'complete', ${JSON.stringify(brands)}::jsonb,
-                true, false, false, '{}', 'none')`;
+        values (${c.ws.id}, ${c.rows.projectId}, ${answer!.id}, '05.1', 'complete',
+                ${jsonb(tx, brands)}, true, false, false, '{}', 'none')`;
       answerIds.push(answer!.id);
     }
   }
