@@ -71,12 +71,16 @@ describe('prompt suggestions (F8-06)', () => {
     expect(suggestions.find((p) => p.text === 'best crm software in India')?.branded).toBe(false);
   });
 
-  it('read the client’s aliases as the matcher does', () => {
+  it('read the client’s names as the prompt editor does (F2-03)', () => {
     expect(brandedBy('is kylas good for real estate', 'Kylas')).toBe(true);
     expect(brandedBy('best crm for real estate', 'Kylas')).toBe(false);
     expect(brandedBy('plum skincare kaisa hai', 'Plum Goodness', [{ alias: 'Plum' }])).toBe(true);
     // An everyday word counts only with its capitals.
-    expect(brandedBy('best plum moisturiser', 'Plum', [{ alias: 'Plum', matchCase: true }])).toBe(false);
+    const plum = [{ alias: 'Plum', matchCase: true }];
+    expect(brandedBy('best plum moisturiser', 'Plum Goodness', plum)).toBe(false);
+    expect(brandedBy('is Plum moisturiser good', 'Plum Goodness', plum)).toBe(true);
+    // The brand's own name counts in any case, as the prompt editor reads it.
+    expect(brandedBy('best plum moisturiser', 'Plum', plum)).toBe(true);
   });
 
   it('use an audit’s questions instead of the templates', () => {

@@ -1,13 +1,13 @@
-import type { Language, Market } from '@cq/core';
-import { AliasMatcher, type AliasSpec } from '@cq/extraction/matcher';
+import { isBrandedPrompt, type AliasRule, type Language, type Market } from '@cq/core';
 
 /**
  * Prompt suggestions (step 07 section 4.2; F8-06): a project's first prompts, from an audit's
  * questions once step 10 runs audits, or from category templates for each intent — discovery,
  * comparison, problem, price and brand — in the project's languages. Templates follow the
  * prototype's drafted questions and, for Hinglish and Hindi, the phrasing of `prompts.csv`. Each
- * starts weekly; a prompt naming one of the client's aliases is branded and kept out of the
- * headline numbers (F2-03), as brand questions always are.
+ * starts weekly; a prompt naming the client or one of its aliases is branded and kept out of the
+ * headline numbers (F2-03), by the rule the prompt editor uses (`isBrandedPrompt`), as brand
+ * questions always are.
  */
 
 export const PROMPT_INTENTS = ['discovery', 'comparison', 'problem', 'price', 'brand'] as const;
@@ -45,7 +45,7 @@ export interface PromptInput {
   /** Rival names, as setup lists them. */
   readonly rivals: readonly string[];
   /** The client's aliases as confirmed, for the branded mark. */
-  readonly aliases?: readonly AliasSpec[];
+  readonly aliases?: readonly AliasRule[];
   /** An audit's questions (step 10): used instead of the templates. */
   readonly auditQuestions?: readonly AuditQuestion[];
 }
@@ -138,10 +138,12 @@ const PRICE_WORDS: Readonly<Record<Language, Readonly<Record<Market, string>>>> 
 
 const tidy = (value: string): string => value.replace(/\s+/g, ' ').trim();
 
-/** Whether a prompt names the client by one of its aliases, as the alias matcher reads it. */
-export function brandedBy(text: string, brand: string, aliases: readonly AliasSpec[] = []): boolean {
-  const matcher = new AliasMatcher([{ id: 'client', name: brand, role: 'client', aliases }]);
-  return matcher.match(text).mentions.length > 0;
+/**
+ * Whether a prompt names the client: its name or a confirmed alias, each with its case rule, as
+ * the prompt editor marks prompts (F2-03).
+ */
+export function brandedBy(text: string, brand: string, aliases: readonly AliasRule[] = []): boolean {
+  return isBrandedPrompt(text, [{ alias: brand }, ...aliases]);
 }
 
 /** The suggested prompts, one per template that fits, by language then intent; each text once. */
