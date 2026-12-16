@@ -120,6 +120,20 @@ export type AdminWorkspaceRow = PlanUsageRow & {
   custom_limits: Record<string, number | null> | null;
 };
 
+/** admin_tracking_volume: a project's tracked prompts, for the planned volume on /admin (step 08). */
+export type AdminTrackingVolumeRow = {
+  workspace_id: string;
+  workspace_name: string;
+  workspace_type: WorkspaceType;
+  plan_name: string | null;
+  /** Whether the workspace's plan tracks at all; the scheduler skips the rest. */
+  tracking: boolean;
+  project_id: string;
+  project_name: string;
+  weekly_prompts: number;
+  daily_prompts: number;
+};
+
 /** The founders' own limits for a workspace, over its plan's: a whole number, or null for not limited. */
 export type CustomLimits = Partial<
   Record<'projects' | 'prompts' | 'daily_prompts' | 'audits', number | null>
@@ -497,6 +511,8 @@ export type Database = {
       resolve_ops_alert: { Args: { p_id: string }; Returns: undefined };
       /** Founders only (step 07 section 4.6): every workspace with its Owner, plan and usage. */
       admin_workspaces: { Args: Record<PropertyKey, never>; Returns: AdminWorkspaceRow[] };
+      /** Founders only (step 08): every active project's weekly and daily prompts. */
+      admin_tracking_volume: { Args: Record<PropertyKey, never>; Returns: AdminTrackingVolumeRow[] };
       /** Founders only: an agency's pilot workspace for a confirmed account; returns its id. */
       admin_create_pilot_workspace: {
         Args: { p_owner_email: string; p_name: string; p_billing_country: string };

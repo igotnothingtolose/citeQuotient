@@ -154,6 +154,14 @@ jobs:
       - name: RLS suite (pnpm test:rls)
         run: pnpm test:rls
 
+      # Step 08's acceptance fixtures into the seeded Northlight workspace, twice: the second run must
+      # replace the first. After the RLS suite, whose Data API reads stay within one page of rows.
+      # Nothing is sent to DataForSEO or an LLM.
+      - name: Seed the acceptance fixtures (pnpm seed:spec)
+        run: |
+          pnpm seed:spec
+          pnpm seed:spec
+
   secrets:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest

@@ -80,6 +80,7 @@ describe('/admin', () => {
     session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
     db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
     db.onRpc('admin_workspaces', { data: [], error: null });
+    db.onRpc('admin_tracking_volume', { data: [], error: null });
     db.on('plans', 'select', { data: PLANS, error: null });
   });
 
@@ -156,7 +157,8 @@ describe('/admin', () => {
     expect(html).toContain('No snapshot yet');
     expect(html).toContain('Not read');
     expect(html).toContain('No dead letters');
-    expect(html).not.toContain('$0.00');
+    // No unknown amount shows as zero; the planned volume's "$0.0017 an answer" is a rate, not one.
+    expect(html).not.toMatch(/\$0\.00(?!\d)/);
   });
 
   it('warns when the workers’ monitor has stopped writing snapshots', async () => {
@@ -194,6 +196,7 @@ describe('/admin: workspaces, pilots and plans (step 07 section 4.6)', () => {
     session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
     db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
     db.on('plans', 'select', { data: PLANS, error: null });
+    db.onRpc('admin_tracking_volume', { data: [], error: null });
   });
 
   it('lists every workspace with its Owner, plan and usage against the limits', async () => {
@@ -255,5 +258,53 @@ describe('/admin: workspaces, pilots and plans (step 07 section 4.6)', () => {
     expect(html).toContain('Its Owner signs up and confirms their email first.');
     expect(html).toContain('<option value="IN" selected="">India</option>');
     expect(html).toContain('Create pilot workspace');
+  });
+});
+
+describe('/admin: the planned tracking volume (step 08 section 7)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    db = fakeDb();
+    server.createClient.mockResolvedValue(db.client);
+    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
+    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
+    db.on('plans', 'select', { data: PLANS, error: null });
+    db.onRpc('admin_workspaces', { data: [], error: null });
+  });
+
+  const row = (project: string, name: string, weekly: number, daily: number, tracking = true) => ({
+    workspace_id: '6f1c2a3b-0000-4000-8000-000000000009',
+    workspace_name: 'Fernhill Growth Partners',
+    workspace_type: 'agency',
+    plan_name: tracking ? 'Agency Growth' : 'Free',
+    tracking,
+    project_id: project,
+    project_name: name,
+    weekly_prompts: weekly,
+    daily_prompts: daily,
+  });
+
+  it('plans a Growth-sized project at the volume formula’s answers and cost (F2-18)', async () => {
+    db.onRpc('admin_tracking_volume', {
+      data: [
+        row('7a2b3c4d-0000-4000-8000-0000000000a1', 'Ledgerline', 270, 30),
+        row('7a2b3c4d-0000-4000-8000-0000000000a2', 'Untracked brand', 4, 0, false),
+      ],
+      error: null,
+    });
+    const html = await render();
+    expect(html).toContain('Tracking volume, planned');
+    expect(html).toContain(
+      '$0.0017 an answer (DataForSEO’s $0.0012 and up to $0.0005 of extraction), 4.33 weeks',
+    );
+    expect(html).toContain('270 weekly · 30 daily');
+    expect(html).toContain('Daily prompts every day at 02:00 UTC');
+    expect(html).toContain('17,629<br/><span class="small muted">24,829 at 3 daily runs</span>');
+    expect(html).toContain('$29.97<br/><span class="small muted">$42.21 at 3 daily runs</span>');
+    expect(html).toContain('Free, which does not track');
+    expect(html).toContain('Not tracked');
+    // The untracked project adds nothing to the total.
+    expect(html).toContain('<b>1</b> project tracked, weekly checks on');
+    expect(html).toContain('<b>17,629</b> answers and <b>$29.97</b> a month planned');
   });
 });

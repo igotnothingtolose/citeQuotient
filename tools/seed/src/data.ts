@@ -38,6 +38,8 @@ export interface PromptSpec {
   readonly text: string;
   readonly intent: Intent;
   readonly language: Language;
+  /** Weekly unless said otherwise; daily needs Agency Growth (step 08, F2-06). */
+  readonly schedule?: 'weekly' | 'daily';
 }
 
 export interface ProjectSpec {
