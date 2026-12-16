@@ -132,7 +132,15 @@ export async function choosePlanAction(_previous: FormState, formData: FormData)
   );
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
-  redirect(`/w/${caller.workspace.id}`);
+  // Guided project setup comes next on a plan that tracks (section 4.1; step 10's audit will come
+  // first once it lands). The Free plan has no projects, so its workspace opens instead.
+  const { data: plan } = await caller.supabase
+    .from('plans')
+    .select('tracking, projects_limit')
+    .eq('id', result.workspace.plan_id ?? '')
+    .maybeSingle();
+  const setup = plan?.tracking === true && plan.projects_limit !== 0;
+  redirect(setup ? `/w/${caller.workspace.id}/projects/new` : `/w/${caller.workspace.id}`);
 }
 
 export async function requestDeletionAction(_previous: FormState, formData: FormData): Promise<FormState> {
