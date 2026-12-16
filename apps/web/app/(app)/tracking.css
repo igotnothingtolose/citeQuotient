@@ -166,6 +166,42 @@ a.kcell:hover {
   font-style: italic;
 }
 
+/* Each cell's label for the client (step 06): who wins the question on that engine */
+.lbl-strong {
+  background: var(--mist);
+}
+.lbl-weak {
+  background: color-mix(in srgb, var(--mist) 55%, transparent);
+}
+.lbl-missing {
+  background: var(--warn-bg);
+}
+.lbl-open {
+  background: transparent;
+}
+.legend i.sw-strong {
+  background: var(--mist);
+  border: 1px solid var(--acc);
+}
+.legend i.sw-weak {
+  background: color-mix(in srgb, var(--mist) 55%, transparent);
+  border: 1px solid var(--acc-line);
+}
+.legend i.sw-missing {
+  background: var(--warn-bg);
+}
+.legend i.sw-open {
+  border: 1px dashed var(--r2);
+}
+.selcol {
+  width: 34px;
+}
+.selcol input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+}
+
 /* Legends and bars */
 .legend {
   display: flex;

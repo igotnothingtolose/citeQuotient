@@ -1,103 +1,33 @@
-import { LANGUAGE_LABELS, MARKET_LABELS } from '@cq/core';
+import { nextCheckAt, remaining, weeklySlotOf, type MetricRow } from '@cq/core';
 import type { Metadata } from 'next';
-import { formatDate } from '../../../../../../../lib/format';
 import { createClient } from '../../../../../../../lib/supabase/server';
+import { answersHref } from '../../../../../../../lib/tracking/filters';
+import { promptCells, promptsCsv, sensitivityNotice } from '../../../../../../../lib/tracking/prompts';
+import { fetchMetricWeeks, fetchProjectBrands, fetchRows } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { getPlanUsage } from '../../../../../../../lib/workspaces/plans';
 import {
   fetchClientAliases,
   fetchPromptVersions,
   promptHistories,
   requireProject,
-  type PromptHistory,
 } from '../../../../../../../lib/workspaces/projects';
+import { CopyButton } from '../../../../../shell/copy-button';
+import { Icon } from '../../../../../shell/icons';
 import { Empty, PageHead } from '../../../../../shell/parts';
-import { PromptEditor } from './prompt-editor';
+import { AddPrompt } from './add-prompt';
+import { PromptTable, type TablePrompt } from './prompt-table';
 
 export const metadata: Metadata = { title: 'Prompts' };
 
-const capitalise = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
-
-function PromptRows({
-  prompts,
-  workspaceId,
-  aliases,
-}: {
-  prompts: readonly PromptHistory[];
-  workspaceId: string;
-  aliases: Parameters<typeof PromptEditor>[0]['aliases'];
-}) {
-  return (
-    <div className="tblwrap">
-      <table className="tbl">
-        <thead>
-          <tr>
-            <th>Prompt</th>
-            <th>Schedule</th>
-            <th>
-              <span className="sr">Edit</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {prompts.map(({ id, current, versions }) => (
-            <tr key={id} className={current.status === 'paused' ? 'dim' : undefined}>
-              <td style={{ minWidth: 240 }}>
-                <b lang={current.language === 'hi' ? 'hi' : undefined}>{current.text}</b>
-                <div className="row mt8" style={{ gap: 6 }}>
-                  <span className="tag b">{capitalise(current.intent)}</span>
-                  {current.is_branded ? <span className="tag info">Branded · reported apart</span> : null}
-                  {current.language !== 'en' ? (
-                    <span className="tag">{LANGUAGE_LABELS[current.language]}</span>
-                  ) : null}
-                  {current.status === 'paused' ? <span className="tag">Paused</span> : null}
-                  {current.version > 1 ? <span className="tag b">v{current.version}</span> : null}
-                </div>
-                {versions.length > 1 ? (
-                  <details className="mt8 small">
-                    <summary>Version history ({versions.length})</summary>
-                    <ol className="history">
-                      {versions.map((version) => (
-                        <li key={version.id}>
-                          <span className="muted">
-                            v{version.version} · {formatDate(version.created_at)}
-                            {version.superseded_at
-                              ? ` · replaced ${formatDate(version.superseded_at)}`
-                              : ' · current'}
-                          </span>
-                          <br />
-                          <span lang={version.language === 'hi' ? 'hi' : undefined}>{version.text}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </details>
-                ) : null}
-              </td>
-              <td className="small">
-                {capitalise(current.schedule)}
-                <br />
-                <span className="muted">{MARKET_LABELS[current.country]}</span>
-              </td>
-              <td>
-                <PromptEditor
-                  workspaceId={workspaceId}
-                  promptId={current.id}
-                  text={current.text}
-                  version={current.version}
-                  aliases={aliases}
-                />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+/** The weeks of metric rows the table reads: the latest check of every prompt checked lately. */
+const CELL_WEEKS = 2;
 
 /**
- * The prompts a project tracks (F2-02), with each one's versions (F2-20). Branded prompts name the
- * client and are listed apart, outside the headline numbers (F2-03, F2-04). Results per engine
- * arrive with tracking (step 08).
+ * The prompts a project tracks (F2-02, step 08 sections 4.3 and 4.5), as the prototype lays them
+ * out: the smallest change they can detect (F2-05), and per prompt its fields, its versions (F2-20)
+ * and how many runs of its latest check named the client on each engine (F2-12), each count
+ * linking to its answers (F2-17). Branded prompts are marked and reported apart (F2-03, F2-04).
  */
 export default async function PromptsPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/prompts'>) {
   const { workspaceId, projectId } = await props.params;
@@ -107,47 +37,111 @@ export default async function PromptsPage(props: PageProps<'/w/[workspaceId]/pro
   );
   const project = await requireProject(workspace.id, projectId);
   const supabase = await createClient();
-  const [rows, aliases] = await Promise.all([
+  const [versions, aliases, brands, usage] = await Promise.all([
     fetchPromptVersions(supabase, project.id),
     fetchClientAliases(supabase, project.id),
+    fetchProjectBrands(supabase, project.id),
+    getPlanUsage(workspace.id),
   ]);
-  const prompts = promptHistories(rows);
-  const tracked = prompts.filter((prompt) => !prompt.current.is_branded);
-  const branded = prompts.filter((prompt) => prompt.current.is_branded);
+  const client = brands.find((brand) => brand.role === 'client') ?? null;
+  const clientName = client?.name ?? project.name;
+  const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id, CELL_WEEKS) : [];
+  const rows: MetricRow[] =
+    weeks.length > 0
+      ? await fetchRows(supabase, project.id, {
+          weeks,
+          metrics: ['mention_rate', 'cell'],
+          grain: 'prompt',
+          engines: true,
+        })
+      : [];
+
+  const base = `/w/${workspace.id}/projects/${project.id}`;
+  const prompts: TablePrompt[] = promptHistories(versions).map(({ id, current, versions: history }) => {
+    const cells = promptCells(rows, current, { id: client?.id ?? '', name: clientName }).map((cell) => ({
+      ...cell,
+      href:
+        cell.checkId && cell.named !== null
+          ? answersHref(base, { check: cell.checkId, engine: cell.engine })
+          : null,
+    }));
+    return {
+      id,
+      current,
+      versions: history,
+      cells,
+      queued: current.status === 'active' && cells.every((cell) => cell.checkId === null),
+    };
+  });
+  const active = prompts.filter(({ current }) => current.status === 'active');
+  const nonBranded = active.filter(({ current }) => !current.is_branded).length;
+  const branded = active.length - nonBranded;
+  const paused = prompts.length - active.length;
+  const notice = sensitivityNotice(nonBranded, {
+    limit: usage.limits.daily_prompts,
+    used: usage.used.daily_prompts,
+  });
+  const dailyAllowed = usage.limits.daily_prompts === null || usage.limits.daily_prompts > 0;
+  const limit = usage.limits.prompts;
+  const workspaceUse =
+    limit === null
+      ? `${usage.used.prompts} prompts tracked across the workspace`
+      : `${usage.used.prompts} of ${limit} prompts used across the workspace`;
+  const csv = promptsCsv(prompts.map(({ current, cells }) => ({ prompt: current, cells })));
+
+  const addPrompt = (
+    <AddPrompt
+      workspaceId={workspace.id}
+      projectId={project.id}
+      clientName={clientName}
+      language={project.language}
+      country={project.market}
+      aliases={aliases}
+      promptsLeft={remaining(limit, usage.used.prompts)}
+      promptsLimit={limit}
+      planName={usage.planName}
+      dailyAllowed={dailyAllowed}
+      nextCheck={nextCheckAt('weekly', weeklySlotOf(project.id), new Date()).toISOString()}
+    />
+  );
 
   return (
     <div className="wrap">
       <PageHead
         title="Prompts"
-        sub={`${tracked.length} non-branded and ${branded.length} branded ${prompts.length === 1 ? 'prompt' : 'prompts'} for ${project.name}`}
+        sub={`${nonBranded} non-branded and ${branded} branded ${active.length === 1 ? 'prompt' : 'prompts'} for ${clientName}${paused > 0 ? ` · ${paused} paused` : ''} · ${workspaceUse}`}
+        actions={
+          <>
+            {prompts.length > 0 ? <CopyButton text={csv} label="Copy CSV" /> : null}
+            {addPrompt}
+          </>
+        }
       />
       {prompts.length === 0 ? (
         <div className="card">
           <Empty title="No prompts yet">
-            Prompts are the questions buyers ask AI answer engines. They are added during guided setup.
+            Prompts are the questions buyers ask AI answer engines. Add the ones {clientName}’s buyers ask.
           </Empty>
         </div>
       ) : (
         <>
-          {tracked.length > 0 ? (
-            <PromptRows prompts={tracked} workspaceId={workspace.id} aliases={aliases} />
-          ) : null}
-          {branded.length > 0 ? (
-            <section className="mt24">
-              <div className="card-h">
-                <div className="t">
-                  <h3>Branded prompts</h3>
-                  <p>
-                    These name {project.name}, so they are reported apart and kept out of the headline
-                    numbers.
-                  </p>
-                </div>
-              </div>
-              <PromptRows prompts={branded} workspaceId={workspace.id} aliases={aliases} />
-            </section>
-          ) : null}
+          <div className={`banner ${notice.warn ? 'warn' : 'acc'}`}>
+            <Icon name={notice.warn ? 'warn' : 'info'} />
+            <div className="t">
+              <b>{notice.title}</b> {notice.body}
+            </div>
+          </div>
+          <PromptTable
+            workspaceId={workspace.id}
+            clientName={clientName}
+            prompts={prompts}
+            aliases={aliases}
+            dailyAllowed={dailyAllowed}
+          />
           <p className="small muted mt12">
-            Editing a prompt saves a new version; the old version stays readable in its history.
+            Each cell shows how many of the 3 runs named {clientName} in the latest check; for a daily prompt,
+            the runs of its last 3 days. Click any cell to read those answers. Editing a prompt saves a new
+            version; its trend restarts at the edit and history is kept.
           </p>
         </>
       )}

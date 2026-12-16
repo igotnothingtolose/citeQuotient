@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aliasScript, isBrandedPrompt } from '../src';
+import { aliasScript, brandedAliasOf, isBrandedPrompt } from '../src';
 
 describe('isBrandedPrompt (F2-03)', () => {
   const corvana = [{ alias: 'Corvana' }, { alias: 'Corvana CRM' }, { alias: 'कोर्वाना' }];
@@ -38,5 +38,16 @@ describe('aliasScript', () => {
     expect(aliasScript('कोर्वाना')).toBe('devanagari');
     expect(aliasScript('Corvana')).toBe('latin');
     expect(aliasScript("Re'equil")).toBe('latin');
+  });
+});
+
+describe('brandedAliasOf (F2-03, the prompt dialogs)', () => {
+  it('names the alias a prompt contains, by the same whole-word rule', () => {
+    const aliases = [{ alias: 'Corvana' }, { alias: ' Corvana CRM ' }, { alias: 'PLUM', matchCase: true }];
+    expect(brandedAliasOf('is corvana crm any good', aliases)).toBe('Corvana');
+    expect(brandedAliasOf('best crm for a plumber', [{ alias: 'Plum' }])).toBeNull();
+    expect(brandedAliasOf('plum vs mamaearth', aliases)).toBeNull();
+    expect(brandedAliasOf('PLUM vs Mamaearth', aliases)).toBe('PLUM');
+    expect(brandedAliasOf('anything', [{ alias: '  ' }])).toBeNull();
   });
 });

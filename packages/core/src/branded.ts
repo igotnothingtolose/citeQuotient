@@ -26,8 +26,13 @@ export function aliasScript(alias: string): AliasScript {
  * count as word characters. Without `matchCase`, case is ignored.
  */
 export function isBrandedPrompt(text: string, aliases: readonly AliasRule[]): boolean {
+  return brandedAliasOf(text, aliases) !== null;
+}
+
+/** The first alias `text` names, by the same rule, as the prompt dialogs quote it; null if none. */
+export function brandedAliasOf(text: string, aliases: readonly AliasRule[]): string | null {
   const haystack = text.normalize('NFC');
-  return aliases.some(({ alias, matchCase = false }) => {
+  const found = aliases.find(({ alias, matchCase = false }) => {
     const needle = alias.normalize('NFC').trim();
     if (needle === '') return false;
     const pattern = new RegExp(
@@ -36,4 +41,5 @@ export function isBrandedPrompt(text: string, aliases: readonly AliasRule[]): bo
     );
     return pattern.test(haystack);
   });
+  return found ? found.alias.normalize('NFC').trim() : null;
 }
