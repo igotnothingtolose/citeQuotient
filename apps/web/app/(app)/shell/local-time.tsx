@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { formatDateTime } from '../../../lib/format';
+import { formatDate, formatDateTime } from '../../../lib/format';
 
 const LOCAL = new Intl.DateTimeFormat(undefined, {
   weekday: 'short',
@@ -12,6 +12,8 @@ const LOCAL = new Intl.DateTimeFormat(undefined, {
   timeZoneName: 'short',
 });
 
+const LOCAL_DAY = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+
 const never = () => () => undefined;
 
 /**
@@ -19,11 +21,17 @@ const never = () => () => undefined;
  * zone). The server knows no zone, so the page first shows UTC, labelled, and the browser swaps in
  * local time as it hydrates.
  */
-export function LocalTime({ iso }: { iso: string }) {
+export function LocalTime({
+  iso,
+  day = false,
+}: {
+  iso: string;
+  /** The day alone, as "Tue, 22 Dec". */ day?: boolean;
+}) {
   const local = useSyncExternalStore(
     never,
-    () => LOCAL.format(new Date(iso)),
+    () => (day ? LOCAL_DAY : LOCAL).format(new Date(iso)),
     () => null,
   );
-  return <time dateTime={iso}>{local ?? formatDateTime(iso)}</time>;
+  return <time dateTime={iso}>{local ?? (day ? formatDate(iso) : formatDateTime(iso))}</time>;
 }
