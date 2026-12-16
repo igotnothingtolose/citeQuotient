@@ -1,3 +1,4 @@
+import { EXTRACTION_BUDGET_MICROS } from '../extraction';
 import { DAILY_RUNS_PER_CHECK, ENGINES, RUNS_PER_CHECK } from '../scope';
 import type { MetricAnswer } from './input';
 
@@ -24,8 +25,27 @@ export function monthlyAnswers(input: {
   return { weekly, daily, total: weekly + daily };
 }
 
+/**
+ * What a tracked answer is planned to cost (step 08's cost check): DataForSEO's standard-queue
+ * task ($0.0012, as the adapters charge it) and the extraction budget ($0.0005, SP-24).
+ */
+export const PLANNED_TASK_MICROS = 1200;
+export const PLANNED_ANSWER_MICROS = PLANNED_TASK_MICROS + EXTRACTION_BUDGET_MICROS;
+
+/** A month's tracked answers and their planned cost, in millionths of a US dollar (F2-18). */
+export function monthlyCost(input: Parameters<typeof monthlyAnswers>[0]): {
+  readonly answers: number;
+  readonly micros: number;
+} {
+  const answers = Math.round(monthlyAnswers(input).total);
+  return { answers, micros: answers * PLANNED_ANSWER_MICROS };
+}
+
 /** A daily value is shown over this many daily runs, so it has a range like a weekly one. */
 export const DAILY_RANGE_RUNS = 3;
+
+/** The daily checks a daily value reads: as many days as it takes to make its runs (3 at one run a day). */
+export const DAILY_WINDOW_CHECKS = Math.ceil(DAILY_RANGE_RUNS / DAILY_RUNS_PER_CHECK);
 
 /**
  * The range rule for daily prompts (G5): with one run a day (FD-05) a single day has no range, so
@@ -35,8 +55,10 @@ export const DAILY_RANGE_RUNS = 3;
  * their own run index only when a day has several runs.
  */
 export function dailyWindow(days: readonly (readonly MetricAnswer[])[]): MetricAnswer[] {
-  const window = days.slice(-DAILY_RANGE_RUNS);
+  const window = days.slice(-DAILY_WINDOW_CHECKS);
+  // Runs 1, 2 and 3 at one run a day, so a daily prompt sits beside weekly ones in a week's roll-up.
+  const perDay = Math.max(DAILY_RUNS_PER_CHECK, ...window.flat().map((answer) => answer.run));
   return window.flatMap((answers, index) =>
-    answers.map((answer) => ({ ...answer, run: index * RUNS_PER_CHECK + answer.run })),
+    answers.map((answer) => ({ ...answer, run: index * perDay + answer.run })),
   );
 }

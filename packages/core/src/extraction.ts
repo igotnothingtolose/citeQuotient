@@ -1,5 +1,6 @@
 import type { CitationKind } from './answers';
 import type { CitationClass, SourceSubtype } from './citations';
+import type { Engine } from './scope';
 
 /** How an answer presents a brand (SP-20). */
 export const SENTIMENTS = ['positive', 'neutral', 'negative'] as const;
@@ -49,6 +50,21 @@ export const EXTRACTION_GATES = {
   brandRecall: 0.9,
   sentimentAgreement: 0.8,
 } as const;
+
+/** Where an engine stands against the sentiment gate (`sentimentAgreement`). */
+export type GateResult = 'passed' | 'failed' | 'not_checked';
+
+/**
+ * Each engine against step 05's sentiment gate, from `docs/data/extraction-accuracy.md` (F2-13):
+ * an engine that failed it shows its phrases without sentiment labels. Every engine reads "not
+ * checked" until the founders' model test runs (S05-04); labels show meanwhile, as step 05 left them.
+ */
+export const SENTIMENT_GATE: Readonly<Record<Engine, GateResult>> = {
+  chatgpt: 'not_checked',
+  gemini: 'not_checked',
+  ai_overview: 'not_checked',
+  ai_mode: 'not_checked',
+};
 
 /** What the extraction model may cost per answer, in millionths of a US dollar ($0.0005, SP-24). */
 export const EXTRACTION_BUDGET_MICROS = 500;

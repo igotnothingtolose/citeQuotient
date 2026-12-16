@@ -261,6 +261,51 @@ export function sentimentShare(
   );
 }
 
+/** A phrase and how many valid answers use it about a brand. */
+export interface PhraseCount {
+  readonly text: string;
+  readonly count: number;
+}
+
+/** How many phrases a brand's description keeps (F2-13): the most used first. */
+export const TOP_PHRASES = 10;
+
+/**
+ * The phrases answers use about a brand (F2-13), most used first: each counted once per valid
+ * answer that uses it. Phrases are word for word (SP-20); the same words in other capitals count
+ * together, written as most answers write them.
+ */
+export function phraseCounts(
+  answers: readonly MetricAnswer[],
+  brandKey: string,
+  limit: number = TOP_PHRASES,
+): PhraseCount[] {
+  const counts = new Map<string, { count: number; forms: Map<string, number> }>();
+  for (const answer of answers) {
+    if (!isValid(answer)) continue;
+    const used = new Map<string, string>();
+    for (const brand of answer.brands) {
+      if (brand.key !== brandKey) continue;
+      for (const phrase of brand.phrases ?? []) {
+        const text = phrase.trim().replace(/\s+/g, ' ');
+        if (text !== '' && !used.has(text.toLowerCase())) used.set(text.toLowerCase(), text);
+      }
+    }
+    for (const [key, text] of used) {
+      const entry = counts.get(key) ?? { count: 0, forms: new Map<string, number>() };
+      entry.count += 1;
+      entry.forms.set(text, (entry.forms.get(text) ?? 0) + 1);
+      counts.set(key, entry);
+    }
+  }
+  const written = (forms: ReadonlyMap<string, number>): string =>
+    [...forms].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))[0]?.[0] ?? '';
+  return [...counts.values()]
+    .map((entry) => ({ text: written(entry.forms), count: entry.count }))
+    .sort((a, b) => b.count - a.count || a.text.localeCompare(b.text))
+    .slice(0, limit);
+}
+
 /**
  * Cited but not named = answers citing an own URL without naming the brand ÷ answers citing an
  * own URL (F3-11). "Not checked" when no answer cites an own URL.

@@ -13,3 +13,4 @@ export * from './noise';
 export * from './materialise';
 export * from './snapshot';
 export * from './stored';
+export * from './display';
