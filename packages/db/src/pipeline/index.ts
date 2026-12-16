@@ -1,6 +1,7 @@
 /**
- * The collection pipeline's database work (step 04): runs, tasks, answers, checks, the page cache
- * and the operations tables. Workers and tools only: it needs the service connection.
+ * The pipeline's database work: runs, tasks, answers, checks, the page cache and the operations
+ * tables (step 04), extractions (step 05) and metric values, requests and noise parameters (step
+ * 06). Workers and tools only: it needs the service connection.
  */
 export * from './db';
 export * from './runs';
@@ -10,3 +11,4 @@ export * from './checks';
 export * from './ops';
 export * from './pages';
 export * from './extractions';
+export * from './metrics';
