@@ -16,9 +16,10 @@ describe('the committed fixtures', () => {
     expect(verifyManifest(REPO_ROOT)).toEqual([]);
   });
 
-  it('guard the 730 copied files: 360 real answers, 360 sandbox answers, 8 data files, the script and its README', () => {
+  it('guard the 731 files: 360 real answers, 360 sandbox answers, 8 data files, the worked examples, the script and its README', () => {
     const files = buildManifest(REPO_ROOT).map((entry) => entry.file);
-    expect(files).toHaveLength(730);
+    expect(files).toHaveLength(731);
+    expect(files).toContain('fixtures/spec-examples/worked-examples.json');
     expect(files.filter((file) => file.startsWith('fixtures/dataforseo-2026-12-04/raw/'))).toHaveLength(360);
     expect(files.filter((file) => file.startsWith('fixtures/dataforseo-sandbox/raw/'))).toHaveLength(360);
     expect(files).toEqual(expect.arrayContaining(['tools/run_test/run_test.py', 'tools/run_test/README.md']));

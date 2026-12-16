@@ -1,0 +1,205 @@
+{
+  "about": "The worked examples of the Phase 1 Implementation Report (rev 130), as step 06 section 5 lists them, used as test vectors for packages/core's metric layer. Percentages and points are expected to the decimals given; inputs the report leaves out are named in each note.",
+  "examples": [
+    {
+      "id": "f1-answers-and-cost",
+      "from": "F1",
+      "input": { "questions": 20, "engines": 4, "runs": 3, "price_micros": 2400, "live_requests": 24, "live_price_micros": 4000 },
+      "expected": { "answers": 240, "base_cost_usd": 0.576, "live_cost_usd": 0.096, "total_cost_usd": 0.672 }
+    },
+    {
+      "id": "f1-coverage",
+      "from": "F1",
+      "input": { "returned": 236, "requested": 240 },
+      "expected": { "coverage_pct": 98.3 }
+    },
+    {
+      "id": "f1-mention-rate",
+      "from": "F1",
+      "input": { "non_branded_valid": 224, "non_branded_naming": 10, "branded_valid": 12, "branded_naming": 12 },
+      "expected": { "mention_rate_pct": 4.5, "with_branded_pct": 9.3 },
+      "note": "The branded question is 1 question × 4 engines × 3 runs = 12 answers, all naming Corvana (22 − 10)."
+    },
+    {
+      "id": "f1-share-of-voice",
+      "from": "F1",
+      "input": { "mentions": { "Corvana": 10, "PipeLoop": 70, "Briskly": 51, "Salesmint": 40, "others": 50 } },
+      "expected": { "share_pct": { "Corvana": 4.5, "PipeLoop": 31.7, "Briskly": 23.1, "Salesmint": 18.1, "others": 22.6 } }
+    },
+    {
+      "id": "f1-question-winner",
+      "from": "F1",
+      "input": { "positions": { "PipeLoop": [1, 1, 2], "Briskly": [2, 2, 1] } },
+      "expected": { "average_position": { "PipeLoop": 1.33, "Briskly": 1.67 }, "winner": "PipeLoop" }
+    },
+    {
+      "id": "f1-fix-scores",
+      "from": "F1",
+      "input": {
+        "questions": 20,
+        "engines": 4,
+        "fixes": [
+          { "cells": 20, "severity": 3, "confidence": 0.9, "effort": 1 },
+          { "cells": 12, "severity": 2, "confidence": 0.8, "effort": 2 },
+          { "cells": 8, "severity": 2, "confidence": 0.7, "effort": 2 }
+        ]
+      },
+      "expected": { "scores": [0.675, 0.12, 0.07] },
+      "note": "Reach, severity, confidence and effort as F1's fix table gives them: reach 20, 12 and 8 of 80 cells."
+    },
+    {
+      "id": "f2-mention-rate-and-range",
+      "from": "F2",
+      "input": { "runs": [ { "naming": 35, "valid": 98 }, { "naming": 38, "valid": 98 }, { "naming": 39, "valid": 98 } ] },
+      "expected": { "mention_rate_pct": 38.1, "range_pct": [35.7, 39.8], "naming": 112, "valid": 294 }
+    },
+    {
+      "id": "f2-wilson",
+      "from": "F2",
+      "input": { "p": 0.381, "n": 294, "deff": 2.2 },
+      "expected": { "interval_pct": [32.7, 43.8], "n_eff": 134, "interval_with_deff_pct": [30.3, 46.6] }
+    },
+    {
+      "id": "f2-share-of-voice",
+      "from": "F2",
+      "input": { "client_mentions": 112, "all_mentions": 789 },
+      "expected": { "share_pct": 14.2 }
+    },
+    {
+      "id": "f2-average-position",
+      "from": "F2",
+      "input": { "positions": [1, 3, 4, 2, 5] },
+      "expected": { "average_position": 3.0 }
+    },
+    {
+      "id": "f2-citation-rate",
+      "from": "F2",
+      "input": { "citing_own": 67, "with_sources": 262 },
+      "expected": { "citation_rate_pct": 25.6 }
+    },
+    {
+      "id": "f2-branded-counted-in",
+      "from": "F2",
+      "input": { "naming": 146, "valid": 329, "client_mentions": 146, "all_mentions": 863 },
+      "expected": { "mention_rate_pct": 44.4, "share_pct": 16.9 }
+    },
+    {
+      "id": "f2-citation-share",
+      "from": "F2",
+      "input": { "own_citations": 124, "all_citations": 1310 },
+      "expected": { "citation_share_pct": 9.5 }
+    },
+    {
+      "id": "f2-sentiment-share",
+      "from": "F2",
+      "input": { "PipeLoop": { "positive": 141, "mentions": 220 }, "Corvana": { "positive": 46, "mentions": 112 } },
+      "expected": { "positive_pct": { "PipeLoop": 64.1, "Corvana": 41.1 } }
+    },
+    {
+      "id": "f2-change-mention-rate",
+      "from": "F2",
+      "input": { "this_week": { "x": 112, "n": 294 }, "last_week": { "x": 91, "n": 295 }, "deff": 2.2 },
+      "expected": { "z": 1.85, "z_eff": 1.25, "verdict": "within_normal_swing" }
+    },
+    {
+      "id": "f2-change-citation-rate",
+      "from": "F2",
+      "input": { "this_week": { "x": 67, "n": 262 }, "last_week": { "x": 34, "n": 264 }, "deff": 2.2, "sigma_points": 2 },
+      "expected": { "z": 3.7, "z_eff": 2.49, "verdict": "real_change" },
+      "note": "The report gives no σ_repeat for citation rate; 2 points (F7's example) puts the band at 4 points, below the 12.7-point move."
+    },
+    {
+      "id": "f2-minimum-detectable-change",
+      "from": "F2",
+      "input": { "p": 0.35, "deff": 2.2, "valid_share": 0.98, "engines": 4, "runs": 3, "prompts": [10, 20, 25, 30, 50, 100] },
+      "expected": { "mdc_points": [18.1, 12.8, 11.4, 10.4, 8.1, 5.7] }
+    },
+    {
+      "id": "f2-volume",
+      "from": "F2",
+      "input": { "weekly_prompts": 270, "daily_prompts": 30, "weekly_runs": 3, "daily_runs": 3, "engines": 4, "price_micros": 1700 },
+      "expected": { "weekly": 14029, "daily": 10800, "total": 24829, "cost_usd": 42.21 },
+      "note": "The requirements' example runs daily prompts 3 times a day; the founders later chose once a day (FD-05)."
+    },
+    {
+      "id": "f3-positions",
+      "from": "F3",
+      "input": { "first_offsets": [112, 340, 521, 980] },
+      "expected": { "positions": [1, 2, 3, 4] }
+    },
+    {
+      "id": "f3-cited-not-named",
+      "from": "F3",
+      "input": { "citing_own": 67, "not_naming": 19 },
+      "expected": { "cited_not_named_pct": 28.4 }
+    },
+    {
+      "id": "f3-jaccard",
+      "from": "F3",
+      "input": { "a": ["a", "b", "c", "d"], "b": ["a", "b", "e"] },
+      "expected": { "jaccard": 0.4 }
+    },
+    {
+      "id": "f4-gap-rate",
+      "from": "F4",
+      "input": { "gap_cells": 23, "cells": 100 },
+      "expected": { "gap_rate_pct": 23.0 }
+    },
+    {
+      "id": "f4-head-to-head",
+      "from": "F4",
+      "input": { "both_present": 24, "rival_higher": 17 },
+      "expected": { "head_to_head_pct": 70.8 }
+    },
+    {
+      "id": "f4-client-labels",
+      "from": "F4",
+      "input": {
+        "prompt": "best CRM for small business in India",
+        "cells": {
+          "chatgpt": { "Corvana": [2, null, 2], "PipeLoop": [1, 1, 1] },
+          "gemini": { "Corvana": [null, null, null], "Briskly": [1, 1, 1], "PipeLoop": [2, null, null] },
+          "ai_overview": { "Corvana": [2, 2, 2], "PipeLoop": [1, 1, 1] },
+          "ai_mode": { "Corvana": [null, 2, null], "PipeLoop": [1, 1, 1] }
+        }
+      },
+      "expected": {
+        "labels": { "chatgpt": "weak", "gemini": "missing", "ai_overview": "weak", "ai_mode": "weak" },
+        "corvana_runs": { "chatgpt": 2, "gemini": 0, "ai_overview": 3, "ai_mode": 1 },
+        "winners": { "chatgpt": "PipeLoop", "gemini": "Briskly", "ai_overview": "PipeLoop", "ai_mode": "PipeLoop" }
+      },
+      "note": "Positions per run (null: not named) are illustrative; the report gives the runs and the winners."
+    },
+    {
+      "id": "f4-new-brand-threshold",
+      "from": "F4",
+      "input": { "naming": 16, "valid": 294, "prompts": 6 },
+      "expected": { "f_pct": 5.4, "queued": true }
+    },
+    {
+      "id": "f5-f6-before-after",
+      "from": "F5, F6",
+      "input": { "before": { "mentions": 17, "runs": 288, "weeks": 4 }, "after": { "mentions": 49, "runs": 288, "weeks": 4 }, "deff": 2.2 },
+      "expected": { "z": 4.19, "z_eff": 2.82, "verdict": "real_change" }
+    },
+    {
+      "id": "f6-wins-and-losses",
+      "from": "F6",
+      "input": { "wins": 5, "losses": 2 },
+      "expected": { "net": 3 }
+    },
+    {
+      "id": "f7-share-of-voice-drop",
+      "from": "F7",
+      "input": {
+        "previous": [ { "x": 36, "n": 200 }, { "x": 36, "n": 200 }, { "x": 36, "n": 200 }, { "x": 36, "n": 200 } ],
+        "now": { "x": 18, "n": 200 },
+        "now_small_drop": { "x": 32, "n": 200 },
+        "sigma_points": 2,
+        "deff": 2.2
+      },
+      "expected": { "delta_points": 9, "z": 3.09, "z_eff": 2.08, "outcome": "fires", "small_drop_delta_points": 2, "small_drop_outcome": "no_alert" },
+      "note": "144 of 800 mentions over the previous 4 checks, as 4 checks of 36 of 200."
+    }
+  ]
+}
