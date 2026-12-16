@@ -1,6 +1,6 @@
-# Seed data, the fixture import and the RLS suite
+# Seed data, the fixture import, the metric commands and the RLS suite
 
-Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All three run against the **local** Supabase only.
+Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11), step 06's metric commands (`pnpm metrics:recompute` and `pnpm noise:estimate`, section 8) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All of them run against the **local** Supabase only.
 
 ## Before the first run
 
@@ -45,25 +45,44 @@ pnpm import:fixtures --run tools/week1/runs/repeat-week-1
 
 `--run` can be given more than once. Prompts that no demo project asks (the repeat's US and UK prompts, D01 to G10) are named and skipped. Runs listed in `tasks.json` without a raw file (refused when posted, or never returned) are named and not imported: their check stays open, and the local worker closes it as partial with its run count, as it would a live one (F2-20). Decision S04-23.
 
+## `pnpm metrics:recompute --project <name or id>`
+
+Needs `pnpm seed` and `pnpm import:fixtures` first. Computes every week of a project that has a closed check with the metric layer in `packages/core`, and stores the rows in `metric_values` exactly as the worker's metrics job does (step 06 section 4.6): per prompt, engine and check (the client's mention rate, share of voice, average position and citation rate, the coverage, and the F4 cell with every brand's runs), and the roll-ups by engine, intent, language and week, with the branded panel and any model-label split. Give a project id, or one of the real-data demo projects: `demo-agency-noida`, `demo-crm-india` or `demo-skincare-india`.
+
+It then reads back the week of the stored answers (30 November 2026) as the app reads it, and sets it beside run_test.py's counts in `fixtures/dataforseo-2026-12-04/summary.csv` (step 06 testing instruction 2): the client's headline mention rate with its runs, coverage and range; for each prompt and engine, the runs naming the client out of the valid runs, stored and in summary.csv; and how many prompt-engine cells agree for every brand, naming each brand that differs. For `demo-crm-india` all 40 cells have the same valid runs and the client's counts all agree. Five cells differ where run_test.py counted a brand named only in a link or an image, which extraction leaves out (F3-13); step 05's `packages/extraction/test/matcher.test.ts` lists each such answer. For `demo-agency-noida` it also says that Gemini answered with two model labels that week (11 answers from "3.5 Flash-Lite", 19 from "4 Hydrogen"), so Gemini's numbers are also kept per label (SP-36). CI checks both projects this way (`test/metrics.int.test.ts`).
+
+To browse the stored rows, open Studio at http://127.0.0.1:54323, go to the Table Editor, open `metric_values` and filter on the project id the command prints. On staging and production nobody runs this: the worker computes a week a minute after its checks close.
+
+## `pnpm noise:estimate [--store]`
+
+Estimates ρ per engine and σ per engine and metric (step 06 section 4.4) from the tracked weekly checks in the local database: the stored answers, and the weeks of the 4-week repeat once they are imported with `pnpm import:fixtures --run <folder>`. It reads the 12 weeks up to the latest week with a closed check, and prints ρ with its design effect and the clusters behind it, and σ (rates in percentage points, position in places) with the week-to-week changes behind it.
+
+With fewer than 4 weeks it says so and stores nothing: verdicts and alerts keep the design effect of 2.2 and the learning state. At the end of week 4 of the repeat, review ρ and σ per engine with Raghav (step 06 testing instruction 3), then run it again with `--store` to keep them in the local `noise_params`, as source "repeat"; weeks computed from then on use them. Only the repeat's India prompts (A01 to C10) belong to a demo project, so its US and UK prompts (D01 to G10) are not part of a local estimate. In every environment, the worker re-estimates the parameters on the 1st of each month from the tracked weekly checks, once they span 4 weeks (decision S06-15).
+
 ## `pnpm test:rls`
 
 Needs `pnpm seed` first. Signs in Priya and Tom and, in both directions, tries every read and write on every table across the workspace boundary: through the Data API with each one's real access token, and directly in SQL with that token's claims. It also tries the workspace functions and every table with no session, and finally checks that the other workspace's rows are exactly as they were (decision S03-11). The SQL attempts are rolled back; the Data API attempts must all fail, so they change nothing.
 
-CI runs all three on every pull request, after the integration tests: the seed and the import twice each, then the suite, with the imported answers in Priya's real-data workspace. The import's own test (`test/import.int.test.ts`) runs with the integration tests, in a transaction it rolls back.
+CI runs the seed, the import and the suite on every pull request, after the integration tests: the seed and the import twice each, then the suite, with the imported answers in Priya's real-data workspace. The import's own test (`test/import.int.test.ts`) and the recompute's (`test/metrics.int.test.ts`) run with the integration tests, in transactions they roll back.
 
 ## Files
 
-| File                      | What it holds                                                                    |
-| ------------------------- | -------------------------------------------------------------------------------- |
-| `src/data.ts`             | The fictional data, the real-data client choices and the stored prompts' intents |
-| `src/real-data.ts`        | Builds the three real-data projects from `brands.csv` and `prompts.csv`          |
-| `src/auth.ts`             | Creates or updates the seeded accounts through Auth's admin API                  |
-| `src/seed.ts`             | Writes the workspaces in one transaction                                         |
-| `src/env.ts`              | The local-only guard                                                             |
-| `src/import.ts`           | Reads a run folder and imports its answers through the adapters and the pipeline |
-| `src/import-cli.ts`       | `pnpm import:fixtures`                                                           |
-| `test/seed.test.ts`       | Unit tests: the data, the real-data builder and the guard                        |
-| `test/import.test.ts`     | Unit tests: reading run folders                                                  |
-| `test/import.int.test.ts` | The import against the local database: 360 answers, 90 per engine, run twice     |
-| `test/boundaries.ts`      | The RLS suite's map of every table and how each could be attacked                |
-| `test/rls.int.test.ts`    | The RLS suite                                                                    |
+| File                       | What it holds                                                                    |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| `src/data.ts`              | The fictional data, the real-data client choices and the stored prompts' intents |
+| `src/real-data.ts`         | Builds the three real-data projects from `brands.csv` and `prompts.csv`          |
+| `src/auth.ts`              | Creates or updates the seeded accounts through Auth's admin API                  |
+| `src/seed.ts`              | Writes the workspaces in one transaction                                         |
+| `src/env.ts`               | The local-only guard                                                             |
+| `src/import.ts`            | Reads a run folder and imports its answers through the adapters and the pipeline |
+| `src/import-cli.ts`        | `pnpm import:fixtures`                                                           |
+| `src/metrics.ts`           | Finds a project, recomputes its weeks, and reads summary.csv to compare          |
+| `src/metrics-cli.ts`       | `pnpm metrics:recompute`                                                         |
+| `src/noise-cli.ts`         | `pnpm noise:estimate`                                                            |
+| `test/seed.test.ts`        | Unit tests: the data, the real-data builder and the guard                        |
+| `test/import.test.ts`      | Unit tests: reading run folders                                                  |
+| `test/import.int.test.ts`  | The import against the local database: 360 answers, 90 per engine, run twice     |
+| `test/metrics.test.ts`     | Unit tests: summary.csv, the comparison and what the commands print              |
+| `test/metrics.int.test.ts` | The recompute on the CRM and agency projects' stored answers                     |
+| `test/boundaries.ts`       | The RLS suite's map of every table and how each could be attacked                |
+| `test/rls.int.test.ts`     | The RLS suite                                                                    |
