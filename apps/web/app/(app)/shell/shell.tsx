@@ -20,6 +20,8 @@ export interface ShellWorkspace {
   readonly name: string;
   readonly type: 'agency' | 'brand';
   readonly roleLabel: string;
+  /** The current workspace's plan, as the prototype shows it under the name: "Trial · 14 days left". */
+  readonly planLabel?: string;
   readonly colour: string;
   readonly initials: string;
 }
@@ -231,7 +233,7 @@ export function Shell(props: ShellProps) {
             <span className="grow">
               <b>{workspace.name}</b>
               <small>
-                {agency ? 'Agency' : 'Brand'} · {workspace.roleLabel}
+                {agency ? 'Agency' : 'Brand'} · {workspace.planLabel ?? workspace.roleLabel}
               </small>
             </span>
             <Icon name="down" size={16} />

@@ -10,8 +10,9 @@ export const metadata: Metadata = { title: 'Set up your workspace' };
 
 /**
  * Sign-up's Workspace step (step 03 section 4.7; the prototype's sign-up, step 2): an agency or a
- * brand workspace, its name and its billing country. The creator becomes its Owner. People who
- * already have a workspace reach it from the workspace menu to create another.
+ * brand workspace, its name and its billing country. The creator becomes its Owner and chooses its
+ * plan next (step 07). People who already have a workspace reach it from the workspace menu to
+ * create another.
  */
 export default async function NewWorkspacePage() {
   const user = await requireConsentedUser('/workspaces/new');
@@ -27,6 +28,9 @@ export default async function NewWorkspacePage() {
           </span>
           <span className="on" aria-current="step">
             <i>2</i>Workspace
+          </span>
+          <span>
+            <i>3</i>Plan
           </span>
         </div>
       ) : null}

@@ -6,7 +6,7 @@ import { createAccount } from '../actions';
 import type { SignUpState } from '../states';
 import { Banner, FieldError, GoogleButton, ResendConfirmation } from '../ui';
 
-const STEPS = ['Account', 'Workspace'] as const;
+const STEPS = ['Account', 'Workspace', 'Plan'] as const;
 const NOT_YET: SignUpState = {};
 
 function Steps() {
@@ -77,6 +77,7 @@ export function SignUp({
       <Steps />
       <div>
         <h1 className="auth-title">Create your account</h1>
+        <p className="muted mt8">Free for 14 days. No card.</p>
       </div>
       {google ? (
         <>
@@ -113,8 +114,11 @@ export function SignUp({
             required
             defaultValue={state.values?.email}
             aria-invalid={invalid('email')}
-            aria-describedby={describedBy('email')}
+            aria-describedby={describedBy('email', 'signup-email-hint')}
           />
+          <span className="hint" id="signup-email-hint">
+            One free workspace per email domain.
+          </span>
           <FieldError id="signup-email-error" message={fields.email} />
         </div>
         <div className="field">

@@ -315,9 +315,22 @@ textarea:focus {
 .g3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.g4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .g4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 760px) {
   .g2,
   .g3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 460px) {
+  .g4 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -525,6 +538,61 @@ textarea:focus {
 .plancard:has(input:focus-visible) {
   outline: 2px solid var(--acc);
   outline-offset: 2px;
+}
+.plancard:has(input:disabled) {
+  cursor: default;
+}
+.plancard .pr,
+.pr {
+  font: 600 26px/1.1 var(--fd);
+}
+.plancard .pr small {
+  font: 500 13px var(--f);
+  color: var(--mute);
+}
+.plancard ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink2);
+  font-size: 13.5px;
+}
+.plancard li + li {
+  margin-top: 4px;
+}
+
+/* Segmented control: a choice of two or three, such as the currency */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+  background: var(--sunk);
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.seg button,
+.seg a {
+  border: 0;
+  background: transparent;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--mute);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.seg button[aria-pressed='true'],
+.seg a[aria-current='true'] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 0 0 1px var(--line);
 }
 
 /* Dialogs: the prototype's modal, on the native <dialog> element */

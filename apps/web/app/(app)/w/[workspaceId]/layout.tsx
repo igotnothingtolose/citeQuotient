@@ -1,6 +1,8 @@
 import { MARKET_LABELS } from '@cq/core';
+import Link from 'next/link';
 import { avatarColour, formatDate, initials } from '../../../../lib/format';
 import { requireWorkspace } from '../../../../lib/workspaces/access';
+import { getPlanUsage, planLabel, planNotice } from '../../../../lib/workspaces/plans';
 import { listProjects } from '../../../../lib/workspaces/projects';
 import {
   ROLE_LABELS,
@@ -15,12 +17,17 @@ import { Shell, type ShellWorkspace } from '../../shell/shell';
 
 /**
  * Every page of a workspace (step 03 section 4.7). The person must be signed in, have agreed to the
- * current terms, and be an active member; any other workspace id is a 404.
+ * current terms, and be an active member; any other workspace id is a 404. A banner says when the
+ * workspace has no plan yet, and how long a trial or pilot has left or that it has ended (step 07
+ * sections 4.1 and 4.8).
  */
 export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceId]'>) {
   const { workspaceId } = await props.params;
   const { user, workspace, workspaces } = await requireWorkspace(workspaceId, `/w/${workspaceId}`);
-  const projects = await listProjects(workspace.id);
+  const [projects, usage] = await Promise.all([listProjects(workspace.id), getPlanUsage(workspace.id)]);
+  const now = new Date();
+  const isOwner = workspace.role === 'owner';
+  const notice = planNotice(usage, now, isOwner);
 
   const summary = (candidate: typeof workspace): ShellWorkspace => ({
     id: candidate.id,
@@ -31,27 +38,50 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
     initials: initials(candidate.name),
   });
 
-  const banner =
+  const deletion =
     workspace.status === 'deletion_scheduled' && workspace.deletionScheduledFor ? (
-      <div className="wrap" style={{ paddingBottom: 0 }}>
-        <Notice
-          tone="bad"
-          icon="warn"
-          action={
-            canDeleteWorkspace(workspace.role) ? <CancelDeletion workspaceId={workspace.id} /> : undefined
-          }
-        >
-          <b>This workspace will be deleted on {formatDate(workspace.deletionScheduledFor)}.</b>{' '}
-          {canDeleteWorkspace(workspace.role)
-            ? 'You asked for it; you can cancel until then.'
-            : 'The Owner asked for it and can cancel until then.'}
-        </Notice>
+      <Notice
+        tone="bad"
+        icon="warn"
+        action={
+          canDeleteWorkspace(workspace.role) ? <CancelDeletion workspaceId={workspace.id} /> : undefined
+        }
+      >
+        <b>This workspace will be deleted on {formatDate(workspace.deletionScheduledFor)}.</b>{' '}
+        {canDeleteWorkspace(workspace.role)
+          ? 'You asked for it; you can cancel until then.'
+          : 'The Owner asked for it and can cancel until then.'}
+      </Notice>
+    ) : null;
+  // A workspace without a plan goes to sign-up's Plan step; one on a trial or pilot to billing.
+  const planHref = usage.planId ? `/w/${workspace.id}/billing` : `/workspaces/${workspace.id}/plan`;
+  const plan =
+    notice && workspace.status === 'active' ? (
+      <Notice
+        tone={notice.tone}
+        icon={notice.icon}
+        action={
+          notice.choosePlan ? (
+            <Link href={planHref} className="btn sm">
+              Choose a plan
+            </Link>
+          ) : undefined
+        }
+      >
+        <b>{notice.title}</b> {notice.text}
+      </Notice>
+    ) : null;
+  const banner =
+    deletion || plan ? (
+      <div className="wrap stack" style={{ paddingBottom: 0 }}>
+        {deletion}
+        {plan}
       </div>
     ) : null;
 
   return (
     <Shell
-      workspace={summary(workspace)}
+      workspace={{ ...summary(workspace), planLabel: planLabel(usage, now) }}
       workspaces={workspaces.map(summary)}
       projects={projects.map((project) => ({
         id: project.id,

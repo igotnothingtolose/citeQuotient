@@ -27,6 +27,7 @@ import {
 } from '../../lib/workspaces/flows';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
+import { choosePlan } from '../../lib/workspaces/plans';
 import type { FormState, InviteFormState, WorkspaceFormState } from './states';
 
 /*
@@ -98,7 +99,22 @@ export async function createWorkspaceAction(
   if (!result.ok)
     return { error: result.error, fields: 'fields' in result ? result.fields : undefined, values };
   await rememberWorkspace(result.workspace.id);
-  redirect(`/w/${result.workspace.id}`);
+  // Sign-up's Plan step comes next: the trial or a plan (step 07 section 4.1).
+  redirect(`/workspaces/${result.workspace.id}/plan`);
+}
+
+/** Sign-up's Plan step: the Owner starts the trial or the Free plan; paid plans wait for payment. */
+export async function choosePlanAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await choosePlan(
+    caller.supabase,
+    caller.workspace.id,
+    text(formData.get('plan')).slice(0, 32),
+  );
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  redirect(`/w/${caller.workspace.id}`);
 }
 
 export async function requestDeletionAction(_previous: FormState, formData: FormData): Promise<FormState> {

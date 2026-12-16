@@ -35,6 +35,7 @@ describe('isPublicPath', () => {
       '/auth',
       '/invite',
       '/workspaces/new',
+      '/workspaces/6f1c2a3b-0000-4000-8000-000000000001/plan',
       '/w/6f1c2a3b-0000-4000-8000-000000000001/team',
     ]) {
       expect(isPublicPath(path), path).toBe(false);
