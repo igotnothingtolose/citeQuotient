@@ -429,6 +429,33 @@ describe('limits on projects and prompts (section 4.4, F8-08)', () => {
     });
   });
 
+  it('refuses a 101st prompt on Agency Starter, and the 100 go on being tracked (F8-08)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'starter');
+      const project = await addProject(tx, owner, ws.id, 'Corvana');
+      // The 100 the plan allows, in one statement: each row's check sees the ones before it.
+      await asUser(
+        tx,
+        owner,
+        (as) => as`
+          insert into public.prompts (workspace_id, project_id, text, intent, language, country, schedule)
+          select ${ws.id}::uuid, ${project}::uuid, 'best crm for small business, question ' || n,
+                 'discovery', 'en', 'IN', 'weekly'
+          from generate_series(1, 100) n`,
+      );
+
+      expect(await refusal(addPrompt(tx, owner, ws.id, project, 'best crm in india'))).toEqual({
+        hint: 'limit_prompts',
+        message: 'Prompt limit reached on Agency Starter',
+        detail: { limit: 100, used: 100, plan: 'Agency Starter' },
+      });
+      // Reaching the limit stops only additions: the 100 stay active and the workspace still tracks.
+      expect(await tracks(tx, ws.id)).toBe(true);
+      expect(await usage(tx, owner, ws.id)).toMatchObject({ prompts_limit: 100, prompts_used: 100 });
+    });
+  });
+
   it('counts the current versions of active prompts, so editing and pausing never cost a place', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const owner = await createUser(tx, 'owner');
