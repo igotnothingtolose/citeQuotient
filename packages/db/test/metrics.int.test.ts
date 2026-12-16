@@ -156,9 +156,9 @@ async function storedRows(as: Tx, projectId: string, week: string): Promise<Metr
 }
 
 /**
- * A number as the database prints a double here: 15 significant digits (extra_float_digits 0). Values
- * are stored exactly but read back so, so a value read can differ from the computed one after its
- * 15th digit; every reader (screens, reports, alerts) reads the same printed value.
+ * A number as the database prints a double on these connections: 15 significant digits
+ * (extra_float_digits 0). Values are stored exactly but read back so, so a value read can differ from
+ * the computed one after its 15th digit, far below anything a screen, report or alert shows.
  */
 const printed = (value: number): number => Number(value.toPrecision(15));
 
