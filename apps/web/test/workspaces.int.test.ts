@@ -291,6 +291,7 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
       { id: 'starter', price_inr_minor: 999_900 },
       { id: 'growth', price_inr_minor: 2_499_900 },
       { id: 'scale', price_inr_minor: null },
+      { id: 'trial', price_inr_minor: 0 },
     ]);
 
     const usage = await owner.supabase.rpc('plan_usage', { p_workspace_id: workspace.id });

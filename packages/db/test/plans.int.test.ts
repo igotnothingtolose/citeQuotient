@@ -87,7 +87,7 @@ const tracks = (tx: Tx, workspaceId: string) =>
     ([row]) => row!.tracks,
   );
 
-const PUBLIC_PLANS = ['free', 'brand', 'starter', 'growth', 'scale'];
+const PUBLIC_PLANS = ['free', 'brand', 'starter', 'growth', 'scale', 'trial'];
 
 describe('plans as data (F8-20, section 4.3)', () => {
   it('holds the strategy table’s prices and limits, GBP left empty (G3)', async () => {
@@ -130,7 +130,7 @@ describe('plans as data (F8-20, section 4.3)', () => {
         days: flags[2],
       });
       expect(plans).toEqual([
-        row('free', 'Free', 'free', 'brand', [true, true], [0, 0], [0, 0, 0, 3], [false, false, null]),
+        row('free', 'Free', 'free', 'brand', [true, false], [0, 0], [0, 0, 0, 3], [false, false, null]),
         row(
           'brand',
           'Brand',
@@ -171,7 +171,7 @@ describe('plans as data (F8-20, section 4.3)', () => {
           [40, null, null, null],
           [true, true, null],
         ),
-        row('trial', '14-day trial', 'trial', 'any', [false, true], [0, 0], [1, 25, 0, 1], [true, false, 14]),
+        row('trial', '14-day trial', 'trial', 'any', [true, true], [0, 0], [1, 25, 0, 1], [true, false, 14]),
         row('pilot', 'Pilot', 'pilot', 'agency', [false, false], [0, 0], [3, 100, 0, 10], [true, true, 30]),
       ]);
     });
@@ -186,7 +186,7 @@ describe('plans as data (F8-20, section 4.3)', () => {
       const alice = await createUser(tx, 'alice');
       expect(
         ids(await asUser(tx, alice, (as) => as<{ id: string }[]>`select id from public.plans order by sort`)),
-      ).toEqual([...PUBLIC_PLANS, 'trial', 'pilot']);
+      ).toEqual([...PUBLIC_PLANS, 'pilot']);
       for (const write of [
         (as: Tx) => as`update public.plans set projects_limit = 999`,
         (as: Tx) => as`delete from public.plans where id = 'starter'`,
@@ -238,7 +238,7 @@ describe('choosing a plan at sign-up (F8-01, section 4.1)', () => {
       expect(await choose(owner, 'starter')).toMatchObject({ hint: 'payment_required' });
       expect(await choose(owner, 'scale')).toMatchObject({ hint: 'plan_unavailable' });
       expect(await choose(owner, 'pilot')).toMatchObject({ hint: 'plan_unavailable' });
-      expect(await choose(owner, 'free')).toMatchObject({ hint: 'plan_unavailable' }); // a brand plan
+      expect(await choose(owner, 'free')).toMatchObject({ hint: 'plan_unavailable' }); // not self-serve yet
       expect(await choose(owner, 'nothing')).toMatchObject({ hint: 'plan_unavailable' });
       expect(await choose(admin, 'trial')).toMatchObject({ hint: 'not_owner' });
       expect(await choose(outsider, 'trial')).toMatchObject({ hint: 'not_owner' });
@@ -248,7 +248,7 @@ describe('choosing a plan at sign-up (F8-01, section 4.1)', () => {
 
       const unverified = await createUser(tx, 'unverified', { domain: 'quillmark.test' });
       const theirs = await createWorkspace(tx, unverified, 'brand', 'Quillmark', null);
-      expect(await choose(unverified, 'free', theirs.id)).toMatchObject({ hint: 'email_not_verified' });
+      expect(await choose(unverified, 'trial', theirs.id)).toMatchObject({ hint: 'email_not_verified' });
 
       await asUser(tx, owner, (as) => as`select public.request_workspace_deletion(${agency.id})`);
       expect(await choose(owner, 'trial')).toMatchObject({ hint: 'workspace_unavailable' });
@@ -259,7 +259,7 @@ describe('choosing a plan at sign-up (F8-01, section 4.1)', () => {
 });
 
 describe('free-plan abuse controls (F8-17, section 4.5)', () => {
-  it('gives a company domain one free workspace, the trial and the Free plan alike', async () => {
+  it('gives a company domain one free workspace, whoever asks and whatever the workspace', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const asha = await createUser(tx, 'asha', { confirmed: true, domain: 'corvana.test' });
       const ravi = await createUser(tx, 'ravi', { confirmed: true, domain: 'Corvana.TEST' });
@@ -267,10 +267,12 @@ describe('free-plan abuse controls (F8-17, section 4.5)', () => {
       const second = await createWorkspace(tx, ravi, 'brand', 'Corvana', null);
       await asUser(tx, asha, (as) => as`select public.choose_plan(${first.id}, 'trial')`);
       expect(
-        await refusal(asUser(tx, ravi, (as) => as`select public.choose_plan(${second.id}, 'free')`)),
-      ).toMatchObject({ hint: 'free_workspace_taken' });
-      expect(
         await refusal(asUser(tx, ravi, (as) => as`select public.choose_plan(${second.id}, 'trial')`)),
+      ).toMatchObject({ hint: 'free_workspace_taken' });
+      // Asha's own second workspace too.
+      const third = await createWorkspace(tx, asha, 'brand', 'Corvana Labs', null);
+      expect(
+        await refusal(asUser(tx, asha, (as) => as`select public.choose_plan(${third.id}, 'trial')`)),
       ).toMatchObject({ hint: 'free_workspace_taken' });
 
       // Kept as a hash, never as the address or the domain.

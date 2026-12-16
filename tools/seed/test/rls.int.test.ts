@@ -328,7 +328,7 @@ describe('step 04: tables outside any workspace', () => {
 });
 
 describe('step 07: the plans', () => {
-  const PUBLIC_PLANS = ['brand', 'free', 'growth', 'scale', 'starter'];
+  const PUBLIC_PLANS = ['brand', 'free', 'growth', 'scale', 'starter', 'trial'];
   const ids = (result: ApiResult) => (result.body as Row[]).map((row) => String(row.id)).sort();
 
   it('shows the public plans to anyone, for /pricing', async () => {
@@ -337,10 +337,10 @@ describe('step 07: the plans', () => {
     expect(ids(result)).toEqual(PUBLIC_PLANS);
   });
 
-  it.each(['priya', 'tom'] as const)('shows %s every plan, the trial and the pilot included', async (who) => {
+  it.each(['priya', 'tom'] as const)('shows %s every plan, the pilot included', async (who) => {
     const result = await api(sessions[who], 'GET', 'plans?select=id');
     expect(result.status).toBe(200);
-    expect(ids(result)).toEqual([...PUBLIC_PLANS, 'pilot', 'trial'].sort());
+    expect(ids(result)).toEqual([...PUBLIC_PLANS, 'pilot'].sort());
   });
 
   it('lets no one change a plan or add one', async () => {

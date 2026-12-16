@@ -13,6 +13,8 @@
 -- monthly, in paise and cents, before GST; GBP prices wait for the founders (gap G3). A null limit
 -- is not limited: Agency Scale's limits are set per deal on the workspace. The trial's prompts are
 -- the Brand plan's 25, as the prototype shows; the pilot has Agency Starter's limits (FD-10).
+-- Until step 10 builds audits, the Free plan is listed but not self-serve, and the trial's words
+-- promise no audit (decision S07-03): step 10 changes these rows when its audits arrive.
 
 insert into public.plans (
   id, name, kind, audience, sort, is_public, self_serve, price_inr_minor, price_usd_minor,
@@ -20,7 +22,7 @@ insert into public.plans (
   white_label, days, blurb, features
 )
 values
-  ('free', 'Free', 'free', 'brand', 10, true, true, 0, 0, null, 0, 0, 0, 3, false, false, null,
+  ('free', 'Free', 'free', 'brand', 10, true, false, 0, 0, null, 0, 0, 0, 3, false, false, null,
    'Three audits a month in our branding. No tracking.',
    array['3 audits a month', 'Audit link and PDF in our branding', 'No tracking']),
   ('brand', 'Brand', 'paid', 'brand', 20, true, true, 299900, 3900, null, 1, 25, 0, 0, true, false, null,
@@ -40,9 +42,9 @@ values
    true, null,
    'For agencies with 40 or more clients, on terms we agree together.',
    array['40+ client projects', 'Prompts, daily runs and audits to match', 'Everything in Growth']),
-  ('trial', '14-day trial', 'trial', 'any', 60, false, true, 0, 0, null, 1, 25, 0, 1, true, false, 14,
-   'No card. One project. It starts with an audit of a domain you choose.',
-   array['1 project', '25 weekly prompts', '1 audit']),
+  ('trial', '14-day trial', 'trial', 'any', 60, true, true, 0, 0, null, 1, 25, 0, 1, true, false, 14,
+   'No card. One project, tracked weekly on four engines.',
+   array['1 project', '25 weekly prompts']),
   ('pilot', 'Pilot', 'pilot', 'agency', 70, false, false, 0, 0, null, 3, 100, 0, 10, true, true, 30,
    'A 30-day pilot for an agency, set up by our team.',
    array['3 client projects', '100 weekly prompts', '10 white-label audits a month', 'White-label reports']);
@@ -713,9 +715,9 @@ revoke all on function public.choose_plan(uuid, text), public.plan_usage(uuid) f
 grant execute on function public.choose_plan(uuid, text), public.plan_usage(uuid) to authenticated, service_role;
 
 -- The plans table ---------------------------------------------------------------------------------
--- Anyone may read the public plans, so /pricing renders from the table without a session; signed-in
--- people read every plan, the trial and the pilot included. Only migrations and the founders'
--- functions change plans.
+-- Anyone may read the public plans, the trial included, so /pricing renders from the table without
+-- a session; signed-in people read every plan, the pilot included. Only migrations and the
+-- founders' functions change plans.
 
 revoke all on table public.plans from anon, authenticated;
 grant select on table public.plans to anon, authenticated;
