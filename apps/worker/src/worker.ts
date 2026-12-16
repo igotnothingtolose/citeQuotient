@@ -12,6 +12,7 @@ import { DelayedError, Queue, UnrecoverableError, Worker, type Job } from 'bullm
 import { Redis } from 'ioredis';
 import { extractAnswer, pollBatches, recompute, submitBatch } from './extract/extract';
 import { NO_MODELS, type ExtractDeps, type ExtractionModels } from './extract/project';
+import { computeDue, estimateNoise, type MetricsDeps } from './metrics/metrics';
 import { collectTask } from './pipeline/collect';
 import type { CollectJobData, Enqueue, ExtractJobData, NewJob, PipelineContext } from './pipeline/context';
 import { monitor, type QueueOps } from './pipeline/monitor';
@@ -28,13 +29,18 @@ export const CONCURRENCY = {
   collect: 10,
   /** Answers extracted at once; each makes at most two LLM calls in real time (SP-19). */
   extract: 4,
+  /** One scheduled job at a time: a project's week is computed by one worker. */
+  metrics: 1,
   /** Pages from many sites at once; each site is asked once per page. */
   fetch: 5,
   alert: 1,
 } as const satisfies Partial<Record<QueueName, number>>;
 
-/** The queues a processor works; metrics, report and billing-sync come later. */
+/** The queues a processor works; report and billing-sync come later. */
 export const PROCESSED_QUEUES = Object.keys(CONCURRENCY) as QueueName[];
+
+/** A repeatable job's timing: every so many milliseconds, or a cron pattern in UTC. */
+export type ScheduleTiming = { readonly every: number } | { readonly pattern: string };
 
 /** Repeatable jobs (SP-08): steps 08 and 13 add the check and report schedules. */
 export const SCHEDULES = [
@@ -44,8 +50,11 @@ export const SCHEDULES = [
   { queue: 'extract', name: JOB_NAMES.extractBatchSubmit, every: 15 * 60_000 },
   { queue: 'extract', name: JOB_NAMES.extractBatchPoll, every: 10 * 60_000 },
   { queue: 'extract', name: JOB_NAMES.extractRecompute, every: 60_000 },
+  { queue: 'metrics', name: JOB_NAMES.metricsDue, every: 60_000 },
+  /** The 1st of every month at 03:00 UTC (decision S06-15). */
+  { queue: 'metrics', name: JOB_NAMES.noiseEstimate, pattern: '0 3 1 * *' },
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
-] as const satisfies ReadonlyArray<{ queue: QueueName; name: string; every: number }>;
+] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
 const SCHEDULED: ReadonlySet<string> = new Set(SCHEDULES.map((schedule) => schedule.name));
 
@@ -85,7 +94,7 @@ export interface StartedWorker {
 
 /**
  * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the processors of
- * steps 04 and 05 and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * steps 04 to 06 and their schedules. Throws when Redis cannot be reached, so the platform restarts
  * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
@@ -120,6 +129,7 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
       collect: (job, token) => collectProcessor(ctx, job, token),
       extract: (job) =>
         extractProcessor({ db: ctx.db, models: setup.models ?? NO_MODELS, now: ctx.now, log: ctx.log }, job),
+      metrics: (job) => metricsProcessor({ db: ctx.db, now: ctx.now, log: ctx.log }, job),
       alert: (job) => (job.name === JOB_NAMES.monitor ? monitor(ctx, ops) : unknownJob(job)),
     };
     if (setup.fetchPage) {
@@ -209,6 +219,17 @@ async function extractProcessor(deps: ExtractDeps, job: Job): Promise<unknown> {
   }
 }
 
+async function metricsProcessor(deps: MetricsDeps, job: Job): Promise<unknown> {
+  switch (job.name) {
+    case JOB_NAMES.metricsDue:
+      return computeDue(deps);
+    case JOB_NAMES.noiseEstimate:
+      return estimateNoise(deps);
+    default:
+      return unknownJob(job);
+  }
+}
+
 function unknownJob(job: Job): never {
   throw new UnrecoverableError(`no processor for ${job.queueName} job "${job.name}"`);
 }
@@ -282,14 +303,16 @@ function enqueueOn(queues: ReadonlyMap<QueueName, Queue>): Enqueue {
 /** Upserts each schedule: restarting the worker never adds a second one. */
 export async function registerSchedules(queues: ReadonlyMap<QueueName, Queue>): Promise<void> {
   for (const schedule of SCHEDULES) {
-    await queues.get(schedule.queue)?.upsertJobScheduler(
-      schedule.name,
-      { every: schedule.every },
-      {
-        name: schedule.name,
-        opts: { attempts: 1, removeOnComplete: { count: 100 }, removeOnFail: { count: 100 } },
-      },
-    );
+    await queues
+      .get(schedule.queue)
+      ?.upsertJobScheduler(
+        schedule.name,
+        'pattern' in schedule ? { pattern: schedule.pattern, tz: 'UTC' } : { every: schedule.every },
+        {
+          name: schedule.name,
+          opts: { attempts: 1, removeOnComplete: { count: 100 }, removeOnFail: { count: 100 } },
+        },
+      );
   }
 }
 
