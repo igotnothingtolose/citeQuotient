@@ -49,8 +49,38 @@
 .mb8 {
   margin-bottom: 8px;
 }
+.mb12 {
+  margin-bottom: 12px;
+}
 .mb16 {
   margin-bottom: 16px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+}
+/* Devanagari text, and web addresses as the prototype sets them. */
+.dev {
+  font-family: var(--deva);
+}
+.url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  word-break: break-all;
+}
+/* A loading placeholder. */
+.skel {
+  background: linear-gradient(90deg, var(--line2), var(--hover), var(--line2));
+  background-size: 200% 100%;
+  animation: sk 1.2s infinite;
+  border-radius: 8px;
+  height: 14px;
+}
+@keyframes sk {
+  to {
+    background-position: -200% 0;
+  }
 }
 .sr {
   position: absolute;
@@ -628,4 +658,48 @@ dialog.modal::backdrop {
   gap: 8px;
   justify-content: flex-end;
   flex-wrap: wrap;
+}
+
+/* Steps of a guided flow (the new-project wizard) */
+.steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  padding: 6px 12px 6px 6px;
+  border-radius: 99px;
+  background: var(--sunk);
+}
+.steps li i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  background: var(--line);
+  color: var(--ink2);
+  font-size: 12px;
+}
+.steps li.on {
+  color: var(--ink);
+  background: var(--mist);
+}
+.steps li.on i {
+  background: var(--acc);
+  color: #04170d;
+}
+.steps li.done i {
+  background: var(--ink);
+  color: var(--bg);
 }

@@ -209,13 +209,3 @@ export function readFactsResult(value: unknown): FactsResult | null {
     checkedAt,
   };
 }
-
-/** The label a fact's field goes by on the facts sheet. */
-export const FACT_LABELS: Readonly<Record<FactField, string>> = {
-  price: 'Price',
-  plan: 'Plan',
-  location: 'Location',
-  service: 'Service',
-  founding_year: 'Founded',
-  other: 'Other',
-};

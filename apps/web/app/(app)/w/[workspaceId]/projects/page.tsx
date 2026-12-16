@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
 import { listProjects } from '../../../../../lib/workspaces/projects';
+import { Icon } from '../../../shell/icons';
 import { Empty, PageHead } from '../../../shell/parts';
 
 export const metadata: Metadata = { title: 'All clients' };
@@ -25,13 +26,28 @@ export default async function ProjectsPage(props: PageProps<'/w/[workspaceId]/pr
             ? 'Every client project in this workspace. Each project is one brand in one market and language.'
             : 'A brand workspace tracks one brand.'
         }
+        actions={
+          agency && projects.length > 0 ? (
+            <Link href={`/w/${workspace.id}/projects/new`} className="btn pri">
+              <Icon name="plus" size={16} />
+              New client project
+            </Link>
+          ) : undefined
+        }
       />
       {projects.length === 0 ? (
         <div className="card">
-          <Empty title={agency ? 'No client projects yet' : 'Your brand isn’t set up yet'}>
+          <Empty
+            title={agency ? 'No client projects yet' : 'Your brand isn’t set up yet'}
+            actions={
+              <Link href={`/w/${workspace.id}/projects/new`} className="btn pri">
+                {agency ? 'Set up a client project' : 'Set up your brand'}
+              </Link>
+            }
+          >
             {agency
-              ? 'Each client project tracks one brand: its domain, aliases, rivals, facts and the prompts buyers ask. Guided project setup arrives soon; projects added to this workspace appear here.'
-              : 'Your project holds your domain, aliases, rivals, facts and the prompts buyers ask. Guided setup arrives soon.'}
+              ? 'Each client project tracks one brand: its domain, aliases, rivals, facts and the prompts buyers ask. Guided setup checks each domain before tracking starts.'
+              : 'Your project holds your domain, aliases, rivals, facts and the prompts buyers ask. Guided setup checks each domain before tracking starts.'}
           </Empty>
         </div>
       ) : (

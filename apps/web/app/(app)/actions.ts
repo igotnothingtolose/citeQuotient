@@ -28,7 +28,21 @@ import {
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { choosePlan } from '../../lib/workspaces/plans';
-import type { FormState, InviteFormState, WorkspaceFormState } from './states';
+import {
+  fileFactsRead,
+  fileNameCheck,
+  fileSiteCheck,
+  readSetupAnswers,
+  saveProjectSetup,
+} from '../../lib/workspaces/setup';
+import type {
+  FormState,
+  InviteFormState,
+  SetupAnswersState,
+  SetupFiledState,
+  SetupSavedState,
+  WorkspaceFormState,
+} from './states';
 
 /*
  * Server Actions for the app's pages. Each is a public POST endpoint: it finds the signed-in
@@ -44,9 +58,13 @@ interface Caller {
 
 /** The signed-in person and the workspace the form names, if they belong to it. */
 async function callerFor(formData: FormData): Promise<Caller | FormState> {
+  return callerIn(formData.get('workspaceId'));
+}
+
+/** The signed-in person and the workspace named, if they belong to it. */
+async function callerIn(workspaceId: unknown): Promise<Caller | FormState> {
   const user = await getSessionUser();
   if (!user) return { error: MESSAGES.sessionExpired };
-  const workspaceId = formData.get('workspaceId');
   if (!isUuid(workspaceId)) return { error: WORKSPACE_MESSAGES.unavailable };
   const supabase = await createClient();
   const workspace = (await fetchMyWorkspaces(supabase, user.id)).find(
@@ -248,4 +266,62 @@ export async function editPromptAction(_previous: FormState, formData: FormData)
   return {
     notice: `Saved as version ${result.version}${result.branded ? ', a branded prompt' : ''}. The old version stays in its history.`,
   };
+}
+
+// Guided project setup (step 07) -------------------------------------------------------------------
+// The wizard calls these directly rather than through forms; each checks the caller as above.
+
+/** A domain or rival check (F8-02, F8-03). */
+export async function fileSiteCheckAction(
+  workspaceId: string,
+  kind: 'domain' | 'rival',
+  site: string,
+): Promise<SetupFiledState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await fileSiteCheck(caller.supabase, caller.workspace.id, { kind, site });
+  return result.ok ? { id: result.id } : { error: result.error };
+}
+
+/** The check of the names suggested as aliases: Devanagari spellings and everyday words (F8-04). */
+export async function fileNameCheckAction(
+  workspaceId: string,
+  brand: string,
+  names: readonly string[],
+  category: string | null,
+): Promise<SetupFiledState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await fileNameCheck(caller.supabase, caller.workspace.id, { brand, names, category });
+  return result.ok ? { id: result.id } : { error: result.error };
+}
+
+/** The facts read of the client's site (F8-05). */
+export async function fileFactsReadAction(workspaceId: string, site: string): Promise<SetupFiledState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await fileFactsRead(caller.supabase, caller.workspace.id, { site });
+  return result.ok ? { id: result.id } : { error: result.error };
+}
+
+/** The answers so far to the wizard's requests. */
+export async function readSetupAction(
+  workspaceId: string,
+  ids: readonly string[],
+): Promise<SetupAnswersState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await readSetupAnswers(caller.supabase, caller.workspace.id, ids);
+  return result.ok ? { answers: result.answers } : { error: result.error };
+}
+
+/** "Start tracking": saves the setup as confirmed, in one go. */
+export async function saveSetupAction(workspaceId: string, draft: unknown): Promise<SetupSavedState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await saveProjectSetup(caller.supabase, caller.workspace.id, draft);
+  if (!result.ok)
+    return result.limit ? { error: result.error, limit: result.limit } : { error: result.error };
+  refresh(caller.workspace.id);
+  return { projectId: result.projectId };
 }

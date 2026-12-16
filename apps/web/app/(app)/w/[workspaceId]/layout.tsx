@@ -2,7 +2,7 @@ import { MARKET_LABELS } from '@cq/core';
 import Link from 'next/link';
 import { avatarColour, formatDate, initials } from '../../../../lib/format';
 import { requireWorkspace } from '../../../../lib/workspaces/access';
-import { getPlanUsage, planLabel, planNotice } from '../../../../lib/workspaces/plans';
+import { getPlanUsage, planLabel, planNotice, projectsUsed } from '../../../../lib/workspaces/plans';
 import { listProjects } from '../../../../lib/workspaces/projects';
 import {
   ROLE_LABELS,
@@ -92,6 +92,7 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
       }))}
       canManageTeam={canManageTeam(workspace.role)}
       canManageBilling={canManageBilling(workspace.role)}
+      projectsUsed={projectsUsed(usage)}
       me={{
         name: user.name ?? user.email,
         email: user.email,

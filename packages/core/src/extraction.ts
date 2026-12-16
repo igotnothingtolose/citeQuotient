@@ -9,6 +9,16 @@ export type Sentiment = (typeof SENTIMENTS)[number];
 export const FACT_FIELDS = ['price', 'plan', 'location', 'service', 'founding_year', 'other'] as const;
 export type FactField = (typeof FACT_FIELDS)[number];
 
+/** What each field is called on the facts sheet (step 07, F8-05). */
+export const FACT_FIELD_LABELS: Readonly<Record<FactField, string>> = {
+  price: 'Price',
+  plan: 'Plan',
+  location: 'Location',
+  service: 'Service',
+  founding_year: 'Founded',
+  other: 'Other',
+};
+
 /**
  * Where an answer's extraction stands (step 05 section 4.4):
  * `pending_llm` while a weekly answer waits for its batch (the row holds the alias stage only and

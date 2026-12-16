@@ -418,6 +418,8 @@ export const facts = pgTable(
     field: factField().notNull(),
     value: text().notNull(),
     source: factSource().notNull().default('user'),
+    /** The page a website fact was read from (step 07's facts sheet); null for the person's own. */
+    source_url: text(),
     confirmed_at: at(),
     created_at: createdAt(),
   },
@@ -429,6 +431,10 @@ export const facts = pgTable(
     }).onDelete('cascade'),
     index('facts_project_id_idx').on(t.project_id),
     check('facts_value_length', sql`char_length(btrim(${t.value})) between 1 and 500`),
+    check(
+      'facts_source_url',
+      sql`${t.source_url} is null or (char_length(${t.source_url}) <= 2000 and ${t.source_url} ~ '^https?://')`,
+    ),
   ],
 );
 

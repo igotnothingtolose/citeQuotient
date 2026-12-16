@@ -1,0 +1,2 @@
+ALTER TABLE "facts" ADD COLUMN "source_url" text;--> statement-breakpoint
+ALTER TABLE "facts" ADD CONSTRAINT "facts_source_url" CHECK ("facts"."source_url" is null or (char_length("facts"."source_url") <= 2000 and "facts"."source_url" ~ '^https?://'));
