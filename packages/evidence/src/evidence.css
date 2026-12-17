@@ -1,0 +1,174 @@
+/*
+ * The rendered answer (F3-01, F3-02), as the prototype's evidence view sets it
+ * (https://claude.ai/artifact/Bw1sQy4BKpQNCigu9eU5hV): .ans, the brand marks .bm and kept phrases
+ * .phr. The client mark uses --acc, the agency's accent, so agency-branded pages recolour it.
+ * Answers read in Inter with Noto Sans Devanagari for Hindi (--deva in @cq/ui's tokens).
+ */
+.ans {
+  font-family: var(--deva);
+  font-size: 15px;
+  line-height: 1.65;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.ans > :first-child,
+.ans-fold > :nth-child(2) {
+  margin-top: 0;
+}
+.ans > :last-child {
+  margin-bottom: 0;
+}
+.ans p {
+  margin: 0 0 10px;
+}
+.ans h4,
+.ans h5,
+.ans h6 {
+  font-family: var(--deva);
+  margin: 16px 0 8px;
+  line-height: 1.4;
+}
+.ans h4 {
+  font-size: 16px;
+}
+.ans h5 {
+  font-size: 15px;
+}
+.ans h6 {
+  font-size: 14px;
+}
+.ans ul,
+.ans ol {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+.ans li + li {
+  margin-top: 4px;
+}
+.ans li > ul,
+.ans li > ol,
+.ans li > p {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.ans blockquote {
+  margin: 0 0 10px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--line);
+  color: var(--ink2);
+}
+.ans pre {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  background: var(--sunk);
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.ans code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+.ans hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 14px 0;
+}
+.ans a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+}
+.ans a:hover {
+  text-decoration-color: var(--ink);
+}
+/* Citation chips: [2], [zoho.com]. */
+.ans a.chip {
+  font-size: 11.5px;
+  color: var(--mute);
+  text-decoration: none;
+  vertical-align: 1px;
+  margin: 0 1px;
+}
+/* Images are never loaded; they show as a link. */
+.ans .ans-img {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--mute);
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 0 6px;
+  text-decoration: none;
+}
+.ans .ehl {
+  font-weight: 600;
+}
+.ans-table {
+  overflow-x: auto;
+  margin: 0 0 10px;
+}
+.ans table {
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.ans th,
+.ans td {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.ans th {
+  background: var(--sunk);
+  font-weight: 600;
+}
+.ans .al-c {
+  text-align: center;
+}
+.ans .al-r {
+  text-align: right;
+}
+.ans-fold {
+  margin: 0 0 10px;
+}
+.ans-fold > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--acc-ink);
+  margin-bottom: 8px;
+}
+.ans-empty {
+  color: var(--mute);
+}
+/* Brand marks and kept phrases, from the prototype. */
+.bm {
+  border-radius: 4px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+.bm.c {
+  background: var(--mist);
+  color: var(--acc-ink);
+  box-shadow: inset 0 -2px 0 var(--acc);
+}
+.bm.r {
+  background: var(--line2);
+  color: var(--ink);
+}
+.bm.u {
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 3px;
+  color: var(--ink);
+}
+.phr {
+  text-decoration: underline;
+  text-decoration-color: var(--r2);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
