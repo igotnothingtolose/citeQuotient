@@ -202,6 +202,16 @@ describe('the overview (step 08 section 5)', () => {
     expect(page).not.toMatch(/0\.0%/);
   });
 
+  it('suggests discovery prompts when every prompt names the client (F2-20)', async () => {
+    projects.fetchPromptVersions.mockResolvedValue(PROMPTS.map((row) => ({ ...row, is_branded: true })));
+    db.on('metric_values', 'select', { data: [], error: null });
+    const page = text(renderToStaticMarkup(await Overview(params())));
+    expect(page).toContain(
+      'Every prompt names the client, so the headline numbers have nothing to measure. Add discovery prompts',
+    );
+    expect(page).not.toContain('0 prompts × 4 engines');
+  });
+
   it('notes a partial check and reads one prompt’s own numbers under the prompt filter', async () => {
     const promptRow = (metric: MetricRow['metric'], named: number) =>
       row(metric, rate(named, 3, { runs: 3, n_valid: 3, n_requested: 3 }), {

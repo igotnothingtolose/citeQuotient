@@ -42,6 +42,7 @@ import {
   type TileView,
   type ViewScope,
 } from '../../../../../../lib/tracking/overview';
+import { ALL_BRANDED_WORDS } from '../../../../../../lib/tracking/prompts';
 import {
   checkedOn,
   fetchMetricWeeks,
@@ -60,7 +61,12 @@ import { TrendChart } from './trend-chart';
 
 export const metadata: Metadata = { title: 'Overview' };
 
-const ANNOTATIONS: readonly MetricName[] = ['model_label_changed', 'model_two_labels', 'branded_remarked'];
+const ANNOTATIONS: readonly MetricName[] = [
+  'model_label_changed',
+  'model_two_labels',
+  'branded_remarked',
+  'brands_moved',
+];
 const SENTIMENT_COLOURS = { positive: 'var(--acc)', neutral: 'var(--r3)', negative: 'var(--warn)' } as const;
 const SOURCE_COLOURS = ['var(--acc)', 'var(--r1)', 'var(--r2)', 'var(--r3)', 'var(--r4)'];
 
@@ -158,6 +164,7 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
   const current = versions.filter((row) => row.superseded_at === null);
   const nonBranded = current.filter((row) => row.status === 'active' && !row.is_branded);
   const brandedPrompts = current.filter((row) => row.status === 'active' && row.is_branded);
+  const allBranded = nonBranded.length === 0 && brandedPrompts.length > 0;
   const client = brands.find((brand) => brand.role === 'client');
   const head = (week?: string) => (
     <PageHead
@@ -202,7 +209,9 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
               </Link>
             }
           >
-            {client ? (
+            {client && allBranded ? (
+              ALL_BRANDED_WORDS
+            ) : client ? (
               <>
                 The next weekly check runs at <LocalTime iso={next.toISOString()} />: {nonBranded.length}{' '}
                 {nonBranded.length === 1 ? 'prompt' : 'prompts'} × 4 engines × 3 runs ={' '}
@@ -347,11 +356,7 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
   const chartMetric = filters.metric;
   const points = trendPoints(tileRows, scope, trendWeeks, chartMetric, client.id);
   const textOf = (id: string) => versions.find((row) => row.id === id)?.text;
-  const markers = trendMarkers(
-    annotations.filter((row) => scope.engine === null || row.engine === null || row.engine === scope.engine),
-    trendWeeks,
-    textOf,
-  );
+  const markers = trendMarkers(annotations, trendWeeks, textOf, scope.engine);
   const engines = engineSplits(
     scope.prompt ? tileRows.concat(coverageRows, labelRows) : engineRows.concat(coverageRows, labelRows),
     scope,
@@ -808,12 +813,20 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
             </Link>
           }
         >
-          <b>Sensitivity: about {mdc ?? 'not checked'}.</b> With {nonBranded.length} non-branded{' '}
-          {nonBranded.length === 1 ? 'prompt' : 'prompts'}, a metric near 35% must move about that much in a
-          week to count as a real change.{' '}
-          {nonBranded.length < MIN_PROMPTS_FOR_PRECISION
-            ? `Add ${MIN_PROMPTS_FOR_PRECISION - nonBranded.length} to reach ${mdcWords(MIN_PROMPTS_FOR_PRECISION) ?? ''}.`
-            : ''}
+          {allBranded ? (
+            <>
+              <b>No non-branded prompts.</b> {ALL_BRANDED_WORDS}
+            </>
+          ) : (
+            <>
+              <b>Sensitivity: about {mdc ?? 'not checked'}.</b> With {nonBranded.length} non-branded{' '}
+              {nonBranded.length === 1 ? 'prompt' : 'prompts'}, a metric near 35% must move about that much in
+              a week to count as a real change.{' '}
+              {nonBranded.length < MIN_PROMPTS_FOR_PRECISION
+                ? `Add ${MIN_PROMPTS_FOR_PRECISION - nonBranded.length} to reach ${mdcWords(MIN_PROMPTS_FOR_PRECISION) ?? ''}.`
+                : ''}
+            </>
+          )}
         </Notice>
       </div>
       {sliced ? (

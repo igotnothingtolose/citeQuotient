@@ -1,0 +1,1 @@
+ALTER TYPE "public"."metric_name" ADD VALUE 'brands_moved' BEFORE 'phrases';

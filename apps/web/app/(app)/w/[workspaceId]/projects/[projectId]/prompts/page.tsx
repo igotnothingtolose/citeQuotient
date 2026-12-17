@@ -77,10 +77,11 @@ export default async function PromptsPage(props: PageProps<'/w/[workspaceId]/pro
   const nonBranded = active.filter(({ current }) => !current.is_branded).length;
   const branded = active.length - nonBranded;
   const paused = prompts.length - active.length;
-  const notice = sensitivityNotice(nonBranded, {
-    limit: usage.limits.daily_prompts,
-    used: usage.used.daily_prompts,
-  });
+  const notice = sensitivityNotice(
+    nonBranded,
+    { limit: usage.limits.daily_prompts, used: usage.used.daily_prompts },
+    branded,
+  );
   const dailyAllowed = usage.limits.daily_prompts === null || usage.limits.daily_prompts > 0;
   const limit = usage.limits.prompts;
   const workspaceUse =
