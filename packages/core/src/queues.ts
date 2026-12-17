@@ -74,6 +74,8 @@ export const JOB_NAMES = {
   fetchPage: 'fetch-page',
   /** fetch, every 2 seconds: guided setup's domain and rival checks, filed by the web app (step 07). */
   setupDue: 'setup-due',
+  /** fetch, every 5 seconds: the screenshots members asked for on the evidence card (step 09). */
+  screenshotsDue: 'screenshots-due',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */
   monitor: 'monitor',
 } as const;

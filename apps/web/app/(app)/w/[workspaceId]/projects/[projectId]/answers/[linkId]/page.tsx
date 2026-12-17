@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchCardRuns } from '../../../../../../../../lib/evidence/runs';
+import { readScreenshotOffer, screenshotView } from '../../../../../../../../lib/evidence/screenshots';
 import { createClient } from '../../../../../../../../lib/supabase/server';
 import { answersHref } from '../../../../../../../../lib/tracking/filters';
 import { requireWorkspace } from '../../../../../../../../lib/workspaces/access';
@@ -12,6 +13,7 @@ import { requireProject } from '../../../../../../../../lib/workspaces/projects'
 import { CaptureTime, PermalinkButton } from '../../../../../../shell/evidence-parts';
 import { Icon } from '../../../../../../shell/icons';
 import { PageHead } from '../../../../../../shell/parts';
+import { ScreenshotSection } from './screenshot';
 
 export const metadata: Metadata = { title: 'Evidence' };
 
@@ -44,6 +46,10 @@ export default async function EvidencePage(
   const permalink = `${base}/answers/${record.link.id}`;
   const runs = await fetchCardRuns(supabase, record);
   const compare = view === 'compare' && runs.length > 1;
+  // A Google answer's results page can be taken while DataForSEO still holds it (section 4.3).
+  const screenshot = compare
+    ? null
+    : screenshotView(await readScreenshotOffer(supabase, record.link.id), workspace.id, project.id);
   const card = evidenceCard(record);
   const { header } = card;
   const back = record.link.check_id
@@ -116,6 +122,14 @@ export default async function EvidencePage(
                 <Icon name={tone === 'warn' ? 'warn' : tone === 'ok' ? 'check' : 'info'} size={17} />
               )}
             />
+            {screenshot ? (
+              <ScreenshotSection
+                workspaceId={workspace.id}
+                projectId={project.id}
+                linkId={record.link.id}
+                view={screenshot}
+              />
+            ) : null}
             <div className="row mt20">
               <PermalinkButton path={permalink} />
               <span className="small muted">

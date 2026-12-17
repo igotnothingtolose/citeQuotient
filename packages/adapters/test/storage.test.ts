@@ -2,7 +2,21 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { FolderRawStore, MemoryRawStore, R2RawStore, amzDate, rawObjectKey, signV4 } from '../src';
+import { createHash } from 'node:crypto';
+import {
+  FolderRawStore,
+  MemoryRawStore,
+  R2RawStore,
+  amzDate,
+  rawObjectKey,
+  screenshotObjectKey,
+  signV4,
+} from '../src';
+
+const WS = '6f1c2a3b-0000-4000-8000-000000000001';
+const SHOT = '5c000000-0000-4000-8000-000000000001';
+/** The first bytes of a PNG file, enough to stand for one. */
+const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0xff]);
 
 // AWS's documented example credentials (Signature Version 4 examples for S3), not real keys.
 const EXAMPLE = {
@@ -67,6 +81,17 @@ describe('raw object keys (section 4.4)', () => {
   });
 });
 
+describe('screenshot object keys (step 09 section 4.3)', () => {
+  it('files a screenshot under its workspace, with its type’s extension', () => {
+    expect(screenshotObjectKey(WS, SHOT, 'image/png')).toBe(`screenshots/${WS}/${SHOT}.png`);
+    expect(screenshotObjectKey(WS, SHOT, 'image/jpeg')).toBe(`screenshots/${WS}/${SHOT}.jpg`);
+    expect(screenshotObjectKey(WS, SHOT, 'image/webp')).toBe(`screenshots/${WS}/${SHOT}.webp`);
+    expect(() => screenshotObjectKey(WS, SHOT, 'image/svg+xml')).toThrow(RangeError);
+    expect(() => screenshotObjectKey('../..', SHOT, 'image/png')).toThrow(RangeError);
+    expect(() => screenshotObjectKey(WS, 'x/../../y', 'image/png')).toThrow(RangeError);
+  });
+});
+
 describe('R2RawStore', () => {
   const accountId = 'a'.repeat(32);
 
@@ -112,10 +137,61 @@ describe('R2RawStore', () => {
     expect(store.label).toBe('r2:cq-staging');
   });
 
+  it('puts and gets files with their media type, the payload hash taken over the bytes', async () => {
+    const calls: Array<{ method: string; headers: Headers; body: unknown }> = [];
+    const answers = [
+      new Response(null, { status: 200 }),
+      new Response(PNG, { headers: { 'content-type': 'image/png' } }),
+      new Response('', { status: 404 }),
+    ];
+    const fakeFetch = ((_url: string | URL | Request, init?: RequestInit) => {
+      calls.push({ method: init?.method ?? 'GET', headers: new Headers(init?.headers), body: init?.body });
+      return Promise.resolve(answers.shift() ?? new Response('', { status: 500 }));
+    }) as typeof fetch;
+    const store = new R2RawStore({
+      accountId,
+      accessKeyId: 'access-key-id',
+      secretAccessKey: 'not-a-real-secret',
+      bucket: 'cq-staging',
+      fetch: fakeFetch,
+      now: () => new Date('2026-12-15T09:00:00Z'),
+    });
+    const key = screenshotObjectKey(WS, SHOT, 'image/png');
+    await store.putFile(key, PNG, 'image/png');
+    const file = await store.getFile(key);
+    expect(file?.contentType).toBe('image/png');
+    expect([...(file?.body ?? [])]).toEqual([...PNG]);
+    expect(await store.getFile(`screenshots/${WS}/missing.png`)).toBeNull();
+
+    const put = calls[0]!;
+    expect(put.method).toBe('PUT');
+    expect(put.headers.get('content-type')).toBe('image/png');
+    expect(put.headers.get('x-amz-content-sha256')).toBe(createHash('sha256').update(PNG).digest('hex'));
+    expect(
+      new Uint8Array(await new Response(put.body as ConstructorParameters<typeof Response>[0]).arrayBuffer()),
+    ).toEqual(PNG);
+    expect(put.headers.get('authorization')).toContain(
+      'SignedHeaders=content-type;host;x-amz-content-sha256',
+    );
+    expect(calls[1]?.method).toBe('GET');
+  });
+
   it('refuses keys that could leave the raw folder', async () => {
     const store = new MemoryRawStore();
     await expect(store.put('raw/../secrets.json', '{}')).rejects.toThrow(RangeError);
     await expect(store.put('/etc/passwd', '{}')).rejects.toThrow(RangeError);
+    await expect(store.putFile('screenshots/../../x.png', PNG, 'image/png')).rejects.toThrow(RangeError);
+  });
+
+  it('keeps files in memory for tests, apart from raw answers', async () => {
+    const store = new MemoryRawStore();
+    await store.putFile(`screenshots/${WS}/${SHOT}.png`, PNG, 'image/png');
+    expect(await store.getFile(`screenshots/${WS}/${SHOT}.png`)).toEqual({
+      body: PNG,
+      contentType: 'image/png',
+    });
+    expect(await store.get(`screenshots/${WS}/${SHOT}.png`)).toBeNull();
+    expect(await store.getFile('screenshots/none.png')).toBeNull();
   });
 });
 
@@ -131,5 +207,12 @@ describe('FolderRawStore', () => {
     await store.put('raw/dataforseo/gemini/2026/12/04/t2.json', '{"ok":true}');
     expect(await store.get('raw/dataforseo/gemini/2026/12/04/t2.json')).toBe('{"ok":true}');
     expect(await store.get('raw/dataforseo/gemini/2026/12/04/none.json')).toBeNull();
+    // Screenshots too, their type read back from the file name.
+    await store.putFile(`screenshots/${WS}/${SHOT}.png`, PNG, 'image/png');
+    expect(await store.getFile(`screenshots/${WS}/${SHOT}.png`)).toEqual({
+      body: PNG,
+      contentType: 'image/png',
+    });
+    expect(await store.getFile(`screenshots/${WS}/none.png`)).toBeNull();
   });
 });

@@ -311,4 +311,48 @@ export class DataForSeoClient {
       response.tasks?.[0] ?? { status_code: response.status_code, status_message: response.status_message }
     );
   }
+
+  /**
+   * A screenshot of the Google results page behind a SERP task DataForSEO still holds (step 09
+   * section 4.3): $0.004 a request, within 7 days of the task's posting. The image's link lasts a
+   * day. Never retried: each request is charged.
+   */
+  async screenshot(providerTaskId: string): Promise<DfsTask> {
+    const response = await this.call('POST', SCREENSHOT_PATH, [{ task_id: providerTaskId }], {
+      retryNetworkErrors: false,
+    });
+    return (
+      response.tasks?.[0] ?? { status_code: response.status_code, status_message: response.status_message }
+    );
+  }
+}
+
+export const SCREENSHOT_PATH = '/v3/serp/screenshot';
+
+/** The image's address in a screenshot task's result, or null when it holds none. */
+export function screenshotImageUrl(task: DfsTask): string | null {
+  const result = task.result?.[0] as { readonly items?: unknown } | null | undefined;
+  const first: unknown = Array.isArray(result?.items) ? (result.items as unknown[])[0] : undefined;
+  const image = (first as { readonly image?: unknown } | null | undefined)?.image;
+  return typeof image === 'string' && image.length > 0 ? image : null;
+}
+
+/**
+ * DataForSEO serves screenshots from its own storage over HTTPS; the job reads no other address,
+ * so a changed answer cannot point it anywhere else.
+ */
+export function isDataForSeoImage(address: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(address);
+  } catch {
+    return false;
+  }
+  return (
+    url.protocol === 'https:' &&
+    (url.hostname === 'dataforseo.com' || url.hostname.endsWith('.dataforseo.com')) &&
+    url.username === '' &&
+    url.password === '' &&
+    url.port === ''
+  );
 }

@@ -18,7 +18,7 @@ Least privilege: a service is given a variable only from the step that builds wh
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                      | deployed               | —                         | —                           |
 | `DATABASE_URL`                                                           | **never**              | always                    | —                           |
 | `REDIS_URL`                                                              | —                      | always                    | deployed                    |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | —                      | deployed                  | —                           |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | optional (read-only)   | deployed                  | —                           |
 | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | **never**              | deployed                  | **never**                   |
 | `PINGBACK_SECRET`                                                        | **never**              | deployed                  | deployed                    |
 | `PINGBACK_URL`                                                           | —                      | deployed                  | —                           |
@@ -40,6 +40,8 @@ The step 02 DataForSEO runs (`pnpm week1`, `tools/week1/README.md`) are not a se
 
 `PINGBACK_SECRET` travels inside the pingback URL that each task sends to DataForSEO, so DataForSEO's task records hold it too. The step 02 tools and the step 04 worker replace it with `REDACTED` in every raw file they save. Rotate it (on the worker and pingback together) after a test if it was ever printed or shared.
 
+From step 09 the web app shows the screenshots members ask for on the evidence card, which the worker keeps in the R2 bucket. It reads them with the four `R2_*` variables of its own: the same account and bucket, but an R2 API token of its own with **Object Read only** permission on that bucket, created in Cloudflare → R2 → Manage API tokens and entered in Vercel for Preview (staging) and Production. The worker keeps its read-and-write token. Without them the web app still runs, and a taken screenshot's place on the card says it cannot be shown (the image route answers 503); locally the web app reads the worker's `.data/` folder instead.
+
 From step 05 the worker reads `EXTRACTION_MODEL` and the key of that model's provider: `ANTHROPIC_API_KEY` for `haiku-5.5` (the default), `GEMINI_API_KEY` for `gemini-2.5-flash-lite`. Both stay optional: without the key, extraction keeps the alias stage, the citation classes and the source flags, labels each answer "LLM unavailable" and makes no call, so a deployment without them works and costs nothing. The founders choose the model from the step 05 eval (decision D7), create the key in the account they choose, and enter it in Railway's worker settings only. The worker builds each client with that key alone, so it never falls back to a sign-in saved on the machine. Leave the other provider's key in place for a day after switching models, so a batch already sent is still read.
 
 ### Planned
@@ -48,7 +50,7 @@ From step 05 the worker reads `EXTRACTION_MODEL` and the key of that model's pro
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`                              | worker when a later step needs the Supabase API; the service-role key never web (step 04 uses `DATABASE_URL`) |
 | `REDIS_URL`                                                              | web once it enqueues jobs                                                                                     |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | web for PDFs and logos                                                                                        |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | web for report PDFs and logos (step 13)                                                                       |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                           | worker once it sends reports and alerts                                                                       |
 | `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                                                                                   |
 

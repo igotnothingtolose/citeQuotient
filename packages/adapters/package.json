@@ -5,7 +5,8 @@
   "description": "DataForSEO adapters, one per engine, writing one common answer record (SP-13).",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./storage": "./src/storage.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
