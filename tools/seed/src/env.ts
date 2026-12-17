@@ -11,8 +11,8 @@ import { REPO_ROOT } from '@cq/fixture-tools';
 /** Password of every seeded account. Local only: the guard below keeps it off real projects. */
 export const DEMO_PASSWORD = 'northlight-demo';
 
-export const LOCAL_DATABASE_URL = 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
-export const LOCAL_SUPABASE_URL = 'http://127.0.0.1:54321';
+export const LOCAL_DATABASE_URL = 'postgresql://postgres:postgres@127.0.0.1:24322/postgres';
+export const LOCAL_SUPABASE_URL = 'http://127.0.0.1:24321';
 
 const LOCAL_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 

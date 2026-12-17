@@ -64,9 +64,9 @@ delete process.env.RESEND_API_KEY;
 delete process.env.EMAIL_FROM;
 delete process.env.APP_URL;
 
-const SUPABASE_URL = process.env.SUPABASE_URL?.trim() || 'http://127.0.0.1:54321';
+const SUPABASE_URL = process.env.SUPABASE_URL?.trim() || 'http://127.0.0.1:24321';
 const ANON_KEY = process.env.SUPABASE_ANON_KEY?.trim() ?? '';
-const MAILBOX = 'http://127.0.0.1:54324';
+const MAILBOX = 'http://127.0.0.1:24324';
 /** config.toml's site_url, where email links point. */
 const SITE = 'http://localhost:3000';
 const PASSWORD = 'correct horse battery';

@@ -113,7 +113,7 @@ try {
     }
   }
   console.log(
-    `\nTo browse the rows: Studio at http://127.0.0.1:54323, Table Editor, table metric_values, ` +
+    `\nTo browse the rows: Studio at http://127.0.0.1:24323, Table Editor, table metric_values, ` +
       `filtered on project_id ${project.id}.`,
   );
 } catch (error) {

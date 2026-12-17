@@ -43,7 +43,7 @@ const passesThrough = (response: Response) => response.headers.get('x-middleware
 
 describe('proxy (step 03 section 4.1)', () => {
   beforeEach(() => {
-    vi.stubEnv('SUPABASE_URL', 'http://127.0.0.1:54321');
+    vi.stubEnv('SUPABASE_URL', 'http://127.0.0.1:24321');
     vi.stubEnv('SUPABASE_ANON_KEY', 'anon-key');
   });
 

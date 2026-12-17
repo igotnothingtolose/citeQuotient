@@ -6,7 +6,7 @@ const fetchMock = vi.fn<(input: URL, init?: RequestInit) => Promise<Response>>()
 describe('googleSignInEnabled', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', fetchMock);
-    vi.stubEnv('SUPABASE_URL', 'http://127.0.0.1:54321');
+    vi.stubEnv('SUPABASE_URL', 'http://127.0.0.1:24321');
     vi.stubEnv('SUPABASE_ANON_KEY', 'anon-key');
   });
 
@@ -20,7 +20,7 @@ describe('googleSignInEnabled', () => {
     fetchMock.mockResolvedValue(Response.json({ external: { google: true, email: true } }));
     await expect(googleSignInEnabled()).resolves.toBe(true);
     const [url, init] = fetchMock.mock.calls[0] ?? [];
-    expect(String(url)).toBe('http://127.0.0.1:54321/auth/v1/settings');
+    expect(String(url)).toBe('http://127.0.0.1:24321/auth/v1/settings');
     expect(init?.headers).toEqual({ apikey: 'anon-key' });
   });
 
