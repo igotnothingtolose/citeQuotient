@@ -201,6 +201,9 @@ describe('pnpm metrics:recompute on the stored answers (step 06 section 8)', () 
             row.grain === 'week' &&
             !row.branded &&
             row.engine === 'gemini' &&
+            // Gemini's own rows, not its rows by intent or language (step 08's filters).
+            row.intent === null &&
+            row.language === null &&
             row.metric === 'mention_rate' &&
             row.brand_id === client,
         );
