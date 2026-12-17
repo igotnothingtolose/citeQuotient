@@ -12,6 +12,12 @@ import {
   resolveAlert,
   resumeSubmissions,
 } from '../lib/admin/ops';
+import {
+  createPilotWorkspace,
+  extendWorkspacePlan,
+  fetchAdminWorkspaces,
+  setWorkspacePlan,
+} from '../lib/admin/workspaces';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
 import type { Database } from '../lib/supabase/database';
 import type { AppSupabase } from '../lib/supabase/server';
@@ -623,6 +629,26 @@ describe('the founders’ console against the local Supabase (step 04 section 4.
     expect(await requestDeadLetterAction(customer.supabase, nothing, 'retry')).toEqual(refused);
     expect(await resumeSubmissions(customer.supabase)).toEqual(refused);
     expect(await resolveAlert(customer.supabase, nothing)).toEqual(refused);
+    // Step 07's workspace tools (section 4.6): the same functions, refused to a customer.
+    await expect(fetchAdminWorkspaces(customer.supabase)).rejects.toThrow('could not be read (42501)');
+    expect(
+      await createPilotWorkspace(customer.supabase, {
+        email: customer.email,
+        name: 'Intruder',
+        country: 'IN',
+      }),
+    ).toEqual(refused);
+    expect(
+      await setWorkspacePlan(customer.supabase, {
+        workspaceId: nothing,
+        planId: 'scale',
+        days: '',
+        limits: { prompts: 100_000 },
+      }),
+    ).toEqual(refused);
+    expect(await extendWorkspacePlan(customer.supabase, { workspaceId: nothing, days: '30' })).toEqual(
+      refused,
+    );
   });
 });
 

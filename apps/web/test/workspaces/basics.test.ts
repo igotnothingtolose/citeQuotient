@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { ADMIN_MESSAGES } from '../../lib/admin/ops';
+import { adminRefusal } from '../../lib/admin/workspaces';
 import { avatarColour, formatDate, formatDateTime, initials } from '../../lib/format';
 import { COUNTRY_CODES, countryName, countryOptions, parseCountry } from '../../lib/workspaces/countries';
 import { isUuid } from '../../lib/workspaces/ids';
@@ -78,10 +80,12 @@ describe('billing countries (S03-20)', () => {
 });
 
 describe('messages for database refusals', () => {
-  const hintsRaised = new Set(
-    readdirSync(fileURLToPath(new URL('../../../../packages/db/supabase/migrations/', import.meta.url)))
-      .filter((file) => file.endsWith('.sql'))
-      .flatMap((file) =>
+  const migrations = readdirSync(
+    fileURLToPath(new URL('../../../../packages/db/supabase/migrations/', import.meta.url)),
+  ).filter((file) => file.endsWith('.sql'));
+  const hintsIn = (files: readonly string[]) =>
+    new Set(
+      files.flatMap((file) =>
         [
           ...readFileSync(
             fileURLToPath(new URL(`../../../../packages/db/supabase/migrations/${file}`, import.meta.url)),
@@ -89,7 +93,18 @@ describe('messages for database refusals', () => {
           ).matchAll(/hint = '([a-z_]+)'/g),
         ].map((match) => match[1]!),
       ),
-  );
+    );
+  // The founders' /admin functions (step 07 section 4.6) are worded by /admin, not by these screens.
+  const adminFiles = migrations.filter((file) => file.endsWith('_admin_workspaces.sql'));
+  const hintsRaised = hintsIn(migrations.filter((file) => !adminFiles.includes(file)));
+  const adminHints = hintsIn(adminFiles);
+
+  it('give every hint the founders’ workspace tools can meet its own words on /admin', () => {
+    expect(adminHints.size).toBeGreaterThan(5);
+    for (const hint of adminHints) {
+      expect(adminRefusal({ hint }), hint).not.toEqual({ ok: false, error: ADMIN_MESSAGES.failed });
+    }
+  });
   // Raised only by internals the screens never reach, or by later steps' screens.
   const notForTheseScreens = new Set([
     'audit_log_append_only',

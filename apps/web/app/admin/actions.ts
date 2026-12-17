@@ -12,8 +12,15 @@ import {
 import { MESSAGES } from '../../lib/auth/messages';
 import { getSessionUser } from '../../lib/auth/session';
 import { createClient, type AppSupabase } from '../../lib/supabase/server';
+import {
+  createPilotWorkspace,
+  extendWorkspacePlan,
+  readLimits,
+  setWorkspacePlan,
+  type AdminResult,
+} from '../../lib/admin/workspaces';
 import { isUuid } from '../../lib/workspaces/ids';
-import type { FormState } from '../(app)/states';
+import type { AdminFormState, FormState } from '../(app)/states';
 
 /*
  * The founders' actions on /admin. Each is a public POST endpoint: it needs a signed-in person, and
@@ -58,4 +65,83 @@ export async function resolveAlertAction(_previous: FormState, formData: FormDat
   const id = formData.get('id');
   if (!isUuid(id)) return { error: ADMIN_MESSAGES.invalid };
   return asFounder((supabase) => resolveAlert(supabase, id.toLowerCase()), 'Alert resolved.');
+}
+
+// Workspaces, pilots and plans (step 07 section 4.6) ----------------------------------------------
+
+/** What was typed, so a refused form keeps it (React resets a form once its action ends). */
+function typed(formData: FormData, names: readonly string[]): Record<string, string> {
+  return Object.fromEntries(
+    names.map((name) => {
+      const value = formData.get(name);
+      return [name, typeof value === 'string' ? value : ''];
+    }),
+  );
+}
+
+async function forWorkspaces(
+  run: (supabase: AppSupabase) => Promise<AdminResult>,
+  notice: string,
+  values: Record<string, string>,
+): Promise<AdminFormState> {
+  const user = await getSessionUser();
+  if (!user) return { error: MESSAGES.sessionExpired, values };
+  const result = await run(await createClient());
+  if (!result.ok) return { error: result.error, field: result.field, values };
+  revalidatePath('/admin');
+  return { notice };
+}
+
+const PILOT_FIELDS = ['email', 'name', 'country'] as const;
+const PLAN_FIELDS = [
+  'plan',
+  'days',
+  'limit_projects',
+  'limit_prompts',
+  'limit_daily_prompts',
+  'limit_audits',
+];
+
+/** A pilot workspace for an agency whose Owner has signed up (Gate 2). */
+export async function createPilotAction(
+  _previous: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  const values = typed(formData, PILOT_FIELDS);
+  return forWorkspaces(
+    (supabase) =>
+      createPilotWorkspace(supabase, { email: values.email, name: values.name, country: values.country }),
+    `Pilot workspace “${values.name?.trim() ?? ''}” created. Its Owner sees it the next time they sign in.`,
+    values,
+  );
+}
+
+/** Another plan, set by hand, with the workspace's own limits when a deal sets them. */
+export async function setPlanAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  const values = typed(formData, PLAN_FIELDS);
+  return forWorkspaces(
+    (supabase) =>
+      setWorkspacePlan(supabase, {
+        workspaceId: formData.get('workspace'),
+        planId: values.plan,
+        days: values.days,
+        limits: readLimits((name) => values[name]),
+      }),
+    'Plan changed.',
+    values,
+  );
+}
+
+/** A trial or pilot, some days longer. */
+export async function extendPlanAction(
+  _previous: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  const values = typed(formData, ['days']);
+  return forWorkspaces(
+    (supabase) =>
+      extendWorkspacePlan(supabase, { workspaceId: formData.get('workspace'), days: values.days }),
+    `Extended by ${values.days?.trim() ?? ''} days.`,
+    values,
+  );
 }

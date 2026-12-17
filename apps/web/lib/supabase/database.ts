@@ -97,6 +97,24 @@ export type PlanUsageRow = {
   period_end: string | null;
 };
 
+/** admin_workspaces: a workspace as the founders' /admin lists it, with its Owner (step 07 section 4.6). */
+export type AdminWorkspaceRow = PlanUsageRow & {
+  id: string;
+  name: string;
+  type: WorkspaceType;
+  status: WorkspaceStatus;
+  billing_country: string;
+  created_at: string;
+  /** Null only if the Owner's account is gone. */
+  owner_email: string | null;
+  custom_limits: Record<string, number | null> | null;
+};
+
+/** The founders' own limits for a workspace, over its plan's: a whole number, or null for not limited. */
+export type CustomLimits = Partial<
+  Record<'projects' | 'prompts' | 'daily_prompts' | 'audits', number | null>
+>;
+
 export type MemberRow = {
   workspace_id: string;
   user_id: string;
@@ -395,6 +413,25 @@ export type Database = {
       /** Founders only: lifts the pause after 40200, 40210 or 40207 and resolves its alerts. */
       resume_submissions: { Args: Record<PropertyKey, never>; Returns: undefined };
       resolve_ops_alert: { Args: { p_id: string }; Returns: undefined };
+      /** Founders only (step 07 section 4.6): every workspace with its Owner, plan and usage. */
+      admin_workspaces: { Args: Record<PropertyKey, never>; Returns: AdminWorkspaceRow[] };
+      /** Founders only: an agency's pilot workspace for a confirmed account; returns its id. */
+      admin_create_pilot_workspace: {
+        Args: { p_owner_email: string; p_name: string; p_billing_country: string };
+        Returns: string;
+      };
+      /** Founders only: another plan by hand, with the workspace's own limits for a deal. */
+      admin_set_plan: {
+        Args: {
+          p_workspace_id: string;
+          p_plan_id: string;
+          p_days?: number | null;
+          p_limits?: CustomLimits | null;
+        };
+        Returns: WorkspaceRow;
+      };
+      /** Founders only: a trial or pilot runs some days longer. */
+      admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };
     };
     Enums: {
       consent_document: LegalDocument;

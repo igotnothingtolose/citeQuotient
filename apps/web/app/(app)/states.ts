@@ -13,6 +13,13 @@ export interface FormState {
   readonly notice?: string;
 }
 
+/** The founders' workspace forms on /admin (step 07 section 4.6): what was typed comes back with a refusal. */
+export interface AdminFormState extends FormState {
+  /** The field the refusal is about. */
+  readonly field?: string;
+  readonly values?: Readonly<Record<string, string>>;
+}
+
 export interface WorkspaceFormState extends FormState {
   readonly fields?: Partial<Record<WorkspaceField, string>>;
   readonly values?: { readonly type: string; readonly name: string; readonly country: string };

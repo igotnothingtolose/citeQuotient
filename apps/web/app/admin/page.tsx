@@ -4,6 +4,7 @@ import {
   FAILURE_RATE_WINDOW_HOURS,
   MONITOR_EVERY_SECONDS,
   QUEUE_DELAY_ALERT_SECONDS,
+  countOf,
   formatMicros,
 } from '@cq/core';
 import { Logo, PRODUCT } from '@cq/ui';
@@ -26,15 +27,20 @@ import {
   type Pause,
   type SnapshotHealth,
 } from '../../lib/admin/ops';
+import { customLimitsLine, fetchAdminWorkspaces, type AdminWorkspace } from '../../lib/admin/workspaces';
 import { requireConsentedUser } from '../../lib/auth/session';
-import { formatDateTime } from '../../lib/format';
+import { formatDate, formatDateTime } from '../../lib/format';
+import type { PlanRow, WorkspaceType } from '../../lib/supabase/database';
 import { createClient } from '../../lib/supabase/server';
+import { countryName, countryOptions } from '../../lib/workspaces/countries';
+import { fetchPlans, planLabel, usageLine, type PlanUsage } from '../../lib/workspaces/plans';
 import { ConfirmButton } from '../(app)/shell/dialog';
 import { Icon } from '../(app)/shell/icons';
 import { Empty, Notice, PageHead } from '../(app)/shell/parts';
 import '../(app)/shell.css';
 import { deadLetterAction, resolveAlertAction, resumeSubmissionsAction } from './actions';
 import './admin.css';
+import { ExtendDialog, PilotForm, PlanDialog, type PlanChoice } from './workspace-forms';
 
 export const metadata: Metadata = { title: 'Internal console' };
 
@@ -42,9 +48,19 @@ const MINUTES = MONITOR_EVERY_SECONDS / 60;
 /** The part of a dead letter's job data the page prints; the rest is cut. */
 const DATA_SHOWN = 4000;
 
-function Card({ title, sub, children }: { title: string; sub?: ReactNode; children: ReactNode }) {
+function Card({
+  title,
+  sub,
+  id,
+  children,
+}: {
+  title: string;
+  sub?: ReactNode;
+  id?: string;
+  children: ReactNode;
+}) {
   return (
-    <section className="card">
+    <section className="card" id={id}>
       <div className="card-h">
         <div className="t">
           <h3>{title}</h3>
@@ -488,17 +504,219 @@ function ResolveButton({ alert }: { alert: OpsAlert }) {
   );
 }
 
+// Workspaces, pilots and plans (step 07 section 4.6) --------------------------------------------------
+
+/** "Ends 30 Dec 2026", "Ended 2 Dec 2026", "Since 1 Dec 2026". */
+function planDates(usage: PlanUsage): string {
+  if (!usage.planId) return 'The Owner has not chosen one';
+  if (usage.endsAt) return `${usage.ended ? 'Ended' : 'Ends'} ${formatDate(usage.endsAt)}`;
+  return usage.startedAt ? `Since ${formatDate(usage.startedAt)}` : '';
+}
+
+/** "The trial ends on 30 Dec 2026." for the Extend dialog. */
+function endingWords(usage: PlanUsage): string {
+  const name =
+    usage.kind === 'trial' ? 'trial' : usage.kind === 'pilot' ? 'pilot' : `${usage.planName ?? ''} plan`;
+  if (!usage.endsAt) return `The ${name} has no end date.`;
+  return usage.ended
+    ? `The ${name} ended on ${formatDate(usage.endsAt)}. Tracking is paused; extending starts it again from today.`
+    : `The ${name} ends on ${formatDate(usage.endsAt)}.`;
+}
+
+function WorkspaceLine({
+  workspace,
+  choices,
+  now,
+}: {
+  workspace: AdminWorkspace;
+  choices: readonly PlanChoice[];
+  now: Date;
+}) {
+  const { usage } = workspace;
+  const agency = workspace.type === 'agency';
+  const own = customLimitsLine(workspace.customLimits);
+  const daily = usage.limits.daily_prompts !== 0 || usage.used.daily_prompts > 0;
+  return (
+    <tr className={workspace.status === 'active' ? undefined : 'dim'}>
+      <td>
+        <b>{workspace.name}</b> <span className="tag">{agency ? 'Agency' : 'Brand'}</span>
+        {workspace.status === 'deletion_scheduled' ? (
+          <>
+            {' '}
+            <span className="tag warn">Deletion scheduled</span>
+          </>
+        ) : null}
+        <br />
+        <span className="small muted">
+          {workspace.ownerEmail ?? 'No Owner'} · {countryName(workspace.billingCountry)} · created{' '}
+          {formatDate(workspace.createdAt)}
+        </span>
+      </td>
+      <td>
+        {planLabel(usage, now)}
+        {usage.whiteLabel ? (
+          <>
+            {' '}
+            <span className="tag">White-label</span>
+          </>
+        ) : null}
+        <br />
+        <span className="small muted">{planDates(usage)}</span>
+        {own ? (
+          <>
+            <br />
+            <span className="small">{own}</span>
+          </>
+        ) : null}
+      </td>
+      {usage.planId ? (
+        <>
+          <td className="small">{usageLine('projects', usage, agency)}</td>
+          <td className="small">
+            {usageLine('prompts', usage, agency)}
+            {daily ? (
+              <>
+                <br />
+                {usageLine('daily_prompts', usage, agency)}
+              </>
+            ) : null}
+          </td>
+          <td className="small">
+            {usageLine('audits', usage, agency)}
+            {usage.periodStart && usage.periodEnd ? (
+              <>
+                <br />
+                <span className="muted">
+                  {formatDate(usage.periodStart)} to {formatDate(usage.periodEnd)}
+                </span>
+              </>
+            ) : null}
+          </td>
+        </>
+      ) : (
+        <td className="small muted" colSpan={3}>
+          Nothing can be added until the workspace has a plan.
+        </td>
+      )}
+      <td>
+        <div className="row nowrap">
+          <PlanDialog
+            workspaceId={workspace.id}
+            workspaceName={workspace.name}
+            planId={usage.planId}
+            plans={choices}
+            customLimits={workspace.customLimits}
+          />
+          {usage.endsAt ? (
+            <ExtendDialog
+              workspaceId={workspace.id}
+              workspaceName={workspace.name}
+              ending={endingWords(usage)}
+            />
+          ) : null}
+        </div>
+      </td>
+    </tr>
+  );
+}
+
+function Workspaces({
+  workspaces,
+  plans,
+  now,
+}: {
+  workspaces: readonly AdminWorkspace[];
+  plans: readonly PlanRow[];
+  now: Date;
+}) {
+  const choicesFor = (type: WorkspaceType): PlanChoice[] =>
+    plans
+      .filter((plan) => plan.audience === 'any' || plan.audience === type)
+      .map((plan) => ({ id: plan.id, name: plan.name, days: plan.days }));
+  const choices = { agency: choicesFor('agency'), brand: choicesFor('brand') };
+  return (
+    <Card
+      id="workspaces"
+      title="Workspaces"
+      sub={`Newest first${workspaces.length >= 500 ? ', the latest 500' : ''}, with each plan and what the workspace uses of it. A changed plan or limit binds only what is added next: nothing that runs stops.`}
+    >
+      {workspaces.length === 0 ? (
+        <Empty title="No workspaces yet">They appear here as people sign up.</Empty>
+      ) : (
+        <div className="scroll">
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th>Workspace</th>
+                <th>Plan</th>
+                <th>Projects</th>
+                <th>Prompts</th>
+                <th>Audits</th>
+                <th>
+                  <span className="sr">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {workspaces.map((workspace) => (
+                <WorkspaceLine
+                  key={workspace.id}
+                  workspace={workspace}
+                  choices={choices[workspace.type]}
+                  now={now}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
+  const pilot = plans.find((plan) => plan.id === 'pilot');
+  const terms = pilot
+    ? [
+        pilot.projects_limit === null
+          ? 'client projects not limited'
+          : countOf('projects', pilot.projects_limit, true),
+        pilot.prompts_limit === null ? 'prompts not limited' : countOf('prompts', pilot.prompts_limit),
+        pilot.audits_limit === null ? 'audits not limited' : countOf('audits', pilot.audits_limit),
+        pilot.white_label ? 'white-label reports' : null,
+      ].filter((term): term is string => term !== null)
+    : [];
+  return (
+    <Card
+      title="New pilot workspace"
+      sub={
+        pilot
+          ? `An agency workspace on the ${pilot.name} plan, free for ${pilot.days ?? 30} days: ${terms.join(', ')}. Its Owner signs up and confirms their email first.`
+          : 'The pilot plan is missing from the plans table.'
+      }
+    >
+      <PilotForm countries={countryOptions()} />
+    </Card>
+  );
+}
+
 /**
  * The founders' internal console (step 04 section 4.7; SP-08, SP-31): queues and the age of their
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
- * the failure rate per engine, with the alerts and the pause switch. Only the people in
- * `platform_admins` see it; to anyone else it does not exist.
+ * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
+ * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
+ * section 4.6). Only the people in `platform_admins` see it; to anyone else it does not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
-  const view = await fetchOpsView(supabase, new Date());
+  const now = new Date();
+  const [view, workspaces, plans] = await Promise.all([
+    fetchOpsView(supabase, now),
+    fetchAdminWorkspaces(supabase),
+    fetchPlans(supabase),
+  ]);
   const { snapshot } = view;
 
   return (
@@ -507,6 +725,9 @@ export default async function AdminPage() {
         <Logo size={22} />
         <b>{PRODUCT.name} · internal console</b>
         <span className="grow">Our team only. Customers never see this.</span>
+        <a href="#workspaces" className="btn sm">
+          Workspaces
+        </a>
         <Link href="/" className="btn sm">
           <Icon name="arrowl" size={15} />
           Back to the app
@@ -548,6 +769,8 @@ export default async function AdminPage() {
           )}
           <Alerts view={view} />
           <DeadLetters view={view} />
+          <Workspaces workspaces={workspaces} plans={plans} now={now} />
+          <NewPilot plans={plans} />
         </div>
       </main>
     </div>

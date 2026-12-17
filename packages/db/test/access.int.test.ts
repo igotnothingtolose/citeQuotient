@@ -875,7 +875,17 @@ describe('the audit log (SP-32)', () => {
       await expect(tx.savepoint((sp) => sp`update public.audit_log set action = 'x'`)).rejects.toThrow(
         /append-only/,
       );
-      await expect(tx.savepoint((sp) => sp`truncate public.audit_log`)).rejects.toThrow(/append-only/);
+      // Emptying it runs the same refusal, from a trigger before TRUNCATE. The statement itself would
+      // first wait for an exclusive lock on the table, and while the other packages' tests share this
+      // database every write to the log would queue behind it, so the trigger is read from the catalog.
+      expect(
+        await tx<{ tgname: string; proname: string; tgenabled: string; before: boolean }[]>`
+          select t.tgname, p.proname, t.tgenabled, (t.tgtype & 2) <> 0 as before
+          from pg_trigger t join pg_proc p on p.oid = t.tgfoid
+          where t.tgrelid = 'public.audit_log'::regclass and (t.tgtype & 32) <> 0`,
+      ).toEqual([
+        { tgname: 'audit_log_no_truncate', proname: 'refuse_audit_change', tgenabled: 'O', before: true },
+      ]);
     });
   });
 });
