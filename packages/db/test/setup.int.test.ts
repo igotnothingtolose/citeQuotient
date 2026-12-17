@@ -224,6 +224,8 @@ describe('guided setup’s suggestions (F8-04, F8-05, F8-21)', () => {
       const names = { names: ['Corvana', 'Corvana CRM'], category: 'CRM software' };
       const aliases = await fillSuggestion(tx, priya, ws.id, 'aliases', names);
       const facts = await fillSuggestion(tx, priya, ws.id, 'facts', { site: 'corvana.com' }, 'corvana.com');
+      // Filed in one transaction, both would carry the same time and be taken in id order.
+      await tx`update public.setup_requests set created_at = now() + interval '1 second' where id = ${facts}`;
       const claimed = await claimSetupRequests(tx, await dbNow(tx), 5);
       expect(claimed.map((request) => [request.id, request.kind, request.params])).toEqual([
         [aliases, 'aliases', names],
