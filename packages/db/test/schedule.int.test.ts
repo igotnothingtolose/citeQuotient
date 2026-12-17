@@ -146,7 +146,9 @@ describe('the tracking scheduler (F2-06)', () => {
 
       const none = await customer(tx, 'no-plan');
       const nonePrompt = await addPrompt(tx, none.ws.id, none.rows.projectId);
-      await tx`update public.workspaces set plan_id = null where id = ${none.ws.id}`;
+      // A workspace without a plan has no plan dates either (the workspaces_plan_dates check).
+      await tx`update public.workspaces set plan_id = null, plan_started_at = null, plan_ends_at = null
+               where id = ${none.ws.id}`;
 
       for (const [who, prompt] of [
         [paused, pausedPrompt],
