@@ -1,8 +1,8 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 07 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 09 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -340,6 +340,15 @@ export const TABLES = {
     update: { set: { input: 'taken.example' }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 09: members read their client links, never the token hashes; step 13 creates them.
+  client_links: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: ['id', 'workspace_id', 'project_id', 'created_by', 'created_at', 'revoked_at'],
+    insert: (b) => ({ workspace_id: b.workspaceId, project_id: b.projectId, token_hash: HASH }),
+    update: { set: { revoked_at: '2026-12-17T00:00:00Z' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -521,12 +530,15 @@ export interface PipelineRows {
   readonly answerIds: string[];
   readonly userIds: string[];
   readonly other: Array<{ readonly table: string; readonly id: string }>;
+  /** Each workspace's client link token (step 09), by workspace id: only its hash is stored. */
+  readonly clientLinkTokens: Record<string, string>;
 }
 
 /**
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
- * files a recompute request, a stored metric value and a guided-setup check) and one row in every workers' and founders' table, so each table the suite covers holds something to
+ * files a recompute request, a stored metric value, a guided-setup check and a client link) and one
+ * row in every workers' and founders' table, so each table the suite covers holds something to
  * protect; `removePipelineRows` deletes them again. The task is marked failed so no worker ever
  * posts it. The founder is a throwaway account that is neither Priya nor Tom.
  */
@@ -544,6 +556,7 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
     answerIds: [],
     userIds: [],
     other: [],
+    clientLinkTokens: {},
   };
   await sql.begin(async (tx) => {
     for (const workspaceId of workspaceIds) {
@@ -615,6 +628,14 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         from public.members m where m.workspace_id = ${workspaceId} and m.role = 'owner'
         returning id`;
       rows.other.push({ table: 'setup_requests', id: setup!.id });
+      // A client link to the project's answers (step 09), as reports and the live view will hold.
+      const token = randomBytes(32).toString('base64url');
+      const [clientLink] = await tx<{ id: string }[]>`
+        insert into public.client_links (workspace_id, project_id, token_hash)
+        values (${workspaceId}, ${prompt.project_id}, ${createHash('sha256').update(token).digest('hex')})
+        returning id`;
+      rows.other.push({ table: 'client_links', id: clientLink!.id });
+      rows.clientLinkTokens[workspaceId] = token;
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);

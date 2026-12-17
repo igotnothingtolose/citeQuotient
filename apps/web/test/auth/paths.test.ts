@@ -20,6 +20,8 @@ describe('isPublicPath', () => {
     expect(isPublicPath('/auth/callback')).toBe(true);
     // An invite link says what to do to accept it, signed in or not (SP-06).
     expect(isPublicPath('/invite/abc')).toBe(true);
+    // A client opens shared evidence without an account (step 09 section 4.4).
+    expect(isPublicPath('/e/token/link')).toBe(true);
   });
 
   it('keeps everything else behind a session', () => {
@@ -34,6 +36,8 @@ describe('isPublicPath', () => {
       '/admin',
       '/auth',
       '/invite',
+      '/e',
+      '/evidence',
       '/workspaces/new',
       '/workspaces/6f1c2a3b-0000-4000-8000-000000000001/plan',
       '/w/6f1c2a3b-0000-4000-8000-000000000001/team',

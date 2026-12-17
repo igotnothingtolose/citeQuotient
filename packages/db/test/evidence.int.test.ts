@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import type { Engine, ExtractionStatus, StoredBrand, StoredCitation } from '@cq/core';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -16,8 +16,9 @@ import {
 
 // Step 09's reads (sections 4.1, 4.4 and 4.5; F3-10, SP-05, SP-33): the answers behind a number
 // with each row's permalink, flags and run filter, and one answer as the evidence card shows it.
-// Both run with the member's own rights, so another workspace sees nothing. Every test runs in a
-// transaction that is rolled back.
+// Both run with the member's own rights, so another workspace sees nothing. A client link opens one
+// answer of its own project without a session, and nothing else. Every test runs in a transaction
+// that is rolled back.
 
 const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
 afterAll(() => sql.end());
@@ -368,6 +369,133 @@ describe('the project’s cited domains, for its Domain labels card (section 4.6
 
       expect(await asUser(tx, bob.user, (as) => domains(as, alice.rows.projectId))).toEqual([]);
       await expect(asAnon(tx, (as) => domains(as, alice.rows.projectId))).rejects.toThrow(DENIED);
+    });
+  });
+});
+
+describe('one answer under a client link, without an account (section 4.4)', () => {
+  const shared = (as: Tx, token: string | null, linkId: string | null) =>
+    as<{ shared: Record<string, unknown> | null }[]>`
+      select public.shared_evidence(${token}, ${linkId}) as shared`.then((rows) => rows[0]?.shared ?? null);
+
+  /** A client link to the customer's project, as step 13's reports and live view will hold one. */
+  async function clientLink(tx: Tx, c: Customer) {
+    const token = randomBytes(32).toString('base64url');
+    const [row] = await tx<{ id: string }[]>`
+      insert into public.client_links (workspace_id, project_id, token_hash, created_by)
+      values (${c.ws.id}, ${c.rows.projectId}, ${sha256Hex(token)}, ${c.user.id})
+      returning id`;
+    return { id: row!.id, token };
+  }
+
+  it('opens an answer of the link’s own project in the agency’s name, and nothing else', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      const { links } = await check(tx, alice, runs(alice));
+      const { links: bobs } = await check(tx, bob, runs(bob));
+      const linkId = links.get('chatgpt:2')!;
+      const { token } = await clientLink(tx, alice);
+
+      const read = await asAnon(tx, (as) => shared(as, token, linkId));
+      expect(read).toMatchObject({
+        state: 'answer',
+        agency: { name: 'Northlight Digital' },
+        card: {
+          link: { id: linkId, engine: 'chatgpt', run_index: 2 },
+          project: { id: alice.rows.projectId, name: 'Corvana CRM' },
+          answer: { status: 'ok', model_label: 'gpt-6', markdown: 'Run 2: PipeLoop and Corvana.' },
+        },
+      });
+      // The card as the app shows it: never the raw file, cache key, costs or the link's own hash (SP-33).
+      expect(JSON.stringify(read)).not.toMatch(/raw_object_key|cache_key|cost_micros|token_hash|raw_bytes/);
+      // Signed in elsewhere changes nothing: the link decides what opens.
+      expect(await asUser(tx, bob.user, (as) => shared(as, token, linkId))).toMatchObject({
+        state: 'answer',
+        card: { link: { id: linkId } },
+      });
+
+      // Another workspace's answer, or one that does not exist: the agency's name and no answer.
+      const missing = { state: 'missing', agency: { name: 'Northlight Digital' } };
+      expect(await asAnon(tx, (as) => shared(as, token, bobs.get('chatgpt:1')!))).toEqual(missing);
+      expect(await asAnon(tx, (as) => shared(as, token, randomUUID()))).toEqual(missing);
+      expect(await asAnon(tx, (as) => shared(as, token, null))).toEqual(missing);
+
+      // A token nobody issued, a malformed one or none: nothing at all, not even a name.
+      for (const wrong of [randomBytes(32).toString('base64url'), `${token}=`, token.slice(1), '', null])
+        expect(await asAnon(tx, (as) => shared(as, wrong, linkId))).toBeNull();
+    });
+  });
+
+  it('stops when the link is revoked, its project archived or its workspace closing', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const { links } = await check(tx, alice, runs(alice));
+      const linkId = links.get('chatgpt:1')!;
+      const link = await clientLink(tx, alice);
+      const stopped = { state: 'stopped', agency: { name: 'Northlight Digital' } };
+      const read = () => asAnon(tx, (as) => shared(as, link.token, linkId));
+
+      expect(await read()).toMatchObject({ state: 'answer' });
+      await tx`update public.client_links set revoked_at = now() where id = ${link.id}`;
+      expect(await read()).toEqual(stopped);
+      await tx`update public.client_links set revoked_at = null where id = ${link.id}`;
+
+      await tx`update public.projects set status = 'archived' where id = ${alice.rows.projectId}`;
+      expect(await read()).toEqual(stopped);
+      await tx`update public.projects set status = 'active' where id = ${alice.rows.projectId}`;
+      expect(await read()).toMatchObject({ state: 'answer' });
+
+      await tx`update public.workspaces
+               set status = 'deletion_scheduled', deletion_requested_at = now(),
+                   deletion_scheduled_for = now() + interval '30 days'
+               where id = ${alice.ws.id}`;
+      expect(await read()).toEqual(stopped);
+    });
+  });
+
+  it('lets members read their own links, never the token hashes, and nobody write them', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      const link = await clientLink(tx, alice);
+
+      const mine = await asUser(
+        tx,
+        alice.user,
+        (as) =>
+          as<{ id: string; project_id: string; created_by: string | null; revoked_at: Date | null }[]>`
+          select id, project_id, created_by, revoked_at from public.client_links`,
+      );
+      expect(mine).toEqual([
+        { id: link.id, project_id: alice.rows.projectId, created_by: alice.user.id, revoked_at: null },
+      ]);
+      expect(
+        await asUser(tx, bob.user, (as) => as`select id from public.client_links where id = ${link.id}`),
+      ).toEqual([]);
+
+      await expect(
+        asUser(tx, alice.user, (as) => as`select token_hash from public.client_links`),
+      ).rejects.toThrow(DENIED);
+      await expect(
+        asUser(
+          tx,
+          alice.user,
+          (as) => as`insert into public.client_links (workspace_id, project_id, token_hash)
+                     values (${alice.ws.id}, ${alice.rows.projectId}, ${sha256Hex('mine')})`,
+        ),
+      ).rejects.toThrow(DENIED);
+      await expect(
+        asUser(
+          tx,
+          alice.user,
+          (as) => as`update public.client_links set revoked_at = now() where id = ${link.id}`,
+        ),
+      ).rejects.toThrow(DENIED);
+      await expect(
+        asUser(tx, alice.user, (as) => as`delete from public.client_links where id = ${link.id}`),
+      ).rejects.toThrow(DENIED);
+      await expect(asAnon(tx, (as) => as`select id from public.client_links`)).rejects.toThrow(DENIED);
     });
   });
 });
