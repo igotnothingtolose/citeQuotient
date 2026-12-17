@@ -104,4 +104,13 @@ describe('the address of the answers behind a number (F2-17)', () => {
       '/w/a/projects/b/answers?branded=1&page=2',
     );
   });
+
+  it('lists one run of 3 or one flag (step 09 section 4.5)', () => {
+    expect(parseAnswersQuery({ run: '2', flag: 'no_sources' })).toMatchObject({ run: 2, flag: 'no_sources' });
+    for (const run of ['0', '4', '1.5', 'x']) expect(parseAnswersQuery({ run }).run).toBeNull();
+    expect(parseAnswersQuery({ flag: 'raw' }).flag).toBeNull();
+    expect(answersHref('/w/a/projects/b', { week: '2026-11-30', run: 3, flag: 'cited_not_named' })).toBe(
+      '/w/a/projects/b/answers?week=2026-11-30&run=3&flag=cited_not_named',
+    );
+  });
 });

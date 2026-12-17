@@ -17,6 +17,7 @@
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/emails": "workspace:*",
+    "@cq/evidence": "workspace:*",
     "@cq/extraction": "workspace:*",
     "@cq/onboarding": "workspace:*",
     "@cq/ui": "workspace:*",

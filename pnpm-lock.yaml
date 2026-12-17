@@ -369,6 +369,9 @@ importers:
       '@cq/emails':
         specifier: workspace:*
         version: link:../../packages/emails
+      '@cq/evidence':
+        specifier: workspace:*
+        version: link:../../packages/evidence
       '@cq/extraction':
         specifier: workspace:*
         version: link:../../packages/extraction

@@ -6,7 +6,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./evidence.css": "./src/evidence.css"
+    "./evidence.css": "./src/evidence.css",
+    "./sample": "./src/sample.ts",
+    "./time": "./src/time.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",

@@ -5,3 +5,6 @@ export { parseInline, type InlineSource, type InlineOptions } from './inline';
 export * from './highlights';
 export * from './fold';
 export * from './render';
+export * from './card';
+export * from './card-view';
+export * from './time';
