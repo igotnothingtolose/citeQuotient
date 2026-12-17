@@ -204,6 +204,48 @@ export type TeamMemberRow = {
   last_sign_in_at: string | null;
 };
 
+// Step 07: guided setup's requests to the worker, and what the setup saves.
+
+export type SetupRequestKind = 'domain' | 'rival' | 'aliases' | 'facts';
+export type SetupRequestState = 'pending' | 'running' | 'done' | 'failed';
+
+/** `result` is the worker's answer (`SiteCheck`, `NameChecksResult` or `FactsResult` in @cq/onboarding). */
+export type SetupRequestRow = {
+  id: string;
+  workspace_id: string;
+  kind: SetupRequestKind;
+  input: string;
+  params: Record<string, unknown> | null;
+  state: SetupRequestState;
+  result: Record<string, unknown> | null;
+  requested_by: string;
+  attempts: number;
+  created_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+};
+
+/** What create_project_setup saves, as the person confirmed it (lib/workspaces/setup.ts builds it). */
+export type ProjectSetupPayload = {
+  brand_name: string;
+  market: Market;
+  language: Language;
+  /** Each own domain's check; the first is the primary domain. */
+  domains: { request_id: string }[];
+  aliases: SetupAliasPayload[];
+  rivals: { name: string; request_id: string; aliases: SetupAliasPayload[] }[];
+  facts: { field: string; value: string; source: 'website' | 'user'; source_url: string | null }[];
+  prompts: {
+    text: string;
+    intent: PromptIntent;
+    language: Language;
+    schedule: PromptSchedule;
+    is_branded: boolean;
+  }[];
+};
+
+export type SetupAliasPayload = { alias: string; match_case: boolean; context_words: string[] };
+
 // Step 04: the founders' operations tables, which /admin reads. Row-level security shows their rows
 // to the people in platform_admins and to no one else; the workers write them.
 
@@ -300,6 +342,18 @@ export type Database = {
       /** Text changes only through edit_prompt_text, which keeps the history (F2-20). */
       prompts: ReadOnly<PromptRow>;
       audit_log: ReadOnly<AuditLogRow>;
+      setup_requests: {
+        Row: SetupRequestRow;
+        /** requested_by defaults to the signed-in person; state and result are the worker's. */
+        Insert: {
+          workspace_id: string;
+          kind: SetupRequestKind;
+          input: string;
+          params?: Record<string, unknown> | null;
+        };
+        Update: Never;
+        Relationships: [];
+      };
       platform_admins: ReadOnly<PlatformAdminRow>;
       /** The founders change these only through the functions below. */
       ops_flags: ReadOnly<OpsFlagRow>;
@@ -328,6 +382,11 @@ export type Database = {
       /** The Owner's first plan: the 14-day trial or the Free plan (paid plans start with payment). */
       choose_plan: { Args: { p_workspace_id: string; p_plan_id: string }; Returns: WorkspaceRow };
       plan_usage: { Args: { p_workspace_id: string }; Returns: PlanUsageRow[] };
+      /** Saves guided setup in one transaction; returns the new project's id. */
+      create_project_setup: {
+        Args: { p_workspace_id: string; p_setup: ProjectSetupPayload };
+        Returns: string;
+      };
       /** Founders only: the workers' monitor applies the decision to the queue (decision S04-08). */
       request_dead_letter_action: {
         Args: { p_id: string; p_action: 'retry' | 'discard' };
@@ -354,6 +413,8 @@ export type Database = {
       dead_letter_state: DeadLetterState;
       plan_kind: PlanKind;
       plan_audience: PlanAudience;
+      setup_request_kind: SetupRequestKind;
+      setup_request_state: SetupRequestState;
     };
     CompositeTypes: Never;
   };

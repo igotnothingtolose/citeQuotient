@@ -17,6 +17,8 @@
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/emails": "workspace:*",
+    "@cq/extraction": "workspace:*",
+    "@cq/onboarding": "workspace:*",
     "@cq/ui": "workspace:*",
     "@sentry/nextjs": "catalog:",
     "@supabase/ssr": "catalog:",

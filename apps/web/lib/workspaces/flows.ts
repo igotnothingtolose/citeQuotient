@@ -24,13 +24,13 @@ import { isAssignableRole, type AssignableRole } from './roles';
 export type Failure = { readonly ok: false; readonly error: string };
 export type Done<T = object> = { readonly ok: true } & T;
 
-interface DbError {
+export interface DbError {
   readonly code?: string;
   readonly hint?: string | null;
   readonly message?: string;
 }
 
-function refused(error: DbError, context: string): Failure {
+export function refused(error: DbError, context: string): Failure {
   // Expected refusals carry a hint; anything else is unexpected and worth a log line (no ids).
   if (!error.hint) console.error(`${context} failed:`, error.code ?? 'no code', error.message ?? '');
   return { ok: false, error: messageForHint(error.hint ?? undefined) };

@@ -463,6 +463,55 @@ describe('step 07: guided setup’s site checks', () => {
       await sql`delete from public.setup_requests where workspace_id = ${own} and kind in ('aliases', 'facts')`;
     }
   });
+
+  it('saves a setup only in the own workspace, from its own checked sites (create_project_setup)', async () => {
+    const own = workspaces.northlight.workspaceId;
+    const brindle = workspaces.brindle.workspaceId;
+    // A check Brindle's owner filed and the worker answered.
+    const check = {
+      version: 1,
+      kind: 'domain',
+      input: 'brindle.in',
+      host: 'brindle.in',
+      finalHost: 'brindle.in',
+      status: 'live',
+      verdict: 'ok',
+      checkedAt: '2026-12-16T10:00:00.000Z',
+    };
+    const [theirs] = await sql<{ id: string }[]>`
+      insert into public.setup_requests (workspace_id, kind, input, requested_by, state, result, started_at,
+                                         finished_at)
+      values (${brindle}, 'domain', 'brindle.in', ${String(sessions.tom.claims.sub)}, 'done', ${sql.json(check)},
+              now(), now())
+      returning id`;
+    try {
+      const setup = {
+        brand_name: 'Intruder',
+        market: 'IN',
+        language: 'en',
+        domains: [{ request_id: theirs!.id }],
+      };
+      expect(
+        await api(sessions.priya, 'POST', 'rpc/create_project_setup', {
+          p_workspace_id: brindle,
+          p_setup: setup,
+        }),
+      ).toEqual({ status: 403, body: apiError({ code: '42501', hint: 'not_member' }) });
+      // Nor can Brindle's check stand in for one of Northlight's.
+      expect(
+        await api(sessions.priya, 'POST', 'rpc/create_project_setup', {
+          p_workspace_id: own,
+          p_setup: setup,
+        }),
+      ).toEqual({ status: 400, body: apiError({ code: '22023', hint: 'setup_unchecked' }) });
+      expect(
+        await api(null, 'POST', 'rpc/create_project_setup', { p_workspace_id: own, p_setup: setup }),
+      ).toEqual(refused(401, '42501'));
+      expect(await sql`select id from public.projects where brand_name = 'Intruder'`).toEqual([]);
+    } finally {
+      await sql`delete from public.setup_requests where id = ${theirs!.id}`;
+    }
+  });
 });
 
 describe('with no session (the anon key alone)', () => {

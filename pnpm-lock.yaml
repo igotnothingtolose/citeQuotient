@@ -369,6 +369,12 @@ importers:
       '@cq/emails':
         specifier: workspace:*
         version: link:../../packages/emails
+      '@cq/extraction':
+        specifier: workspace:*
+        version: link:../../packages/extraction
+      '@cq/onboarding':
+        specifier: workspace:*
+        version: link:../../packages/onboarding
       '@cq/ui':
         specifier: workspace:*
         version: link:../../packages/ui

@@ -40,6 +40,8 @@ export interface ShellProps {
   readonly projects: readonly ShellProject[];
   readonly canManageTeam: boolean;
   readonly canManageBilling: boolean;
+  /** "3 of 5 projects used on Agency Starter", under the client menu's "New client project". */
+  readonly projectsUsed?: string | null;
   readonly me: {
     readonly name: string;
     readonly email: string;
@@ -175,6 +177,14 @@ export function Shell(props: ShellProps) {
           </span>
         </Link>
       ))}
+      <div className="sep" />
+      <Link href={`${base}/projects/new`} className="opt" role="menuitem">
+        <Icon name="plus" />
+        <span>
+          <b>New client project</b>
+          {props.projectsUsed ? <small>{props.projectsUsed}</small> : null}
+        </span>
+      </Link>
     </div>
   ) : null;
 

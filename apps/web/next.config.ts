@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Internal packages ship TypeScript source; Next compiles them with the app.
-  transpilePackages: ['@cq/config', '@cq/core', '@cq/emails', '@cq/ui'],
+  transpilePackages: ['@cq/config', '@cq/core', '@cq/emails', '@cq/extraction', '@cq/onboarding', '@cq/ui'],
   outputFileTracingRoot: repoRoot,
   turbopack: { root: repoRoot },
   env: {

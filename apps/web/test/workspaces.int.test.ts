@@ -34,6 +34,13 @@ import {
 } from '../lib/workspaces/flows';
 import { WORKSPACE_MESSAGES } from '../lib/workspaces/messages';
 import { fetchProjects, fetchPromptVersions, promptHistories } from '../lib/workspaces/projects';
+import {
+  fileFactsRead,
+  fileNameCheck,
+  fileSiteCheck,
+  readSetupAnswers,
+  saveProjectSetup,
+} from '../lib/workspaces/setup';
 
 /*
  * Workspaces, the team and invites against the local Supabase (`pnpm db:start`; the Supabase CLI in
@@ -616,5 +623,78 @@ describe('the founders’ console against the local Supabase (step 04 section 4.
     expect(await requestDeadLetterAction(customer.supabase, nothing, 'retry')).toEqual(refused);
     expect(await resumeSubmissions(customer.supabase)).toEqual(refused);
     expect(await resolveAlert(customer.supabase, nothing)).toEqual(refused);
+  });
+});
+
+describe('guided project setup against the local Supabase (step 07 section 4.2)', () => {
+  let owner: Person;
+  let outsider: Person;
+  let workspaceId: string;
+
+  beforeAll(async () => {
+    [owner, outsider] = await Promise.all([person('setup', 'Nadia Khan'), person('outsider', 'Ravi Rao')]);
+    const created = await createWorkspace(owner.supabase, {
+      type: 'agency',
+      name: 'Setup Agency',
+      country: 'IN',
+    });
+    if (!created.ok) throw new Error(created.error);
+    workspaceId = created.workspace.id;
+    const chosen = await owner.supabase.rpc('choose_plan', {
+      p_workspace_id: workspaceId,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
+  }, 60_000);
+
+  it('files each request with the person’s session, and reads only the own workspace’s answers', async () => {
+    const domain = await fileSiteCheck(owner.supabase, workspaceId, { kind: 'domain', site: 'corvana.com' });
+    const rival = await fileSiteCheck(owner.supabase, workspaceId, {
+      kind: 'rival',
+      site: 'rivalco.com/crm',
+    });
+    const names = await fileNameCheck(owner.supabase, workspaceId, {
+      brand: 'Corvana CRM',
+      names: ['Corvana CRM', 'Corvana'],
+      category: 'CRM software',
+    });
+    const facts = await fileFactsRead(owner.supabase, workspaceId, { site: 'corvana.com' });
+    for (const filed of [domain, rival, names, facts]) expect(filed).toMatchObject({ ok: true });
+    if (!domain.ok || !rival.ok) throw new Error('not filed');
+
+    // No worker answers here, so each request is still waiting.
+    const read = await readSetupAnswers(owner.supabase, workspaceId, [domain.id, rival.id]);
+    expect(read).toMatchObject({ ok: true });
+    if (read.ok) expect(read.answers.map((answer) => answer.state)).toEqual(['waiting', 'waiting']);
+    expect(await readSetupAnswers(outsider.supabase, workspaceId, [domain.id])).toEqual({
+      ok: true,
+      answers: [],
+    });
+    expect(
+      await fileSiteCheck(outsider.supabase, workspaceId, { kind: 'domain', site: 'corvana.com' }),
+    ).toMatchObject({
+      ok: false,
+    });
+
+    // A domain that has not passed its check cannot be saved, and nothing is.
+    const setup = {
+      brandName: 'Corvana CRM',
+      market: 'IN',
+      language: 'en',
+      domains: [domain.id],
+      rivals: [{ name: 'Rivalco', requestId: rival.id, aliases: [] }],
+      prompts: [
+        { text: 'best CRM software in India', intent: 'discovery', language: 'en', schedule: 'weekly' },
+      ],
+    };
+    expect(await saveProjectSetup(owner.supabase, workspaceId, setup)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.setupUnchecked,
+    });
+    expect(await saveProjectSetup(outsider.supabase, workspaceId, setup)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notYours,
+    });
+    expect(await fetchProjects(owner.supabase, workspaceId)).toEqual([]);
   });
 });

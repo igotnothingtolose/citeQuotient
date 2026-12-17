@@ -50,6 +50,10 @@ export const WORKSPACE_MESSAGES = {
   limitAudits: 'You’ve used your plan’s audits for now. Upgrade for more.',
   freeAuditRateAccount: 'You’ve started as many free audits as we allow in a day. Try again tomorrow.',
   setupRate: 'You’ve run as many site checks as we allow in an hour. Try again in a few minutes.',
+  setupSite: 'Enter a domain, such as brand.com.',
+  setupUnchecked: 'A domain or rival in this setup has not passed its check. Check it again, or remove it.',
+  setupInvalid: 'Something in this setup is missing or too long. Go back through the steps and try again.',
+  brandHasProject: 'A brand workspace tracks one brand, and this one is set up already.',
   freeAuditRateDomain: 'That domain has had as many free audits as we allow in a day. Try again tomorrow.',
   auditDomain: 'Enter the domain to audit.',
 } as const;
@@ -115,6 +119,12 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.auditDomain;
     case 'setup_rate':
       return WORKSPACE_MESSAGES.setupRate;
+    case 'setup_unchecked':
+      return WORKSPACE_MESSAGES.setupUnchecked;
+    case 'setup_invalid':
+      return WORKSPACE_MESSAGES.setupInvalid;
+    case 'brand_workspace_has_project':
+      return WORKSPACE_MESSAGES.brandHasProject;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }

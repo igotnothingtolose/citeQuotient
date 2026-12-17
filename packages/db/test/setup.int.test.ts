@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
@@ -18,6 +19,7 @@ import {
   fillSetup,
   fillSuggestion,
   inRolledBackTransaction,
+  type TestUser,
   type Tx,
 } from './support';
 
@@ -282,6 +284,336 @@ describe('guided setup’s suggestions (F8-04, F8-05, F8-21)', () => {
           source: call.source,
         })),
       );
+    });
+  });
+});
+
+// Saving guided setup (section 4.2; F8-02 to F8-06, F8-08): create_project_setup copies each domain
+// and rival from the worker's accepted check, never from the browser, and saves everything else as
+// the person confirmed it, in one transaction that the plan's limits can refuse whole.
+
+/** A domain or rival check as the worker answers it (`SiteCheck` in @cq/onboarding). */
+function siteCheck(kind: 'domain' | 'rival', input: string, extra: Record<string, unknown> = {}) {
+  const [host = input, ...rest] = input.split('/');
+  return {
+    version: 1,
+    kind,
+    input,
+    host,
+    checkedHost: host,
+    path: kind === 'rival' && rest.length > 0 ? `/${rest.join('/')}` : null,
+    problem: null,
+    network: null,
+    dns: 'resolves',
+    suggestion: null,
+    https: 'ok',
+    httpStatus: 200,
+    reason: null,
+    finalUrl: `https://www.${host}/`,
+    finalHost: host,
+    title: 'Corvana CRM | Sales software for growing teams',
+    content: 'real',
+    signal: null,
+    status: 'live',
+    verdict: 'ok',
+    checkedAt: '2026-12-16T10:00:00.000Z',
+    ...extra,
+  };
+}
+
+/** A check the person filed and the worker answered: its id. */
+async function checkedSite(
+  tx: Tx,
+  user: TestUser,
+  workspaceId: string,
+  kind: 'domain' | 'rival',
+  input: string,
+  result: Record<string, unknown> | null = siteCheck(kind, input),
+): Promise<string> {
+  const [row] = await asUser(
+    tx,
+    user,
+    (as) => as<{ id: string }[]>`
+      insert into public.setup_requests (workspace_id, kind, input) values (${workspaceId}, ${kind}, ${input})
+      returning id`,
+  );
+  if (result)
+    await tx`update public.setup_requests
+             set state = 'done', result = ${tx.json(result as never)}, started_at = now(), finished_at = now()
+             where id = ${row!.id}`;
+  return row!.id;
+}
+
+/** create_project_setup as the person calls it through the Data API. */
+async function saveSetup(tx: Tx, user: TestUser, workspaceId: string, setup: unknown): Promise<string> {
+  const [row] = await asUser(
+    tx,
+    user,
+    (as) =>
+      as<
+        { id: string }[]
+      >`select public.create_project_setup(${workspaceId}, ${as.json(setup as never)}) as id`,
+  );
+  return row!.id;
+}
+
+/** The refusal hint a call meets; throws if it succeeds. */
+async function refusedWith(work: Promise<unknown>): Promise<string> {
+  try {
+    await work;
+  } catch (error) {
+    const { hint } = error as { hint?: string };
+    if (!hint) throw error;
+    return hint;
+  }
+  throw new Error('The call was not refused');
+}
+
+const prompt = (text: string, extra: Record<string, unknown> = {}) => ({
+  text,
+  intent: 'discovery',
+  language: 'en',
+  schedule: 'weekly',
+  is_branded: false,
+  ...extra,
+});
+
+describe('saving guided setup (create_project_setup)', () => {
+  it('saves the project with its checked domains and rivals, and what the person confirmed', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { arjun, ws } = await team(tx);
+      const main = await checkedSite(tx, arjun, ws.id, 'domain', 'corvana.com');
+      // A country site behind robots.txt was not read: it is saved as not checked (SP-35).
+      const country = await checkedSite(
+        tx,
+        arjun,
+        ws.id,
+        'domain',
+        'corvana.in',
+        siteCheck('domain', 'corvana.in', {
+          status: 'robots',
+          verdict: 'warn',
+          https: 'robots',
+          finalHost: 'corvana.in',
+        }),
+      );
+      const rival = await checkedSite(tx, arjun, ws.id, 'rival', 'rivalco.com/crm');
+      const projectId = await saveSetup(tx, arjun, ws.id, {
+        brand_name: ' Corvana CRM ',
+        market: 'IN',
+        language: 'en',
+        domains: [{ request_id: main }, { request_id: country }],
+        aliases: [
+          { alias: 'Corvana', match_case: false, context_words: [] },
+          { alias: 'कोर्वाना', match_case: false, context_words: [] },
+          { alias: 'Corvana', match_case: true, context_words: [] },
+        ],
+        rivals: [
+          {
+            name: 'Rivalco',
+            request_id: rival,
+            aliases: [{ alias: 'Rival', match_case: true, context_words: ['CRM', ' crm ', 'Sales'] }],
+          },
+        ],
+        facts: [
+          {
+            field: 'price',
+            value: '₹1,499 a month',
+            source: 'website',
+            source_url: 'https://www.corvana.com/pricing',
+          },
+          { field: 'location', value: 'Pune', source: 'user', source_url: 'https://www.corvana.com/' },
+        ],
+        prompts: [
+          prompt('best CRM software in India'),
+          prompt('Is Corvana good?', { intent: 'brand', is_branded: true, schedule: 'daily' }),
+        ],
+      });
+
+      const [project] = await tx`select workspace_id, brand_name, market, language, status
+                                 from public.projects where id = ${projectId}`;
+      expect(project).toEqual({
+        workspace_id: ws.id,
+        brand_name: 'Corvana CRM',
+        market: 'IN',
+        language: 'en',
+        status: 'active',
+      });
+      expect(
+        await tx`select domain, is_primary, final_domain, check_status, checked_at
+                 from public.project_domains where project_id = ${projectId} order by is_primary desc`,
+      ).toEqual([
+        {
+          domain: 'corvana.com',
+          is_primary: true,
+          final_domain: 'corvana.com',
+          check_status: 'live',
+          checked_at: new Date('2026-12-16T10:00:00.000Z'),
+        },
+        {
+          domain: 'corvana.in',
+          is_primary: false,
+          final_domain: 'corvana.in',
+          check_status: 'not_checked',
+          checked_at: new Date('2026-12-16T10:00:00.000Z'),
+        },
+      ]);
+      const brands = await tx<{ id: string; name: string; role: string; source: string }[]>`
+        select id, name, role, source from public.brands where project_id = ${projectId} order by role`;
+      expect(brands.map(({ name, role, source }) => [name, role, source])).toEqual([
+        ['Corvana CRM', 'client', 'user'],
+        ['Rivalco', 'rival', 'user'],
+      ]);
+      const [client, rivalBrand] = brands;
+      expect(
+        await tx`select alias, script, match_case, context_words from public.brand_aliases
+                 where brand_id = ${client!.id} order by alias collate "C"`,
+      ).toEqual([
+        // The same alias twice is saved once.
+        { alias: 'Corvana', script: 'latin', match_case: false, context_words: [] },
+        { alias: 'कोर्वाना', script: 'devanagari', match_case: false, context_words: [] },
+      ]);
+      expect(
+        await tx`select alias, match_case, context_words from public.brand_aliases where brand_id = ${rivalBrand!.id}`,
+      ).toEqual([{ alias: 'Rival', match_case: true, context_words: ['crm', 'sales'] }]);
+      expect(
+        await tx`select domain, product_path from public.rival_domains where brand_id = ${rivalBrand!.id}`,
+      ).toEqual([{ domain: 'rivalco.com', product_path: '/crm' }]);
+      expect(
+        await tx`select field, value, source, source_url, confirmed_at is not null as confirmed
+                 from public.facts where project_id = ${projectId} order by field::text`,
+      ).toEqual([
+        // The person's own fact keeps no page.
+        { field: 'location', value: 'Pune', source: 'user', source_url: null, confirmed: true },
+        {
+          field: 'price',
+          value: '₹1,499 a month',
+          source: 'website',
+          source_url: 'https://www.corvana.com/pricing',
+          confirmed: true,
+        },
+      ]);
+      expect(
+        await tx`select text, intent, language, country, schedule, status, is_branded
+                 from public.prompts where project_id = ${projectId} order by text collate "C"`,
+      ).toEqual([
+        {
+          text: 'Is Corvana good?',
+          intent: 'brand',
+          language: 'en',
+          country: 'IN',
+          schedule: 'daily',
+          status: 'active',
+          is_branded: true,
+        },
+        {
+          text: 'best CRM software in India',
+          intent: 'discovery',
+          language: 'en',
+          country: 'IN',
+          schedule: 'weekly',
+          status: 'active',
+          is_branded: false,
+        },
+      ]);
+    });
+  });
+
+  it('saves a site only on its accepted check: not blocked, not pending, not another workspace’s', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { arjun, tom, ws, other } = await team(tx);
+      const setup = (request: string, rivalRequest?: string) => ({
+        brand_name: 'Corvana CRM',
+        market: 'IN',
+        language: 'en',
+        domains: [{ request_id: request }],
+        rivals: rivalRequest ? [{ name: 'Rivalco', request_id: rivalRequest, aliases: [] }] : [],
+      });
+      const parked = await checkedSite(
+        tx,
+        arjun,
+        ws.id,
+        'domain',
+        'halvora.com',
+        siteCheck('domain', 'halvora.com', { status: 'parked', verdict: 'blocked' }),
+      );
+      const pending = await checkedSite(tx, arjun, ws.id, 'domain', 'corvana.com', null);
+      const theirs = await checkedSite(tx, tom, other.id, 'domain', 'corvana.com');
+      const live = await checkedSite(tx, arjun, ws.id, 'domain', 'corvana.com');
+      const rivalAsDomain = await checkedSite(tx, arjun, ws.id, 'rival', 'rivalco.com');
+      for (const request of [parked, pending, theirs, rivalAsDomain, 'corvana.com', randomUUID()]) {
+        expect(await refusedWith(saveSetup(tx, arjun, ws.id, setup(request)))).toBe('setup_unchecked');
+      }
+      // A domain check does not stand in for a rival's.
+      expect(await refusedWith(saveSetup(tx, arjun, ws.id, setup(live, live)))).toBe('setup_unchecked');
+      // Nothing was saved by the refused calls.
+      expect(await tx`select id from public.projects where workspace_id = ${ws.id}`).toEqual([]);
+    });
+  });
+
+  it('refuses a setup that is incomplete, and anyone outside the workspace', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { arjun, tom, ws } = await team(tx);
+      const live = await checkedSite(tx, arjun, ws.id, 'domain', 'corvana.com');
+      const good = {
+        brand_name: 'Corvana CRM',
+        market: 'IN',
+        language: 'en',
+        domains: [{ request_id: live }],
+      };
+      for (const bad of [
+        [],
+        { ...good, market: 'FR' },
+        { ...good, language: 'fr' },
+        { ...good, domains: [] },
+        { ...good, domains: 'corvana.com' },
+        { ...good, prompts: Array.from({ length: 301 }, (_, index) => prompt(`question ${index}`)) },
+      ]) {
+        expect(await refusedWith(saveSetup(tx, arjun, ws.id, bad))).toBe('setup_invalid');
+      }
+      expect(await refusedWith(saveSetup(tx, tom, ws.id, good))).toBe('not_member');
+      await expect(
+        asAnon(tx, (as) => as`select public.create_project_setup(${ws.id}, ${as.json(good)})`),
+      ).rejects.toThrow(/permission denied/);
+    });
+  });
+
+  it('holds to the plan’s limits, refusing the whole setup (F8-08)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'nadia');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Lakeview Media', 'starter');
+      const live = await checkedSite(tx, owner, ws.id, 'domain', 'corvana.com');
+      const base = {
+        brand_name: 'Corvana CRM',
+        market: 'IN',
+        language: 'en',
+        domains: [{ request_id: live }],
+      };
+      // Agency Starter: 100 prompts, none daily.
+      const many = Array.from({ length: 101 }, (_, index) => prompt(`best crm question ${index}`));
+      expect(await refusedWith(saveSetup(tx, owner, ws.id, { ...base, prompts: many }))).toBe(
+        'limit_prompts',
+      );
+      expect(
+        await refusedWith(
+          saveSetup(tx, owner, ws.id, { ...base, prompts: [prompt('best crm', { schedule: 'daily' })] }),
+        ),
+      ).toBe('limit_daily_prompts');
+      expect(await tx`select id from public.projects where workspace_id = ${ws.id}`).toEqual([]);
+      for (let n = 0; n < 5; n += 1)
+        await saveSetup(tx, owner, ws.id, { ...base, brand_name: `Client ${n}` });
+      expect(await refusedWith(saveSetup(tx, owner, ws.id, base))).toBe('limit_projects');
+    });
+  });
+
+  it('gives a brand workspace one project', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'meera');
+      const ws = await createWorkspace(tx, owner, 'brand', 'Plum', 'brand');
+      const live = await checkedSite(tx, owner, ws.id, 'domain', 'plumgoodness.com');
+      const setup = { brand_name: 'Plum', market: 'IN', language: 'en', domains: [{ request_id: live }] };
+      await saveSetup(tx, owner, ws.id, setup);
+      expect(await refusedWith(saveSetup(tx, owner, ws.id, setup))).toBe('brand_workspace_has_project');
     });
   });
 });

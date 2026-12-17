@@ -177,3 +177,10 @@ export function usageLine(kind: LimitKind, usage: PlanUsage, agency: boolean): s
   if (limit === null) return `${countOf(kind, used, agency)}, not limited`;
   return `${used.toLocaleString('en-IN')} of ${countOf(kind, limit, agency)}`;
 }
+
+/** "3 of 5 projects used on Agency Starter", as the prototype heads guided setup. */
+export function projectsUsed(usage: PlanUsage): string | null {
+  const limit = usage.limits.projects;
+  if (!usage.planName || limit === null) return null;
+  return `${usage.used.projects} of ${limit} projects used on ${usage.planName}`;
+}

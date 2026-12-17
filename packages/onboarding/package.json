@@ -2,10 +2,12 @@
   "name": "@cq/onboarding",
   "version": "0.0.0",
   "private": true,
-  "description": "Guided onboarding (step 07): reading what people type as websites, the site and rival checks' verdicts and words, alias and prompt suggestions. Pure functions, no I/O.",
+  "description": "Guided onboarding (step 07): reading what people type as websites, the site and rival checks' verdicts and words, alias, facts and prompt suggestions. Pure functions, no I/O. The browser imports ./aliases and ./prompts only.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./aliases": "./src/aliases.ts",
+    "./prompts": "./src/prompts.ts",
     "./testing": "./test/fixtures/index.ts"
   },
   "scripts": {

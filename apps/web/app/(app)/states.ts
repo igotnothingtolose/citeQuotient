@@ -1,4 +1,6 @@
+import type { LimitKind } from '@cq/core';
 import type { InviteOutcome, WorkspaceField } from '../../lib/workspaces/flows';
+import type { SetupAnswer } from '../../lib/workspaces/setup';
 
 /**
  * What each workspace form shows after its Server Action answers. Every form starts from `{}`.
@@ -22,4 +24,19 @@ export interface InviteFormState extends FormState {
   /** What was typed and chosen, shown again after an error. */
   readonly emails?: string;
   readonly role?: 'admin' | 'member';
+}
+
+/** Guided setup's requests to the worker: the new request's id, or why it was not filed. */
+export interface SetupFiledState extends FormState {
+  readonly id?: string;
+}
+
+export interface SetupAnswersState extends FormState {
+  readonly answers?: readonly SetupAnswer[];
+}
+
+/** "Start tracking": the new project, or why not, with the plan limit it ran into (F8-08). */
+export interface SetupSavedState extends FormState {
+  readonly projectId?: string;
+  readonly limit?: LimitKind;
 }

@@ -96,7 +96,6 @@ describe('messages for database refusals', () => {
     'bad_bucket',
     'bad_window',
     'prompt_text_immutable',
-    'brand_workspace_has_project',
   ]);
 
   it('give every hint the screens can meet its own words', () => {
