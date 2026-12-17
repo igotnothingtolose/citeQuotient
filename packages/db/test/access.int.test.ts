@@ -350,6 +350,16 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.client_links set revoked_at = now() where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.client_links where workspace_id = ${b.workspaceId}`,
   },
+  // Step 09: members ask for screenshots of their own answers; the worker takes them.
+  screenshots: {
+    select: (tx, b) => tx`select id, state from public.screenshots where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.screenshots (workspace_id, project_id, link_id)
+         values (${b.workspaceId}, ${b.projectId}, ${b.linkId})`,
+    update: (tx, b) =>
+      tx`update public.screenshots set state = 'failed', failure = 'x' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.screenshots where workspace_id = ${b.workspaceId}`,
+  },
   schedule_slots: {
     serviceOnly: true,
     select: (tx) => tx`select slot_key from public.schedule_slots`,
@@ -395,6 +405,10 @@ async function twoWorkspaces(tx: Tx) {
   // A client link to B's project (step 09), as step 13's reports will hold one.
   await tx`insert into public.client_links (workspace_id, project_id, token_hash)
            values (${b.id}, ${bRows.projectId}, ${sha256Hex('client link of B')})`;
+  // A screenshot of B's answer (step 09), as the worker leaves one.
+  await tx`insert into public.screenshots (workspace_id, project_id, link_id, state, image_key, image_type, image_bytes)
+           values (${b.id}, ${bRows.projectId}, ${bPipeline.linkId}, 'done', ${`screenshots/${b.id}/b.png`},
+                   'image/png', 1)`;
   const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };
 }

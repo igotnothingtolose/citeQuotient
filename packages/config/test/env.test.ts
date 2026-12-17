@@ -188,6 +188,11 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
     expect(variablesFor('web')).toEqual([
       { name: 'SUPABASE_URL', need: 'deployed' },
       { name: 'SUPABASE_ANON_KEY', need: 'deployed' },
+      // Step 09: screenshots taken on request, read with a key that may only read.
+      { name: 'R2_ACCOUNT_ID', need: 'optional' },
+      { name: 'R2_ACCESS_KEY_ID', need: 'optional' },
+      { name: 'R2_SECRET_ACCESS_KEY', need: 'optional' },
+      { name: 'R2_BUCKET', need: 'optional' },
       { name: 'RESEND_API_KEY', need: 'optional' },
       { name: 'EMAIL_FROM', need: 'optional' },
       { name: 'APP_URL', need: 'optional' },

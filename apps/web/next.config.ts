@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Internal packages ship TypeScript source; Next compiles them with the app.
   transpilePackages: [
+    '@cq/adapters',
     '@cq/config',
     '@cq/core',
     '@cq/emails',

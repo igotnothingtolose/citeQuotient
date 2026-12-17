@@ -349,6 +349,35 @@ export const TABLES = {
     update: { set: { revoked_at: '2026-12-17T00:00:00Z' }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 09: members ask for screenshots of their own answers and read them, never their cost; the
+  // worker takes them.
+  screenshots: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'link_id',
+      'state',
+      'requested_by',
+      'requested_at',
+      'started_at',
+      'finished_at',
+      'image_key',
+      'image_type',
+      'image_bytes',
+      'failure',
+    ],
+    // One of B's answers. The return type is written out: inferred, it would depend on TABLES itself.
+    insert: (b): Row => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      link_id: b.rows.answer_links.id,
+    }),
+    update: { set: { state: 'failed', failure: 'Taken' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -636,6 +665,14 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         returning id`;
       rows.other.push({ table: 'client_links', id: clientLink!.id });
       rows.clientLinkTokens[workspaceId] = token;
+      // A screenshot of the run's results page, as the worker leaves one (step 09); removing the
+      // link removes it too.
+      const [screenshot] = await tx<{ id: string }[]>`
+        insert into public.screenshots (workspace_id, project_id, link_id, state, image_key, image_type, image_bytes)
+        values (${workspaceId}, ${prompt.project_id}, ${link!.id}, 'done',
+                ${`screenshots/${workspaceId}/${randomUUID()}.png`}, 'image/png', 1)
+        returning id`;
+      rows.other.push({ table: 'screenshots', id: screenshot!.id });
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);

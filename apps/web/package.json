@@ -14,6 +14,7 @@
     "check:bundle": "node scripts/check-bundle.ts"
   },
   "dependencies": {
+    "@cq/adapters": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/emails": "workspace:*",

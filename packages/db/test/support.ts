@@ -304,3 +304,54 @@ export async function fillOperations(tx: Tx, founder: TestUser): Promise<void> {
            values ('collect', ${randomUUID()}, 'collect', 'boom', 8)`;
   await tx`insert into public.schedule_slots (slot_key, hour_of_week) values (${sha256Hex(randomUUID())}, 58)`;
 }
+
+export interface AnswerLinkOptions {
+  readonly engine?: 'chatgpt' | 'gemini' | 'ai_overview' | 'ai_mode';
+  /** When DataForSEO's task was posted: now unless given. */
+  readonly postedAt?: Date;
+  readonly status?: 'ok' | 'no_answer' | 'no_ai_overview' | 'error';
+}
+
+/**
+ * One collected answer to the project's prompt, in a check of its own, as the pipeline stores it
+ * (written as the service, like the workers): its task posted with a DataForSEO id, the answer and
+ * the workspace's link to it. Step 09's screenshots read the task behind a link.
+ */
+export async function fillAnswerLink(
+  tx: Tx,
+  workspaceId: string,
+  rows: { readonly projectId: string; readonly promptId: string },
+  { engine = 'ai_overview', postedAt, status = 'ok' }: AnswerLinkOptions = {},
+): Promise<{ linkId: string; taskId: string; answerId: string; providerTaskId: string }> {
+  const posted = (postedAt ?? new Date()).toISOString();
+  const cacheKey = sha256Hex(randomUUID());
+  const providerTaskId = randomUUID();
+  const [check] = await tx<{ id: string }[]>`
+    insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
+    select ${workspaceId}, ${rows.projectId}, ${rows.promptId},
+           coalesce(max(c.scheduled_for) + interval '1 hour', '2031-01-01T00:00:00Z'), 1
+    from public.checks c where c.prompt_version_id = ${rows.promptId}
+    returning id`;
+  const [task] = await tx<{ id: string }[]>`
+    insert into public.tasks (unique_key, provider_task_id, engine, queue, run_index, cache_key, prompt_text,
+                              location_code, language_code, device, state, posted_at, fetched_at, status_code)
+    values (${`${cacheKey}.r1.a1`}, ${providerTaskId}, ${engine}, 'standard', 1, ${cacheKey},
+            'best crm for small business in india', 2356, 'en', 'desktop', 'collected', ${posted}, ${posted}, 20000)
+    returning id`;
+  const [answer] = await tx<{ id: string }[]>`
+    insert into public.answers (task_id, provider, engine, model_label, location_code, language_code, device,
+                                captured_at, prompt_text, cache_key, run_index, status, markdown, raw_object_key,
+                                raw_bytes, cost_micros)
+    values (${task!.id}, 'dataforseo', ${engine}, null, 2356, 'en', 'desktop', ${posted},
+            'best crm for small business in india', ${cacheKey}, 1, ${status},
+            ${status === 'ok' ? 'PipeLoop and Corvana.' : ''},
+            ${`raw/dataforseo/${engine}/2031/01/${providerTaskId}.json`}, 100, 2000)
+    returning id`;
+  const [link] = await tx<{ id: string }[]>`
+    insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
+                                     cache_key, task_id, answer_id, answered_at)
+    values (${workspaceId}, ${rows.projectId}, ${rows.promptId}, ${check!.id}, ${engine}, 1, ${cacheKey},
+            ${task!.id}, ${answer!.id}, ${posted})
+    returning id`;
+  return { linkId: link!.id, taskId: task!.id, answerId: answer!.id, providerTaskId };
+}

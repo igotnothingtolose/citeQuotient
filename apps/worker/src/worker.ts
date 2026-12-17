@@ -45,6 +45,8 @@ export type ScheduleTiming = { readonly every: number } | { readonly pattern: st
 
 /** How often the setup job looks for guided setup's requests. */
 export const SETUP_EVERY_MS = 2_000;
+/** How often the screenshot job looks for requests from the evidence card (step 09). */
+export const SCREENSHOTS_EVERY_MS = 5_000;
 
 /** Repeatable jobs (SP-08): step 13 adds the report schedule. */
 export const SCHEDULES = [
@@ -61,6 +63,8 @@ export const SCHEDULES = [
   { queue: 'metrics', name: JOB_NAMES.noiseEstimate, pattern: '0 3 1 * *' },
   /** Guided setup waits on these checks, so they are looked for every 2 seconds (step 07). */
   { queue: 'fetch', name: JOB_NAMES.setupDue, every: SETUP_EVERY_MS },
+  /** A member waits on the card for these, so they are looked for every 5 seconds (step 09). */
+  { queue: 'fetch', name: JOB_NAMES.screenshotsDue, every: SCREENSHOTS_EVERY_MS },
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
@@ -77,6 +81,8 @@ export interface PipelineSetup {
   readonly fetchPage?: (data: unknown) => Promise<unknown>;
   /** Guided setup's domain and rival checks (step 07 section 4.2). */
   readonly setupDue?: () => Promise<unknown>;
+  /** Screenshots on request from the evidence card (step 09 section 4.3). */
+  readonly screenshotsDue?: () => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
   readonly models?: ExtractionModels;
   /** Sends a job's error to Sentry (errors only, S01-12). */
@@ -146,11 +152,12 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
       metrics: (job) => metricsProcessor({ db: ctx.db, now: ctx.now, log: ctx.log }, job),
       alert: (job) => (job.name === JOB_NAMES.monitor ? monitor(ctx, ops) : unknownJob(job)),
     };
-    if (setup.fetchPage || setup.setupDue) {
-      const { fetchPage, setupDue } = setup;
+    if (setup.fetchPage || setup.setupDue || setup.screenshotsDue) {
+      const { fetchPage, setupDue, screenshotsDue } = setup;
       processors.fetch = (job) => {
         if (job.name === JOB_NAMES.fetchPage && fetchPage) return fetchPage(job.data);
         if (job.name === JOB_NAMES.setupDue && setupDue) return setupDue();
+        if (job.name === JOB_NAMES.screenshotsDue && screenshotsDue) return screenshotsDue();
         return unknownJob(job);
       };
     }

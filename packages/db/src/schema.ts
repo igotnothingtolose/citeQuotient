@@ -507,7 +507,7 @@ export const answerStatus = pgEnum('answer_status', ANSWER_STATUSES);
  */
 export const taskState = pgEnum('task_state', ['pending', 'posting', 'posted', 'collected', 'failed']);
 export const checkStatus = pgEnum('check_status', ['open', 'complete', 'partial']);
-export const usageKind = pgEnum('usage_kind', ['answer', 'page_fetch', 'llm_call', 'audit']);
+export const usageKind = pgEnum('usage_kind', ['answer', 'page_fetch', 'llm_call', 'audit', 'screenshot']);
 /** How the page fetcher read a page (SP-25, SP-26). */
 export const fetchMethod = pgEnum('fetch_method', ['own', 'content_parsing', 'content_parsing_js']);
 /** What the fetcher got: text, a labelled PDF or video, or "not checked" with a reason (SP-35). */
@@ -1512,6 +1512,70 @@ export const clientLinks = pgTable(
   ],
 );
 
+// Screenshots on request (section 4.3; F3-12): the card renders from our stored copy, and a member
+// may also ask for a picture of the Google results page an answer came from. DataForSEO draws it
+// from a SERP task it still holds, for 7 days after the task was posted, at $0.004 a request, and
+// keeps the image a day, so the worker copies it to our own storage at once.
+
+export const screenshotState = pgEnum('screenshot_state', ['pending', 'running', 'done', 'failed']);
+
+/**
+ * One member's request for a screenshot of one answer's results page, filed with their own session
+ * and taken by the worker (service role), which records what it cost. At most one live request per
+ * answer; a failed one may be asked again while the window lasts. A workspace takes at most 50 a
+ * month (UTC), counted from these rows.
+ */
+export const screenshots = pgTable(
+  'screenshots',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    link_id: uuid()
+      .notNull()
+      .references(() => answerLinks.id, { onDelete: 'cascade' }),
+    state: screenshotState().notNull().default('pending'),
+    requested_by: uuid()
+      .default(sql`auth.uid()`)
+      .references(() => authUsers.id, { onDelete: 'set null' }),
+    requested_at: createdAt(),
+    attempts: smallint().notNull().default(0),
+    started_at: at(),
+    finished_at: at(),
+    /** What DataForSEO charged, in millionths of the currency: nothing until it was asked. */
+    cost_micros: micros(),
+    currency: currency(),
+    /** Our copy of the image in R2, once taken. */
+    image_key: text(),
+    image_type: text(),
+    image_bytes: integer(),
+    /** Why it could not be taken, in words the card shows. */
+    failure: text(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'screenshots_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('screenshots_live_link_key')
+      .on(t.link_id)
+      .where(sql`${t.state} <> 'failed'`),
+    index('screenshots_workspace_idx').on(t.workspace_id, t.requested_at),
+    index('screenshots_waiting_idx')
+      .on(t.requested_at)
+      .where(sql`${t.state} in ('pending', 'running')`),
+    check('screenshots_image', sql`(${t.state} = 'done') = (${t.image_key} is not null)`),
+    check(
+      'screenshots_image_shape',
+      sql`${t.image_key} is null or (${t.image_type} in ('image/png', 'image/jpeg', 'image/webp') and ${t.image_bytes} > 0)`,
+    ),
+    check('screenshots_failure', sql`(${t.state} = 'failed') = (${t.failure} is not null)`),
+    check('screenshots_attempts', sql`${t.attempts} >= 0`),
+    check('screenshots_cost_not_negative', sql`${t.cost_micros} >= 0`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -1561,3 +1625,5 @@ export type MetricRequest = typeof metricRequests.$inferSelect;
 export type SetupRequest = typeof setupRequests.$inferSelect;
 export type ScheduleSlot = typeof scheduleSlots.$inferSelect;
 export type ClientLink = typeof clientLinks.$inferSelect;
+export type Screenshot = typeof screenshots.$inferSelect;
+export type ScreenshotState = (typeof screenshotState.enumValues)[number];

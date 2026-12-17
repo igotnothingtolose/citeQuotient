@@ -90,7 +90,7 @@ const STEP_07_SHARED = ['plans'];
 const STEP_08_SHARED = ['schedule_slots'];
 
 /** Step 09's links a client opens one answer of a project with, without an account (section 4.4). */
-const STEP_09_WORKSPACE = ['client_links'];
+const STEP_09_WORKSPACE = ['client_links', 'screenshots'];
 
 const SHARED = [
   ...STEP_04_SHARED,
@@ -142,6 +142,7 @@ describe('the schema (steps 03 to 09)', () => {
       'extractions',
       'page_fetches',
       'pages',
+      'screenshots',
       'tasks',
       'usage_events',
     ]);

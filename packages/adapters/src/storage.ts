@@ -18,6 +18,44 @@ export interface RawStore {
   readonly label: string;
 }
 
+/** A file kept with its media type, such as a screenshot. */
+export interface StoredFile {
+  readonly body: Uint8Array;
+  readonly contentType: string;
+}
+
+/**
+ * Files the product keeps in the same bucket as raw answers: screenshots taken on request (step
+ * 09), and later report PDFs and logos (step 13).
+ */
+export interface FileStore {
+  /** Writes `body` at `key` with its media type; writing the same key again replaces it. */
+  putFile(key: string, body: Uint8Array, contentType: string): Promise<void>;
+  /** The file at `key`, or null when there is none. */
+  getFile(key: string): Promise<StoredFile | null>;
+  readonly label: string;
+}
+
+/** Media types by file name extension, for stores that keep no type of their own. */
+const TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+};
+
+/**
+ * `screenshots/{workspace}/{screenshot}.{png|jpg|webp}`: one file per request, under the workspace
+ * it belongs to.
+ */
+export function screenshotObjectKey(workspaceId: string, screenshotId: string, contentType: string): string {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  if (!uuid.test(workspaceId) || !uuid.test(screenshotId))
+    throw new RangeError('not a workspace or screenshot id');
+  const extension = Object.entries(TYPE_BY_EXTENSION).find(([, type]) => type === contentType)?.[0];
+  if (!extension) throw new RangeError(`no file name extension for ${contentType}`);
+  return `screenshots/${workspaceId}/${screenshotId}${extension}`;
+}
+
 /**
  * `raw/dataforseo/{engine}/{yyyy}/{mm}/{dd}/{task_id}.json`, dated by when the task was posted
  * (UTC), so fetching the same task again writes the same key.
@@ -36,9 +74,10 @@ function checkKey(key: string): string {
 }
 
 /** In memory, for tests. */
-export class MemoryRawStore implements RawStore {
+export class MemoryRawStore implements RawStore, FileStore {
   readonly label = 'memory';
   readonly objects = new Map<string, string>();
+  readonly files = new Map<string, StoredFile>();
 
   put(key: string, body: string): Promise<void> {
     return settle(() => {
@@ -48,6 +87,16 @@ export class MemoryRawStore implements RawStore {
 
   get(key: string): Promise<string | null> {
     return settle(() => this.objects.get(checkKey(key)) ?? null);
+  }
+
+  putFile(key: string, body: Uint8Array, contentType: string): Promise<void> {
+    return settle(() => {
+      this.files.set(checkKey(key), { body: new Uint8Array(body), contentType });
+    });
+  }
+
+  getFile(key: string): Promise<StoredFile | null> {
+    return settle(() => this.files.get(checkKey(key)) ?? null);
   }
 }
 
@@ -61,7 +110,7 @@ function settle<T>(work: () => T): Promise<T> {
 }
 
 /** A local folder, for development without R2. */
-export class FolderRawStore implements RawStore {
+export class FolderRawStore implements RawStore, FileStore {
   readonly label: string;
 
   constructor(private readonly root: string) {
@@ -82,6 +131,24 @@ export class FolderRawStore implements RawStore {
       throw error;
     }
   }
+
+  /** A folder keeps no media type: the key's extension stands for it. */
+  async putFile(key: string, body: Uint8Array, _contentType?: string): Promise<void> {
+    const file = path.join(this.root, checkKey(key));
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, body);
+  }
+
+  /** A folder keeps no media type: the file name's extension gives it. */
+  async getFile(key: string): Promise<StoredFile | null> {
+    const contentType = TYPE_BY_EXTENSION[path.extname(key).toLowerCase()] ?? 'application/octet-stream';
+    try {
+      return { body: new Uint8Array(await readFile(path.join(this.root, checkKey(key)))), contentType };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+      throw error;
+    }
+  }
 }
 
 export interface R2Options {
@@ -94,7 +161,7 @@ export interface R2Options {
 }
 
 /** Cloudflare R2 through its S3 API, signed with AWS Signature Version 4 (region "auto"). */
-export class R2RawStore implements RawStore {
+export class R2RawStore implements RawStore, FileStore {
   readonly label: string;
   private readonly base: string;
 
@@ -106,7 +173,7 @@ export class R2RawStore implements RawStore {
   }
 
   async put(key: string, body: string): Promise<void> {
-    const response = await this.send('PUT', key, body);
+    const response = await this.send('PUT', key, body, 'application/json');
     if (!response.ok) throw new Error(`R2 refused to store ${key} (HTTP ${response.status})`);
   }
 
@@ -117,14 +184,34 @@ export class R2RawStore implements RawStore {
     return response.text();
   }
 
-  private send(method: 'GET' | 'PUT', key: string, body: string): Promise<Response> {
+  async putFile(key: string, body: Uint8Array, contentType: string): Promise<void> {
+    const response = await this.send('PUT', key, body, contentType);
+    if (!response.ok) throw new Error(`R2 refused to store ${key} (HTTP ${response.status})`);
+  }
+
+  async getFile(key: string): Promise<StoredFile | null> {
+    const response = await this.send('GET', key, '');
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`R2 refused to read ${key} (HTTP ${response.status})`);
+    return {
+      body: new Uint8Array(await response.arrayBuffer()),
+      contentType: response.headers.get('content-type') ?? 'application/octet-stream',
+    };
+  }
+
+  private send(
+    method: 'GET' | 'PUT',
+    key: string,
+    body: string | Uint8Array,
+    contentType?: string,
+  ): Promise<Response> {
     const url = new URL(this.base + checkKey(key));
     const headers: Record<string, string> = {
       host: url.host,
       'x-amz-content-sha256': sha256Hex(body),
       'x-amz-date': amzDate((this.options.now ?? (() => new Date()))()),
     };
-    if (method === 'PUT') headers['content-type'] = 'application/json';
+    if (method === 'PUT' && contentType) headers['content-type'] = contentType;
     const authorization = signV4({
       method,
       url,
@@ -138,13 +225,17 @@ export class R2RawStore implements RawStore {
     return this.options.fetch(url, {
       method,
       headers: { ...sent, authorization },
-      body: method === 'PUT' ? body : undefined,
+      body:
+        method === 'PUT' ? (typeof body === 'string' ? body : new Blob([new Uint8Array(body)])) : undefined,
       signal: AbortSignal.timeout(30_000),
     });
   }
 }
 
-const sha256Hex = (data: string): string => createHash('sha256').update(data, 'utf8').digest('hex');
+const sha256Hex = (data: string | Uint8Array): string =>
+  typeof data === 'string'
+    ? createHash('sha256').update(data, 'utf8').digest('hex')
+    : createHash('sha256').update(data).digest('hex');
 const hmac = (key: string | Buffer, data: string): Buffer =>
   createHmac('sha256', key).update(data, 'utf8').digest();
 

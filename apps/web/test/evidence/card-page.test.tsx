@@ -113,6 +113,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 const params = (linkId: string, query: Record<string, string> = {}) => ({
@@ -144,9 +145,12 @@ describe('the evidence card at its permalink (F3-10)', () => {
           p_offset: 0,
         },
       },
+      // ChatGPT's answers have no results page to take (section 4.3): no screenshot section.
+      { name: 'answer_screenshot', args: { p_link_id: RUN_2 } },
     ]);
     const page = text(html);
     expect(page).toContain('Evidence “best CRM for small business in India”');
+    expect(page).not.toContain('Screenshot of the results page');
     // The server writes UTC; the browser swaps in the viewer's zone ("10:42 IST" in India).
     expect(page).toContain('ChatGPT · run 2 of 3 · 7 December 2026, 05:12 UTC · gpt-6 · India · English');
     expect(html).toContain('<time dateTime="2026-12-07T05:12:00Z">');
@@ -275,5 +279,110 @@ describe('the evidence card at its permalink (F3-10)', () => {
     expect(text(renderToStaticMarkup(await Evidence(params(RUN_2))))).toContain(
       'No answer came back for this run. It is left out of every percentage.',
     );
+  });
+});
+
+describe('screenshots on request (section 4.3; F3-12)', () => {
+  /** An AI Mode answer, whose results page DataForSEO holds for 7 days. */
+  const aiMode: EvidenceRecord = { ...SAMPLE_RECORD, link: { ...SAMPLE_RECORD.link, engine: 'ai_mode' } };
+  const offer = (extra: Record<string, unknown> = {}) => ({
+    data: {
+      offer_ends: '2026-12-14T04:12:00Z',
+      open: true,
+      used: 3,
+      cap: 50,
+      price_micros: 4000,
+      currency: 'USD',
+      latest: null,
+      ...extra,
+    },
+    error: null,
+  });
+  const latest = (state: string, extra: Record<string, unknown> = {}) => ({
+    id: '5c000000-0000-4000-8000-000000000001',
+    state,
+    requested_at: '2026-12-08T09:00:00Z',
+    finished_at: state === 'done' || state === 'failed' ? '2026-12-08T09:00:40Z' : null,
+    image_type: state === 'done' ? 'image/png' : null,
+    failure: state === 'failed' ? 'DataForSEO did not answer.' : null,
+    ...extra,
+  });
+  const card = async () => {
+    const html = renderToStaticMarkup(await Evidence(params(RUN_2)));
+    return { html, page: text(html) };
+  };
+
+  beforeEach(() => {
+    db.onRpc('evidence_answer', { data: aiMode, error: null });
+  });
+
+  it('offers a screenshot within DataForSEO’s window, with its price and the month’s count', async () => {
+    db.onRpc('answer_screenshot', offer());
+    const { html, page } = await card();
+    expect(page).toContain('Screenshot of the results page');
+    expect(page).toContain(
+      'Request screenshot A picture of Google’s results page from DataForSEO’s copy, at $0.004 each. It can be asked for until',
+    );
+    expect(page).toContain('3 of 50 taken this month.');
+    expect(html).toContain('<time dateTime="2026-12-14T04:12:00Z">');
+    expect(html).toContain(`<input type="hidden" name="linkId" value="${RUN_2}"/>`);
+    expect(html).toContain(`<input type="hidden" name="workspaceId" value="${W}"/>`);
+    // Nothing is taken until a member asks: no image, and nothing fetched.
+    expect(html).not.toContain('<img');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('says when the window has closed, or the month’s screenshots are used, instead of the button', async () => {
+    db.onRpc('answer_screenshot', offer({ open: false }));
+    let { page } = await card();
+    expect(page).toContain('DataForSEO kept this results page until');
+    expect(page).toContain(
+      'so a screenshot can no longer be taken. The answer above is our own stored copy.',
+    );
+    expect(page).not.toContain('Request screenshot');
+
+    db.onRpc('answer_screenshot', offer({ used: 50 }));
+    ({ page } = await card());
+    expect(page).toContain('This workspace has taken its 50 screenshots this month.');
+    expect(page).not.toContain('Request screenshot');
+  });
+
+  it('shows a request on its way, a failed one with the reason, and a taken one', async () => {
+    db.onRpc('answer_screenshot', offer({ latest: latest('running') }));
+    let { html, page } = await card();
+    expect(page).toContain('Screenshot requested');
+    expect(page).toContain('appears here when it is ready.');
+    expect(html).not.toContain('<form');
+
+    db.onRpc('answer_screenshot', offer({ latest: latest('failed') }));
+    ({ page } = await card());
+    expect(page).toContain('The last screenshot could not be taken. DataForSEO did not answer.');
+    expect(page).toContain('Ask again');
+
+    // Taken, read from our own storage through the workspace's own route.
+    vi.stubEnv('NODE_ENV', 'development');
+    db.onRpc('answer_screenshot', offer({ latest: latest('done') }));
+    ({ html, page } = await card());
+    const image = `/api/workspaces/${W}/projects/${P}/screenshots/5c000000-0000-4000-8000-000000000001`;
+    expect(html).toContain(
+      `<img src="${image}" alt="Screenshot of the Google results page this answer came from"`,
+    );
+    expect(page).toContain('from DataForSEO’s copy of this check.');
+    expect(page).not.toContain('Request screenshot');
+    expect(fetch).not.toHaveBeenCalled();
+
+    // Deployed without the web app's storage key: said in words, not a broken image.
+    vi.stubEnv('NODE_ENV', 'production');
+    ({ html, page } = await card());
+    expect(html).not.toContain('<img');
+    expect(page).toContain(
+      'cannot be shown here yet: this server has no access to the storage it is kept in.',
+    );
+  });
+
+  it('asks nothing about screenshots when comparing runs', async () => {
+    db.onRpc('answer_screenshot', offer());
+    renderToStaticMarkup(await Evidence(params(RUN_2, { view: 'compare' })));
+    expect(db.rpcCalls.map((call) => call.name)).not.toContain('answer_screenshot');
   });
 });

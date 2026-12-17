@@ -1,5 +1,12 @@
 import { fileURLToPath } from 'node:url';
-import { DataForSeoClient, FolderRawStore, R2RawStore, microsFromDollars, type RawStore } from '@cq/adapters';
+import {
+  DataForSeoClient,
+  FolderRawStore,
+  R2RawStore,
+  microsFromDollars,
+  type FileStore,
+  type RawStore,
+} from '@cq/adapters';
 import { describeEnv, loadEnvOrExit, sentryOptions, type EnvFor } from '@cq/config';
 import { botUserAgent } from '@cq/core';
 import { submissionsPaused } from '@cq/db/pipeline';
@@ -11,6 +18,7 @@ import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
 import { databasePageStore } from './fetcher/store';
 import { pingbackUrlFor, type PipelineContext } from './pipeline/context';
+import { screenshotsJob } from './screenshots/screenshots';
 import { setupJob } from './setup/setup';
 import {
   checkSite,
@@ -32,7 +40,7 @@ console.info(describeEnv('worker', env));
  * as the bucket is: the keys already start with raw/, so files land in .data/raw/dataforseo/...
  * (`pnpm import:fixtures` writes there too).
  */
-function rawStore(env: EnvFor<'worker'>): RawStore {
+function rawStore(env: EnvFor<'worker'>): RawStore & FileStore {
   if (env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET) {
     return new R2RawStore({
       accountId: env.R2_ACCOUNT_ID,
@@ -61,10 +69,12 @@ const dataforseo =
 const pingbackUrl =
   env.PINGBACK_URL && env.PINGBACK_SECRET ? pingbackUrlFor(env.PINGBACK_URL, env.PINGBACK_SECRET) : null;
 
+const raw = rawStore(env);
+
 const context: Omit<PipelineContext, 'enqueue'> = {
   db,
   dataforseo,
-  raw: rawStore(env),
+  raw,
   pingbackUrl,
   secrets: env.PINGBACK_SECRET ? [env.PINGBACK_SECRET] : [],
   // Each alert reaches the founders once, as a new Sentry issue that Sentry emails them; never
@@ -120,6 +130,18 @@ const suggestions: SuggestDeps = {
   now: () => new Date(),
   log: console,
 };
+// Screenshots members ask for on the evidence card (step 09): copied to the same bucket as raw
+// answers, since DataForSEO's link to an image lasts a day.
+const screenshotsDue = screenshotsJob({
+  db,
+  dataforseo,
+  store: raw,
+  fetch,
+  paused: () => submissionsPaused(db),
+  now: () => new Date(),
+  log: console,
+});
+
 const setupDue = setupJob({
   db,
   checkSite: (request) => checkSite(siteChecks, request),
@@ -136,6 +158,7 @@ try {
       context,
       fetchPage: (data) => fetchPageJob(fetcher, data),
       setupDue,
+      screenshotsDue,
       models,
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });

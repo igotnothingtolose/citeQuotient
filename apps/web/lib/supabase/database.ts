@@ -475,6 +475,47 @@ export type SharedEvidence =
   | { state: 'answer'; agency: { name: string }; card: EvidenceRecord }
   | { state: 'missing' | 'stopped'; agency: { name: string } };
 
+export type ScreenshotState = 'pending' | 'running' | 'done' | 'failed';
+
+/** A request for a screenshot of an answer's results page (step 09 section 4.3): never its cost. */
+export type ScreenshotRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  link_id: string;
+  state: ScreenshotState;
+  requested_by: string | null;
+  requested_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+  image_key: string | null;
+  image_type: string | null;
+  image_bytes: number | null;
+  failure: string | null;
+};
+
+/**
+ * What the evidence card shows of screenshots (answer_screenshot): whether this answer's results
+ * page can still be taken, the workspace's count this month and the latest request. `offer_ends`
+ * is null for an answer with nothing to take (ChatGPT, Gemini, no answer).
+ */
+export type ScreenshotOffer = {
+  offer_ends: string | null;
+  open: boolean;
+  used: number;
+  cap: number;
+  price_micros: number;
+  currency: string;
+  latest: {
+    id: string;
+    state: ScreenshotState;
+    requested_at: string;
+    finished_at: string | null;
+    image_type: string | null;
+    failure: string | null;
+  } | null;
+};
+
 /** The flags the answers screen filters on (step 09, F3-05). */
 export type AnswerFlag = 'cited_not_named' | 'named_not_cited' | 'no_sources';
 
@@ -579,6 +620,13 @@ export type Database = {
       extraction_recomputes: ReadOnly<ExtractionRecomputeRow>;
       /** Step 13's reports and live client view create and revoke them. */
       client_links: ReadOnly<ClientLinkRow>;
+      screenshots: {
+        Row: ScreenshotRow;
+        /** The answer alone: who asked, the state, the image and the cost are the database's and the worker's. */
+        Insert: Pick<ScreenshotRow, 'workspace_id' | 'project_id' | 'link_id'>;
+        Update: Never;
+        Relationships: [];
+      };
     };
     Views: Never;
     Functions: {
@@ -677,6 +725,7 @@ export type Database = {
       cited_domains: { Args: { p_project_id: string }; Returns: CitedDomainRow[] };
       /** Step 09 (section 4.4): one answer under a client link, without a session. */
       shared_evidence: { Args: { p_token: string; p_link_id: string }; Returns: SharedEvidence | null };
+      answer_screenshot: { Args: { p_link_id: string }; Returns: ScreenshotOffer | null };
       /** Founders only: a trial or pilot runs some days longer. */
       admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };
     };

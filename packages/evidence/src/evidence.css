@@ -178,6 +178,25 @@
   font-size: 15px;
   margin: 20px 0 8px;
 }
+/* A screenshot taken on request (section 4.3): the whole results page, scrolled within the card. */
+.shot {
+  margin: 0;
+}
+.shot a {
+  display: block;
+  max-height: 640px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot figcaption {
+  margin-top: 6px;
+}
 .ev-brands td:nth-child(2),
 .ev-brands td:nth-child(5),
 .ev .tag.b {

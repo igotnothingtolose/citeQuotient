@@ -64,6 +64,11 @@ export const WORKSPACE_MESSAGES = {
   brandHasProject: 'A brand workspace tracks one brand, and this one is set up already.',
   freeAuditRateDomain: 'That domain has had as many free audits as we allow in a day. Try again tomorrow.',
   auditDomain: 'Enter the domain to audit.',
+  screenshotNotOffered: 'Screenshots are taken of Google AI Overview and AI Mode answers only.',
+  screenshotWindow:
+    'DataForSEO keeps a results page for 7 days after the check, so this one can no longer be taken.',
+  screenshotCap: 'This workspace has taken all its screenshots for this month.',
+  screenshotRequested: 'A screenshot of this answer is already taken or on its way.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -127,6 +132,14 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.auditDomain;
     case 'setup_rate':
       return WORKSPACE_MESSAGES.setupRate;
+    case 'screenshot_not_offered':
+      return WORKSPACE_MESSAGES.screenshotNotOffered;
+    case 'screenshot_window':
+      return WORKSPACE_MESSAGES.screenshotWindow;
+    case 'screenshot_cap':
+      return WORKSPACE_MESSAGES.screenshotCap;
+    case 'screenshot_requested':
+      return WORKSPACE_MESSAGES.screenshotRequested;
     case 'setup_unchecked':
       return WORKSPACE_MESSAGES.setupUnchecked;
     case 'setup_invalid':

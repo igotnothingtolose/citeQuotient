@@ -135,29 +135,33 @@ export const VARIABLES = {
   },
   R2_ACCOUNT_ID: {
     description: 'Cloudflare account ID that owns the R2 bucket',
-    needs: { worker: 'deployed' },
-    plannedUse: 'web for PDFs and logos',
+    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    needs: { web: 'optional', worker: 'deployed' },
+    plannedUse: 'web for report PDFs and logos (step 13)',
     secret: false,
     schema: nonEmpty,
   },
   R2_ACCESS_KEY_ID: {
     description: 'R2 access key ID',
-    needs: { worker: 'deployed' },
-    plannedUse: 'web for PDFs and logos',
+    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    needs: { web: 'optional', worker: 'deployed' },
+    plannedUse: 'web for report PDFs and logos (step 13)',
     secret: true,
     schema: nonEmpty,
   },
   R2_SECRET_ACCESS_KEY: {
     description: 'R2 secret access key',
-    needs: { worker: 'deployed' },
-    plannedUse: 'web for PDFs and logos',
+    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    needs: { web: 'optional', worker: 'deployed' },
+    plannedUse: 'web for report PDFs and logos (step 13)',
     secret: true,
     schema: nonEmpty,
   },
   R2_BUCKET: {
-    description: 'R2 bucket for raw answers, PDFs and logos (<name>-staging or <name>-prod)',
-    needs: { worker: 'deployed' },
-    plannedUse: 'web for PDFs and logos',
+    description: 'R2 bucket for raw answers, screenshots, PDFs and logos (<name>-staging or <name>-prod)',
+    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    needs: { web: 'optional', worker: 'deployed' },
+    plannedUse: 'web for report PDFs and logos (step 13)',
     secret: false,
     schema: r2Bucket,
   },

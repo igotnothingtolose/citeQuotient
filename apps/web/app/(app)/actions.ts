@@ -27,6 +27,7 @@ import {
 } from '../../lib/workspaces/flows';
 import { addClientAlias, aliasNotice, removeClientAlias } from '../../lib/workspaces/aliases';
 import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
+import { requestScreenshot } from '../../lib/evidence/screenshots';
 import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/workspaces/prompt-flows';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
@@ -374,6 +375,20 @@ export async function domainLabelAction(_previous: FormState, formData: FormData
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: labelNotice(result) };
+}
+
+// A screenshot of an answer's results page, asked for on its evidence card (step 09 section 4.3).
+
+export async function screenshotAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await requestScreenshot(caller.supabase, caller.workspace.id, {
+    projectId: formData.get('projectId'),
+    linkId: formData.get('linkId'),
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Screenshot requested' };
 }
 
 // Guided project setup (step 07) -------------------------------------------------------------------

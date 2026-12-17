@@ -5,9 +5,11 @@ import {
   DataForSeoError,
   dfsTime,
   formatMicros,
+  isDataForSeoImage,
   isoFromDfsTime,
   microsFromDollars,
   providerLanguageCode,
+  screenshotImageUrl,
   statusAction,
   type AnswerRequest,
 } from '../src';
@@ -338,6 +340,66 @@ describe('DataForSeoClient', () => {
         },
       ],
     });
+  });
+
+  it('asks for a screenshot of a SERP task once, by its id, and reads the image link (step 09)', async () => {
+    // DataForSEO's documented example answer for /v3/serp/screenshot.
+    const answer = {
+      status_code: 20000,
+      cost: 0.004,
+      tasks: [
+        {
+          id: '06211235-0696-0139-1000-36727fbd3c90',
+          status_code: 20000,
+          status_message: 'Ok.',
+          cost: 0.004,
+          result_count: 1,
+          path: ['v3', 'serp', 'screenshot'],
+          result: [
+            { items_count: 1, items: [{ image: 'https://api.dataforseo.com/cdn/s/66fd833b-12ba-4e78' }] },
+          ],
+        },
+      ],
+    };
+    const { fetch, calls } = fakeFetch([json(answer)]);
+    const task = await client(fetch).screenshot('12041755-1535-0603-0000-8b1d2c1d5fd2');
+    expect(calls).toEqual([
+      {
+        url: 'https://api.dataforseo.com/v3/serp/screenshot',
+        method: 'POST',
+        body: [{ task_id: '12041755-1535-0603-0000-8b1d2c1d5fd2' }],
+        authorization: expect.stringMatching(/^Basic /) as string,
+      },
+    ]);
+    expect(task.cost).toBe(0.004);
+    expect(screenshotImageUrl(task)).toBe('https://api.dataforseo.com/cdn/s/66fd833b-12ba-4e78');
+    expect(screenshotImageUrl({ status_code: 40400, result: null })).toBeNull();
+    expect(screenshotImageUrl({ status_code: 20000, result: [{ items: [] }] })).toBeNull();
+    expect(screenshotImageUrl({ status_code: 20000, result: [{ items: [{ image: 42 }] }] })).toBeNull();
+
+    // Each request is charged: a lost answer is never sent again blindly.
+    const lost = fakeFetch([new Error('socket hang up'), json(answer)]);
+    const error = await client(lost.fetch)
+      .screenshot('12041755-1535-0603-0000-8b1d2c1d5fd2')
+      .catch((caught: unknown) => caught);
+    expect((error as DataForSeoError).outcomeUnknown).toBe(true);
+    expect(lost.calls).toHaveLength(1);
+  });
+
+  it('reads screenshots only from DataForSEO’s own storage, over HTTPS', () => {
+    expect(isDataForSeoImage('https://api.dataforseo.com/cdn/s/66fd833b')).toBe(true);
+    expect(isDataForSeoImage('https://cdn.dataforseo.com/s/1.png')).toBe(true);
+    for (const address of [
+      'http://api.dataforseo.com/cdn/s/1',
+      'https://dataforseo.com.example.net/s/1',
+      'https://evil-dataforseo.com/s/1',
+      'https://api.dataforseo.com:8443/s/1',
+      'https://user:pass@api.dataforseo.com/s/1',
+      'https://169.254.169.254/latest/meta-data',
+      'file:///etc/passwd',
+      'not a url',
+    ])
+      expect(isDataForSeoImage(address), address).toBe(false);
   });
 
   it('uses the Sandbox host only when asked', () => {
