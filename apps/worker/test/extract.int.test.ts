@@ -435,7 +435,9 @@ describe('recompute when a project changes its lists (F3-14, F4-07)', () => {
     await inRolledBackTransaction(sql, async (tx) => {
       // Requests a local database already holds are set aside for this transaction.
       await tx`update public.metric_requests set started_at = now(), finished_at = now() where finished_at is null`;
-      const alice = await project(tx, 'alice');
+      // Daily, so step 05 extracts in real time: a weekly prompt's answer waits for the LLM batch,
+      // and the metric layer leaves it out until then.
+      const alice = await project(tx, 'alice', 'daily');
       const model = new FakeModel();
       const { deps, later } = await depsFor(tx, withModel(model));
       const answerId = await answer(tx, alice, {
