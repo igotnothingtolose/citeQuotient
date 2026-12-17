@@ -204,6 +204,7 @@ describe('the Gate 1 comparison (section 4.6)', () => {
     expect(stored).toContain('Live check: 6 prompts (A01, A03, A07, B01, B04, C01)');
   });
 
+  // The whole command over all 360 stored answers: a quarter second here, about 5 s on a busy GitHub runner.
   it('runs on the stored answers from the command line and copies the result for committing', async () => {
     const { run, lines, root } = cli();
     expect(await run('gate1', 'compare')).toBe(0);
@@ -213,7 +214,7 @@ describe('the Gate 1 comparison (section 4.6)', () => {
     expect(
       readCsvFile(path.join(committed, 'gate1_comparison.csv')).map((r) => r.every_run_brands_seen_live),
     ).toEqual(REVIEW.map((r) => r[2]));
-  });
+  }, 30_000);
 
   it('reads a repeat week against the new live check, once both exist', async () => {
     const { run, lines, root } = cli();
