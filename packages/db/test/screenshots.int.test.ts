@@ -129,7 +129,8 @@ describe('what a member may ask for (section 4.3)', () => {
       const [row] = await tx<
         { state: string; requested_by: string; attempts: number; cost_micros: number }[]
       >`
-        select state, requested_by, attempts, cost_micros from public.screenshots where link_id = ${overview}`;
+        select state, requested_by, attempts, cost_micros::int as cost_micros from public.screenshots
+        where link_id = ${overview}`;
       expect(row).toEqual({ state: 'pending', requested_by: alice.user.id, attempts: 0, cost_micros: 0 });
       expect(await offer(tx, alice.user, overview)).toMatchObject({
         used: 3,
@@ -293,7 +294,7 @@ describe('the worker’s side of a request (section 4.3)', () => {
           cost_micros: number;
           failure: string | null;
         }[]
-      >`select id, state, image_key, image_bytes, cost_micros, failure from public.screenshots
+      >`select id, state, image_key, image_bytes, cost_micros::int as cost_micros, failure from public.screenshots
         where workspace_id = ${alice.ws.id}`;
       const byId = new Map(rows.map(({ id, ...rest }) => [id, rest]));
       expect([first!.id, second!.id, third!.id].map((id) => byId.get(id))).toEqual([
@@ -308,7 +309,7 @@ describe('the worker’s side of a request (section 4.3)', () => {
         { state: 'pending', image_key: null, image_bytes: null, cost_micros: 0, failure: null },
       ]);
       const usage = await tx<{ kind: string; cost_micros: number; source: string; project_id: string }[]>`
-        select kind, cost_micros, source, project_id from public.usage_events
+        select kind, cost_micros::int as cost_micros, source, project_id from public.usage_events
         where workspace_id = ${alice.ws.id} and kind = 'screenshot' order by source`;
       expect(usage).toHaveLength(2);
       expect(usage).toEqual(

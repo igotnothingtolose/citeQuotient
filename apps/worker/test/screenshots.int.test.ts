@@ -105,13 +105,14 @@ async function start(tx: Tx) {
         failure: string | null;
         attempts: number;
       }[]
-    >`select state, image_key, image_type, image_bytes, cost_micros, failure, attempts
+    >`select state, image_key, image_type, image_bytes, cost_micros::int as cost_micros, failure, attempts
       from public.screenshots where id = ${id}`;
     return shot!;
   };
   const usage = (id: string) =>
     tx<{ cost_micros: number; source: string }[]>`
-      select cost_micros, source from public.usage_events where source like ${`screenshot:${id}:%`} order by source`;
+      select cost_micros::int as cost_micros, source from public.usage_events
+      where source like ${`screenshot:${id}:%`} order by source`;
   return {
     ws,
     rows,
