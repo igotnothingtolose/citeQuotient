@@ -20,6 +20,8 @@ export interface ProjectSummary {
   readonly domain: string | null;
   /** Current versions of active prompts, branded and not. */
   readonly activePrompts: number;
+  /** Of those, the ones that do not name the client: what the headline numbers rest on (F2-04). */
+  readonly nonBrandedPrompts: number;
 }
 
 export async function fetchProjects(supabase: AppSupabase, workspaceId: string): Promise<ProjectSummary[]> {
@@ -37,7 +39,7 @@ export async function fetchProjects(supabase: AppSupabase, workspaceId: string):
       .eq('is_primary', true),
     supabase
       .from('prompts')
-      .select('project_id')
+      .select('project_id, is_branded')
       .eq('workspace_id', workspaceId)
       .eq('status', 'active')
       .is('superseded_at', null),
@@ -53,6 +55,8 @@ export async function fetchProjects(supabase: AppSupabase, workspaceId: string):
     status: project.status,
     domain: domains.data?.find((row) => row.project_id === project.id)?.domain ?? null,
     activePrompts: prompts.data?.filter((row) => row.project_id === project.id).length ?? 0,
+    nonBrandedPrompts:
+      prompts.data?.filter((row) => row.project_id === project.id && !row.is_branded).length ?? 0,
   }));
 }
 

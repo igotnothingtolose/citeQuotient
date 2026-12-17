@@ -6,6 +6,7 @@ import { usePathname, useSelectedLayoutSegments } from 'next/navigation';
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import { signOut } from '../../(auth)/actions';
 import { switchWorkspace } from '../actions';
+import { ClientMenu } from './client-menu';
 import { Icon, type IconName } from './icons';
 
 /**
@@ -154,39 +155,12 @@ export function Shell(props: ShellProps) {
   );
 
   const clientMenu = agency ? (
-    <div id="client-menu" popover="auto" className="pop client-menu" role="menu" aria-label="Clients">
-      <Link href={`${base}/projects`} className={project ? 'opt' : 'opt sel'} role="menuitem">
-        <Icon name="grid" />
-        <span>
-          <b>All clients</b>
-          <small>Every client project in this workspace</small>
-        </span>
-        <span className="r">{projects.length}</span>
-      </Link>
-      {projects.length > 0 ? <div className="sep" /> : null}
-      {projects.map((candidate) => (
-        <Link
-          key={candidate.id}
-          href={`${base}/projects/${candidate.id}`}
-          className={candidate.id === project?.id ? 'opt sel' : 'opt'}
-          role="menuitem"
-        >
-          <Avatar colour={candidate.colour} text={candidate.initials} size={30} square />
-          <span>
-            <b>{candidate.name}</b>
-            <small>{candidate.detail}</small>
-          </span>
-        </Link>
-      ))}
-      <div className="sep" />
-      <Link href={`${base}/projects/new`} className="opt" role="menuitem">
-        <Icon name="plus" />
-        <span>
-          <b>New client project</b>
-          {props.projectsUsed ? <small>{props.projectsUsed}</small> : null}
-        </span>
-      </Link>
-    </div>
+    <ClientMenu
+      base={base}
+      projects={projects}
+      current={project?.id ?? null}
+      projectsUsed={props.projectsUsed}
+    />
   ) : null;
 
   const userMenu = (

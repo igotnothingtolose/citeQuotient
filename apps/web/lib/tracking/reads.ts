@@ -32,6 +32,21 @@ export async function fetchProjectBrands(supabase: AppSupabase, projectId: strin
   return data;
 }
 
+/** Each project's client brand in a workspace, for the all-clients screen (F2-16). */
+export async function fetchClientBrands(
+  supabase: AppSupabase,
+  workspaceId: string,
+): Promise<Map<string, ProjectBrand>> {
+  const { data, error } = await supabase
+    .from('brands')
+    .select('id, name, role, project_id')
+    .eq('workspace_id', workspaceId)
+    .eq('role', 'client')
+    .is('parent_brand_id', null);
+  if (error) throw new Error(`Could not read brands: ${error.message}`);
+  return new Map(data.map(({ project_id, ...brand }) => [project_id, brand]));
+}
+
 /** Which rows to read. `undefined` leaves a column unfiltered; null asks for null. */
 export interface RowQuery {
   readonly weeks: readonly string[];
