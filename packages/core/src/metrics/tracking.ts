@@ -432,10 +432,16 @@ export interface RunAgreement {
   readonly sourceOverlap: number | null;
 }
 
-/** Run agreement for one prompt on one engine (F3-11): presence as k of 3, and source overlap. */
+/**
+ * Run agreement for one prompt on one engine (F3-11): presence as k of 3, and source overlap. A run
+ * that shows no sources is left out of the overlap, as it is out of citation denominators (F3-13):
+ * pairing it with a run that cites something would read as 0% overlap, not as "no sources shown".
+ */
 export function runAgreement(answers: readonly MetricAnswer[], brandKey: string): RunAgreement {
   const valid = answers.filter(isValid);
-  const domains = valid.map((answer) => answer.citations.map((citation) => citation.site));
+  const domains = valid
+    .map((answer) => answer.citations.map((citation) => citation.site))
+    .filter((sites) => sites.length > 0);
   const overlaps: number[] = [];
   for (let i = 0; i < domains.length; i++) {
     for (let j = i + 1; j < domains.length; j++) {

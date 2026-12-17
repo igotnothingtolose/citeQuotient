@@ -9,7 +9,7 @@ import {
   type StoredBrand,
 } from '@cq/core';
 import type { CheckRow, PromptRow } from '../supabase/database';
-import { addWeeks, type AnswersQuery } from './filters';
+import { ANSWER_FLAG_LABELS, addWeeks, type AnswersQuery } from './filters';
 
 /*
  * Which answers a number counts (F2-17): the screen picks the same checks the metric layer read,
@@ -99,8 +99,10 @@ export function brandsWords(brands: readonly StoredBrand[] | null): string | nul
 export function answersTitle(query: AnswersQuery, names: { brand?: string; prompt?: string }): string {
   const parts = [
     query.branded ? 'Branded answers' : 'Answers',
+    query.flag ? `flagged “${ANSWER_FLAG_LABELS[query.flag]}”` : null,
     query.brand && names.brand ? `naming ${names.brand}` : null,
     query.phrase ? `that call it “${query.phrase}”` : null,
+    query.run ? `from run ${query.run}` : null,
     query.engine ? `on ${ENGINE_LABELS[query.engine]}` : null,
     names.prompt ? `to “${names.prompt}”` : null,
   ];

@@ -369,7 +369,7 @@ a.bar:hover .nm {
   }
 }
 
-/* The answers behind a number (F2-17): plain text until step 09's evidence card renders it. */
+/* The answers behind a number (F2-17), each opening its evidence card (step 09). */
 .answer {
   border-top: 1px solid var(--line2);
   padding: 14px 0;
@@ -377,22 +377,6 @@ a.bar:hover .nm {
 .answer:first-child {
   border-top: 0;
   padding-top: 0;
-}
-.answer summary {
-  cursor: pointer;
-  color: var(--ink2);
-}
-.answer-text {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 480px;
-  overflow: auto;
-  margin-top: 8px;
-  padding: 12px 14px;
-  background: var(--mist);
-  border-radius: 10px;
-  font-size: 13.5px;
-  line-height: 1.55;
 }
 .pager {
   display: flex;

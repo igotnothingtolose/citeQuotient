@@ -1,5 +1,13 @@
-import { ENGINES, LANGUAGES, TILE_METRICS, type Engine, type Language, type TileMetric } from '@cq/core';
-import type { PromptIntent } from '../supabase/database';
+import {
+  ENGINES,
+  LANGUAGES,
+  RUNS_PER_CHECK,
+  TILE_METRICS,
+  type Engine,
+  type Language,
+  type TileMetric,
+} from '@cq/core';
+import type { AnswerFlag, PromptIntent } from '../supabase/database';
 import { isUuid } from '../workspaces/ids';
 
 /*
@@ -129,8 +137,20 @@ export interface AnswersQuery {
   readonly phrase: string | null;
   /** One check's answers (a prompt table cell). */
   readonly check: string | null;
+  /** One run of 3 (step 09, F3-05). */
+  readonly run: number | null;
+  /** Answers with this flag, once extracted (step 09, F3-05 and F3-07). */
+  readonly flag: AnswerFlag | null;
   readonly page: number;
 }
+
+export const ANSWER_FLAGS: readonly AnswerFlag[] = ['cited_not_named', 'named_not_cited', 'no_sources'];
+
+export const ANSWER_FLAG_LABELS: Readonly<Record<AnswerFlag, string>> = {
+  cited_not_named: 'Cited but not named',
+  named_not_cited: 'Named but not cited',
+  no_sources: 'No sources shown',
+};
 
 export const ALL_ANSWERS: AnswersQuery = {
   week: null,
@@ -142,6 +162,8 @@ export const ALL_ANSWERS: AnswersQuery = {
   brand: null,
   phrase: null,
   check: null,
+  run: null,
+  flag: null,
   page: 1,
 };
 
@@ -153,6 +175,7 @@ export function parseAnswersQuery(params: Params): AnswersQuery {
   const check = param(params, 'check');
   const phrase = param(params, 'phrase');
   const page = Number(param(params, 'page'));
+  const run = Number(param(params, 'run'));
   const filters = parseFilters(params);
   return {
     week: filters.week,
@@ -164,6 +187,8 @@ export function parseAnswersQuery(params: Params): AnswersQuery {
     brand: isUuid(brand) ? brand.toLowerCase() : null,
     phrase: isUuid(brand) && phrase !== null && phrase.length <= MAX_PHRASE ? phrase : null,
     check: isUuid(check) ? check.toLowerCase() : null,
+    run: Number.isInteger(run) && run >= 1 && run <= RUNS_PER_CHECK ? run : null,
+    flag: oneOf(ANSWER_FLAGS, param(params, 'flag')),
     page: Number.isInteger(page) && page >= 1 && page <= 10_000 ? page : 1,
   };
 }
@@ -181,6 +206,8 @@ export function answersHref(projectBase: string, query: Partial<AnswersQuery>): 
   if (q.brand) search.set('brand', q.brand);
   if (q.brand && q.phrase) search.set('phrase', q.phrase);
   if (q.check) search.set('check', q.check);
+  if (q.run) search.set('run', String(q.run));
+  if (q.flag) search.set('flag', q.flag);
   if (q.page > 1) search.set('page', String(q.page));
   const text = search.toString();
   return `${projectBase}/answers${text === '' ? '' : `?${text}`}`;

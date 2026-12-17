@@ -15,7 +15,13 @@ import {
   windowStart,
   type CheckOfAnswers,
 } from '../../../../../../../lib/tracking/answers';
-import { addWeeks, answersHref, parseAnswersQuery, weekOf } from '../../../../../../../lib/tracking/filters';
+import {
+  ANSWER_FLAG_LABELS,
+  addWeeks,
+  answersHref,
+  parseAnswersQuery,
+  weekOf,
+} from '../../../../../../../lib/tracking/filters';
 import {
   checkedOn,
   fetchCheck,
@@ -29,14 +35,15 @@ import { fetchPromptVersions, requireProject } from '../../../../../../../lib/wo
 import { Icon } from '../../../../../shell/icons';
 import { LocalTime } from '../../../../../shell/local-time';
 import { Empty, PageHead } from '../../../../../shell/parts';
+import { AnswerFilters } from './answer-filters';
 
 export const metadata: Metadata = { title: 'Answers' };
 
 /**
  * The answers behind a number (F2-17): every number on the tracking screens links here with the
- * scope it was computed over, and this page lists the same checks' answers, newest first. Answer
- * text is shown as plain text inside the app (SP-33: never exported); step 09 opens each answer as
- * its evidence card.
+ * scope it was computed over, and this page lists the same checks' answers, newest first, by engine,
+ * run or flag too (step 09 section 4.5). Each opens its evidence card (F3-01); the list shows only
+ * the start of an answer, as plain text (SP-33: answers stay inside the app).
  */
 export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/answers'>) {
   const { workspaceId, projectId } = await props.params;
@@ -106,6 +113,8 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
           p_phrase: query.phrase,
           p_limit: ANSWERS_PAGE,
           p_offset: (query.page - 1) * ANSWERS_PAGE,
+          p_run: query.run,
+          p_flag: query.flag,
         });
   if (result.error) throw new Error(`Could not read answers: ${result.error.message}`);
   const answers = result.data;
@@ -134,13 +143,16 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
           </Link>
         }
       />
+      {week ? <AnswerFilters base={base} query={{ ...query, week }} /> : null}
       <div className="card">
         {answers.length === 0 ? (
           <Empty title={week ? 'No answers here' : 'Not checked yet'}>
             {week
               ? query.page > 1
                 ? 'This page is past the last answer.'
-                : 'No answer in this week matches this number’s filters.'
+                : query.flag
+                  ? `No answer here is flagged “${ANSWER_FLAG_LABELS[query.flag]}” once extracted.`
+                  : 'No answer in this week matches this number’s filters.'
               : 'Answers show here after the project’s first check.'}
           </Empty>
         ) : (
@@ -161,11 +173,22 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
               const about = query.brand
                 ? row.brands?.find((brand) => brand.brand_id === query.brand)
                 : undefined;
+              const card = `${base}/answers/${row.link_id}`;
+              const flags =
+                row.status === 'ok' && row.extraction_status !== null
+                  ? ([
+                      row.cited_not_named ? ['Cited, not named', 'tag warn'] : null,
+                      row.named_not_cited ? ['Named, not cited', 'tag'] : null,
+                      row.no_sources ? ['No sources', 'tag'] : null,
+                    ].filter(Boolean) as [string, string][])
+                  : [];
               return (
-                <div key={`${row.check_id}-${row.engine}-${row.run_index}`} className="answer">
+                <div key={row.link_id} className="answer">
                   <div className="row between" style={{ alignItems: 'flex-start', gap: 12 }}>
                     <div>
-                      <b>“{versionById.get(row.prompt_version_id)?.text ?? 'A prompt'}”</b>
+                      <Link href={card} className="strong">
+                        “{versionById.get(row.prompt_version_id)?.text ?? 'A prompt'}”
+                      </Link>
                       <div className="small muted">
                         {ENGINE_LABELS[row.engine]} ·{' '}
                         {daily && check
@@ -177,6 +200,11 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
                     </div>
                     <div className="row" style={{ gap: 6 }}>
                       {check?.is_branded ? <span className="tag">Branded prompt</span> : null}
+                      {flags.map(([label, className]) => (
+                        <span key={label} className={className}>
+                          {label}
+                        </span>
+                      ))}
                       {status ? <span className="pill p-dash">{status}</span> : null}
                     </div>
                   </div>
@@ -195,14 +223,12 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
                           {about.phrases.map((phrase) => `“${phrase}”`).join(', ')}
                         </p>
                       ) : null}
-                      {row.markdown ? (
-                        <details className="mt8">
-                          <summary>{excerpt(row.markdown)}</summary>
-                          <div className="answer-text">{row.markdown}</div>
-                        </details>
-                      ) : null}
+                      {row.markdown ? <p className="small muted mt8">{excerpt(row.markdown)}</p> : null}
                     </>
                   ) : null}
+                  <div className="small mt8">
+                    <Link href={card}>Open the evidence card</Link>
+                  </div>
                 </div>
               );
             })}

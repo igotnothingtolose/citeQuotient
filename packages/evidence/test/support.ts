@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { adapterFor, type DfsTask } from '@cq/adapters';
+import { adapterFor, type DfsTask, type ParsedAnswer } from '@cq/adapters';
 import type { Engine, StoredBrand } from '@cq/core';
 import { AliasMatcher, type TrackedBrand } from '@cq/extraction/matcher';
 import { ANSWER_FILE, parseCsvRecords, REPO_ROOT } from '@cq/fixture-tools';
@@ -20,6 +20,8 @@ export interface StoredAnswer {
   /** `en`, `hi` or `hinglish`, from prompts.csv. */
   readonly language: string;
   readonly markdown: string;
+  /** The adapter's whole record: citations, fan-out queries, ChatGPT's brand list. */
+  readonly parsed: ParsedAnswer;
 }
 
 let cache: StoredAnswer[] | null = null;
@@ -41,6 +43,7 @@ export function storedAnswers(): StoredAnswer[] {
       const engine = match[2] as Engine;
       const task = JSON.parse(readFileSync(path.join(REAL_DIR, 'raw', file), 'utf8')) as DfsTask;
       const prompt = prompts.get(match[1] ?? '');
+      const parsed = adapterFor('dataforseo', engine).parse(task);
       return [
         {
           id: file.replace(/\.json$/, ''),
@@ -48,7 +51,8 @@ export function storedAnswers(): StoredAnswer[] {
           engine,
           category: prompt?.category ?? '',
           language: prompt?.language ?? '',
-          markdown: adapterFor('dataforseo', engine).parse(task).markdown,
+          markdown: parsed.markdown,
+          parsed,
         },
       ];
     });

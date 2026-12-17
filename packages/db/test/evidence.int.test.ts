@@ -1,0 +1,258 @@
+import { randomUUID } from 'node:crypto';
+import type { Engine, ExtractionStatus, StoredBrand, StoredCitation } from '@cq/core';
+import postgres from 'postgres';
+import { afterAll, describe, expect, it } from 'vitest';
+import {
+  DATABASE_URL,
+  asAnon,
+  asUser,
+  createUser,
+  createWorkspace,
+  fillWorkspace,
+  inRolledBackTransaction,
+  sha256Hex,
+  type Tx,
+} from './support';
+
+// Step 09's reads (sections 4.1, 4.4 and 4.5; F3-10, SP-05, SP-33): the answers behind a number
+// with each row's permalink, flags and run filter, and one answer as the evidence card shows it.
+// Both run with the member's own rights, so another workspace sees nothing. Every test runs in a
+// transaction that is rolled back.
+
+const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
+afterAll(() => sql.end());
+
+const DENIED = /permission denied/;
+
+async function customer(tx: Tx, name: string, workspace: string) {
+  const user = await createUser(tx, name);
+  const ws = await createWorkspace(tx, user, 'agency', workspace);
+  const rows = await fillWorkspace(tx, user, ws.id, { invite: false });
+  return { user, ws, rows };
+}
+
+type Customer = Awaited<ReturnType<typeof customer>>;
+
+const jsonb = (tx: Tx, value: unknown) => tx.json(value as postgres.JSONValue);
+
+const brand = (position: number, brandId: string, name: string, role: 'client' | 'rival'): StoredBrand => ({
+  position,
+  brand_id: brandId,
+  name,
+  role,
+  first_offset: position * 10,
+  mention_count: 1,
+  spans: [{ alias: name, start: position * 10, end: position * 10 + name.length }],
+  sentiment: 'neutral',
+  phrases: [],
+  found_by: 'both',
+});
+
+const citation = (
+  position: number,
+  url: string,
+  cls: StoredCitation['class'],
+  brandId: string | null = null,
+): StoredCitation => {
+  const host = new URL(url).hostname;
+  return {
+    position,
+    kind: 'website',
+    title: null,
+    url,
+    source_url: null,
+    host,
+    site: host,
+    class: cls,
+    brand_id: brandId,
+    subtype: null,
+    by: cls === 'own' ? 'own_domain' : cls === 'rival' ? 'rival_domain' : 'default',
+    review_brand_ids: null,
+  };
+};
+
+interface Run {
+  readonly engine: Engine;
+  readonly run: number;
+  readonly status?: ExtractionStatus;
+  readonly brands: StoredBrand[];
+  readonly citations: StoredCitation[];
+  readonly flags: { cited_not_named?: boolean; named_not_cited?: boolean; no_sources?: boolean };
+}
+
+/** One closed check of the customer's prompt with the runs given, collected and extracted. */
+async function check(tx: Tx, c: Customer, runs: readonly Run[]) {
+  const [row] = await tx<{ id: string }[]>`
+    insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
+    values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId}, '2031-01-14T06:00:00Z', ${runs.length})
+    returning id`;
+  const links = new Map<string, string>();
+  for (const run of runs) {
+    const cacheKey = sha256Hex(randomUUID());
+    const [task] = await tx<{ id: string }[]>`
+      insert into public.tasks (unique_key, provider_task_id, engine, queue, run_index, cache_key, prompt_text,
+                                location_code, language_code, device, state, posted_at, fetched_at, status_code)
+      values (${`${cacheKey}.r${run.run}.a1`}, ${randomUUID()}, ${run.engine}, 'standard', ${run.run}, ${cacheKey},
+              'best crm for small business in india', 2356, 'en', 'desktop', 'collected', now(), now(), 20000)
+      returning id`;
+    const [answer] = await tx<{ id: string }[]>`
+      insert into public.answers (task_id, provider, engine, model_label, location_code, language_code, device,
+                                  captured_at, prompt_text, cache_key, run_index, status, markdown, fanout_queries,
+                                  raw_object_key, raw_bytes, cost_micros)
+      values (${task!.id}, 'dataforseo', ${run.engine}, 'gpt-6', 2356, 'en', 'desktop', '2031-01-14T06:12:00Z',
+              'best crm for small business in india', ${cacheKey}, ${run.run}, 'ok',
+              ${`Run ${run.run}: PipeLoop and Corvana.`}, ${tx.array(['best crm india 2031'])},
+              ${`raw/dataforseo/${run.engine}/2031/01/${randomUUID()}.json`}, 100, 1200)
+      returning id`;
+    const [link] = await tx<{ id: string }[]>`
+      insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
+                                       cache_key, task_id, answer_id, answered_at)
+      values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId}, ${row!.id}, ${run.engine}, ${run.run},
+              ${cacheKey}, ${task!.id}, ${answer!.id}, now())
+      returning id`;
+    await tx`
+      insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, brands,
+                                      citations, no_sources, cited_not_named, named_not_cited, llm, facts_hash,
+                                      cost_micros)
+      values (${c.ws.id}, ${c.rows.projectId}, ${answer!.id}, '05.1', ${run.status ?? 'complete'},
+              ${jsonb(tx, run.brands)}, ${jsonb(tx, run.citations)}, ${run.flags.no_sources ?? false},
+              ${run.flags.cited_not_named ?? false}, ${run.flags.named_not_cited ?? false}, '{}', 'none', 140)`;
+    links.set(`${run.engine}:${run.run}`, link!.id);
+  }
+  return { checkId: row!.id, links };
+}
+
+/** ChatGPT's three runs, one per flag, and a Gemini run still waiting for its LLM batch. */
+function runs(c: Customer): Run[] {
+  const client = brand(2, c.rows.clientBrandId, 'Corvana', 'client');
+  const rival = brand(1, c.rows.rivalBrandId, 'PipeLoop', 'rival');
+  return [
+    {
+      engine: 'chatgpt',
+      run: 1,
+      brands: [rival],
+      citations: [
+        citation(1, 'https://corvana.com/features/whatsapp', 'own', c.rows.clientBrandId),
+        citation(2, 'https://pipeloop.com/pricing', 'rival', c.rows.rivalBrandId),
+      ],
+      flags: { cited_not_named: true },
+    },
+    {
+      engine: 'chatgpt',
+      run: 2,
+      brands: [rival, client],
+      citations: [citation(1, 'https://bestcrmguide.in/top-crm-india', 'third_party')],
+      flags: { named_not_cited: true },
+    },
+    { engine: 'chatgpt', run: 3, brands: [client], citations: [], flags: { no_sources: true } },
+    {
+      engine: 'gemini',
+      run: 1,
+      status: 'pending_llm',
+      brands: [rival],
+      citations: [citation(1, 'https://corvana.com/', 'own', c.rows.clientBrandId)],
+      flags: { cited_not_named: true },
+    },
+  ];
+}
+
+interface Behind {
+  link_id: string;
+  engine: Engine;
+  run_index: number;
+  citations: StoredCitation[] | null;
+  no_sources: boolean | null;
+  cited_not_named: boolean | null;
+  named_not_cited: boolean | null;
+  total: string;
+}
+
+const behind = (
+  as: Tx,
+  projectId: string,
+  checkIds: readonly string[],
+  { run = null as number | null, flag = null as string | null } = {},
+) =>
+  as<Behind[]>`
+    select link_id, engine, run_index, citations, no_sources, cited_not_named, named_not_cited, total::text
+    from public.answers_behind(${projectId}, ${as.array([...checkIds])}::uuid[], null, null, null, 25, 0,
+                               ${run}::smallint, ${flag})`;
+
+describe('the answers behind a number, with permalinks and flags (section 4.5)', () => {
+  it('gives each answer its link id, filters by run and by flag, and leaves out answers waiting for the LLM', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const { checkId, links } = await check(tx, alice, runs(alice));
+
+      const all = await asUser(tx, alice.user, (as) => behind(as, alice.rows.projectId, [checkId]));
+      expect(all).toHaveLength(4);
+      for (const row of all) expect(row.link_id).toBe(links.get(`${row.engine}:${row.run_index}`));
+      const first = all.find((row) => row.engine === 'chatgpt' && row.run_index === 1);
+      expect(first?.citations?.map((each) => each.site)).toEqual(['corvana.com', 'pipeloop.com']);
+      expect(first).toMatchObject({ cited_not_named: true, named_not_cited: false, no_sources: false });
+
+      const second = await asUser(tx, alice.user, (as) =>
+        behind(as, alice.rows.projectId, [checkId], { run: 2 }),
+      );
+      expect(second.map((row) => [row.engine, row.run_index])).toEqual([['chatgpt', 2]]);
+
+      const flagged = async (flag: string) =>
+        (await asUser(tx, alice.user, (as) => behind(as, alice.rows.projectId, [checkId], { flag }))).map(
+          (row) => `${row.engine}:${row.run_index}`,
+        );
+      // Gemini's run is flagged too, but waits for its LLM batch: no metric counts it yet.
+      expect(await flagged('cited_not_named')).toEqual(['chatgpt:1']);
+      expect(await flagged('named_not_cited')).toEqual(['chatgpt:2']);
+      expect(await flagged('no_sources')).toEqual(['chatgpt:3']);
+      expect(await flagged('anything else')).toEqual([]);
+
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      expect(await asUser(tx, bob.user, (as) => behind(as, alice.rows.projectId, [checkId]))).toEqual([]);
+    });
+  });
+});
+
+describe('one answer as the evidence card shows it (sections 4.1 and 4.4)', () => {
+  const card = (as: Tx, projectId: string, linkId: string) =>
+    as<{ card: Record<string, unknown> | null }[]>`
+      select public.evidence_answer(${projectId}, ${linkId}) as card`.then((rows) => rows[0]?.card ?? null);
+
+  it('reads the run, prompt, check, client, answer and extraction for members of the workspace only', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      const { checkId, links } = await check(tx, alice, runs(alice));
+      const linkId = links.get('chatgpt:1')!;
+
+      const read = await asUser(tx, alice.user, (as) => card(as, alice.rows.projectId, linkId));
+      expect(read).toMatchObject({
+        link: { id: linkId, check_id: checkId, engine: 'chatgpt', run_index: 1, audit_id: null },
+        prompt: {
+          id: alice.rows.promptId,
+          text: 'best crm for small business in india',
+          language: 'en',
+          country: 'IN',
+          schedule: 'weekly',
+        },
+        check: { id: checkId, status: 'open', is_branded: false },
+        project: { id: alice.rows.projectId, name: 'Corvana CRM', market: 'IN' },
+        client: { id: alice.rows.clientBrandId, name: 'Corvana' },
+        answer: {
+          status: 'ok',
+          model_label: 'gpt-6',
+          markdown: 'Run 1: PipeLoop and Corvana.',
+          fanout_queries: ['best crm india 2031'],
+        },
+        extraction: { status: 'complete', cited_not_named: true, named_not_cited: false, no_sources: false },
+      });
+      // The answer as stored for the card, never the raw file, cache key or cost (SP-33).
+      expect(JSON.stringify(read)).not.toMatch(/raw_object_key|cache_key|cost_micros|task_id|"llm"/);
+
+      // Another workspace, the wrong project or a link that does not exist: nothing, shown as "not found".
+      expect(await asUser(tx, bob.user, (as) => card(as, alice.rows.projectId, linkId))).toBeNull();
+      expect(await asUser(tx, bob.user, (as) => card(as, bob.rows.projectId, linkId))).toBeNull();
+      expect(await asUser(tx, alice.user, (as) => card(as, alice.rows.projectId, randomUUID()))).toBeNull();
+      await expect(asAnon(tx, (as) => card(as, alice.rows.projectId, linkId))).rejects.toThrow(DENIED);
+    });
+  });
+});

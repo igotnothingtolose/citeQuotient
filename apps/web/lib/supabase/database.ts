@@ -8,8 +8,10 @@ import type {
   PlanAudience,
   PlanKind,
   StoredBrand,
+  StoredCitation,
   StoredMetricValue,
 } from '@cq/core';
+import type { EvidenceRecord } from '@cq/evidence';
 
 /**
  * The part of the database the web app reaches through the Data API, written by hand in the shape
@@ -368,8 +370,12 @@ export type CheckRow = {
   created_at: string;
 };
 
-/** One answer the answers screen lists (answers_behind): the run, the answer and this project's extraction. */
+/**
+ * One answer the answers screen lists (answers_behind): the run, the answer and this project's
+ * extraction. `link_id` is the run's permalink (step 09, F3-14).
+ */
 export type AnswerBehindRow = {
+  link_id: string;
   check_id: string;
   prompt_version_id: string;
   engine: Engine;
@@ -382,8 +388,15 @@ export type AnswerBehindRow = {
   markdown: string | null;
   extraction_status: ExtractionStatus | null;
   brands: StoredBrand[] | null;
+  citations: StoredCitation[] | null;
+  no_sources: boolean | null;
+  cited_not_named: boolean | null;
+  named_not_cited: boolean | null;
   total: number;
 };
+
+/** The flags the answers screen filters on (step 09, F3-05). */
+export type AnswerFlag = 'cited_not_named' | 'named_not_cited' | 'no_sources';
 
 export type Database = {
   public: {
@@ -538,8 +551,20 @@ export type Database = {
           p_phrase?: string | null;
           p_limit?: number;
           p_offset?: number;
+          /** Step 09: one run of 3. */
+          p_run?: number | null;
+          /** Step 09: answers with this flag, once extracted. */
+          p_flag?: AnswerFlag | null;
         };
         Returns: AnswerBehindRow[];
+      };
+      /**
+       * Step 09 (F3-01, F3-14): one answer's evidence card, by its permalink, as the caller may read
+       * it; null when the link is not in this project or not theirs.
+       */
+      evidence_answer: {
+        Args: { p_project_id: string; p_link_id: string };
+        Returns: EvidenceRecord | null;
       };
       /** Founders only: a trial or pilot runs some days longer. */
       admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };

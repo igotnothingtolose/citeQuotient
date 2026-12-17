@@ -35,6 +35,7 @@ const { default: Answers } =
 const W = '6f1c2a3b-0000-4000-8000-000000000001';
 const P = '7a2b3c4d-0000-4000-8000-000000000002';
 const DAILY = '9a000000-0000-4000-8000-000000000001';
+const LINK = 'a1000000-0000-4000-8000-000000000001';
 
 const summary: WorkspaceSummary = {
   id: W,
@@ -191,6 +192,8 @@ describe('the overview (step 08 section 5)', () => {
     expect(page).toContain('Cited but not named Not checked');
     // Every number links to its answers (F2-17), and the CSV is metrics only.
     expect(html).toContain(`href="/w/${W}/projects/${P}/answers?week=${WEEK}"`);
+    // The cited-but-not-named rate opens the answers it flags (step 09).
+    expect(html).toContain(`href="/w/${W}/projects/${P}/answers?week=${WEEK}&amp;flag=cited_not_named"`);
     expect(html).toContain(`/answers?week=${WEEK}&amp;brand=${PIPELOOP}&amp;phrase=simple+pipeline`);
     expect(html).toContain(`href="/api/workspaces/${W}/projects/${P}/metrics?week=${WEEK}"`);
     // Every read is the member's own session, of this project only.
@@ -265,6 +268,7 @@ describe('the answers behind a number (F2-17)', () => {
     db.onRpc('answers_behind', {
       data: [
         {
+          link_id: LINK,
           check_id: 'w1',
           prompt_version_id: PROMPTS[0]!.id,
           engine: 'gemini',
@@ -285,6 +289,10 @@ describe('the answers behind a number (F2-17)', () => {
               phrases: ['simple pipeline'],
             },
           ],
+          citations: [],
+          no_sources: true,
+          cited_not_named: false,
+          named_not_cited: false,
           total: 1,
         },
       ],
@@ -302,6 +310,8 @@ describe('the answers behind a number (F2-17)', () => {
           p_phrase: null,
           p_limit: 25,
           p_offset: 0,
+          p_run: null,
+          p_flag: null,
         },
       },
     ]);
@@ -311,6 +321,25 @@ describe('the answers behind a number (F2-17)', () => {
     expect(page).toContain('Answers on Gemini');
     expect(page).toContain('Gemini · run 2 of 3 · gemini-3-pro');
     expect(page).toContain('Brands named, in order: 1. PipeLoop');
+    // Each answer opens its evidence card (step 09), and shows its flags.
+    expect(html).toContain(`href="/w/${W}/projects/${P}/answers/${LINK}"`);
+    expect(page).toContain('No sources');
+  });
+
+  it('lists one run or one flag, saying so in the title (step 09 section 4.5)', async () => {
+    db.on('metric_values', 'select', table(stored(corvanaTiles())));
+    db.on('checks', 'select', table([check('w1', PROMPTS[0]!.id, `${WEEK}T09:00:00.000Z`)]));
+    db.onRpc('answers_behind', { data: [], error: null });
+    const html = renderToStaticMarkup(
+      await Answers(params({ week: WEEK, flag: 'cited_not_named', run: '2', engine: 'chatgpt' })),
+    );
+    expect(db.rpcCalls[0]?.args).toMatchObject({ p_run: 2, p_flag: 'cited_not_named', p_engine: 'chatgpt' });
+    const page = text(html);
+    expect(page).toContain('Answers flagged “Cited but not named” from run 2 on ChatGPT');
+    expect(page).toContain('No answer here is flagged “Cited but not named” once extracted.');
+    // An address with anything else is read without that filter.
+    await Answers(params({ week: WEEK, flag: 'everything', run: '4' }));
+    expect(db.rpcCalls[1]?.args).toMatchObject({ p_run: null, p_flag: null });
   });
 
   it('reads the branded panel’s checks for its links, and one check’s window for a daily cell', async () => {

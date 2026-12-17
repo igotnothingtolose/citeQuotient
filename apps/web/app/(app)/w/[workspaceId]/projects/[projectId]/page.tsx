@@ -760,7 +760,7 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
               <div className="v">{support.citationShare}</div>
               <div className="d">{support.citationShareBasis ?? 'No answer shows sources'}</div>
             </div>
-            <Link href={link({ brand: null })} className="stat rowlink">
+            <Link href={link({ brand: null, flag: 'cited_not_named' })} className="stat rowlink">
               <div className="k">Cited but not named</div>
               <div className="v">{support.citedNotNamed}</div>
               <div className="d">{support.citedNotNamedBasis ?? `No answer cites ${client.name}’s site`}</div>
