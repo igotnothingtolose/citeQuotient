@@ -79,9 +79,9 @@ async function writeProject(tx: Tx, workspaceId: string, project: ProjectSpec, s
     matchCase: project.client.matchCase ?? false,
   }));
   for (const prompt of project.prompts) {
-    await tx`insert into public.prompts (workspace_id, project_id, text, intent, language, country, is_branded)
+    await tx`insert into public.prompts (workspace_id, project_id, text, intent, language, country, schedule, is_branded)
              values (${workspaceId}, ${projectId}, ${prompt.text}, ${prompt.intent}, ${prompt.language},
-                     ${project.market}, ${isBrandedPrompt(prompt.text, clientAliases)})`;
+                     ${project.market}, ${prompt.schedule ?? 'weekly'}, ${isBrandedPrompt(prompt.text, clientAliases)})`;
   }
   summary.projects += 1;
   summary.facts += project.facts.length;

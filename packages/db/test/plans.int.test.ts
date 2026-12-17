@@ -967,6 +967,84 @@ describe('the founders’ workspace tools on /admin (section 4.6, Gate 2)', () =
       );
     });
   });
+
+  it('shows the founders each active project’s tracked prompts, weekly and daily, and no one else (step 08)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const us = await founder(tx);
+      const owner = await createUser(tx, 'owner', { confirmed: true, domain: 'volume.test' });
+      const ws = await createWorkspace(tx, owner, 'agency', 'Fernhill Growth Partners', 'growth');
+      const ledgerline = await addProject(tx, owner, ws.id, 'Ledgerline');
+      await addPrompt(tx, owner, ws.id, ledgerline, 'best accounting software for retailers in india');
+      await addPrompt(tx, owner, ws.id, ledgerline, 'gst billing software for clinics');
+      await addPrompt(tx, owner, ws.id, ledgerline, 'accounting software for restaurants', 'daily');
+      // A paused prompt and a paused project are not checked, so they plan nothing.
+      const paused = await addPrompt(tx, owner, ws.id, ledgerline, 'tally alternatives');
+      await tx`update public.prompts set status = 'paused' where id = ${paused}`;
+      const resting = await addProject(tx, owner, ws.id, 'Bookwise');
+      await addPrompt(tx, owner, ws.id, resting, 'bookwise reviews');
+      await tx`update public.projects set status = 'paused' where id = ${resting}`;
+      const empty = await addProject(tx, owner, ws.id, 'Taxly');
+
+      // A trial that has ended keeps its prompts but tracks nothing.
+      const trialOwner = await createUser(tx, 'owner', { confirmed: true, domain: 'lapsed.test' });
+      const trial = await createWorkspace(tx, trialOwner, 'agency', 'Lapsed Agency', null);
+      await asUser(tx, trialOwner, (as) => as`select public.choose_plan(${trial.id}, 'trial')`);
+      const lapsed = await addProject(tx, trialOwner, trial.id, 'Corvana');
+      await addPrompt(tx, trialOwner, trial.id, lapsed, 'best crm in india');
+      await tx`update public.workspaces
+               set plan_started_at = now() - interval '15 days', plan_ends_at = now() - interval '1 day'
+               where id = ${trial.id}`;
+
+      const rows = await asUser(
+        tx,
+        us,
+        (as) => as`
+          select workspace_name, workspace_type::text, plan_name, tracking, project_id, project_name,
+                 weekly_prompts, daily_prompts
+          from public.admin_tracking_volume()
+          where workspace_id in (${ws.id}, ${trial.id})`,
+      );
+      const growth = {
+        workspace_name: 'Fernhill Growth Partners',
+        workspace_type: 'agency',
+        plan_name: 'Agency Growth',
+      };
+      expect(rows).toEqual([
+        {
+          ...growth,
+          tracking: true,
+          project_id: ledgerline,
+          project_name: 'Ledgerline',
+          weekly_prompts: 2,
+          daily_prompts: 1,
+        },
+        {
+          ...growth,
+          tracking: true,
+          project_id: empty,
+          project_name: 'Taxly',
+          weekly_prompts: 0,
+          daily_prompts: 0,
+        },
+        {
+          workspace_name: 'Lapsed Agency',
+          workspace_type: 'agency',
+          plan_name: '14-day trial',
+          tracking: false,
+          project_id: lapsed,
+          project_name: 'Corvana',
+          weekly_prompts: 1,
+          daily_prompts: 0,
+        },
+      ]);
+      expect(
+        await refusal(asUser(tx, owner, (as) => as`select * from public.admin_tracking_volume()`)),
+      ).toMatchObject({ hint: 'not_founder' });
+      await expect(asAnon(tx, (as) => as`select * from public.admin_tracking_volume()`)).rejects.toThrow(
+        /permission denied/,
+      );
+    });
+  });
 });
 
 describe('a downgrade (step 08 section 4.3, decision S08-08)', () => {

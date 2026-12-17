@@ -435,6 +435,7 @@ describe('step 07: the plans', () => {
     const own = workspaces.northlight.workspaceId;
     const calls: [string, Record<string, unknown>][] = [
       ['rpc/admin_workspaces', {}],
+      ['rpc/admin_tracking_volume', {}],
       ['rpc/admin_set_plan', { p_workspace_id: own, p_plan_id: 'scale', p_limits: { prompts: 100000 } }],
       ['rpc/admin_extend_plan', { p_workspace_id: own, p_days: 365 }],
       [

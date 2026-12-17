@@ -1,9 +1,13 @@
 import {
+  EXTRACTION_BUDGET_MICROS,
   FAILURE_RATE_ALERT,
   FAILURE_RATE_MIN_FINISHED,
   FAILURE_RATE_WINDOW_HOURS,
   MONITOR_EVERY_SECONDS,
+  PLANNED_ANSWER_MICROS,
+  PLANNED_TASK_MICROS,
   QUEUE_DELAY_ALERT_SECONDS,
+  WEEKS_PER_MONTH,
   countOf,
   formatMicros,
 } from '@cq/core';
@@ -27,6 +31,7 @@ import {
   type Pause,
   type SnapshotHealth,
 } from '../../lib/admin/ops';
+import { DAILY_CHECK_WORDS, fetchTrackingVolume, type VolumeView } from '../../lib/admin/volume';
 import { customLimitsLine, fetchAdminWorkspaces, type AdminWorkspace } from '../../lib/admin/workspaces';
 import { requireConsentedUser } from '../../lib/auth/session';
 import { formatDate, formatDateTime } from '../../lib/format';
@@ -674,6 +679,99 @@ function Workspaces({
   );
 }
 
+// The planned tracking volume (step 08 section 7's cost check) -----------------------------------------
+
+function Volume({ volume }: { volume: VolumeView }) {
+  return (
+    <Card
+      id="volume"
+      title="Tracking volume, planned"
+      sub={`What the scheduler checks, and what it is planned to cost: ${formatMicros(PLANNED_ANSWER_MICROS)} an answer (DataForSEO’s ${formatMicros(PLANNED_TASK_MICROS)} and up to ${formatMicros(EXTRACTION_BUDGET_MICROS)} of extraction), ${WEEKS_PER_MONTH} weeks a month, weekly prompts 3 times on every engine and daily prompts once a day. Actual costs come with the usage meter.`}
+    >
+      {volume.lines.length === 0 ? (
+        <Empty title="No active projects">They appear here once a workspace adds one.</Empty>
+      ) : (
+        <>
+          <p className="small">
+            <b>{volume.tracked}</b> {volume.tracked === 1 ? 'project' : 'projects'} tracked, weekly checks on{' '}
+            <b>{volume.weekdays}</b> of 7 weekdays · <b>{volume.answers}</b> answers and <b>{volume.cost}</b>{' '}
+            a month planned
+          </p>
+          <div className="scroll">
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Prompts</th>
+                  <th>Checks</th>
+                  <th className="r">Answers a month</th>
+                  <th className="r">Planned a month</th>
+                </tr>
+              </thead>
+              <tbody>
+                {volume.lines.map((line) => {
+                  const tracked = line.tracking && line.weeklyPrompts + line.dailyPrompts > 0;
+                  return (
+                    <tr key={line.projectId} className={tracked ? undefined : 'dim'}>
+                      <td>
+                        <b>{line.projectName}</b>
+                        <br />
+                        <span className="small muted">
+                          {line.workspaceName} · {line.planName ?? 'no plan'}
+                          {line.tracking ? '' : ', which does not track'}
+                        </span>
+                      </td>
+                      <td className="small">
+                        {line.weeklyPrompts} weekly
+                        {line.dailyPrompts > 0 ? ` · ${line.dailyPrompts} daily` : ''}
+                      </td>
+                      <td className="small">
+                        {line.weeklyCheck ?? <span className="muted">No weekly prompts</span>}
+                        {line.dailyPrompts > 0 ? (
+                          <>
+                            <br />
+                            Daily prompts {DAILY_CHECK_WORDS}
+                          </>
+                        ) : null}
+                      </td>
+                      {tracked ? (
+                        <>
+                          <td className="r num">
+                            {line.answers}
+                            {line.asSized ? (
+                              <>
+                                <br />
+                                <span className="small muted">{line.asSized.answers} at 3 daily runs</span>
+                              </>
+                            ) : null}
+                          </td>
+                          <td className="r num">
+                            {line.cost}
+                            {line.asSized ? (
+                              <>
+                                <br />
+                                <span className="small muted">{line.asSized.cost} at 3 daily runs</span>
+                              </>
+                            ) : null}
+                          </td>
+                        </>
+                      ) : (
+                        <td className="r small muted" colSpan={2}>
+                          Not tracked
+                        </td>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </Card>
+  );
+}
+
 function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
   const pilot = plans.find((plan) => plan.id === 'pilot');
   const terms = pilot
@@ -712,10 +810,11 @@ export default async function AdminPage() {
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
   const now = new Date();
-  const [view, workspaces, plans] = await Promise.all([
+  const [view, workspaces, plans, volume] = await Promise.all([
     fetchOpsView(supabase, now),
     fetchAdminWorkspaces(supabase),
     fetchPlans(supabase),
+    fetchTrackingVolume(supabase),
   ]);
   const { snapshot } = view;
 
@@ -727,6 +826,9 @@ export default async function AdminPage() {
         <span className="grow">Our team only. Customers never see this.</span>
         <a href="#workspaces" className="btn sm">
           Workspaces
+        </a>
+        <a href="#volume" className="btn sm">
+          Volume
         </a>
         <Link href="/" className="btn sm">
           <Icon name="arrowl" size={15} />
@@ -770,6 +872,7 @@ export default async function AdminPage() {
           <Alerts view={view} />
           <DeadLetters view={view} />
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
+          <Volume volume={volume} />
           <NewPilot plans={plans} />
         </div>
       </main>
