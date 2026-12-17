@@ -13,9 +13,12 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@cq/core": "workspace:*",
+    "@cq/extraction": "workspace:*",
     "tldts": "catalog:"
   },
   "devDependencies": {
+    "@cq/fixture-tools": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

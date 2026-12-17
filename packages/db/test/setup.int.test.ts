@@ -16,14 +16,15 @@ import {
   createUser,
   createWorkspace,
   fillSetup,
+  fillSuggestion,
   inRolledBackTransaction,
   type Tx,
 } from './support';
 
-// Step 07's guided-setup requests (section 4.2; F8-02, F8-03, F8-17): members file domain and rival
-// checks for their workspace with their own session and read the worker's answers; only the worker
-// writes them. Checked in SQL with each person's JWT claims. Every test runs in a transaction that
-// is rolled back.
+// Step 07's guided-setup requests (section 4.2; F8-02 to F8-05, F8-17): members file domain and
+// rival checks, and alias and facts suggestions, for their workspace with their own session and read
+// the worker's answers; only the worker writes them. Checked in SQL with each person's JWT claims.
+// Every test runs in a transaction that is rolled back.
 
 const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
 afterAll(() => sql.end());
@@ -211,6 +212,76 @@ describe('the setup job’s queue (section 4.2)', () => {
         { id: string }[]
       >`select id from public.setup_requests where id in (${old}, ${recent})`;
       expect(left).toEqual([{ id: recent }]);
+    });
+  });
+});
+
+describe('guided setup’s suggestions (F8-04, F8-05, F8-21)', () => {
+  it('lets a member file alias and facts requests with what they ask about, which the worker reads', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      await setAside(tx);
+      const { priya, tom, ws } = await team(tx);
+      const names = { names: ['Corvana', 'Corvana CRM'], category: 'CRM software' };
+      const aliases = await fillSuggestion(tx, priya, ws.id, 'aliases', names);
+      const facts = await fillSuggestion(tx, priya, ws.id, 'facts', { site: 'corvana.com' }, 'corvana.com');
+      // Filed in one transaction, both would carry the same time and be taken in id order.
+      await tx`update public.setup_requests set created_at = now() + interval '1 second' where id = ${facts}`;
+      const claimed = await claimSetupRequests(tx, await dbNow(tx), 5);
+      expect(claimed.map((request) => [request.id, request.kind, request.params])).toEqual([
+        [aliases, 'aliases', names],
+        [facts, 'facts', { site: 'corvana.com' }],
+      ]);
+      expect(
+        await asUser(
+          tx,
+          tom,
+          (as) => as`select id from public.setup_requests where id in (${aliases}, ${facts})`,
+        ),
+      ).toEqual([]);
+    });
+  });
+
+  it('refuses params that are not an object, or too large', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { priya, ws } = await team(tx);
+      await expect(fillSuggestion(tx, priya, ws.id, 'aliases', ['Corvana'])).rejects.toThrow(
+        /setup_requests_params/,
+      );
+      await expect(
+        fillSuggestion(tx, priya, ws.id, 'aliases', { names: ['x'.repeat(8_000)] }),
+      ).rejects.toThrow(/setup_requests_params/);
+    });
+  });
+
+  it('meters the LLM calls of an answer for the workspace, each once', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      await setAside(tx);
+      const { priya, ws } = await team(tx);
+      const id = await fillSuggestion(tx, priya, ws.id, 'aliases', { names: ['Corvana'] });
+      const now = await dbNow(tx);
+      await claimSetupRequests(tx, now, 5);
+      const calls = [
+        { costMicros: 1_900, source: `llm_call:setup:${id}:1:0` },
+        { costMicros: 2_100, source: `llm_call:setup:${id}:1:1` },
+      ];
+      expect(await finishSetupRequest(tx, id, { kind: 'aliases' }, now, calls)).toBe(true);
+      // A late second attempt's calls are metered too, under their own sources; a repeat is not.
+      expect(await finishSetupRequest(tx, id, { kind: 'aliases' }, now, calls)).toBe(false);
+      const usage = await tx`
+        select workspace_id, project_id, kind, quantity, cost_micros::int as cost_micros, currency, source
+        from public.usage_events
+        where source like ${`llm_call:setup:${id}:%`} order by source`;
+      expect(usage).toEqual(
+        calls.map((call) => ({
+          workspace_id: ws.id,
+          project_id: null,
+          kind: 'llm_call',
+          quantity: 1,
+          cost_micros: call.costMicros,
+          currency: 'USD',
+          source: call.source,
+        })),
+      );
     });
   });
 });

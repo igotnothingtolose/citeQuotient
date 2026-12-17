@@ -37,20 +37,25 @@ export async function checkSite(deps: SiteCheckDeps, request: SiteRequest): Prom
   const input = parseSiteInput(request.input);
   if (!input.ok) return refusedCheck({ ...base, now: deps.now() }, input);
 
-  let host = input.host;
-  let dns = await deps.resolve(host);
-  if (dns === 'unresolvable') {
-    // Some sites have an address only for their www name.
-    const www = `www.${input.host}`;
-    if ((await deps.resolve(www)) === 'resolves') {
-      host = www;
-      dns = 'resolves';
-    }
-  }
+  const { host, dns } = await reachableHost(deps.resolve, input.host);
   if (dns !== 'resolves') return unresolvedCheck({ ...base, now: deps.now() }, input, dns);
 
   const page = await deps.readHomePage(`https://${host}/`, request);
   return pageCheck({ ...base, now: deps.now() }, input, host, page);
+}
+
+/**
+ * The name a site answers on: its own, or its `www.` name when only that has an address, as some
+ * sites have. The facts read starts from the same name, so a site the check accepted is read.
+ */
+export async function reachableHost(
+  resolve: (host: string) => Promise<DnsOutcome>,
+  host: string,
+): Promise<{ readonly host: string; readonly dns: DnsOutcome }> {
+  const dns = await resolve(host);
+  if (dns !== 'unresolvable') return { host, dns };
+  const www = `www.${host}`;
+  return (await resolve(www)) === 'resolves' ? { host: www, dns: 'resolves' } : { host, dns };
 }
 
 const NOT_FOUND_CODES = new Set(['ENOTFOUND', 'ENODATA', 'EAI_NONAME', 'EAI_NODATA', 'EAI_FAIL']);
@@ -98,17 +103,19 @@ export function dnsResolver(options: ResolverOptions = {}): (host: string) => Pr
 export const SETUP_PAGE_MAX_AGE_MS = 60_000;
 
 /**
- * The home page through the page fetcher: stored in the page cache (a later facts sheet reads it
- * again), with a usage event for the workspace (F8-21), as the fetcher stored it.
+ * A page through the page fetcher, as guided setup reads it: stored in the page cache, with a
+ * usage event for the workspace under `usageSource` (F8-21), re-read when the stored copy is older
+ * than `maxAgeMs`.
  */
-export function fetcherHomePage(fetcher: FetcherDeps): SiteCheckDeps['readHomePage'] {
-  return async (url, request) => {
-    const result = await fetchPage(fetcher, {
-      url,
-      workspaceId: request.workspaceId,
-      usageSource: `setup:${request.id}`,
-      maxAgeMs: SETUP_PAGE_MAX_AGE_MS,
-    });
+export type SetupPageReader = (
+  url: string,
+  workspaceId: string,
+  usageSource: string,
+) => Promise<HomePageRead>;
+
+export function fetcherPageReader(fetcher: FetcherDeps, maxAgeMs: number): SetupPageReader {
+  return async (url, workspaceId, usageSource) => {
+    const result = await fetchPage(fetcher, { url, workspaceId, usageSource, maxAgeMs });
     const stored = result.normalizedUrl
       ? await fetcher.store.cachedPage(result.normalizedUrl, fetcher.now())
       : null;
@@ -133,4 +140,13 @@ export function fetcherHomePage(fetcher: FetcherDeps): SiteCheckDeps['readHomePa
       text: stored.text,
     };
   };
+}
+
+/**
+ * The home page through the page fetcher: stored in the page cache (the facts sheet reads it
+ * again), with a usage event for the workspace (F8-21), as the fetcher stored it.
+ */
+export function fetcherHomePage(fetcher: FetcherDeps): SiteCheckDeps['readHomePage'] {
+  const read = fetcherPageReader(fetcher, SETUP_PAGE_MAX_AGE_MS);
+  return (url, request) => read(url, request.workspaceId, `setup:${request.id}`);
 }

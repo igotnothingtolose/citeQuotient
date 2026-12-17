@@ -124,6 +124,29 @@ export async function fillSetup(
   return row!.id;
 }
 
+/**
+ * Files an alias or facts suggestion request (step 07, F8-04, F8-05) as the web app does, with what
+ * it asks about in `params`; returns its id.
+ */
+export async function fillSuggestion(
+  tx: Tx,
+  user: TestUser,
+  workspaceId: string,
+  kind: 'aliases' | 'facts',
+  params: unknown,
+  input = 'Corvana CRM',
+): Promise<string> {
+  const [row] = await asUser(
+    tx,
+    user,
+    (as) => as<{ id: string }[]>`
+      insert into public.setup_requests (workspace_id, kind, input, params)
+      values (${workspaceId}, ${kind}, ${input}, ${as.json(params as Parameters<Tx['json']>[0])})
+      returning id`,
+  );
+  return row!.id;
+}
+
 /** A project with one row in every project table, so every table has something to protect. */
 export async function fillWorkspace(tx: Tx, user: TestUser, workspaceId: string, { invite = true } = {}) {
   return asUser(tx, user, async (sql) => {

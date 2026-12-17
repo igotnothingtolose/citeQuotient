@@ -55,7 +55,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `packages/core`          | Metric layer and shared types: pure functions, no I/O                                                                                                               |
 | `packages/adapters`      | DataForSEO client and adapters, one per engine, writing the common answer record; cache keys, unique keys and tags                                                  |
 | `packages/extraction`    | Alias matcher, LLM interface, citation classification                                                                                                               |
-| `packages/onboarding`    | Guided project setup's rules, shared by the web app and the worker: sites as typed and the domain and rival checks                                                  |
+| `packages/onboarding`    | Guided project setup's rules, shared by the web app and the worker: sites as typed, domain and rival checks, alias, facts and prompt suggestions                    |
 | `packages/db`            | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                                                             |
 | `packages/ui`            | Components and design tokens shared by the app and report pages                                                                                                     |
 | `packages/emails`        | Email templates                                                                                                                                                     |

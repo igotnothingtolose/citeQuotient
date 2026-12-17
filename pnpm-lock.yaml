@@ -576,10 +576,19 @@ importers:
 
   packages/onboarding:
     dependencies:
+      '@cq/core':
+        specifier: workspace:*
+        version: link:../core
+      '@cq/extraction':
+        specifier: workspace:*
+        version: link:../extraction
       tldts:
         specifier: 'catalog:'
         version: 7.6.6
     devDependencies:
+      '@cq/fixture-tools':
+        specifier: workspace:*
+        version: link:../../tools/fixtures
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5
