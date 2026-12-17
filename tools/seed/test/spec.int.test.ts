@@ -171,7 +171,7 @@ describe('pnpm seed:spec (step 08 section 5)', () => {
         join public.prompts q on q.workspace_id = w.id
         where w.name = ${name}
         group by w.plan_id, q.schedule
-        order by q.schedule`;
+        order by q.schedule::text`;
       expect(rows).toEqual([
         { plan_id: 'growth', schedule: 'daily', prompts: 30 },
         { plan_id: 'growth', schedule: 'weekly', prompts: 270 },
