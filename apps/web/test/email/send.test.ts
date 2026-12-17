@@ -28,7 +28,7 @@ describe('emailTransport (S03-19)', () => {
     for (const env of [{ APP_ENV: 'development' }, { APP_ENV: 'test' }, { NODE_ENV: 'test' }, {}]) {
       expect(emailTransport(env)).toEqual({
         kind: 'mailpit',
-        url: 'http://127.0.0.1:54324',
+        url: 'http://127.0.0.1:24324',
         from: `${PRODUCT.name} <invites@localhost>`,
       });
     }
@@ -113,7 +113,7 @@ describe('sendEmail', () => {
   it("posts to Mailpit's send API locally", async () => {
     expect(await sendEmail(EMAIL, { env: { APP_ENV: 'test' } })).toEqual({ ok: true });
     const request = fetchMock.mock.calls[0]![0];
-    expect(request.url).toBe('http://127.0.0.1:54324/api/v1/send');
+    expect(request.url).toBe('http://127.0.0.1:24324/api/v1/send');
     expect(await request.json()).toEqual({
       From: { Email: 'invites@localhost', Name: PRODUCT.name },
       To: [{ Email: 'ravi@agency.com' }],

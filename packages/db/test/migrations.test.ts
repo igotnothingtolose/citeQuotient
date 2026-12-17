@@ -33,10 +33,22 @@ describe('supabase/config.toml', () => {
   const port = (section: string) =>
     new RegExp(`^\\[${section}\\][^[]*?^port = (\\d+)`, 'm').exec(config)?.[1];
 
-  it('serves the local database and API where .env.example points', () => {
+  it('keeps every port below 32768, where Linux never takes one for an outgoing connection (S01-26)', () => {
+    // Linux hands out 32768 to 60999 for outgoing connections: on GitHub's runners such a
+    // connection held 54324 (#17) and 54322 (#32) when `supabase start` came to bind them.
+    const settings = [...config.matchAll(/^\w*port = (\d+)$/gm)];
+    expect(settings.length).toBeGreaterThan(0);
+    for (const [setting, value] of settings) expect(Number(value), setting).toBeLessThan(32768);
+  });
+
+  it('serves the local database, API and mailbox where .env.example and CI point', () => {
     const example = readFileSync(new URL('../../../.env.example', import.meta.url), 'utf8');
-    expect(example).toContain(`DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:${port('db')}/postgres`);
+    const ci = readFileSync(new URL('../../../.github/workflows/ci.yml', import.meta.url), 'utf8');
+    const databaseUrl = `postgresql://postgres:postgres@127.0.0.1:${port('db')}/postgres`;
+    expect(example).toContain(`DATABASE_URL=${databaseUrl}`);
     expect(example).toContain(`SUPABASE_URL=http://127.0.0.1:${port('api')}`);
+    expect(example).toContain(`(Mailpit, http://127.0.0.1:${port('local_smtp')})`);
+    expect(ci).toContain(`DATABASE_URL: ${databaseUrl}`);
   });
 
   it('leaves seeding to pnpm seed, which creates the demo accounts through Auth (S03-09)', () => {

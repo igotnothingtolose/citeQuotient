@@ -12,7 +12,7 @@ describe('exposedSchemas', () => {
       '[db]',
       'schemas = ["private"]',
       '[api]',
-      'port = 54321',
+      'port = 24321',
       'schemas = ["public"]',
       '[auth]',
     ].join('\n');
@@ -24,7 +24,7 @@ describe('exposedSchemas', () => {
   });
 
   it('fails loudly rather than check no schema at all', () => {
-    expect(() => exposedSchemas('[api]\nport = 54321\n[db]\nschemas = ["public"]')).toThrow(
+    expect(() => exposedSchemas('[api]\nport = 24321\n[db]\nschemas = ["public"]')).toThrow(
       /no schemas list/,
     );
   });

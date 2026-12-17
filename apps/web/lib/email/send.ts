@@ -7,7 +7,7 @@ import { PRODUCT } from '@cq/ui';
  * - With RESEND_API_KEY and EMAIL_FROM set, through Resend's API, from our sending domain; links in
  *   them point at APP_URL.
  * - Locally (APP_ENV development or test) without them, into the local Supabase stack's mailbox
- *   (Mailpit, http://127.0.0.1:54324), so invites can be followed end to end with no account
+ *   (Mailpit, http://127.0.0.1:24324), so invites can be followed end to end with no account
  *   anywhere and nothing leaves the machine.
  * - Anywhere else without them, nothing is sent and the caller says so.
  */
@@ -30,8 +30,8 @@ export type SendResult =
 export type EmailEnv = Readonly<Record<string, string | undefined>>;
 
 const RESEND_URL = 'https://api.resend.com/emails';
-/** The local Supabase stack's Mailpit (packages/db/supabase/config.toml, [inbucket]). */
-const LOCAL_MAILBOX = 'http://127.0.0.1:54324';
+/** The local Supabase stack's Mailpit (packages/db/supabase/config.toml, [local_smtp]). */
+const LOCAL_MAILBOX = 'http://127.0.0.1:24324';
 const TIMEOUT_MS = 10_000;
 
 function appEnvOf(env: EmailEnv): string {

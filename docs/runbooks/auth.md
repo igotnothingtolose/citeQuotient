@@ -88,4 +88,4 @@ Each inviter can send 50 invite emails an hour, and each IP address 100 (the app
 4. Each email's headers show SPF, DKIM and DMARC passing.
 5. An invite from the Team page arrives from the sending domain, and its link opens staging's `APP_URL` (section 7).
 
-Locally, `config.toml` sets all of the above except Google and SMTP: emails land in the test mailbox at http://127.0.0.1:54324 (`docs/runbooks/local-development.md`), and the Google button stays hidden.
+Locally, `config.toml` sets all of the above except Google and SMTP: emails land in the test mailbox at http://127.0.0.1:24324 (`docs/runbooks/local-development.md`), and the Google button stays hidden.

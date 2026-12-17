@@ -20,11 +20,13 @@ Copy `.env.example` to `.env.local` at the repository root; every service reads 
 | Command                                | What it does                                                                                                                                                                                                                    |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm redis:start` / `pnpm redis:stop` | Redis 8 in Docker (container `cq-redis`) on `127.0.0.1:6379`, for BullMQ                                                                                                                                                        |
-| `pnpm db:start` / `pnpm db:stop`       | Local Supabase in Docker (project `citequotient`): Postgres on `127.0.0.1:54322`, API on http://127.0.0.1:54321, Studio on http://127.0.0.1:54323, test mailbox on http://127.0.0.1:54324. The first start downloads the images |
+| `pnpm db:start` / `pnpm db:stop`       | Local Supabase in Docker (project `citequotient`): Postgres on `127.0.0.1:24322`, API on http://127.0.0.1:24321, Studio on http://127.0.0.1:24323, test mailbox on http://127.0.0.1:24324. The first start downloads the images |
 | `pnpm db:status`                       | Local URLs and keys. The local keys are the CLI's public defaults, not secrets                                                                                                                                                  |
 | `pnpm db:reset`                        | Rebuild the local database from the migrations                                                                                                                                                                                  |
 
 Docker must be running (on this Mac: `colima start`).
+
+The Supabase ports are not the ones Supabase's own guides show: each is Supabase's default with 2 in place of its first 5, set in `packages/db/supabase/config.toml` and kept below 32768, under the range Linux hands out for outgoing connections (decision S01-26).
 
 ## Database migrations
 
@@ -52,7 +54,7 @@ The web app signs people in through the local Supabase, so it needs `SUPABASE_UR
 
 - Open the app at http://localhost:3000, not 127.0.0.1: email links point at `localhost` (`site_url` in `packages/db/supabase/config.toml`), and the browser keeps the session for the address the link opens.
 - Seeded people sign in with their password (`pnpm seed`, above). A new account can use a password, which must be confirmed first, or a magic link.
-- Confirmation, magic-link and password-reset emails never leave the machine: they land in the test mailbox at http://127.0.0.1:54324. Their links last 15 minutes and work once, and Auth sends each address at most one such email a minute.
+- Confirmation, magic-link and password-reset emails never leave the machine: they land in the test mailbox at http://127.0.0.1:24324. Their links last 15 minutes and work once, and Auth sends each address at most one such email a minute.
 - Google sign-in is off locally (there is no OAuth client), so its button is hidden. `docs/runbooks/auth.md` sets it up on hosted projects.
 - Invites from the Team page go to the same test mailbox, through Mailpit's send API, and link to the address the app was opened at. Leave `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL` unset locally, or invites would go out through Resend. Open the invite link in a private window to accept it as the invited person.
 

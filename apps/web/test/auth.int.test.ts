@@ -32,9 +32,9 @@ import type { AppSupabase } from '../lib/supabase/server';
 const rootEnv = fileURLToPath(new URL('../../../.env.local', import.meta.url));
 if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
 
-const SUPABASE_URL = process.env.SUPABASE_URL?.trim() || 'http://127.0.0.1:54321';
+const SUPABASE_URL = process.env.SUPABASE_URL?.trim() || 'http://127.0.0.1:24321';
 const ANON_KEY = process.env.SUPABASE_ANON_KEY?.trim() ?? '';
-const MAILBOX = process.env.MAILPIT_URL?.trim() || 'http://127.0.0.1:54324';
+const MAILBOX = process.env.MAILPIT_URL?.trim() || 'http://127.0.0.1:24324';
 /** config.toml's site_url, where our email links point. */
 const SITE = 'http://localhost:3000';
 const PASSWORD = 'correct horse battery';

@@ -51,7 +51,7 @@ Needs `pnpm seed` and `pnpm import:fixtures` first. Computes every week of a pro
 
 It then reads back the week of the stored answers (30 November 2026) as the app reads it, and sets it beside run_test.py's counts in `fixtures/dataforseo-2026-12-04/summary.csv` (step 06 testing instruction 2): the client's headline mention rate with its runs, coverage and range; for each prompt and engine, the runs naming the client out of the valid runs, stored and in summary.csv; and how many prompt-engine cells agree for every brand, naming each brand that differs. For `demo-crm-india` all 40 cells have the same valid runs and the client's counts all agree. Five cells differ where run_test.py counted a brand named only in a link or an image, which extraction leaves out (F3-13); step 05's `packages/extraction/test/matcher.test.ts` lists each such answer. For `demo-agency-noida` it also says that Gemini answered with two model labels that week (11 answers from "3.5 Flash-Lite", 19 from "4 Hydrogen"), so Gemini's numbers are also kept per label (SP-36). CI checks both projects this way (`test/metrics.int.test.ts`).
 
-To browse the stored rows, open Studio at http://127.0.0.1:54323, go to the Table Editor, open `metric_values` and filter on the project id the command prints. On staging and production nobody runs this: the worker computes a week a minute after its checks close.
+To browse the stored rows, open Studio at http://127.0.0.1:24323, go to the Table Editor, open `metric_values` and filter on the project id the command prints. On staging and production nobody runs this: the worker computes a week a minute after its checks close.
 
 ## `pnpm noise:estimate [--store]`
 

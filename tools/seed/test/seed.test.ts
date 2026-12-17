@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { isBrandedPrompt, LANGUAGES } from '@cq/core';
+import { REPO_ROOT } from '@cq/fixture-tools';
 import { describe, expect, it } from 'vitest';
 import { BRINDLE_BRAND, NORTHLIGHT, PEOPLE, REAL_DATA_INTENTS, type ProjectSpec } from '../src/data';
 import { DEMO_PASSWORD, isLocalUrl, localSupabase, requireKey } from '../src/env';
@@ -128,13 +131,16 @@ describe('what the database accepts (step 03 schema checks)', () => {
 });
 
 describe('the local-only guard (decision S03-09)', () => {
-  it('accepts the local Supabase and its defaults', () => {
+  it('accepts the local Supabase and its defaults, at the ports config.toml gives it (S01-26)', () => {
+    const config = readFileSync(join(REPO_ROOT, 'packages/db/supabase/config.toml'), 'utf8');
+    const port = (section: string) =>
+      new RegExp(`^\\[${section}\\][^[]*?^port = (\\d+)`, 'm').exec(config)?.[1];
     expect(localSupabase({})).toEqual({
-      databaseUrl: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres',
-      supabaseUrl: 'http://127.0.0.1:54321',
+      databaseUrl: `postgresql://postgres:postgres@127.0.0.1:${port('db')}/postgres`,
+      supabaseUrl: `http://127.0.0.1:${port('api')}`,
       password: DEMO_PASSWORD,
     });
-    expect(isLocalUrl('http://localhost:54321')).toBe(true);
+    expect(isLocalUrl('http://localhost:24321')).toBe(true);
   });
 
   it('refuses anything that is not this machine, and staging or production', () => {

@@ -171,7 +171,7 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
   const SUPABASE = { SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_ANON_KEY: 'anon-key' };
   const REDIS = 'rediss://default:pw@redis.internal:6380';
   const PINGBACK_SECRET = 'p'.repeat(64);
-  const LOCAL_DB = 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
+  const LOCAL_DB = 'postgresql://postgres:postgres@127.0.0.1:24322/postgres';
   const WORKER_DEPLOYED = {
     R2_ACCOUNT_ID: 'a'.repeat(32),
     R2_ACCESS_KEY_ID: 'r2-access-key-id',
@@ -320,7 +320,7 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
   it('does not hand a service the variables of later steps', () => {
     const env = loadEnv('web', {
       APP_ENV: 'development',
-      DATABASE_URL: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres',
+      DATABASE_URL: 'postgresql://postgres:postgres@127.0.0.1:24322/postgres',
       REDIS_URL: 'redis://127.0.0.1:6379',
     });
     expect(env).toEqual({ APP_ENV: 'development' });
@@ -368,7 +368,7 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
   const formats: ReadonlyArray<{ name: VariableName; value: string; expected: true | RegExp }> = [
     {
       name: 'DATABASE_URL',
-      value: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres',
+      value: 'postgresql://postgres:postgres@127.0.0.1:24322/postgres',
       expected: true,
     },
     { name: 'DATABASE_URL', value: 'mysql://localhost/db', expected: /postgres:\/\/ or postgresql:\/\// },

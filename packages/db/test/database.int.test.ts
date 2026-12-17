@@ -3,7 +3,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { exposedSchemas, findRlsGaps, type RlsGap } from '../src';
 import { migrationFiles, readConfigToml } from './paths';
 
-const DATABASE_URL = process.env.DATABASE_URL ?? 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
+const DATABASE_URL = process.env.DATABASE_URL ?? 'postgresql://postgres:postgres@127.0.0.1:24322/postgres';
 const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
 
 afterAll(() => sql.end());
