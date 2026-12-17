@@ -1,12 +1,15 @@
 import type { LegalDocument } from '@cq/config/legal';
 import type {
   AnswerStatus,
+  CitationClass,
+  ClassifiedBy,
   Engine,
   ExtractionStatus,
   Language,
   Market,
   PlanAudience,
   PlanKind,
+  SourceSubtype,
   StoredBrand,
   StoredCitation,
   StoredMetricValue,
@@ -395,6 +398,42 @@ export type AnswerBehindRow = {
   total: number;
 };
 
+/** A project's own label for a domain (step 05; F3-14): it overrides every other rule. */
+export type DomainLabelRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  domain: string;
+  class: CitationClass;
+  brand_id: string | null;
+  subtype: SourceSubtype | null;
+  created_at: string;
+};
+
+/** Step 05's re-classification of a project's past answers, as members may see it. */
+export type ExtractionRecomputeRow = {
+  id: number;
+  workspace_id: string;
+  project_id: string;
+  needs_llm: boolean;
+  reasons: string[];
+  requested_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+  extractions_updated: number | null;
+};
+
+/** One site the project's answers cite, per classification (cited_domains, step 09). */
+export type CitedDomainRow = {
+  site: string;
+  class: CitationClass;
+  brand_id: string | null;
+  subtype: SourceSubtype | null;
+  classified_by: ClassifiedBy;
+  answers: number;
+  urls: number;
+};
+
 /** The flags the answers screen filters on (step 09, F3-05). */
 export type AnswerFlag = 'cited_not_named' | 'named_not_cited' | 'no_sources';
 
@@ -487,6 +526,16 @@ export type Database = {
       dead_letters: ReadOnly<DeadLetterRow>;
       metric_values: ReadOnly<MetricValueRow>;
       checks: ReadOnly<CheckRow>;
+      project_domain_labels: {
+        Row: DomainLabelRow;
+        /** Project setup's Domain labels card (step 09, F3-14). */
+        Insert: Pick<DomainLabelRow, 'workspace_id' | 'project_id' | 'domain' | 'class'> &
+          Partial<Pick<DomainLabelRow, 'brand_id' | 'subtype'>>;
+        Update: Partial<Pick<DomainLabelRow, 'class' | 'brand_id' | 'subtype'>>;
+        Relationships: [];
+      };
+      /** Filed by the triggers, run by step 05's worker. */
+      extraction_recomputes: ReadOnly<ExtractionRecomputeRow>;
     };
     Views: Never;
     Functions: {
@@ -566,6 +615,8 @@ export type Database = {
         Args: { p_project_id: string; p_link_id: string };
         Returns: EvidenceRecord | null;
       };
+      /** Step 09 (F3-14): every site the project's answers cite, per classification. */
+      cited_domains: { Args: { p_project_id: string }; Returns: CitedDomainRow[] };
       /** Founders only: a trial or pilot runs some days longer. */
       admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };
     };

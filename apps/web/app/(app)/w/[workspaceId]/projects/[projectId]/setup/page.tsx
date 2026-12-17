@@ -13,10 +13,12 @@ import type { Metadata } from 'next';
 import { createClient } from '../../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
 import { fetchClientNames } from '../../../../../../../lib/workspaces/aliases';
+import { domainLabelsView, fetchDomainLabels } from '../../../../../../../lib/workspaces/domain-labels';
 import { requireProject } from '../../../../../../../lib/workspaces/projects';
 import { LocalTime } from '../../../../../shell/local-time';
 import { Empty, PageHead } from '../../../../../shell/parts';
 import { AliasesCard } from './aliases-card';
+import { DomainLabelsCard } from './domain-labels-card';
 
 export const metadata: Metadata = { title: 'Project setup' };
 
@@ -25,18 +27,20 @@ const timesADay = (runs: number): string => (runs === 1 ? 'once' : `${runs} time
 const WEEKDAYS = ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'];
 
 /**
- * Project setup (prototype "Project setup"): the brand, its domains and schedule, and the Aliases
- * card, where the client's names change after guided setup (step 08, F2-03). Rivals, the facts
- * sheet and domain labels join this page with the steps that use them (decision S08-03).
+ * Project setup (prototype "Project setup"): the brand, its domains and schedule, the Aliases card,
+ * where the client's names change after guided setup (step 08, F2-03), and the Domain labels card,
+ * where the agency relabels cited domains (step 09, F3-14). Rivals and the facts sheet join this
+ * page with the steps that use them (decision S08-03).
  */
 export default async function ProjectSetupPage(
   props: PageProps<'/w/[workspaceId]/projects/[projectId]/setup'>,
 ) {
   const { workspaceId, projectId } = await props.params;
+  const { relabel } = await props.searchParams;
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/${projectId}/setup`);
   const project = await requireProject(workspace.id, projectId);
   const supabase = await createClient();
-  const [names, domains, daily] = await Promise.all([
+  const [names, domains, daily, labels] = await Promise.all([
     fetchClientNames(supabase, project.id),
     supabase
       .from('project_domains')
@@ -51,8 +55,10 @@ export default async function ProjectSetupPage(
       .eq('schedule', 'daily')
       .eq('status', 'active')
       .is('superseded_at', null),
+    fetchDomainLabels(supabase, project.id),
   ]);
   if (domains.error) throw new Error(`Could not read domains: ${domains.error.message}`);
+  const view = labels ? domainLabelsView(labels, relabel) : null;
   const slot = weeklySlotOf(project.id);
   const next = nextCheckAt('weekly', slot, new Date());
 
@@ -120,6 +126,22 @@ export default async function ProjectSetupPage(
           </div>
         )}
       </div>
+      {view ? (
+        <div className="mt16">
+          <DomainLabelsCard
+            // A new "Relabel" link opens the card with its domain.
+            key={view.start?.domain ?? ''}
+            workspaceId={workspace.id}
+            projectId={project.id}
+            cited={view.cited}
+            capped={view.capped}
+            labels={view.labels}
+            options={view.options}
+            recompute={view.recompute}
+            start={view.start}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }

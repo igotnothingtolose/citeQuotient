@@ -373,6 +373,54 @@ describe('step 08: the answers behind a number (F2-17)', () => {
   });
 });
 
+describe('step 09: the evidence card and the cited domains (F3-10, F3-14)', () => {
+  const people = ['priya', 'tom'] as const;
+  /** The suite's own answer link of a workspace (addPipelineRows), with its project. */
+  const suiteLink = async (workspaceId: string) => {
+    const [row] = await sql<{ id: string; project_id: string }[]>`
+      select l.id, l.project_id from public.answer_links l
+      join public.checks c on c.id = l.check_id
+      where l.workspace_id = ${workspaceId} and c.scheduled_for = '2000-01-01T00:00:00Z' limit 1`;
+    return row!;
+  };
+  const own = (who: 'priya' | 'tom') => (who === 'priya' ? workspaces.northlight : workspaces.brindle);
+  const other = (who: 'priya' | 'tom') => (who === 'priya' ? workspaces.brindle : workspaces.northlight);
+
+  it.each(people)('%s opens only the own workspace’s evidence cards', async (who) => {
+    const mine = await suiteLink(own(who).workspaceId);
+    const theirs = await suiteLink(other(who).workspaceId);
+    const card = (projectId: string, linkId: string) =>
+      api(sessions[who], 'POST', 'rpc/evidence_answer', { p_project_id: projectId, p_link_id: linkId });
+    expect(await card(theirs.project_id, theirs.id)).toEqual({ status: 200, body: null });
+    expect(await card(mine.project_id, theirs.id)).toEqual({ status: 200, body: null });
+    const result = await card(mine.project_id, mine.id);
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({ link: { id: mine.id, project_id: mine.project_id } });
+  });
+
+  it.each(people)('%s lists only the own projects’ cited domains', async (who) => {
+    const mine = await suiteLink(own(who).workspaceId);
+    const theirs = await suiteLink(other(who).workspaceId);
+    const domains = (projectId: string) =>
+      api(sessions[who], 'POST', 'rpc/cited_domains', { p_project_id: projectId });
+    expect(await domains(theirs.project_id)).toEqual(NONE);
+    const result = await domains(mine.project_id);
+    expect(result.status).toBe(200);
+    expect(result.body).toContainEqual(
+      expect.objectContaining({ site: 'rls-suite.example', class: 'community', classified_by: 'default' }),
+    );
+  });
+
+  it('refuses both without a session', async () => {
+    const link = await suiteLink(workspaces.northlight.workspaceId);
+    const card = { p_project_id: link.project_id, p_link_id: link.id };
+    expect(await api(null, 'POST', 'rpc/evidence_answer', card)).toEqual(refused(401, '42501'));
+    expect(await api(null, 'POST', 'rpc/cited_domains', { p_project_id: link.project_id })).toEqual(
+      refused(401, '42501'),
+    );
+  });
+});
+
 describe('step 07: the plans', () => {
   const PUBLIC_PLANS = ['brand', 'free', 'growth', 'scale', 'starter', 'trial'];
   const ids = (result: ApiResult) => (result.body as Row[]).map((row) => String(row.id)).sort();

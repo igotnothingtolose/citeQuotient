@@ -577,11 +577,28 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         returning id`;
       await tx`insert into public.usage_events (workspace_id, project_id, kind, answer_id, source)
                values (${workspaceId}, ${prompt.project_id}, 'answer', ${answer!.id}, ${`answer_link:${link!.id}`})`;
+      // One cited website, so the project's cited domains (step 09) have something to protect.
+      const citations = [
+        {
+          position: 1,
+          kind: 'website',
+          title: null,
+          url: 'https://rls-suite.example/',
+          source_url: null,
+          host: 'rls-suite.example',
+          site: 'rls-suite.example',
+          class: 'community',
+          brand_id: null,
+          subtype: null,
+          by: 'default',
+          review_brand_ids: null,
+        },
+      ];
       await tx`
-        insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, no_sources,
-                                        cited_not_named, named_not_cited, llm, facts_hash)
-        values (${workspaceId}, ${prompt.project_id}, ${answer!.id}, 'rls-suite', 'complete', true, false, false,
-                '{}', 'rls-suite')`;
+        insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, citations,
+                                        no_sources, cited_not_named, named_not_cited, llm, facts_hash)
+        values (${workspaceId}, ${prompt.project_id}, ${answer!.id}, 'rls-suite', 'complete', ${tx.json(citations)},
+                false, false, false, '{}', 'rls-suite')`;
       await tx`
         insert into public.project_domain_labels (workspace_id, project_id, domain, class)
         values (${workspaceId}, ${prompt.project_id}, ${`rls-suite-${randomUUID().slice(0, 8)}.example`}, 'community')`;

@@ -101,6 +101,17 @@ export default async function EvidencePage(
           <>
             <EvidenceBody
               card={card}
+              // A website's class can be changed for the project (section 4.6, F3-14).
+              sourceAction={(source) =>
+                source.site ? (
+                  <Link
+                    className="btn sm ghost"
+                    href={`${base}/setup?relabel=${encodeURIComponent(source.site)}#domain-labels`}
+                  >
+                    Relabel<span className="sr"> {source.site}</span>
+                  </Link>
+                ) : null
+              }
               flagIcon={(tone) => (
                 <Icon name={tone === 'warn' ? 'warn' : tone === 'ok' ? 'check' : 'info'} size={17} />
               )}

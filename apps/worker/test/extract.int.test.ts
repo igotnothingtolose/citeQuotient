@@ -13,6 +13,7 @@ import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import { BATCH_GATHER_MS, extractAnswer, pollBatches, recompute, submitBatch } from '../src/extract/extract';
 import { NO_MODELS, type ExtractDeps, type ExtractionModels } from '../src/extract/project';
+import { computeDue, METRICS_QUIET_MS } from '../src/metrics/metrics';
 import { FakeModel } from './fake-model';
 import { quiet } from './harness';
 
@@ -113,7 +114,7 @@ async function extraction(tx: Tx, answerId: string, projectId: string) {
       llm_timing: string | null;
       brands: { name: string; role: string; found_by: string; sentiment: string | null }[];
       new_brands: { name: string }[];
-      citations: { site: string; class: string; subtype: string | null }[];
+      citations: { site: string; class: string; subtype: string | null; by: string }[];
       llm: { skipped: boolean; failure: string | null; calls: unknown[] };
       llm_queued: boolean;
       batch_id: string | null;
@@ -427,6 +428,111 @@ describe('recompute when a project changes its lists (F3-14, F4-07)', () => {
         finished: true,
       });
       expect(await recompute(deps)).toEqual({ projects: 0, updated: 0, queued: 0 });
+    });
+  });
+
+  it('applies the project’s domain labels to past answers, and their week’s source mix follows (F3-14)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      // Requests a local database already holds are set aside for this transaction.
+      await tx`update public.metric_requests set started_at = now(), finished_at = now() where finished_at is null`;
+      // Daily, so step 05 extracts in real time: a weekly prompt's answer waits for the LLM batch,
+      // and the metric layer leaves it out until then.
+      const alice = await project(tx, 'alice', 'daily');
+      const model = new FakeModel();
+      const { deps, later } = await depsFor(tx, withModel(model));
+      const answerId = await answer(tx, alice, {
+        markdown: 'PipeLoop and Corvana both sell through partners.',
+        urls: [
+          'https://www.reddit.com/r/IndianStartups/comments/crm',
+          'https://pipeloop.com/partners',
+          'https://crmbazaar.in/listing/corvana',
+        ],
+      });
+      await extractAnswer(deps, { answerId, projectId: alice.projectId, workspaceId: alice.workspaceId });
+      const sources = async () =>
+        (await extraction(tx, answerId, alice.projectId))!.citations.map((citation) => [
+          citation.site,
+          citation.class,
+          citation.subtype,
+          citation.by,
+        ]);
+      expect((await sources()).map(([site, cls, , by]) => [site, cls, by])).toEqual([
+        ['reddit.com', 'community', 'community_list'],
+        ['pipeloop.com', 'rival', 'rival_domain'],
+        // The fake model calls every site nobody has classified yet a review site (F3-12).
+        ['crmbazaar.in', 'third_party', 'learned'],
+      ]);
+
+      // The check closes and step 06 computes its week: one source of three is a community site.
+      await tx`update public.checks set status = 'complete', closed_at = now(), runs_returned = 1
+               where id = ${alice.checkId}`;
+      const metrics = {
+        db: tx,
+        now: () => new Date(deps.now().getTime() + METRICS_QUIET_MS + 1000),
+        log: quiet,
+      };
+      expect((await computeDue(metrics)).weeks).toBe(1);
+      const mix = async () =>
+        Object.fromEntries(
+          (
+            await tx<{ metric: string; numerator: number; denominator: number; detail: unknown }[]>`
+              select metric::text, numerator, denominator, detail from public.metric_values
+              where project_id = ${alice.projectId} and grain = 'week' and engine is null and intent is null
+                and language is null and model_label is null and brand_id is null and branded = false
+                and metric in ('source_community', 'source_rival', 'source_third_party')`
+          ).map((row) => [row.metric, [row.numerator, row.denominator, row.detail]]),
+        );
+      expect(await mix()).toEqual({
+        source_community: [1, 3, null],
+        source_rival: [1, 3, null],
+        source_third_party: [
+          1,
+          3,
+          { subtypes: { review_site: 1, news: 0, directory: 0, marketplace: 0, other: 0 } },
+        ],
+      });
+      const calls = model.requests.length;
+      const usage = await llmUsage(tx, alice.workspaceId);
+
+      // The agency relabels the community site and the rival's site (a partner) third party, and a
+      // listings site a marketplace (section 4.6 and testing instruction 3).
+      for (const [domain, subtype] of [
+        ['reddit.com', null],
+        ['pipeloop.com', null],
+        ['crmbazaar.in', 'marketplace'],
+      ] as const)
+        await tx`insert into public.project_domain_labels (workspace_id, project_id, domain, class, subtype)
+                 values (${alice.workspaceId}, ${alice.projectId}, ${domain}, 'third_party', ${subtype})`;
+      later(minutes(2));
+      expect(await recompute(deps)).toEqual({ projects: 1, updated: 1, queued: 0 });
+      expect(await sources()).toEqual([
+        ['reddit.com', 'third_party', null, 'label'],
+        ['pipeloop.com', 'third_party', null, 'label'],
+        ['crmbazaar.in', 'third_party', 'marketplace', 'label'],
+      ]);
+      // Labels re-map stored answers: no new LLM call and no new cost.
+      expect(model.requests.length).toBe(calls);
+      expect(await llmUsage(tx, alice.workspaceId)).toEqual(usage);
+      const [done] = await tx`
+        select reasons, extractions_updated, finished_at is not null as finished
+        from public.extraction_recomputes where project_id = ${alice.projectId}`;
+      expect(done).toEqual({ reasons: ['project_domain_labels'], extractions_updated: 1, finished: true });
+
+      // The changed answer asks step 06 for its week again, and the source mix follows the labels.
+      expect(
+        await tx`select reasons from public.metric_requests
+                 where project_id = ${alice.projectId} and started_at is null`,
+      ).toEqual([{ reasons: ['extractions'] }]);
+      expect((await computeDue(metrics)).weeks).toBe(1);
+      expect(await mix()).toEqual({
+        source_community: [0, 3, null],
+        source_rival: [0, 3, null],
+        source_third_party: [
+          3,
+          3,
+          { subtypes: { review_site: 0, news: 0, directory: 0, marketplace: 1, other: 2 } },
+        ],
+      });
     });
   });
 
