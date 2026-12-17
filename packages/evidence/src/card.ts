@@ -176,13 +176,13 @@ const EXTRACTION_NOTES: Readonly<Record<ExtractionStatus, string | null>> = {
     'No extraction model was available: brands are from the alias match only; sentiment and phrases are not checked.',
 };
 
-const ROLE_WORDS: Readonly<Record<CardBrand['kind'], string>> = {
+export const ROLE_WORDS: Readonly<Record<CardBrand['kind'], string>> = {
   client: 'Client',
   rival: 'Rival',
   unknown: 'Unknown, sent to review',
 };
 
-const SENTIMENT_WORDS: Readonly<Record<Sentiment, string>> = {
+export const SENTIMENT_WORDS: Readonly<Record<Sentiment, string>> = {
   positive: 'Positive',
   neutral: 'Neutral',
   negative: 'Negative',
@@ -303,7 +303,9 @@ function cardBrands(brands: readonly StoredBrand[], held: boolean): CardBrand[] 
 }
 
 /** "corvana.com/features/whatsapp": the cleaned address without its scheme, "www." or a bare "/". */
-export function sourceLabel(citation: StoredCitation): string {
+export function sourceLabel(
+  citation: Pick<StoredCitation, 'kind' | 'url' | 'host'> & { readonly title?: string | null },
+): string {
   if (citation.kind === 'business_profile') return `Google Business Profile: ${citation.title ?? 'unnamed'}`;
   const href = citation.url ? safeHref(citation.url) : null;
   if (!href) return citation.host ?? citation.url ?? 'Address not given';
@@ -312,7 +314,8 @@ export function sourceLabel(citation: StoredCitation): string {
   return `${hostOf(href)}${path}${url.search}`;
 }
 
-function sourceType(citation: StoredCitation): string {
+/** "Third party · review site", "Rival profile": a source's type as the card and the CSV word it. */
+export function sourceType(citation: Pick<StoredCitation, 'kind' | 'class' | 'subtype'>): string {
   if (citation.kind === 'business_profile') {
     if (citation.class === 'own') return 'Client profile';
     if (citation.class === 'rival') return 'Rival profile';

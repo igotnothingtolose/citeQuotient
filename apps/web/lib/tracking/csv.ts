@@ -3,11 +3,15 @@ import {
   LANGUAGE_LABELS,
   METRIC_STATE_LABELS,
   VERDICT_LABELS,
+  csvLines,
   formatMetric,
   type Language,
   type MetricName,
   type MetricRow,
 } from '@cq/core';
+
+/** The writer every download shares, in the metric layer's package (step 09 reuses it). */
+export { csvField, csvFileName, csvLines } from '@cq/core';
 
 /*
  * CSV exports of metrics, never of answers (F2-12, SP-33): every column is a number the metric layer
@@ -56,21 +60,6 @@ const METRIC_NAMES: Readonly<Partial<Record<MetricName, string>>> = {
   source_third_party: 'Sources: third party',
   source_community: 'Sources: community',
 };
-
-/**
- * One field: quoted when it holds a comma, a quote or a line break; text that a spreadsheet would
- * read as a formula starts with an apostrophe.
- */
-export function csvField(value: string | number | null | undefined): string {
-  if (value === null || value === undefined) return '';
-  if (typeof value === 'number') return Number.isFinite(value) ? String(Number(value.toFixed(6))) : '';
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-  return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
-}
-
-export function csvLines(rows: readonly (readonly (string | number | null | undefined)[])[]): string {
-  return `${rows.map((row) => row.map(csvField).join(',')).join('\r\n')}\r\n`;
-}
 
 /** A week's stored rows as CSV: one line per scope, brand and metric. */
 export function metricsCsv(
@@ -138,16 +127,4 @@ export function metricsCsv(
       ];
     }),
   ]);
-}
-
-/** A file name for a download: letters, digits and dashes only. */
-export function csvFileName(...parts: readonly string[]): string {
-  const name = parts
-    .join('-')
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return `${name || 'export'}.csv`;
 }

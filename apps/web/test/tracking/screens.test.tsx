@@ -324,6 +324,10 @@ describe('the answers behind a number (F2-17)', () => {
     // Each answer opens its evidence card (step 09), and shows its flags.
     expect(html).toContain(`href="/w/${W}/projects/${P}/answers/${LINK}"`);
     expect(page).toContain('No sources');
+    // The same answers, as the processed CSV (step 09 section 4.7), with the list's own filters.
+    expect(html).toContain(
+      `<a href="/api/workspaces/${W}/projects/${P}/answers?week=${WEEK}&amp;engine=gemini" class="btn" download="">`,
+    );
   });
 
   it('lists one run or one flag, saying so in the title (step 09 section 4.5)', async () => {
@@ -337,6 +341,8 @@ describe('the answers behind a number (F2-17)', () => {
     const page = text(html);
     expect(page).toContain('Answers flagged “Cited but not named” from run 2 on ChatGPT');
     expect(page).toContain('No answer here is flagged “Cited but not named” once extracted.');
+    // Nothing to download from an empty list.
+    expect(page).not.toContain('Download CSV');
     // An address with anything else is read without that filter.
     await Answers(params({ week: WEEK, flag: 'everything', run: '4' }));
     expect(db.rpcCalls[1]?.args).toMatchObject({ p_run: null, p_flag: null });

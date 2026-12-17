@@ -398,6 +398,29 @@ export type AnswerBehindRow = {
   total: number;
 };
 
+/**
+ * One answer in the processed CSV (answers_export; step 09 section 4.7): what its extraction
+ * derived, never its text. The brands come without their phrases and spans, a website source
+ * without its page title (a business profile keeps its name), so no answer text leaves the database.
+ */
+export type AnswerExportRow = {
+  link_id: string;
+  check_id: string;
+  prompt_version_id: string;
+  engine: Engine;
+  run_index: number;
+  answered_at: string | null;
+  status: AnswerStatus | null;
+  model_label: string | null;
+  captured_at: string | null;
+  extraction_status: ExtractionStatus | null;
+  brands: Pick<StoredBrand, 'position' | 'brand_id' | 'name' | 'role' | 'sentiment'>[] | null;
+  citations: (Omit<StoredCitation, 'title'> & { title?: string | null })[] | null;
+  no_sources: boolean | null;
+  cited_not_named: boolean | null;
+  named_not_cited: boolean | null;
+};
+
 /** A project's own label for a domain (step 05; F3-14): it overrides every other rule. */
 export type DomainLabelRow = {
   id: string;
@@ -626,6 +649,21 @@ export type Database = {
           p_flag?: AnswerFlag | null;
         };
         Returns: AnswerBehindRow[];
+      };
+      /** Step 09 (section 4.7): the same answers' derived fields for the processed CSV, 1,000 at a time. */
+      answers_export: {
+        Args: {
+          p_project_id: string;
+          p_check_ids: string[];
+          p_engine?: Engine | null;
+          p_brand_id?: string | null;
+          p_phrase?: string | null;
+          p_run?: number | null;
+          p_flag?: AnswerFlag | null;
+          p_limit?: number;
+          p_offset?: number;
+        };
+        Returns: AnswerExportRow[];
       };
       /**
        * Step 09 (F3-01, F3-14): one answer's evidence card, by its permalink, as the caller may read

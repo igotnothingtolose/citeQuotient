@@ -6,5 +6,6 @@ export * from './highlights';
 export * from './fold';
 export * from './render';
 export * from './card';
+export * from './processed';
 export * from './card-view';
 export * from './time';
