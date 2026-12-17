@@ -7,11 +7,13 @@ import {
   answersPerCheck,
   dueHours,
   hourStart,
+  isBrandedPrompt,
   isDueAt,
   runNotBefore,
   runsPerCheck,
   slotForNewQuestion,
   weeklySlotOf,
+  type AliasRule,
   type Language,
   type Market,
   type PromptSchedule,
@@ -28,6 +30,8 @@ import { requestRuns, type RunRequest } from './runs';
  * queue, with the runs spread inside the hour; the submit job posts them, up to 100 tasks a call.
  * Paused prompts and projects, and workspaces whose plan does not track (an ended trial or pilot,
  * decision S07-04), are simply not selected, so nothing of theirs is scheduled (decision S08-01).
+ * Before a check is opened its prompt is marked branded or not again by the client's names
+ * (F2-03), so the check, which keeps the mark, is counted where it belongs (decision S08-03).
  */
 
 /** A prompt the scheduler checks: the current version of an active prompt it may track. */
@@ -39,6 +43,8 @@ export interface TrackedPrompt {
   readonly language: Language;
   readonly country: Market;
   readonly schedule: PromptSchedule;
+  /** Names the client (F2-03); marked again before each check. */
+  readonly is_branded: boolean;
   /** A version is never checked for an hour before it existed. */
   readonly created_at: string;
 }
@@ -58,7 +64,7 @@ export async function trackedPrompts(db: Db): Promise<TrackedPrompt[]> {
       where w.status = 'active' and private.plan_allows_tracking(w.id)
     )
     select q.id as prompt_version_id, q.workspace_id, q.project_id, q.text, q.language, q.country,
-           q.schedule, q.created_at
+           q.schedule, q.is_branded, q.created_at
     from public.prompts q
     join public.projects p on p.id = q.project_id and p.workspace_id = q.workspace_id
     join tracking t on t.id = q.workspace_id
@@ -123,6 +129,57 @@ async function slotsOf(db: Db, keys: readonly string[]): Promise<Map<string, num
   return new Map(rows.map((row) => [row.slot_key, row.hour_of_week]));
 }
 
+/**
+ * The client's names per project, which make a prompt branded (F2-03): the client brand's name and
+ * its aliases, with each alias's case rule, as the web app reads them. A project without a client
+ * brand is left out.
+ */
+export async function clientAliasRules(
+  db: Db,
+  projectIds: readonly string[],
+): Promise<Map<string, AliasRule[]>> {
+  if (projectIds.length === 0) return new Map();
+  const rows = await db<{ project_id: string; alias: string; match_case: boolean | null }[]>`
+    select b.project_id, b.name as alias, null::boolean as match_case
+    from public.brands b
+    where b.role = 'client' and b.project_id = any(${db.array([...projectIds])}::uuid[])
+    union all
+    select b.project_id, a.alias, a.match_case
+    from public.brand_aliases a
+    join public.brands b on b.id = a.brand_id
+    where b.role = 'client' and b.project_id = any(${db.array([...projectIds])}::uuid[])`;
+  const rules = new Map<string, AliasRule[]>();
+  for (const row of rows) {
+    const list = rules.get(row.project_id) ?? [];
+    list.push(
+      row.match_case === null ? { alias: row.alias } : { alias: row.alias, matchCase: row.match_case },
+    );
+    rules.set(row.project_id, list);
+  }
+  return rules;
+}
+
+/**
+ * Marks these prompts branded or not by their client's names, where the mark is out of date (an
+ * alias added or removed since); returns how many changed. The database logs each change.
+ */
+export async function remarkPrompts(db: Db, prompts: readonly TrackedPrompt[]): Promise<number> {
+  const unique = [...new Map(prompts.map((prompt) => [prompt.prompt_version_id, prompt])).values()];
+  const rules = await clientAliasRules(db, [...new Set(unique.map((prompt) => prompt.project_id))]);
+  let changed = 0;
+  for (const prompt of unique) {
+    const names = rules.get(prompt.project_id);
+    if (!names) continue;
+    const branded = isBrandedPrompt(prompt.text, names);
+    if (branded === prompt.is_branded) continue;
+    const updated = await db`
+      update public.prompts set is_branded = ${branded}
+      where id = ${prompt.prompt_version_id} and superseded_at is null and is_branded <> ${branded}`;
+    changed += updated.count;
+  }
+  return changed;
+}
+
 /** One check to open: a prompt and the hour it is scheduled for. */
 export interface DueCheck {
   readonly prompt: TrackedPrompt;
@@ -183,6 +240,8 @@ export interface ScheduleSummary {
   readonly opened: number;
   /** Run requests made for the checks opened now. */
   readonly runs: number;
+  /** Prompts marked branded or not again before their checks were opened (F2-03). */
+  readonly remarked: number;
   /** Due checks left for the next run by the per-run cap. */
   readonly deferred: number;
 }
@@ -197,7 +256,8 @@ export async function openDueChecks(
   const slots = await weeklySlots(db, prompts);
   const hours = dueHours(now);
   const due = dueChecks(prompts, slots, hours);
-  if (due.length === 0) return { tracked: prompts.length, due: 0, opened: 0, runs: 0, deferred: 0 };
+  if (due.length === 0)
+    return { tracked: prompts.length, due: 0, opened: 0, runs: 0, remarked: 0, deferred: 0 };
 
   const ids = [...new Set(due.map((check) => check.prompt.prompt_version_id))];
   const existing = await db<{ prompt_version_id: string; scheduled_for: Date | string }[]>`
@@ -210,6 +270,10 @@ export async function openDueChecks(
     (check) => !opened.has(`${check.prompt.prompt_version_id}|${check.hour.toISOString()}`),
   );
   const toOpen = missing.slice(0, limit);
+  const remarked = await remarkPrompts(
+    db,
+    toOpen.map((check) => check.prompt),
+  );
 
   let runs = 0;
   const used = new Set<string>();
@@ -238,6 +302,7 @@ export async function openDueChecks(
     due: due.length,
     opened: toOpen.length,
     runs,
+    remarked,
     deferred: missing.length - toOpen.length,
   };
 }

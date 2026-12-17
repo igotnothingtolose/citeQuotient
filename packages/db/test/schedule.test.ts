@@ -13,6 +13,7 @@ const prompt = (over: Partial<TrackedPrompt> = {}): TrackedPrompt => ({
   language: 'en',
   country: 'IN',
   schedule: 'weekly',
+  is_branded: false,
   created_at: '2026-11-01T00:00:00.000Z',
   ...over,
 });

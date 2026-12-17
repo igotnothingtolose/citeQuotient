@@ -66,6 +66,7 @@ export const METRIC_NAMES = [
   'open_questions',
   'model_two_labels',
   'model_label_changed',
+  'branded_remarked',
 ] as const;
 export type MetricName = (typeof METRIC_NAMES)[number];
 
@@ -100,8 +101,19 @@ export interface CheckInput {
   readonly checked_on: string;
   /** Partial checks give values but no verdicts (F2-20, F7-09). */
   readonly status: 'complete' | 'partial';
+  /**
+   * Whether the prompt was branded when the check was opened (F2-03). Re-marking a prompt moves it
+   * at its next check, so earlier weeks keep the numbers they had; without it, the prompt's own flag.
+   */
+  readonly branded?: boolean;
   /** Every requested answer of the check: each engine × run, missing ones included. */
   readonly answers: readonly MetricAnswer[];
+}
+
+/** Where a prompt version's checks of a week counted: in the headline numbers, the branded panel, or both. */
+export interface PromptPresence {
+  readonly headline: boolean;
+  readonly branded: boolean;
 }
 
 /** A stored week-grain row of an earlier week, as verdicts read it. */
@@ -130,6 +142,11 @@ export interface ProjectWeekInput {
   readonly checks: readonly CheckInput[];
   /** Week-grain rows of up to the 4 previous weeks. */
   readonly history: readonly HistoryRow[];
+  /**
+   * Last week's closed checks, by prompt version. A version checked both weeks that moved in or out
+   * of the headline was re-marked (F2-03): the series restart, with a marker, and get no verdict.
+   */
+  readonly lastWeek?: ReadonlyMap<string, PromptPresence>;
   readonly noise: NoiseParams;
 }
 
@@ -211,11 +228,12 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
   const tagged: TaggedAnswer[] = [];
 
   for (const check of input.checks) {
-    const prompt = input.prompts.get(check.prompt_id);
+    const prompt = promptOfCheck(input, check);
     if (!prompt) continue;
     for (const answer of check.answers) tagged.push({ answer, prompt, partial: check.status === 'partial' });
     rows.push(...promptRows(input, check, prompt, options));
   }
+  const remarked = remarkedPrompts(input);
 
   const headline = tagged.filter((entry) => !entry.prompt.branded);
   const branded = tagged.filter((entry) => entry.prompt.branded);
@@ -249,6 +267,9 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
     );
     const answers = inScope.map((entry) => entry.answer);
     const partial = inScope.some((entry) => entry.partial);
+    const restart = scope.branded
+      ? remarked.brandedChanged
+      : remarked.left.length + remarked.joined.length > 0;
     const row = (
       metric: MetricName,
       brand_id: string | null,
@@ -256,7 +277,7 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
       detail: Record<string, unknown> | null = null,
     ): void => {
       rows.push(
-        withChange(input, history, answers, partial, {
+        withChange(input, history, answers, partial, restart, {
           grain: 'week',
           week: input.week,
           check_id: null,
@@ -352,6 +373,26 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
     );
   }
 
+  // Re-marking (F2-03): the prompts that left or joined the headline since last week.
+  if (remarked.left.length + remarked.joined.length > 0)
+    rows.push({
+      grain: 'week',
+      week: input.week,
+      check_id: null,
+      checked_on: null,
+      prompt_id: null,
+      engine: null,
+      intent: null,
+      language: null,
+      branded: false,
+      brand_id: null,
+      model_label: null,
+      metric: 'branded_remarked',
+      result: numberValue({ value: remarked.left.length + remarked.joined.length }),
+      noise_band: null,
+      detail: { left: remarked.left, joined: remarked.joined },
+    });
+
   // Model-label annotations (SP-36): two labels this week, or a change from last week.
   const previousLabels = labelsFromHistory(input);
   for (const annotation of modelAnnotations(
@@ -377,6 +418,52 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
     });
   }
   return rows;
+}
+
+/** A check's prompt, branded as it was when the check was opened. */
+function promptOfCheck(input: Pick<ProjectWeekInput, 'prompts'>, check: CheckInput): PromptInfo | undefined {
+  const prompt = input.prompts.get(check.prompt_id);
+  if (!prompt || check.branded === undefined || check.branded === prompt.branded) return prompt;
+  return { ...prompt, branded: check.branded };
+}
+
+/** Where each prompt version's checks of the week counted. */
+export function presenceOf(input: Pick<ProjectWeekInput, 'prompts' | 'checks'>): Map<string, PromptPresence> {
+  const presence = new Map<string, PromptPresence>();
+  for (const check of input.checks) {
+    const branded = promptOfCheck(input, check)?.branded;
+    if (branded === undefined) continue;
+    const known = presence.get(check.prompt_id) ?? { headline: false, branded: false };
+    presence.set(check.prompt_id, {
+      headline: known.headline || !branded,
+      branded: known.branded || branded,
+    });
+  }
+  return presence;
+}
+
+/**
+ * The prompt versions checked both last week and this week that left or joined the headline, and
+ * whether the branded panel's prompts changed the same way (F2-03). Pausing, adding or editing a
+ * prompt does not count: an edit is a new version.
+ */
+function remarkedPrompts(input: ProjectWeekInput): {
+  readonly left: string[];
+  readonly joined: string[];
+  readonly brandedChanged: boolean;
+} {
+  const left: string[] = [];
+  const joined: string[] = [];
+  let brandedChanged = false;
+  if (!input.lastWeek) return { left, joined, brandedChanged };
+  for (const [promptId, now] of [...presenceOf(input)].sort(([a], [b]) => a.localeCompare(b))) {
+    const before = input.lastWeek.get(promptId);
+    if (!before) continue;
+    if (before.headline && !now.headline) left.push(promptId);
+    if (!before.headline && now.headline) joined.push(promptId);
+    if (before.branded !== now.branded) brandedChanged = true;
+  }
+  return { left, joined, brandedChanged };
 }
 
 /** The client metrics of every headline roll-up. */
@@ -498,7 +585,7 @@ function cellsOf(
 ): { readonly cell: Cell; readonly answers: readonly MetricAnswer[] }[] {
   const latest = new Map<string, CheckInput>();
   for (const check of input.checks) {
-    if (input.prompts.get(check.prompt_id)?.branded !== false) continue;
+    if (promptOfCheck(input, check)?.branded !== false) continue;
     const known = latest.get(check.prompt_id);
     if (!known || known.checked_on < check.checked_on) latest.set(check.prompt_id, check);
   }
@@ -546,6 +633,7 @@ function withChange(
   history: ReadonlyMap<string, readonly HistoryRow[]>,
   answers: readonly MetricAnswer[],
   partial: boolean,
+  restart: boolean,
   row: MetricRow,
 ): MetricRow {
   // Coverage rows carry the week's disclosed labels, so next week can see a change of model.
@@ -559,7 +647,8 @@ function withChange(
   const sigma = input.noise.sigma(row.engine ?? 'all', row.metric);
   const band = sigma === null ? null : NOISE_BAND_SIGMAS * sigma;
   const lastWeek = previousWeek(input.week);
-  if (!last || last.week !== lastWeek)
+  // A series that restarts this week, because prompts were re-marked, has nothing to compare with.
+  if (!last || last.week !== lastWeek || restart)
     return { ...row, result: withVerdict(row.result, 'baseline'), noise_band: band };
   const deff = designEffectFor(answers, input.noise.rho);
   const values = past.slice(-4).map((entry) => entry.value ?? 0);

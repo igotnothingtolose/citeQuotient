@@ -25,6 +25,7 @@ import {
   type InviteResult,
   type TeamContext,
 } from '../../lib/workspaces/flows';
+import { addClientAlias, aliasNotice, removeClientAlias } from '../../lib/workspaces/aliases';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { choosePlan } from '../../lib/workspaces/plans';
@@ -274,6 +275,26 @@ export async function editPromptAction(_previous: FormState, formData: FormData)
   return {
     notice: `Saved as version ${result.version}${result.branded ? ', a branded prompt' : ''}. The old version stays in its history.`,
   };
+}
+
+// The client's names (step 08, F2-03) ------------------------------------------------------------
+// Each change marks the project's prompts branded or not again, by the prompt editor's rule.
+
+export async function aliasAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const projectId = formData.get('projectId');
+  const removing = formData.get('intent') === 'remove';
+  const result = removing
+    ? await removeClientAlias(caller.supabase, { projectId, aliasId: formData.get('aliasId') })
+    : await addClientAlias(caller.supabase, {
+        projectId,
+        alias: formData.get('alias'),
+        matchCase: formData.get('matchCase'),
+      });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: aliasNotice(removing ? 'removed' : 'added', result) };
 }
 
 // Guided project setup (step 07) -------------------------------------------------------------------

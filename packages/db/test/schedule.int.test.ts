@@ -207,3 +207,83 @@ describe('shared prompts (F2-07, SP-16)', () => {
     });
   });
 });
+
+describe('branded prompts at check time (F2-03, decision S08-03)', () => {
+  const marksOf = (tx: Tx, promptId: string) =>
+    tx<{ is_branded: boolean }[]>`select is_branded from public.checks where prompt_version_id = ${promptId}
+                                  order by scheduled_for`;
+
+  it('marks a prompt again by the client’s names before its check, and the check keeps the mark', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { user, ws, rows } = await customer(tx, 'remark');
+      // Saved without the mark, as a direct write could: one names the client, one its Devanagari alias.
+      const latin = await addPrompt(tx, ws.id, rows.projectId, {
+        text: `is Corvana worth it ${randomUUID()}`,
+      });
+      const hindi = await addPrompt(tx, ws.id, rows.projectId, { text: `कोर्वाना की कीमत ${randomUUID()}` });
+      const hour = nextCheckAt('weekly', weeklySlotOf(rows.projectId), hindi.createdAt);
+
+      const summary = await openDueChecks(tx, new Date(hour.getTime() + MINUTE));
+      expect(summary.remarked).toBe(2);
+      for (const prompt of [latin, hindi]) {
+        const [row] = await tx<{ is_branded: boolean }[]>`
+          select is_branded from public.prompts where id = ${prompt.id}`;
+        expect(row?.is_branded).toBe(true);
+        expect(await marksOf(tx, prompt.id)).toEqual([{ is_branded: true }]);
+      }
+      // The project's own prompt does not name the client.
+      expect(await marksOf(tx, rows.promptId)).toEqual([{ is_branded: false }]);
+
+      // Each re-marking is in the workspace's audit log, by the scheduler (no actor).
+      const audit = await asUser(
+        tx,
+        user,
+        (as) => as<{ action: string; actor_id: string | null; entity_id: string }[]>`
+          select action, actor_id, entity_id from public.audit_log
+          where workspace_id = ${ws.id} and entity = 'prompt' order by entity_id`,
+      );
+      expect(audit).toEqual(
+        [latin.id, hindi.id]
+          .sort()
+          .map((id) => ({ action: 'prompt.marked_branded', actor_id: null, entity_id: id })),
+      );
+    });
+  });
+
+  it('keeps an opened check’s mark when its prompt is re-marked, and refuses to change it', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { user, ws, rows } = await customer(tx, 'kept');
+      // Not branded: only a new alias makes it so.
+      const plain = await addPrompt(tx, ws.id, rows.projectId, {
+        text: `is Halvex any good ${randomUUID()}`,
+      });
+      const hour = nextCheckAt('weekly', weeklySlotOf(rows.projectId), plain.createdAt);
+      await openDueChecks(tx, new Date(hour.getTime() + MINUTE));
+      expect(await marksOf(tx, plain.id)).toEqual([{ is_branded: false }]);
+
+      // A member adds "Halvex" as an alias and the app re-marks the prompt, as Project setup does.
+      await asUser(tx, user, async (as) => {
+        await as`insert into public.brand_aliases (workspace_id, brand_id, alias, script)
+                 values (${ws.id}, ${rows.clientBrandId}, 'Halvex', 'latin')`;
+        await as`update public.prompts set is_branded = true where id = ${plain.id}`;
+      });
+      expect(await marksOf(tx, plain.id)).toEqual([{ is_branded: false }]);
+      await expect(
+        tx.savepoint(
+          (sp) => sp`update public.checks set is_branded = true where prompt_version_id = ${plain.id}`,
+        ),
+      ).rejects.toThrow(/keeps the mark/);
+
+      // Its next check is branded.
+      await openDueChecks(tx, new Date(hour.getTime() + 7 * 24 * 60 * MINUTE + MINUTE));
+      expect(await marksOf(tx, plain.id)).toEqual([{ is_branded: false }, { is_branded: true }]);
+      const [audit] = await asUser(
+        tx,
+        user,
+        (as) => as<{ action: string; actor_id: string | null }[]>`
+          select action, actor_id from public.audit_log where entity_id = ${plain.id}`,
+      );
+      expect(audit).toEqual({ action: 'prompt.marked_branded', actor_id: user.id });
+    });
+  });
+});

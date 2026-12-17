@@ -360,3 +360,10 @@
     display: none;
   }
 }
+
+/* Step 08: list rows inside a card (Project setup's domains and aliases). */
+.alias-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line2);
+  gap: 10px;
+}

@@ -35,6 +35,14 @@ describe('the audit log in words (SP-32)', () => {
       'Arjun Mehta sent a new invite link to kabir@x.io',
     ],
     [
+      entry('prompt.marked_branded', 'u2', 'p1', { text: 'Is Halvex One worth it?' }),
+      'Arjun Mehta marked “Is Halvex One worth it?” as branded: it names the client, so it is reported apart',
+    ],
+    [
+      entry('prompt.marked_not_branded', null, 'p1', { text: 'Is Halvex One worth it?' }),
+      'The scheduler marked “Is Halvex One worth it?” as not branded: it counts toward the headline numbers',
+    ],
+    [
       entry('invite.accepted', 'u9', 'i1', { email: 'kabir@x.io' }),
       'Someone no longer here accepted the invite sent to kabir@x.io',
     ],

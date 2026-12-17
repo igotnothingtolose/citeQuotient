@@ -296,6 +296,95 @@ describe('materialising a week (section 4.6)', () => {
     expect(modelAnnotations(new Map([['ai_mode', []]]), new Map([['ai_mode', []]]))).toEqual([]);
   });
 
+  it('counts a check where its prompt was when the check was opened (F2-03)', () => {
+    const input = week('2026-12-14', 0.5);
+    // p0 was re-marked after its check this week was opened: the check stays in the headline.
+    const before = materialiseWeek(input);
+    const kept = materialiseWeek({
+      ...input,
+      prompts: new Map(
+        [...input.prompts].map(([id, info]) => [id, id === 'p0' ? { ...info, branded: true } : info]),
+      ),
+      checks: input.checks.map((entry) => (entry.prompt_id === 'p0' ? { ...entry, branded: false } : entry)),
+    });
+    const headline = (rows: readonly MetricRow[]) =>
+      findMetric(rows, { week: '2026-12-14', metric: 'mention_rate', brand_id: CLIENT })?.result;
+    expect(headline(kept)).toEqual(headline(before));
+    // Its next check, opened after the re-marking, is branded.
+    const moved = materialiseWeek({
+      ...input,
+      checks: input.checks.map((entry) => (entry.prompt_id === 'p0' ? { ...entry, branded: true } : entry)),
+    });
+    expect(headline(moved)?.denominator).toBe(
+      (headline(before)?.denominator ?? 0) - ENGINES.length * RUNS_PER_CHECK,
+    );
+    expect(
+      moved.filter((row) => row.grain === 'prompt' && row.prompt_id === 'p0').every((row) => row.branded),
+    ).toBe(true);
+  });
+
+  it('restarts the series where re-marking moved a prompt, with a marker and no verdict (F2-03)', () => {
+    const sigma = noiseParamsFrom([{ engine: 'all', metric: 'mention_rate', rho: null, sigma: 0.01 }]);
+    const first = materialiseWeek(week('2026-12-07', 0.4));
+    const lastWeek = new Map(
+      [...prompts(24).values()].map((info) => [info.id, { headline: !info.branded, branded: info.branded }]),
+    );
+    const input = week('2026-12-14', 0.9, asHistory(first), { noise: sigma, lastWeek });
+    const unchanged = materialiseWeek(input);
+    expect(
+      findMetric(unchanged, { week: '2026-12-14', metric: 'mention_rate', brand_id: CLIENT })?.result.verdict,
+    ).toBe('real_change');
+    expect(unchanged.some((row) => row.metric === 'branded_remarked')).toBe(false);
+
+    const remarked = materialiseWeek({
+      ...input,
+      checks: input.checks.map((entry) => (entry.prompt_id === 'p3' ? { ...entry, branded: true } : entry)),
+    });
+    const headline = findMetric(remarked, { week: '2026-12-14', metric: 'mention_rate', brand_id: CLIENT });
+    expect(headline?.result.value).not.toBeNull();
+    expect(headline?.result.verdict).toBe('baseline');
+    const panel = remarked.find(
+      (row) =>
+        row.grain === 'week' &&
+        row.branded &&
+        row.engine === null &&
+        row.metric === 'mention_rate' &&
+        row.brand_id === CLIENT,
+    );
+    expect(panel?.result.verdict).toBe('baseline');
+    const marker = remarked.find((row) => row.metric === 'branded_remarked');
+    expect(marker).toMatchObject({
+      grain: 'week',
+      engine: null,
+      branded: false,
+      result: { value: 1 },
+      detail: { left: ['p3'], joined: [] },
+    });
+
+    // A prompt new this week, or one gone since last week, is not a re-marking.
+    const added = materialiseWeek({
+      ...input,
+      lastWeek: new Map([...lastWeek].filter(([id]) => id !== 'p3')),
+      checks: input.checks.map((entry) => (entry.prompt_id === 'p3' ? { ...entry, branded: true } : entry)),
+    });
+    expect(added.some((row) => row.metric === 'branded_remarked')).toBe(false);
+    expect(
+      findMetric(added, { week: '2026-12-14', metric: 'mention_rate', brand_id: CLIENT })?.result.verdict,
+    ).toBe('real_change');
+
+    // Un-branding brings a prompt back into the headline, marked the same way.
+    const back = materialiseWeek({
+      ...input,
+      checks: input.checks.map((entry) =>
+        entry.prompt_id === 'branded' ? { ...entry, branded: false } : entry,
+      ),
+    });
+    expect(back.find((row) => row.metric === 'branded_remarked')?.detail).toEqual({
+      left: [],
+      joined: ['branded'],
+    });
+  });
+
   it('is deterministic: the same week gives the same rows', () => {
     expect(materialiseWeek(week('2026-12-07', 0.4))).toEqual(rows);
   });

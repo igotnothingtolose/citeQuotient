@@ -57,6 +57,7 @@ const PROJECT_PAGES: ReadonlyArray<readonly [segment: string, label: string, ico
   ['prompts', 'Prompts', 'list'],
   ['fixes', 'Fix list', 'checksq'],
   ['reports', 'Reports', 'file'],
+  ['setup', 'Project setup', 'sliders'],
 ];
 
 function NavLink({

@@ -107,6 +107,11 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return typeof details.ends_at === 'string'
         ? `${OUR_TEAM} extended ${planWords(details)} to ${formatDate(details.ends_at)}`
         : `${OUR_TEAM} extended ${planWords(details)}`;
+    // Step 08: re-marking by the client's names, by whoever changed them or by the scheduler.
+    case 'prompt.marked_branded':
+      return `${entry.actor_id ? actor : 'The scheduler'} marked “${textOf(details.text, 'a prompt')}” as branded: it names the client, so it is reported apart`;
+    case 'prompt.marked_not_branded':
+      return `${entry.actor_id ? actor : 'The scheduler'} marked “${textOf(details.text, 'a prompt')}” as not branded: it counts toward the headline numbers`;
     default:
       return `${actor}: ${entry.action}`;
   }
