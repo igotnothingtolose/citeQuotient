@@ -123,16 +123,25 @@ export function promptCells(
   });
 }
 
+/**
+ * Every active prompt names the client (F2-20): the headline numbers have nothing to read, so the
+ * screens suggest discovery prompts. The branded prompts keep their own panel (F2-04).
+ */
+export const ALL_BRANDED_WORDS =
+  'Every prompt names the client, so the headline numbers have nothing to measure. Add discovery prompts: questions a buyer asks without naming any brand. The branded prompts keep their own panel.';
+
 /** The sensitivity banner (F2-05): the smallest change the prompts can detect, and a warning below 25. */
 export function sensitivityNotice(
   nonBranded: number,
   daily: { readonly limit: number | null; readonly used: number },
+  branded = 0,
 ): { readonly warn: boolean; readonly title: string; readonly body: string } {
   const mdc = mdcWords(nonBranded);
   const warn = nonBranded < MIN_PROMPTS_FOR_PRECISION;
   const title = mdc
     ? `Smallest change these prompts can detect: about ${mdc}.`
     : 'No non-branded prompts yet, so no change can be judged.';
+  if (nonBranded === 0 && branded > 0) return { warn, title, body: ALL_BRANDED_WORDS };
   if (warn)
     return {
       warn,

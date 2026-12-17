@@ -330,6 +330,14 @@ describe('Northlight’s all-clients screen (section 5)', () => {
       }
     }
   });
+
+  it('marks no week where every brand moved at once: section 5’s moves are the brands’ own (F2-20)', () => {
+    for (const client of SPEC_CLIENTS)
+      expect(
+        of(client.project).rows.filter((row) => row.metric === 'brands_moved'),
+        client.project,
+      ).toEqual([]);
+  });
 });
 
 describe('the fixture’s answers', () => {

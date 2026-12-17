@@ -17,7 +17,7 @@ import { basisOf, isValid, type MetricAnswer } from './input';
 import { modelAnnotations, splitEngines, labelsByEngine } from './labels';
 import type { NoiseParams } from './noise';
 import { dailyWindow, DAILY_WINDOW_CHECKS } from './planning';
-import { varianceOf } from './stats';
+import { Z_95, changeTest, varianceOf } from './stats';
 import {
   averagePosition,
   citationRate,
@@ -69,6 +69,7 @@ export const METRIC_NAMES = [
   'model_two_labels',
   'model_label_changed',
   'branded_remarked',
+  'brands_moved',
   'phrases',
   'prompt_count',
 ] as const;
@@ -376,6 +377,23 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
       sentiments(rival);
       row('phrases', rival, phrasesValue(answers, rival, basis), phrasesDetail(answers, rival));
     }
+    // Every tracked brand moving the same way at once (F2-20, SP-36): most likely the engine
+    // changed, not the brands. The chart marks the week, and step 14 holds alerts on it.
+    const moved = partial || restart ? null : brandsMoved(input, history, answers, rows, scope.engine);
+    if (moved)
+      rows.push({
+        grain: 'week',
+        week: input.week,
+        check_id: null,
+        checked_on: null,
+        prompt_id: null,
+        ...scope,
+        brand_id: null,
+        metric: 'brands_moved',
+        result: numberValue({ value: moved.brands.length }),
+        noise_band: null,
+        detail: { direction: moved.direction, brands: moved.brands },
+      });
     const scoped = cellsOf(input, scope.engine);
     const cells = scoped.map((entry) => entry.cell);
     const cellBasis = basisOf(scoped.flatMap((entry) => entry.answers));
@@ -837,6 +855,65 @@ function withChange(
   if (current.n <= 0 || before.n <= 0) return row;
   const verdict = rateVerdict({ current, previous: before, deff, history: values, sigma });
   return { ...row, result: withVerdict(row.result, verdict.verdict), noise_band: band };
+}
+
+/** "Every brand moved" needs the client and at least one rival: one brand alone says nothing about the engine. */
+export const BRANDS_MOVED_MIN_BRANDS = 2;
+
+export interface BrandsMoved {
+  readonly direction: 'up' | 'down';
+  /** Each tracked brand's mention rate last week and this week, as fractions. */
+  readonly brands: readonly {
+    readonly brand_id: string;
+    readonly previous: number;
+    readonly value: number;
+  }[];
+}
+
+/**
+ * Whether every tracked brand's mention rate moved the same way this week on one engine (or all
+ * together), each by more than chance: the verdict's own test, z_eff > 1.96 with the design
+ * effect, whether or not σ is known yet (F2-20, SP-36; decision S08-11). Null when a brand moved
+ * the other way or within chance, or has nothing to compare with.
+ */
+export function brandsMoved(
+  input: ProjectWeekInput,
+  history: ReadonlyMap<string, readonly HistoryRow[]>,
+  answers: readonly MetricAnswer[],
+  rows: readonly MetricRow[],
+  engine: Engine | null,
+): BrandsMoved | null {
+  const tracked = [input.clientBrandId, ...input.rivalBrandIds];
+  if (tracked.length < BRANDS_MOVED_MIN_BRANDS) return null;
+  const deff = designEffectFor(answers, input.noise.rho);
+  const lastWeek = previousWeek(input.week);
+  const brands: { brand_id: string; previous: number; value: number }[] = [];
+  let up = 0;
+  for (const brand of tracked) {
+    const row = rows.find(
+      (candidate) =>
+        candidate.grain === 'week' &&
+        candidate.week === input.week &&
+        candidate.metric === 'mention_rate' &&
+        candidate.brand_id === brand &&
+        candidate.engine === engine &&
+        candidate.intent === null &&
+        candidate.language === null &&
+        candidate.model_label === null &&
+        !candidate.branded,
+    );
+    if (!row || row.result.value === null) return null;
+    const last = (history.get(seriesKey(row)) ?? []).filter((entry) => entry.value !== null).at(-1);
+    if (!last || last.week !== lastWeek) return null;
+    const before = { x: last.numerator ?? 0, n: last.denominator ?? 0 };
+    const now = { x: row.result.numerator ?? 0, n: row.result.denominator ?? 0 };
+    const test = changeTest(before, now, deff);
+    if (!test || test.z_eff <= Z_95) return null;
+    if (test.delta > 0) up += 1;
+    brands.push({ brand_id: brand, previous: before.x / before.n, value: now.x / now.n });
+  }
+  if (up !== 0 && up !== brands.length) return null;
+  return { direction: up === 0 ? 'down' : 'up', brands };
 }
 
 const sumSq = (detail: Readonly<Record<string, unknown>> | null): number => {

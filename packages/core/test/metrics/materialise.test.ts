@@ -387,6 +387,67 @@ describe('materialising a week (section 4.6)', () => {
     });
   });
 
+  it('marks a week when every tracked brand moved the same way at once on an engine (F2-20, SP-36)', () => {
+    const first = materialiseWeek(week('2026-12-07', 0.4));
+    const second = (over: (engine: Engine, run: number) => Partial<MetricAnswer>, extra = {}) =>
+      materialiseWeek(
+        week('2026-12-14', 0.4, asHistory(first), {
+          checks: [...prompts(24).keys()].map((prompt) =>
+            check(prompt, '2026-12-14', prompt === 'branded' ? 1 : 0.4, over),
+          ),
+          ...extra,
+        }),
+      );
+    const rate = (rows: readonly MetricRow[], weekStart: string, brand: string, engine: Engine | null) =>
+      findMetric(rows, { week: weekStart, metric: 'mention_rate', brand_id: brand, engine })!.result.value!;
+    const moved = (rows: readonly MetricRow[]) => rows.filter((row) => row.metric === 'brands_moved');
+
+    // Gemini's answers stop naming anyone: all three brands fall there, beyond chance.
+    const silent = second((engine) => (engine === 'gemini' ? { brands: [] } : {}));
+    const marked = moved(silent);
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toMatchObject({
+      grain: 'week',
+      week: '2026-12-14',
+      engine: 'gemini',
+      intent: null,
+      language: null,
+      branded: false,
+      brand_id: null,
+      result: { value: 3 },
+      detail: {
+        direction: 'down',
+        brands: [CLIENT, PIPELOOP, BRISKLY].map((brand) => ({
+          brand_id: brand,
+          previous: rate(first, '2026-12-07', brand, 'gemini'),
+          value: 0,
+        })),
+      },
+    });
+    // All engines together, the client's and Briskly's falls are within chance, so no mark there.
+    expect(moved(silent).some((row) => row.engine === null)).toBe(false);
+
+    // One brand going the other way, a partial week, or a client alone is not the engine moving.
+    expect(moved(second((engine) => (engine === 'gemini' ? { brands: [named(BRISKLY, 1)] } : {})))).toEqual(
+      [],
+    );
+    expect(
+      moved(
+        materialiseWeek(
+          week('2026-12-14', 0.4, asHistory(first), {
+            checks: [...prompts(24).keys()].map((prompt) => ({
+              ...check(prompt, '2026-12-14', 0.4, (engine) => (engine === 'gemini' ? { brands: [] } : {})),
+              status: 'partial' as const,
+            })),
+          }),
+        ),
+      ),
+    ).toEqual([]);
+    expect(
+      moved(second((engine) => (engine === 'gemini' ? { brands: [] } : {}), { rivalBrandIds: [] })),
+    ).toEqual([]);
+  });
+
   it('is deterministic: the same week gives the same rows', () => {
     expect(materialiseWeek(week('2026-12-07', 0.4))).toEqual(rows);
   });

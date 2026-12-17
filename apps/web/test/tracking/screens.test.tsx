@@ -183,6 +183,10 @@ describe('the overview (step 08 section 5)', () => {
     expect(page).toContain('Positive mentions 71% 24 of 34 mentions');
     expect(page).toContain('124 of 1,310 citations go to Corvana’s pages');
     expect(page).toContain('Sensitivity: about 11.4 points.');
+    // Stored in UTC, shown in the viewer's zone (F2-20).
+    expect(page).toContain(
+      'Weeks run Monday to Sunday and dates are in UTC; times are shown in your time zone.',
+    );
     // A metric no row holds is "Not checked", never a zero (SP-35).
     expect(page).toContain('Cited but not named Not checked');
     // Every number links to its answers (F2-17), and the CSV is metrics only.
@@ -200,6 +204,16 @@ describe('the overview (step 08 section 5)', () => {
     expect(page).toContain('Waiting for the first check');
     expect(page).toContain('25 prompts × 4 engines × 3 runs = 300 answers');
     expect(page).not.toMatch(/0\.0%/);
+  });
+
+  it('suggests discovery prompts when every prompt names the client (F2-20)', async () => {
+    projects.fetchPromptVersions.mockResolvedValue(PROMPTS.map((row) => ({ ...row, is_branded: true })));
+    db.on('metric_values', 'select', { data: [], error: null });
+    const page = text(renderToStaticMarkup(await Overview(params())));
+    expect(page).toContain(
+      'Every prompt names the client, so the headline numbers have nothing to measure. Add discovery prompts',
+    );
+    expect(page).not.toContain('0 prompts × 4 engines');
   });
 
   it('notes a partial check and reads one prompt’s own numbers under the prompt filter', async () => {

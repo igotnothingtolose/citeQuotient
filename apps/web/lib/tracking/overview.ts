@@ -218,18 +218,26 @@ const listed = (names: readonly string[]): string =>
 
 /**
  * The chart's markers (F2-12, F2-20, SP-36): a model label that changed, two labels in one week
- * (that engine's numbers split by label), and prompts re-marked branded or not (the headline
- * restarts there). Lettered in time order.
+ * (that engine's numbers split by label), prompts re-marked branded or not (the headline restarts
+ * there), and every tracked brand moving the same way at once (most likely the engine, not the
+ * brands). Lettered in time order. A chart of one engine shows that engine's markers and the
+ * re-marked prompts; one of all engines shows them all.
  */
 export function trendMarkers(
   annotations: readonly MetricRow[],
   weeks: readonly string[],
   promptText: (promptId: string) => string | undefined,
+  chartEngine: Engine | null = null,
 ): TrendMarker[] {
   const inRange = new Set(weeks);
   const events: { week: string; text: string }[] = [];
   for (const row of annotations) {
     if (row.grain !== 'week' || !inRange.has(row.week)) continue;
+    const shown =
+      chartEngine === null ||
+      row.engine === chartEngine ||
+      (row.engine === null && row.metric !== 'brands_moved');
+    if (!shown) continue;
     const detail = row.detail ?? {};
     const labels = Array.isArray(detail.labels) ? detail.labels.map(String) : [];
     const previous = Array.isArray(detail.previous) ? detail.previous.map(String) : [];
@@ -257,6 +265,14 @@ export function trendMarkers(
           : '',
       ].filter(Boolean);
       events.push({ week: row.week, text: `${parts.join('; ')}. The headline numbers restart here.` });
+    }
+    if (row.metric === 'brands_moved') {
+      const where = row.engine ? `on ${ENGINE_LABELS[row.engine]}` : 'across all engines';
+      const count = Array.isArray(detail.brands) ? detail.brands.length : 0;
+      events.push({
+        week: row.week,
+        text: `Every tracked brand’s mention rate ${detail.direction === 'up' ? 'rose' : 'fell'} at once ${where} (${count} brands): most likely the engine changed, not the brands.`,
+      });
     }
   }
   events.sort((a, b) => a.week.localeCompare(b.week) || a.text.localeCompare(b.text));

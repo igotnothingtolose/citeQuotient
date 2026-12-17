@@ -1,4 +1,4 @@
-import { numberValue } from '@cq/core';
+import { numberValue, type Engine } from '@cq/core';
 import { describe, expect, it } from 'vitest';
 import {
   HEADLINE,
@@ -173,6 +173,40 @@ describe('the weekly trend (F2-12, F2-19)', () => {
         text: '“Is Corvana good for small teams?” now names the client and left the headline. The headline numbers restart here.',
       },
     ]);
+  });
+
+  it('marks a week when every tracked brand moved at once, on its engine’s chart and on all engines’ (F2-20)', () => {
+    const brands = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({ brand_id: `b${index}`, previous: 0.4, value: 0.1 }));
+    const annotations = [
+      row('brands_moved', numberValue({ value: 3 }), {
+        brand_id: null,
+        engine: 'gemini',
+        detail: { direction: 'down', brands: brands(3) },
+      }),
+      row('brands_moved', numberValue({ value: 3 }), {
+        week: LAST_WEEK,
+        brand_id: null,
+        engine: null,
+        detail: { direction: 'up', brands: brands(3) },
+      }),
+      row('model_label_changed', numberValue({ value: 1 }), {
+        brand_id: null,
+        engine: 'chatgpt',
+        detail: { labels: ['gpt-6'], previous: ['gpt-5.1'] },
+      }),
+    ];
+    const texts = (engine: Engine | null) =>
+      trendMarkers(annotations, [LAST_WEEK, WEEK], () => undefined, engine).map((marker) => marker.text);
+    expect(texts(null)).toEqual([
+      'Every tracked brand’s mention rate rose at once across all engines (3 brands): most likely the engine changed, not the brands.',
+      'ChatGPT’s model label changed from gpt-5.1 to gpt-6.',
+      'Every tracked brand’s mention rate fell at once on Gemini (3 brands): most likely the engine changed, not the brands.',
+    ]);
+    expect(texts('gemini')).toEqual([
+      'Every tracked brand’s mention rate fell at once on Gemini (3 brands): most likely the engine changed, not the brands.',
+    ]);
+    expect(texts('ai_mode')).toEqual([]);
   });
 });
 

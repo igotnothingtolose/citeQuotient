@@ -142,6 +142,12 @@ describe('the sensitivity banner (F2-05, section 4.3)', () => {
       warn: true,
       title: 'No non-branded prompts yet, so no change can be judged.',
     });
+    // Every prompt names the client: the headline has nothing to read, so discovery prompts are suggested (F2-20).
+    expect(sensitivityNotice(0, { limit: 0, used: 0 }, 3)).toEqual({
+      warn: true,
+      title: 'No non-branded prompts yet, so no change can be judged.',
+      body: 'Every prompt names the client, so the headline numbers have nothing to measure. Add discovery prompts: questions a buyer asks without naming any brand. The branded prompts keep their own panel.',
+    });
   });
 });
 
