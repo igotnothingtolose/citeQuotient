@@ -76,6 +76,9 @@ export async function prepareSmoke(db: Db, ownerId: string): Promise<SmokeProjec
           select id from public.create_workspace('agency', ${name}, ${SMOKE_MARKET})`;
         workspaceId = created!.id;
       }
+      // Plans bind every new project and prompt (step 07); the smoke's workspaces are the founders' own.
+      await tx`update public.workspaces set plan_id = 'starter', plan_started_at = now()
+               where id = ${workspaceId} and plan_id is null`;
       const [project] = await tx<{ id: string }[]>`
         select id from public.projects
         where workspace_id = ${workspaceId} and brand_name = ${SMOKE_PROJECT} and status = 'active'

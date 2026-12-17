@@ -47,6 +47,18 @@ describe('the audit log in words (SP-32)', () => {
       'Priya Shah asked to delete the workspace on 14 Jan 2027',
     ],
     [entry('workspace.deletion_cancelled', 'u1', null), 'Priya Shah cancelled the workspace’s deletion'],
+    [
+      entry('plan.chosen', 'u1', 'w1', {
+        plan: 'trial',
+        plan_name: '14-day trial',
+        ends_at: '2026-12-30T09:00:00.123456+00:00',
+      }),
+      'Priya Shah started the 14-day trial, ending 30 Dec 2026',
+    ],
+    [
+      entry('plan.chosen', 'u1', 'w1', { plan: 'free', plan_name: 'Free', ends_at: null }),
+      'Priya Shah chose the Free plan',
+    ],
     [entry('billing.changed', null, null), 'The system: billing.changed'],
   ])('%#: %s', (row, words) => {
     expect(describeAuditEntry(row, names)).toBe(words);

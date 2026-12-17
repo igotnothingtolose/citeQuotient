@@ -356,6 +356,8 @@ export const WORKER_TABLES = [
   'domain_classes',
   'llm_batches',
 ] as const;
+/** Step 07's plans: anyone reads the public ones (for /pricing), signed-in people every one; no one writes. */
+export const PUBLIC_TABLES = ['plans'] as const;
 export const FOUNDER_TABLES = [
   'platform_admins',
   'ops_flags',

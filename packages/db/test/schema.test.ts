@@ -14,6 +14,8 @@ import {
   METRIC_NAMES,
   METRIC_STATES,
   NOISE_METRICS,
+  PLAN_AUDIENCES,
+  PLAN_KINDS,
   PROVIDER_QUEUES,
   PROVIDERS,
   SOURCE_SUBTYPES,
@@ -78,12 +80,15 @@ const STEP_06_WORKSPACE = ['metric_requests', 'metric_values'];
 /** Step 06's platform-wide noise parameters, from every workspace's answers (no workspace data). */
 const STEP_06_SHARED = ['noise_params'];
 
-const SHARED = [...STEP_04_SHARED, ...STEP_05_SHARED, ...STEP_06_SHARED];
+/** Step 07's plans: prices and limits, the same for everyone (F8-20). */
+const STEP_07_SHARED = ['plans'];
+
+const SHARED = [...STEP_04_SHARED, ...STEP_05_SHARED, ...STEP_06_SHARED, ...STEP_07_SHARED];
 
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 06)', () => {
+describe('the schema (steps 03 to 07)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [...STEP_03, ...STEP_04_WORKSPACE, ...STEP_05_WORKSPACE, ...STEP_06_WORKSPACE, ...SHARED].sort(),
@@ -209,6 +214,32 @@ describe('the schema (steps 03 to 06)', () => {
   it('takes markets and languages from the Phase 1 scope in @cq/core (SC-03)', () => {
     expect(schema.market.enumValues).toEqual([...MARKETS]);
     expect(schema.language.enumValues).toEqual([...LANGUAGES]);
+  });
+
+  it('holds plans as data: prices in minor units per currency, limits, and the kinds from @cq/core (F8-20)', () => {
+    expect(schema.planKind.enumValues).toEqual([...PLAN_KINDS]);
+    expect(schema.planAudience.enumValues).toEqual([...PLAN_AUDIENCES]);
+    expect(columnsOf('plans')).toEqual(
+      expect.arrayContaining([
+        'price_inr_minor',
+        'price_usd_minor',
+        'price_gbp_minor',
+        'projects_limit',
+        'prompts_limit',
+        'daily_prompts_limit',
+        'audits_limit',
+        'tracking',
+        'white_label',
+        'days',
+      ]),
+    );
+    expect(columnsOf('workspaces')).toEqual(
+      expect.arrayContaining(['plan_id', 'plan_started_at', 'plan_ends_at', 'custom_limits']),
+    );
+    // The rows themselves are data, written by a migration rather than by code (R-23).
+    for (const id of ['free', 'brand', 'starter', 'growth', 'scale', 'trial', 'pilot']) {
+      expect(migrations).toMatch(new RegExp(`\\('${id}', '`));
+    }
   });
 
   it('keeps prompt history in the table itself (F2-20)', () => {

@@ -58,6 +58,8 @@ export interface WorkspaceSpec {
   readonly type: 'agency' | 'brand';
   readonly name: string;
   readonly billingCountry: string;
+  /** The plan's id in the plans table (step 07): its limits must leave room for the projects below. */
+  readonly plan: string;
   readonly owner: PersonKey;
   readonly members: readonly { readonly person: PersonKey; readonly role: 'admin' | 'member' }[];
   readonly pendingInvites: readonly { readonly email: string; readonly role: 'admin' | 'member' }[];
@@ -260,6 +262,8 @@ export const NORTHLIGHT: WorkspaceSpec = {
   type: 'agency',
   name: 'Northlight Digital',
   billingCountry: 'IN',
+  // The prototype's plan: four of Agency Starter's five client projects, 93 of its 100 prompts.
+  plan: 'starter',
   owner: 'priya',
   members: [
     { person: 'arjun', role: 'admin' },
@@ -275,6 +279,7 @@ export const BRINDLE_BRAND: WorkspaceSpec = {
   type: 'brand',
   name: 'Brindle Pet Foods',
   billingCountry: 'GB',
+  plan: 'brand',
   owner: 'tom',
   members: [{ person: 'lucy', role: 'member' }],
   pendingInvites: [{ email: 'ellie@brindle.example', role: 'member' }],

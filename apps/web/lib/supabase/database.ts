@@ -1,5 +1,5 @@
 import type { LegalDocument } from '@cq/config/legal';
-import type { Language, Market } from '@cq/core';
+import type { Language, Market, PlanAudience, PlanKind } from '@cq/core';
 
 /**
  * The part of the database the web app reaches through the Data API, written by hand in the shape
@@ -39,10 +39,62 @@ export type WorkspaceRow = {
   name: string;
   billing_country: string;
   plan_id: string | null;
+  plan_started_at: string | null;
+  /** When a trial or pilot ends; null for plans that run until changed. */
+  plan_ends_at: string | null;
+  /** The founders' limits for this workspace over its plan's (Agency Scale deals, pilots). */
+  custom_limits: Record<string, number | null> | null;
   status: WorkspaceStatus;
   deletion_requested_at: string | null;
   deletion_scheduled_for: string | null;
   created_at: string;
+};
+
+/** Step 07: a plan, as data (F8-20). Prices are monthly, in minor units; a null limit is not limited. */
+export type PlanRow = {
+  id: string;
+  name: string;
+  kind: PlanKind;
+  audience: PlanAudience;
+  sort: number;
+  is_public: boolean;
+  self_serve: boolean;
+  price_inr_minor: number | null;
+  price_usd_minor: number | null;
+  price_gbp_minor: number | null;
+  projects_limit: number | null;
+  prompts_limit: number | null;
+  daily_prompts_limit: number | null;
+  audits_limit: number | null;
+  tracking: boolean;
+  white_label: boolean;
+  days: number | null;
+  blurb: string;
+  features: string[];
+  created_at: string;
+  updated_at: string;
+};
+
+/** plan_usage: a workspace's plan, its limits and what counts against them (step 07 section 4.4). */
+export type PlanUsageRow = {
+  plan_id: string | null;
+  plan_name: string | null;
+  kind: PlanKind | null;
+  tracking: boolean | null;
+  white_label: boolean | null;
+  started_at: string | null;
+  ends_at: string | null;
+  ended: boolean | null;
+  projects_limit: number | null;
+  prompts_limit: number | null;
+  daily_prompts_limit: number | null;
+  audits_limit: number | null;
+  projects_used: number;
+  prompts_used: number;
+  daily_prompts_used: number;
+  audits_used: number;
+  period_start: string | null;
+  period_end: string | null;
 };
 
 export type MemberRow = {
@@ -222,8 +274,10 @@ export type Database = {
         Update: Never;
         Relationships: [];
       };
-      /** Changed only through create_workspace and the deletion functions. */
+      /** Changed only through create_workspace, choose_plan and the deletion functions. */
       workspaces: ReadOnly<WorkspaceRow>;
+      /** Anyone reads the public plans; signed-in people read every plan. Only migrations change them. */
+      plans: ReadOnly<PlanRow>;
       members: {
         Row: MemberRow;
         /** People join only through create_workspace and accept_invite. */
@@ -271,6 +325,9 @@ export type Database = {
         Returns: PromptRow;
       };
       list_workspace_members: { Args: { p_workspace_id: string }; Returns: TeamMemberRow[] };
+      /** The Owner's first plan: the 14-day trial or the Free plan (paid plans start with payment). */
+      choose_plan: { Args: { p_workspace_id: string; p_plan_id: string }; Returns: WorkspaceRow };
+      plan_usage: { Args: { p_workspace_id: string }; Returns: PlanUsageRow[] };
       /** Founders only: the workers' monitor applies the decision to the queue (decision S04-08). */
       request_dead_letter_action: {
         Args: { p_id: string; p_action: 'retry' | 'discard' };
@@ -295,6 +352,8 @@ export type Database = {
       brand_role: BrandRole;
       alert_kind: AlertKind;
       dead_letter_state: DeadLetterState;
+      plan_kind: PlanKind;
+      plan_audience: PlanAudience;
     };
     CompositeTypes: Never;
   };

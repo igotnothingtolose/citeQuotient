@@ -128,9 +128,13 @@ interface Person {
   readonly supabase: AppSupabase;
 }
 
-/** A confirmed account, made through the sign-up form and its email link, signed in. */
-async function person(label: string, name: string): Promise<Person> {
-  const email = `${label}-${randomUUID().slice(0, 8)}@web-test.example`;
+/**
+ * A confirmed account, made through the sign-up form and its email link, signed in. Each person
+ * gets an email domain of their own, since a domain has one free workspace (F8-17), unless they
+ * share a colleague's.
+ */
+async function person(label: string, name: string, domain?: string): Promise<Person> {
+  const email = `${label}-${randomUUID().slice(0, 8)}@${domain ?? `${randomUUID().slice(0, 8)}.web-test.example`}`;
   const signedUp = await signUp(
     { supabase: browser(), ip: nextIp(), origin: SITE },
     { name, email, password: PASSWORD, consent: 'yes' },
@@ -184,14 +188,16 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
   let owner: Person;
   let admin: Person;
   let member: Person;
+  let brandOwner: Person;
   let workspace: Workspace;
   let subject: string;
 
   beforeAll(async () => {
-    [owner, admin, member] = await Promise.all([
+    [owner, admin, member, brandOwner] = await Promise.all([
       person('owner', 'Priya Shah'),
       person('admin', 'Arjun Mehta'),
       person('member', 'Sana Iqbal'),
+      person('brand', 'Tom Hale'),
     ]);
   }, 120_000);
 
@@ -210,25 +216,91 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
       expect.objectContaining({ id: workspace.id, role: 'owner', type: 'agency', status: 'active' }),
     ]);
     expect(await fetchMyWorkspaces(member.supabase, member.id)).toEqual([]);
+
+    // Nothing can be added until the Owner chooses a plan; then the trial runs for 14 days (step 07).
+    const early = await untyped(owner.supabase)
+      .from('projects')
+      .insert({ workspace_id: workspace.id, brand_name: 'Too early', market: 'IN', language: 'en' })
+      .select('id')
+      .single();
+    expect(early.error?.hint).toBe('no_plan');
+    const chosen = await owner.supabase.rpc('choose_plan', {
+      p_workspace_id: workspace.id,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
+    expect(chosen.data).toMatchObject({ id: workspace.id, plan_id: 'trial' });
+    const { plan_started_at: started, plan_ends_at: ends } = chosen.data!;
+    expect(Date.parse(ends!) - Date.parse(started!)).toBe(14 * 86_400_000);
   });
 
   it('gives a brand workspace exactly one project', async () => {
-    const created = await createWorkspace(owner.supabase, { type: 'brand', name: 'Acme', country: 'GB' });
+    const created = await createWorkspace(brandOwner.supabase, {
+      type: 'brand',
+      name: 'Acme',
+      country: 'GB',
+    });
     if (!created.ok) throw new Error(created.error);
+    const plan = await brandOwner.supabase.rpc('choose_plan', {
+      p_workspace_id: created.workspace.id,
+      p_plan_id: 'trial',
+    });
+    expect(plan.error).toBeNull();
     const project = { workspace_id: created.workspace.id, market: 'UK', language: 'en', status: 'active' };
-    const first = await untyped(owner.supabase)
+    const first = await untyped(brandOwner.supabase)
       .from('projects')
       .insert({ ...project, brand_name: 'Acme' })
       .select('id')
       .single();
     expect(first.error).toBeNull();
-    const second = await untyped(owner.supabase)
+    const second = await untyped(brandOwner.supabase)
       .from('projects')
       .insert({ ...project, brand_name: 'Acme Two' })
       .select('id')
       .single();
     expect(second.error?.hint).toBe('brand_workspace_has_project');
-    expect((await fetchProjects(owner.supabase, created.workspace.id)).map((p) => p.name)).toEqual(['Acme']);
+    expect((await fetchProjects(brandOwner.supabase, created.workspace.id)).map((p) => p.name)).toEqual([
+      'Acme',
+    ]);
+  });
+
+  it('gives an email domain one free workspace, and shows each workspace its own plan (F8-17, F8-20)', async () => {
+    const second = await createWorkspace(owner.supabase, {
+      type: 'agency',
+      name: 'Second Agency',
+      country: 'IN',
+    });
+    if (!second.ok) throw new Error(second.error);
+    const again = await owner.supabase.rpc('choose_plan', {
+      p_workspace_id: second.workspace.id,
+      p_plan_id: 'trial',
+    });
+    expect(again.error?.hint).toBe('free_workspace_taken');
+    const paid = await owner.supabase.rpc('choose_plan', {
+      p_workspace_id: second.workspace.id,
+      p_plan_id: 'starter',
+    });
+    expect(paid.error?.hint).toBe('payment_required');
+
+    // The plans are data, readable without a session for /pricing.
+    const anonymous = browser();
+    const { data: plans } = await anonymous.from('plans').select('id, price_inr_minor').order('sort');
+    expect(plans).toEqual([
+      { id: 'free', price_inr_minor: 0 },
+      { id: 'brand', price_inr_minor: 299_900 },
+      { id: 'starter', price_inr_minor: 999_900 },
+      { id: 'growth', price_inr_minor: 2_499_900 },
+      { id: 'scale', price_inr_minor: null },
+      { id: 'trial', price_inr_minor: 0 },
+    ]);
+
+    const usage = await owner.supabase.rpc('plan_usage', { p_workspace_id: workspace.id });
+    expect(usage.error).toBeNull();
+    expect(usage.data).toEqual([
+      expect.objectContaining({ plan_id: 'trial', projects_limit: 1, projects_used: 0, audits_limit: 1 }),
+    ]);
+    const outsider = await member.supabase.rpc('plan_usage', { p_workspace_id: workspace.id });
+    expect(outsider.error?.hint).toBe('not_member');
   });
 
   it('invites by email, and the link lets only the invited address join, once (SP-06)', async () => {
@@ -325,7 +397,8 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
 
     expect(await json(await billingResponse(asOwner, workspace.id))).toMatchObject({
       status: 200,
-      body: { billing_country: 'IN', plan: null, status: 'active' },
+      // The Owner started the trial before these tests (step 07).
+      body: { billing_country: 'IN', plan: 'trial', status: 'active' },
     });
     expect((await billingResponse(asAdmin, workspace.id)).status).toBe(403);
     expect((await billingResponse(asMember, workspace.id)).status).toBe(403);
@@ -426,6 +499,7 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
       'member.removed',
       'workspace.deletion_requested',
       'workspace.deletion_cancelled',
+      'plan.chosen',
     ]) {
       expect(actions, action).toContain(action);
     }
@@ -441,6 +515,9 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
     expect(words).toContain(`${owner.name} created the workspace`);
     expect(words).toContain(`${admin.name} joined as Admin`);
     expect(words).toContain(`${owner.name} removed ${member.name}`);
+    expect(words).toContainEqual(
+      expect.stringMatching(new RegExp(`^${owner.name} started the 14-day trial, ending `)),
+    );
   });
 
   it('saves an edited prompt as a new version, branded when it names the client (F2-03, F2-20)', async () => {

@@ -30,10 +30,19 @@ export async function inRolledBackTransaction(
     });
 }
 
-/** Adds a person to Supabase Auth's users table (enough for foreign keys and auth.uid()). */
-export async function createUser(tx: Tx, name: string): Promise<TestUser> {
-  const user = { id: randomUUID(), email: `${name}.${randomUUID().slice(0, 8)}@example.com` };
-  await tx`insert into auth.users (id, email, aud, role) values (${user.id}, ${user.email}, 'authenticated', 'authenticated')`;
+/**
+ * Adds a person to Supabase Auth's users table (enough for foreign keys and auth.uid()). `confirmed`
+ * marks the email address verified, which choosing a free plan and starting an audit need (step 07);
+ * `domain` gives the address a domain of the test's choosing (one free workspace per domain).
+ */
+export async function createUser(
+  tx: Tx,
+  name: string,
+  { confirmed = false, domain = 'example.com' }: { confirmed?: boolean; domain?: string } = {},
+): Promise<TestUser> {
+  const user = { id: randomUUID(), email: `${name}.${randomUUID().slice(0, 8)}@${domain}` };
+  await tx`insert into auth.users (id, email, aud, role, email_confirmed_at)
+           values (${user.id}, ${user.email}, 'authenticated', 'authenticated', ${confirmed ? new Date() : null})`;
   return user;
 }
 
@@ -75,11 +84,17 @@ export interface Workspace {
   readonly type: 'agency' | 'brand';
 }
 
+/**
+ * A workspace its owner created, on a plan (step 07): Agency Growth by default, the most generous
+ * plan people can have, so tests that are not about limits never meet one. `null` leaves it
+ * without a plan, as sign-up does until the Owner chooses one.
+ */
 export async function createWorkspace(
   tx: Tx,
   owner: TestUser,
   type: 'agency' | 'brand',
   name: string,
+  plan: string | null = 'growth',
 ): Promise<Workspace> {
   const [row] = await asUser(
     tx,
@@ -87,6 +102,8 @@ export async function createWorkspace(
     (sql) => sql<Workspace[]>`select id, type from public.create_workspace(${type}, ${name}, 'IN')`,
   );
   if (!row) throw new Error('create_workspace returned nothing');
+  if (plan)
+    await tx`update public.workspaces set plan_id = ${plan}, plan_started_at = now() where id = ${row.id}`;
   return row;
 }
 

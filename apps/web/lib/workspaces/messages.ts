@@ -30,6 +30,27 @@ export const WORKSPACE_MESSAGES = {
   promptText: 'Enter the prompt, up to 500 characters.',
   promptNotFound: 'That prompt is not in this project.',
   promptSuperseded: 'Someone edited this prompt since you opened it. Reload to see the new version.',
+  // Step 07: plans, limits and the free-plan controls.
+  emailNotVerified: 'Confirm your email address first: open the link we sent you, then try again.',
+  emailInvalid: 'Your account’s email address cannot start a free plan. Write to us and we will sort it out.',
+  freeWorkspaceTaken:
+    'Your email domain already has a free workspace. Ask its Owner to invite you, or choose a paid plan.',
+  noPlan: 'Choose a plan for this workspace first.',
+  planEnded: 'This workspace’s trial has ended. Choose a plan to add more; nothing has been deleted.',
+  planAlreadyChosen: 'This workspace already has a plan.',
+  planUnavailable: 'That plan is not available for this workspace.',
+  paymentRequired:
+    'Paid plans start with payment, which is not open yet. Start the 14-day trial; your data stays when you choose a plan.',
+  limitProjects:
+    'You’ve reached your plan’s projects. Upgrade to add more; tracking for your current projects keeps running either way.',
+  limitPrompts:
+    'You’ve reached your plan’s prompts. Upgrade to add more; tracking for your current prompts keeps running either way.',
+  limitDailyPrompts:
+    'You’ve reached your plan’s daily prompts. Upgrade for more, or keep this prompt weekly.',
+  limitAudits: 'You’ve used your plan’s audits for now. Upgrade for more.',
+  freeAuditRateAccount: 'You’ve started as many free audits as we allow in a day. Try again tomorrow.',
+  freeAuditRateDomain: 'That domain has had as many free audits as we allow in a day. Try again tomorrow.',
+  auditDomain: 'Enter the domain to audit.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -59,6 +80,38 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.promptNotFound;
     case 'prompt_superseded':
       return WORKSPACE_MESSAGES.promptSuperseded;
+    case 'not_member':
+      return WORKSPACE_MESSAGES.notYours;
+    case 'email_not_verified':
+      return WORKSPACE_MESSAGES.emailNotVerified;
+    case 'email_invalid':
+      return WORKSPACE_MESSAGES.emailInvalid;
+    case 'free_workspace_taken':
+      return WORKSPACE_MESSAGES.freeWorkspaceTaken;
+    case 'no_plan':
+      return WORKSPACE_MESSAGES.noPlan;
+    case 'plan_ended':
+      return WORKSPACE_MESSAGES.planEnded;
+    case 'plan_already_chosen':
+      return WORKSPACE_MESSAGES.planAlreadyChosen;
+    case 'plan_unavailable':
+      return WORKSPACE_MESSAGES.planUnavailable;
+    case 'payment_required':
+      return WORKSPACE_MESSAGES.paymentRequired;
+    case 'limit_projects':
+      return WORKSPACE_MESSAGES.limitProjects;
+    case 'limit_prompts':
+      return WORKSPACE_MESSAGES.limitPrompts;
+    case 'limit_daily_prompts':
+      return WORKSPACE_MESSAGES.limitDailyPrompts;
+    case 'limit_audits':
+      return WORKSPACE_MESSAGES.limitAudits;
+    case 'free_audit_rate_account':
+      return WORKSPACE_MESSAGES.freeAuditRateAccount;
+    case 'free_audit_rate_domain':
+      return WORKSPACE_MESSAGES.freeAuditRateDomain;
+    case 'audit_domain':
+      return WORKSPACE_MESSAGES.auditDomain;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }
