@@ -88,11 +88,6 @@ export const POLICY_PAGES = {
       },
     ],
   },
-  pricing: {
-    title: 'Pricing',
-    summary: 'Plans for agencies and for brands.',
-    sections: [{ heading: 'Plans', body: 'Plans and prices will be listed here soon.' }],
-  },
 } as const satisfies Record<string, PolicyPage>;
 
 export type PolicyName = keyof typeof POLICY_PAGES;
