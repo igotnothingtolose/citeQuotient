@@ -339,6 +339,14 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.setup_requests set input = 'taken.com' where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.setup_requests where workspace_id = ${b.workspaceId}`,
   },
+  schedule_slots: {
+    serviceOnly: true,
+    select: (tx) => tx`select slot_key from public.schedule_slots`,
+    insert: (tx) =>
+      tx`insert into public.schedule_slots (slot_key, hour_of_week) values (${sha256Hex('forged slot')}, 0)`,
+    update: (tx) => tx`update public.schedule_slots set hour_of_week = 0`,
+    remove: (tx) => tx`delete from public.schedule_slots`,
+  },
   llm_batches: {
     serviceOnly: true,
     select: (tx) => tx`select id from public.llm_batches`,

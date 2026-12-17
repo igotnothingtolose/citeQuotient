@@ -1,4 +1,4 @@
-import { ENGINES, RUNS_PER_CHECK } from '../scope';
+import { DAILY_RUNS_PER_CHECK, ENGINES, RUNS_PER_CHECK } from '../scope';
 import type { MetricAnswer } from './input';
 
 /*
@@ -13,14 +13,14 @@ export const DAYS_PER_MONTH = 30;
 export function monthlyAnswers(input: {
   readonly weeklyPrompts: number;
   readonly dailyPrompts: number;
-  /** Runs per daily check; the founders chose 1 (FD-05), step 08 adds the constant. */
-  readonly dailyRuns: number;
+  /** Runs per daily check: once a day (FD-05) unless given, as the requirements' example runs them 3 times. */
+  readonly dailyRuns?: number;
   readonly weeklyRuns?: number;
   readonly engines?: number;
 }): { readonly weekly: number; readonly daily: number; readonly total: number } {
   const engines = input.engines ?? ENGINES.length;
   const weekly = input.weeklyPrompts * (input.weeklyRuns ?? RUNS_PER_CHECK) * engines * WEEKS_PER_MONTH;
-  const daily = input.dailyPrompts * input.dailyRuns * engines * DAYS_PER_MONTH;
+  const daily = input.dailyPrompts * (input.dailyRuns ?? DAILY_RUNS_PER_CHECK) * engines * DAYS_PER_MONTH;
   return { weekly, daily, total: weekly + daily };
 }
 

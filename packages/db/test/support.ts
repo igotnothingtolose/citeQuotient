@@ -302,4 +302,5 @@ export async function fillOperations(tx: Tx, founder: TestUser): Promise<void> {
   await tx`insert into public.ops_snapshots (queues, daily_spend_micros) values ('{}', 1200)`;
   await tx`insert into public.dead_letters (queue, job_id, job_name, error, attempts)
            values ('collect', ${randomUUID()}, 'collect', 'boom', 8)`;
+  await tx`insert into public.schedule_slots (slot_key, hour_of_week) values (${sha256Hex(randomUUID())}, 58)`;
 }

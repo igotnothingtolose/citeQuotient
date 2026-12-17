@@ -86,12 +86,21 @@ const STEP_07_WORKSPACE = ['setup_requests'];
 /** Step 07's plans: prices and limits, the same for everyone (F8-20). */
 const STEP_07_SHARED = ['plans'];
 
-const SHARED = [...STEP_04_SHARED, ...STEP_05_SHARED, ...STEP_06_SHARED, ...STEP_07_SHARED];
+/** Step 08's weekly slot of each tracked question, across workspaces: the scheduler's alone (F2-07, SP-16). */
+const STEP_08_SHARED = ['schedule_slots'];
+
+const SHARED = [
+  ...STEP_04_SHARED,
+  ...STEP_05_SHARED,
+  ...STEP_06_SHARED,
+  ...STEP_07_SHARED,
+  ...STEP_08_SHARED,
+];
 
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 07)', () => {
+describe('the schema (steps 03 to 08)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [

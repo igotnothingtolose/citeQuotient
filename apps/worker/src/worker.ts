@@ -17,6 +17,7 @@ import { collectTask } from './pipeline/collect';
 import type { CollectJobData, Enqueue, ExtractJobData, NewJob, PipelineContext } from './pipeline/context';
 import { monitor, type QueueOps } from './pipeline/monitor';
 import { RECOVER_EVERY_MS, SWEEP_EVERY_MS, recoverFailedPingbacks, sweep } from './pipeline/recovery';
+import { checksDue } from './pipeline/schedule';
 import { submitDue } from './pipeline/submit';
 
 export { QUEUE_PREFIX };
@@ -45,9 +46,11 @@ export type ScheduleTiming = { readonly every: number } | { readonly pattern: st
 /** How often the setup job looks for guided setup's requests. */
 export const SETUP_EVERY_MS = 2_000;
 
-/** Repeatable jobs (SP-08): steps 08 and 13 add the check and report schedules. */
+/** Repeatable jobs (SP-08): step 13 adds the report schedule. */
 export const SCHEDULES = [
   { queue: 'submit', name: JOB_NAMES.submitDue, every: 30_000 },
+  /** Tracking checks are opened from the database every minute (step 08, decision S08-01). */
+  { queue: 'submit', name: JOB_NAMES.checksDue, every: 60_000 },
   { queue: 'collect', name: JOB_NAMES.sweep, every: SWEEP_EVERY_MS },
   { queue: 'collect', name: JOB_NAMES.recover, every: RECOVER_EVERY_MS },
   { queue: 'extract', name: JOB_NAMES.extractBatchSubmit, every: 15 * 60_000 },
@@ -132,7 +135,11 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
     const ctx: PipelineContext = { ...setup.context, enqueue: enqueueOn(queues) };
     const ops = queueOps(queues);
     const processors: Partial<Record<QueueName, (job: Job, token?: string) => Promise<unknown>>> = {
-      submit: (job) => (job.name === JOB_NAMES.submitDue ? submitDue(ctx) : unknownJob(job)),
+      submit: (job) => {
+        if (job.name === JOB_NAMES.submitDue) return submitDue(ctx);
+        if (job.name === JOB_NAMES.checksDue) return checksDue(ctx);
+        return unknownJob(job);
+      },
       collect: (job, token) => collectProcessor(ctx, job, token),
       extract: (job) =>
         extractProcessor({ db: ctx.db, models: setup.models ?? NO_MODELS, now: ctx.now, log: ctx.log }, job),

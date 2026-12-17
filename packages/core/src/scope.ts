@@ -48,6 +48,12 @@ export const LANGUAGE_LABELS: Readonly<Record<Language, string>> = {
 /** Every prompt runs this many times on each engine per check (F2-19). */
 export const RUNS_PER_CHECK = 3;
 
+/**
+ * Agency Growth's daily prompts run once a day on each engine (FD-05, decision D5; SP-37). The one
+ * place to change it: the scheduler, the volume and cost figures and the daily range rule read it.
+ */
+export const DAILY_RUNS_PER_CHECK = 1;
+
 export function isEngine(value: string): value is Engine {
   return (ENGINES as readonly string[]).includes(value);
 }

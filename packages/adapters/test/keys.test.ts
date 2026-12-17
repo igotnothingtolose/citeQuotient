@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cacheKey, hourBucket, parseTag, tagFor, uniqueKey, type AnswerRequest } from '../src';
+import { cacheKey, hourBucket, parseTag, slotKey, tagFor, uniqueKey, type AnswerRequest } from '../src';
 
 const request: AnswerRequest = {
   engine: 'chatgpt',
@@ -41,6 +41,23 @@ describe('cache key (section 4.6)', () => {
   it('buckets by the UTC hour', () => {
     expect(hourBucket(new Date('2026-12-15T23:30:00+05:30'))).toBe('2026-12-15T18');
     expect(() => hourBucket(new Date(Number.NaN))).toThrow(RangeError);
+  });
+});
+
+describe('slot key (step 08, F2-07)', () => {
+  it('names the question whatever the engine and hour, so every project asking it shares a slot', () => {
+    expect(slotKey(request)).toMatch(/^[0-9a-f]{64}$/);
+    expect(slotKey({ ...request, engine: 'gemini' } as AnswerRequest)).toBe(slotKey(request));
+    expect(slotKey({ ...request, prompt_text: `  ${request.prompt_text} ` })).toBe(slotKey(request));
+    expect(slotKey(request)).not.toBe(cacheKey(request, at));
+  });
+
+  it('changes with the prompt, location, language and device', () => {
+    const base = slotKey(request);
+    expect(slotKey({ ...request, prompt_text: 'best crm for real estate in India' })).not.toBe(base);
+    expect(slotKey({ ...request, location_code: 2840 })).not.toBe(base);
+    expect(slotKey({ ...request, language_code: 'hi' })).not.toBe(base);
+    expect(slotKey({ ...request, device: 'mobile' })).not.toBe(base);
   });
 });
 
