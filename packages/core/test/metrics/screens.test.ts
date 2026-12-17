@@ -3,8 +3,11 @@ import {
   DEFAULT_NOISE,
   ENGINES,
   findMetric,
+  latestCheck,
   materialiseWeek,
   phraseCounts,
+  promptRowChecks,
+  rollupChecks,
   type CheckInput,
   type Engine,
   type MetricAnswer,
@@ -269,5 +272,41 @@ describe('how AI describes each brand (F2-13)', () => {
     expect(panel('mention_rate')?.result).toMatchObject({ numerator: 12, denominator: 12 });
     expect(panel('phrases')?.detail).toEqual({ phrases: [{ text: 'affordable', count: 12 }] });
     expect(findMetric(rows, { week: WEEK, metric: 'phrases', brand_id: CLIENT })?.branded).toBe(false);
+  });
+});
+
+describe('the checks behind a number (F2-17): the answers screen reads what the metric layer read', () => {
+  const check = (id: string, prompt: string, day: string) => ({ id, prompt_id: prompt, checked_on: day });
+  // A weekly prompt checked on Monday; a daily prompt checked Friday to Thursday (S06-06).
+  const weekly = check('w1', 'weekly', '2026-11-30');
+  const days = [
+    '2026-11-27',
+    '2026-11-28',
+    '2026-11-29',
+    '2026-11-30',
+    '2026-12-01',
+    '2026-12-02',
+    '2026-12-03',
+  ].map((day, index) => check(`d${index}`, 'daily', day));
+  const ofWeek = days.filter((day) => day.checked_on >= '2026-11-30');
+  const isDaily = (prompt: string) => prompt === 'daily';
+
+  it('rolls up every weekly check and a daily prompt’s last 3 checks of the week', () => {
+    expect(rollupChecks([weekly, ...ofWeek], isDaily).map((c) => c.id)).toEqual(['w1', 'd4', 'd5', 'd6']);
+  });
+
+  it('reads a daily prompt’s own row over its last 3 days, from before the week too', () => {
+    const monday = days[3];
+    if (!monday) throw new Error('fixture');
+    expect(promptRowChecks(days, monday, true).map((c) => c.id)).toEqual(['d1', 'd2', 'd3']);
+    expect(promptRowChecks(days, weekly, false)).toEqual([weekly]);
+    // Two checks on one day keep the metric layer's order: by day, then id.
+    const late = check('d9', 'daily', '2026-12-03');
+    expect(promptRowChecks([...days, late], late, true).map((c) => c.id)).toEqual(['d5', 'd6', 'd9']);
+  });
+
+  it('takes a prompt’s latest check of the week, as its row on the screens does', () => {
+    expect(latestCheck(ofWeek)?.id).toBe('d6');
+    expect(latestCheck([])).toBeUndefined();
   });
 });

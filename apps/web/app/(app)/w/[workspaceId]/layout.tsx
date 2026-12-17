@@ -12,6 +12,7 @@ import {
 } from '../../../../lib/workspaces/roles';
 import { CancelDeletion } from '../../settings-forms';
 import '../../shell.css';
+import '../../tracking.css';
 import { Notice } from '../../shell/parts';
 import { Shell, type ShellWorkspace } from '../../shell/shell';
 

@@ -23,7 +23,7 @@ export function json(status: number, body: unknown): Response {
   return Response.json(body, { status, headers: NO_STORE });
 }
 
-async function workspaceFor(
+export async function workspaceFor(
   caller: Caller,
   workspaceId: string,
   allowed: (role: MemberRole) => boolean,

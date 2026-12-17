@@ -27,6 +27,7 @@ import {
 } from '../src/pipeline';
 import {
   DATABASE_URL,
+  asAnon,
   asUser,
   createUser,
   createWorkspace,
@@ -444,6 +445,91 @@ describe('daily prompts (step 08 section 4.4, decision S06-06)', () => {
           row.brand_id === alice.rows.clientBrandId,
       );
       expect(week?.result).toMatchObject({ numerator: 4 * 2, denominator: 4 * 2, runs: 2 });
+    });
+  });
+});
+
+describe('the answers behind a number (step 08, F2-17)', () => {
+  interface Behind {
+    check_id: string;
+    engine: Engine;
+    run_index: number;
+    status: string;
+    model_label: string | null;
+    markdown: string;
+    extraction_status: string;
+    brands: StoredBrand[];
+    total: string;
+  }
+  const behind = (
+    as: Tx,
+    projectId: string,
+    checkIds: readonly string[],
+    {
+      engine = null as Engine | null,
+      brand = null as string | null,
+      phrase = null as string | null,
+      limit = 25,
+      offset = 0,
+    } = {},
+  ) =>
+    as<Behind[]>`
+      select check_id, engine, run_index, status, model_label, markdown, extraction_status, brands, total::text
+      from public.answers_behind(${projectId}, ${as.array([...checkIds])}::uuid[], ${engine}::public.engine,
+                                 ${brand}::uuid, ${phrase}, ${limit}, ${offset})`;
+
+  it('lists the given checks’ answers to members only, filtered by engine, brand and phrase', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      // Run 1 of each engine names the client; the rival is named in every run.
+      const { checkId, answerIds } = await weekCheck(tx, alice, WEEK, (_engine, run) => run === 1);
+      const other = await weekCheck(tx, alice, addWeeks(WEEK, 1), () => true);
+      // ChatGPT's first answer calls the client "Affordable  pricing", spaced and capitalised its own way.
+      await tx`
+        update public.extractions
+        set brands = jsonb_set(brands, '{0,phrases}', '["Affordable  pricing", "basic reporting"]')
+        where answer_id = ${answerIds[0]!}`;
+
+      const all = await asUser(tx, alice.user, (as) => behind(as, alice.rows.projectId, [checkId]));
+      expect(all).toHaveLength(ENGINES.length * RUNS_PER_CHECK);
+      expect(new Set(all.map((row) => row.check_id))).toEqual(new Set([checkId]));
+      expect(all.every((row) => row.total === String(ENGINES.length * RUNS_PER_CHECK))).toBe(true);
+      expect(all.find((row) => row.engine === 'gemini')).toMatchObject({
+        status: 'ok',
+        model_label: 'gemini-3-pro',
+        markdown: 'An answer.',
+        extraction_status: 'complete',
+      });
+
+      const page = await asUser(tx, alice.user, (as) =>
+        behind(as, alice.rows.projectId, [checkId], { limit: 5, offset: 10 }),
+      );
+      expect(page.map((row) => row.total)).toEqual(['12', '12']);
+      const gemini = await asUser(tx, alice.user, (as) =>
+        behind(as, alice.rows.projectId, [checkId], { engine: 'gemini' }),
+      );
+      expect(gemini.map((row) => row.run_index).sort()).toEqual([1, 2, 3]);
+      const named = await asUser(tx, alice.user, (as) =>
+        behind(as, alice.rows.projectId, [checkId], { brand: alice.rows.clientBrandId }),
+      );
+      expect(named.map((row) => row.run_index)).toEqual(ENGINES.map(() => 1));
+      const phrase = await asUser(tx, alice.user, (as) =>
+        behind(as, alice.rows.projectId, [checkId], {
+          brand: alice.rows.clientBrandId,
+          phrase: 'affordable pricing',
+        }),
+      );
+      expect(phrase.map((row) => [row.engine, row.run_index])).toEqual([['chatgpt', 1]]);
+      const both = await asUser(tx, alice.user, (as) =>
+        behind(as, alice.rows.projectId, [checkId, other.checkId], { engine: 'chatgpt' }),
+      );
+      expect(both).toHaveLength(2 * RUNS_PER_CHECK);
+
+      // Another workspace's member sees nothing, even with the right ids; without a session it is refused.
+      expect(await asUser(tx, bob.user, (as) => behind(as, alice.rows.projectId, [checkId]))).toEqual([]);
+      expect(await asUser(tx, bob.user, (as) => behind(as, bob.rows.projectId, [checkId]))).toEqual([]);
+      await expect(asAnon(tx, (as) => behind(as, alice.rows.projectId, [checkId]))).rejects.toThrow(DENIED);
     });
   });
 });

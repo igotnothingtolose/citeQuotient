@@ -1,5 +1,15 @@
 import type { LegalDocument } from '@cq/config/legal';
-import type { Language, Market, PlanAudience, PlanKind } from '@cq/core';
+import type {
+  AnswerStatus,
+  Engine,
+  ExtractionStatus,
+  Language,
+  Market,
+  PlanAudience,
+  PlanKind,
+  StoredBrand,
+  StoredMetricValue,
+} from '@cq/core';
 
 /**
  * The part of the database the web app reaches through the Data API, written by hand in the shape
@@ -318,6 +328,49 @@ export type DeadLetterRow = {
   resolved_at: string | null;
 };
 
+// Step 08: tracking. The screens read the metric layer's stored rows (SP-34) and the checks they
+// rest on; the workers write both.
+
+/** An interface's fields as a plain object type, which supabase-js can index (see the note at the top). */
+type Plain<T> = { [K in keyof T]: T[K] };
+
+/** A metric layer row as `metric_values` stores it (`storedMetricValue` and `metricRowOf` in @cq/core). */
+export type MetricValueRow = Plain<StoredMetricValue & { id: number; computed_at: string }>;
+
+export type CheckStatus = 'open' | 'complete' | 'partial';
+
+export type CheckRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  prompt_version_id: string;
+  scheduled_for: string;
+  posted_at: string;
+  closed_at: string | null;
+  status: CheckStatus;
+  runs_expected: number;
+  runs_returned: number;
+  is_branded: boolean;
+  created_at: string;
+};
+
+/** One answer the answers screen lists (answers_behind): the run, the answer and this project's extraction. */
+export type AnswerBehindRow = {
+  check_id: string;
+  prompt_version_id: string;
+  engine: Engine;
+  run_index: number;
+  answer_id: string | null;
+  answered_at: string | null;
+  status: AnswerStatus | null;
+  model_label: string | null;
+  captured_at: string | null;
+  markdown: string | null;
+  extraction_status: ExtractionStatus | null;
+  brands: StoredBrand[] | null;
+  total: number;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -398,6 +451,8 @@ export type Database = {
       ops_alerts: ReadOnly<OpsAlertRow>;
       ops_snapshots: ReadOnly<OpsSnapshotRow>;
       dead_letters: ReadOnly<DeadLetterRow>;
+      metric_values: ReadOnly<MetricValueRow>;
+      checks: ReadOnly<CheckRow>;
     };
     Views: Never;
     Functions: {
@@ -450,6 +505,19 @@ export type Database = {
         };
         Returns: WorkspaceRow;
       };
+      /** Step 08 (F2-17): the answers of these checks, a page at a time, as the caller may read them. */
+      answers_behind: {
+        Args: {
+          p_project_id: string;
+          p_check_ids: string[];
+          p_engine?: Engine | null;
+          p_brand_id?: string | null;
+          p_phrase?: string | null;
+          p_limit?: number;
+          p_offset?: number;
+        };
+        Returns: AnswerBehindRow[];
+      };
       /** Founders only: a trial or pilot runs some days longer. */
       admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };
     };
@@ -472,6 +540,10 @@ export type Database = {
       plan_audience: PlanAudience;
       setup_request_kind: SetupRequestKind;
       setup_request_state: SetupRequestState;
+      engine: Engine;
+      answer_status: AnswerStatus;
+      check_status: CheckStatus;
+      extraction_status: ExtractionStatus;
     };
     CompositeTypes: Never;
   };

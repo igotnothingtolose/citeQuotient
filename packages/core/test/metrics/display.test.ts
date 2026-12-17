@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   basisWords,
+  changeDirection,
   changeWithVerdict,
   changeWords,
   formatCount,
@@ -12,6 +13,7 @@ import {
   monthlyCost,
   numberValue,
   stateValue,
+  verdictPill,
   type MetricValue,
 } from '../../src';
 
@@ -139,5 +141,52 @@ describe('the planned cost of tracking (F2-18)', () => {
     ]);
     const daily = monthlyCost({ weeklyPrompts: 270, dailyPrompts: 30 });
     expect([daily.answers, formatDollars(daily.micros)]).toEqual([17629, '$29.97']);
+  });
+});
+
+describe('verdict pills (F2-11, DR-02)', () => {
+  const at = (value: number | null, verdict?: MetricValue['verdict']) =>
+    ({ value, verdict }) as Pick<MetricValue, 'value' | 'verdict'>;
+
+  it('says which way a real change went: a higher rate is better, a higher position number worse', () => {
+    expect(changeDirection('mention_rate', 0.4, 0.3)).toBe('better');
+    expect(changeDirection('mention_rate', 0.2, 0.3)).toBe('worse');
+    expect(changeDirection('average_position', 2.4, 3.1)).toBe('better');
+    expect(changeDirection('average_position', 3.4, 3.1)).toBe('worse');
+    expect(changeDirection('citation_rate', 0.3, 0.3)).toBe('none');
+    expect(verdictPill('mention_rate', at(0.214, 'real_change'), at(0.333))).toEqual({
+      text: 'Real change',
+      tone: 'worse',
+    });
+    expect(verdictPill('citation_rate', at(0.256, 'real_change'), at(0.129))).toEqual({
+      text: 'Real change',
+      tone: 'better',
+    });
+    expect(verdictPill('average_position', at(2.5, 'real_change'), at(3.4))).toEqual({
+      text: 'Real change',
+      tone: 'better',
+    });
+  });
+
+  it('names a swing, an early week and a baseline in words, never as a bare arrow', () => {
+    expect(verdictPill('mention_rate', at(0.381, 'within_normal_swing'), at(0.308))).toEqual({
+      text: 'Within normal swing',
+      tone: 'swing',
+    });
+    expect(verdictPill('mention_rate', at(0.381, 'too_early_to_tell'), at(0.308))?.text).toBe(
+      'Too early to tell',
+    );
+    expect(verdictPill('mention_rate', at(0.381, 'baseline'), at(0.308))?.text).toBe('Baseline');
+  });
+
+  it('shows no comparison without last week, and no pill without a value or a verdict', () => {
+    expect(verdictPill('mention_rate', at(0.381, 'baseline'), undefined)).toEqual({
+      text: 'No comparison',
+      tone: 'none',
+    });
+    expect(verdictPill('mention_rate', at(0.381, 'baseline'), at(null))?.text).toBe('No comparison');
+    expect(verdictPill('mention_rate', at(null), at(0.3))).toBeNull();
+    // A partial check's week has no verdict (S06-05): the change shows alone.
+    expect(verdictPill('mention_rate', at(0.381), at(0.308))).toBeNull();
   });
 });

@@ -134,3 +134,48 @@ export function mdcWords(prompts: number): string | null {
   const mdc = mdcForPrompts({ prompts });
   return mdc === null ? null : `${(mdc * 100).toFixed(1)} points`;
 }
+
+/** Which way a change went, as shown: a higher place is a smaller average position. */
+export type ChangeDirection = 'better' | 'worse' | 'none';
+
+export function changeDirection(metric: string, current: number, previous: number): ChangeDirection {
+  const difference = shownDifference(metric, current, previous);
+  if (difference === 0) return 'none';
+  const up = difference > 0;
+  return up !== isPosition(metric) ? 'better' : 'worse';
+}
+
+/** The verdict's pill, as the prototype draws it (F2-11): its words and its tone. */
+export interface VerdictPill {
+  readonly text: string;
+  readonly tone: 'better' | 'worse' | 'swing' | 'none';
+}
+
+/**
+ * A change's pill: "Real change" (better or worse), "Within normal swing", "Baseline", "Too early to
+ * tell", or "No comparison" without a value last week. A partial check has no verdict and no pill
+ * (F2-08), so it returns null; so does a value that is not a number this week.
+ */
+export function verdictPill(
+  metric: string,
+  current: Pick<MetricValue, 'value' | 'verdict'>,
+  previous: Pick<MetricValue, 'value'> | null | undefined,
+): VerdictPill | null {
+  if (current.value === null) return null;
+  if (previous?.value === null || previous?.value === undefined)
+    return { text: 'No comparison', tone: 'none' };
+  switch (current.verdict) {
+    case 'real_change': {
+      const direction = changeDirection(metric, current.value, previous.value);
+      return { text: 'Real change', tone: direction === 'worse' ? 'worse' : 'better' };
+    }
+    case 'within_normal_swing':
+      return { text: 'Within normal swing', tone: 'swing' };
+    case 'too_early_to_tell':
+      return { text: 'Too early to tell', tone: 'none' };
+    case 'baseline':
+      return { text: 'Baseline', tone: 'none' };
+    default:
+      return null;
+  }
+}

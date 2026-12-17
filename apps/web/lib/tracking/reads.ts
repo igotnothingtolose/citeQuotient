@@ -1,0 +1,175 @@
+import { metricRowOf, type Engine, type MetricName, type MetricRow } from '@cq/core';
+import type { CheckRow } from '../supabase/database';
+import type { AppSupabase } from '../supabase/server';
+import { addWeeks } from './filters';
+
+/*
+ * What the tracking screens read, with the signed-in person's session (SP-05): the metric layer's
+ * stored rows, as `metricRowOf` turns them back into its own rows, so a screen shows exactly what
+ * the metrics job computed and computes nothing itself (SP-34); the project's brands; and the
+ * checks behind a week.
+ */
+
+/** Rows per request: the Data API returns at most 1,000. */
+const PAGE = 1000;
+
+export interface ProjectBrand {
+  readonly id: string;
+  readonly name: string;
+  readonly role: 'client' | 'rival';
+}
+
+/** The project's brands (sub-brands count as brands of their own in the metrics, so they are left out). */
+export async function fetchProjectBrands(supabase: AppSupabase, projectId: string): Promise<ProjectBrand[]> {
+  const { data, error } = await supabase
+    .from('brands')
+    .select('id, name, role')
+    .eq('project_id', projectId)
+    .is('parent_brand_id', null)
+    .order('role')
+    .order('name');
+  if (error) throw new Error(`Could not read brands: ${error.message}`);
+  return data;
+}
+
+/** Which rows to read. `undefined` leaves a column unfiltered; null asks for null. */
+export interface RowQuery {
+  readonly weeks: readonly string[];
+  readonly metrics: readonly MetricName[];
+  readonly grain?: 'week' | 'prompt';
+  readonly engine?: Engine | null;
+  /** Rows of every engine, the overall row left out. */
+  readonly engines?: true;
+  readonly intent?: string | null;
+  /** Rows of every intent, the rows without one left out. */
+  readonly intents?: true;
+  readonly language?: string | null;
+  readonly languages?: true;
+  readonly branded?: boolean;
+  /** 'none' (the default): rows without a model label; 'split': only an engine's rows per label. */
+  readonly modelLabel?: 'none' | 'split' | 'any';
+  /** A brand's rows, the rows about the answers themselves (null), or both (`brandOrNone`). */
+  readonly brand?: string | null;
+  readonly brandOrNone?: string;
+  readonly prompt?: string;
+  readonly check?: string;
+}
+
+export async function fetchRows(supabase: AppSupabase, projectId: string, q: RowQuery): Promise<MetricRow[]> {
+  if (q.weeks.length === 0 || q.metrics.length === 0) return [];
+  const rows: MetricRow[] = [];
+  for (let from = 0; ; from += PAGE) {
+    let query = supabase
+      .from('metric_values')
+      .select('*')
+      .eq('project_id', projectId)
+      .in('week', [...q.weeks])
+      .in('metric', [...q.metrics])
+      .eq('grain', q.grain ?? 'week');
+    if (q.engine !== undefined)
+      query = q.engine === null ? query.is('engine', null) : query.eq('engine', q.engine);
+    if (q.engines) query = query.not('engine', 'is', null);
+    if (q.intent !== undefined)
+      query = q.intent === null ? query.is('intent', null) : query.eq('intent', q.intent);
+    if (q.intents) query = query.not('intent', 'is', null);
+    if (q.language !== undefined)
+      query = q.language === null ? query.is('language', null) : query.eq('language', q.language);
+    if (q.languages) query = query.not('language', 'is', null);
+    if (q.branded !== undefined) query = query.eq('branded', q.branded);
+    const labels = q.modelLabel ?? 'none';
+    if (labels === 'none') query = query.is('model_label', null);
+    if (labels === 'split') query = query.not('model_label', 'is', null);
+    if (q.brand !== undefined)
+      query = q.brand === null ? query.is('brand_id', null) : query.eq('brand_id', q.brand);
+    if (q.brandOrNone !== undefined) query = query.or(`brand_id.eq.${q.brandOrNone},brand_id.is.null`);
+    if (q.prompt !== undefined) query = query.eq('prompt_version_id', q.prompt);
+    if (q.check !== undefined) query = query.eq('check_id', q.check);
+    const { data, error } = await query.order('id').range(from, from + PAGE - 1);
+    if (error) throw new Error(`Could not read metric values: ${error.message}`);
+    rows.push(...data.map((row) => metricRowOf(row)));
+    if (data.length < PAGE) return rows;
+  }
+}
+
+/**
+ * The weeks with numbers for the project, newest first: those with the client's overall mention
+ * rate, which every computed week has (a number or the reason there is none).
+ */
+export async function fetchMetricWeeks(
+  supabase: AppSupabase,
+  projectId: string,
+  clientBrandId: string,
+  limit = 104,
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from('metric_values')
+    .select('week')
+    .eq('project_id', projectId)
+    .eq('grain', 'week')
+    .eq('metric', 'mention_rate')
+    .eq('brand_id', clientBrandId)
+    .eq('branded', false)
+    .is('engine', null)
+    .is('intent', null)
+    .is('language', null)
+    .is('model_label', null)
+    .order('week', { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`Could not read the weeks: ${error.message}`);
+  return [...new Set(data.map((row) => row.week))];
+}
+
+/** The project's closed checks scheduled from one day up to (not including) another, oldest first. */
+export async function fetchChecksBetween(
+  supabase: AppSupabase,
+  projectId: string,
+  from: string,
+  to: string,
+  promptVersionId?: string,
+): Promise<CheckRow[]> {
+  const checks: CheckRow[] = [];
+  for (let start = 0; ; start += PAGE) {
+    let query = supabase
+      .from('checks')
+      .select('*')
+      .eq('project_id', projectId)
+      .neq('status', 'open')
+      .gte('scheduled_for', `${from}T00:00:00Z`)
+      .lt('scheduled_for', `${to}T00:00:00Z`);
+    if (promptVersionId !== undefined) query = query.eq('prompt_version_id', promptVersionId);
+    const { data, error } = await query
+      .order('scheduled_for')
+      .order('id')
+      .range(start, start + PAGE - 1);
+    if (error) throw new Error(`Could not read checks: ${error.message}`);
+    checks.push(...data);
+    if (data.length < PAGE) return checks;
+  }
+}
+
+/** The project's closed checks scheduled in a week, oldest first. */
+export const fetchWeekChecks = (
+  supabase: AppSupabase,
+  projectId: string,
+  week: string,
+): Promise<CheckRow[]> => fetchChecksBetween(supabase, projectId, week, addWeeks(week, 1));
+
+/** One check of the project, or null. */
+export async function fetchCheck(
+  supabase: AppSupabase,
+  projectId: string,
+  checkId: string,
+): Promise<CheckRow | null> {
+  const { data, error } = await supabase
+    .from('checks')
+    .select('*')
+    .eq('project_id', projectId)
+    .eq('id', checkId)
+    .maybeSingle();
+  if (error) throw new Error(`Could not read the check: ${error.message}`);
+  return data;
+}
+
+/** The day (UTC) a check was scheduled for, as the metric layer keys it. */
+export const checkedOn = (check: Pick<CheckRow, 'scheduled_for'>): string =>
+  new Date(check.scheduled_for).toISOString().slice(0, 10);

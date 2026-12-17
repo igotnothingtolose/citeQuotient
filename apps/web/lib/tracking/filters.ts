@@ -1,0 +1,187 @@
+import { ENGINES, LANGUAGES, TILE_METRICS, type Engine, type Language, type TileMetric } from '@cq/core';
+import type { PromptIntent } from '../supabase/database';
+import { isUuid } from '../workspaces/ids';
+
+/*
+ * The tracking screens' filters, carried in the address (F2-12, F2-15): engine, intent, language,
+ * prompt and dates (the week shown and how many weeks the trend covers), and the trend's metric.
+ * Anything malformed is dropped, so an edited address shows the default view rather than an error.
+ * No server imports: the client switcher reads these too.
+ */
+
+export const INTENTS: readonly PromptIntent[] = ['discovery', 'comparison', 'problem', 'price', 'brand'];
+
+export const INTENT_LABELS: Readonly<Record<PromptIntent, string>> = {
+  discovery: 'Discovery',
+  comparison: 'Comparison',
+  problem: 'Problem',
+  price: 'Price',
+  brand: 'Brand',
+};
+
+/** How many weeks the trend can cover; 12 by default. */
+export const TREND_WEEKS = [8, 12, 26, 52] as const;
+export const DEFAULT_TREND_WEEKS = 12;
+
+export interface TrackingFilters {
+  /** The Monday of the week shown; null for the latest week with numbers. */
+  readonly week: string | null;
+  readonly engine: Engine | null;
+  readonly intent: PromptIntent | null;
+  readonly language: Language | null;
+  /** One prompt version; its own rows replace the roll-ups. */
+  readonly prompt: string | null;
+  readonly weeks: number;
+  readonly metric: TileMetric;
+}
+
+export const NO_FILTERS: TrackingFilters = {
+  week: null,
+  engine: null,
+  intent: null,
+  language: null,
+  prompt: null,
+  weeks: DEFAULT_TREND_WEEKS,
+  metric: 'mention_rate',
+};
+
+type Params = Readonly<Record<string, string | string[] | undefined>> | URLSearchParams;
+
+function param(params: Params, key: string): string | null {
+  const value = params instanceof URLSearchParams ? params.get(key) : params[key];
+  const first = Array.isArray(value) ? value[0] : value;
+  return typeof first === 'string' && first !== '' ? first : null;
+}
+
+const oneOf = <T extends string>(list: readonly T[], value: string | null): T | null =>
+  value !== null && (list as readonly string[]).includes(value) ? (value as T) : null;
+
+/** A Monday as `YYYY-MM-DD`, or null. */
+export function mondayOf(value: string | null): string | null {
+  if (value === null || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const day = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(day.getTime()) || day.getUTCDay() !== 1 || day.toISOString().slice(0, 10) !== value
+    ? null
+    : value;
+}
+
+export function parseFilters(params: Params): TrackingFilters {
+  const weeks = Number(param(params, 'weeks'));
+  const prompt = param(params, 'prompt');
+  return {
+    week: mondayOf(param(params, 'week')),
+    engine: oneOf(ENGINES, param(params, 'engine')),
+    intent: oneOf(INTENTS, param(params, 'intent')),
+    language: oneOf(LANGUAGES, param(params, 'language')),
+    prompt: isUuid(prompt) ? prompt.toLowerCase() : null,
+    weeks: (TREND_WEEKS as readonly number[]).includes(weeks) ? weeks : DEFAULT_TREND_WEEKS,
+    metric: oneOf(TILE_METRICS, param(params, 'metric')) ?? 'mention_rate',
+  };
+}
+
+/** The address's query for these filters, defaults left out: "?week=2026-11-30&engine=gemini". */
+export function filterQuery(filters: TrackingFilters, change: Partial<TrackingFilters> = {}): string {
+  const next = { ...filters, ...change };
+  const query = new URLSearchParams();
+  if (next.week) query.set('week', next.week);
+  if (next.engine) query.set('engine', next.engine);
+  if (next.intent) query.set('intent', next.intent);
+  if (next.language) query.set('language', next.language);
+  if (next.prompt) query.set('prompt', next.prompt);
+  if (next.weeks !== DEFAULT_TREND_WEEKS) query.set('weeks', String(next.weeks));
+  if (next.metric !== 'mention_rate') query.set('metric', next.metric);
+  const text = query.toString();
+  return text === '' ? '' : `?${text}`;
+}
+
+/**
+ * What the client switcher carries to another client (F2-15): the same filters and dates. A prompt
+ * belongs to one project, so it stays behind.
+ */
+export function carriedQuery(params: Params): string {
+  return filterQuery({ ...parseFilters(params), prompt: null });
+}
+
+/** The Monday `weeks` weeks after (or before, when negative) a Monday. */
+export function addWeeks(week: string, weeks: number): string {
+  return new Date(Date.parse(`${week}T00:00:00Z`) + weeks * 7 * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** The Monday of the week (UTC) a moment falls in; weeks run Monday to Sunday. */
+export function weekOf(at: Date): string {
+  const day = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate()));
+  const back = (day.getUTCDay() + 6) % 7;
+  return new Date(day.getTime() - back * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** What the answers screen lists (F2-17): the answers behind one number. */
+export interface AnswersQuery {
+  readonly week: string | null;
+  readonly engine: Engine | null;
+  readonly intent: PromptIntent | null;
+  readonly language: Language | null;
+  readonly prompt: string | null;
+  /** The branded panel's answers instead of the headline's. */
+  readonly branded: boolean;
+  /** Only answers naming this brand. */
+  readonly brand: string | null;
+  /** Only answers using this phrase about `brand`. */
+  readonly phrase: string | null;
+  /** One check's answers (a prompt table cell). */
+  readonly check: string | null;
+  readonly page: number;
+}
+
+export const ALL_ANSWERS: AnswersQuery = {
+  week: null,
+  engine: null,
+  intent: null,
+  language: null,
+  prompt: null,
+  branded: false,
+  brand: null,
+  phrase: null,
+  check: null,
+  page: 1,
+};
+
+/** Longest phrase a link carries; phrases are a few words (SP-20). */
+const MAX_PHRASE = 200;
+
+export function parseAnswersQuery(params: Params): AnswersQuery {
+  const brand = param(params, 'brand');
+  const check = param(params, 'check');
+  const phrase = param(params, 'phrase');
+  const page = Number(param(params, 'page'));
+  const filters = parseFilters(params);
+  return {
+    week: filters.week,
+    engine: filters.engine,
+    intent: filters.intent,
+    language: filters.language,
+    prompt: filters.prompt,
+    branded: param(params, 'branded') === '1',
+    brand: isUuid(brand) ? brand.toLowerCase() : null,
+    phrase: isUuid(brand) && phrase !== null && phrase.length <= MAX_PHRASE ? phrase : null,
+    check: isUuid(check) ? check.toLowerCase() : null,
+    page: Number.isInteger(page) && page >= 1 && page <= 10_000 ? page : 1,
+  };
+}
+
+/** The address of the answers behind a number, from the project's own address. */
+export function answersHref(projectBase: string, query: Partial<AnswersQuery>): string {
+  const q = { ...ALL_ANSWERS, ...query };
+  const search = new URLSearchParams();
+  if (q.week) search.set('week', q.week);
+  if (q.engine) search.set('engine', q.engine);
+  if (q.intent) search.set('intent', q.intent);
+  if (q.language) search.set('language', q.language);
+  if (q.prompt) search.set('prompt', q.prompt);
+  if (q.branded) search.set('branded', '1');
+  if (q.brand) search.set('brand', q.brand);
+  if (q.brand && q.phrase) search.set('phrase', q.phrase);
+  if (q.check) search.set('check', q.check);
+  if (q.page > 1) search.set('page', String(q.page));
+  const text = search.toString();
+  return `${projectBase}/answers${text === '' ? '' : `?${text}`}`;
+}

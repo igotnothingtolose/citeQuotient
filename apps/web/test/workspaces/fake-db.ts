@@ -86,8 +86,12 @@ export function fakeDb() {
       is: (column: string, value: unknown) => filter('is', column, value),
       not: (column: string, operator: string, value: unknown) => filter(`not.${operator}`, column, value),
       in: (column: string, value: unknown) => filter('in', column, value),
+      gte: (column: string, value: unknown) => filter('gte', column, value),
+      lt: (column: string, value: unknown) => filter('lt', column, value),
+      or: (value: string) => filter('or', 'or', value),
       order: (column: string, value?: unknown) => filter('order', column, value),
       limit: (count: number) => filter('limit', 'limit', count),
+      range: (from: number, to: number) => filter('range', 'range', [from, to]),
       single() {
         query.single = 'single';
         return chain;
