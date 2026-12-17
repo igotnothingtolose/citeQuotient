@@ -204,7 +204,7 @@ describe('the Gate 1 comparison (section 4.6)', () => {
     expect(stored).toContain('Live check: 6 prompts (A01, A03, A07, B01, B04, C01)');
   });
 
-  // The whole command over all 360 stored answers: a quarter second here, about 5 s on a busy GitHub runner.
+  // The whole command over all 360 stored answers: up to 5.7 s on a busy GitHub runner, past Vitest's 5 s.
   it('runs on the stored answers from the command line and copies the result for committing', async () => {
     const { run, lines, root } = cli();
     expect(await run('gate1', 'compare')).toBe(0);
@@ -216,6 +216,7 @@ describe('the Gate 1 comparison (section 4.6)', () => {
     ).toEqual(REVIEW.map((r) => r[2]));
   }, 30_000);
 
+  // Whole commands over the stored answers: up to 2.8 s on a busy GitHub runner, over half Vitest's 5 s.
   it('reads a repeat week against the new live check, once both exist', async () => {
     const { run, lines, root } = cli();
     expect(await run('gate1', 'compare', '--week', '3')).toBe(2);
@@ -244,7 +245,7 @@ describe('the Gate 1 comparison (section 4.6)', () => {
       '| AI Mode | 21/27 = 78% | 78% | meets (floor 68%) | 7/8 = 88% | 88% | meets (floor 78%) |',
     );
     expect(existsSync(path.join(root, 'docs-data', 'gate1', 'week-3', 'gate1_comparison.csv'))).toBe(true);
-  });
+  }, 30_000);
 });
 
 describe('the Gate 1 capture, for a live check on a day with no repeat post', () => {
@@ -258,6 +259,7 @@ describe('the Gate 1 capture, for a live check on a day with no repeat post', ()
     );
   });
 
+  // Whole commands over the stored answers: up to 2.8 s on a busy GitHub runner, over half Vitest's 5 s.
   it('plans, then compares the capture with --capture', async () => {
     const { run, lines, root } = cli();
     expect(await run('gate1', 'plan', '--week', '4')).toBe(0);
@@ -276,7 +278,7 @@ describe('the Gate 1 capture, for a live check on a day with no repeat post', ()
     expect(await run('gate1', 'compare', '--week', '4', '--live', newCheck, '--capture')).toBe(0);
     expect(lines.join('\n')).toContain('### Gate 1 live-check comparison: the Gate 1 capture of week 4');
     expect(lines.join('\n')).toContain('| AI Overviews | 20/27 = 74% | 74% | 14/14 = 100% | 100% |');
-  });
+  }, 30_000);
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -569,6 +571,7 @@ describe('the Hindi code test (section 4.4)', () => {
     expect(lines.at(-1)).toBe('Next: pnpm week1 hindi fetch');
   });
 
+  // The whole report over the stored answers: up to 4.7 s on a busy GitHub runner, near Vitest's 5 s.
   it('reports a collected run against the stored en answers, and commits no answer text', async () => {
     const { run, lines, root } = cli();
     // Stand-in for a collected run: the stored answers of the 12 prompts, with one task that failed.
@@ -611,7 +614,7 @@ describe('the Hindi code test (section 4.4)', () => {
     for (const name of readdirSync(committed)) {
       expect(readFileSync(path.join(committed, name), 'utf8')).not.toContain(a10.slice(0, 80));
     }
-  });
+  }, 30_000);
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -639,6 +642,7 @@ describe('the mobile test (section 4.5)', () => {
     ]);
   });
 
+  // The whole report over the stored answers: up to 3.7 s on a busy GitHub runner, near Vitest's 5 s.
   it('reports a collected run against the stored desktop answers', async () => {
     const { run, root } = cli();
     const runDir = path.join(root, 'runs', 'mobile');
@@ -660,5 +664,5 @@ describe('the mobile test (section 4.5)', () => {
       /\| AI Overviews \| mobile 90\/90, desktop 90\/90 \| mobile 90\/90, desktop 90\/90 \| mobile (\d\.\d), desktop \1 \| (\d+)\/\2 \(100%\) \|/,
     );
     expect(existsSync(path.join(runDir, 'side_by_side.md'))).toBe(false);
-  });
+  }, 30_000);
 });
