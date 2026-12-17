@@ -968,3 +968,112 @@ describe('the founders’ workspace tools on /admin (section 4.6, Gate 2)', () =
     });
   });
 });
+
+describe('a downgrade (step 08 section 4.3, decision S08-08)', () => {
+  const promptAt = (
+    tx: Tx,
+    workspaceId: string,
+    projectId: string,
+    text: string,
+    createdAt: string,
+    schedule: 'weekly' | 'daily' = 'weekly',
+    rank: number | null = null,
+  ) =>
+    tx<{ id: string }[]>`
+      insert into public.prompts
+        (workspace_id, project_id, text, intent, language, country, schedule, priority_rank, created_at)
+      values (${workspaceId}, ${projectId}, ${text}, 'discovery', 'en', 'IN', ${schedule}, ${rank}, ${createdAt})
+      returning id`.then(([row]) => row!.id);
+
+  const states = (tx: Tx, workspaceId: string) =>
+    tx<{ id: string; status: string; schedule: string }[]>`
+      select id, status::text, schedule::text from public.prompts where workspace_id = ${workspaceId}`.then(
+      (rows) => Object.fromEntries(rows.map((row) => [row.id, `${row.status} ${row.schedule}`])),
+    );
+
+  it('pauses the lowest-priority prompts over the new plan’s limit and makes daily ones weekly, keeping history', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'growth');
+      const project = await addProject(tx, owner, ws.id, 'Corvana');
+      const a = await promptAt(
+        tx,
+        ws.id,
+        project,
+        'best crm for small business in india',
+        '2026-11-01T00:00:00Z',
+      );
+      const b = await promptAt(
+        tx,
+        ws.id,
+        project,
+        'crm with whatsapp integration',
+        '2026-11-02T00:00:00Z',
+        'daily',
+      );
+      const c = await promptAt(
+        tx,
+        ws.id,
+        project,
+        'corvana vs pipeloop',
+        '2026-11-05T00:00:00Z',
+        'weekly',
+        1,
+      );
+      const d = await promptAt(
+        tx,
+        ws.id,
+        project,
+        'crm under 1000 a month',
+        '2026-11-03T00:00:00Z',
+        'daily',
+        2,
+      );
+      const e = await promptAt(tx, ws.id, project, 'cheapest crm in india', '2026-11-04T00:00:00Z');
+
+      // Limits lowered by hand on the same plan stop nothing (S07-02).
+      await setLimits(tx, ws.id, { prompts: 3, daily_prompts: 1 });
+      expect(await states(tx, ws.id)).toEqual({
+        [a]: 'active weekly',
+        [b]: 'active daily',
+        [c]: 'active weekly',
+        [d]: 'active daily',
+        [e]: 'active weekly',
+      });
+
+      // Moving to Agency Starter (no daily prompts) with a deal's 3 prompts: both daily prompts go
+      // weekly, then the ranked prompts and the oldest stay; the newest unranked ones pause.
+      await tx`update public.workspaces set plan_id = 'starter', custom_limits = ${tx.json({ prompts: 3 })}
+               where id = ${ws.id}`;
+      expect(await states(tx, ws.id)).toEqual({
+        [a]: 'active weekly',
+        [b]: 'paused weekly',
+        [c]: 'active weekly',
+        [d]: 'active weekly',
+        [e]: 'paused weekly',
+      });
+      expect(await usage(tx, owner, ws.id)).toMatchObject({ prompts_used: 3, daily_prompts_used: 0 });
+      const [entry] = await tx<{ action: string; details: Record<string, unknown> }[]>`
+        select action, details from public.audit_log
+        where workspace_id = ${ws.id} and action = 'plan.prompts_fitted'`;
+      expect(entry).toEqual({
+        action: 'plan.prompts_fitted',
+        details: {
+          plan: 'starter',
+          prompts_limit: 3,
+          daily_prompts_limit: 0,
+          paused: [b, e].sort(),
+          made_weekly: [b, d].sort(),
+        },
+      });
+      // Nothing is deleted, and an upgrade resumes nothing by itself.
+      await tx`update public.workspaces set plan_id = 'growth', custom_limits = null where id = ${ws.id}`;
+      expect(Object.keys(await states(tx, ws.id))).toHaveLength(5);
+      expect(await states(tx, ws.id)).toMatchObject({ [b]: 'paused weekly', [e]: 'paused weekly' });
+      const [count] = await tx<{ entries: number }[]>`
+        select count(*)::int as entries from public.audit_log
+        where workspace_id = ${ws.id} and action = 'plan.prompts_fitted'`;
+      expect(count).toEqual({ entries: 1 });
+    });
+  });
+});

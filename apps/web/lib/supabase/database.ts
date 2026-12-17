@@ -424,12 +424,19 @@ export type Database = {
       };
       prompts: {
         Row: PromptRow;
-        Insert: Never;
+        /** The prompt screen's Add prompt (step 08, F2-02): the columns members may write. */
+        Insert: Pick<PromptRow, 'workspace_id' | 'project_id' | 'text' | 'intent' | 'language' | 'country'> &
+          Partial<Pick<PromptRow, 'schedule' | 'priority_rank' | 'status' | 'is_branded'>>;
         /**
-         * Re-marking by the client's names (step 08, F2-03). Text changes only through
-         * edit_prompt_text, which keeps the history (F2-20).
+         * Pausing, resuming, intent and schedule (step 08, F2-02), and re-marking by the client's
+         * names (F2-03). Text changes only through edit_prompt_text, which keeps the history (F2-20).
          */
-        Update: { is_branded?: boolean };
+        Update: Partial<
+          Pick<
+            PromptRow,
+            'intent' | 'language' | 'country' | 'schedule' | 'priority_rank' | 'status' | 'is_branded'
+          >
+        >;
         Relationships: [];
       };
       audit_log: ReadOnly<AuditLogRow>;

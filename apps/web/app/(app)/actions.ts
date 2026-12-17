@@ -26,6 +26,7 @@ import {
   type TeamContext,
 } from '../../lib/workspaces/flows';
 import { addClientAlias, aliasNotice, removeClientAlias } from '../../lib/workspaces/aliases';
+import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/workspaces/prompt-flows';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { choosePlan } from '../../lib/workspaces/plans';
@@ -262,18 +263,71 @@ export async function acceptInviteAction(_previous: FormState, formData: FormDat
 
 // Prompts ------------------------------------------------------------------------------------------
 
+/**
+ * The Edit prompt dialog: intent and schedule change in place (step 08), then a new text saves the
+ * next version, which takes those settings with it (F2-20).
+ */
 export async function editPromptAction(_previous: FormState, formData: FormData): Promise<FormState> {
   const caller = await callerFor(formData);
   if (!isCaller(caller)) return caller;
-  const result = await editPromptText(caller.supabase, {
-    promptId: formData.get('promptId'),
-    text: formData.get('text'),
-  });
+  const promptId = formData.get('promptId');
+  const settings = formData.has('schedule')
+    ? await savePromptSettings(caller.supabase, caller.workspace.id, {
+        promptId,
+        intent: formData.get('intent'),
+        schedule: formData.get('schedule'),
+      })
+    : null;
+  if (settings && !settings.ok) return { error: settings.error };
+  if (settings?.changed) refresh(caller.workspace.id);
+  const result = await editPromptText(caller.supabase, { promptId, text: formData.get('text') });
   if (!result.ok) return { error: result.error };
-  if (!result.changed) return { notice: 'Nothing to save: the text is the same.' };
+  if (!result.changed)
+    return {
+      notice: settings?.changed ? 'Prompt settings saved.' : 'Nothing to save: the prompt is the same.',
+    };
   refresh(caller.workspace.id);
   return {
-    notice: `Saved as version ${result.version}${result.branded ? ', a branded prompt' : ''}. The old version stays in its history.`,
+    notice: `Saved as version ${result.version}${result.branded ? ', a branded prompt' : ''}. Its trend restarts at this edit; the old version stays in its history.`,
+  };
+}
+
+/** Adds a prompt from the prompt screen (F2-02); branded or not is worked out from the client's names. */
+export async function addPromptAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await addPrompt(caller.supabase, caller.workspace.id, {
+    projectId: formData.get('projectId'),
+    text: formData.get('text'),
+    intent: formData.get('intent'),
+    language: formData.get('language'),
+    country: formData.get('country'),
+    schedule: formData.get('schedule'),
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return {
+    notice: `Added${result.branded ? ' as a branded prompt, reported apart' : ''}. Its first answers come with the project’s next check.`,
+  };
+}
+
+/** Pauses or resumes the prompts chosen on the prompt screen; history is kept either way. */
+export async function promptStatusAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const status = formData.get('status');
+  const result = await setPromptStatus(caller.supabase, caller.workspace.id, {
+    promptIds: formData.getAll('promptId'),
+    status,
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  const prompts = `${result.changed} ${result.changed === 1 ? 'prompt' : 'prompts'}`;
+  return {
+    notice:
+      status === 'paused'
+        ? `${prompts} paused. History is kept; they stop counting from the next check.`
+        : `${prompts} resumed from the next check.`,
   };
 }
 
