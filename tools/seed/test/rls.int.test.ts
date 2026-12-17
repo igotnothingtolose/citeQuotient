@@ -419,6 +419,36 @@ describe('step 09: the evidence card and the cited domains (F3-10, F3-14)', () =
       refused(401, '42501'),
     );
   });
+
+  it('opens one answer of a client link’s own project without a session, and nothing else', async () => {
+    const mine = await suiteLink(workspaces.northlight.workspaceId);
+    const theirs = await suiteLink(workspaces.brindle.workspaceId);
+    const token = pipelineRows!.clientLinkTokens[workspaces.northlight.workspaceId]!;
+    const shared = (sharedToken: string, linkId: string) =>
+      api(null, 'POST', 'rpc/shared_evidence', { p_token: sharedToken, p_link_id: linkId });
+
+    const result = await shared(token, mine.id);
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({
+      state: 'answer',
+      agency: { name: NORTHLIGHT.name },
+      card: { link: { id: mine.id, project_id: mine.project_id } },
+    });
+    // The card as stored for it, never the raw file, cache key, costs or the link's hash (SP-33).
+    expect(JSON.stringify(result.body)).not.toMatch(/raw_object_key|cache_key|cost_micros|token_hash/);
+    // Another workspace's answer under this link: the agency's name, and no answer.
+    expect(await shared(token, theirs.id)).toEqual({
+      status: 200,
+      body: { state: 'missing', agency: { name: NORTHLIGHT.name } },
+    });
+    // A token nobody issued, or not a token at all: nothing, not even a name.
+    expect(await shared('A'.repeat(43), mine.id)).toEqual({ status: 200, body: null });
+    expect(await shared(`${token}x`, mine.id)).toEqual({ status: 200, body: null });
+    // Signed in to another workspace changes nothing: the link decides.
+    expect(
+      (await api(sessions.tom, 'POST', 'rpc/shared_evidence', { p_token: token, p_link_id: mine.id })).body,
+    ).toMatchObject({ state: 'answer', card: { link: { id: mine.id } } });
+  });
 });
 
 describe('step 07: the plans', () => {

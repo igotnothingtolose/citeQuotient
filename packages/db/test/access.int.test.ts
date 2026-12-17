@@ -339,6 +339,17 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.setup_requests set input = 'taken.com' where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.setup_requests where workspace_id = ${b.workspaceId}`,
   },
+  // Step 09: members read their client links, never the hashes; step 13 creates and revokes them.
+  client_links: {
+    select: (tx, b) =>
+      tx`select id, revoked_at from public.client_links where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.client_links (workspace_id, project_id, token_hash)
+         values (${b.workspaceId}, ${b.projectId}, ${sha256Hex('forged link')})`,
+    update: (tx, b) =>
+      tx`update public.client_links set revoked_at = now() where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.client_links where workspace_id = ${b.workspaceId}`,
+  },
   schedule_slots: {
     serviceOnly: true,
     select: (tx) => tx`select slot_key from public.schedule_slots`,
@@ -381,6 +392,9 @@ async function twoWorkspaces(tx: Tx) {
   await fillMetrics(tx, b.id, bRows, bPipeline);
   await fillOperations(tx, bob);
   await fillSetup(tx, bob, b.id, 'rivalagency.com');
+  // A client link to B's project (step 09), as step 13's reports will hold one.
+  await tx`insert into public.client_links (workspace_id, project_id, token_hash)
+           values (${b.id}, ${bRows.projectId}, ${sha256Hex('client link of B')})`;
   const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };
 }

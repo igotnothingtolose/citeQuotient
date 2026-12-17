@@ -1480,6 +1480,38 @@ export const scheduleSlots = pgTable(
   ],
 );
 
+// Evidence (step 09) ------------------------------------------------------------------------------
+// The read-only evidence route (section 4.4; F3-10): someone without an account opens one answer
+// of a project under a client link's unguessable token, in the agency's branding. Reports and the
+// live client view (step 13) each get a link; only a SHA-256 hash of its token is stored (S03-04).
+
+/** A link a client opens without signing in: the project's answers, one at a time, read-only. */
+export const clientLinks = pgTable(
+  'client_links',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    token_hash: text().notNull(),
+    created_by: uuid()
+      .default(sql`auth.uid()`)
+      .references(() => authUsers.id, { onDelete: 'set null' }),
+    created_at: createdAt(),
+    /** A revoked link opens nothing again; it shows the agency's name instead. */
+    revoked_at: at(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'client_links_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('client_links_token_hash_key').on(t.token_hash),
+    index('client_links_project_id_idx').on(t.project_id),
+    check('client_links_token_hash_format', sql`${t.token_hash} ~ '^[0-9a-f]{64}$'`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -1528,3 +1560,4 @@ export type NoiseParamRow = typeof noiseParams.$inferSelect;
 export type MetricRequest = typeof metricRequests.$inferSelect;
 export type SetupRequest = typeof setupRequests.$inferSelect;
 export type ScheduleSlot = typeof scheduleSlots.$inferSelect;
+export type ClientLink = typeof clientLinks.$inferSelect;

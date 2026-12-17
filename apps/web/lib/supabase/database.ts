@@ -434,6 +434,24 @@ export type CitedDomainRow = {
   urls: number;
 };
 
+/** A link a client opens without signing in (step 09 section 4.4), as members may read it. */
+export type ClientLinkRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  created_by: string | null;
+  created_at: string;
+  revoked_at: string | null;
+};
+
+/**
+ * One answer under a client link (shared_evidence): the card, or why there is none, with the
+ * agency's name for the page's branding. Null when no such link was ever issued.
+ */
+export type SharedEvidence =
+  | { state: 'answer'; agency: { name: string }; card: EvidenceRecord }
+  | { state: 'missing' | 'stopped'; agency: { name: string } };
+
 /** The flags the answers screen filters on (step 09, F3-05). */
 export type AnswerFlag = 'cited_not_named' | 'named_not_cited' | 'no_sources';
 
@@ -536,6 +554,8 @@ export type Database = {
       };
       /** Filed by the triggers, run by step 05's worker. */
       extraction_recomputes: ReadOnly<ExtractionRecomputeRow>;
+      /** Step 13's reports and live client view create and revoke them. */
+      client_links: ReadOnly<ClientLinkRow>;
     };
     Views: Never;
     Functions: {
@@ -617,6 +637,8 @@ export type Database = {
       };
       /** Step 09 (F3-14): every site the project's answers cite, per classification. */
       cited_domains: { Args: { p_project_id: string }; Returns: CitedDomainRow[] };
+      /** Step 09 (section 4.4): one answer under a client link, without a session. */
+      shared_evidence: { Args: { p_token: string; p_link_id: string }; Returns: SharedEvidence | null };
       /** Founders only: a trial or pilot runs some days longer. */
       admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };
     };

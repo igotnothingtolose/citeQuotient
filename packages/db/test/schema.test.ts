@@ -89,6 +89,9 @@ const STEP_07_SHARED = ['plans'];
 /** Step 08's weekly slot of each tracked question, across workspaces: the scheduler's alone (F2-07, SP-16). */
 const STEP_08_SHARED = ['schedule_slots'];
 
+/** Step 09's links a client opens one answer of a project with, without an account (section 4.4). */
+const STEP_09_WORKSPACE = ['client_links'];
+
 const SHARED = [
   ...STEP_04_SHARED,
   ...STEP_05_SHARED,
@@ -100,7 +103,7 @@ const SHARED = [
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 08)', () => {
+describe('the schema (steps 03 to 09)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [
@@ -109,6 +112,7 @@ describe('the schema (steps 03 to 08)', () => {
         ...STEP_05_WORKSPACE,
         ...STEP_06_WORKSPACE,
         ...STEP_07_WORKSPACE,
+        ...STEP_09_WORKSPACE,
         ...SHARED,
       ].sort(),
     );
