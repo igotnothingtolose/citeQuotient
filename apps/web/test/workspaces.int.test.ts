@@ -397,7 +397,8 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
 
     expect(await json(await billingResponse(asOwner, workspace.id))).toMatchObject({
       status: 200,
-      body: { billing_country: 'IN', plan: null, status: 'active' },
+      // The Owner started the trial before these tests (step 07).
+      body: { billing_country: 'IN', plan: 'trial', status: 'active' },
     });
     expect((await billingResponse(asAdmin, workspace.id)).status).toBe(403);
     expect((await billingResponse(asMember, workspace.id)).status).toBe(403);
