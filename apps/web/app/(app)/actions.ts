@@ -26,6 +26,7 @@ import {
   type TeamContext,
 } from '../../lib/workspaces/flows';
 import { addClientAlias, aliasNotice, removeClientAlias } from '../../lib/workspaces/aliases';
+import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
 import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/workspaces/prompt-flows';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
@@ -349,6 +350,30 @@ export async function aliasAction(_previous: FormState, formData: FormData): Pro
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: aliasNotice(removing ? 'removed' : 'added', result) };
+}
+
+// Domain labels (step 09, F3-14) -------------------------------------------------------------------
+// A label changes how a cited domain counts for the project; step 05 classifies the past answers
+// again and step 06 recomputes their weeks.
+
+export async function domainLabelAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const projectId = formData.get('projectId');
+  const result =
+    formData.get('intent') === 'remove'
+      ? await removeDomainLabel(caller.supabase, caller.workspace.id, {
+          projectId,
+          labelId: formData.get('labelId'),
+        })
+      : await setDomainLabel(caller.supabase, caller.workspace.id, {
+          projectId,
+          domain: formData.get('domain'),
+          choice: formData.get('label'),
+        });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: labelNotice(result) };
 }
 
 // Guided project setup (step 07) -------------------------------------------------------------------

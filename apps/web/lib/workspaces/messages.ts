@@ -35,6 +35,9 @@ export const WORKSPACE_MESSAGES = {
   aliasText: 'Enter a name of up to 120 characters on one line.',
   aliasTaken: 'That name already counts as the client.',
   aliasNotFound: 'That alias is no longer on the project. Reload to see its names.',
+  labelDomain: 'Enter a domain such as example.com.',
+  labelChoice: 'Choose how this domain counts. A rival must be one of this project’s rivals.',
+  labelChanged: 'That label changed meanwhile. Reload to see the project’s labels.',
   // Step 07: plans, limits and the free-plan controls.
   emailNotVerified: 'Confirm your email address first: open the link we sent you, then try again.',
   emailInvalid: 'Your account’s email address cannot start a free plan. Write to us and we will sort it out.',

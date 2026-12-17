@@ -158,6 +158,11 @@ describe('the evidence card at its permalink (F3-10)', () => {
     expect(page).toContain('5 Ledgerly Unknown, sent to review Neutral No phrase kept');
     expect(page).toContain('Sources (5)');
     expect(page).toContain('5 Google Business Profile: Briskly Technologies Rival profile');
+    // A website's class can be changed on Project setup (section 4.6); a business profile has no domain.
+    expect(html).toContain(`href="${BASE}/setup?relabel=bestcrmguide.in#domain-labels"`);
+    expect(html).toContain(`href="${BASE}/setup?relabel=pipeloop.com#domain-labels"`);
+    expect(page).toContain('Relabel bestcrmguide.in');
+    expect(html.match(/>Relabel</g)).toHaveLength(4);
     expect(page).toContain('Corvana is named and its own page is cited.');
     expect(page).toContain('Searches ChatGPT ran behind this answer best CRM software India 2026');
     expect(page).toContain('Copy permalink');

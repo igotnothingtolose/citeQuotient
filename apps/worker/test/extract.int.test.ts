@@ -113,7 +113,7 @@ async function extraction(tx: Tx, answerId: string, projectId: string) {
       llm_timing: string | null;
       brands: { name: string; role: string; found_by: string; sentiment: string | null }[];
       new_brands: { name: string }[];
-      citations: { site: string; class: string; subtype: string | null }[];
+      citations: { site: string; class: string; subtype: string | null; by: string }[];
       llm: { skipped: boolean; failure: string | null; calls: unknown[] };
       llm_queued: boolean;
       batch_id: string | null;
@@ -427,6 +427,61 @@ describe('recompute when a project changes its lists (F3-14, F4-07)', () => {
         finished: true,
       });
       expect(await recompute(deps)).toEqual({ projects: 0, updated: 0, queued: 0 });
+    });
+  });
+
+  it('applies the project’s domain labels to past answers, then asks for their week’s metrics (F3-14)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await project(tx, 'alice');
+      const model = new FakeModel();
+      const { deps, later } = await depsFor(tx, withModel(model));
+      const answerId = await answer(tx, alice, {
+        markdown: 'PipeLoop and Corvana both sell through partners.',
+        urls: ['https://pipeloop.com/partners', 'https://crmbazaar.in/listing/corvana'],
+      });
+      await extractAnswer(deps, { answerId, projectId: alice.projectId, workspaceId: alice.workspaceId });
+      const sources = async () =>
+        (await extraction(tx, answerId, alice.projectId))!.citations.map((citation) => [
+          citation.site,
+          citation.class,
+          citation.subtype,
+          citation.by,
+        ]);
+      expect((await sources()).map(([site, cls]) => [site, cls])).toEqual([
+        ['pipeloop.com', 'rival'],
+        ['crmbazaar.in', 'third_party'],
+      ]);
+      // The check closes and its week's metrics are computed.
+      await tx`update public.checks set status = 'complete', closed_at = now(), runs_returned = 1
+               where id = ${alice.checkId}`;
+      await tx`update public.metric_requests set started_at = now(), finished_at = now()
+               where project_id = ${alice.projectId} and finished_at is null`;
+      const calls = model.requests.length;
+      const usage = await llmUsage(tx, alice.workspaceId);
+
+      // The agency labels the rival's site third party (a partner) and a listings site a marketplace.
+      await tx`insert into public.project_domain_labels (workspace_id, project_id, domain, class)
+               values (${alice.workspaceId}, ${alice.projectId}, 'pipeloop.com', 'third_party')`;
+      await tx`insert into public.project_domain_labels (workspace_id, project_id, domain, class, subtype)
+               values (${alice.workspaceId}, ${alice.projectId}, 'crmbazaar.in', 'third_party', 'marketplace')`;
+      later(minutes(2));
+      expect(await recompute(deps)).toEqual({ projects: 1, updated: 1, queued: 0 });
+      expect(await sources()).toEqual([
+        ['pipeloop.com', 'third_party', null, 'label'],
+        ['crmbazaar.in', 'third_party', 'marketplace', 'label'],
+      ]);
+      // Labels re-map stored answers: no new LLM call and no new cost.
+      expect(model.requests.length).toBe(calls);
+      expect(await llmUsage(tx, alice.workspaceId)).toEqual(usage);
+      const [done] = await tx`
+        select reasons, extractions_updated, finished_at is not null as finished
+        from public.extraction_recomputes where project_id = ${alice.projectId}`;
+      expect(done).toEqual({ reasons: ['project_domain_labels'], extractions_updated: 1, finished: true });
+      // The changed answer asks step 06 for its week's metrics again.
+      expect(
+        await tx`select reasons from public.metric_requests
+                 where project_id = ${alice.projectId} and started_at is null`,
+      ).toEqual([{ reasons: ['extractions'] }]);
     });
   });
 

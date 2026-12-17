@@ -256,3 +256,118 @@ describe('one answer as the evidence card shows it (sections 4.1 and 4.4)', () =
     });
   });
 });
+
+describe('the project’s cited domains, for its Domain labels card (section 4.6, F3-14)', () => {
+  interface Cited {
+    site: string;
+    class: string;
+    brand_id: string | null;
+    subtype: string | null;
+    classified_by: string;
+    answers: string;
+    urls: string;
+  }
+  const domains = (as: Tx, projectId: string) =>
+    as<Cited[]>`
+      select site, class::text, brand_id, subtype::text, classified_by, answers::text, urls::text
+      from public.cited_domains(${projectId})`;
+
+  it('lists each cited site once per classification, with how many answers and URLs cite it, for members only', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      const client = alice.rows.clientBrandId;
+      const profile: StoredCitation = {
+        ...citation(4, 'https://maps.google.com/?cid=1', 'rival', alice.rows.rivalBrandId),
+        kind: 'business_profile',
+        title: 'PipeLoop',
+        by: 'profile',
+      };
+      const marketplace: StoredCitation = {
+        ...citation(2, 'https://www.amazon.in/crm', 'third_party'),
+        site: 'amazon.in',
+        subtype: 'marketplace',
+        by: 'label',
+      };
+      await check(tx, alice, [
+        {
+          engine: 'chatgpt',
+          run: 1,
+          brands: [],
+          citations: [
+            // One answer citing two of the client's pages counts once, with two URLs.
+            citation(1, 'https://corvana.com/features', 'own', client),
+            citation(2, 'https://corvana.com/pricing', 'own', client),
+            citation(3, 'https://pipeloop.com/pricing', 'rival', alice.rows.rivalBrandId),
+            profile,
+          ],
+          flags: {},
+        },
+        {
+          engine: 'chatgpt',
+          run: 2,
+          brands: [],
+          citations: [citation(1, 'https://corvana.com/', 'own', client), marketplace],
+          flags: {},
+        },
+        { engine: 'chatgpt', run: 3, brands: [], citations: [], flags: { no_sources: true } },
+        {
+          // A site split by a rival's product path: its product pages a rival, the rest third party.
+          engine: 'gemini',
+          run: 1,
+          brands: [],
+          citations: [
+            citation(1, 'https://pipeloop.com/crm', 'rival', alice.rows.rivalBrandId),
+            citation(2, 'https://pipeloop.com/blog', 'third_party'),
+          ],
+          flags: {},
+        },
+      ]);
+
+      const rows = await asUser(tx, alice.user, (as) => domains(as, alice.rows.projectId));
+      expect(rows).toEqual([
+        {
+          site: 'corvana.com',
+          class: 'own',
+          brand_id: client,
+          subtype: null,
+          classified_by: 'own_domain',
+          answers: '2',
+          urls: '3',
+        },
+        {
+          site: 'pipeloop.com',
+          class: 'rival',
+          brand_id: alice.rows.rivalBrandId,
+          subtype: null,
+          classified_by: 'rival_domain',
+          answers: '2',
+          urls: '2',
+        },
+        {
+          site: 'amazon.in',
+          class: 'third_party',
+          brand_id: null,
+          subtype: 'marketplace',
+          classified_by: 'label',
+          answers: '1',
+          urls: '1',
+        },
+        {
+          site: 'pipeloop.com',
+          class: 'third_party',
+          brand_id: null,
+          subtype: null,
+          classified_by: 'default',
+          answers: '1',
+          urls: '1',
+        },
+      ]);
+      // The business profile has no domain to label: it is not listed.
+      expect(rows.map((row) => row.site)).not.toContain('maps.google.com');
+
+      expect(await asUser(tx, bob.user, (as) => domains(as, alice.rows.projectId))).toEqual([]);
+      await expect(asAnon(tx, (as) => domains(as, alice.rows.projectId))).rejects.toThrow(DENIED);
+    });
+  });
+});
