@@ -386,6 +386,49 @@ describe('step 07: the plans', () => {
   });
 });
 
+describe('step 07: guided setup’s site checks', () => {
+  it('lets a member file a check for the own workspace and read it, but never write its result', async () => {
+    const own = workspaces.northlight.workspaceId;
+    const filed = await api(sessions.priya, 'POST', 'setup_requests', {
+      workspace_id: own,
+      kind: 'rival',
+      input: 'rivalco.com/crm',
+    });
+    try {
+      expect(filed.status).toBe(201);
+      const [row] = filed.body as Row[];
+      expect(row).toMatchObject({ workspace_id: own, kind: 'rival', state: 'pending', result: null });
+      const read = await api(
+        sessions.priya,
+        'GET',
+        `setup_requests?select=id,input&id=eq.${String(row!.id)}`,
+      );
+      expect(read).toEqual({ status: 200, body: [{ id: row!.id, input: 'rivalco.com/crm' }] });
+      // The state and result are the worker's, and so is who filed it.
+      expect(
+        await api(sessions.priya, 'PATCH', `setup_requests?id=eq.${String(row!.id)}`, {
+          state: 'done',
+          result: {},
+        }),
+      ).toEqual(DENIED);
+      expect(
+        await api(sessions.priya, 'POST', 'setup_requests', {
+          workspace_id: own,
+          kind: 'domain',
+          input: 'corvana.com',
+          state: 'done',
+          result: { verdict: 'ok' },
+        }),
+      ).toEqual(DENIED);
+      expect(await api(sessions.tom, 'GET', `setup_requests?select=id&id=eq.${String(row!.id)}`)).toEqual(
+        NONE,
+      );
+    } finally {
+      await sql`delete from public.setup_requests where workspace_id = ${own} and input = 'rivalco.com/crm'`;
+    }
+  });
+});
+
 describe('with no session (the anon key alone)', () => {
   it.each([...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES])(
     '%s: refused',

@@ -10,6 +10,7 @@ import {
   fillMetrics,
   fillOperations,
   fillPipeline,
+  fillSetup,
   fillWorkspace,
   inRolledBackTransaction,
   sha256Hex,
@@ -329,6 +330,15 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx) => tx`update public.plans set projects_limit = 999`,
     remove: (tx) => tx`delete from public.plans`,
   },
+  setup_requests: {
+    select: (tx, b) =>
+      tx`select id, input, result from public.setup_requests where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.setup_requests (workspace_id, kind, input) values (${b.workspaceId}, 'domain', 'intruder.com')`,
+    update: (tx, b) =>
+      tx`update public.setup_requests set input = 'taken.com' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.setup_requests where workspace_id = ${b.workspaceId}`,
+  },
   llm_batches: {
     serviceOnly: true,
     select: (tx) => tx`select id from public.llm_batches`,
@@ -362,6 +372,7 @@ async function twoWorkspaces(tx: Tx) {
   await fillExtraction(tx, b.id, bRows, bPipeline);
   await fillMetrics(tx, b.id, bRows, bPipeline);
   await fillOperations(tx, bob);
+  await fillSetup(tx, bob, b.id, 'rivalagency.com');
   const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };
 }

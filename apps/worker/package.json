@@ -29,6 +29,7 @@
     "@cq/core": "workspace:*",
     "@cq/db": "workspace:*",
     "@cq/extraction": "workspace:*",
+    "@cq/onboarding": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

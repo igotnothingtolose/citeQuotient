@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 06 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 07 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -333,6 +333,13 @@ export const TABLES = {
     update: { set: { started_at: '2026-12-14T00:00:00Z' }, outcome: 'denied' },
     remove: 'denied',
   },
+  setup_requests: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({ workspace_id: b.workspaceId, kind: 'domain', input: 'intruder.example' }),
+    update: { set: { input: 'taken.example' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -518,7 +525,7 @@ export interface PipelineRows {
 /**
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
- * files a recompute request, and a stored metric value) and one row in every workers' and founders' table, so each table the suite covers holds something to
+ * files a recompute request, a stored metric value and a guided-setup check) and one row in every workers' and founders' table, so each table the suite covers holds something to
  * protect; `removePipelineRows` deletes them again. The task is marked failed so no worker ever
  * posts it. The founder is a throwaway account that is neither Priya nor Tom.
  */
@@ -583,6 +590,13 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
                                           prompt_version_id, engine, metric, value, runs, n_valid, n_requested)
         values (${workspaceId}, ${prompt.project_id}, '1999-12-27', 'prompt', ${check!.id}, '2000-01-01', ${prompt.id},
                 'chatgpt', 'coverage', 0, 0, 0, 1)`;
+      // A guided-setup check the Owner filed, with the worker's answer (step 07).
+      const [setup] = await tx<{ id: string }[]>`
+        insert into public.setup_requests (workspace_id, kind, input, state, result, requested_by, finished_at)
+        select ${workspaceId}::uuid, 'domain', 'rls-suite.example', 'done', '{}'::jsonb, m.user_id, now()
+        from public.members m where m.workspace_id = ${workspaceId} and m.role = 'owner'
+        returning id`;
+      rows.other.push({ table: 'setup_requests', id: setup!.id });
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);

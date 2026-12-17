@@ -1391,6 +1391,52 @@ export const noiseParams = pgTable(
   ],
 );
 
+// Guided setup (step 07) --------------------------------------------------------------------------
+
+/** What guided setup asks the worker to look at (section 4.2): a client's own domain, or a rival's. */
+export const setupRequestKind = pgEnum('setup_request_kind', ['domain', 'rival']);
+export const setupRequestState = pgEnum('setup_request_state', ['pending', 'running', 'done', 'failed']);
+
+/**
+ * Guided setup's requests to the worker (step 07 section 4.2; F8-02, F8-03). The web app reaches no
+ * queue and makes no lookups of its own, so it files what a person typed here; the worker's setup
+ * job takes pending rows within seconds, runs the DNS lookup and the page fetcher, and writes its
+ * verdict to `result` (`SiteCheck` in `@cq/onboarding`). Members read their workspace's rows; only
+ * the worker writes results. Rows are kept 7 days.
+ */
+export const setupRequests = pgTable(
+  'setup_requests',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid()
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    kind: setupRequestKind().notNull(),
+    /** What the person typed, as they typed it. */
+    input: text().notNull(),
+    state: setupRequestState().notNull().default('pending'),
+    result: jsonb(),
+    requested_by: uuid()
+      .notNull()
+      .default(sql`auth.uid()`)
+      .references(() => authUsers.id, { onDelete: 'cascade' }),
+    attempts: smallint().notNull().default(0),
+    created_at: createdAt(),
+    started_at: at(),
+    finished_at: at(),
+  },
+  (t) => [
+    index('setup_requests_workspace_idx').on(t.workspace_id, t.created_at),
+    index('setup_requests_requested_by_idx').on(t.requested_by, t.created_at),
+    index('setup_requests_waiting_idx')
+      .on(t.created_at)
+      .where(sql`${t.state} in ('pending', 'running')`),
+    check('setup_requests_input_length', sql`char_length(${t.input}) between 1 and 500`),
+    check('setup_requests_result', sql`(${t.state} = 'done') = (${t.result} is not null)`),
+    check('setup_requests_attempts', sql`${t.attempts} >= 0`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -1437,3 +1483,4 @@ export type LlmBatchState = (typeof llmBatchState.enumValues)[number];
 export type MetricValueRow = typeof metricValues.$inferSelect;
 export type NoiseParamRow = typeof noiseParams.$inferSelect;
 export type MetricRequest = typeof metricRequests.$inferSelect;
+export type SetupRequest = typeof setupRequests.$inferSelect;

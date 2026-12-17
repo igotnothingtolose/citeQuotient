@@ -107,6 +107,23 @@ export async function createWorkspace(
   return row;
 }
 
+/** A guided-setup check the person filed, as the web app files it (step 07): its id. */
+export async function fillSetup(
+  tx: Tx,
+  user: TestUser,
+  workspaceId: string,
+  input = 'corvana.com',
+): Promise<string> {
+  const [row] = await asUser(
+    tx,
+    user,
+    (as) => as<{ id: string }[]>`
+      insert into public.setup_requests (workspace_id, kind, input) values (${workspaceId}, 'domain', ${input})
+      returning id`,
+  );
+  return row!.id;
+}
+
 /** A project with one row in every project table, so every table has something to protect. */
 export async function fillWorkspace(tx: Tx, user: TestUser, workspaceId: string, { invite = true } = {}) {
   return asUser(tx, user, async (sql) => {

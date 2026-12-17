@@ -80,6 +80,9 @@ const STEP_06_WORKSPACE = ['metric_requests', 'metric_values'];
 /** Step 06's platform-wide noise parameters, from every workspace's answers (no workspace data). */
 const STEP_06_SHARED = ['noise_params'];
 
+/** Step 07's guided-setup requests to the worker, which a workspace owns. */
+const STEP_07_WORKSPACE = ['setup_requests'];
+
 /** Step 07's plans: prices and limits, the same for everyone (F8-20). */
 const STEP_07_SHARED = ['plans'];
 
@@ -91,7 +94,14 @@ const columnsOf = (name: string) =>
 describe('the schema (steps 03 to 07)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
-      [...STEP_03, ...STEP_04_WORKSPACE, ...STEP_05_WORKSPACE, ...STEP_06_WORKSPACE, ...SHARED].sort(),
+      [
+        ...STEP_03,
+        ...STEP_04_WORKSPACE,
+        ...STEP_05_WORKSPACE,
+        ...STEP_06_WORKSPACE,
+        ...STEP_07_WORKSPACE,
+        ...SHARED,
+      ].sort(),
     );
   });
 

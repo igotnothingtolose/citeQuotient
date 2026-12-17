@@ -1,7 +1,6 @@
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import type { ContentParsingRequest, DfsTask } from '@cq/adapters';
 import { botUserAgent } from '@cq/core';
-import type { FetchLogEntry, PageRecord, RobotsRecord, StoredPage } from '@cq/db/pipeline';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   MAX_PAGE_BYTES,
@@ -14,6 +13,7 @@ import {
   type PageStore,
 } from '../src/fetcher/fetcher';
 import { parseFetchJob } from '../src/fetcher/job';
+import { MemoryPageStore } from './memory-page-store';
 import { html, redirect, site, text, type Handler } from './test-site';
 
 const DAY_MS = 86_400_000;
@@ -22,52 +22,6 @@ const USER_AGENT = botUserAgent('https://app.example.com');
 const ARTICLE = `<html><head><title>Pricing</title>
 <script type="application/ld+json">{"@type":"Product","name":"CRM"}</script></head>
 <body><nav><a href="/">Home</a></nav><main><h1>Pricing</h1><p>Starter costs $12 a month.</p></main></body></html>`;
-
-class MemoryPageStore implements PageStore {
-  readonly pages = new Map<string, StoredPage>();
-  readonly robots = new Map<string, { record: RobotsRecord; expires: number }>();
-  readonly log: FetchLogEntry[] = [];
-  readonly usage: { workspaceId: string; projectId: string | null; costMicros: number; source: string }[] =
-    [];
-
-  cachedPage(normalizedUrl: string, now: Date): Promise<StoredPage | null> {
-    const page = this.pages.get(normalizedUrl);
-    return Promise.resolve(page && Date.parse(page.expires_at) > now.getTime() ? page : null);
-  }
-
-  savePage(page: Omit<PageRecord, 'expires_at'>, keepMs: number): Promise<string> {
-    const id = this.pages.get(page.normalized_url)?.id ?? `page-${this.pages.size + 1}`;
-    const expires = new Date(Date.parse(page.fetched_at) + keepMs).toISOString();
-    this.pages.set(page.normalized_url, { ...page, id, expires_at: expires });
-    return Promise.resolve(id);
-  }
-
-  logFetch(entry: FetchLogEntry): Promise<void> {
-    this.log.push(entry);
-    return Promise.resolve();
-  }
-
-  cachedRobots(origin: string, now: Date): Promise<RobotsRecord | null> {
-    const kept = this.robots.get(origin);
-    return Promise.resolve(kept && kept.expires > now.getTime() ? kept.record : null);
-  }
-
-  saveRobots(origin: string, record: RobotsRecord, now: Date, keepMs: number): Promise<void> {
-    this.robots.set(origin, { record, expires: now.getTime() + keepMs });
-    return Promise.resolve();
-  }
-
-  recordPageUsage(usage: MemoryPageStore['usage'][number]): Promise<void> {
-    if (!this.usage.some((existing) => existing.source === usage.source)) this.usage.push(usage);
-    return Promise.resolve();
-  }
-
-  page(url: string): StoredPage {
-    const page = [...this.pages.values()].find((stored) => stored.url === url);
-    if (!page) throw new Error(`no page stored for ${url}`);
-    return page;
-  }
-}
 
 /** A Content Parsing task as DataForSEO's published models describe it (ContentParsingElement). */
 function parsed(content: string, options: { cost?: number; status?: number; title?: string } = {}): DfsTask {

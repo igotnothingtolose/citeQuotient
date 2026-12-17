@@ -11,6 +11,8 @@ import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
 import { databasePageStore } from './fetcher/store';
 import { pingbackUrlFor, type PipelineContext } from './pipeline/context';
+import { setupJob } from './setup/setup';
+import { checkSite, dnsResolver, fetcherHomePage, type SiteCheckDeps } from './setup/site-check';
 import { startWorker } from './worker';
 
 // Validate the environment first: a misconfigured worker exits with status 1 (step 01 section 4.6).
@@ -89,6 +91,20 @@ const fetcher: FetcherDeps = {
   log: console,
 };
 
+// Guided setup's domain and rival checks (step 07): a DNS lookup, then the home page through the
+// page fetcher, so the checks obey robots.txt and never reach a private network as every read does.
+const siteChecks: SiteCheckDeps = {
+  resolve: dnsResolver(),
+  readHomePage: fetcherHomePage(fetcher),
+  now: () => new Date(),
+};
+const setupDue = setupJob({
+  db,
+  checkSite: (request) => checkSite(siteChecks, request),
+  now: () => new Date(),
+  log: console,
+});
+
 // The extraction model (D7) and every provider with a key, so a batch sent before a model change is
 // still read. Each client gets its key explicitly and never falls back to a sign-in on the machine.
 const models = extractionModels(env, createExtractionModel);
@@ -102,6 +118,7 @@ try {
     pipeline: {
       context,
       fetchPage: (data) => fetchPageJob(fetcher, data),
+      setupDue,
       models,
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });
