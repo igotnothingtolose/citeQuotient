@@ -1,0 +1,33 @@
+{
+  "name": "@cq/evidence",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Evidence (step 09): stored answers rendered safely, with step 05's highlights, for the evidence card, its permalinks and the reports. Pure functions and React components, no I/O.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./evidence.css": "./src/evidence.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cq/core": "workspace:*",
+    "@cq/extraction": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@cq/adapters": "workspace:*",
+    "@cq/fixture-tools": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

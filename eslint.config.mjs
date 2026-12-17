@@ -41,7 +41,7 @@ export default defineConfig(
   },
   {
     // Next.js, React, hooks and accessibility rules for the web app and the shared components.
-    files: ['apps/web/**/*.{ts,tsx}', 'packages/ui/**/*.{ts,tsx}'],
+    files: ['apps/web/**/*.{ts,tsx}', 'packages/ui/**/*.{ts,tsx}', 'packages/evidence/**/*.{ts,tsx}'],
     extends: [nextVitals],
     settings: { next: { rootDir: 'apps/web/' } },
   },
