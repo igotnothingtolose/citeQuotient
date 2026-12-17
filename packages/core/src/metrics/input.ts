@@ -24,6 +24,8 @@ export interface MetricBrand {
   readonly position: number;
   /** Null where no sentiment was checked (the LLM failed, was unavailable, or had none). */
   readonly sentiment: Sentiment | null;
+  /** Up to three phrases the answer uses about the brand, word for word (F2-13, SP-20). */
+  readonly phrases?: readonly string[];
 }
 
 /** One cited source of an answer, classed for the project (step 05). */
@@ -102,6 +104,7 @@ export function metricAnswerOf(run: StoredRun): MetricAnswer {
       role: brand.role,
       position: brand.position,
       sentiment: brand.sentiment,
+      phrases: brand.phrases ?? [],
     })),
     citations: (extraction?.citations ?? []).map((citation) => ({
       kind: citation.kind,

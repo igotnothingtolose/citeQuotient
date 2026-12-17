@@ -1,4 +1,5 @@
 import {
+  DAILY_WINDOW_CHECKS,
   DEFAULT_NOISE,
   NOISE_MIN_WEEKS,
   estimatesFrom,
@@ -56,6 +57,10 @@ export function addWeeks(week: string, weeks: number): string {
 
 /** The midnight (UTC) that starts a `YYYY-MM-DD` day. */
 const startOf = (day: string): string => `${day}T00:00:00Z`;
+
+/** The day `days` days after (or before, when negative) a `YYYY-MM-DD` day. */
+const addDays = (day: string, days: number): string =>
+  new Date(Date.parse(startOf(day)) + days * DAY_MS).toISOString().slice(0, 10);
 
 // The project's week ------------------------------------------------------------------------------
 
@@ -149,13 +154,24 @@ async function closedChecks(db: Db, projectId: string, from: string, to: string)
     order by c.scheduled_for, c.id`;
 }
 
-/** The closed checks of a project's week, each with every requested run, and their prompt versions. */
+/**
+ * The closed checks of a project's week, each with every requested run, and their prompt versions;
+ * with the daily prompts' checks of the days just before the week, so a daily value early in the
+ * week still reads its last 3 days (decision S06-06).
+ */
 export async function checksOfWeek(
   db: Db,
   projectId: string,
   week: string,
-): Promise<{ readonly checks: CheckInput[]; readonly prompts: Map<string, PromptInfo> }> {
-  const rows = await closedChecks(db, projectId, week, addWeeks(week, 1));
+): Promise<{
+  readonly checks: CheckInput[];
+  readonly earlier: CheckInput[];
+  readonly prompts: Map<string, PromptInfo>;
+}> {
+  const lookback = addDays(week, -(DAILY_WINDOW_CHECKS - 1));
+  const rows = (await closedChecks(db, projectId, lookback, addWeeks(week, 1))).filter(
+    (row) => row.checked_on >= week || row.schedule === 'daily',
+  );
   const runs = await runsOf(
     db,
     rows.map((row) => row.id),
@@ -167,23 +183,28 @@ export async function checksOfWeek(
     byCheck.set(run.check_id, list);
   }
   const prompts = new Map<string, PromptInfo>();
-  const checks = rows.map((row): CheckInput => {
+  const inputOf = (row: CheckRow): CheckInput => ({
+    id: row.id,
+    prompt_id: row.prompt_version_id,
+    checked_on: row.checked_on,
+    status: row.status,
+    branded: row.is_branded,
+    answers: byCheck.get(row.id) ?? [],
+  });
+  for (const row of rows) {
     prompts.set(row.prompt_version_id, {
       id: row.prompt_version_id,
       intent: row.intent,
       language: row.language,
       branded: row.is_branded,
+      schedule: row.schedule,
     });
-    return {
-      id: row.id,
-      prompt_id: row.prompt_version_id,
-      checked_on: row.checked_on,
-      status: row.status,
-      branded: row.is_branded,
-      answers: byCheck.get(row.id) ?? [],
-    };
-  });
-  return { checks, prompts };
+  }
+  return {
+    checks: rows.filter((row) => row.checked_on >= week).map(inputOf),
+    earlier: rows.filter((row) => row.checked_on < week).map(inputOf),
+    prompts,
+  };
 }
 
 /**
@@ -237,13 +258,14 @@ export async function projectWeekInput(
   noise?: NoiseParams,
 ): Promise<ProjectWeekInput | null> {
   if (project.clientBrandId === null) return null;
-  const { checks, prompts } = await checksOfWeek(db, project.projectId, week);
+  const { checks, earlier, prompts } = await checksOfWeek(db, project.projectId, week);
   return {
     week,
     clientBrandId: project.clientBrandId,
     rivalBrandIds: project.rivalBrandIds,
     prompts,
     checks,
+    earlier,
     history: await metricHistory(db, project.projectId, week),
     lastWeek: await lastWeekPresence(db, project.projectId, week),
     noise: noise ?? (await currentNoiseParams(db)),

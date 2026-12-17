@@ -82,27 +82,27 @@ const brand = (position: number, brandId: string, name: string, role: 'client' |
 });
 
 /**
- * One check of the customer's prompt in a week (Tuesday 06:00 UTC), with every engine's 3 runs
- * collected and extracted: the client named where `named` says so, the rival always. Closed as
- * complete unless `open`.
+ * One check of the customer's prompt in a week (Tuesday 06:00 UTC unless `hoursAfter` the Monday
+ * says otherwise), with every engine's runs (3 unless `runs`) collected and extracted: the client
+ * named where `named` says so, the rival always. Closed as complete unless `open`.
  */
 async function weekCheck(
   tx: Tx,
   c: Customer,
   week: string,
   named: (engine: Engine, run: number) => boolean,
-  { open = false } = {},
+  { open = false, hoursAfter = 30, runs = RUNS_PER_CHECK } = {},
 ): Promise<{ readonly checkId: string; readonly answerIds: string[] }> {
-  const scheduled = `${week}T00:00:00Z`;
+  const scheduled = new Date(Date.parse(`${week}T00:00:00Z`) + hoursAfter * 3_600_000).toISOString();
   const [check] = await tx<{ id: string }[]>`
     insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
-    values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId},
-            ${scheduled}::timestamptz + interval '1 day 6 hours', ${ENGINES.length * RUNS_PER_CHECK})
+    values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId}, ${scheduled}::timestamptz,
+            ${ENGINES.length * runs})
     returning id`;
   const answerIds: string[] = [];
   for (const engine of ENGINES) {
     const cacheKey = sha256Hex(randomUUID());
-    for (let run = 1; run <= RUNS_PER_CHECK; run += 1) {
+    for (let run = 1; run <= runs; run += 1) {
       const [task] = await tx<{ id: string }[]>`
         insert into public.tasks (unique_key, provider_task_id, engine, queue, run_index, cache_key, prompt_text,
                                   location_code, language_code, device, state, posted_at, fetched_at, status_code)
@@ -390,6 +390,60 @@ describe('re-marked prompts (step 08 section 4.2, F2-03)', () => {
         },
         { week: WEEK, metric: 'mention_rate', branded: true, state: null, verdict: 'baseline', detail: null },
       ]);
+    });
+  });
+});
+
+describe('daily prompts (step 08 section 4.4, decision S06-06)', () => {
+  it('read their last 3 days, the days before the week included, and weigh like a weekly prompt', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      await tx`update public.prompts set schedule = 'daily' where id = ${alice.rows.promptId}`;
+      // Friday, Saturday and Sunday before the week, then Monday and Tuesday, at 02:00 UTC with
+      // one run a day: the client named on Saturday, Monday and Tuesday.
+      const days: [number, boolean][] = [
+        [-70, true],
+        [-46, true],
+        [-22, false],
+        [2, true],
+        [26, true],
+      ];
+      const ids: string[] = [];
+      for (const [hoursAfter, named] of days)
+        ids.push((await weekCheck(tx, alice, WEEK, () => named, { hoursAfter, runs: 1 })).checkId);
+
+      const project = await metricProject(tx, alice.rows.projectId);
+      const input = await projectWeekInput(tx, project!, WEEK);
+      expect(input!.prompts.get(alice.rows.promptId)?.schedule).toBe('daily');
+      expect(input!.earlier?.map((check) => check.id)).toEqual([ids[1], ids[2]]);
+      expect(input!.checks.map((check) => check.id)).toEqual([ids[3], ids[4]]);
+
+      const rows = materialiseWeek(input!);
+      const monday = rows.find(
+        (row) =>
+          row.grain === 'prompt' &&
+          row.check_id === ids[3] &&
+          row.engine === 'chatgpt' &&
+          row.metric === 'mention_rate' &&
+          row.brand_id === alice.rows.clientBrandId,
+      );
+      // Saturday (named), Sunday (not), Monday (named), the days as runs.
+      expect(monday?.result).toMatchObject({ numerator: 2, denominator: 3, runs: 3 });
+      expect(rows.some((row) => row.check_id === ids[1] || row.check_id === ids[2])).toBe(false);
+      // The week reads the prompt's last 3 days of the week itself, Monday and Tuesday so far, with
+      // the days as runs on every engine.
+      const week = rows.find(
+        (row) =>
+          row.grain === 'week' &&
+          !row.branded &&
+          row.engine === null &&
+          row.intent === null &&
+          row.language === null &&
+          row.model_label === null &&
+          row.metric === 'mention_rate' &&
+          row.brand_id === alice.rows.clientBrandId,
+      );
+      expect(week?.result).toMatchObject({ numerator: 4 * 2, denominator: 4 * 2, runs: 2 });
     });
   });
 });

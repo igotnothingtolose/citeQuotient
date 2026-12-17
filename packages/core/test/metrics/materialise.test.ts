@@ -258,6 +258,8 @@ describe('materialising a week (section 4.6)', () => {
         row.grain === 'week' &&
         !row.branded &&
         row.engine === 'gemini' &&
+        row.intent === null &&
+        row.language === null &&
         row.metric === 'mention_rate' &&
         row.brand_id === CLIENT,
     );

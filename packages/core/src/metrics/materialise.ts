@@ -1,5 +1,5 @@
 import { ENGINES, type Engine } from '../scope';
-import { SENTIMENTS } from '../extraction';
+import { SENTIMENT_GATE, SENTIMENTS, type GateResult } from '../extraction';
 import { rateVerdict, meanVerdict, NOISE_BAND_SIGMAS } from './change';
 import {
   cellOf,
@@ -13,9 +13,10 @@ import {
   winnerOf,
   type Cell,
 } from './gaps';
-import { basisOf, type MetricAnswer } from './input';
+import { basisOf, isValid, type MetricAnswer } from './input';
 import { modelAnnotations, splitEngines, labelsByEngine } from './labels';
 import type { NoiseParams } from './noise';
+import { dailyWindow, DAILY_WINDOW_CHECKS } from './planning';
 import { varianceOf } from './stats';
 import {
   averagePosition,
@@ -25,6 +26,7 @@ import {
   coverage,
   designEffectFor,
   mentionRate,
+  phraseCounts,
   positionMoments,
   sentimentShare,
   shareOfVoice,
@@ -67,6 +69,8 @@ export const METRIC_NAMES = [
   'model_two_labels',
   'model_label_changed',
   'branded_remarked',
+  'phrases',
+  'prompt_count',
 ] as const;
 export type MetricName = (typeof METRIC_NAMES)[number];
 
@@ -92,6 +96,8 @@ export interface PromptInfo {
   readonly language: string;
   /** Names the client (F2-03): out of the headline numbers, in its own panel. */
   readonly branded: boolean;
+  /** Daily prompts are read over their last 3 daily checks (S06-06); weekly when not given. */
+  readonly schedule?: 'weekly' | 'daily';
 }
 
 export interface CheckInput {
@@ -140,6 +146,13 @@ export interface ProjectWeekInput {
   readonly prompts: ReadonlyMap<string, PromptInfo>;
   /** The project's closed checks of the week. */
   readonly checks: readonly CheckInput[];
+  /**
+   * Closed checks of daily prompts from the days before the week, so a daily value early in the
+   * week still reads its last 3 days (S06-06). They give no rows of their own.
+   */
+  readonly earlier?: readonly CheckInput[];
+  /** Each engine against step 05's sentiment gate; `SENTIMENT_GATE` when not given. */
+  readonly sentimentGate?: Readonly<Record<Engine, GateResult>>;
   /** Week-grain rows of up to the 4 previous weeks. */
   readonly history: readonly HistoryRow[];
   /**
@@ -223,6 +236,7 @@ const SENTIMENT_METRICS = {
 /** Rows for one project's week: per prompt and check, and the roll-ups. */
 export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
   const options: MetricOptions = { rho: input.noise.rho };
+  const gate = input.sentimentGate ?? SENTIMENT_GATE;
   const client = input.clientBrandId;
   const rows: MetricRow[] = [];
   const tagged: TaggedAnswer[] = [];
@@ -230,8 +244,12 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
   for (const check of input.checks) {
     const prompt = promptOfCheck(input, check);
     if (!prompt) continue;
-    for (const answer of check.answers) tagged.push({ answer, prompt, partial: check.status === 'partial' });
     rows.push(...promptRows(input, check, prompt, options));
+  }
+  for (const { check, answers } of weekAnswers(input)) {
+    const prompt = promptOfCheck(input, check);
+    if (!prompt) continue;
+    for (const answer of answers) tagged.push({ answer, prompt, partial: check.status === 'partial' });
   }
   const remarked = remarkedPrompts(input);
 
@@ -244,6 +262,13 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
     scopes.push({ ...base, engine: null, intent, branded: false });
   for (const language of distinct(headline.map((entry) => entry.prompt.language)))
     scopes.push({ ...base, engine: null, language, branded: false });
+  // An engine with an intent or a language, for the overview's filters (F2-12): the four tiles only.
+  for (const engine of ENGINES) {
+    for (const intent of distinct(headline.map((entry) => entry.prompt.intent)))
+      scopes.push({ ...base, engine, intent, branded: false });
+    for (const language of distinct(headline.map((entry) => entry.prompt.language)))
+      scopes.push({ ...base, engine, language, branded: false });
+  }
   if (branded.length > 0)
     for (const engine of [null, ...ENGINES]) scopes.push({ ...base, engine, branded: true });
   const splits = splitEngines(headline.map((entry) => entry.answer));
@@ -303,18 +328,26 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
 
     row('mention_rate', client, mentionRate(answers, client, options));
     row('share_of_voice', client, shareOfVoice(answers, client, options));
-    row('share_of_voice_weighted', client, shareOfVoice(answers, client, { ...options, weighted: true }));
     const position = averagePosition(answers, client, options);
     row('average_position', client, position, momentsDetail(answers, client));
     row('citation_rate', client, citationRate(answers, options));
+    if (scope.engine !== null && (scope.intent !== null || scope.language !== null)) continue;
+
+    row('share_of_voice_weighted', client, shareOfVoice(answers, client, { ...options, weighted: true }));
     row('citation_share', client, citationShare(answers, options));
-    for (const sentiment of SENTIMENTS)
-      row(SENTIMENT_METRICS[sentiment], client, sentimentShare(answers, client, sentiment, options));
+    const sentiments = (brand: string): void => {
+      for (const sentiment of SENTIMENTS) {
+        const result = gatedSentiment(answers, brand, sentiment, scope.engine, options, gate);
+        row(SENTIMENT_METRICS[sentiment], brand, result.value, result.detail);
+      }
+    };
+    sentiments(client);
     row('cited_not_named', client, citedNotNamed(answers, client, options));
     if (scope.model_label !== null) continue;
 
     row('coverage', null, coverage(answers));
     const basis = basisOf(answers);
+    row('prompt_count', null, numberValue({ value: new Set(answers.map((a) => a.prompt_id)).size }, basis));
     const mix = sourceMix(answers);
     for (const type of SOURCE_TYPES) {
       row(
@@ -330,12 +363,18 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
       );
     }
 
+    // How AI describes each brand (F2-13), by engine and overall; the client's in the branded panel too.
+    if (scope.intent !== null || scope.language !== null) continue;
+    row('phrases', client, phrasesValue(answers, client, basis), phrasesDetail(answers, client));
+
     // Rivals, and the F4 summary, by engine and overall.
-    if (scope.branded || scope.intent !== null || scope.language !== null) continue;
+    if (scope.branded) continue;
     for (const rival of input.rivalBrandIds) {
       row('mention_rate', rival, mentionRate(answers, rival, options));
       row('share_of_voice', rival, shareOfVoice(answers, rival, options));
       row('average_position', rival, averagePosition(answers, rival, options), momentsDetail(answers, rival));
+      sentiments(rival);
+      row('phrases', rival, phrasesValue(answers, rival, basis), phrasesDetail(answers, rival));
     }
     const scoped = cellsOf(input, scope.engine);
     const cells = scoped.map((entry) => entry.cell);
@@ -420,6 +459,99 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
   return rows;
 }
 
+/** The checks of a daily prompt up to and including `end`, oldest first: its last 3 days (S06-06). */
+function dailyChecksTo(input: ProjectWeekInput, end: CheckInput, withEarlier: boolean): CheckInput[] {
+  const pool = withEarlier ? [...(input.earlier ?? []), ...input.checks] : input.checks;
+  return pool
+    .filter(
+      (check) =>
+        check.prompt_id === end.prompt_id &&
+        (check.checked_on < end.checked_on || (check.checked_on === end.checked_on && check.id <= end.id)),
+    )
+    .sort((a, b) => a.checked_on.localeCompare(b.checked_on) || a.id.localeCompare(b.id))
+    .slice(-DAILY_WINDOW_CHECKS);
+}
+
+const isDaily = (input: ProjectWeekInput, check: CheckInput): boolean =>
+  input.prompts.get(check.prompt_id)?.schedule === 'daily';
+
+/** What a check's own rows read: its answers, or for a daily prompt its last 3 days to that check. */
+function answersOfCheck(input: ProjectWeekInput, check: CheckInput): readonly MetricAnswer[] {
+  if (!isDaily(input, check)) return check.answers;
+  return dailyWindow(dailyChecksTo(input, check, true).map((day) => day.answers));
+}
+
+/**
+ * The answers each check gives the week's roll-ups: every check of a weekly prompt, and of a daily
+ * prompt its last 3 days of the week, as runs 1 to 3, so a daily prompt weighs as much as a weekly
+ * one (S06-06).
+ */
+function weekAnswers(input: ProjectWeekInput): { check: CheckInput; answers: readonly MetricAnswer[] }[] {
+  const out: { check: CheckInput; answers: readonly MetricAnswer[] }[] = [];
+  const latestDaily = new Map<string, CheckInput>();
+  for (const check of input.checks) {
+    if (!isDaily(input, check)) {
+      out.push({ check, answers: check.answers });
+      continue;
+    }
+    const known = latestDaily.get(check.prompt_id);
+    if (
+      !known ||
+      known.checked_on < check.checked_on ||
+      (known.checked_on === check.checked_on && known.id < check.id)
+    )
+      latestDaily.set(check.prompt_id, check);
+  }
+  for (const end of [...latestDaily.values()].sort((a, b) => a.prompt_id.localeCompare(b.prompt_id))) {
+    const days = dailyChecksTo(input, end, false);
+    const window = dailyWindow(days.map((day) => day.answers));
+    let offset = 0;
+    for (const day of days) {
+      out.push({ check: day, answers: window.slice(offset, offset + day.answers.length) });
+      offset += day.answers.length;
+    }
+  }
+  return out;
+}
+
+/**
+ * A brand's sentiment share, leaving out the answers of engines that failed the sentiment gate; an
+ * engine of its own that failed it reads "not checked", saying why.
+ */
+function gatedSentiment(
+  answers: readonly MetricAnswer[],
+  brand: string,
+  sentiment: (typeof SENTIMENTS)[number],
+  engine: Engine | null,
+  options: MetricOptions,
+  gate: Readonly<Record<Engine, GateResult>>,
+): { readonly value: MetricValue; readonly detail: Record<string, unknown> | null } {
+  // Engines that failed step 05's sentiment gate show phrases without labels (F2-13).
+  const labelsHeld = (each: Engine): boolean => gate[each] === 'failed';
+  if (engine !== null && labelsHeld(engine))
+    return { value: stateValue('not_checked', basisOf(answers)), detail: { labels_held: [engine] } };
+  const held = ENGINES.filter((each) => labelsHeld(each) && answers.some((answer) => answer.engine === each));
+  if (held.length === 0) return { value: sentimentShare(answers, brand, sentiment, options), detail: null };
+  const kept = answers.filter((answer) => !labelsHeld(answer.engine));
+  return { value: sentimentShare(kept, brand, sentiment, options), detail: { labels_held: held } };
+}
+
+/** The number of phrases kept for a brand, or why there are none (SP-35). */
+function phrasesValue(answers: readonly MetricAnswer[], brand: string, basis: MetricBasis): MetricValue {
+  const named = answers.some(
+    (answer) => isValid(answer) && answer.brands.some((entry) => entry.key === brand),
+  );
+  if (!named) return stateValue('not_mentioned', basis);
+  const phrases = phraseCounts(answers, brand);
+  return phrases.length === 0
+    ? stateValue('not_checked', basis)
+    : numberValue({ value: phrases.length }, basis);
+}
+
+const phrasesDetail = (answers: readonly MetricAnswer[], brand: string): Record<string, unknown> => ({
+  phrases: phraseCounts(answers, brand),
+});
+
 /** A check's prompt, branded as it was when the check was opened. */
 function promptOfCheck(input: Pick<ProjectWeekInput, 'prompts'>, check: CheckInput): PromptInfo | undefined {
   const prompt = input.prompts.get(check.prompt_id);
@@ -498,9 +630,9 @@ function promptRows(
 ): MetricRow[] {
   const client = input.clientBrandId;
   const rows: MetricRow[] = [];
+  const own = answersOfCheck(input, check);
   for (const engine of [null, ...ENGINES]) {
-    const answers =
-      engine === null ? check.answers : check.answers.filter((answer) => answer.engine === engine);
+    const answers = engine === null ? own : own.filter((answer) => answer.engine === engine);
     if (answers.length === 0) continue;
     const row = (
       metric: MetricName,
@@ -593,8 +725,9 @@ function cellsOf(
   for (const promptId of [...latest.keys()].sort()) {
     const check = latest.get(promptId);
     if (!check) continue;
+    const own = answersOfCheck(input, check);
     for (const each of engine === null ? ENGINES : [engine]) {
-      const answers = check.answers.filter((answer) => answer.engine === each);
+      const answers = own.filter((answer) => answer.engine === each);
       if (answers.length > 0) cells.push({ cell: cellOf(promptId, each, answers), answers });
     }
   }
