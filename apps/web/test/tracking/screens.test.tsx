@@ -183,6 +183,10 @@ describe('the overview (step 08 section 5)', () => {
     expect(page).toContain('Positive mentions 71% 24 of 34 mentions');
     expect(page).toContain('124 of 1,310 citations go to Corvana’s pages');
     expect(page).toContain('Sensitivity: about 11.4 points.');
+    // Stored in UTC, shown in the viewer's zone (F2-20).
+    expect(page).toContain(
+      'Weeks run Monday to Sunday and dates are in UTC; times are shown in your time zone.',
+    );
     // A metric no row holds is "Not checked", never a zero (SP-35).
     expect(page).toContain('Cited but not named Not checked');
     // Every number links to its answers (F2-17), and the CSV is metrics only.

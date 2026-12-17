@@ -836,8 +836,8 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
         </p>
       ) : null}
       <p className="small muted mt8">
-        Engines: {ENGINES.map((engine) => ENGINE_LABELS[engine]).join(', ')}. Times are shown in UTC; weeks
-        run Monday to Sunday.
+        Engines: {ENGINES.map((engine) => ENGINE_LABELS[engine]).join(', ')}. Weeks run Monday to Sunday and
+        dates are in UTC; times are shown in your time zone.
       </p>
     </div>
   );
