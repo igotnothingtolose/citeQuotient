@@ -377,8 +377,8 @@ describe('step 09: the evidence card and the cited domains (F3-10, F3-14)', () =
   const people = ['priya', 'tom'] as const;
   /** The suite's own answer link of a workspace (addPipelineRows), with its project. */
   const suiteLink = async (workspaceId: string) => {
-    const [row] = await sql<{ id: string; project_id: string }[]>`
-      select l.id, l.project_id from public.answer_links l
+    const [row] = await sql<{ id: string; project_id: string; check_id: string }[]>`
+      select l.id, l.project_id, l.check_id from public.answer_links l
       join public.checks c on c.id = l.check_id
       where l.workspace_id = ${workspaceId} and c.scheduled_for = '2000-01-01T00:00:00Z' limit 1`;
     return row!;
@@ -418,7 +418,24 @@ describe('step 09: the evidence card and the cited domains (F3-10, F3-14)', () =
     expect(await api(null, 'POST', 'rpc/cited_domains', { p_project_id: link.project_id })).toEqual(
       refused(401, '42501'),
     );
+    const csv = { p_project_id: link.project_id, p_check_ids: [link.check_id] };
+    expect(await api(null, 'POST', 'rpc/answers_export', csv)).toEqual(refused(401, '42501'));
   });
+
+  it.each(people)(
+    '%s exports only the own workspace’s answers to the processed CSV (section 4.7)',
+    async (who) => {
+      const mine = await suiteLink(own(who).workspaceId);
+      const theirs = await suiteLink(other(who).workspaceId);
+      const csv = (projectId: string, checkId: string) =>
+        api(sessions[who], 'POST', 'rpc/answers_export', { p_project_id: projectId, p_check_ids: [checkId] });
+      expect(await csv(theirs.project_id, theirs.check_id)).toEqual(NONE);
+      expect(await csv(mine.project_id, theirs.check_id)).toEqual(NONE);
+      const exported = await csv(mine.project_id, mine.check_id);
+      expect(exported.status).toBe(200);
+      expect((exported.body as Row[]).map((row) => row.link_id)).toEqual([mine.id]);
+    },
+  );
 
   it('opens one answer of a client link’s own project without a session, and nothing else', async () => {
     const mine = await suiteLink(workspaces.northlight.workspaceId);

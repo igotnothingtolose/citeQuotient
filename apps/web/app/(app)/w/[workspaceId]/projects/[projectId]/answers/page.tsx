@@ -6,30 +6,17 @@ import { createClient } from '../../../../../../../lib/supabase/server';
 import {
   ANSWERS_PAGE,
   ANSWER_STATUS_WORDS,
-  addDays,
   answersTitle,
   brandsWords,
   excerpt,
-  promptChecksBehind,
-  rollupChecksBehind,
-  windowStart,
-  type CheckOfAnswers,
 } from '../../../../../../../lib/tracking/answers';
+import { answersScope } from '../../../../../../../lib/tracking/behind';
 import {
   ANSWER_FLAG_LABELS,
-  addWeeks,
   answersHref,
   parseAnswersQuery,
-  weekOf,
 } from '../../../../../../../lib/tracking/filters';
-import {
-  checkedOn,
-  fetchCheck,
-  fetchChecksBetween,
-  fetchMetricWeeks,
-  fetchProjectBrands,
-  fetchWeekChecks,
-} from '../../../../../../../lib/tracking/reads';
+import { fetchMetricWeeks, fetchProjectBrands } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
 import { fetchPromptVersions, requireProject } from '../../../../../../../lib/workspaces/projects';
 import { Icon } from '../../../../../shell/icons';
@@ -63,43 +50,7 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
   const client = brands.find((brand) => brand.role === 'client');
   const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id) : [];
 
-  let checks: CheckOfAnswers[] = [];
-  let week: string | null = null;
-  let promptId = query.prompt;
-  if (query.check) {
-    const check = await fetchCheck(supabase, project.id, query.check);
-    if (check) {
-      const daily = versionById.get(check.prompt_version_id)?.schedule === 'daily';
-      const day = checkedOn(check);
-      const pool = daily
-        ? await fetchChecksBetween(
-            supabase,
-            project.id,
-            windowStart(day),
-            addDays(day, 1),
-            check.prompt_version_id,
-          )
-        : [check];
-      checks = promptChecksBehind(pool, daily, { check: check.id });
-      week = weekOf(new Date(check.scheduled_for));
-      promptId = check.prompt_version_id;
-    }
-  } else {
-    week = query.week && weeks.includes(query.week) ? query.week : (weeks[0] ?? null);
-    if (week && query.prompt) {
-      const daily = versionById.get(query.prompt)?.schedule === 'daily';
-      const pool = await fetchChecksBetween(
-        supabase,
-        project.id,
-        daily ? windowStart(week) : week,
-        addWeeks(week, 1),
-        query.prompt,
-      );
-      checks = promptChecksBehind(pool, daily, { week });
-    } else if (week) {
-      checks = rollupChecksBehind(await fetchWeekChecks(supabase, project.id, week), versionById, query);
-    }
-  }
+  const { checks, week, promptId } = await answersScope(supabase, project.id, query, versionById, weeks);
 
   const ids = checks.map((check) => check.id);
   const result =
@@ -137,10 +88,27 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
             : project.name
         }
         actions={
-          <Link href={back} className="btn">
-            <Icon name="arrowl" size={16} />
-            Overview
-          </Link>
+          <>
+            {answers.length > 0 ? (
+              // The same answers as derived fields only (section 4.7; SP-33): no answer text, no raw JSON.
+              <a
+                href={answersHref(`/api/workspaces/${workspace.id}/projects/${project.id}`, {
+                  ...query,
+                  week,
+                  page: 1,
+                })}
+                className="btn"
+                download
+              >
+                <Icon name="download" size={16} />
+                Download CSV
+              </a>
+            ) : null}
+            <Link href={back} className="btn">
+              <Icon name="arrowl" size={16} />
+              Overview
+            </Link>
+          </>
         }
       />
       {week ? <AnswerFilters base={base} query={{ ...query, week }} /> : null}

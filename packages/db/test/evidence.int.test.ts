@@ -499,3 +499,179 @@ describe('one answer under a client link, without an account (section 4.4)', () 
     });
   });
 });
+
+describe('the processed CSV’s answers: the list’s own, without their text (section 4.7, SP-33)', () => {
+  interface Filters {
+    readonly engine?: Engine;
+    readonly brand?: string;
+    readonly phrase?: string;
+    readonly run?: number;
+    readonly flag?: string;
+  }
+  const exported = (
+    as: Tx,
+    projectId: string,
+    checkIds: readonly string[],
+    f: Filters = {},
+    limit = 1000,
+    offset = 0,
+  ) =>
+    as<Record<string, unknown>[]>`
+      select * from public.answers_export(${projectId}, ${as.array([...checkIds])}::uuid[],
+                                          ${f.engine ?? null}::public.engine, ${f.brand ?? null}::uuid,
+                                          ${f.phrase ?? null}, ${f.run ?? null}::smallint, ${f.flag ?? null},
+                                          ${limit}, ${offset})`;
+  const listed = (as: Tx, projectId: string, checkIds: readonly string[], f: Filters = {}) =>
+    as<{ link_id: string }[]>`
+      select link_id from public.answers_behind(${projectId}, ${as.array([...checkIds])}::uuid[],
+                                                ${f.engine ?? null}::public.engine, ${f.brand ?? null}::uuid,
+                                                ${f.phrase ?? null}, 100, 0, ${f.run ?? null}::smallint,
+                                                ${f.flag ?? null})`;
+
+  /** The runs with what the CSV must leave out: a phrase, a cited page's title, a business profile. */
+  function withText(c: Customer): Run[] {
+    return runs(c).map((run) => ({
+      ...run,
+      brands: run.brands.map((each) =>
+        each.role === 'rival' ? { ...each, sentiment: 'positive', phrases: ['simple pipeline'] } : each,
+      ),
+      citations: [
+        ...run.citations.map((each) => ({ ...each, title: 'Top 10 CRM tools for Indian SMEs' })),
+        ...(run.run === 2
+          ? [
+              {
+                position: run.citations.length + 1,
+                kind: 'business_profile' as const,
+                title: 'Briskly Technologies',
+                url: null,
+                source_url: null,
+                host: null,
+                site: null,
+                class: 'rival' as const,
+                brand_id: c.rows.rivalBrandId,
+                subtype: null,
+                by: 'profile' as const,
+                review_brand_ids: null,
+              },
+            ]
+          : []),
+      ],
+    }));
+  }
+
+  it('lists the same answers as the list, for every filter, in its order, a page at a time', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const { checkId } = await check(tx, alice, withText(alice));
+      const projectId = alice.rows.projectId;
+      const ids = (rows: readonly Record<string, unknown>[]) => rows.map((row) => row.link_id);
+      for (const filters of [
+        {},
+        { engine: 'chatgpt' },
+        { engine: 'gemini' },
+        { run: 2 },
+        { flag: 'cited_not_named' },
+        { flag: 'named_not_cited' },
+        { flag: 'no_sources' },
+        { flag: 'anything else' },
+        { brand: alice.rows.rivalBrandId },
+        { brand: alice.rows.rivalBrandId, phrase: '  Simple   Pipeline ' },
+        { brand: alice.rows.rivalBrandId, phrase: 'popular pick' },
+        { brand: alice.rows.clientBrandId },
+      ] satisfies Filters[]) {
+        const theirs = await asUser(tx, alice.user, (as) => listed(as, projectId, [checkId], filters));
+        const ours = await asUser(tx, alice.user, (as) => exported(as, projectId, [checkId], filters));
+        expect(ids(ours), JSON.stringify(filters)).toEqual(ids(theirs));
+      }
+      // Four answers, one page of one at a time, in the same order as all at once.
+      const all = ids(await asUser(tx, alice.user, (as) => exported(as, projectId, [checkId])));
+      expect(all).toHaveLength(4);
+      const paged: unknown[] = [];
+      for (let offset = 0; offset < 5; offset++)
+        paged.push(
+          ...ids(await asUser(tx, alice.user, (as) => exported(as, projectId, [checkId], {}, 1, offset))),
+        );
+      expect(paged).toEqual(all);
+    });
+  });
+
+  it('returns what the extraction derived, never the answer’s text, phrases or page titles, for members only', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const bob = await customer(tx, 'bob', 'Rival Agency');
+      const { checkId, links } = await check(tx, alice, withText(alice));
+      const projectId = alice.rows.projectId;
+
+      const rows = await asUser(tx, alice.user, (as) => exported(as, projectId, [checkId]));
+      for (const row of rows)
+        expect(Object.keys(row).sort()).toEqual(
+          [
+            'link_id',
+            'check_id',
+            'prompt_version_id',
+            'engine',
+            'run_index',
+            'answered_at',
+            'status',
+            'model_label',
+            'captured_at',
+            'extraction_status',
+            'brands',
+            'citations',
+            'no_sources',
+            'cited_not_named',
+            'named_not_cited',
+          ].sort(),
+        );
+      const second = rows.find((row) => row.link_id === links.get('chatgpt:2'));
+      expect(second).toMatchObject({
+        status: 'ok',
+        model_label: 'gpt-6',
+        extraction_status: 'complete',
+        named_not_cited: true,
+        brands: [
+          {
+            position: 1,
+            name: 'PipeLoop',
+            role: 'rival',
+            sentiment: 'positive',
+            brand_id: alice.rows.rivalBrandId,
+          },
+          {
+            position: 2,
+            name: 'Corvana',
+            role: 'client',
+            sentiment: 'neutral',
+            brand_id: alice.rows.clientBrandId,
+          },
+        ],
+        citations: [
+          {
+            position: 1,
+            kind: 'website',
+            url: 'https://bestcrmguide.in/top-crm-india',
+            class: 'third_party',
+          },
+          // A business profile keeps its name: it is how the card names that source.
+          { position: 2, kind: 'business_profile', title: 'Briskly Technologies', class: 'rival' },
+        ],
+      });
+      const text = JSON.stringify(rows);
+      for (const absent of [
+        'PipeLoop and Corvana.',
+        'simple pipeline',
+        '"phrases"',
+        '"spans"',
+        'Top 10 CRM tools',
+        'best crm india 2031',
+        'raw/dataforseo',
+        'cost_micros',
+        'cache_key',
+      ])
+        expect(text, absent).not.toContain(absent);
+
+      expect(await asUser(tx, bob.user, (as) => exported(as, projectId, [checkId]))).toEqual([]);
+      await expect(asAnon(tx, (as) => exported(as, projectId, [checkId]))).rejects.toThrow(DENIED);
+    });
+  });
+});
