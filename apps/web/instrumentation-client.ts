@@ -1,4 +1,4 @@
-import { SENTRY_DATA_COLLECTION } from '@cq/config/sentry';
+import { SENTRY_DATA_COLLECTION, maskLinkTokens } from '@cq/config/sentry';
 import * as Sentry from '@sentry/nextjs';
 
 // Mapped from SENTRY_DSN and APP_ENV in next.config.ts at build time.
@@ -10,6 +10,7 @@ Sentry.init({
   environment: process.env.NEXT_PUBLIC_APP_ENV,
   initialScope: { tags: { service: 'web' } },
   dataCollection: SENTRY_DATA_COLLECTION,
+  beforeSend: maskLinkTokens,
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

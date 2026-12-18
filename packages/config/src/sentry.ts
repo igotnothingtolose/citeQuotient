@@ -1,4 +1,4 @@
-import type { ExhaustiveDataCollection } from '@sentry/core';
+import type { ErrorEvent, ExhaustiveDataCollection } from '@sentry/core';
 import type { AppEnv, Service } from './env';
 
 /**
@@ -24,12 +24,39 @@ export const SENTRY_DATA_COLLECTION: ExhaustiveDataCollection = {
   frameContextLines: 5,
 };
 
+/**
+ * The secret in a link that opens without signing in (an invite, a client's evidence, an audit
+ * report): 32 random bytes in base64url, as one part of an address.
+ */
+const LINK_TOKEN = /(?<=\/)[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/g;
+
+function withoutTokens<T>(value: T): T {
+  if (typeof value === 'string') return value.replace(LINK_TOKEN, '[token]') as T;
+  if (Array.isArray(value)) return value.map(withoutTokens) as T;
+  if (typeof value === 'object' && value !== null)
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, withoutTokens(entry)])) as T;
+  return value;
+}
+
+/**
+ * Takes link tokens out of an error before it is sent: the SDKs drop an address's query string but
+ * keep its path, so an error on such a page would hand Sentry a link that works.
+ */
+export function maskLinkTokens(event: ErrorEvent): ErrorEvent {
+  const { exception, request, contexts, breadcrumbs, message, transaction, extra, tags } = event;
+  return {
+    ...event,
+    ...withoutTokens({ exception, request, contexts, breadcrumbs, message, transaction, extra, tags }),
+  };
+}
+
 export interface SentryOptions {
   dsn: string | undefined;
   enabled: boolean;
   environment: AppEnv;
   initialScope: { tags: { service: Service } };
   dataCollection: ExhaustiveDataCollection;
+  beforeSend: (event: ErrorEvent) => ErrorEvent;
 }
 
 /**
@@ -46,6 +73,7 @@ export function sentryOptions(
     environment: env.APP_ENV,
     initialScope: { tags: { service } },
     dataCollection: SENTRY_DATA_COLLECTION,
+    beforeSend: maskLinkTokens,
   };
 }
 
