@@ -3,7 +3,7 @@ import { PRICE_MICROS } from '@cq/adapters';
 import { reportBranding } from '@cq/audit';
 import { corvanaAudit, corvanaReport } from '@cq/audit/sample';
 import { LEGAL_VERSIONS } from '@cq/config/legal';
-import { aliasScript, auditEstimateMicros, isBrandedPrompt } from '@cq/core';
+import { aliasScript, auditEstimateMicros, auditLinkPath, isBrandedPrompt } from '@cq/core';
 import { newLinkToken } from '@cq/db/pipeline';
 import { PRODUCT } from '@cq/ui/brand';
 import type postgres from 'postgres';
@@ -148,7 +148,7 @@ async function writeCorvanaAudit(tx: Tx, workspaceId: string, spec: WorkspaceSpe
             ${tx.json(JSON.parse(JSON.stringify(corvanaReport)) as postgres.JSONValue)},
             ${tx.json(JSON.parse(JSON.stringify(branding)) as postgres.JSONValue)},
             ${token}, ${sha256(token)}, now() + interval '90 days', 14, ${client?.id ?? null})`;
-  return `/a/${token}`;
+  return auditLinkPath(token);
 }
 
 const sha256 = (text: string): string => createHash('sha256').update(text).digest('hex');

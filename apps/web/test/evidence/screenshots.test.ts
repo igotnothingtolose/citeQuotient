@@ -1,14 +1,13 @@
 import { FolderRawStore, MemoryRawStore, R2RawStore } from '@cq/adapters/storage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  canReadScreenshots,
   priceWords,
   requestScreenshot,
   screenshotImagePath,
   screenshotImageResponse,
-  screenshotStore,
   screenshotView,
 } from '../../lib/evidence/screenshots';
+import { canReadFiles, fileStore } from '../../lib/storage';
 import type { ScreenshotOffer } from '../../lib/supabase/database';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { fakeDb, filterValue } from '../workspaces/fake-db';
@@ -97,16 +96,16 @@ describe('what the card offers (section 4.3)', () => {
       R2_BUCKET: 'cq-staging',
     };
     const production = { NODE_ENV: 'production' } as NodeJS.ProcessEnv;
-    const store = screenshotStore({ ...production, ...r2 });
+    const store = fileStore({ ...production, ...r2 });
     expect(store).toBeInstanceOf(R2RawStore);
     expect((store as R2RawStore).label).toBe('r2:cq-staging');
-    expect(canReadScreenshots({ ...production, ...r2 })).toBe(true);
-    expect(screenshotStore({ NODE_ENV: 'development' })).toBeInstanceOf(FolderRawStore);
-    expect(canReadScreenshots({ NODE_ENV: 'development' })).toBe(true);
+    expect(canReadFiles({ ...production, ...r2 })).toBe(true);
+    expect(fileStore({ NODE_ENV: 'development' })).toBeInstanceOf(FolderRawStore);
+    expect(canReadFiles({ NODE_ENV: 'development' })).toBe(true);
     // Deployed without the key: nothing is read, and the card says so instead of a broken image.
-    expect(screenshotStore(production)).toBeNull();
-    expect(screenshotStore({ ...production, ...r2, R2_BUCKET: '' })).toBeNull();
-    expect(canReadScreenshots(production)).toBe(false);
+    expect(fileStore(production)).toBeNull();
+    expect(fileStore({ ...production, ...r2, R2_BUCKET: '' })).toBeNull();
+    expect(canReadFiles(production)).toBe(false);
   });
 });
 

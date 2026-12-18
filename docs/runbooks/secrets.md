@@ -10,27 +10,30 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 05)
+### Today (step 10)
 
-| Variable                                                                 | web (Vercel)           | worker (Railway)          | pingback (Railway)          |
-| ------------------------------------------------------------------------ | ---------------------- | ------------------------- | --------------------------- |
-| `APP_ENV`                                                                | always in deployments  | always in deployments     | always in deployments       |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                      | deployed               | —                         | —                           |
-| `DATABASE_URL`                                                           | **never**              | always                    | —                           |
-| `REDIS_URL`                                                              | —                      | always                    | deployed                    |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | optional (read-only)   | deployed                  | —                           |
-| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | **never**              | deployed                  | **never**                   |
-| `PINGBACK_SECRET`                                                        | **never**              | deployed                  | deployed                    |
-| `PINGBACK_URL`                                                           | —                      | deployed                  | —                           |
-| `DAILY_SPEND_BUDGET_USD`, `BALANCE_ALERT_USD`                            | —                      | optional (5 and 10)       | —                           |
-| `EXTRACTION_MODEL`                                                       | —                      | optional (`haiku-5.5`)    | —                           |
-| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | **never**              | optional (step 05)        | **never**                   |
-| `SENTRY_DSN`                                                             | deployed (web project) | deployed (worker project) | deployed (pingback project) |
-| `APP_URL`                                                                | optional (invites)     | deployed (bot page)       | —                           |
-| `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | —                         | —                           |
-| `TEST_ROUTES_TOKEN`                                                      | optional               | —                         | optional                    |
-| `PORT`                                                                   | —                      | —                         | optional (Railway sets it)  |
-| `SUPABASE_SERVICE_ROLE_KEY`                                              | **never**              | —                         | —                           |
+| Variable                                                                 | web (Vercel)           | worker (Railway)          | pingback (Railway)          | renderer (Railway)          |
+| ------------------------------------------------------------------------ | ---------------------- | ------------------------- | --------------------------- | --------------------------- |
+| `APP_ENV`                                                                | always in deployments  | always in deployments     | always in deployments       | always in deployments       |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                      | deployed               | —                         | —                           | —                           |
+| `DATABASE_URL`                                                           | **never**              | always                    | —                           | **never**                   |
+| `REDIS_URL`                                                              | —                      | always                    | deployed                    | —                           |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | optional (read-only)   | deployed                  | —                           | —                           |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | **never**              | deployed                  | **never**                   | **never**                   |
+| `PINGBACK_SECRET`                                                        | **never**              | deployed                  | deployed                    | —                           |
+| `PINGBACK_URL`                                                           | —                      | deployed                  | —                           | —                           |
+| `RENDERER_URL`                                                           | —                      | optional (step 10)        | —                           | —                           |
+| `RENDERER_TOKEN`                                                         | **never**              | optional (step 10)        | **never**                   | deployed                    |
+| `VERCEL_AUTOMATION_BYPASS_SECRET`                                        | set by Vercel itself   | —                         | —                           | optional (staging)          |
+| `DAILY_SPEND_BUDGET_USD`, `BALANCE_ALERT_USD`                            | —                      | optional (5 and 10)       | —                           | —                           |
+| `EXTRACTION_MODEL`                                                       | —                      | optional (`haiku-5.5`)    | —                           | —                           |
+| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | **never**              | optional (step 05)        | **never**                   | **never**                   |
+| `SENTRY_DSN`                                                             | deployed (web project) | deployed (worker project) | deployed (pingback project) | deployed (renderer project) |
+| `APP_URL`                                                                | optional (invites)     | deployed (bot page)       | —                           | deployed                    |
+| `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | —                         | —                           | —                           |
+| `TEST_ROUTES_TOKEN`                                                      | optional               | —                         | optional                    | optional                    |
+| `PORT`                                                                   | —                      | —                         | optional (Railway sets it)  | 8090                        |
+| `SUPABASE_SERVICE_ROLE_KEY`                                              | **never**              | —                         | —                           | **never**                   |
 
 So a step 04 deployment holds: web `APP_ENV`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SENTRY_DSN`, and `RESEND_API_KEY` with `EMAIL_FROM` and `APP_URL` once the sending domain is verified (decision S03-19; until then the Team page says invite emails are not set up); worker `APP_ENV`, `DATABASE_URL`, `REDIS_URL`, the four `R2_*` variables, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PINGBACK_SECRET` (the same value as pingback's), `PINGBACK_URL`, `APP_URL` and `SENTRY_DSN`, with `DAILY_SPEND_BUDGET_USD` and `BALANCE_ALERT_USD` when the defaults do not suit; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
 
@@ -44,13 +47,15 @@ From step 09 the web app shows the screenshots members ask for on the evidence c
 
 From step 05 the worker reads `EXTRACTION_MODEL` and the key of that model's provider: `ANTHROPIC_API_KEY` for `haiku-5.5` (the default), `GEMINI_API_KEY` for `gemini-2.5-flash-lite`. Both stay optional: without the key, extraction keeps the alias stage, the citation classes and the source flags, labels each answer "LLM unavailable" and makes no call, so a deployment without them works and costs nothing. The founders choose the model from the step 05 eval (decision D7), create the key in the account they choose, and enter it in Railway's worker settings only. The worker builds each client with that key alone, so it never falls back to a sign-in saved on the machine. Leave the other provider's key in place for a day after switching models, so a batch already sent is still read.
 
+From step 10 the PDF service (`apps/renderer`) prints audit reports. It opens pages in a browser, so it holds no secret but its own: `RENDERER_TOKEN`, which the worker sends with every request and both hold, and, on staging, `VERCEL_AUTOMATION_BYPASS_SECRET`, the secret Vercel makes for "Protection Bypass for Automation", with which it passes the protection of preview deployments. It sends that secret to `APP_URL` only, and opens nothing else. It has no public address: the worker reaches it at `RENDERER_URL` on Railway's private network. Without `RENDERER_URL` and `RENDERER_TOKEN` the worker still runs, and publishes audit reports without a PDF. The web app serves the PDFs with the read-only R2 key it already has for screenshots.
+
 ### Planned
 
 | Variable                                                                 | Planned use                                                                                                   |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`                              | worker when a later step needs the Supabase API; the service-role key never web (step 04 uses `DATABASE_URL`) |
 | `REDIS_URL`                                                              | web once it enqueues jobs                                                                                     |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | web for report PDFs and logos (step 13)                                                                       |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | web for client reports and logos (step 13)                                                                    |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                           | worker once it sends reports and alerts                                                                       |
 | `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                                                                                   |
 
@@ -62,7 +67,8 @@ Locally every service reads the one `.env.local` at the repository root, so it m
 
 ## Generating values
 
-- `PINGBACK_SECRET`, `TEST_ROUTES_TOKEN`: `openssl rand -hex 32` (64 characters; at least 32 are required).
+- `PINGBACK_SECRET`, `RENDERER_TOKEN`, `TEST_ROUTES_TOKEN`: `openssl rand -hex 32` (64 characters; at least 32 are required).
+- `VERCEL_AUTOMATION_BYPASS_SECRET`: Vercel makes it (Project → Settings → Deployment Protection → Protection Bypass for Automation).
 - `TOKEN_ENCRYPTION_KEY`: `openssl rand -base64 32` (exactly 32 bytes). Changing it makes stored encrypted tokens unreadable, so rotate it only with a re-encryption step.
 - Each environment gets its own values. Staging and production never share a secret.
 

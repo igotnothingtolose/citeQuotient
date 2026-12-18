@@ -1,9 +1,12 @@
+import { MemoryRawStore, auditPdfObjectKey } from '@cq/adapters/storage';
 import { reportBranding } from '@cq/audit';
 import { corvanaReport } from '@cq/audit/sample';
+import { auditLinkPath } from '@cq/core';
 import { PRODUCT } from '@cq/ui';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { countWhenSeen, isReportToken, reportLinkPath, type ReportBrowser } from '../../lib/audits/shared';
+import { pdfDisposition, sharedPdfResponse } from '../../lib/audits/pdf';
+import { countWhenSeen, isReportToken, type ReportBrowser } from '../../lib/audits/shared';
 import type { SharedAudit } from '../../lib/supabase/database';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 
@@ -42,14 +45,14 @@ const agency = reportBranding({
 });
 const ours = reportBranding({ whiteLabel: false, workspaceName: 'Solo', branding: null, product });
 
-const live = (branding = agency): SharedAudit => ({
+const live = (branding = agency, pdf: (SharedAudit & { state: 'live' })['pdf'] = 'none'): SharedAudit => ({
   state: 'live',
   report: corvanaReport,
   branding,
   // Late in the evening UTC, the next day in India.
   published_at: '2026-09-07T20:05:00Z',
   expires_at: '2026-12-06T20:05:00Z',
-  pdf: 'none',
+  pdf,
 });
 
 const params = (token = TOKEN) => ({
@@ -76,6 +79,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 describe('the report a prospect opens', () => {
@@ -107,6 +111,21 @@ describe('the report a prospect opens', () => {
   it('shows no button for a call to action without a link', async () => {
     answers(live({ ...agency, cta: { ...agency.cta, url: null } }));
     expect(await render()).not.toContain('btn sm cta');
+  });
+
+  it('offers the PDF once it is printed, and only where this server can read it', async () => {
+    const offered = async () => text(await render()).includes('Download PDF');
+    vi.stubEnv('NODE_ENV', 'development');
+    for (const state of ['none', 'pending', 'failed'] as const) {
+      answers(live(agency, state));
+      expect(await offered(), state).toBe(false);
+    }
+    answers(live(agency, 'ready'));
+    expect(await offered()).toBe(true);
+    expect(await render()).toContain(`<a class="btn sm" href="/a/${TOKEN}/pdf">`);
+    // Deployed without a key to our storage, as screenshots are.
+    vi.stubEnv('NODE_ENV', 'production');
+    expect(await offered()).toBe(false);
   });
 
   it('is titled without our name, never indexed, and sends no referrer', async () => {
@@ -152,8 +171,85 @@ describe('a link that shows no report', () => {
   });
 });
 
+describe('the report as a PDF', () => {
+  const PDF = new TextEncoder().encode('%PDF-1.4 six pages');
+  const stored = async () => {
+    const store = new MemoryRawStore();
+    await store.putFile(auditPdfObjectKey(TOKEN), PDF, 'application/pdf');
+    return store;
+  };
+  const get = async (token = TOKEN, store: Parameters<typeof sharedPdfResponse>[2] | undefined = undefined) =>
+    sharedPdfResponse(db.client, token, store === undefined ? await stored() : store);
+
+  it('is saved under the prospect’s name by whoever holds the link, and kept by nobody on the way', async () => {
+    answers(live(agency, 'ready'));
+    const response = await get();
+    expect(response.status).toBe(200);
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(PDF);
+    expect(Object.fromEntries(response.headers)).toEqual({
+      'content-type': 'application/pdf',
+      'content-length': String(PDF.byteLength),
+      'content-disposition':
+        'attachment; filename="AI visibility audit.pdf"; ' +
+        "filename*=UTF-8''AI%20visibility%20audit%20-%20Corvana%20CRM.pdf",
+      'cache-control': 'private, no-store',
+      'x-content-type-options': 'nosniff',
+      'x-robots-tag': 'noindex, nofollow',
+    });
+    // Only the link was read: saving the PDF is not another opening of the report.
+    expect(db.rpcCalls).toEqual([{ name: 'shared_audit', args: { p_token: TOKEN } }]);
+  });
+
+  it('gives any name a file can have', () => {
+    const name = (brand: string) => decodeURIComponent(pdfDisposition(brand).split("filename*=UTF-8''")[1]!);
+    expect(name('छोटा "व्यापार" CRM')).toBe('AI visibility audit - छोटा व्यापार CRM.pdf');
+    expect(name('A/B: C\\D?\r\nX-Header: 1')).toBe('AI visibility audit - A B C D X-Header 1.pdf');
+    expect(pdfDisposition("Asha's (New)*")).toMatch(
+      /UTF-8''AI%20visibility%20audit%20-%20Asha%27s%20%28New%29\.pdf$/,
+    );
+    expect(pdfDisposition('छोटा')).toMatch(/^[\x20-\x7e]+$/);
+  });
+
+  it('leads back to the report’s page when there is none to give, which says why', async () => {
+    const closed: (SharedAudit | null)[] = [
+      live(agency, 'pending'),
+      live(agency, 'failed'),
+      { state: 'expired', branding: agency, expired_at: '2026-12-06T04:17:00Z' },
+      { state: 'stopped', branding: agency },
+      null,
+    ];
+    for (const shared of closed) {
+      answers(shared);
+      const response = await get();
+      expect(response.status).toBe(303);
+      expect(response.headers.get('location')).toBe(`/a/${TOKEN}`);
+    }
+    db.rpcCalls.length = 0;
+    expect((await get('../../w')).headers.get('location')).toBe('/a/..%2F..%2Fw');
+    expect(db.rpcCalls).toEqual([]);
+  });
+
+  it('asks for another try when our storage fails, and the log does not repeat the link', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    answers(live(agency, 'ready'));
+    const away = { getFile: () => Promise.reject(new Error('R2 answered HTTP 500')) };
+    for (const store of [null, new MemoryRawStore(), away]) {
+      const response = await get(TOKEN, store);
+      expect(response.status).toBe(503);
+      expect(await response.text()).toBe(
+        'The PDF can’t be opened right now. Please try again in a few minutes.',
+      );
+    }
+    expect(logged).toHaveBeenCalledTimes(3);
+    expect(JSON.stringify(logged.mock.calls)).not.toContain(TOKEN);
+
+    db.onRpc('shared_audit', { data: null, error: { message: 'connection lost' } });
+    await expect(get()).rejects.toThrow('Could not read the shared report');
+  });
+});
+
 describe('counting views', () => {
-  const PATH = reportLinkPath(TOKEN);
+  const PATH = auditLinkPath(TOKEN);
 
   /** A browser tab: its storage, whether the page is looked at, and what it sent. */
   function tab(visible = true, stored: Map<string, string> | null = new Map()) {

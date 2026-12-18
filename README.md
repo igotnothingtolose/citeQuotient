@@ -17,13 +17,13 @@ More in [`docs/runbooks/local-development.md`](docs/runbooks/local-development.m
 
 ## Layout
 
-| Path              | What it holds                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| `apps/`           | `web` (Next.js), `worker` (BullMQ workers), `pingback` (DataForSEO pingback receiver) |
-| `packages/`       | `core` (metric layer), `adapters`, `extraction`, `db`, `ui`, `emails`, `config`       |
-| `fixtures/`       | Captured DataForSEO answers used by tests                                             |
-| `tools/run_test/` | The original week-1 test script                                                       |
-| `docs/`           | Roadmap, decisions, review checklist, runbooks                                        |
+| Path              | What it holds                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| `apps/`           | `web` (Next.js), `worker` (BullMQ workers), `pingback` (DataForSEO pingback receiver), `renderer` (PDF service) |
+| `packages/`       | `core` (metric layer), `adapters`, `extraction`, `db`, `ui`, `emails`, `config`                                 |
+| `fixtures/`       | Captured DataForSEO answers used by tests                                                                       |
+| `tools/run_test/` | The original week-1 test script                                                                                 |
+| `docs/`           | Roadmap, decisions, review checklist, runbooks                                                                  |
 
 ## Workflow
 

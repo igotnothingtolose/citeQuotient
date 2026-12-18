@@ -5,6 +5,7 @@ import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
   AUDIT_PDF_ATTEMPTS,
+  AUDIT_PDF_STALE_MS,
   AUDIT_STAGE_STALE_MS,
   answeredRuns,
   auditBranding,
@@ -1119,7 +1120,15 @@ describe('the report and its link (F1-13, F1-17)', () => {
       expect(await claimAuditPdf(tx, auditId, now)).toBeNull();
       for (let attempt = 1; attempt < AUDIT_PDF_ATTEMPTS; attempt += 1) {
         await failAuditPdf(tx, auditId, attempt);
-        expect(await claimAuditPdf(tx, auditId, now)).toMatchObject({ attempt: attempt + 1 });
+        // Not at once: a PDF service that is being replaced has time to come back.
+        const tries = (minutes: number) =>
+          claimAuditPdf(
+            tx,
+            auditId,
+            new Date(now.getTime() + attempt * AUDIT_PDF_STALE_MS + minutes * 60_000),
+          );
+        expect(await tries(-1)).toBeNull();
+        expect(await tries(0)).toMatchObject({ attempt: attempt + 1 });
       }
       await failAuditPdf(tx, auditId, AUDIT_PDF_ATTEMPTS);
       expect(await shared(tx, token)).toMatchObject({ state: 'live', pdf: 'failed' });
@@ -1136,10 +1145,17 @@ describe('the report and its link (F1-13, F1-17)', () => {
         true,
       );
       expect(await shared(tx, token)).toMatchObject({ pdf: 'ready' });
-      // A ready PDF is not printed again, and one whose audit is gone is not kept.
+      // A ready PDF is not printed again, and a second worker's print of it changes nothing.
       await asUser(tx, owner, (as) => as`select public.request_audit_pdf(${auditId})`);
       expect(await claimAuditPdf(tx, auditId, now)).toBeNull();
-      expect(await saveAuditPdf(tx, randomUUID(), { key: 'audits/gone.pdf', bytes: 1 }, now)).toBe(false);
+      expect(await saveAuditPdf(tx, auditId, { key: `audits/${auditId}.pdf`, bytes: 1 }, now)).toBe(true);
+      const bytes = await tx<{ bytes: number }[]>`
+        select pdf_bytes::int as bytes from public.audits where id = ${auditId}`;
+      expect(bytes).toEqual([{ bytes: 812_345 }]);
+      // One whose audit was deleted while it was printed is removed again.
+      const gone = `audits/${randomUUID()}.pdf`;
+      expect(await saveAuditPdf(tx, randomUUID(), { key: gone, bytes: 1 }, now)).toBe(false);
+      expect(await tx`select key from private.files_to_delete where key = ${gone}`).toHaveLength(1);
     });
   });
 

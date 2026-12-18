@@ -1,5 +1,6 @@
 import { auditSteps, type AuditStep } from '@cq/audit';
 import {
+  AUDIT_PDF_STALE_MS,
   AUDIT_STAGE_ATTEMPTS,
   AUDIT_STAGE_STALE_MS,
   claimAuditStage,
@@ -13,6 +14,7 @@ import {
 import type { PipelineContext } from '../pipeline/context';
 import { askAgainLive, endCollection, submitAudit } from './collect';
 import type { AuditDeps } from './deps';
+import { printAudit } from './pdf';
 import { prepareAudit } from './prepare';
 import { readPagesAhead, scoreAudit } from './score';
 
@@ -22,11 +24,14 @@ import { readPagesAhead, scoreAudit } from './score';
  * next look, on this worker or another, carries on where a restart left off.
  */
 
+/** What a look may do for an audit: a step of its clock, or printing the published report. */
+type Step = AuditStep | 'pdf';
+
 export interface AuditsSummary {
   /** Audits with something running. */
   readonly running: number;
   /** Steps done at this look, such as "submit". */
-  readonly done: readonly AuditStep[];
+  readonly done: readonly Step[];
   /** Stored files of deleted audits that were removed. */
   readonly files: number;
 }
@@ -38,11 +43,15 @@ export function auditsJob(deps: AuditDeps): (ctx: PipelineContext) => Promise<Au
   let filesAt = Number.NEGATIVE_INFINITY;
   return async (ctx) => {
     const audits = await dueAudits(ctx.db);
-    const work = audits.flatMap((due) => {
+    const now = ctx.now().getTime();
+    const work = audits.flatMap((due): { due: DueAudit; step: Step }[] => {
+      if (due.pdfState === 'pending') {
+        const claimed = due.pdfClaimedAt !== null && now - due.pdfClaimedAt.getTime() < AUDIT_PDF_STALE_MS;
+        return claimed ? [] : [{ due, step: 'pdf' }];
+      }
       const progress = { ...due, startedAt: due.startedAt ?? due.createdAt };
       return auditSteps(progress, ctx.now()).map((step) => ({ due, step }));
     });
-    const now = ctx.now().getTime();
     const files = now - filesAt >= FILES_EVERY_MS;
     if (files) filesAt = now;
 
@@ -68,12 +77,7 @@ export function auditsJob(deps: AuditDeps): (ctx: PipelineContext) => Promise<Au
 }
 
 /** True when this look did the step, false when another has it or it was already done. */
-async function runStep(
-  ctx: PipelineContext,
-  deps: AuditDeps,
-  due: DueAudit,
-  step: AuditStep,
-): Promise<boolean> {
+async function runStep(ctx: PipelineContext, deps: AuditDeps, due: DueAudit, step: Step): Promise<boolean> {
   try {
     switch (step) {
       case 'prepare':
@@ -82,6 +86,8 @@ async function runStep(
         return await stage(ctx, due, () => submitAudit(ctx, due));
       case 'score':
         return await stage(ctx, due, (attempt) => scoreAudit(ctx, deps, due, attempt));
+      case 'pdf':
+        return await printAudit(ctx, deps, due.id);
       // These are marked in the database as they start, so each happens once.
       case 'live':
         await askAgainLive(ctx, deps, due);

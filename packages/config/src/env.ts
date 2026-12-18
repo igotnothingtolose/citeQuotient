@@ -16,7 +16,7 @@ import { z } from 'zod';
 export const APP_ENVS = ['development', 'test', 'staging', 'production'] as const;
 export type AppEnv = (typeof APP_ENVS)[number];
 
-export const SERVICES = ['web', 'worker', 'pingback'] as const;
+export const SERVICES = ['web', 'worker', 'pingback', 'renderer'] as const;
 export type Service = (typeof SERVICES)[number];
 
 /**
@@ -99,8 +99,9 @@ export const VARIABLES = {
     description:
       'Postgres connection string for the Supabase database; it bypasses row-level security, so workers only',
     needs: { worker: 'always' },
-    // The web app reaches the database only through the Data API, as the signed-in person (S03-01).
-    forbiddenIn: ['web'],
+    // The web app reaches the database only through the Data API, as the signed-in person (S03-01); the
+    // PDF service, which runs a browser, holds no secret but its own token.
+    forbiddenIn: ['web', 'renderer'],
     secret: true,
     schema: postgresUrl,
   },
@@ -122,7 +123,7 @@ export const VARIABLES = {
     description: 'Supabase service-role key; bypasses row-level security, so workers only (SP-05)',
     needs: {},
     plannedUse: 'worker when a later step needs the Supabase API; step 04 uses DATABASE_URL',
-    forbiddenIn: ['web'],
+    forbiddenIn: ['web', 'renderer'],
     secret: true,
     schema: nonEmpty,
   },
@@ -135,47 +136,47 @@ export const VARIABLES = {
   },
   R2_ACCOUNT_ID: {
     description: 'Cloudflare account ID that owns the R2 bucket',
-    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for report PDFs and logos (step 13)',
+    plannedUse: 'web for client reports and logos (step 13)',
     secret: false,
     schema: nonEmpty,
   },
   R2_ACCESS_KEY_ID: {
     description: 'R2 access key ID',
-    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for report PDFs and logos (step 13)',
+    plannedUse: 'web for client reports and logos (step 13)',
     secret: true,
     schema: nonEmpty,
   },
   R2_SECRET_ACCESS_KEY: {
     description: 'R2 secret access key',
-    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for report PDFs and logos (step 13)',
+    plannedUse: 'web for client reports and logos (step 13)',
     secret: true,
     schema: nonEmpty,
   },
   R2_BUCKET: {
     description: 'R2 bucket for raw answers, screenshots, PDFs and logos (<name>-staging or <name>-prod)',
-    // The web app reads screenshots taken on request (step 09), with a key that may only read.
+    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for report PDFs and logos (step 13)',
+    plannedUse: 'web for client reports and logos (step 13)',
     secret: false,
     schema: r2Bucket,
   },
   DATAFORSEO_LOGIN: {
     description: 'DataForSEO API login; workers only',
     needs: { worker: 'deployed' },
-    forbiddenIn: ['web', 'pingback'],
+    forbiddenIn: ['web', 'pingback', 'renderer'],
     secret: true,
     schema: nonEmpty,
   },
   DATAFORSEO_PASSWORD: {
     description: 'DataForSEO API password, rotated before first use (brief B1); workers only',
     needs: { worker: 'deployed' },
-    forbiddenIn: ['web', 'pingback'],
+    forbiddenIn: ['web', 'pingback', 'renderer'],
     secret: true,
     schema: nonEmpty,
   },
@@ -192,6 +193,28 @@ export const VARIABLES = {
     needs: { worker: 'deployed' },
     secret: false,
     schema: httpUrl,
+  },
+  RENDERER_URL: {
+    description:
+      "Address of the PDF service on Railway's private network, such as http://renderer.railway.internal:8090; without it, audit reports are published without a PDF",
+    needs: { worker: 'optional' },
+    secret: false,
+    schema: httpUrl,
+  },
+  RENDERER_TOKEN: {
+    description: 'Token the worker sends to the PDF service; both hold the same value',
+    needs: { worker: 'optional', renderer: 'deployed' },
+    forbiddenIn: ['web', 'pingback'],
+    secret: true,
+    schema: longToken,
+  },
+  VERCEL_AUTOMATION_BYPASS_SECRET: {
+    description:
+      "Vercel's secret for Protection Bypass for Automation: the PDF service opens reports on staging with it, where Vercel protects preview deployments",
+    needs: { renderer: 'optional' },
+    // Vercel sets it on the web app's own deployments too, so it is not forbidden there.
+    secret: true,
+    schema: nonEmpty,
   },
   DAILY_SPEND_BUDGET_USD: {
     description:
@@ -218,7 +241,7 @@ export const VARIABLES = {
     description:
       'Anthropic API key: the extraction model when EXTRACTION_MODEL is haiku-5.5 (later drafting and narratives); workers only',
     needs: { worker: 'optional' },
-    forbiddenIn: ['web', 'pingback'],
+    forbiddenIn: ['web', 'pingback', 'renderer'],
     secret: true,
     schema: nonEmpty,
   },
@@ -226,7 +249,7 @@ export const VARIABLES = {
     description:
       'Google Gemini API key: the extraction model when EXTRACTION_MODEL is gemini-2.5-flash-lite; workers only',
     needs: { worker: 'optional' },
-    forbiddenIn: ['web', 'pingback'],
+    forbiddenIn: ['web', 'pingback', 'renderer'],
     secret: true,
     schema: nonEmpty,
   },
@@ -248,14 +271,14 @@ export const VARIABLES = {
   },
   APP_URL: {
     description:
-      "The app's public address, such as https://app.example.com; links in the app's own emails point there, never at a request's Host header, and the page fetcher's user agent names its /bot page",
-    needs: { web: 'optional', worker: 'deployed' },
+      "The app's public address, such as https://app.example.com; links in the app's own emails point there, never at a request's Host header, the page fetcher's user agent names its /bot page, and the PDF service opens reports there and nowhere else",
+    needs: { web: 'optional', worker: 'deployed', renderer: 'deployed' },
     secret: false,
     schema: httpUrl,
   },
   SENTRY_DSN: {
     description: "Sentry DSN of this service's own Sentry project",
-    needs: { web: 'deployed', worker: 'deployed', pingback: 'deployed' },
+    needs: { web: 'deployed', worker: 'deployed', pingback: 'deployed', renderer: 'deployed' },
     secret: false,
     schema: httpUrl,
   },
@@ -269,13 +292,14 @@ export const VARIABLES = {
   TEST_ROUTES_TOKEN: {
     description:
       'Turns on the test routes (Sentry test errors; the pingback list for the step 02 timing test), which callers must send it to; unset = routes off',
-    needs: { web: 'optional', pingback: 'optional' },
+    needs: { web: 'optional', pingback: 'optional', renderer: 'optional' },
     secret: true,
     schema: longToken,
   },
   PORT: {
-    description: 'Port the pingback service listens on; Railway sets it (default 8080)',
-    needs: { pingback: 'optional' },
+    description:
+      'Port the pingback service (default 8080) or the PDF service (default 8090) listens on; Railway sets it',
+    needs: { pingback: 'optional', renderer: 'optional' },
     secret: false,
     schema: port,
   },

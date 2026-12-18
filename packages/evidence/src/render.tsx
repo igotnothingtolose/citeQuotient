@@ -27,8 +27,8 @@ export interface AnswerViewProps {
   readonly fold?: boolean;
   /** Show the answer's opening, with the rest behind one control, where room is short. */
   readonly opening?: {
-    /** About how many characters show; the cut falls between blocks, items or sentences. */
-    readonly characters: number;
+    /** About how many lines show; the cut falls between blocks, items or sentences. */
+    readonly lines: number;
     /** Printed under a cut answer instead of the control, which paper cannot open. */
     readonly onPaper: string;
   };
@@ -86,9 +86,7 @@ export function AnswerView({
         ) : null}
       </Fragment>
     ));
-  const { open, folded: rest } = opening
-    ? splitOpening(blocks, opening.characters)
-    : { open: blocks, folded: [] };
+  const { open, folded: rest } = opening ? splitOpening(blocks, opening.lines) : { open: blocks, folded: [] };
   return (
     <div className="ans" lang={lang}>
       {sections(open, 's')}

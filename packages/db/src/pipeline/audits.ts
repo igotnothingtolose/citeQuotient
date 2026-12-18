@@ -823,29 +823,43 @@ export async function claimAuditPdf(db: Db, auditId: string, now: Date): Promise
     : null;
 }
 
-/** Notes where a printed PDF is stored. False when the audit was deleted meanwhile: the file goes too. */
+/**
+ * Notes where a printed PDF is stored. False when the audit was deleted meanwhile: the file, which
+ * the deletion could not know of, is then put down for removal.
+ */
 export async function saveAuditPdf(
   db: Db,
   auditId: string,
   pdf: { readonly key: string; readonly bytes: number },
   now: Date,
 ): Promise<boolean> {
-  const rows = await db`
-    update public.audits a
-    set pdf_state = 'ready', pdf_key = ${pdf.key}, pdf_bytes = ${pdf.bytes}, pdf_claimed_at = null,
-        timing = a.timing || jsonb_build_object('pdf',
-          greatest(0, round(extract(epoch from ${iso(now)}::timestamptz - a.started_at)))::int)
-    where a.id = ${auditId} and a.state = 'published' and a.pdf_state = 'pending'
-    returning a.id`;
-  return rows.length === 1;
+  return atomic(db, async (tx) => {
+    const rows = await tx`
+      update public.audits a
+      set pdf_state = 'ready', pdf_key = ${pdf.key}, pdf_bytes = ${pdf.bytes}, pdf_claimed_at = null,
+          timing = a.timing || jsonb_build_object('pdf',
+            greatest(0, round(extract(epoch from ${iso(now)}::timestamptz - a.started_at)))::int)
+      where a.id = ${auditId} and a.state = 'published' and a.pdf_state = 'pending'
+      returning a.id`;
+    if (rows.length === 1) return true;
+    // Another worker may have printed it first, to the same key.
+    const kept = await tx`select 1 from public.audits where id = ${auditId}`;
+    if (kept.length === 1) return true;
+    await tx`
+      insert into private.files_to_delete (key) values (${pdf.key}) on conflict (key) do nothing`;
+    return false;
+  });
 }
 
-/** A print that failed: tried again, or given up after its last attempt. The web report stands either way. */
+/**
+ * A print that failed. It is tried again once its claim has gone stale, which gives a PDF service
+ * that is being replaced the time to come back; after the last attempt it is given up. The web
+ * report stands either way.
+ */
 export async function failAuditPdf(db: Db, auditId: string, attempt: number): Promise<void> {
+  if (attempt < AUDIT_PDF_ATTEMPTS) return;
   await db`
-    update public.audits
-    set pdf_claimed_at = null,
-        pdf_state = ${attempt >= AUDIT_PDF_ATTEMPTS ? 'failed' : 'pending'}
+    update public.audits set pdf_state = 'failed', pdf_claimed_at = null
     where id = ${auditId} and pdf_state = 'pending'`;
 }
 

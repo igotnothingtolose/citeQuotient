@@ -8,11 +8,6 @@ import { isClientLinkToken } from '../evidence/shared';
 /** A report link's token as issued; anything else is not looked up at all. */
 export const isReportToken = isClientLinkToken;
 
-/** Where a prospect opens the report. */
-export function reportLinkPath(token: string): string {
-  return `/a/${encodeURIComponent(token)}`;
-}
-
 /** The parts of a browser that counting a view needs. */
 export interface ReportBrowser {
   readonly document: Pick<Document, 'visibilityState' | 'addEventListener' | 'removeEventListener'>;

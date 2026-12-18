@@ -171,6 +171,7 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
   const SUPABASE = { SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_ANON_KEY: 'anon-key' };
   const REDIS = 'rediss://default:pw@redis.internal:6380';
   const PINGBACK_SECRET = 'p'.repeat(64);
+  const RENDERER_TOKEN = 'r'.repeat(64);
   const LOCAL_DB = 'postgresql://postgres:postgres@127.0.0.1:24322/postgres';
   const WORKER_DEPLOYED = {
     R2_ACCOUNT_ID: 'a'.repeat(32),
@@ -210,6 +211,8 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
       { name: 'DATAFORSEO_PASSWORD', need: 'deployed' },
       { name: 'PINGBACK_SECRET', need: 'deployed' },
       { name: 'PINGBACK_URL', need: 'deployed' },
+      { name: 'RENDERER_URL', need: 'optional' },
+      { name: 'RENDERER_TOKEN', need: 'optional' },
       { name: 'DAILY_SPEND_BUDGET_USD', need: 'optional' },
       { name: 'BALANCE_ALERT_USD', need: 'optional' },
       { name: 'EXTRACTION_MODEL', need: 'optional' },
@@ -225,6 +228,14 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
       { name: 'PORT', need: 'optional' },
     ]);
+    expect(variablesFor('renderer')).toEqual([
+      { name: 'RENDERER_TOKEN', need: 'deployed' },
+      { name: 'VERCEL_AUTOMATION_BYPASS_SECRET', need: 'optional' },
+      { name: 'APP_URL', need: 'deployed' },
+      { name: 'SENTRY_DSN', need: 'deployed' },
+      { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
+      { name: 'PORT', need: 'optional' },
+    ]);
   });
 
   it('records a description, and a planned use for every variable no service reads yet', () => {
@@ -235,9 +246,10 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
     }
   });
 
-  it('boots web and pingback locally with nothing set, and the worker with Redis and the database only', () => {
+  it('boots web, pingback and the PDF service locally with nothing set, and the worker with Redis and the database only', () => {
     expect(loadEnv('web', {})).toEqual({ APP_ENV: 'development' });
     expect(loadEnv('pingback', {})).toEqual({ APP_ENV: 'development' });
+    expect(loadEnv('renderer', {})).toEqual({ APP_ENV: 'development' });
     expect(loadEnv('worker', { REDIS_URL: 'redis://127.0.0.1:6379', DATABASE_URL: LOCAL_DB })).toEqual({
       APP_ENV: 'development',
       REDIS_URL: 'redis://127.0.0.1:6379',
@@ -270,13 +282,13 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
   });
 
   it.each(SERVICES)('requires Sentry for %s once deployed', (service) => {
-    // The pingback secret is pingback's and the worker's; web must never hold it (tested below).
-    const own =
-      service === 'pingback'
-        ? { PINGBACK_SECRET }
-        : service === 'web'
-          ? SUPABASE
-          : { DATABASE_URL: LOCAL_DB, ...WORKER_DEPLOYED };
+    // Each service's own variables: what another holds is refused (tested below).
+    const own = {
+      web: SUPABASE,
+      worker: { DATABASE_URL: LOCAL_DB, ...WORKER_DEPLOYED },
+      pingback: { PINGBACK_SECRET },
+      renderer: { RENDERER_TOKEN, APP_URL: 'https://app.example.com' },
+    }[service];
     const problems = problemsOf(() => loadEnv(service, { APP_ENV: 'staging', REDIS_URL: REDIS, ...own }));
     expect(namesIn(problems)).toEqual(['SENTRY_DSN']);
   });
@@ -295,6 +307,41 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
     expect(env.REDIS_URL).toBe(REDIS);
     expect(env.PINGBACK_SECRET).toBe(PINGBACK_SECRET);
     expect(loadEnv('pingback', { APP_ENV: 'development' })).toEqual({ APP_ENV: 'development' });
+  });
+
+  it('requires the app’s address and its own token for the PDF service once deployed (step 10)', () => {
+    const base = { APP_ENV: 'staging', SENTRY_DSN: DSN };
+    expect(namesIn(problemsOf(() => loadEnv('renderer', base)))).toEqual(['RENDERER_TOKEN', 'APP_URL']);
+    const own = { ...base, RENDERER_TOKEN, APP_URL: 'https://app.example.com' };
+    expect(loadEnv('renderer', own)).toEqual(own);
+    expect(
+      namesIn(
+        problemsOf(() =>
+          loadEnv('renderer', {
+            ...own,
+            DATABASE_URL: LOCAL_DB,
+            SUPABASE_SERVICE_ROLE_KEY: 'x',
+            DATAFORSEO_LOGIN: 'x',
+            DATAFORSEO_PASSWORD: 'x',
+            ANTHROPIC_API_KEY: 'x',
+            GEMINI_API_KEY: 'x',
+          }),
+        ),
+      ),
+      // It runs a browser, so it holds nothing worth stealing.
+    ).toEqual([
+      'DATABASE_URL',
+      'SUPABASE_SERVICE_ROLE_KEY',
+      'DATAFORSEO_LOGIN',
+      'DATAFORSEO_PASSWORD',
+      'ANTHROPIC_API_KEY',
+      'GEMINI_API_KEY',
+    ]);
+  });
+
+  it('lets web hold the bypass secret, which Vercel sets there itself', () => {
+    const env = { APP_ENV: 'staging', SENTRY_DSN: DSN, ...SUPABASE };
+    expect(loadEnv('web', { ...env, VERCEL_AUTOMATION_BYPASS_SECRET: 'x'.repeat(32) })).toEqual(env);
   });
 
   it('requires the Supabase URL and anon key for web once deployed, not locally (step 03)', () => {

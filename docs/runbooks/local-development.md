@@ -60,16 +60,18 @@ The web app signs people in through the local Supabase, so it needs `SUPABASE_UR
 
 ## Running the apps
 
-| Command                                | What it does                                                                                                                                                    |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                             | Web on http://localhost:3000, pingback on http://localhost:8080, and the worker, in watch mode                                                                  |
-| `pnpm --filter @cq/web dev`            | The web app alone                                                                                                                                               |
-| `pnpm --filter @cq/worker dev`         | The worker alone; needs `pnpm redis:start`. Without DataForSEO credentials it posts nothing, and without R2 it keeps raw answers in `.data/` (ignored by git)   |
-| `pnpm fetcher:try <url> ...`           | Runs the page fetcher on the pages given and shows what it stored. Content Parsing stays off unless the shell holds a DataForSEO login (founders only)          |
-| `pnpm --filter @cq/pingback dev`       | The pingback service alone. With `REDIS_URL` set, as `.env.example` sets it, it needs `pnpm redis:start`; without it, the DataForSEO pingback route answers 503 |
-| `pnpm --filter @cq/worker sentry:test` | After `pnpm build`: sends one test error to the worker's Sentry project (needs `SENTRY_DSN`)                                                                    |
+| Command                                 | What it does                                                                                                                                                                                                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                              | Web on http://localhost:3000, pingback on http://localhost:8080, the PDF service on http://localhost:8090, and the worker, in watch mode                                                                                                                                        |
+| `pnpm --filter @cq/web dev`             | The web app alone                                                                                                                                                                                                                                                               |
+| `pnpm --filter @cq/worker dev`          | The worker alone; needs `pnpm redis:start`. Without DataForSEO credentials it posts nothing, and without R2 it keeps raw answers in `.data/` (ignored by git)                                                                                                                   |
+| `pnpm fetcher:try <url> ...`            | Runs the page fetcher on the pages given and shows what it stored. Content Parsing stays off unless the shell holds a DataForSEO login (founders only)                                                                                                                          |
+| `pnpm --filter @cq/pingback dev`        | The pingback service alone. With `REDIS_URL` set, as `.env.example` sets it, it needs `pnpm redis:start`; without it, the DataForSEO pingback route answers 503                                                                                                                 |
+| `pnpm --filter @cq/renderer dev`        | The PDF service alone. It prints with Playwright's Chromium, or with the Chrome that is installed. For audit PDFs, set `RENDERER_URL=http://localhost:8090` and a `RENDERER_TOKEN` in `.env.local`; the worker keeps the PDFs in `.data/reports/`, where the web app reads them |
+| `pnpm --filter @cq/renderer test:print` | After `pnpm --filter @cq/web build`: prints the report page of the built web app, as CI does, and checks the PDF. No database needed                                                                                                                                            |
+| `pnpm --filter @cq/worker sentry:test`  | After `pnpm build`: sends one test error to the worker's Sentry project (needs `SENTRY_DSN`)                                                                                                                                                                                    |
 
-Each app reads the one `.env.local` at the repository root; a variable set in the shell wins over the file. The Railway images build with `docker build -f apps/worker/Dockerfile -t cq-worker .` (or `pingback`) from the repository root, and `tools/build/smoke-test-image.sh worker` checks one.
+Each app reads the one `.env.local` at the repository root; a variable set in the shell wins over the file. The Railway images build with `docker build -f apps/worker/Dockerfile -t cq-worker .` (or `pingback`, or `renderer`) from the repository root, and `tools/build/smoke-test-image.sh worker` checks one.
 
 ## Everyday commands
 

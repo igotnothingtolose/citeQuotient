@@ -1,5 +1,6 @@
 import { getSessionUser } from '../../../../../../../../lib/auth/session';
-import { screenshotImageResponse, screenshotStore } from '../../../../../../../../lib/evidence/screenshots';
+import { screenshotImageResponse } from '../../../../../../../../lib/evidence/screenshots';
+import { fileStore } from '../../../../../../../../lib/storage';
 import { createClient } from '../../../../../../../../lib/supabase/server';
 
 /** A screenshot taken on request (step 09 section 4.3), from our own storage, for members only. */
@@ -14,6 +15,6 @@ export async function GET(
     workspaceId,
     projectId,
     screenshotId,
-    screenshotStore(),
+    fileStore(),
   );
 }

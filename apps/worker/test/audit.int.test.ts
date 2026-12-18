@@ -1,10 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import { MemoryRawStore } from '@cq/adapters';
+import { createHash, randomUUID } from 'node:crypto';
+import { MemoryRawStore, auditPdfObjectKey } from '@cq/adapters';
 import type { AuditReport } from '@cq/audit';
-import { JOB_NAMES, botUserAgent, type Engine } from '@cq/core';
+import { JOB_NAMES, auditLinkPath, botUserAgent, type Engine } from '@cq/core';
 import {
+  AUDIT_PDF_STALE_MS,
   AUDIT_STAGE_STALE_MS,
   dueAudits,
+  newLinkToken,
   submissionsPaused,
   type DueAudit,
   type PageRecord,
@@ -45,6 +47,7 @@ afterAll(() => sql.end());
 const QUESTIONS = 15;
 const ANSWERS = QUESTIONS * 4 * 3;
 const WRONG_PRICE = 'Its Starter plan costs ₹499 a month.';
+const PDF = new TextEncoder().encode('%PDF-1.4 six pages');
 
 type Json = Parameters<Tx['json']>[0];
 
@@ -57,6 +60,8 @@ async function newAudit(
     readonly pages?: Readonly<Record<string, string>>;
     readonly runAtOnce?: boolean;
     readonly rivals?: readonly string[];
+    /** The PDF service; none by default. */
+    readonly print?: AuditDeps['print'];
   } = {},
 ) {
   const { models = NO_MODELS, runAtOnce = true, rivals = [] } = options;
@@ -136,6 +141,7 @@ async function newAudit(
     resolve: () => Promise.resolve('resolves'),
     models,
     files,
+    print: options.print ?? null,
     product: { name: 'CiteQuotient', url: 'https://app.citequotient.com/sign-up' },
   };
   const job = auditsJob(deps);
@@ -179,11 +185,13 @@ const auditRow = async (tx: Tx, auditId: string) => {
       cost_micros: number | null;
       answers_requested: number | null;
       answers_returned: number | null;
+      pdf_state: string;
+      pdf_bytes: number | null;
     }[]
   >`
     select state, failure, questions, site, report, branding, link_token, timing, stage_attempts::int as stage_attempts,
            cost_micros::int as cost_micros, answers_requested::int as answers_requested,
-           answers_returned::int as answers_returned
+           answers_returned::int as answers_returned, pdf_state, pdf_bytes::int as pdf_bytes
     from public.audits where id = ${auditId}`;
   return row!;
 };
@@ -287,7 +295,14 @@ describe('an audit from the checked domain to its link (F1-01 to F1-15)', () => 
           })),
         }),
       });
-      const audit = await newAudit(tx, { models: { current: model, byProvider: { anthropic: model } } });
+      const printed: string[] = [];
+      const audit = await newAudit(tx, {
+        models: { current: model, byProvider: { anthropic: model } },
+        print: (path) => {
+          printed.push(path);
+          return Promise.resolve(PDF);
+        },
+      });
       const { h, at, tick, auditId } = audit;
       await keepPage(audit, reviewPage(audit), {
         title: 'The best CRMs this year',
@@ -364,10 +379,20 @@ describe('an audit from the checked domain to its link (F1-01 to F1-15)', () => 
       expect((await tick()).done).toEqual(['close']);
       at(6.6);
       expect((await tick()).done).toEqual(['score']);
+      // Stage 12: the PDF, printed from the link a prospect opens. The report did not wait for it.
+      expect((await auditRow(tx, auditId)).pdf_state).toBe('pending');
+      expect((await tick()).done).toEqual(['pdf']);
       expect((await tick()).running).toBe(0);
 
       const published = await auditRow(tx, auditId);
+      expect(printed).toEqual([`/a/${published.link_token}`]);
+      expect(await audit.files.getFile(auditPdfObjectKey(published.link_token!))).toEqual({
+        body: PDF,
+        contentType: 'application/pdf',
+      });
       expect(published).toMatchObject({
+        pdf_state: 'ready',
+        pdf_bytes: PDF.byteLength,
         state: 'published',
         answers_requested: ANSWERS,
         answers_returned: ANSWERS,
@@ -577,6 +602,7 @@ describe('restarts and failures (sections 4.1 and 4.9)', () => {
       const job = auditsJob({
         ...audit.deps,
         files: {
+          putFile: audit.files.putFile.bind(audit.files),
           deleteFile: (key) =>
             key === keys[1] ? Promise.reject(new Error('R2 is away')) : audit.files.deleteFile(key),
         },
@@ -588,6 +614,71 @@ describe('restarts and failures (sections 4.1 and 4.9)', () => {
       expect([...left]).toEqual([{ key: keys[1], attempts: 1 }]);
       // Looked for every ten seconds, not at every look.
       expect((await job(audit.h.ctx)).files).toBe(0);
+    });
+  });
+});
+
+describe('the report’s PDF (F1-13, SP-28, section 4.5)', () => {
+  /** An audit that has been published, whose PDF is wanted from this service. */
+  async function published(tx: Tx, print: AuditDeps['print']) {
+    const audit = await newAudit(tx, { print });
+    const token = newLinkToken();
+    await tx`
+      update public.audits
+      set state = 'published', started_at = created_at, submitted_at = created_at, closed_at = created_at,
+          published_at = created_at, report = ${tx.json({ version: 1 })}, branding = ${tx.json({ name: 'Northlight' })},
+          link_token = ${token}, link_hash = ${createHash('sha256').update(token).digest('hex')},
+          link_expires_at = created_at + interval '90 days', answers_requested = ${ANSWERS},
+          answers_returned = ${ANSWERS}, cost_micros = 0, pdf_state = 'pending'
+      where id = ${audit.auditId}`;
+    return { ...audit, token, key: auditPdfObjectKey(token) };
+  }
+
+  it('is tried three times, two minutes apart, and then left: the web report stands', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const tries: string[] = [];
+      const audit = await published(tx, (path) => {
+        tries.push(path);
+        return Promise.reject(new Error('the PDF service answered HTTP 502'));
+      });
+      const pause = AUDIT_PDF_STALE_MS / 60_000;
+      for (const attempt of [0, 1, 2]) {
+        audit.at(attempt * pause);
+        await expect(audit.tick()).rejects.toThrow('the pdf step failed (the PDF service answered HTTP 502)');
+        // Not again at the next look.
+        expect((await audit.tick()).done).toEqual([]);
+      }
+      audit.at(5 * pause);
+      expect((await audit.tick()).running).toBe(0);
+      expect(tries).toEqual(Array(3).fill(auditLinkPath(audit.token)));
+      expect(await auditRow(tx, audit.auditId)).toMatchObject({ state: 'published', pdf_state: 'failed' });
+
+      // A member may ask again, which starts over.
+      await asUser(tx, audit.owner, (as) => as`select public.request_audit_pdf(${audit.auditId})`);
+      await expect(audit.tick()).rejects.toThrow('the pdf step failed');
+      expect((await auditRow(tx, audit.auditId)).pdf_state).toBe('pending');
+    });
+  });
+
+  it('that was asked for is given up at once where there is no PDF service', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const audit = await published(tx, null);
+      expect((await audit.tick()).done).toEqual(['pdf']);
+      expect((await auditRow(tx, audit.auditId)).pdf_state).toBe('failed');
+    });
+  });
+
+  it('does not outlive an audit that was deleted while it was printed', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const audit = await published(tx, async () => {
+        await tx`delete from public.audits where id = ${audit.auditId}`;
+        return PDF;
+      });
+      await audit.tick();
+      expect(await audit.files.getFile(audit.key)).not.toBeNull();
+      audit.at(1);
+      expect((await audit.tick()).files).toBe(1);
+      expect(await audit.files.getFile(audit.key)).toBeNull();
     });
   });
 });

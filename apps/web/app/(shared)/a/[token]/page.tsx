@@ -1,13 +1,16 @@
 import { reportDate, type ReportBranding } from '@cq/audit';
 import '@cq/audit/report.css';
 import { AuditReportView, ReportMark, accentStyle } from '@cq/audit/view';
+import { auditLinkPath } from '@cq/core';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cache, type ReactNode } from 'react';
-import { isReportToken, reportLinkPath } from '../../../../lib/audits/shared';
+import { isReportToken } from '../../../../lib/audits/shared';
 import { formatDate } from '../../../../lib/format';
+import { canReadFiles } from '../../../../lib/storage';
 import type { SharedAudit } from '../../../../lib/supabase/database';
 import { createClient } from '../../../../lib/supabase/server';
+import { Icon } from '../../../(app)/shell/icons';
 import { CountView } from './count-view';
 
 /** The report behind a link; null for a link nobody issued. */
@@ -93,6 +96,11 @@ export default async function SharedReportPage(props: PageProps<'/a/[token]'>) {
           {reportDate(shared.expires_at, report.market)}
         </span>
         <span className="grow" />
+        {shared.pdf === 'ready' && canReadFiles() ? (
+          <a className="btn sm" href={`${auditLinkPath(token)}/pdf`}>
+            <Icon name="download" size={15} /> Download PDF
+          </a>
+        ) : null}
         {label && url ? (
           <a className="btn sm cta" href={url} target="_blank" rel="noopener noreferrer">
             {label}
@@ -102,7 +110,7 @@ export default async function SharedReportPage(props: PageProps<'/a/[token]'>) {
       <main className="wrap report">
         <AuditReportView report={report} branding={branding} />
       </main>
-      <CountView path={reportLinkPath(token)} />
+      <CountView path={auditLinkPath(token)} />
     </>
   );
 }

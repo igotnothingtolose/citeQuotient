@@ -42,6 +42,8 @@ export const AUDIT_PAGES_CHECKED = 60;
 
 /** The report's link works this long unless it is extended (F1-13). */
 export const AUDIT_LINK_DAYS = 90;
+/** Where a prospect opens the report on the web app, without signing in; the PDF service prints it. */
+export const auditLinkPath = (token: string): string => `/a/${encodeURIComponent(token)}`;
 /** The same domain with the same settings within this long shows the earlier audit (section 4.6). */
 export const AUDIT_REUSE_HOURS = 24;
 
