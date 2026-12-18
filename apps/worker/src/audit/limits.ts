@@ -25,7 +25,8 @@ export function timeLimit(ms: number): TimeLimit {
         return await Promise.race([
           work(),
           new Promise<T>((resolve) => {
-            timer = setTimeout(() => resolve(late), left());
+            // Timers count whole milliseconds and may fire one early: never before the time is up.
+            timer = setTimeout(() => resolve(late), Math.ceil(left()) + 1);
           }),
         ]);
       } finally {
