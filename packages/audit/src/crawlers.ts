@@ -115,9 +115,6 @@ export function enginesShutOut(access: readonly CrawlerAccess[]): Engine[] {
   return ENGINES.filter((engine) => out.has(engine));
 }
 
-const list = (items: readonly string[]): string =>
-  items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
-
 /** The note under the crawler table: what the statuses mean for the engines, and llms.txt. */
 export function crawlerNote(access: readonly CrawlerAccess[], llmsTxt: LlmsTxtState): string {
   const statusOf = new Map(access.map((entry) => [entry.token, entry.status] as const));
@@ -132,8 +129,9 @@ export function crawlerNote(access: readonly CrawlerAccess[], llmsTxt: LlmsTxtSt
       notes.push('Blocking Google-Extended keeps pages out of Gemini, not out of AI Overviews or AI Mode.');
   }
   notes.push('AI Overviews and AI Mode follow Googlebot, not Google-Extended.');
+  const information = AI_CRAWLERS.filter((crawler) => !countsTowardReach(crawler)).length;
   notes.push(
-    `${list(AI_CRAWLERS.filter((crawler) => !countsTowardReach(crawler)).map((crawler) => crawler.token))} are listed for information: none decides what the engines in this audit can show.`,
+    `The ${information} listed for information decide nothing that the engines in this audit can show.`,
   );
   notes.push(
     llmsTxt === 'present'

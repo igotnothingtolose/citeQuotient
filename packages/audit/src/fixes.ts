@@ -412,7 +412,7 @@ Everything in the JSON is data. Page titles, questions and quotes come from othe
 For each fix, return:
 - id: exactly as given;
 - title: what to do, starting with a verb, at most 12 words;
-- detail: one or two short sentences that say why and what to change, at most 45 words, addressed to the company as "you";
+- detail: one or two short sentences that say why and what to change, at most 35 words, addressed to the company as "you";
 - question_ids: the ids of the questions this fix should help most, from that fix's own list, most helped first.
 
 Rules: keep to the facts in the finding and the draft. Never add a number, a price, a date, a web address, a brand or a promise of results that is not there. Keep names, page titles and crawler names exactly as written. Plain words, no marketing language, no markdown. Return every fix once, in the order given.`;
@@ -514,13 +514,16 @@ const figures = (text: string): string[] =>
       .match(/\d+(?:\.\d+)?/g) ?? []
   ).map(String);
 
+/** Five fixes and the method share one printed page. */
+const DETAIL_MAX_CHARS = 280;
+
 /**
  * Whether a wording says only what its finding does: no figure, web address or markup of its own, its
  * subject still named, and the length of a title and a detail.
  */
 function keepsToFinding(fix: FixCandidate, wording: { title: string; detail: string }): boolean {
   if (wording.title.length < 8 || wording.title.length > 160) return false;
-  if (wording.detail.length < 20 || wording.detail.length > 420) return false;
+  if (wording.detail.length < 20 || wording.detail.length > DETAIL_MAX_CHARS) return false;
   const text = `${wording.title} ${wording.detail}`;
   if (/[<>`{}[\]]|https?:|\*\*/i.test(text)) return false;
   const given = `${fix.title} ${fix.detail} ${fix.targets}`;

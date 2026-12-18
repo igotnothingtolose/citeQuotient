@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { foldSections, rangeOfBlocks } from './fold';
+import { foldSections, rangeOfBlocks, splitOpening } from './fold';
 import type { Highlight } from './highlights';
 import { parseMarkdown } from './markdown';
 import type { Block, Inline, TableCell, TextNode } from './tree';
@@ -25,6 +25,13 @@ export interface AnswerViewProps {
   readonly lang?: string;
   /** Fold long sections (default). Off where an answer must show whole. */
   readonly fold?: boolean;
+  /** Show the answer's opening, with the rest behind one control, where room is short. */
+  readonly opening?: {
+    /** About how many characters show; the cut falls between blocks, items or sentences. */
+    readonly characters: number;
+    /** Printed under a cut answer instead of the control, which paper cannot open. */
+    readonly onPaper: string;
+  };
 }
 
 interface Context {
@@ -44,7 +51,13 @@ const BRAND_CLASS: Readonly<Record<Exclude<Highlight['kind'], 'phrase'>, string>
   unknown: 'bm u',
 };
 
-export function AnswerView({ markdown, highlights = [], lang, fold = true }: AnswerViewProps): ReactNode {
+export function AnswerView({
+  markdown,
+  highlights = [],
+  lang,
+  fold = true,
+  opening,
+}: AnswerViewProps): ReactNode {
   const blocks = parseMarkdown(markdown);
   if (blocks.length === 0) {
     return (
@@ -55,22 +68,44 @@ export function AnswerView({ markdown, highlights = [], lang, fold = true }: Ans
   }
   const context: Context = { highlights, insideLink: false };
   const client = highlights.find((mark) => mark.kind === 'client')?.brand;
+  // A control says when the part it hides names the client.
+  const named = (folded: readonly Block[]): string =>
+    client && namesClient(folded, highlights) ? ` · ${client} is named in it` : '';
+  const sections = (shown: readonly Block[], key: string): ReactNode[] =>
+    foldSections(shown, fold).map((section, index) => (
+      <Fragment key={`${key}${index}`}>
+        {renderBlocks(section.open, context, `${key}${index}`, false)}
+        {section.folded.length > 0 ? (
+          <details className="ans-fold">
+            <summary>
+              Show the rest of this section
+              {named(section.folded)}
+            </summary>
+            {renderBlocks(section.folded, context, `${key}${index}f`, false)}
+          </details>
+        ) : null}
+      </Fragment>
+    ));
+  const { open, folded: rest } = opening
+    ? splitOpening(blocks, opening.characters)
+    : { open: blocks, folded: [] };
   return (
     <div className="ans" lang={lang}>
-      {foldSections(blocks, fold).map((section, index) => (
-        <Fragment key={index}>
-          {renderBlocks(section.open, context, `s${index}`, false)}
-          {section.folded.length > 0 ? (
-            <details className="ans-fold">
-              <summary>
-                Show the rest of this section
-                {client && namesClient(section.folded, highlights) ? ` · ${client} is named in it` : ''}
-              </summary>
-              {renderBlocks(section.folded, context, `s${index}f`, false)}
-            </details>
-          ) : null}
-        </Fragment>
-      ))}
+      {sections(open, 's')}
+      {opening && rest.length > 0 ? (
+        <>
+          <details className="ans-fold ans-rest">
+            <summary>
+              Show the rest of the answer
+              {named(rest)}
+            </summary>
+            {sections(rest, 'r')}
+          </details>
+          <p className="ans-paper" lang="en">
+            {opening.onPaper}
+          </p>
+        </>
+      ) : null}
     </div>
   );
 }

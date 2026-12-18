@@ -138,6 +138,81 @@ function splitList(list: ListBlock, room: number): { head: ListBlock; tail: List
   };
 }
 
+/**
+ * An answer's opening for a place with room for about `limit` characters, such as a report's page,
+ * and the rest. The cut falls between blocks, between a list's items or after a sentence, never
+ * inside one; something always shows, even when the first sentence alone is longer than the limit.
+ */
+export function splitOpening(blocks: readonly Block[], limit: number): Section {
+  const open: Block[] = [];
+  let used = 0;
+  for (const [index, block] of blocks.entries()) {
+    const length = textLength(block);
+    if (used + length <= limit) {
+      open.push(block);
+      used += length;
+      continue;
+    }
+    const split = splitBlock(block, limit - used, open.length === 0);
+    const rest = blocks.slice(index + 1);
+    if (split) return { open: [...open, split.head], folded: [split.tail, ...rest] };
+    if (open.length === 0) return { open: [block], folded: rest };
+    // A heading with nothing under it belongs to what follows.
+    let keep = open.length;
+    while (keep > 1 && open[keep - 1]?.type === 'heading') keep -= 1;
+    return { open: open.slice(0, keep), folded: [...open.slice(keep), block, ...rest] };
+  }
+  return { open: blocks, folded: [] };
+}
+
+/** A list cut between items or a paragraph cut after a sentence; null when neither fits the room. */
+function splitBlock(block: Block, room: number, first: boolean): { head: Block; tail: Block } | null {
+  if (block.type === 'list' && block.items.length > 1)
+    return first || itemLength(block.items[0] as ListItem) <= room ? splitList(block, room) : null;
+  return block.type === 'paragraph' ? splitParagraph(block, room) : null;
+}
+
+/** Where a sentence ends: its mark, then a space. `।` ends one in Hindi. */
+const SENTENCE_END = /[.!?।]["”’)]?\s+/gu;
+
+function splitParagraph(
+  block: Extract<Block, { type: 'paragraph' }>,
+  room: number,
+): { head: Block; tail: Block } | null {
+  let used = 0;
+  let cut: { readonly child: number; readonly at: number } | null = null;
+  for (const [child, node] of block.children.entries()) {
+    if (node.type === 'text' && !node.literal)
+      for (const match of node.value.matchAll(SENTENCE_END)) {
+        const at = match.index + match[0].length;
+        if (used + at <= room + 1 && at < node.value.length) cut = { child, at };
+      }
+    used += inlineLength([node]);
+    if (used > room) break;
+  }
+  if (cut === null) return null;
+  const node = block.children[cut.child] as Extract<Inline, { type: 'text' }>;
+  const middle = node.start + cut.at;
+  return {
+    head: {
+      ...block,
+      end: middle,
+      children: [
+        ...block.children.slice(0, cut.child),
+        { ...node, end: middle, value: node.value.slice(0, cut.at) },
+      ],
+    },
+    tail: {
+      ...block,
+      start: middle,
+      children: [
+        { ...node, start: middle, value: node.value.slice(cut.at) },
+        ...block.children.slice(cut.child + 1),
+      ],
+    },
+  };
+}
+
 function rangeOf(items: readonly ListItem[]): SourceRange {
   return { start: items[0]?.start ?? 0, end: items[items.length - 1]?.end ?? 0 };
 }

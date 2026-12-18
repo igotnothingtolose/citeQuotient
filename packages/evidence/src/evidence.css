@@ -146,6 +146,20 @@
 .ans-empty {
   color: var(--mute);
 }
+/* Paper opens nothing: where an answer was cut short, it says where the rest is instead. */
+.ans-paper {
+  display: none;
+}
+@media print {
+  .ans-rest {
+    display: none;
+  }
+  .ans-paper {
+    display: block;
+    color: var(--mute);
+    font-size: 12px;
+  }
+}
 /* Brand marks and kept phrases, from the prototype. */
 .bm {
   border-radius: 4px;

@@ -1,0 +1,675 @@
+/*
+ * The audit report on paper (step 10 section 4.4; DR-01), as the prototype sets it
+ * (https://claude.ai/artifact/Bw1sQy4BKpQNCigu9eU5hV): white A4 sheets on a grey desk, in the
+ * agency's accent (--p-acc, set on .paperwrap). The same markup prints as the PDF: one sheet a page,
+ * a little tighter, without what only a screen can use (.pweb), and with what only paper needs
+ * (.pprint). Paper is white in both themes.
+ */
+.paperwrap {
+  --p-acc: #3a49b8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 28px 16px;
+  border-radius: 16px;
+  background: light-dark(#e9ecef, #030a06);
+}
+.paper,
+.ppop {
+  color-scheme: light;
+  color: #15171c;
+  background: #fff;
+  font: 14px/1.5 var(--f);
+  /* Everything that takes the app's accent takes the report's instead, so ours never shows (F1-13). */
+  --acc: var(--p-acc);
+  --acc-ink: var(--p-acc);
+  --mist: color-mix(in srgb, var(--p-acc) 12%, #fff);
+}
+.paper {
+  width: 100%;
+  max-width: 794px;
+  padding: 44px clamp(20px, 8%, 72px) 36px;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.08),
+    0 18px 48px rgb(0 0 0 / 0.12);
+}
+.pprint {
+  display: none;
+}
+
+/* Header and footer */
+.paper .phd,
+.paper .pfoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #5b616d;
+}
+.paper .phd {
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #d9dce2;
+}
+.paper .pfoot {
+  padding-top: 12px;
+  margin-top: 30px;
+  border-top: 1px solid #d9dce2;
+}
+.paper .pmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1.2 var(--fd);
+  color: #15171c;
+}
+.paper .pmark img {
+  display: block;
+  max-height: 28px;
+  max-width: 160px;
+}
+
+/* Text */
+.paper h1 {
+  font-size: clamp(24px, 4.2vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.paper h2,
+.paper .psub {
+  font-size: 20px;
+  margin: 28px 0 6px;
+}
+.paper .ptitle {
+  font-size: 26px;
+  margin: 0;
+}
+.paper .pbox h3 {
+  font-size: 18px;
+}
+.paper .peb {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--p-acc);
+  margin-bottom: 10px;
+}
+.paper .plead {
+  font-size: 15px;
+  color: #3d424d;
+  text-wrap: pretty;
+}
+.paper .ptitle + .plead {
+  margin-top: 8px;
+}
+.paper .psoft {
+  font-size: 13px;
+  color: #3d424d;
+}
+.paper .psoft + .psoft {
+  margin-top: 6px;
+}
+.paper .pnote,
+.ppop .pnote {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5b616d;
+  margin-top: 8px;
+}
+.paper .pquestion,
+.ppop .pquestion {
+  font-weight: 700;
+}
+.paper .pwarn {
+  color: #a34a07;
+}
+.paper .pok {
+  color: #146c43;
+}
+.paper .pmute {
+  color: #5b616d;
+}
+
+/* What, where and when, on the first page */
+.paper .pfacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.paper .pfacts dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b616d;
+}
+.paper .pfacts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Key numbers */
+.paper .ptiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+.paper .ptiles.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+}
+.paper .pt {
+  border: 1px solid #d9dce2;
+  border-radius: 8px;
+  padding: 11px 13px;
+  overflow-wrap: anywhere;
+}
+.paper .pt > span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3d424d;
+}
+.paper .pt > b {
+  display: block;
+  font: 600 26px/1.15 var(--fd);
+  margin: 3px 0;
+}
+.paper .pt > b.words {
+  font-size: 20px;
+}
+.paper .pt > b.warn {
+  color: #a34a07;
+}
+.paper .pt > b small {
+  font: 500 14px var(--f);
+  color: #5b616d;
+}
+.paper .pt > p {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #5b616d;
+}
+
+/* Bars */
+.paper .pbars {
+  margin-top: 8px;
+}
+.paper .pbar {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 96px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13.5px;
+  margin-top: 9px;
+}
+.paper .pwide .pbar {
+  grid-template-columns: 190px minmax(0, 1fr) 44px;
+}
+.paper .pbar small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #5b616d;
+}
+.paper .pbar .track {
+  height: 14px;
+  background: #eceef1;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.paper .pbar .fill {
+  display: block;
+  height: 100%;
+  background: #7d8490;
+  border-radius: 3px;
+}
+.paper .pbar .v {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.paper .pbar.me > span {
+  color: var(--p-acc);
+  font-weight: 700;
+}
+.paper .pbar.me .fill {
+  background: var(--p-acc);
+}
+
+/* Tables */
+.paper .pscroll {
+  overflow-x: auto;
+}
+.paper .ptbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.paper .ptbl th,
+.paper .ptbl td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #eceef1;
+}
+.paper .ptbl thead th {
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b616d;
+  border-bottom-color: #d9dce2;
+}
+.paper .ptbl .r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.paper .ptbl .c {
+  text-align: center;
+}
+.paper .ptbl small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #5b616d;
+}
+.paper .ptbl tr.me > * {
+  color: var(--p-acc);
+  font-weight: 700;
+}
+.paper .ptbl tr.pquiet > * {
+  color: #5b616d;
+  font-weight: 400;
+}
+.paper .ptbl.proof th:first-child {
+  width: 54%;
+}
+.paper .ptbl tr.pgroup > th {
+  padding-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b616d;
+}
+.paper .phost {
+  display: block;
+  color: #5b616d;
+}
+.paper .pproof {
+  display: block;
+  font-style: italic;
+  color: #3d424d;
+  overflow-wrap: anywhere;
+}
+.paper .ptbl a {
+  color: inherit;
+  text-decoration-color: #b6bbc5;
+  text-underline-offset: 3px;
+}
+.paper .pdot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--p-acc);
+}
+.paper .pchip {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.paper .pchip.m {
+  background: #fbeee4;
+  color: #9a3d06;
+}
+.paper .pchip.s {
+  background: #e9ecf8;
+  color: #2b3a9a;
+}
+.paper .pchip.u {
+  background: #e7f6ee;
+  color: #146c43;
+}
+.paper .pchip.n {
+  background: #eef0f3;
+  color: #4b515c;
+}
+
+/* Boxes, and the exact answer in one */
+.paper .pbox {
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 22px;
+}
+.paper .pbox .peb {
+  margin-bottom: 6px;
+}
+.paper .pbox .psoft {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.paper .pbox .ans {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* A question opens its answer in a popover: no script, closed by Esc, a click outside or its button */
+.paper .pask {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #b6bbc5;
+  text-underline-offset: 3px;
+}
+.paper .pask:hover {
+  text-decoration-color: currentColor;
+}
+.paperwrap :focus-visible {
+  outline: 2px solid var(--p-acc);
+  outline-offset: 2px;
+}
+.ppop {
+  width: min(720px, calc(100vw - 32px));
+  max-height: min(84vh, 900px);
+  margin: auto;
+  padding: 20px 24px 24px;
+  overflow: auto;
+  border: 1px solid #d9dce2;
+  border-radius: 14px;
+  box-shadow: 0 24px 72px rgb(0 0 0 / 0.28);
+}
+.ppop::backdrop {
+  background: rgb(10 14 20 / 0.45);
+}
+.ppop .ans {
+  margin-top: 12px;
+}
+.ppop-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  font-size: 16px;
+}
+.ppop-x {
+  flex: none;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #d9dce2;
+  border-radius: 8px;
+  background: #fff;
+  font: 600 13px var(--f);
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Fixes, the method and the call to action */
+.paper .pfixes {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.paper .pfixes li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eceef1;
+}
+.paper .pfixes i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--p-acc);
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+}
+.paper .pfixes p {
+  margin-top: 4px;
+}
+.paper .ptargets {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5b616d;
+}
+.paper .pfixes .psoft {
+  font-size: 14px;
+}
+.paper .pcta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--p-acc);
+  color: #fff;
+}
+.paper .pcta > div {
+  flex: 1 1 280px;
+}
+.paper .pmethod + .pmethod {
+  margin-top: 6px;
+}
+.paper .pcta b,
+.paper .pcta a {
+  font-size: 15px;
+  font-weight: 700;
+}
+.paper .pcta div > span {
+  display: block;
+  font-size: 13.5px;
+  opacity: 0.92;
+}
+.paper .pcta a {
+  color: #fff;
+  text-underline-offset: 3px;
+}
+.paper .pcta :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 640px) {
+  .paperwrap {
+    padding: 12px 0;
+    border-radius: 0;
+  }
+  .paper .ptiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paper .ptiles.three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .paper .pwide .pbar {
+    grid-template-columns: 128px minmax(0, 1fr) 40px;
+  }
+  .paper .ptbl td:first-child {
+    min-width: 150px;
+  }
+}
+
+/* A4. The margins are the page's own, so a sheet that runs over carries on inside them too. */
+@page {
+  size: A4;
+  margin: 12mm 15mm 10mm;
+}
+@media print {
+  .paperwrap {
+    display: block;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .paper {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    /* The page less its margins, and a hair less so rounding never starts an empty page. */
+    min-height: calc(297mm - 22.5mm);
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+  .paper:last-child {
+    break-after: auto;
+  }
+  .paper .pfoot {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .paper .phd {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+  }
+  .pweb,
+  .ppop {
+    display: none !important;
+  }
+  .paper .pprint {
+    display: revert;
+  }
+  .paper h1 {
+    font-size: 33px;
+  }
+  .paper h2,
+  .paper .psub {
+    margin-top: 17px;
+    margin-bottom: 4px;
+  }
+  .paper .ptitle {
+    margin-top: 0;
+    font-size: 25px;
+  }
+  .paper .plead {
+    font-size: 14px;
+  }
+  .paper .pscroll {
+    overflow: visible;
+  }
+  .paper .ptbl {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .paper .ptbl th,
+  .paper .ptbl td {
+    padding: 4.5px 8px;
+  }
+  .paper .ptbl.list tbody th,
+  .paper .ptbl.list tbody td {
+    padding: 2px 8px;
+  }
+  .paper .ptbl tr.pgroup > th {
+    padding-top: 6px;
+  }
+  .paper .ptbl small,
+  .paper .pbar small {
+    font-size: 10.5px;
+  }
+  .paper .pbar {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .paper .pbar .track {
+    height: 12px;
+  }
+  .paper .pnote {
+    font-size: 11.5px;
+    margin-top: 6px;
+  }
+  .paper .pask {
+    text-decoration: none;
+  }
+  .paper .pbox {
+    margin-top: 16px;
+    padding: 14px 18px;
+  }
+  .paper .pt {
+    padding: 8px 12px;
+  }
+  .paper .pbox .ans {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .paper .pfixes {
+    margin-top: 4px;
+  }
+  .paper .pfixes li {
+    padding: 6px 0;
+  }
+  .paper .pfixes p {
+    margin-top: 2px;
+  }
+  /* A fix's questions run on after its targets, in as many lines as they need. */
+  .paper .ptargets {
+    margin-top: 2px;
+    font-size: 11.5px;
+  }
+  .paper .ptargets p {
+    display: inline;
+  }
+  .paper .ptargets p + p::before {
+    content: ' · ';
+  }
+  .paper .pfixes .psoft {
+    font-size: 13px;
+    line-height: 1.42;
+  }
+  .paper .pmethod {
+    font-size: 11.5px;
+    line-height: 1.42;
+  }
+  .paper .pmethod + .pmethod {
+    margin-top: 4px;
+  }
+  .paper .pcta {
+    margin: 10px 0 4px;
+    padding: 10px 18px;
+  }
+  .paper h2,
+  .paper h3,
+  .paper .plead,
+  .paper .peb,
+  .paper .pquestion {
+    break-after: avoid;
+  }
+  .paper tr,
+  .paper .pt,
+  .paper .pbar,
+  .paper .pcta,
+  .paper .pfixes li {
+    break-inside: avoid;
+  }
+}

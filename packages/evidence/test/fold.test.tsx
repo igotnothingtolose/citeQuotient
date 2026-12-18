@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { AnswerView, FOLD_SECTION_AT, foldSections, KEEP_OPEN, parseMarkdown, textLength } from '../src';
-import { html } from './support';
+import {
+  AnswerView,
+  FOLD_SECTION_AT,
+  foldSections,
+  KEEP_OPEN,
+  parseMarkdown,
+  splitOpening,
+  textLength,
+} from '../src';
+import { expectSafe, html, storedAnswers, visibleText } from './support';
 
 /** Long sections fold (F3-02; decision S09-04). */
 const sentence = (n: number): string =>
@@ -74,5 +82,86 @@ describe('folding long sections', () => {
 
   it('shows everything when folding is off', () => {
     expect(html(<AnswerView markdown={paragraphs(40)} fold={false} />)).not.toContain('<details');
+  });
+});
+
+/** An answer's opening where room is short, such as the audit report's page (F1-14, DR-01). */
+describe('an answer’s opening', () => {
+  const opening = { characters: 300, onPaper: 'The answer goes on; the web report shows all of it.' };
+  const lengthOf = (blocks: Parameters<typeof splitOpening>[0]): number =>
+    blocks.reduce((sum, block) => sum + textLength(block), 0);
+
+  it('shows an answer that fits whole, with no control', () => {
+    const markup = html(<AnswerView markdown={paragraphs(3)} opening={opening} />);
+    expect(markup).not.toContain('<details');
+    expect(markup).not.toContain(opening.onPaper);
+  });
+
+  it('cuts between blocks and leaves no heading with nothing under it', () => {
+    const { open, folded } = splitOpening(
+      parseMarkdown(`${paragraphs(3)}\n\n## Prices\n\n${'x'.repeat(200)}\n\n${sentence(9)}`),
+      250,
+    );
+    expect(open.map((block) => block.type)).toEqual(['paragraph', 'paragraph', 'paragraph']);
+    expect(folded.map((block) => block.type)).toEqual(['heading', 'paragraph', 'paragraph']);
+  });
+
+  it('cuts a list between items and carries the numbering on', () => {
+    const list = Array.from({ length: 12 }, (_, index) => `${index + 1}. ${sentence(index)}`).join('\n');
+    const markup = html(<AnswerView markdown={list} opening={opening} />);
+    expect(markup).toContain('Show the rest of the answer</summary><ol start="5">');
+    expect(markup).toContain(`<p class="ans-paper" lang="en">${opening.onPaper}</p>`);
+  });
+
+  it('cuts a paragraph after a sentence, in Hindi too, and keeps every mark in its place', () => {
+    const english = Array.from({ length: 10 }, (_, index) => sentence(index)).join(' ');
+    const [head] = splitOpening(parseMarkdown(english), 300).open;
+    expect(head && textLength(head)).toBe(4 * 63 + 4);
+
+    const hindi = 'यह CRM छोटी टीम के लिए अच्छा है। ';
+    const markdown = `${hindi.repeat(12)}Corvana भी ठीक है। ${hindi.repeat(3)}`;
+    const start = markdown.indexOf('Corvana');
+    const markup = html(
+      <AnswerView
+        markdown={markdown}
+        lang="hi"
+        opening={opening}
+        highlights={[{ start, end: start + 7, kind: 'client', brand: 'Corvana' }]}
+      />,
+    );
+    const [shown, rest] = markup.split('<details class="ans-fold ans-rest">');
+    expect(
+      visibleText(shown ?? '')
+        .trimEnd()
+        .endsWith('है।'),
+    ).toBe(true);
+    expect(rest).toContain('<summary>Show the rest of the answer · Corvana is named in it</summary>');
+    expect(rest).toContain('<span class="bm c" title="Corvana · client">Corvana</span> भी ठीक है।');
+  });
+
+  it('shows something when the first sentence alone is too long', () => {
+    const markdown = `${'word '.repeat(200)}\n\n${sentence(1)}`;
+    const { open, folded } = splitOpening(parseMarkdown(markdown), 300);
+    expect(open).toHaveLength(1);
+    expect(folded).toHaveLength(1);
+  });
+
+  it('loses nothing of the 360 stored answers, whatever the room', () => {
+    for (const [index, { id, markdown }] of storedAnswers().entries()) {
+      const blocks = parseMarkdown(markdown);
+      const limit = 200 + (index % 12) * 150;
+      const { open, folded } = splitOpening(blocks, limit);
+      expect(lengthOf(open) + lengthOf(folded), id).toBe(lengthOf(blocks));
+      if (blocks.length > 0) expect(open.length, id).toBeGreaterThan(0);
+      if (index % 12 === 0) {
+        const whole = html(<AnswerView markdown={markdown} fold={false} />);
+        const cut = html(
+          <AnswerView markdown={markdown} fold={false} opening={{ characters: limit, onPaper: '¶' }} />,
+        );
+        expectSafe(cut);
+        const words = (markup: string): string => visibleText(markup).replace(/\s+/g, '');
+        expect(words(cut).replace('Showtherestoftheanswer', '').replace('¶', ''), id).toBe(words(whole));
+      }
+    }
   });
 });

@@ -113,7 +113,7 @@ describe('the nine crawlers (F1-05)', () => {
     expect(note).toContain('Blocking GPTBot affects OpenAI’s training only.');
     expect(note).toContain('AI Overviews and AI Mode follow Googlebot, not Google-Extended.');
     expect(note).toContain(
-      'ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot and Claude-User are listed for information',
+      'The 5 listed for information decide nothing that the engines in this audit can show.',
     );
     expect(note).toContain('llms.txt file, noted for information only');
     expect(crawlerNote(access, 'absent')).toContain('has no llms.txt file');
