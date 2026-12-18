@@ -20,12 +20,16 @@ import { WORKSPACE_MESSAGES } from '../../../../../../lib/workspaces/messages';
 import type { SiteCheckView } from '../../../../../../lib/workspaces/setup';
 import {
   LANGUAGE_CHOICES,
+  MAX_DOMAINS,
   POLL_MS,
+  UNREACHABLE,
   aliasRows,
   checksFor,
   displayUrl,
   factRows,
   factsOf,
+  fileRequest,
+  freshFiled,
   languagesOf,
   namesOf,
   promptKey,
@@ -57,15 +61,14 @@ import {
 } from '../../../../actions';
 import { Icon } from '../../../../shell/icons';
 import { Notice } from '../../../../shell/parts';
+import { CheckResult, Line, Steps, Waiting } from '../../../../shell/site-check';
 import type { SetupFiledState } from '../../../../states';
 
 const STAGES = ['Domain', 'Rivals', 'Aliases', 'Facts sheet', 'Prompts'] as const;
 type Stage = 1 | 2 | 3 | 4 | 5;
 
-const MAX_DOMAINS = 5;
 const MAX_RIVALS = 5;
 const CLIENT = 'client';
-const UNREACHABLE = 'We could not reach CiteQuotient just now. Try again in a minute.';
 
 interface SiteEntry {
   readonly key: string;
@@ -86,53 +89,8 @@ const REASON_WORDS: Readonly<Record<string, string>> = {
   timeout: 'it took too long',
   not_html: 'not a web page',
 };
-/** A request about to be filed. Requests are filed from event handlers, never during render. */
-const freshFiled = (): Filed => ({ id: null, error: null, filedAt: Date.now() });
-
-/** Files a request: stored as filing, then as filed or refused; `tick` marks when it settled. */
-async function fileRequest(
-  run: () => Promise<SetupFiledState>,
-  store: (filed: Filed) => void,
-  tick: (now: number) => void,
-): Promise<void> {
-  const pending = freshFiled();
-  store(pending);
-  let filed: Filed;
-  try {
-    const result = await run();
-    filed = result.id
-      ? { id: result.id, error: null, filedAt: Date.now() }
-      : { ...pending, error: result.error ?? WORKSPACE_MESSAGES.unavailable };
-  } catch {
-    filed = { ...pending, error: UNREACHABLE };
-  }
-  store(filed);
-  tick(Date.now());
-}
-
 const reasonWords = (reason: string | null): string =>
   reason ? (REASON_WORDS[reason] ?? reason.replace(/_/g, ' ')) : 'not read';
-
-/** The five stages, as the prototype's step bar shows them. */
-function Steps({ stage }: { stage: Stage }) {
-  return (
-    <ol className="steps" aria-label="Setup steps">
-      {STAGES.map((label, index) => {
-        const n = index + 1;
-        return (
-          <li
-            key={label}
-            className={stage === n ? 'on' : stage > n ? 'done' : undefined}
-            aria-current={stage === n ? 'step' : undefined}
-          >
-            <i aria-hidden="true">{stage > n ? '✓' : n}</i>
-            {label}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 function Nav({ onBack, children }: { onBack?: () => void; children: ReactNode }) {
   return (
@@ -149,64 +107,6 @@ function Nav({ onBack, children }: { onBack?: () => void; children: ReactNode })
         {children}
       </div>
     </>
-  );
-}
-
-const TONE_STYLE = {
-  ok: { color: 'var(--acc-ink)', icon: 'check' },
-  warn: { color: 'var(--warn)', icon: 'warn' },
-  bad: { color: 'var(--bad)', icon: 'x' },
-} as const;
-
-function Line({ tone, text }: { tone: 'ok' | 'warn' | 'bad'; text: string }) {
-  return (
-    <div className="row small nowrap" style={{ margin: '4px 0', alignItems: 'flex-start' }}>
-      <span style={{ color: TONE_STYLE[tone].color, flex: 'none' }}>
-        <Icon name={TONE_STYLE[tone].icon} size={15} />
-      </span>
-      <span>{text}</span>
-    </div>
-  );
-}
-
-function Waiting({ text }: { text: string }) {
-  return (
-    <div className="row small nowrap" style={{ margin: '4px 0' }}>
-      <span className="skel" style={{ width: 15, height: 15, borderRadius: '50%', flex: 'none' }} />
-      <span>{text}</span>
-    </div>
-  );
-}
-
-/** A check's state in words: waiting, refused, not checked, or the worker's lines. */
-function CheckResult({
-  status,
-  filed,
-  site,
-  input,
-}: {
-  status: RequestStatus;
-  filed: Filed;
-  site: SiteCheckView | null;
-  input: string;
-}) {
-  let body: ReactNode;
-  if (status === 'filing' || status === 'waiting') body = <Waiting text={`Checking ${input}…`} />;
-  else if (status === 'slow') body = <Waiting text={`Still checking ${input}. Some sites take a while.`} />;
-  else if (status === 'refused')
-    body = <Line tone="bad" text={filed.error ?? WORKSPACE_MESSAGES.unavailable} />;
-  else if (status === 'failed' || !site)
-    body = (
-      <Line
-        tone="warn"
-        text={`We could not check ${input} just now, so it is not checked. Check it again.`}
-      />
-    );
-  else body = site.lines.map((line) => <Line key={line.text} tone={line.tone} text={line.text} />);
-  return (
-    <div className="callout mt12" aria-live="polite">
-      {body}
-    </div>
   );
 }
 
@@ -1365,7 +1265,7 @@ export function SetupWizard({
 
   return (
     <>
-      <Steps stage={stage} />
+      <Steps label="Setup steps" stages={STAGES} stage={stage} />
       {body}
     </>
   );

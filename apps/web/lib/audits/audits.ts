@@ -61,6 +61,10 @@ export const runsAudits = (
   usage: Pick<PlanUsage, 'planId' | 'limits'>,
 ): boolean => workspace.type === 'agency' || (usage.planId !== null && usage.limits.audits !== 0);
 
+/** A plan that holds no project, such as Free, is for audits alone. */
+export const auditsOnly = (usage: Pick<PlanUsage, 'planId' | 'limits'>): boolean =>
+  usage.planId !== null && usage.limits.projects === 0;
+
 /** A brand on a plan without audits still opens the ones it ran before, in its trial. */
 export async function hasAudits(supabase: AppSupabase, workspaceId: string): Promise<boolean> {
   const { data, error } = await supabase.from('audits').select('id').eq('workspace_id', workspaceId).limit(1);

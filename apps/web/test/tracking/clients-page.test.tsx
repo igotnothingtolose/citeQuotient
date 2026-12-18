@@ -265,6 +265,7 @@ describe('the shell’s client switcher (F2-15, section 4.7)', () => {
         ]}
         canManageTeam={false}
         canManageBilling={false}
+        showAudits
         me={{ name: 'Priya', email: 'priya@example.com', colour: '#000', initials: 'P' }}
       >
         <p>Page</p>

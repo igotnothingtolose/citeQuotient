@@ -2,6 +2,8 @@ import { auditPdfObjectKey } from '@cq/adapters/storage';
 import { auditLinkPath } from '@cq/core';
 import type { ReadableFiles } from '../storage';
 import type { AppSupabase } from '../supabase/server';
+import { json, workspaceFor, type Caller } from '../workspaces/api';
+import { isUuid } from '../workspaces/ids';
 import { isReportToken } from './shared';
 
 /*
@@ -78,4 +80,31 @@ export async function sharedPdfResponse(
   if (error) throw new Error(`Could not read the shared report: ${error.message}`);
   if (shared?.state !== 'live' || shared.pdf !== 'ready') return toReport();
   return pdfResponse(store, auditPdfObjectKey(token), shared.report.brand);
+}
+
+/**
+ * The PDF for the workspace's own people, from the audit's page: GET /api/workspaces/:id/audits/:id/pdf.
+ * It is theirs to download after the public link has run out too.
+ */
+export async function memberPdfResponse(
+  caller: Caller,
+  workspaceId: string,
+  auditId: string,
+  store: ReadableFiles | null,
+): Promise<Response> {
+  const workspace = await workspaceFor(caller, workspaceId, () => true);
+  if (workspace instanceof Response) return workspace;
+  if (!isUuid(auditId)) return json(404, { error: 'not_found' });
+  const { data: audit, error } = await caller.supabase
+    .from('audits')
+    .select('id, brand_name, link_token, pdf_state')
+    .eq('workspace_id', workspace.id)
+    .eq('id', auditId)
+    .maybeSingle();
+  if (error) {
+    console.error('Reading an audit failed:', error.message);
+    return json(500, { error: 'unavailable' });
+  }
+  if (!audit?.link_token || audit.pdf_state !== 'ready') return json(404, { error: 'not_found' });
+  return pdfResponse(store, auditPdfObjectKey(audit.link_token), audit.brand_name);
 }

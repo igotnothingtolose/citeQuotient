@@ -1,6 +1,8 @@
 import { MARKET_LABELS } from '@cq/core';
 import Link from 'next/link';
+import { auditsOnly, hasAudits, runsAudits } from '../../../../lib/audits/audits';
 import { avatarColour, formatDate, initials } from '../../../../lib/format';
+import { createClient } from '../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../lib/workspaces/access';
 import { getPlanUsage, planLabel, planNotice, projectsUsed } from '../../../../lib/workspaces/plans';
 import { listProjects } from '../../../../lib/workspaces/projects';
@@ -26,6 +28,7 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
   const { workspaceId } = await props.params;
   const { user, workspace, workspaces } = await requireWorkspace(workspaceId, `/w/${workspaceId}`);
   const [projects, usage] = await Promise.all([listProjects(workspace.id), getPlanUsage(workspace.id)]);
+  const showAudits = runsAudits(workspace, usage) || (await hasAudits(await createClient(), workspace.id));
   const now = new Date();
   const isOwner = workspace.role === 'owner';
   const notice = planNotice(usage, now, isOwner);
@@ -93,6 +96,8 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
       }))}
       canManageTeam={canManageTeam(workspace.role)}
       canManageBilling={canManageBilling(workspace.role)}
+      showAudits={showAudits}
+      brandToSetUp={workspace.type === 'brand' && projects.length === 0 && !auditsOnly(usage)}
       projectsUsed={projectsUsed(usage)}
       me={{
         name: user.name ?? user.email,

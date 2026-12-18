@@ -192,8 +192,8 @@ hr {
   color: var(--mute);
   font-size: 12.5px;
 }
-/* Not in the prototype: a field's validation message. */
-.field .err {
+/* Not in the prototype: a field's validation message, or a button's. */
+.err {
   color: var(--bad);
   font-size: 12.5px;
   font-weight: 500;
@@ -414,6 +414,43 @@ textarea:focus {
   background: var(--warn-bg);
   color: var(--warn);
 }
+.pill.p-info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+.pill.p-bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+/* A part of a page under its own heading, and how much of an allowance is used */
+h2.sec {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.secsub {
+  color: var(--mute);
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+.meter {
+  height: 10px;
+  background: var(--line2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  border-radius: 99px;
+}
+.meter.warn i {
+  background: var(--warn);
+}
+.meter.full i {
+  background: var(--bad);
+}
 
 /* Stat tiles, the two-to-one grid and code text, as the prototype's dashboards use them */
 .statgrid {
@@ -456,6 +493,8 @@ textarea:focus {
 
 /* Tables */
 .tblwrap {
+  /* The box of what is hidden in a cell for screen readers, which would widen the page otherwise */
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 12px;

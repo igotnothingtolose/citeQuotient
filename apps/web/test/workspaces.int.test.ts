@@ -18,6 +18,9 @@ import {
   fetchAdminWorkspaces,
   setWorkspacePlan,
 } from '../lib/admin/workspaces';
+import { fetchAudit, fetchAudits, hasAudits } from '../lib/audits/audits';
+import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit } from '../lib/audits/flows';
+import { fetchProgress } from '../lib/audits/progress';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
 import type { Database } from '../lib/supabase/database';
 import type { AppSupabase } from '../lib/supabase/server';
@@ -796,5 +799,65 @@ describe('guided project setup against the local Supabase (step 07 section 4.2)'
       error: WORKSPACE_MESSAGES.notYours,
     });
     expect(await fetchProjects(owner.supabase, workspaceId)).toEqual([]);
+  });
+});
+
+describe('the audit screens against the local Supabase (step 10)', () => {
+  let owner: Person;
+  let outsider: Person;
+  let workspaceId: string;
+
+  beforeAll(async () => {
+    [owner, outsider] = await Promise.all([person('audits', 'Asha Menon'), person('stranger', 'Dev Shah')]);
+    const created = await createWorkspace(owner.supabase, {
+      type: 'agency',
+      name: 'Audit Agency',
+      country: 'IN',
+    });
+    if (!created.ok) throw new Error(created.error);
+    workspaceId = created.workspace.id;
+    const chosen = await owner.supabase.rpc('choose_plan', {
+      p_workspace_id: workspaceId,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
+  }, 60_000);
+
+  it('runs every query and function the screens use on the real schema, as a member (SP-05)', async () => {
+    // A column members may not read, or a wrong argument, fails here even though there is no audit.
+    const nothing = '00000000-0000-4000-8000-000000000000';
+    const notFound = { ok: false, error: WORKSPACE_MESSAGES.auditNotFound };
+    expect(await fetchAudits(owner.supabase, workspaceId)).toEqual([]);
+    expect(await fetchAudit(owner.supabase, workspaceId, nothing)).toBeNull();
+    expect(await hasAudits(owner.supabase, workspaceId)).toBe(false);
+    expect(await fetchProgress(owner.supabase, nothing)).toBeNull();
+    expect(await extendLink(owner.supabase, nothing)).toEqual(notFound);
+    expect(await printAgain(owner.supabase, nothing)).toEqual(notFound);
+    expect(await trackAudit(owner.supabase, nothing, nothing)).toEqual(notFound);
+    expect(await deleteAudit(owner.supabase, nothing)).toEqual(notFound);
+    expect(await runAudit(owner.supabase, workspaceId, nothing, [])).toEqual(notFound);
+  });
+
+  it('starts no audit of a domain that has not passed its check, and none for an outsider (F1-01)', async () => {
+    const domain = await fileSiteCheck(owner.supabase, workspaceId, { kind: 'domain', site: 'corvana.com' });
+    if (!domain.ok) throw new Error(domain.error);
+    const draft = {
+      domains: [domain.id],
+      brandName: 'Corvana CRM',
+      category: 'CRM software',
+      market: 'IN',
+      language: 'en',
+      rivals: ['PipeLoop', ''],
+      atOnce: true,
+    };
+    expect(await createAudit(owner.supabase, workspaceId, draft)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.setupUnchecked,
+    });
+    expect(await createAudit(outsider.supabase, workspaceId, draft)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notYours,
+    });
+    expect(await fetchAudits(owner.supabase, workspaceId)).toEqual([]);
   });
 });

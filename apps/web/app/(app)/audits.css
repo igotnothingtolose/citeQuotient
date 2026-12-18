@@ -1,0 +1,78 @@
+/* The audit screens (step 10): the running audit's stages and the question editor, as the prototype
+   draws them. The report itself is styled by @cq/audit/report.css. */
+
+.prog {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pstep {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line2);
+}
+.pstep:last-child {
+  border-bottom: 0;
+}
+.pstep .ic {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+}
+.pstep.done .ic {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #04170d;
+}
+.pstep.run .ic {
+  border-color: var(--acc);
+  border-top-color: transparent;
+  animation: pstep-spin 1s linear infinite;
+}
+.pstep b {
+  display: block;
+}
+.pstep small {
+  color: var(--mute);
+}
+.pstep .tm {
+  color: var(--mute);
+  font-size: 12.5px;
+}
+@keyframes pstep-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A question with its mark and its remove button; on a phone the mark goes under the question. */
+.qrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.qrow .tag {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .qrow {
+    flex-wrap: wrap;
+  }
+  .qrow input {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .qrow .tag {
+    order: 3;
+  }
+}

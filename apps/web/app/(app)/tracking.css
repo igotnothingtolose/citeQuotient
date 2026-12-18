@@ -124,11 +124,13 @@ a.tile:hover {
   color: inherit;
   text-decoration: none;
 }
-/* A whole row opens its client: the name's link covers the row */
-.clients-tbl tr.click {
+/* A whole row opens its client or its audit: the name's link covers the row */
+.clients-tbl tr.click,
+.audits-tbl tr.click {
   position: relative;
 }
-.clients-tbl tr.click .rowlink::after {
+.clients-tbl tr.click .rowlink::after,
+.audits-tbl tr.click .rowlink::after {
   content: '';
   position: absolute;
   inset: 0;

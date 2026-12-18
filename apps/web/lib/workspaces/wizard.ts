@@ -9,6 +9,7 @@ import {
 } from '@cq/onboarding/aliases';
 import { brandedBy, suggestPrompts, type PromptInput, type PromptIntent } from '@cq/onboarding/prompts';
 import type { FactsResult, NameChecksResult } from '@cq/onboarding';
+import { WORKSPACE_MESSAGES } from './messages';
 import type { SetupAnswer, SetupDraft, SiteCheckView } from './setup';
 
 /*
@@ -38,6 +39,9 @@ export function languagesOf(choice: LanguageChoice): readonly Language[] {
 export const wantsDevanagari = (market: Market, languages: readonly Language[]): boolean =>
   market === 'IN' || languages.includes('hi');
 
+/** A brand's domains, its own first, as the database takes them (SETUP_LIMITS). */
+export const MAX_DOMAINS = 5;
+
 // Requests to the worker ----------------------------------------------------------------------------
 
 /** A request the wizard filed: its id once filed, or the refusal in words. */
@@ -46,6 +50,32 @@ export interface Filed {
   readonly error: string | null;
   /** When it was filed (milliseconds), for the "still checking" and give-up states. */
   readonly filedAt: number;
+}
+
+export const UNREACHABLE = 'We could not reach CiteQuotient just now. Try again in a minute.';
+
+/** A request about to be filed. Requests are filed from event handlers, never during render. */
+export const freshFiled = (): Filed => ({ id: null, error: null, filedAt: Date.now() });
+
+/** Files a request: stored as filing, then as filed or refused; `tick` marks when it settled. */
+export async function fileRequest(
+  run: () => Promise<{ readonly id?: string; readonly error?: string }>,
+  store: (filed: Filed) => void,
+  tick: (now: number) => void,
+): Promise<void> {
+  const pending = freshFiled();
+  store(pending);
+  let filed: Filed;
+  try {
+    const result = await run();
+    filed = result.id
+      ? { id: result.id, error: null, filedAt: Date.now() }
+      : { ...pending, error: result.error ?? WORKSPACE_MESSAGES.unavailable };
+  } catch {
+    filed = { ...pending, error: UNREACHABLE };
+  }
+  store(filed);
+  tick(Date.now());
 }
 
 export type Answers = Readonly<Record<string, SetupAnswer>>;

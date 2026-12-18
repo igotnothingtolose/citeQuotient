@@ -1,3 +1,4 @@
+import { MemoryRawStore, auditPdfObjectKey } from '@cq/adapters/storage';
 import { describe, expect, it, vi } from 'vitest';
 import { fetchAudit, fetchAudits, hasAudits, runsAudits } from '../../lib/audits/audits';
 import {
@@ -12,6 +13,7 @@ import {
   type AuditDraftInput,
 } from '../../lib/audits/flows';
 import { auditDate, auditStatus, byPeriod, linkState } from '../../lib/audits/list';
+import { memberPdfResponse } from '../../lib/audits/pdf';
 import { progressResponse, progressView } from '../../lib/audits/progress';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { toPlanUsage } from '../../lib/workspaces/plans';
@@ -382,5 +384,43 @@ describe('an audit while it runs (F1-08, F1-19)', () => {
     expect(await response.json()).toEqual({ error: 'unavailable' });
     expect(log).toHaveBeenCalledWith(expect.stringContaining('connection lost'));
     log.mockRestore();
+  });
+});
+
+describe('the PDF for the workspace’s own people (F1-13)', () => {
+  const pdf = new TextEncoder().encode('%PDF-1.4');
+
+  async function ask(audit: object | null, who: { userId?: string | null; id?: string } = {}) {
+    const { userId = ME, id = AUDIT } = who;
+    const store = new MemoryRawStore();
+    await store.putFile(auditPdfObjectKey(TOKEN), pdf, 'application/pdf');
+    const db = fakeDb();
+    db.on('members', 'select', {
+      data: [{ workspace_id: WORKSPACE, role: 'member', status: 'active' }],
+      error: null,
+    });
+    db.on('workspaces', 'select', {
+      data: [{ id: WORKSPACE, type: 'agency', name: 'Northlight', status: 'active', plan_id: 'starter' }],
+      error: null,
+    });
+    db.on('audits', 'select', { data: audit ? [audit] : [], error: null });
+    return memberPdfResponse({ supabase: db.client, userId }, WORKSPACE, id, store);
+  }
+  const printed = { id: AUDIT, brand_name: 'Lakeview Yoga', link_token: TOKEN, pdf_state: 'ready' };
+
+  it('is theirs whether or not the public link still works', async () => {
+    const response = await ask(printed);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('application/pdf');
+    expect(response.headers.get('content-disposition')).toContain('Lakeview%20Yoga.pdf');
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(pdf);
+  });
+
+  it('is nobody else’s, and not there before it is printed', async () => {
+    expect((await ask(printed, { userId: null })).status).toBe(401);
+    expect((await ask(null)).status).toBe(404);
+    expect((await ask(printed, { id: 'latest' })).status).toBe(404);
+    expect((await ask({ ...printed, pdf_state: 'pending' })).status).toBe(404);
+    expect((await ask({ ...printed, link_token: null })).status).toBe(404);
   });
 });

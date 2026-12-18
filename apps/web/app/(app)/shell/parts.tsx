@@ -68,7 +68,7 @@ export function Notice({
   action,
 }: {
   tone: 'info' | 'warn' | 'bad' | 'acc';
-  icon: 'info' | 'warn' | 'clock' | 'check';
+  icon: 'info' | 'warn' | 'clock' | 'check' | 'refresh';
   children: ReactNode;
   action?: ReactNode;
 }) {
