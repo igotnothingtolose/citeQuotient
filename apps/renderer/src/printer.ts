@@ -52,16 +52,20 @@ export class PrintError extends Error {
 /**
  * Runs in the page: a sheet (`data-sheet`) with more on it than its page holds, such as one whose
  * answers are full of long names, is made just small enough, so that "Page 2 of 6" is the second page
- * of six. Its least height is its page's.
+ * of six. Its least height is its page's. Lines break elsewhere at another size, so a sheet made
+ * smaller is measured again.
  */
 function keepToOnePage(smallest: number): void {
   for (const sheet of document.querySelectorAll<HTMLElement>('[data-sheet]')) {
     const room = Number.parseFloat(getComputedStyle(sheet).minHeight);
-    const height = sheet.getBoundingClientRect().height;
-    if (!(height > room + 0.5)) continue;
-    const zoom = Math.max(smallest, room / height);
-    sheet.style.zoom = String(zoom);
-    sheet.style.minHeight = `${room / zoom}px`;
+    let zoom = 1;
+    while (zoom > smallest) {
+      const height = sheet.getBoundingClientRect().height;
+      if (!(height > room + 0.5)) break;
+      zoom = Math.max(smallest, Math.min((zoom * room) / height, zoom - 0.005));
+      sheet.style.zoom = String(zoom);
+      sheet.style.minHeight = `${room / zoom}px`;
+    }
   }
 }
 

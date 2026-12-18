@@ -170,14 +170,20 @@ describe('the report page, printed', () => {
     for (const block of BLOCKS) expect(said).toMatch(block);
     expect([pdf.count('H1'), pdf.count('H2'), pdf.count('H3')]).toEqual(paper.levels);
     expect(pdf.count('Table')).toBe(paper.tables);
-    console.info(`${name}: ${Math.round(ms)} ms, ${Math.round(bytes.byteLength / 1024)} KB`);
+    const heights = paper.sheets.map((sheet) => sheet.height).join(', ');
+    console.info(
+      `${name}: ${Math.round(ms)} ms, ${Math.round(bytes.byteLength / 1024)} KB, sheets ${heights}`,
+    );
   });
 
   it('keeps six pages where a page has more to say than it holds', async () => {
-    expect((await onPaper('wordiest')).sheets.some((sheet) => sheet.height > 1038)).toBe(true);
+    const heights = (await onPaper('wordiest')).sheets.map((sheet) => sheet.height);
+    expect(Math.max(...heights)).toBeGreaterThan(1038);
     const response = await ask('wordiest');
     expect(response.status, log.at(-1)).toBe(200);
-    expect(readPdf(new Uint8Array(await response.arrayBuffer())).pages).toBe(6);
+    const { pages } = readPdf(new Uint8Array(await response.arrayBuffer()));
+    expect(pages, `sheets ${heights.join(', ')} high before they were made smaller`).toBe(6);
+    console.info(`wordiest: sheets ${heights.join(', ')} high`);
   });
 
   it('carries the agency’s links or ours, as the page does', async () => {
