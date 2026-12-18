@@ -45,7 +45,8 @@ export function Sheet({
   children,
 }: PageProps & { page: number; children: ReactNode }) {
   return (
-    <section className="paper" aria-label={`Page ${page} of ${REPORT_PAGES}`}>
+    // The PDF service keeps each sheet to one page.
+    <section className="paper" data-sheet="" aria-label={`Page ${page} of ${REPORT_PAGES}`}>
       <div className="phd">
         <div className="pmark">
           <ReportMark branding={branding} />
@@ -189,7 +190,7 @@ export function ExactAnswerText({
 }: {
   answer: ExactAnswer;
   language: Language;
-  /** On the report's page: about this many characters show. */
+  /** On the report's page: about this many lines show. */
   opening?: number;
 }) {
   const shown = opening === undefined ? answer.sources : answer.sources.slice(0, SOURCES_SHOWN);
@@ -203,7 +204,7 @@ export function ExactAnswerText({
         opening={
           opening === undefined
             ? undefined
-            : { characters: opening, onPaper: 'The answer goes on; the web report shows all of it.' }
+            : { lines: opening, onPaper: 'The answer goes on; the web report shows all of it.' }
         }
       />
       <p className="pnote">

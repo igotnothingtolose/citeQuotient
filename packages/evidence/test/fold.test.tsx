@@ -87,7 +87,7 @@ describe('folding long sections', () => {
 
 /** An answer's opening where room is short, such as the audit report's page (F1-14, DR-01). */
 describe('an answer’s opening', () => {
-  const opening = { characters: 300, onPaper: 'The answer goes on; the web report shows all of it.' };
+  const opening = { lines: 5, onPaper: 'The answer goes on; the web report shows all of it.' };
   const lengthOf = (blocks: Parameters<typeof splitOpening>[0]): number =>
     blocks.reduce((sum, block) => sum + textLength(block), 0);
 
@@ -100,7 +100,7 @@ describe('an answer’s opening', () => {
   it('cuts between blocks and leaves no heading with nothing under it', () => {
     const { open, folded } = splitOpening(
       parseMarkdown(`${paragraphs(3)}\n\n## Prices\n\n${'x'.repeat(200)}\n\n${sentence(9)}`),
-      250,
+      8,
     );
     expect(open.map((block) => block.type)).toEqual(['paragraph', 'paragraph', 'paragraph']);
     expect(folded.map((block) => block.type)).toEqual(['heading', 'paragraph', 'paragraph']);
@@ -109,14 +109,15 @@ describe('an answer’s opening', () => {
   it('cuts a list between items and carries the numbering on', () => {
     const list = Array.from({ length: 12 }, (_, index) => `${index + 1}. ${sentence(index)}`).join('\n');
     const markup = html(<AnswerView markdown={list} opening={opening} />);
-    expect(markup).toContain('Show the rest of the answer</summary><ol start="5">');
+    expect(markup).toContain('Show the rest of the answer</summary><ol start="4">');
     expect(markup).toContain(`<p class="ans-paper" lang="en">${opening.onPaper}</p>`);
   });
 
   it('cuts a paragraph after a sentence, in Hindi too, and keeps every mark in its place', () => {
     const english = Array.from({ length: 10 }, (_, index) => sentence(index)).join(' ');
-    const [head] = splitOpening(parseMarkdown(english), 300).open;
-    expect(head && textLength(head)).toBe(4 * 63 + 4);
+    // Five lines, less the space around a paragraph, are four of 95 characters.
+    const [head] = splitOpening(parseMarkdown(english), 5).open;
+    expect(head && textLength(head)).toBe(5 * 64);
 
     const hindi = 'यह CRM छोटी टीम के लिए अच्छा है। ';
     const markdown = `${hindi.repeat(12)}Corvana भी ठीक है। ${hindi.repeat(3)}`;
@@ -141,23 +142,39 @@ describe('an answer’s opening', () => {
 
   it('shows something when the first sentence alone is too long', () => {
     const markdown = `${'word '.repeat(200)}\n\n${sentence(1)}`;
-    const { open, folded } = splitOpening(parseMarkdown(markdown), 300);
+    const { open, folded } = splitOpening(parseMarkdown(markdown), 5);
     expect(open).toHaveLength(1);
     expect(folded).toHaveLength(1);
+  });
+
+  it('counts the lines an answer takes up, however little stands on them', () => {
+    const shown = (markdown: string, lines: number) =>
+      splitOpening(parseMarkdown(markdown), lines).open.map((block) =>
+        block.type === 'list' ? `${block.items.length} items` : block.type,
+      );
+    const items = Array.from({ length: 10 }, (_, index) => `- Tool ${index + 1}`).join('\n');
+    const broken = Array.from({ length: 10 }, (_, index) => `Tool ${index + 1}.`).join('  \n');
+    const table = '| Tool | Price |\n| - | - |\n| A | 1 |\n| B | 2 |';
+    // Ten short items, or ten short lines, are ten lines, though together they are shorter than one of prose.
+    expect(shown(items, 5)).toEqual(['3 items']);
+    expect(shown(`${sentence(1)}\n\n${broken}`, 5)).toEqual(['paragraph']);
+    expect(shown(`${sentence(1)}\n\n${broken}`, 12)).toEqual(['paragraph', 'paragraph']);
+    expect(shown(`${sentence(1)}\n\n${table}`, 5)).toEqual(['paragraph']);
+    expect(shown(`${sentence(1)}\n\n${table}`, 8)).toEqual(['paragraph', 'table']);
+    expect(shown(`${sentence(1)}\n\n### Next\n\n${sentence(2)}`, 4)).toEqual(['paragraph']);
+    expect(shown(`${sentence(1)}\n\n### Next\n\n${sentence(2)}`, 5)).toHaveLength(3);
   });
 
   it('loses nothing of the 360 stored answers, whatever the room', () => {
     for (const [index, { id, markdown }] of storedAnswers().entries()) {
       const blocks = parseMarkdown(markdown);
-      const limit = 200 + (index % 12) * 150;
-      const { open, folded } = splitOpening(blocks, limit);
+      const lines = 2 + (index % 12) * 2;
+      const { open, folded } = splitOpening(blocks, lines);
       expect(lengthOf(open) + lengthOf(folded), id).toBe(lengthOf(blocks));
       if (blocks.length > 0) expect(open.length, id).toBeGreaterThan(0);
       if (index % 12 === 0) {
         const whole = html(<AnswerView markdown={markdown} fold={false} />);
-        const cut = html(
-          <AnswerView markdown={markdown} fold={false} opening={{ characters: limit, onPaper: '¶' }} />,
-        );
+        const cut = html(<AnswerView markdown={markdown} fold={false} opening={{ lines, onPaper: '¶' }} />);
         expectSafe(cut);
         const words = (markup: string): string => visibleText(markup).replace(/\s+/g, '');
         expect(words(cut).replace('Showtherestoftheanswer', '').replace('¶', ''), id).toBe(words(whole));

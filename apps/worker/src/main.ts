@@ -15,6 +15,7 @@ import { PRODUCT } from '@cq/ui/brand';
 import * as Sentry from '@sentry/node';
 import postgres from 'postgres';
 import { auditsJob } from './audit/audit';
+import { pdfService } from './audit/pdf';
 import type { FetcherDeps } from './fetcher/fetcher';
 import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
@@ -146,13 +147,22 @@ const screenshotsDue = screenshotsJob({
   log: console,
 });
 
-// Instant audits (step 10): every few seconds, whatever is due for each one that is running.
+// Instant audits (step 10): every few seconds, whatever is due for each one that is running. A
+// service of its own prints the reports (S01-18).
+const print =
+  env.RENDERER_URL && env.RENDERER_TOKEN
+    ? pdfService({ url: env.RENDERER_URL, token: env.RENDERER_TOKEN, fetch })
+    : null;
+if (!print) {
+  console.info('worker: RENDERER_URL or RENDERER_TOKEN is not set, so audit reports have no PDF');
+}
 const auditsDue = auditsJob({
   fetcher,
   readPage: suggestions.readPage,
   resolve: siteChecks.resolve,
   models,
   files: raw,
+  print,
   product: { name: PRODUCT.name, url: new URL('/sign-up', appUrl).href },
 });
 

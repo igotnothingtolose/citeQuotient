@@ -26,7 +26,7 @@ export interface StoredFile {
 
 /**
  * Files the product keeps in the same bucket as raw answers: screenshots taken on request (step
- * 09), and later report PDFs and logos (step 13).
+ * 09), audit reports as PDFs (step 10), and later client reports and logos (step 13).
  */
 export interface FileStore {
   /** Writes `body` at `key` with its media type; writing the same key again replaces it. */
@@ -38,11 +38,16 @@ export interface FileStore {
   readonly label: string;
 }
 
-/** Media types by file name extension, for stores that keep no type of their own. */
-const TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
+const IMAGE_TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
+};
+
+/** Media types by file name extension, for stores that keep no type of their own. */
+const TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
+  ...IMAGE_TYPE_BY_EXTENSION,
+  '.pdf': 'application/pdf',
 };
 
 /**
@@ -53,9 +58,18 @@ export function screenshotObjectKey(workspaceId: string, screenshotId: string, c
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   if (!uuid.test(workspaceId) || !uuid.test(screenshotId))
     throw new RangeError('not a workspace or screenshot id');
-  const extension = Object.entries(TYPE_BY_EXTENSION).find(([, type]) => type === contentType)?.[0];
+  const extension = Object.entries(IMAGE_TYPE_BY_EXTENSION).find(([, type]) => type === contentType)?.[0];
   if (!extension) throw new RangeError(`no file name extension for ${contentType}`);
   return `screenshots/${workspaceId}/${screenshotId}${extension}`;
+}
+
+/**
+ * `reports/audits/{hash}.pdf`, where the hash is the SHA-256 of the report's link token: whoever may
+ * open the link can find the file, and the file's name does not give the link away.
+ */
+export function auditPdfObjectKey(token: string): string {
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) throw new RangeError('not a report link’s token');
+  return `reports/audits/${sha256Hex(token)}.pdf`;
 }
 
 /**

@@ -115,9 +115,9 @@ The answer carries the Sentry event id, and the error appears in the `web` proje
 
 Vercel's free Hobby plan is for non-commercial personal use, and Vercel may use content on Hobby for AI training. The founders chose free plans for the build; move to Vercel Pro before any commercial use or pilot, as the brief budgets.
 
-## Worker and pingback on Railway
+## Worker, pingback and the PDF service on Railway
 
-Both services are Docker images built from `apps/worker/Dockerfile` and `apps/pingback/Dockerfile` (decision S01-16), with the settings in each service's `railway.json`, entered by hand in Railway (decision S01-25). The worker runs the BullMQ queues on Railway's Redis; the pingback service is the public HTTPS endpoint DataForSEO will call from step 02.
+The services are Docker images built from `apps/worker/Dockerfile`, `apps/pingback/Dockerfile` and `apps/renderer/Dockerfile` (decision S01-16), with the settings in each service's `railway.json`, entered by hand in Railway (decision S01-25). The worker runs the BullMQ queues on Railway's Redis; the pingback service is the public HTTPS endpoint DataForSEO will call from step 02; the PDF service prints audit reports from step 10 (its own section below).
 
 ### One-time setup
 
@@ -166,6 +166,29 @@ A founder does this, or Claude with a Railway project token the founders create 
 
 6. On `pingback`, Settings → Networking → **Generate Domain**, for a public `*.up.railway.app` HTTPS address.
 
+### The PDF service (from step 10)
+
+`apps/renderer` opens a published audit's page with headless Chromium and prints it (decisions S01-18 and S10-26). It needs about 1 GB of memory, which is why it is a service of its own. Before step 10's deploy, a founder does this in the `staging` environment, or Claude with a scoped token:
+
+1. Add an empty service named `renderer`, not connected to GitHub, like the others. Its name is its private address: `renderer.railway.internal`.
+2. Enter its settings from `apps/renderer/railway.json`: builder Dockerfile, path `/apps/renderer/Dockerfile`; health check path `/health` with a 60 s timeout; restart On Failure with 10 retries; Teardown on, 45 s draining. Under Resource limits, 1 GB of memory.
+3. Do **not** generate a domain: only the worker calls it, over the private network.
+4. In the Vercel project: Settings → Deployment Protection → **Protection Bypass for Automation**, add a secret. Staging is a protected preview, and the PDF service opens reports there with it. It works on every Vercel plan; production is not protected and needs none.
+5. Variables:
+
+   | Service  | Variable                          | Value                                                                                    |
+   | -------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
+   | renderer | `APP_ENV`                         | `staging`                                                                                |
+   | renderer | `PORT`                            | `8090`: the private network needs a port we know, and the health check uses the same one |
+   | renderer | `APP_URL`                         | The web app's address, the same as the worker's                                          |
+   | renderer | `RENDERER_TOKEN`                  | `openssl rand -hex 32`; staging's own value                                              |
+   | renderer | `VERCEL_AUTOMATION_BYPASS_SECRET` | The secret from step 4                                                                   |
+   | renderer | `SENTRY_DSN`                      | DSN of a Sentry project named `renderer`                                                 |
+   | worker   | `RENDERER_URL`                    | `http://renderer.railway.internal:8090`                                                  |
+   | worker   | `RENDERER_TOKEN`                  | The same value as the PDF service's                                                      |
+
+The worker runs without the last two, and then publishes audit reports without a PDF. The browser is closed after 5 minutes without a print, so between audits the service holds little memory, which Railway bills.
+
 ### Deploying staging (after the founders approve the step)
 
 Once per machine: install the CLI (`brew install railway`); a founder signs in with `railway login`; then run `railway link` and choose the `citequotient` project and its `staging` environment.
@@ -180,7 +203,11 @@ railway up --service worker --environment staging
 railway up --service pingback --environment staging
 ```
 
-`railway up` uploads the checkout, builds the service's Dockerfile on Railway and deploys it. A clean checkout holds no `.env.local`, and `.dockerignore` keeps every `.env*` file out of the images in any case. A pingback deploy goes live only after `/health` answers.
+```bash
+railway up --service renderer --environment staging
+```
+
+`railway up` uploads the checkout, builds the service's Dockerfile on Railway and deploys it. A clean checkout holds no `.env.local`, and `.dockerignore` keeps every `.env*` file out of the images in any case. A pingback or renderer deploy goes live only after `/health` answers.
 
 ### Checks after a deploy
 
@@ -192,8 +219,11 @@ The answer is `{"status":"ok","service":"pingback"}`. The worker's logs end with
 
 From step 04 the worker posts every due task every 30 seconds, sweeps for missing pingbacks every 5 minutes, reads DataForSEO's error log every 30 minutes, and writes what `/admin` shows every 5 minutes. Each founder alert (low balance, payment required, IP refused, daily spend, failure rate per engine, queue delay) arrives as a new issue in the Sentry `worker` project, tagged `ops_alert`: keep the project's alert rule "a new issue is created → email" on, with the founders as recipients.
 
+From step 10, the PDF service's logs start with `renderer: Chromium …` and `renderer listening on port 8090`: it starts its browser once before it answers the health check, so an image that cannot print never replaces one that can. Each print is one line, `{"event":"pdf_printed","ms":…,"bytes":…}`; one that failed says why (`pdf_failed`), and neither ever shows a report's address. `HTTP 401` or `the page led somewhere else` there means the Vercel bypass secret is missing or wrong.
+
 To prove error reporting:
 
+- **renderer:** it has no public address, so set `TEST_ROUTES_TOKEN` on it, redeploy, then from `railway ssh --service renderer --environment staging`: `node -e "fetch('http://localhost:8090/debug/sentry-test',{method:'POST',headers:{'x-test-token':process.env.TEST_ROUTES_TOKEN}}).then((r)=>r.text()).then(console.log)"`. Remove the token afterwards.
 - **pingback:** set `TEST_ROUTES_TOKEN`, redeploy, then `curl -s -X POST -H "x-test-token: <token>" https://<pingback-domain>/debug/sentry-test`. Remove the token afterwards.
 - **worker:** `railway ssh --service worker --environment staging`, then `node dist/sentry-test.js` inside the container. It prints the event id.
 
@@ -278,4 +308,4 @@ Production gets its own bucket, `citequotient-prod`, and its own token before pi
 
 ## Uptime monitor
 
-UptimeRobot (free) watches `https://<pingback-domain>/health` and the web app's `/api/health`, every 5 minutes, alerting the shared inbox. Vercel Authentication shuts the monitor out of a protected preview, so before adding the web monitor the founders choose one: turn preview protection off for now (staging then shows anyone its sign-in and public pages and the health check; everything else needs an account), or monitor production once it exists.
+UptimeRobot (free) watches `https://<pingback-domain>/health` and the web app's `/api/health`, every 5 minutes, alerting the shared inbox. Vercel Authentication shuts the monitor out of a protected preview, so before adding the web monitor the founders choose one: turn preview protection off for now (staging then shows anyone its sign-in and public pages and the health check; everything else needs an account), or monitor production once it exists. The same choice decides how step 10's report links are tried signed out on staging: with the protection on, Vercel → the deployment → **Share** gives a link that lets a phone in.

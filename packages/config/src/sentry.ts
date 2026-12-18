@@ -60,7 +60,7 @@ export interface SentryOptions {
 }
 
 /**
- * Sentry.init options shared by web, worker and pingback: errors only (no tracing, no replays),
+ * Sentry.init options shared by every service: errors only (no tracing, no replays),
  * reported only when the service has a DSN, tagged with the service and the environment.
  */
 export function sentryOptions(
@@ -77,7 +77,7 @@ export function sentryOptions(
   };
 }
 
-/** The Sentry calls a test error needs; the SDKs of all three services provide them. */
+/** The Sentry calls a test error needs; the SDKs of all the services provide them. */
 export interface SentryClientLike {
   isEnabled(): boolean;
   captureException(error: unknown): string;

@@ -246,6 +246,9 @@ catalogs:
     next:
       specifier: 16.5.1
       version: 16.5.1
+    playwright-core:
+      specifier: 1.65.2
+      version: 1.65.2
     postgres:
       specifier: 3.4.11
       version: 3.4.11
@@ -336,6 +339,46 @@ importers:
         specifier: 'catalog:'
         version: 6.1.1
     devDependencies:
+      '@cq/build-tools':
+        specifier: workspace:*
+        version: link:../../tools/build
+      '@cq/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@cq/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.5
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.15))
+
+  apps/renderer:
+    dependencies:
+      '@hono/node-server':
+        specifier: 'catalog:'
+        version: 2.1.11(hono@5.0.2)
+      '@sentry/node':
+        specifier: 'catalog:'
+        version: 11.27.0(rollup@4.70.2)
+      hono:
+        specifier: 'catalog:'
+        version: 5.0.2
+      playwright-core:
+        specifier: 'catalog:'
+        version: 1.65.2
+    devDependencies:
+      '@cq/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
       '@cq/build-tools':
         specifier: workspace:*
         version: link:../../tools/build
@@ -3748,6 +3791,11 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
     engines: {node: '>= 0.4'}
@@ -6780,6 +6828,8 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
+
+  playwright-core@1.65.2: {}
 
   possible-typed-array-names@1.1.0: {}
 

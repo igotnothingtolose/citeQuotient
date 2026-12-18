@@ -1,0 +1,31 @@
+{
+  "name": "@cq/renderer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PDF service: prints the web app's report pages with headless Chromium (step 10 section 4.5).",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
+    "build": "cq-bundle src/main.ts",
+    "start": "node --env-file-if-exists=../../.env.local --enable-source-maps dist/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:print": "vitest run --config vitest.print.config.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "@sentry/node": "catalog:",
+    "hono": "catalog:",
+    "playwright-core": "catalog:"
+  },
+  "devDependencies": {
+    "@cq/audit": "workspace:*",
+    "@cq/build-tools": "workspace:*",
+    "@cq/config": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

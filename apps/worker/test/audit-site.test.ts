@@ -117,7 +117,8 @@ function auditDeps(
     },
     resolve: () => Promise.resolve('resolves'),
     models: NO_MODELS,
-    files: { deleteFile: () => Promise.resolve() },
+    files: { putFile: () => Promise.resolve(), deleteFile: () => Promise.resolve() },
+    print: null,
     product: { name: 'CiteQuotient', url: 'https://app.citequotient.com/sign-up' },
   };
 }

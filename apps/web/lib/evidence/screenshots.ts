@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { FolderRawStore, R2RawStore, type FileStore } from '@cq/adapters/storage';
+import { canReadFiles, type ReadableFiles } from '../storage';
 import type { ScreenshotOffer } from '../supabase/database';
 import type { AppSupabase } from '../supabase/server';
 import { refused, type Done, type Failure } from '../workspaces/flows';
@@ -70,7 +70,7 @@ export function screenshotView(
   offer: ScreenshotOffer | null,
   workspaceId: string,
   projectId: string,
-  readable = canReadScreenshots(),
+  readable = canReadFiles(),
 ): ScreenshotView | null {
   if (!offer?.offer_ends) return null;
   const latest = offer.latest;
@@ -106,33 +106,6 @@ export function priceWords(micros: number, currency: string): string {
   return currency === 'USD' ? `$${amount}` : `${amount} ${currency}`;
 }
 
-/** True when this server can read the storage screenshots are kept in (see screenshotStore). */
-export function canReadScreenshots(env: NodeJS.ProcessEnv = process.env): boolean {
-  return hasR2(env) || env.NODE_ENV === 'development';
-}
-
-const hasR2 = (env: NodeJS.ProcessEnv): boolean =>
-  Boolean(env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET);
-
-/**
- * Where the web app reads screenshots: R2 once deployed, with a key that may only read (SP-32), or
- * in local development the folder the worker writes to without R2. Null when neither is set up.
- */
-export function screenshotStore(env: NodeJS.ProcessEnv = process.env): Pick<FileStore, 'getFile'> | null {
-  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = env;
-  if (R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && R2_BUCKET) {
-    return new R2RawStore({
-      accountId: R2_ACCOUNT_ID,
-      accessKeyId: R2_ACCESS_KEY_ID,
-      secretAccessKey: R2_SECRET_ACCESS_KEY,
-      bucket: R2_BUCKET,
-      fetch,
-    });
-  }
-  if (env.NODE_ENV === 'development') return new FolderRawStore(path.resolve(process.cwd(), '../../.data'));
-  return null;
-}
-
 interface Caller {
   readonly supabase: AppSupabase;
   readonly userId: string | null;
@@ -153,7 +126,7 @@ export async function screenshotImageResponse(
   workspaceId: string,
   projectId: string,
   screenshotId: string,
-  store: Pick<FileStore, 'getFile'> | null,
+  store: ReadableFiles | null,
 ): Promise<Response> {
   if (!caller.userId) return refusal(401, 'not_signed_in');
   if (!isUuid(workspaceId) || !isUuid(projectId) || !isUuid(screenshotId)) return refusal(404, 'not_found');

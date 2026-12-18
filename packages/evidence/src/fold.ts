@@ -119,12 +119,16 @@ function worthFolding(section: Section, blocks: readonly Block[]): Section {
 
 type ListBlock = Extract<Block, { type: 'list' }>;
 
-/** Splits a list after the items that fit in `room` characters (at least one); numbering carries on. */
-function splitList(list: ListBlock, room: number): { head: ListBlock; tail: ListBlock } {
+/** Splits a list after the items that fit in `room` (at least one); numbering carries on. */
+function splitList(
+  list: ListBlock,
+  room: number,
+  sizeOf: (item: ListItem) => number = itemLength,
+): { head: ListBlock; tail: ListBlock } {
   let used = 0;
   let count = 0;
   for (const item of list.items) {
-    const length = itemLength(item);
+    const length = sizeOf(item);
     if (count > 0 && used + length > room) break;
     used += length;
     count += 1;
@@ -138,22 +142,78 @@ function splitList(list: ListBlock, room: number): { head: ListBlock; tail: List
   };
 }
 
-/**
- * An answer's opening for a place with room for about `limit` characters, such as a report's page,
- * and the rest. The cut falls between blocks, between a list's items or after a sentence, never
- * inside one; something always shows, even when the first sentence alone is longer than the limit.
+/*
+ * An opening is measured in lines, not characters: where room is short it is height that runs out,
+ * and a heading or a short list item takes up the whole line it stands on.
  */
-export function splitOpening(blocks: readonly Block[], limit: number): Section {
+
+/** Characters on one line of a report's page. Devanagari fits a few more, its vowel signs counted. */
+const LINE = 95;
+/** The space around a paragraph, a list, a table or a block of code, as a part of a line. */
+const GAP = 0.5;
+
+/** Where text ends that begins after `from` characters, when a line break uses up the rest of its line. */
+function endOf(nodes: readonly Inline[], from = 0): number {
+  return nodes.reduce((at, node) => {
+    if (node.type === 'break') return Math.ceil(Math.max(at, 1) / LINE) * LINE;
+    return 'children' in node ? endOf(node.children, at) : at + inlineLength([node]);
+  }, from);
+}
+
+const rowsFor = (length: number, width = LINE): number => Math.max(1, Math.ceil(length / width));
+
+const sum = <T>(items: readonly T[], sizeOf: (item: T) => number): number =>
+  items.reduce((total, item) => total + sizeOf(item), 0);
+
+/** About how many lines a block takes up, the space around it included. */
+function linesOf(block: Block): number {
+  switch (block.type) {
+    case 'paragraph':
+      return GAP + rowsFor(endOf(block.children));
+    case 'heading':
+      return 1 + rowsFor(endOf(block.children));
+    case 'list':
+      return GAP + sum(block.items, itemLines);
+    case 'quote':
+      return sum(block.children, linesOf);
+    case 'code':
+      return GAP + sum(block.lines, (line) => rowsFor(sum(line, (node) => node.value.length)));
+    case 'table': {
+      const width = LINE / Math.max(1, block.head.length);
+      // A row is as tall as its tallest cell, with space above and below.
+      return (
+        GAP +
+        sum(
+          [block.head, ...block.rows],
+          (row) => 0.7 + Math.max(1, ...row.map((cell) => rowsFor(endOf(cell.children), width))),
+        )
+      );
+    }
+    case 'rule':
+      return 1;
+  }
+}
+
+function itemLines(item: ListItem): number {
+  return 0.2 + sum(item.children, (child) => linesOf(child) - (child.type === 'paragraph' ? GAP : 0));
+}
+
+/**
+ * An answer's opening for a place with room for about this many lines, such as a report's page, and
+ * the rest. The cut falls between blocks, between a list's items or after a sentence, never inside
+ * one; something always shows, even when the first sentence alone is longer than the room.
+ */
+export function splitOpening(blocks: readonly Block[], lines: number): Section {
   const open: Block[] = [];
   let used = 0;
   for (const [index, block] of blocks.entries()) {
-    const length = textLength(block);
-    if (used + length <= limit) {
+    const height = linesOf(block);
+    if (used + height <= lines) {
       open.push(block);
-      used += length;
+      used += height;
       continue;
     }
-    const split = splitBlock(block, limit - used, open.length === 0);
+    const split = splitBlock(block, lines - used - GAP, open.length === 0);
     const rest = blocks.slice(index + 1);
     if (split) return { open: [...open, split.head], folded: [split.tail, ...rest] };
     if (open.length === 0) return { open: [block], folded: rest };
@@ -168,8 +228,8 @@ export function splitOpening(blocks: readonly Block[], limit: number): Section {
 /** A list cut between items or a paragraph cut after a sentence; null when neither fits the room. */
 function splitBlock(block: Block, room: number, first: boolean): { head: Block; tail: Block } | null {
   if (block.type === 'list' && block.items.length > 1)
-    return first || itemLength(block.items[0] as ListItem) <= room ? splitList(block, room) : null;
-  return block.type === 'paragraph' ? splitParagraph(block, room) : null;
+    return first || itemLines(block.items[0] as ListItem) <= room ? splitList(block, room, itemLines) : null;
+  return block.type === 'paragraph' ? splitParagraph(block, Math.floor(room) * LINE) : null;
 }
 
 /** Where a sentence ends: its mark, then a space. `।` ends one in Hindi. */
@@ -187,7 +247,7 @@ function splitParagraph(
         const at = match.index + match[0].length;
         if (used + at <= room + 1 && at < node.value.length) cut = { child, at };
       }
-    used += inlineLength([node]);
+    used = endOf([node], used);
     if (used > room) break;
   }
   if (cut === null) return null;

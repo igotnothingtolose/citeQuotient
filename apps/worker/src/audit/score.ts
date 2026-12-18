@@ -146,7 +146,7 @@ export async function scoreAudit(
       report: auditReport(data, analysis, wording.value),
       branding: reportBranding({ ...set, product: deps.product }),
       token: newLinkToken(),
-      pdf: false,
+      pdf: deps.print !== null,
       times: { scored: seconds() },
     },
     ctx.now(),

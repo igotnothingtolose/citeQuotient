@@ -8,6 +8,7 @@ import {
   MemoryRawStore,
   R2RawStore,
   amzDate,
+  auditPdfObjectKey,
   rawObjectKey,
   screenshotObjectKey,
   signV4,
@@ -89,6 +90,30 @@ describe('screenshot object keys (step 09 section 4.3)', () => {
     expect(() => screenshotObjectKey(WS, SHOT, 'image/svg+xml')).toThrow(RangeError);
     expect(() => screenshotObjectKey('../..', SHOT, 'image/png')).toThrow(RangeError);
     expect(() => screenshotObjectKey(WS, 'x/../../y', 'image/png')).toThrow(RangeError);
+  });
+});
+
+describe('audit PDFs (step 10 section 4.5)', () => {
+  const token = 'test-audit-report-token'.padEnd(43, '0');
+
+  it('are found with the report’s link, which their name does not give away', () => {
+    const key = auditPdfObjectKey(token);
+    expect(key).toBe(`reports/audits/${createHash('sha256').update(token).digest('hex')}.pdf`);
+    expect(key).not.toContain(token);
+    for (const other of ['', token.slice(1), `${token}/x`, '../'.repeat(15).slice(0, 43)])
+      expect(() => auditPdfObjectKey(other)).toThrow(RangeError);
+  });
+
+  it('keep their type in the local folder, which screenshots do not take for an image', async () => {
+    const folder = await mkdtemp(path.join(tmpdir(), 'cq-pdf-'));
+    try {
+      const store = new FolderRawStore(folder);
+      await store.putFile(auditPdfObjectKey(token), new TextEncoder().encode('%PDF-'), 'application/pdf');
+      expect((await store.getFile(auditPdfObjectKey(token)))?.contentType).toBe('application/pdf');
+    } finally {
+      await rm(folder, { recursive: true, force: true });
+    }
+    expect(() => screenshotObjectKey(WS, SHOT, 'application/pdf')).toThrow(RangeError);
   });
 });
 

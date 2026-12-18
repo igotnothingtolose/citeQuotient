@@ -22,24 +22,41 @@ import {
  * popover, which the browser handles.
  *
  * Paper has room for less than a screen. Where a block could outgrow its page, the rows that print
- * are the first ones and a line says how many more the web report has; a page that still does not fit
- * runs on to another sheet rather than lose anything.
+ * are the first ones and a line says how many more the web report has. A page that is still too tall
+ * the PDF service makes a little smaller; nothing is ever lost.
  */
 
-const LOST_PRINTED = 12;
 const NEAR_PRINTED = 5;
 /** Rival pages printed beside one wrong fact; each further one takes the place of a page. */
 const RIVAL_PAGES_PRINTED = 3;
 /** Questions listed under a fix before "and 4 more" on paper. */
 const FIX_QUESTIONS_PRINTED = 2;
 
-/** The answer gets the room on page 2 that the table above it leaves. */
-const openingFor = (lostRows: number): number => Math.max(500, 1700 - Math.min(lostRows, LOST_PRINTED) * 95);
+/**
+ * Page 2 on paper: how many lost questions print, and how many lines of the answer under them. Both
+ * share what the page's own words leave, in pixels at 96 to the inch: at most twelve questions, fewer
+ * when they are long, and the answer gets the rest.
+ */
+const LOST_PRINTED = 12;
+function lostOnPaper(questions: readonly string[]): { readonly rows: number; readonly lines: number } {
+  const room = 588;
+  let height = 0;
+  let rows = 0;
+  for (const question of questions.slice(0, LOST_PRINTED)) {
+    // About 50 characters fit the question's column.
+    const next = height + 10 + 18 * Math.ceil(question.length / 50);
+    if (rows > 0 && next > 430) break;
+    height = next;
+    rows += 1;
+  }
+  return { rows, lines: Math.min(24, Math.max(2, Math.floor((room - height) / 19))) };
+}
 
 export function AuditReportView({ report, branding }: PageProps) {
   const pages = [HeadlinePage, LostPage, SharesPage, AccessPage, BrandsPage, FixesPage];
   return (
-    <div className="paperwrap" style={accentStyle(branding)}>
+    // The PDF service prints only a page that is marked so: never a notice, never a sign-in page.
+    <div className="paperwrap" data-printable="" style={accentStyle(branding)}>
       {pages.map((Page, index) => (
         <Sheet key={index} report={report} branding={branding} page={index + 1}>
           <Page report={report} branding={branding} />
@@ -129,6 +146,7 @@ function LostPage({ report }: PageProps) {
   const { lost, short, language } = report;
   const { rows } = lost;
   const first = rows.find((row) => row.answer !== null)?.answer ?? null;
+  const printed = lostOnPaper(rows.map((row) => row.question));
   const lang = langOf(language);
   return (
     <>
@@ -150,7 +168,7 @@ function LostPage({ report }: PageProps) {
             </thead>
             <tbody>
               {rows.map((row, index) => (
-                <tr key={index} className={index >= LOST_PRINTED ? 'pweb' : undefined}>
+                <tr key={index} className={index >= printed.rows ? 'pweb' : undefined}>
                   <td lang={lang}>
                     {row.answer ? (
                       <button type="button" className="pask" popoverTarget={`answer-${index + 1}`}>
@@ -176,7 +194,7 @@ function LostPage({ report }: PageProps) {
               ))}
             </tbody>
           </ReportTable>
-          <MoreOnTheWeb count={rows.length - LOST_PRINTED} what="question" />
+          <MoreOnTheWeb count={rows.length - printed.rows} what="question" />
           <p className="pnote">
             A dot marks an engine where the winner is named in at least 2 of 3 runs with the best average
             position. {short} is not named on any marked engine.
@@ -190,7 +208,7 @@ function LostPage({ report }: PageProps) {
           <p className="pquestion" lang={lang}>
             “{first.question}”
           </p>
-          <ExactAnswerText answer={first} language={language} opening={openingFor(rows.length)} />
+          <ExactAnswerText answer={first} language={language} opening={printed.lines} />
         </div>
       ) : null}
       {rows.map((row, index) =>
