@@ -568,7 +568,8 @@ export async function closeAudit(db: Db, auditId: string, now: Date): Promise<Cl
           stage_claimed_at = null, stage_attempts = 0
       where id = ${auditId}`;
     // A question still waiting to be posted (a pause, an hourly limit) would be paid for and read by
-    // nobody, unless another run waits for the same answer.
+    // nobody, unless a client's check or another open audit waits for the same answer. This audit is
+    // no longer collecting, so its own links do not count.
     await tx`
       update public.tasks t
       set state = 'failed', status_message = 'The audit closed before this was posted.'
@@ -576,7 +577,8 @@ export async function closeAudit(db: Db, auditId: string, now: Date): Promise<Cl
         and t.id in (select l.task_id from public.answer_links l where l.audit_id = ${auditId})
         and not exists (
           select 1 from public.answer_links o
-          where o.task_id = t.id and o.answer_id is null and o.audit_id is distinct from ${auditId}
+          left join public.audits a on a.id = o.audit_id
+          where o.task_id = t.id and o.answer_id is null and (a.id is null or a.state = 'collecting')
         )`;
     return { requested, returned };
   });
