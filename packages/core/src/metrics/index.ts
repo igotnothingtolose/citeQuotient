@@ -5,6 +5,8 @@ export * from './tracking';
 export * from './change';
 export * from './gaps';
 export * from './audit';
+export * from './sites';
+export * from './claims';
 export * from './reports';
 export * from './alerts';
 export * from './labels';

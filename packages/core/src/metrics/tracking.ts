@@ -160,6 +160,33 @@ export function shareOfVoice(
 }
 
 /**
+ * The share of voice of every brand not listed (F1-14): a report's "Other brands" row, from the same
+ * mentions as `shareOfVoice`, so the rows of a table add up to the whole.
+ */
+export function otherBrandsShare(
+  answers: readonly MetricAnswer[],
+  listedKeys: readonly string[],
+  options: MetricOptions = {},
+): MetricValue {
+  const listed = new Set(listedKeys);
+  return ratioMetric(
+    answers,
+    {
+      part: (answer) => {
+        const brands = brandsOnce(answer);
+        return {
+          numerator: brands.filter((brand) => !listed.has(brand.key)).length,
+          denominator: brands.length,
+        };
+      },
+      empty: 'not_mentioned',
+      proportion: true,
+    },
+    options,
+  );
+}
+
+/**
  * Average position over the answers that name the brand (F2-18): shown only beside mention rate;
  * "not mentioned" when no answer names it, never zero.
  */

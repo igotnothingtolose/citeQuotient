@@ -1,5 +1,12 @@
 import { RUNS_PER_CHECK, type Engine } from '../scope';
-import { answersState, brandsOnce, isValid, type BrandRole, type MetricAnswer } from './input';
+import {
+  answersState,
+  brandsOnce,
+  isValid,
+  type BrandRole,
+  type MetricAnswer,
+  type MetricBrand,
+} from './input';
 import { numberValue, stateValue, type MetricState, type MetricValue } from './value';
 
 /*
@@ -37,6 +44,7 @@ export const presence = (k: number, runs: number = RUNS_PER_CHECK): number => k 
 /** Present in at least 2 of 3 runs: the bar for a win and for a gap. */
 export const WIN_PRESENCE = 2 / 3;
 const EPSILON = 1e-9;
+export const isWinPresence = (k: number): boolean => presence(k) >= WIN_PRESENCE - EPSILON;
 
 /** Builds a cell from the answers of one prompt on one engine. */
 export function cellOf(prompt_id: string, engine: Engine, answers: readonly MetricAnswer[]): Cell {
@@ -75,6 +83,18 @@ export function cellOf(prompt_id: string, engine: Engine, answers: readonly Metr
   return { prompt_id, engine, state: answersState(answers), runs: valid.length, brands };
 }
 
+/** Every cell of a set of answers: one per prompt and engine asked, in the order first asked. */
+export function cellsOf(answers: readonly MetricAnswer[]): Cell[] {
+  const groups = new Map<string, { prompt_id: string; engine: Engine; answers: MetricAnswer[] }>();
+  for (const answer of answers) {
+    const key = `${answer.prompt_id}\u0000${answer.engine}`;
+    const group = groups.get(key);
+    if (group) group.answers.push(answer);
+    else groups.set(key, { prompt_id: answer.prompt_id, engine: answer.engine, answers: [answer] });
+  }
+  return [...groups.values()].map((group) => cellOf(group.prompt_id, group.engine, group.answers));
+}
+
 export const brandInCell = (cell: Cell, key: string): CellBrand | undefined =>
   cell.brands.find((brand) => brand.key === key);
 
@@ -93,9 +113,7 @@ export interface Winner {
  */
 export function winnerOf(cell: Cell): Winner | null {
   if (cell.state) return null;
-  const candidates = cell.brands.filter(
-    (brand) => presence(brand.k) >= WIN_PRESENCE - EPSILON && brand.average_position !== null,
-  );
+  const candidates = cell.brands.filter((brand) => isWinPresence(brand.k) && brand.average_position !== null);
   if (candidates.length === 0) return null;
   const best = Math.min(...candidates.map((brand) => brand.average_position ?? Infinity));
   const atBest = candidates.filter((brand) => (brand.average_position ?? Infinity) - best < EPSILON);
@@ -163,7 +181,7 @@ export function rivalLabel(cell: Cell, rivalKey: string, clientKey: string): Riv
   if (cell.state) return null;
   const rival = brandInCell(cell, rivalKey);
   const client = brandInCell(cell, clientKey);
-  if (rival && presence(rival.k) >= WIN_PRESENCE - EPSILON && !client) return 'they_win_you_absent';
+  if (rival && isWinPresence(rival.k) && !client) return 'they_win_you_absent';
   if (rival && client) {
     const order = compareInCell(rival, client);
     return order < 0 ? 'they_rank_higher' : order > 0 ? 'you_rank_higher' : 'even';
@@ -174,7 +192,7 @@ export function rivalLabel(cell: Cell, rivalKey: string, clientKey: string): Riv
 
 /** A gap (F4-10): the rival in at least 2 runs, the client in none. */
 export const isGap = (cell: Cell, rivalKey: string, clientKey: string): boolean =>
-  !cell.state && presence(kIn(cell, rivalKey)) >= WIN_PRESENCE - EPSILON && kIn(cell, clientKey) === 0;
+  !cell.state && isWinPresence(kIn(cell, rivalKey)) && kIn(cell, clientKey) === 0;
 
 /**
  * Gap rate = G_r ÷ (P × E): the cells passed are every non-branded prompt on every engine, so a
@@ -268,4 +286,48 @@ export function newRivalAlert(current: NewBrandSignal, previousShares: readonly 
     .slice(-NEW_RIVAL_PREVIOUS_WEEKS)
     .filter((share): share is number => share !== null);
   return current.queued && previous.length > 0 && previous.every((share) => share < NEW_RIVAL_PREVIOUS_SHARE);
+}
+
+/** One brand the answers name, and how often. */
+export interface BrandMentions {
+  readonly key: string;
+  readonly brand_id: string | null;
+  /** The name, as most answers write it. */
+  readonly name: string;
+  readonly role: BrandRole;
+  /** Valid answers naming it, each counted once. */
+  readonly answers: number;
+  /** Prompts with at least one such answer. */
+  readonly prompts: number;
+}
+
+/**
+ * Every brand the valid answers name, the most mentioned first. An audit without rivals takes its
+ * five from here (F1-17), and a share-of-voice table its rows.
+ */
+export function brandMentions(answers: readonly MetricAnswer[]): BrandMentions[] {
+  const found = new Map<
+    string,
+    { brand: MetricBrand; answers: number; prompts: Set<string>; forms: Map<string, number> }
+  >();
+  for (const answer of answers) {
+    if (!isValid(answer)) continue;
+    for (const brand of brandsOnce(answer)) {
+      const entry = found.get(brand.key) ?? { brand, answers: 0, prompts: new Set(), forms: new Map() };
+      entry.answers += 1;
+      entry.prompts.add(answer.prompt_id);
+      entry.forms.set(brand.name, (entry.forms.get(brand.name) ?? 0) + 1);
+      found.set(brand.key, entry);
+    }
+  }
+  return [...found.values()]
+    .map(({ brand, answers: named, prompts, forms }) => ({
+      key: brand.key,
+      brand_id: brand.brand_id,
+      name: [...forms].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))[0]?.[0] ?? brand.name,
+      role: brand.role,
+      answers: named,
+      prompts: prompts.size,
+    }))
+    .sort((a, b) => b.answers - a.answers || b.prompts - a.prompts || a.name.localeCompare(b.name));
 }

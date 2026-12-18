@@ -48,6 +48,8 @@ export interface PromptInput {
   readonly aliases?: readonly AliasRule[];
   /** An audit's questions (step 10): used instead of the templates. */
   readonly auditQuestions?: readonly AuditQuestion[];
+  /** An audit drafts from the longer lists (step 10); guided setup suggests from the shorter ones. */
+  readonly forAudit?: boolean;
 }
 
 /** `prompts.text` is a question, not an essay. */
@@ -123,6 +125,60 @@ const HINDI: readonly Template[] = [
 
 const TEMPLATES: Readonly<Record<Language, readonly Template[]>> = { en: EN, hinglish: HINGLISH, hi: HINDI };
 
+/**
+ * More questions of each intent, for an audit (step 10, F1-02): it asks up to 25 in one language, 8
+ * discovery, 5 comparison, 5 problem, 6 price and 1 brand, with or without rivals. Guided setup
+ * keeps its shorter lists, since a plan's weekly prompts are fewer.
+ */
+const AUDIT_MORE: Readonly<Record<Language, readonly Template[]>> = {
+  en: [
+    ['discovery', (w) => `most popular ${w.c} in ${w.market}`],
+    ['discovery', (w) => `which ${w.c} do people like most`],
+    ['comparison', (w) => `which ${w.c} gives the best value for money`],
+    ['comparison', (w) => `top ${w.c} options side by side`],
+    ['comparison', (w) => `differences between the leading ${w.c} brands`],
+    ['problem', (w) => `what to look for in ${w.c}`],
+    ['price', (w) => `how much does ${w.c} cost in ${w.market}`],
+  ],
+  hinglish: [
+    ['discovery', (w) => `top 5 ${w.c} kaunse hain ${w.market} mein`],
+    ['discovery', (w) => `beginners ke liye best ${w.c} kaunsa hai`],
+    ['discovery', (w) => `experts kaunsa ${w.c} recommend karte hain`],
+    ['discovery', (w) => `sabse achhe reviews wala ${w.c} kaunsa hai`],
+    ['discovery', (w) => `log sabse zyada kaunsa ${w.c} choose karte hain`],
+    ['comparison', (w) => `top ${w.c} brands ka comparison`],
+    ['comparison', (w) => `kaunsa ${w.c} paisa vasool hai`],
+    ['comparison', (w) => `${w.c} ke top options mein kya farak hai`],
+    ['comparison', (w) => `${w.c} mein sabse better brand kaunsa hai`],
+    ['problem', (w) => `easy to use ${w.c} kaunsa hai`],
+    ['problem', (w) => `pehli baar ${w.c} lena hai, kaise choose karein`],
+    ['problem', (w) => `${w.c} lene se pehle kin galtiyon se bachna chahiye`],
+    ['price', (w) => `${w.c} ka price kitna hota hai`],
+    ['price', (w) => `kam budget mein achha ${w.c} kaunsa hai`],
+    ['price', (w) => `${w.c} ke monthly plans kitne ke hote hain`],
+    ['price', (w) => `sasta aur achha ${w.c} batao`],
+  ],
+  hi: [
+    ['discovery', (w) => `${w.market} के सबसे भरोसेमंद ${w.c} ब्रांड कौन से हैं`],
+    ['discovery', (w) => `${w.c} के टॉप 5 ब्रांड कौन से हैं`],
+    ['discovery', (w) => `विशेषज्ञ ${w.c} के लिए कौन सा ब्रांड सुझाते हैं`],
+    ['discovery', (w) => `नए लोगों के लिए ${w.c} का सबसे अच्छा विकल्प कौन सा है`],
+    ['discovery', (w) => `सबसे अच्छी रेटिंग वाला ${w.c} ब्रांड कौन सा है`],
+    ['discovery', (w) => `लोग ${w.c} के लिए सबसे ज़्यादा कौन सा ब्रांड चुनते हैं`],
+    ['comparison', (w) => `${w.c} के बड़े ब्रांडों में क्या फ़र्क है`],
+    ['comparison', (w) => `${w.c} के टॉप विकल्पों की तुलना`],
+    ['comparison', (w) => `पैसे के हिसाब से ${w.c} का कौन सा ब्रांड सबसे सही है`],
+    ['comparison', (w) => `${w.c} का कौन सा ब्रांड सबसे बेहतर है`],
+    ['problem', (w) => `आसानी से शुरू करने के लिए ${w.c} का कौन सा विकल्प सही है`],
+    ['problem', (w) => `पहली बार ${w.c} चुनते समय क्या देखना चाहिए`],
+    ['problem', (w) => `${w.c} लेने से पहले किन गलतियों से बचना चाहिए`],
+    ['price', (w) => `${w.c} की कीमत कितनी होती है`],
+    ['price', (w) => `कम बजट में ${w.c} का अच्छा विकल्प कौन सा है`],
+    ['price', (w) => `${w.c} के मासिक प्लान कितने के होते हैं`],
+    ['price', (w) => `सस्ता और अच्छा ${w.c} ब्रांड कौन सा है`],
+  ],
+};
+
 const MARKET_WORDS: Readonly<Record<Language, Readonly<Record<Market, string>>>> = {
   en: { IN: 'India', US: 'the US', UK: 'the UK' },
   hinglish: { IN: 'india', US: 'US', UK: 'UK' },
@@ -187,8 +243,11 @@ export function suggestPrompts(input: PromptInput): PromptSuggestion[] {
       brand,
       rivals,
     };
+    const templates = input.forAudit
+      ? [...TEMPLATES[language], ...AUDIT_MORE[language]]
+      : TEMPLATES[language];
     for (const intent of PROMPT_INTENTS) {
-      for (const [templateIntent, make] of TEMPLATES[language]) {
+      for (const [templateIntent, make] of templates) {
         if (templateIntent !== intent) continue;
         const text = make(words);
         if (text !== null) add(text, intent, language, 'template');
