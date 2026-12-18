@@ -8,8 +8,8 @@ const read = (file: string) =>
   readFileSync(fileURLToPath(new URL(`../src/${file}`, import.meta.url)), 'utf8');
 
 describe('brand', () => {
-  it("uses the prototype's placeholder product name and accent", () => {
-    expect(PRODUCT.name).toBe('AEO Platform');
+  it("uses the product's name (FD-01) and the prototype's accent", () => {
+    expect(PRODUCT.name).toBe('CiteQuotient');
     expect(ACCENT).toBe('#00a862');
   });
 

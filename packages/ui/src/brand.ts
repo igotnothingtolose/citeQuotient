@@ -1,9 +1,9 @@
 /**
- * Product identity as the prototype shows it. The product name is a placeholder until decision D1
- * (name and domain); "CiteQuotient" is only the repository's working name (decision S01-10).
+ * Product identity (decision FD-01): the app's screens, its emails and the reports that carry our own
+ * branding read the name from here. The worker imports this file alone (`@cq/ui/brand`).
  */
 export const PRODUCT = {
-  name: 'AEO Platform',
+  name: 'CiteQuotient',
 } as const;
 
 /** The prototype's accent green, used by the logo and focus rings. */
