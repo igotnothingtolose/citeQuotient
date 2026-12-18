@@ -1,7 +1,9 @@
-import type { AuditReport, ReportBranding } from '@cq/audit';
+import type { AuditReport, AuditTimes, ReportBranding } from '@cq/audit';
 import type { LegalDocument } from '@cq/config/legal';
 import type {
   AnswerStatus,
+  AuditPdfState,
+  AuditState,
   CitationClass,
   ClassifiedBy,
   Engine,
@@ -476,8 +478,147 @@ export type SharedEvidence =
   | { state: 'answer'; agency: { name: string }; card: EvidenceRecord }
   | { state: 'missing' | 'stopped'; agency: { name: string } };
 
-/** The report's PDF (step 10 section 4.5), made after the web report is published. */
-export type AuditPdfState = 'none' | 'pending' | 'ready' | 'failed';
+/** One question of an audit as its row keeps it; `prompt_id` once it has been run. */
+export type AuditQuestionRow = {
+  text: string;
+  intent: PromptIntent;
+  branded: boolean;
+  prompt_id?: string;
+};
+
+/** Seconds from the start by stage, and how each engine did when the audit closed (Gate 1's log). */
+export type AuditTiming = AuditTimes & {
+  pdf?: number;
+  /** Questions taken from the templates because the model's were missing or wrong. */
+  templates?: number;
+  engines?: Partial<Record<Engine, AuditEngineTiming>>;
+};
+
+/** One engine of a closed audit. */
+export type AuditEngineTiming = {
+  requested: number;
+  answered: number;
+  /** Seconds from the start at which half and all of its answers were in. */
+  median: number | null;
+  last: number | null;
+  live: number;
+};
+
+/** An instant audit as its workspace may read it (step 10): never what it cost, nor its file's key. */
+export type AuditRow = {
+  id: string;
+  workspace_id: string;
+  /** The project that holds its answers: archived, and opened by no screen. */
+  project_id: string;
+  created_by: string | null;
+  created_at: string;
+  domain: string;
+  brand_name: string;
+  category: string;
+  market: Market;
+  language: Language;
+  rivals: string[];
+  question_count: number;
+  run_at_once: boolean;
+  questions: AuditQuestionRow[];
+  state: AuditState;
+  started_at: string | null;
+  closed_at: string | null;
+  published_at: string | null;
+  failed_at: string | null;
+  failure: string | null;
+  timing: AuditTiming;
+  answers_requested: number | null;
+  answers_returned: number | null;
+  report: AuditReport | null;
+  branding: ReportBranding | null;
+  link_token: string | null;
+  link_expires_at: string | null;
+  link_views: number;
+  last_viewed_at: string | null;
+  pdf_state: AuditPdfState;
+  pdf_bytes: number | null;
+  tracked_project_id: string | null;
+};
+
+/** What create_audit takes: each domain as its accepted check, never as the browser says it is. */
+export type AuditIntakePayload = {
+  domains: { request_id: string }[];
+  brand_name: string;
+  category: string;
+  market: Market;
+  language: Language;
+  rivals: string[];
+  questions?: number;
+  run_at_once: boolean;
+};
+
+/** The audit that was started, or the one from the last 24 hours that answers the same question. */
+export type AuditStarted = { audit_id: string; reused: boolean };
+
+/** How far one engine of a running audit is (audit_progress). */
+export type AuditEngineProgress = {
+  engine: Engine;
+  requested: number;
+  answered: number;
+  failed: number;
+  no_overview: number;
+  live: number;
+  extracted: number;
+};
+
+/** A running audit (audit_progress); null for someone outside its workspace. */
+export type AuditProgressRow = {
+  state: AuditState;
+  questions: number;
+  drafted: boolean;
+  started_at: string | null;
+  published_at: string | null;
+  failure: string | null;
+  timing: AuditTiming;
+  pdf_state: AuditPdfState;
+  now: string;
+  engines: AuditEngineProgress[];
+};
+
+/** One line of the founders' audit log (admin_audits): timings and cost, for Gate 1 and F1-18. */
+export type AdminAuditRow = {
+  id: string;
+  workspace_name: string;
+  domain: string;
+  brand_name: string;
+  market: Market;
+  language: Language;
+  questions: number;
+  state: AuditState;
+  failure: string | null;
+  created_at: string;
+  started_at: string | null;
+  published_at: string | null;
+  timing: AuditTiming;
+  answers_requested: number | null;
+  answers_returned: number | null;
+  cost_micros: number | null;
+  currency: string | null;
+  pdf_bytes: number | null;
+};
+
+/** An agency's name, mark, colour and call to action on every report (F1-13, F6-01). */
+export type WorkspaceBrandingRow = {
+  workspace_id: string;
+  display_name: string | null;
+  accent: string | null;
+  logo: string | null;
+  footer: string | null;
+  cta_label: string | null;
+  cta_url: string | null;
+  updated_by: string | null;
+  updated_at: string;
+};
+type BrandingFields = Pick<
+  WorkspaceBrandingRow,
+  'display_name' | 'accent' | 'logo' | 'footer' | 'cta_label' | 'cta_url'
+>;
 
 /**
  * An audit's report behind its public link (shared_audit): the report and the branding frozen with
@@ -647,6 +788,15 @@ export type Database = {
         Update: Never;
         Relationships: [];
       };
+      /** Step 10: started, changed and deleted only through the functions below. */
+      audits: ReadOnly<AuditRow>;
+      workspace_branding: {
+        Row: WorkspaceBrandingRow;
+        /** Owners and Admins; a trigger tidies the fields and notes who changed them. */
+        Insert: Pick<WorkspaceBrandingRow, 'workspace_id'> & Partial<BrandingFields>;
+        Update: Partial<BrandingFields>;
+        Relationships: [];
+      };
     };
     Views: Never;
     Functions: {
@@ -750,6 +900,25 @@ export type Database = {
       shared_audit: { Args: { p_token: string }; Returns: SharedAudit | null };
       /** Step 10: one opening of a live link, the workspace's own people left out. */
       count_audit_view: { Args: { p_token: string }; Returns: undefined };
+      /** Step 10 (F1-01, F1-18): drafts an audit and, unless its questions are edited first, runs it. */
+      create_audit: {
+        Args: { p_workspace_id: string; p_intake: AuditIntakePayload };
+        Returns: AuditStarted;
+      };
+      run_audit: {
+        Args: { p_audit_id: string; p_questions: Omit<AuditQuestionRow, 'prompt_id'>[] };
+        Returns: AuditStarted;
+      };
+      audit_progress: { Args: { p_audit_id: string }; Returns: AuditProgressRow | null };
+      /** 90 more days; returns the link's new last day. */
+      extend_audit_link: { Args: { p_audit_id: string }; Returns: string };
+      /** Prints the report's PDF again after it failed. */
+      request_audit_pdf: { Args: { p_audit_id: string }; Returns: undefined };
+      /** "Start tracking this brand": ties the audit to the client project made from it. */
+      track_audit: { Args: { p_audit_id: string; p_project_id: string }; Returns: undefined };
+      delete_audit: { Args: { p_audit_id: string }; Returns: undefined };
+      /** Founders only. */
+      admin_audits: { Args: Record<PropertyKey, never>; Returns: AdminAuditRow[] };
       /** Founders only: a trial or pilot runs some days longer. */
       admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };
     };
@@ -776,6 +945,8 @@ export type Database = {
       answer_status: AnswerStatus;
       check_status: CheckStatus;
       extraction_status: ExtractionStatus;
+      audit_state: AuditState;
+      audit_pdf_state: AuditPdfState;
     };
     CompositeTypes: Never;
   };
