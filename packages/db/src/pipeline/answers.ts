@@ -53,7 +53,10 @@ export async function storeAnswer(db: Db, input: StoreAnswerInput): Promise<Stor
         ${parsed.markdown}, ${tx.json(toJson(parsed.citations))}, ${tx.array([...parsed.fanout_queries])}::text[],
         ${tx.json(toJson(parsed.provider_brand_entities))}, ${tx.json(toJson(parsed.local_businesses))},
         ${tx.array([...parsed.searched_domains])}::text[], ${parsed.check_url}, ${input.rawObjectKey},
-        ${input.rawBytes}, ${input.costMicros}, 'USD')
+        ${input.rawBytes},
+        -- A Live re-request adds to its task's cost while the first answer is on its way (step 10).
+        greatest(${input.costMicros}::bigint, (select t.cost_micros from public.tasks t where t.id = ${task.id})),
+        'USD')
       on conflict (task_id) do nothing
       returning id`;
     const answerId =
@@ -74,7 +77,7 @@ export async function storeAnswer(db: Db, input: StoreAnswerInput): Promise<Stor
       where task_id = ${task.id} and answer_id is null
       returning id as "linkId", workspace_id as "workspaceId", project_id as "projectId", check_id as "checkId",
                 audit_id as "auditId"`;
-    await splitAnswerCost(tx, answerId);
+    await splitAnswerCosts(tx, [answerId]);
     await refreshChecks(
       tx,
       answered.flatMap((link) => (link.checkId ? [link.checkId] : [])),
@@ -94,24 +97,30 @@ function toJson(value: unknown): Parameters<Db['json']>[0] {
  * 15), and the answer's cost split evenly across the links for the founders' cost view (section
  * 4.8). Re-run whenever a link is added, it rewrites the split; each event is keyed by its link.
  */
-export async function splitAnswerCost(db: Db, answerId: string): Promise<void> {
-  const [answer] = await db<{ cost_micros: number; currency: string }[]>`
-    select cost_micros, currency from public.answers where id = ${answerId}`;
-  if (!answer) return;
-  const links = await db<{ id: string; workspace_id: string; project_id: string; answered_at: string }[]>`
-    select id, workspace_id, project_id, answered_at from public.answer_links
-    where answer_id = ${answerId}
-    order by created_at, id`;
+export async function splitAnswerCosts(db: Db, answerIds: readonly string[]): Promise<void> {
+  if (answerIds.length === 0) return;
+  const links = await db<{ id: string; answer_id: string; cost_micros: number }[]>`
+    select l.id, l.answer_id, a.cost_micros::float8 as cost_micros
+    from public.answer_links l
+    join public.answers a on a.id = l.answer_id
+    where l.answer_id = any(${db.array([...new Set(answerIds)])}::uuid[])
+    order by l.answer_id, l.created_at, l.id`;
   if (links.length === 0) return;
-  const shares = splitCostEvenly(Number(answer.cost_micros), links.length);
-  for (const [index, link] of links.entries()) {
-    await db`
-      insert into public.usage_events (workspace_id, project_id, kind, quantity, cost_micros, currency, answer_id,
-                                       source, occurred_at)
-      values (${link.workspace_id}, ${link.project_id}, 'answer', 1, ${shares[index] ?? 0}, ${answer.currency},
-              ${answerId}, ${`answer_link:${link.id}`}, ${link.answered_at})
-      on conflict (source) do update set cost_micros = excluded.cost_micros`;
-  }
+  const byAnswer = new Map<string, { id: string; cost_micros: number }[]>();
+  for (const link of links) byAnswer.set(link.answer_id, [...(byAnswer.get(link.answer_id) ?? []), link]);
+  const shares = [...byAnswer.values()].flatMap((own) => {
+    const split = splitCostEvenly(own[0]?.cost_micros ?? 0, own.length);
+    return own.map((link, index) => ({ link_id: link.id, share: split[index] ?? 0 }));
+  });
+  await db`
+    insert into public.usage_events (workspace_id, project_id, kind, quantity, cost_micros, currency, answer_id,
+                                     source, occurred_at)
+    select l.workspace_id, l.project_id, 'answer', 1, s.share, a.currency, l.answer_id,
+           'answer_link:' || l.id::text, l.answered_at
+    from jsonb_to_recordset(${db.json(shares)}) as s(link_id uuid, share bigint)
+    join public.answer_links l on l.id = s.link_id
+    join public.answers a on a.id = l.answer_id
+    on conflict (source) do update set cost_micros = excluded.cost_micros`;
 }
 
 /**

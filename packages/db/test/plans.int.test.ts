@@ -8,6 +8,7 @@ import {
   createUser,
   createWorkspace,
   inRolledBackTransaction,
+  refusal,
   type TestUser,
   type Tx,
 } from './support';
@@ -18,24 +19,6 @@ import {
 
 const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
 afterAll(() => sql.end());
-
-interface Refusal {
-  readonly hint: string;
-  readonly message: string;
-  readonly detail?: Record<string, unknown>;
-}
-
-/** The refusal a statement meets, with its detail read as JSON; throws if it succeeds. */
-async function refusal(work: Promise<unknown>): Promise<Refusal> {
-  try {
-    await work;
-  } catch (error) {
-    const { hint, message, detail } = error as { hint?: string; message: string; detail?: string };
-    if (!hint) throw error;
-    return { hint, message, ...(detail ? { detail: JSON.parse(detail) as Record<string, unknown> } : {}) };
-  }
-  throw new Error('The statement was not refused');
-}
 
 /** As postgres, the seed or the workers would run it, in a savepoint so a refusal leaves `tx` usable. */
 const asService = <T>(tx: Tx, work: (sp: Tx) => Promise<T>): Promise<T> => tx.savepoint(work) as Promise<T>;

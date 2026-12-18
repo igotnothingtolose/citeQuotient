@@ -16,3 +16,4 @@ export * from './metrics';
 export * from './setup';
 export * from './schedule';
 export * from './screenshots';
+export * from './audits';

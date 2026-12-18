@@ -12,7 +12,7 @@ const product = { name: 'CiteQuotient', url: 'https://app.example.com/pricing' }
 const northlight = {
   display_name: 'Northlight Digital',
   accent: '#3a49b8',
-  logo_key: 'branding/w1/logo.png',
+  logo: 'data:image/png;base64,iVBORw0KGgo=',
   footer: 'Northlight Digital · Bengaluru',
   cta_label: 'Book a call',
   cta_url: 'https://northlight.example/call',
@@ -30,7 +30,7 @@ describe('whose report it is (F1-13)', () => {
       owner: 'agency',
       name: 'Northlight Digital',
       accent: '#3a49b8',
-      logoKey: 'branding/w1/logo.png',
+      logo: 'data:image/png;base64,iVBORw0KGgo=',
       footer: 'Northlight Digital · Bengaluru',
       cta: { label: 'Book a call', url: 'https://northlight.example/call' },
     });
@@ -49,7 +49,7 @@ describe('whose report it is (F1-13)', () => {
       owner: 'agency',
       name: 'Northlight',
       accent: DEFAULT_AGENCY_ACCENT,
-      logoKey: null,
+      logo: null,
       cta: { label: null, url: null },
     });
     expect(branding.cta.text).toContain('Northlight tracks your questions every week');
@@ -67,7 +67,7 @@ describe('whose report it is (F1-13)', () => {
       owner: 'ours',
       name: 'CiteQuotient',
       accent: OUR_ACCENT,
-      logoKey: null,
+      logo: null,
     });
     expect(branding.cta.url).toBe('https://app.example.com/pricing');
     expect(JSON.stringify(branding)).not.toContain('Northlight');

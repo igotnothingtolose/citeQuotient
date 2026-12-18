@@ -1,8 +1,7 @@
-import { randomUUID } from 'node:crypto';
 import { MemoryRawStore, type RawStore } from '@cq/adapters';
 import { ENGINES } from '@cq/core';
 import { openCheck, requestRuns, type RunRequest } from '@cq/db/pipeline';
-import { createUser, createWorkspace, fillWorkspace, type Tx } from '@cq/db/testing';
+import { createUser, createWorkspace, fillAudit, fillWorkspace, type Tx } from '@cq/db/testing';
 import {
   pingbackUrlFor,
   type CollectJobData,
@@ -79,12 +78,17 @@ export async function trackedPrompt(tx: Tx, name: string, queue: 'standard' | 'p
     scheduledFor: NOW,
     runsExpected: 12,
   });
+  // An audit's runs go to the priority queue (step 10).
+  const audit =
+    queue === 'priority'
+      ? await fillAudit(tx, ws.id, { state: 'collecting', projectId: rows.projectId })
+      : null;
   const runs: RunRequest[] = ENGINES.flatMap((engine) =>
     [1, 2, 3].map((runIndex) => ({
       workspaceId: ws.id,
       projectId: rows.projectId,
       promptVersionId: rows.promptId,
-      ...(queue === 'standard' ? { checkId } : { auditId: randomUUID() }),
+      ...(audit ? { auditId: audit.auditId } : { checkId }),
       runIndex,
       queue,
       request: {

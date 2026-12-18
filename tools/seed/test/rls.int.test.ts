@@ -468,6 +468,88 @@ describe('step 09: the evidence card and the cited domains (F3-10, F3-14)', () =
   });
 });
 
+describe('step 10: audits and their public link (F1-13, F1-17)', () => {
+  const people = ['priya', 'tom'] as const;
+  const auditOf = (target: Target) => pipelineRows!.audits[target.workspaceId]!;
+  const own = (who: 'priya' | 'tom') => (who === 'priya' ? workspaces.northlight : workspaces.brindle);
+  const other = (who: 'priya' | 'tom') => (who === 'priya' ? workspaces.brindle : workspaces.northlight);
+  const intake = {
+    domains: [{ request_id: '00000000-0000-4000-8000-000000000000' }],
+    brand_name: 'Corvana CRM',
+    category: 'CRM software',
+    market: 'IN',
+    language: 'en',
+  };
+
+  it.each(people)(
+    '%s cannot start, follow, change or delete an audit of the other workspace',
+    async (who) => {
+      const theirs = { p_audit_id: auditOf(other(who)).id };
+      const refusals = {
+        create_audit: [{ p_workspace_id: other(who).workspaceId, p_intake: intake }, 'not_member'],
+        run_audit: [{ ...theirs, p_questions: [] }, 'audit_not_found'],
+        extend_audit_link: [theirs, 'audit_not_found'],
+        request_audit_pdf: [theirs, 'audit_not_found'],
+        track_audit: [{ ...theirs, p_project_id: own(who).projectId }, 'audit_not_found'],
+        delete_audit: [theirs, 'audit_not_found'],
+      } as const;
+      for (const [fn, [body, hint]] of Object.entries(refusals))
+        expect(await api(sessions[who], 'POST', `rpc/${fn}`, body), fn).toEqual({
+          status: 403,
+          body: apiError({ code: '42501', hint }),
+        });
+      expect(await api(sessions[who], 'POST', 'rpc/audit_progress', theirs)).toEqual({
+        status: 200,
+        body: null,
+      });
+      const mine = await api(sessions[who], 'POST', 'rpc/audit_progress', {
+        p_audit_id: auditOf(own(who)).id,
+      });
+      expect(mine.body).toMatchObject({ state: 'published', questions: 20 });
+    },
+  );
+
+  it('never shows what an audit cost, nor the founders’ list of audits', async () => {
+    const id = auditOf(workspaces.northlight).id;
+    expect(await api(sessions.priya, 'GET', `audits?select=cost_micros&id=eq.${id}`)).toEqual(DENIED);
+    expect(await api(sessions.priya, 'POST', 'rpc/admin_audits', {})).toEqual({
+      status: 403,
+      body: apiError({ code: '42501', hint: 'not_founder' }),
+    });
+  });
+
+  it('refuses everything but the link itself without a session', async () => {
+    const mine = { p_audit_id: auditOf(workspaces.northlight).id };
+    const calls = {
+      create_audit: { p_workspace_id: workspaces.northlight.workspaceId, p_intake: intake },
+      run_audit: { ...mine, p_questions: [] },
+      audit_progress: mine,
+      extend_audit_link: mine,
+      request_audit_pdf: mine,
+      track_audit: { ...mine, p_project_id: workspaces.northlight.projectId },
+      delete_audit: mine,
+      admin_audits: {},
+    };
+    for (const [fn, body] of Object.entries(calls))
+      expect(await api(null, 'POST', `rpc/${fn}`, body), fn).toEqual(refused(401, '42501'));
+  });
+
+  it('opens a report by its link alone, and says nothing about a link nobody issued', async () => {
+    const { id, token } = auditOf(workspaces.northlight);
+    const open = (p_token: string) => api(null, 'POST', 'rpc/shared_audit', { p_token });
+    const result = await open(token);
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({ state: 'live', report: { headline: 'RLS suite' } });
+    // The report and its branding, never the workspace, the audit's id, its cost or the PDF's place.
+    expect(JSON.stringify(result.body)).not.toMatch(/cost|workspace|project|link_hash|pdf_key/);
+    expect(JSON.stringify(result.body)).not.toContain(id);
+    expect(await open('A'.repeat(43))).toEqual({ status: 200, body: null });
+    expect(await open(`${token}x`)).toEqual({ status: 200, body: null });
+    const count = await api(null, 'POST', 'rpc/count_audit_view', { p_token: token });
+    expect(count.status).toBeLessThan(300);
+  });
+});
+
 describe('step 07: the plans', () => {
   const PUBLIC_PLANS = ['brand', 'free', 'growth', 'scale', 'starter', 'trial'];
   const ids = (result: ApiResult) => (result.body as Row[]).map((row) => String(row.id)).sort();
