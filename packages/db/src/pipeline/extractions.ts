@@ -34,8 +34,13 @@ export interface ExtractionBrand {
 export interface ProjectForExtraction {
   readonly projectId: string;
   readonly workspaceId: string;
+  /** An instant audit's hidden project (step 10): the skip rule and the confirmed facts sheet are a client's. */
+  readonly audit: boolean;
   readonly brands: readonly ExtractionBrand[];
-  /** The facts sheet: what the client entered, and website facts once confirmed (F5). */
+  /**
+   * The facts sheet: what the client entered, and website facts once confirmed (F5). An audit
+   * compares answers with the prospect's website as it stands: nobody has confirmed those facts.
+   */
   readonly facts: readonly { readonly field: FactField; readonly value: string }[];
   /** The client's domains, and the final domain step 07's check found for each. */
   readonly ownDomains: readonly string[];
@@ -53,8 +58,8 @@ export interface ProjectForExtraction {
 }
 
 export async function projectForExtraction(db: Db, projectId: string): Promise<ProjectForExtraction | null> {
-  const [project] = await db<{ id: string; workspace_id: string }[]>`
-    select id, workspace_id from public.projects where id = ${projectId}`;
+  const [project] = await db<{ id: string; workspace_id: string; audit: boolean }[]>`
+    select id, workspace_id, kind = 'audit' as audit from public.projects where id = ${projectId}`;
   if (!project) return null;
   const brands = await db<{ id: string; name: string; role: 'client' | 'rival' }[]>`
     select id, name, role from public.brands where project_id = ${projectId} order by name, id`;
@@ -73,7 +78,7 @@ export async function projectForExtraction(db: Db, projectId: string): Promise<P
     where b.project_id = ${projectId} order by a.alias, a.id`;
   const facts = await db<{ field: FactField; value: string }[]>`
     select field, value from public.facts
-    where project_id = ${projectId} and (source = 'user' or confirmed_at is not null)
+    where project_id = ${projectId} and (source = 'user' or confirmed_at is not null or ${project.audit})
     order by field, value`;
   const domains = await db<{ domain: string; final_domain: string | null }[]>`
     select domain, final_domain from public.project_domains where project_id = ${projectId} order by domain`;
@@ -89,6 +94,7 @@ export async function projectForExtraction(db: Db, projectId: string): Promise<P
   return {
     projectId: project.id,
     workspaceId: project.workspace_id,
+    audit: project.audit,
     brands: brands.map((brand) => ({
       id: brand.id,
       name: brand.name,

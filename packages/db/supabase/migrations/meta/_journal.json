@@ -253,6 +253,20 @@
       "when": 1797535652686,
       "tag": "20261217192732_screenshots_access",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1797575179290,
+      "tag": "20261218062619_audits",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1797575180768,
+      "tag": "20261218062620_audits_access",
+      "breakpoints": true
     }
   ]
 }

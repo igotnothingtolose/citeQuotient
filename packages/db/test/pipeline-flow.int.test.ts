@@ -28,6 +28,7 @@ import {
   asUser,
   createUser,
   createWorkspace,
+  fillAudit,
   fillWorkspace,
   inRolledBackTransaction,
   type Tx,
@@ -217,10 +218,17 @@ describe('shared answers across customers (section 4.6)', () => {
       const a = await project(tx, 'alice');
       const b = await project(tx, 'bob');
       const [run] = await requestRuns(tx, checkRuns(a).slice(0, 1), NOW);
-      const audit = checkRuns(b, { checkId: undefined, auditId: randomUUID(), queue: 'priority' }).slice(
-        0,
-        1,
-      );
+      const { auditId, projectId } = await fillAudit(tx, b.workspaceId);
+      const [prompt] = await tx<{ id: string }[]>`
+        insert into public.prompts (workspace_id, project_id, text, intent, language, country, status)
+        values (${b.workspaceId}, ${projectId}, 'best crm', 'discovery', 'en', 'IN', 'paused') returning id`;
+      const audit = checkRuns(b, {
+        checkId: undefined,
+        auditId,
+        projectId,
+        promptVersionId: prompt!.id,
+        queue: 'priority',
+      }).slice(0, 1);
       const [joined] = await requestRuns(tx, audit, NOW);
       expect(joined?.taskId).toBe(run?.taskId);
       const [task] = await tx`select queue, not_before from public.tasks where id = ${run!.taskId}`;

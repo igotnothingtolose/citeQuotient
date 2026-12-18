@@ -6,6 +6,7 @@ import {
   asUser,
   createUser,
   createWorkspace,
+  fillAudit,
   fillExtraction,
   fillMetrics,
   fillOperations,
@@ -360,6 +361,26 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.screenshots set state = 'failed', failure = 'x' where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.screenshots where workspace_id = ${b.workspaceId}`,
   },
+  // Step 10: members read their audits; the functions and the worker write them.
+  audits: {
+    select: (tx, b) => tx`select id, state, report from public.audits where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.audits (workspace_id, project_id, domain, brand_name, category, market, language,
+                                    question_count, settings_key)
+         values (${b.workspaceId}, ${b.projectId}, 'corvana.com', 'Corvana', 'CRM', 'IN', 'en', 20,
+                 ${sha256Hex('forged audit')})`,
+    update: (tx, b) => tx`update public.audits set link_views = 0 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.audits where workspace_id = ${b.workspaceId}`,
+  },
+  workspace_branding: {
+    select: (tx, b) =>
+      tx`select workspace_id, display_name from public.workspace_branding where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.workspace_branding (workspace_id, display_name) values (${b.workspaceId}, 'Intruder')`,
+    update: (tx, b) =>
+      tx`update public.workspace_branding set display_name = 'Taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.workspace_branding where workspace_id = ${b.workspaceId}`,
+  },
   schedule_slots: {
     serviceOnly: true,
     select: (tx) => tx`select slot_key from public.schedule_slots`,
@@ -409,6 +430,14 @@ async function twoWorkspaces(tx: Tx) {
   await tx`insert into public.screenshots (workspace_id, project_id, link_id, state, image_key, image_type, image_bytes)
            values (${b.id}, ${bRows.projectId}, ${bPipeline.linkId}, 'done', ${`screenshots/${b.id}/b.png`},
                    'image/png', 1)`;
+  // An audit of B's and its branding (step 10).
+  await fillAudit(tx, b.id, { createdBy: bob.id });
+  await asUser(
+    tx,
+    bob,
+    (as) =>
+      as`insert into public.workspace_branding (workspace_id, display_name) values (${b.id}, 'Rival Agency')`,
+  );
   const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };
 }

@@ -1,5 +1,5 @@
 import { cacheKey, promptForKey, uniqueKey, type AnswerRequest } from '@cq/adapters';
-import { splitAnswerCost } from './answers';
+import { splitAnswerCosts } from './answers';
 import { refreshChecks } from './checks';
 import { atomic, iso, type Db } from './db';
 
@@ -104,6 +104,7 @@ async function requestRun(tx: Db, run: RunRequest, now: Date): Promise<LinkedRun
     const [existing] = await tx<{ id: string; task_id: string; answer_id: string | null }[]>`
       select id, task_id, answer_id from public.answer_links
       where engine = ${request.engine} and run_index = ${run.runIndex}
+        and prompt_version_id = ${run.promptVersionId}
         and ${run.checkId ? tx`check_id = ${run.checkId}` : tx`audit_id = ${run.auditId ?? null}`}`;
     if (!existing) throw new Error('the run is neither linked nor found');
     return { linkId: existing.id, taskId: existing.task_id, newTask: false, answerId: existing.answer_id };
@@ -114,7 +115,7 @@ async function requestRun(tx: Db, run: RunRequest, now: Date): Promise<LinkedRun
     const [answer] = await tx<{ id: string }[]>`select id from public.answers where task_id = ${task.id}`;
     if (answer) {
       await tx`update public.answer_links set answer_id = ${answer.id}, answered_at = ${iso(now)} where id = ${link.id}`;
-      await splitAnswerCost(tx, answer.id);
+      await splitAnswerCosts(tx, [answer.id]);
       answerId = answer.id;
     }
   }

@@ -61,17 +61,23 @@ export interface PostedTask {
   readonly costMicros: number;
 }
 
+/** All the tasks of one post in one statement: an audit waits for four posts of 60 (step 10). */
 export async function markPosted(db: Db, posted: readonly PostedTask[], now: Date): Promise<void> {
   if (posted.length === 0) return;
-  await atomic(db, async (tx) => {
-    for (const task of posted) {
-      await tx`
-        update public.tasks
-        set state = 'posted', provider_task_id = ${task.providerTaskId}, posted_at = ${iso(now)},
-            status_code = ${task.statusCode}, status_message = ${task.statusMessage}, cost_micros = ${task.costMicros}
-        where id = ${task.taskId} and state = 'posting'`;
-    }
-  });
+  const rows = posted.map((task) => ({
+    id: task.taskId,
+    provider_task_id: task.providerTaskId,
+    status_code: task.statusCode,
+    status_message: task.statusMessage,
+    cost_micros: task.costMicros,
+  }));
+  await db`
+    update public.tasks t
+    set state = 'posted', provider_task_id = p.provider_task_id, posted_at = ${iso(now)},
+        status_code = p.status_code, status_message = p.status_message, cost_micros = p.cost_micros
+    from jsonb_to_recordset(${db.json(rows)}) as p(
+      id uuid, provider_task_id text, status_code integer, status_message text, cost_micros bigint)
+    where t.id = p.id and t.state = 'posting'`;
 }
 
 /**
@@ -193,7 +199,8 @@ export interface CollectTarget extends PostableTask {
   readonly posted_at: string | null;
 }
 
-const TARGET = `${POSTABLE}, provider, provider_task_id, state, cache_key, cost_micros::float8 as cost_micros, posted_at`;
+/** The columns of a `CollectTarget`. */
+export const COLLECT_TARGET = `${POSTABLE}, provider, provider_task_id, state, cache_key, cost_micros::float8 as cost_micros, posted_at`;
 
 export type FoundTask =
   | { readonly found: 'ours'; readonly task: CollectTarget }
@@ -211,12 +218,12 @@ export async function findTask(
   ids: { readonly provider: Provider; readonly providerTaskId: string; readonly ourTaskId: string | null },
 ): Promise<FoundTask> {
   const [byProvider] = await db<CollectTarget[]>`
-    select ${db.unsafe(TARGET)} from public.tasks
+    select ${db.unsafe(COLLECT_TARGET)} from public.tasks
     where provider = ${ids.provider} and provider_task_id = ${ids.providerTaskId}`;
   if (byProvider) return { found: 'ours', task: byProvider };
   if (!ids.ourTaskId) return { found: 'unknown' };
   const [byTag] = await db<CollectTarget[]>`
-    select ${db.unsafe(TARGET)} from public.tasks where id = ${ids.ourTaskId}`;
+    select ${db.unsafe(COLLECT_TARGET)} from public.tasks where id = ${ids.ourTaskId}`;
   if (!byTag) return { found: 'unknown' };
   if (byTag.provider_task_id !== null) return { found: 'duplicate', task: byTag };
   const [adopted] = await db<CollectTarget[]>`
@@ -225,7 +232,7 @@ export async function findTask(
         state = case when state = 'posting' then 'posted'::public.task_state else state end,
         posted_at = coalesce(posted_at, claimed_at)
     where id = ${byTag.id} and provider_task_id is null
-    returning ${db.unsafe(TARGET)}`;
+    returning ${db.unsafe(COLLECT_TARGET)}`;
   return adopted ? { found: 'ours', task: adopted } : { found: 'unknown' };
 }
 

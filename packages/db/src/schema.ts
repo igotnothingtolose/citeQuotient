@@ -1,5 +1,10 @@
 import {
   ANSWER_STATUSES,
+  AUDIT_MAX_QUESTIONS,
+  AUDIT_MAX_RIVALS,
+  AUDIT_MIN_QUESTIONS,
+  AUDIT_PDF_STATES,
+  AUDIT_STATES,
   CITATION_CLASSES,
   ENGINES,
   EXTRACTION_STATUSES,
@@ -74,6 +79,8 @@ export const memberStatus = pgEnum('member_status', ['active', 'suspended']);
 export const market = pgEnum('market', MARKETS);
 export const language = pgEnum('language', LANGUAGES);
 export const projectStatus = pgEnum('project_status', ['active', 'paused', 'archived']);
+/** A client's project, or the hidden one an instant audit keeps its questions and answers in (step 10). */
+export const projectKind = pgEnum('project_kind', ['tracking', 'audit']);
 /** Outcomes of step 07's domain check (F8-02); "not_checked" until it runs (SP-35). */
 export const domainCheckStatus = pgEnum('domain_check_status', [
   'not_checked',
@@ -263,7 +270,12 @@ export const invites = pgTable(
 
 // Projects and what they track (F2-01, F2-02) -----------------------------------------------------
 
-/** One brand tracked in one market and language (F2-01). A brand workspace holds exactly one. */
+/**
+ * One brand tracked in one market and language (F2-01). A brand workspace holds exactly one. An
+ * audit has a project of its own, of kind `audit` (step 10): the prospect's brands, questions and
+ * extractions live in the same tables as a client's. It is archived from the start, so it is never
+ * scheduled, listed or counted against a plan.
+ */
 export const projects = pgTable(
   'projects',
   {
@@ -275,12 +287,14 @@ export const projects = pgTable(
     market: market().notNull(),
     language: language().notNull(),
     status: projectStatus().notNull().default('active'),
+    kind: projectKind().notNull().default('tracking'),
     created_at: createdAt(),
   },
   (t) => [
     unique('projects_id_workspace_id_key').on(t.id, t.workspace_id),
     index('projects_workspace_id_idx').on(t.workspace_id),
     check('projects_brand_name_length', sql`char_length(btrim(${t.brand_name})) between 1 and 120`),
+    check('projects_audit_archived', sql`${t.kind} <> 'audit' or ${t.status} = 'archived'`),
   ],
 );
 
@@ -565,8 +579,11 @@ export const tasks = pgTable(
     pingback_at: at(),
     fetched_at: at(),
     fetch_count: integer().notNull().default(0),
+    /** When an audit asked for it again in Live mode, once, because it was late (step 10; F1-08). */
+    live_at: at(),
     status_code: integer(),
     status_message: text(),
+    /** What the post cost, and the Live request's cost with it. */
     cost_micros: micros(),
     currency: currency(),
     created_at: createdAt(),
@@ -700,7 +717,7 @@ export const checks = pgTable(
 /**
  * Which project waits for, or received, which answer (section 4.2). A project's run is linked to a
  * task; when the task's answer arrives, every waiting link gets it. Each link belongs to a check or
- * to an audit (step 10 adds the audits table and its foreign key).
+ * to an audit (step 10).
  */
 export const answerLinks = pgTable(
   'answer_links',
@@ -737,11 +754,17 @@ export const answerLinks = pgTable(
       columns: [t.check_id, t.project_id],
       foreignColumns: [checks.id, checks.project_id],
     }).onDelete('cascade'),
+    foreignKey({
+      name: 'answer_links_audit_fk',
+      columns: [t.audit_id, t.project_id],
+      foreignColumns: [audits.id, audits.project_id],
+    }).onDelete('cascade'),
     uniqueIndex('answer_links_check_run_key')
       .on(t.check_id, t.engine, t.run_index)
       .where(sql`${t.check_id} is not null`),
+    // A check asks one question; an audit asks all of its own.
     uniqueIndex('answer_links_audit_run_key')
-      .on(t.audit_id, t.engine, t.run_index)
+      .on(t.audit_id, t.prompt_version_id, t.engine, t.run_index)
       .where(sql`${t.audit_id} is not null`),
     index('answer_links_task_id_idx').on(t.task_id),
     index('answer_links_answer_id_idx').on(t.answer_id),
@@ -1576,6 +1599,196 @@ export const screenshots = pgTable(
   ],
 );
 
+// Instant audits (step 10) -----------------------------------------------------------------------
+
+export const auditState = pgEnum('audit_state', AUDIT_STATES);
+export const auditPdfState = pgEnum('audit_pdf_state', AUDIT_PDF_STATES);
+
+/**
+ * One instant audit of a prospect's domain (F1). The person fills in the first block; the worker
+ * takes it from state to state and keeps the numbers of its own clock; the last block is the
+ * report, frozen when it is published, and its link. Its questions, brands, facts and answer links
+ * live in the audit's own project, so deleting that project deletes all of it. Members read their
+ * workspace's audits; people change them only through the functions in the access migration.
+ */
+export const audits = pgTable(
+  'audits',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    created_by: uuid()
+      .default(sql`auth.uid()`)
+      .references(() => authUsers.id, { onDelete: 'set null' }),
+    created_at: createdAt(),
+
+    // What was asked for (F1-01, F1-02). The domain is the first one given, as the site check read it.
+    domain: text().notNull(),
+    brand_name: text().notNull(),
+    category: text().notNull(),
+    market: market().notNull(),
+    language: language().notNull(),
+    rivals: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    question_count: smallint().notNull(),
+    /** Run as soon as the questions are drafted; otherwise they wait in `review` to be edited. */
+    run_at_once: boolean().notNull().default(true),
+    /** SHA-256 of the settings above, and of the settings and questions: the 24-hour reuse (section 4.6). */
+    settings_key: text().notNull(),
+    questions_key: text(),
+    /** [{text, intent, branded, prompt_id}] in the order asked; `prompts` has them too once they are run. */
+    questions: jsonb().notNull().default([]),
+
+    // How far it is.
+    state: auditState().notNull().default('drafting'),
+    /** The clock of the 10 minutes: when the audit was run. */
+    started_at: at(),
+    submitted_at: at(),
+    /** When its missing answers were asked for again in Live mode. */
+    live_at: at(),
+    /** When its most-cited pages were first read. */
+    pages_at: at(),
+    closed_at: at(),
+    published_at: at(),
+    failed_at: at(),
+    /** Why it failed: a key of AUDIT_FAILURES in `@cq/audit`. */
+    failure: text(),
+    /** When a worker took the current stage, and how many times it has been taken. */
+    stage_claimed_at: at(),
+    stage_attempts: smallint().notNull().default(0),
+    /** What the site check found: crawlers, llms.txt, key pages and facts (`SiteRead` in `@cq/audit`). */
+    site: jsonb(),
+    /** Seconds from the start at which each stage ended, and per engine when its answers were in. */
+    timing: jsonb().notNull().default({}),
+    answers_requested: smallint(),
+    answers_returned: smallint(),
+    /** Its whole data and model cost, set when it is published, for the founders' cost view (F1-18). */
+    cost_micros: micros(),
+    currency: currency(),
+
+    // The report and its link (F1-13).
+    report: jsonb(),
+    branding: jsonb(),
+    /**
+     * 32 random bytes in base64url. Kept as it is, beside the report it opens: "Copy link" is offered
+     * for as long as the audit is there.
+     */
+    link_token: text(),
+    /** Its SHA-256: the public page looks the link up by this, as client links are (S03-04). */
+    link_hash: text(),
+    link_expires_at: at(),
+    link_views: integer().notNull().default(0),
+    last_viewed_at: at(),
+    pdf_state: auditPdfState().notNull().default('none'),
+    pdf_attempts: smallint().notNull().default(0),
+    pdf_claimed_at: at(),
+    /** The PDF's object key in R2. */
+    pdf_key: text(),
+    pdf_bytes: integer(),
+    /** The client project "Start tracking this brand" made from it. */
+    tracked_project_id: uuid().references(() => projects.id, { onDelete: 'set null' }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'audits_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    unique('audits_id_project_id_key').on(t.id, t.project_id),
+    uniqueIndex('audits_project_id_key').on(t.project_id),
+    uniqueIndex('audits_link_hash_key')
+      .on(t.link_hash)
+      .where(sql`${t.link_hash} is not null`),
+    index('audits_workspace_created_idx').on(t.workspace_id, t.created_at.desc()),
+    index('audits_settings_idx').on(t.workspace_id, t.settings_key, t.created_at),
+    index('audits_running_idx')
+      .on(t.created_at)
+      .where(sql`${t.state} in ('drafting', 'collecting', 'scoring') or ${t.pdf_state} = 'pending'`),
+    check('audits_domain_format', sql`${t.domain} ~ ${sql.raw(`'${HOST_NAME}'`)}`),
+    check('audits_brand_name_length', sql`char_length(btrim(${t.brand_name})) between 1 and 120`),
+    check('audits_category_length', sql`char_length(btrim(${t.category})) between 1 and 120`),
+    check('audits_rivals_count', sql`cardinality(${t.rivals}) <= ${sql.raw(String(AUDIT_MAX_RIVALS))}`),
+    check(
+      'audits_question_count',
+      sql`${t.question_count} between ${sql.raw(String(AUDIT_MIN_QUESTIONS))} and ${sql.raw(String(AUDIT_MAX_QUESTIONS))}`,
+    ),
+    check('audits_questions_array', sql`jsonb_typeof(${t.questions}) = 'array'`),
+    check('audits_settings_key_format', sql`${t.settings_key} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'audits_questions_key_format',
+      sql`${t.questions_key} is null or ${t.questions_key} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'audits_started',
+      sql`${t.state} in ('drafting', 'review', 'failed') or ${t.started_at} is not null`,
+    ),
+    check(
+      'audits_published',
+      sql`(${t.state} = 'published') = (${t.published_at} is not null) and (${t.state} <> 'published' or (${t.report} is not null and ${t.branding} is not null and ${t.link_token} is not null and ${t.link_expires_at} is not null))`,
+    ),
+    check(
+      'audits_failed',
+      sql`(${t.state} = 'failed') = (${t.failed_at} is not null) and (${t.state} = 'failed') = (${t.failure} is not null)`,
+    ),
+    check(
+      'audits_link_format',
+      sql`(${t.link_token} is null) = (${t.link_hash} is null) and (${t.link_token} is null or (${t.link_token} ~ '^[A-Za-z0-9_-]{43}$' and ${t.link_hash} ~ '^[0-9a-f]{64}$'))`,
+    ),
+    check(
+      'audits_pdf',
+      sql`(${t.pdf_state} = 'ready') = (${t.pdf_key} is not null) and (${t.pdf_state} = 'none' or ${t.state} = 'published')`,
+    ),
+    check(
+      'audits_counts',
+      sql`${t.stage_attempts} >= 0 and ${t.pdf_attempts} >= 0 and ${t.link_views} >= 0 and ${t.cost_micros} >= 0`,
+    ),
+  ],
+);
+
+/** The most characters of a stored logo: a data URL of about 220 KB of image. */
+export const LOGO_MAX_CHARS = 300_000;
+
+/**
+ * An agency's own branding, set once for its workspace (F1-13): what an audit's report and PDF carry
+ * in place of ours. The logo is a small image kept as a data URL, so a published report freezes
+ * the logo it was sent with. Owners and Admins change it; step 13 adds what client reports need.
+ */
+export const workspaceBranding = pgTable(
+  'workspace_branding',
+  {
+    workspace_id: uuid()
+      .primaryKey()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    display_name: text(),
+    /** `#rrggbb`. */
+    accent: text(),
+    logo: text(),
+    footer: text(),
+    cta_label: text(),
+    cta_url: text(),
+    updated_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    updated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'workspace_branding_lengths',
+      sql`coalesce(char_length(btrim(${t.display_name})), 1) between 1 and 120 and coalesce(char_length(btrim(${t.footer})), 1) between 1 and 200 and coalesce(char_length(btrim(${t.cta_label})), 1) between 1 and 80`,
+    ),
+    check('workspace_branding_accent', sql`${t.accent} is null or ${t.accent} ~ '^#[0-9a-f]{6}$'`),
+    // drizzle-kit ends a check at a semicolon, so a character class stands in for the one in a data URL.
+    check(
+      'workspace_branding_logo',
+      sql`${t.logo} is null or (char_length(${t.logo}) <= ${sql.raw(String(LOGO_MAX_CHARS))} and ${t.logo} ~ '^data:image/(png|jpeg|webp|svg[+]xml)[[:punct:]]base64,[A-Za-z0-9+/]+=*$')`,
+    ),
+    check(
+      'workspace_branding_cta_url',
+      sql`${t.cta_url} is null or (char_length(${t.cta_url}) <= 500 and ${t.cta_url} ~ '^https?://[^[:space:]]+$')`,
+    ),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -1627,3 +1840,5 @@ export type ScheduleSlot = typeof scheduleSlots.$inferSelect;
 export type ClientLink = typeof clientLinks.$inferSelect;
 export type Screenshot = typeof screenshots.$inferSelect;
 export type ScreenshotState = (typeof screenshotState.enumValues)[number];
+export type Audit = typeof audits.$inferSelect;
+export type WorkspaceBrandingRow = typeof workspaceBranding.$inferSelect;

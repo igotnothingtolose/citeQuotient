@@ -116,6 +116,8 @@ describe('messages for database refusals', () => {
     'prompt_text_immutable',
     // Step 08: a check's branded mark, which only the workers write.
     'check_mark_kept',
+    // Step 10: the founders' list of audits, worded by /admin.
+    'not_founder',
   ]);
 
   it('give every hint the screens can meet its own words', () => {

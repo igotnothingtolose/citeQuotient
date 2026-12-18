@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 export const DATABASE_URL =
@@ -77,6 +77,24 @@ export async function asAnon<T>(tx: Tx, work: (sql: Tx) => Promise<T>): Promise<
     await sp`reset role`;
     return result;
   })) as T;
+}
+
+export interface Refusal {
+  readonly hint: string;
+  readonly message: string;
+  readonly detail?: Record<string, unknown>;
+}
+
+/** The refusal a statement meets, with its detail read as JSON; throws if it succeeds. */
+export async function refusal(work: Promise<unknown>): Promise<Refusal> {
+  try {
+    await work;
+  } catch (error) {
+    const { hint, message, detail } = error as { hint?: string; message: string; detail?: string };
+    if (!hint) throw error;
+    return { hint, message, ...(detail ? { detail: JSON.parse(detail) as Record<string, unknown> } : {}) };
+  }
+  throw new Error('The statement was not refused');
 }
 
 export interface Workspace {
@@ -354,4 +372,69 @@ export async function fillAnswerLink(
             ${task!.id}, ${answer!.id}, ${posted})
     returning id`;
   return { linkId: link!.id, taskId: task!.id, answerId: answer!.id, providerTaskId };
+}
+
+/** A domain check as the worker answers one that is live (`SiteCheck` in @cq/onboarding), as far as SQL reads it. */
+export async function checkedDomain(
+  tx: Tx,
+  user: TestUser,
+  workspaceId: string,
+  domain: string,
+  extra: Record<string, unknown> = {},
+): Promise<string> {
+  const id = await fillSetup(tx, user, workspaceId, domain);
+  const result = {
+    kind: 'domain',
+    input: domain,
+    host: domain,
+    finalHost: domain,
+    status: 'live',
+    verdict: 'ok',
+    checkedAt: '2026-12-18T09:00:00.000Z',
+    ...extra,
+  };
+  await tx`update public.setup_requests
+           set state = 'done', result = ${tx.json(result)}, started_at = now(),
+               finished_at = now()
+           where id = ${id}`;
+  return id;
+}
+
+/**
+ * An audit as the worker leaves it (step 10): published with a live link whose token is returned, or
+ * still collecting its answers. It gets a hidden project of its own unless one is given. Written with
+ * the service connection.
+ */
+export async function fillAudit(
+  tx: Tx,
+  workspaceId: string,
+  options: {
+    readonly createdBy?: string | null;
+    readonly domain?: string;
+    readonly state?: 'collecting' | 'published';
+    readonly projectId?: string;
+  } = {},
+): Promise<{ auditId: string; projectId: string; token: string }> {
+  const { createdBy = null, domain = 'corvana.com', state = 'published' } = options;
+  const [project] = options.projectId
+    ? [{ id: options.projectId }]
+    : await tx<{ id: string }[]>`
+        insert into public.projects (workspace_id, brand_name, market, language, status, kind)
+        values (${workspaceId}, 'Corvana CRM', 'IN', 'en', 'archived', 'audit') returning id`;
+  const [audit] = await tx<{ id: string }[]>`
+    insert into public.audits (workspace_id, project_id, created_by, domain, brand_name, category, market, language,
+                               question_count, settings_key, state, started_at, submitted_at)
+    values (${workspaceId}, ${project.id}, ${createdBy}, ${domain}, 'Corvana CRM', 'CRM software', 'IN', 'en', 20,
+            ${sha256Hex(randomUUID())}, 'collecting', now() - interval '8 minutes', now() - interval '7 minutes')
+    returning id`;
+  const token = randomBytes(32).toString('base64url');
+  if (state === 'published')
+    await tx`
+      update public.audits
+      set state = 'published', closed_at = now() - interval '1 minute', published_at = now(),
+          report = ${tx.json({ version: 1 })}, branding = ${tx.json({ owner: 'agency', name: 'Northlight Digital' })},
+          link_token = ${token}, link_hash = ${sha256Hex(token)}, link_expires_at = now() + interval '90 days',
+          answers_requested = 240, answers_returned = 236, cost_micros = 760000
+      where id = ${audit!.id}`;
+  return { auditId: audit!.id, projectId: project.id, token };
 }

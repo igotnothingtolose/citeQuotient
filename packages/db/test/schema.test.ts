@@ -92,6 +92,9 @@ const STEP_08_SHARED = ['schedule_slots'];
 /** Step 09's links a client opens one answer of a project with, without an account (section 4.4). */
 const STEP_09_WORKSPACE = ['client_links', 'screenshots'];
 
+/** Step 10's instant audits, and the branding their reports carry (F1-13). */
+const STEP_10_WORKSPACE = ['audits', 'workspace_branding'];
+
 const SHARED = [
   ...STEP_04_SHARED,
   ...STEP_05_SHARED,
@@ -103,7 +106,7 @@ const SHARED = [
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 09)', () => {
+describe('the schema (steps 03 to 10)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [
@@ -113,6 +116,7 @@ describe('the schema (steps 03 to 09)', () => {
         ...STEP_06_WORKSPACE,
         ...STEP_07_WORKSPACE,
         ...STEP_09_WORKSPACE,
+        ...STEP_10_WORKSPACE,
         ...SHARED,
       ].sort(),
     );
@@ -139,6 +143,7 @@ describe('the schema (steps 03 to 09)', () => {
     const costed = tables.filter((table) => table.columns.some((column) => column.name === 'cost_micros'));
     expect(costed.map((table) => table.name).sort()).toEqual([
       'answers',
+      'audits',
       'extractions',
       'page_fetches',
       'pages',

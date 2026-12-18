@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 09 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 10 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -378,6 +378,67 @@ export const TABLES = {
     update: { set: { state: 'failed', failure: 'Taken' }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 10: members read their audits, never what they cost or the worker's bookkeeping; create_audit
+  // and its sisters, and the worker, write them.
+  audits: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'created_by',
+      'created_at',
+      'domain',
+      'brand_name',
+      'category',
+      'market',
+      'language',
+      'rivals',
+      'question_count',
+      'run_at_once',
+      'questions',
+      'state',
+      'started_at',
+      'closed_at',
+      'published_at',
+      'failed_at',
+      'failure',
+      'timing',
+      'answers_requested',
+      'answers_returned',
+      'report',
+      'branding',
+      'link_token',
+      'link_expires_at',
+      'link_views',
+      'last_viewed_at',
+      'pdf_state',
+      'pdf_bytes',
+      'tracked_project_id',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      domain: 'intruder.example',
+      brand_name: 'Intruder',
+      category: 'CRM software',
+      market: 'IN',
+      language: 'en',
+      question_count: 20,
+      settings_key: HASH,
+    }),
+    update: { set: { link_views: 0 }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  // Step 10: an agency's branding, which its Owners and Admins set.
+  workspace_branding: {
+    scope: 'workspace_id',
+    key: ['workspace_id'],
+    insert: (b) => ({ workspace_id: b.workspaceId, display_name: 'Intruder' }),
+    update: { set: { display_name: 'Taken' }, outcome: 'filtered' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -561,13 +622,15 @@ export interface PipelineRows {
   readonly other: Array<{ readonly table: string; readonly id: string }>;
   /** Each workspace's client link token (step 09), by workspace id: only its hash is stored. */
   readonly clientLinkTokens: Record<string, string>;
+  /** Each workspace's published audit (step 10), by workspace id, with its link's token. */
+  readonly audits: Record<string, { readonly id: string; readonly token: string }>;
 }
 
 /**
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
- * files a recompute request, a stored metric value, a guided-setup check and a client link) and one
- * row in every workers' and founders' table, so each table the suite covers holds something to
+ * files a recompute request, a stored metric value, a guided-setup check, a client link, a published
+ * audit and a branding) and one row in every workers' and founders' table, so each table the suite covers holds something to
  * protect; `removePipelineRows` deletes them again. The task is marked failed so no worker ever
  * posts it. The founder is a throwaway account that is neither Priya nor Tom.
  */
@@ -586,6 +649,7 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
     userIds: [],
     other: [],
     clientLinkTokens: {},
+    audits: {},
   };
   await sql.begin(async (tx) => {
     for (const workspaceId of workspaceIds) {
@@ -673,6 +737,30 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
                 ${`screenshots/${workspaceId}/${randomUUID()}.png`}, 'image/png', 1)
         returning id`;
       rows.other.push({ table: 'screenshots', id: screenshot!.id });
+      // A published audit with its link (step 10), in a hidden project of its own; removing the project
+      // removes the audit.
+      const [hidden] = await tx<{ id: string }[]>`
+        insert into public.projects (workspace_id, brand_name, market, language, status, kind)
+        values (${workspaceId}, 'RLS suite', 'IN', 'en', 'archived', 'audit') returning id`;
+      const auditToken = randomBytes(32).toString('base64url');
+      const [audit] = await tx<{ id: string }[]>`
+        insert into public.audits (workspace_id, project_id, domain, brand_name, category, market, language,
+                                   question_count, settings_key, state, started_at, published_at, report, branding,
+                                   link_token, link_hash, link_expires_at, cost_micros)
+        values (${workspaceId}, ${hidden!.id}, 'rls-suite.example', 'RLS suite', 'CRM software', 'IN', 'en', 20,
+                ${createHash('sha256').update(`rls-suite:${workspaceId}`).digest('hex')}, 'published', now(), now(),
+                ${tx.json({ version: 1, headline: 'RLS suite' })}, ${tx.json({ owner: 'agency', name: 'RLS suite' })},
+                ${auditToken}, ${createHash('sha256').update(auditToken).digest('hex')}, now() + interval '90 days',
+                760000)
+        returning id`;
+      rows.other.push({ table: 'projects', id: hidden!.id });
+      rows.audits[workspaceId] = { id: audit!.id, token: auditToken };
+      // The workspace's branding, unless the seed gave it one.
+      const [branding] = await tx<{ id: string }[]>`
+        insert into public.workspace_branding (workspace_id, display_name) values (${workspaceId}, 'RLS suite')
+        on conflict (workspace_id) do nothing
+        returning workspace_id as id`;
+      if (branding) rows.other.push({ table: 'workspace_branding:workspace_id', id: branding.id });
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);

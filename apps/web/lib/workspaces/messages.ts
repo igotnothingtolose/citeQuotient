@@ -64,6 +64,17 @@ export const WORKSPACE_MESSAGES = {
   brandHasProject: 'A brand workspace tracks one brand, and this one is set up already.',
   freeAuditRateDomain: 'That domain has had as many free audits as we allow in a day. Try again tomorrow.',
   auditDomain: 'Enter the domain to audit.',
+  // Step 10: instant audits.
+  auditInvalid: 'Something in this audit is missing or too long. Check its details and try again.',
+  auditQuestions: 'Run 15 to 25 different questions, at least one of them without the brand’s name.',
+  auditDrafts: 'Ten audits are waiting for their questions. Run or delete one of them first.',
+  auditsPaused:
+    'New audits are paused while we fix a problem on our side. Nothing has counted against your plan; try again later.',
+  auditState: 'This audit has moved on since you opened it. Reload to see where it is.',
+  auditNotFound: 'That audit is not in this workspace, or it has been deleted.',
+  auditNotYours: 'Only the Owner, an Admin or the person who ran this audit can delete it.',
+  auditRunning: 'This audit is still running. Delete it once it has finished.',
+  workspaceClosing: 'This workspace is scheduled for deletion, so it runs no new audits.',
   screenshotNotOffered: 'Screenshots are taken of Google AI Overview and AI Mode answers only.',
   screenshotWindow:
     'DataForSEO keeps a results page for 7 days after the check, so this one can no longer be taken.',
@@ -130,6 +141,24 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.freeAuditRateDomain;
     case 'audit_domain':
       return WORKSPACE_MESSAGES.auditDomain;
+    case 'audit_invalid':
+      return WORKSPACE_MESSAGES.auditInvalid;
+    case 'audit_questions':
+      return WORKSPACE_MESSAGES.auditQuestions;
+    case 'audit_drafts':
+      return WORKSPACE_MESSAGES.auditDrafts;
+    case 'audits_paused':
+      return WORKSPACE_MESSAGES.auditsPaused;
+    case 'audit_state':
+      return WORKSPACE_MESSAGES.auditState;
+    case 'audit_not_found':
+      return WORKSPACE_MESSAGES.auditNotFound;
+    case 'audit_not_yours':
+      return WORKSPACE_MESSAGES.auditNotYours;
+    case 'audit_running':
+      return WORKSPACE_MESSAGES.auditRunning;
+    case 'workspace_closing':
+      return WORKSPACE_MESSAGES.workspaceClosing;
     case 'setup_rate':
       return WORKSPACE_MESSAGES.setupRate;
     case 'screenshot_not_offered':

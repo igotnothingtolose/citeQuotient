@@ -8,8 +8,8 @@ export interface ReportBranding {
   readonly name: string;
   /** `#rrggbb`, dark enough to read as text on white paper. */
   readonly accent: string;
-  /** The stored logo's object key; null shows the name with the default mark. */
-  readonly logoKey: string | null;
+  /** The logo as a data URL, frozen with the report; null shows the name with the default mark. */
+  readonly logo: string | null;
   readonly footer: string | null;
   readonly cta: {
     readonly title: string;
@@ -24,7 +24,8 @@ export interface ReportBranding {
 export interface WorkspaceBranding {
   readonly display_name: string | null;
   readonly accent: string | null;
-  readonly logo_key: string | null;
+  /** A PNG, JPEG, WebP or SVG image as a data URL. */
+  readonly logo: string | null;
   readonly footer: string | null;
   readonly cta_label: string | null;
   readonly cta_url: string | null;
@@ -87,7 +88,7 @@ export function reportBranding(input: {
       owner: 'ours',
       name: product.name,
       accent: OUR_ACCENT,
-      logoKey: null,
+      logo: null,
       footer: null,
       cta: {
         title: 'Track these questions every week',
@@ -102,7 +103,7 @@ export function reportBranding(input: {
     owner: 'agency',
     name,
     accent: readableAccent(branding?.accent ?? null),
-    logoKey: filled(branding?.logo_key),
+    logo: filled(branding?.logo),
     footer: filled(branding?.footer),
     cta: {
       title: 'Want to see these numbers move?',
