@@ -28,7 +28,7 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   extract: 'Match aliases and run the LLM pass on each answer',
   metrics: 'Compute and store metrics for a finished check',
   fetch: 'Fetch cited and client pages',
-  report: 'Freeze snapshots and render report PDFs',
+  report: 'Run instant audits, freeze snapshots and render report PDFs',
   alert: 'Run the alert rules after a check',
   'billing-sync': 'Sync subscriptions and usage with the payment providers',
 };
@@ -76,6 +76,11 @@ export const JOB_NAMES = {
   setupDue: 'setup-due',
   /** fetch, every 5 seconds: the screenshots members asked for on the evidence card (step 09). */
   screenshotsDue: 'screenshots-due',
+  /**
+   * report, every 3 seconds: what each instant audit needs next, from drafting its questions to
+   * publishing its report (step 10). Step 13 adds the monthly reports' job.
+   */
+  auditsDue: 'audits-due',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */
   monitor: 'monitor',
 } as const;

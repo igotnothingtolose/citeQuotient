@@ -1,7 +1,6 @@
 import type { ClaimedSetupRequest } from '@cq/db/pipeline';
-import { callOf, type LanguageModel, type LlmCall } from '@cq/extraction';
+import type { LanguageModel, LlmCall } from '@cq/extraction';
 import {
-  FACT_PAGE_PATHS,
   factsRequest,
   nameCheckRequest,
   readFacts,
@@ -9,13 +8,12 @@ import {
   readNameCheckParams,
   readNameChecks,
   type DnsOutcome,
-  type FactPageRead,
   type FactsResult,
-  type HomePageRead,
   type ModelRequest,
   type NameChecksResult,
-  type ReadPage,
 } from '@cq/onboarding';
+import { askModel, type Asked } from '../extract/ask';
+import { readKeyPages } from './key-pages';
 import { reachableHost, type SetupPageReader } from './site-check';
 
 /**
@@ -50,34 +48,20 @@ export interface SuggestDeps {
 /** Facts pages may come from the page cache this long, so a facts sheet re-reads little. */
 export const FACTS_PAGE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
-interface Asked<T> {
-  readonly value: T | null;
-  readonly llm: 'ok' | 'invalid' | 'unavailable';
-  readonly model: string | null;
-  readonly calls: readonly LlmCall[];
-}
-
-async function ask<T>(
+const ask = <T>(
   deps: SuggestDeps,
   request: ModelRequest,
   read: (json: unknown) => T | null,
   what: string,
-): Promise<Asked<T>> {
-  if (!deps.model) return { value: null, llm: 'unavailable', model: null, calls: [] };
-  const calls: LlmCall[] = [];
-  try {
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      const outcome = await deps.model.extract(request);
-      calls.push(callOf(outcome));
-      const value = outcome.status === 'ok' ? read(outcome.json) : null;
-      if (value !== null) return { value, llm: 'ok', model: outcome.model, calls };
-    }
-    return { value: null, llm: 'invalid', model: calls.at(-1)?.model ?? null, calls };
-  } catch (error) {
-    deps.log.warn(`setup: the model failed on ${what} (${error instanceof Error ? error.message : 'error'})`);
-    return { value: null, llm: 'unavailable', model: null, calls };
-  }
-}
+): Promise<Asked<T>> => {
+  const { model, log } = deps;
+  return askModel({
+    call: model ? (asked) => model.extract(asked) : null,
+    request,
+    read,
+    onFailure: (reason) => log.warn(`setup: the model failed on ${what} (${reason})`),
+  });
+};
 
 /** The LLM's check of a project's brand names (F8-04). */
 export async function checkNames(deps: SuggestDeps, request: ClaimedSetupRequest): Promise<Suggested> {
@@ -100,15 +84,6 @@ export async function checkNames(deps: SuggestDeps, request: ClaimedSetupRequest
   return { result, calls: asked.calls };
 }
 
-const readable = (page: HomePageRead): boolean =>
-  page.status === 'ok' && page.text !== null && page.text.trim() !== '';
-
-const sameUrl = (a: string | null, b: string | null): boolean => {
-  if (a === null || b === null) return false;
-  const strip = (url: string) => url.replace(/#.*$/, '').replace(/\/+$/, '').toLowerCase();
-  return strip(a) === strip(b);
-};
-
 /**
  * The facts sheet from the client's site (F8-05): its home page (on its `www.` name when only that
  * has an address, as the domain check reads it), then its about and pricing pages at their usual
@@ -119,53 +94,14 @@ const sameUrl = (a: string | null, b: string | null): boolean => {
 export async function suggestFacts(deps: SuggestDeps, request: ClaimedSetupRequest): Promise<Suggested> {
   const params = readFactsParams(request.params);
   if (!params) throw new BadSetupRequest('a facts request needs a site');
-  const source = (name: string) => `setup:${request.id}:${name}`;
-
   const { host } = await reachableHost(deps.resolve, params.site);
-  const homeUrl = `https://${host}/`;
-  const home = await deps.readPage(homeUrl, request.workspaceId, source('home'));
-  const pages: FactPageRead[] = [
-    {
-      page: 'home',
-      url: home.finalUrl ?? homeUrl,
-      status: readable(home) ? 'ok' : 'not_checked',
-      reason: readable(home) ? null : (home.reason ?? home.status),
-    },
-  ];
-  const read: ReadPage[] = [];
-  if (readable(home)) {
-    read.push({ page: 'home', url: home.finalUrl ?? homeUrl, title: home.title, text: home.text! });
-    // The site as the home page's redirects left it: https://www.corvana.com, say.
-    const origin = new URL(home.finalUrl ?? homeUrl).origin;
-    const found = await Promise.all(
-      (['about', 'pricing'] as const).map(
-        async (page): Promise<FactPageRead & { readonly read?: ReadPage }> => {
-          let reason = 'not_found';
-          for (const path of FACT_PAGE_PATHS[page]) {
-            const url = `${origin}${path}`;
-            const got = await deps.readPage(url, request.workspaceId, source(`${page}:${path}`));
-            // A site that answers every address with its home page has no such page.
-            if (readable(got) && !sameUrl(got.finalUrl, home.finalUrl ?? homeUrl)) {
-              const at = got.finalUrl ?? url;
-              return {
-                page,
-                url: at,
-                status: 'ok',
-                reason: null,
-                read: { page, url: at, title: got.title, text: got.text! },
-              };
-            }
-            reason = readable(got) ? 'not_found' : (got.reason ?? got.status);
-          }
-          return { page, url: `${origin}${FACT_PAGE_PATHS[page][0]}`, status: 'not_checked', reason };
-        },
-      ),
-    );
-    for (const { read: page, ...tried } of found) {
-      pages.push(tried);
-      if (page) read.push(page);
-    }
-  }
+  const found = await readKeyPages(
+    (url, name) => deps.readPage(url, request.workspaceId, `setup:${request.id}:${name}`),
+    `https://${host}/`,
+    ['about', 'pricing'],
+  );
+  const pages = found.map(({ page, url, status, reason }) => ({ page, url, status, reason }));
+  const read = found.flatMap((page) => page.read ?? []);
 
   const base = { version: 1, kind: 'facts', site: params.site, pages } as const;
   if (read.length === 0) {

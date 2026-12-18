@@ -1,4 +1,4 @@
-import { AUDIT_MAX_RIVALS, brandMentions, type BrandMentions, type MetricAnswer } from '@cq/core';
+import { AUDIT_MAX_RIVALS, brandMentions, type MetricAnswer } from '@cq/core';
 import { fold } from '@cq/extraction';
 import { categoryWords, shortName } from '@cq/onboarding/aliases';
 
@@ -25,21 +25,57 @@ export function rivalNames(
   return out.slice(0, AUDIT_MAX_RIVALS);
 }
 
-/**
- * The five brands named in most answers, when no rivals were given (F1-17). The caller passes the
- * non-branded answers: the one question about the prospect should not pick its rivals. Brands named
- * in a single answer are left out while enough others are named more often.
- */
-export function foundRivals(answers: readonly MetricAnswer[], prospectKey: string): BrandMentions[] {
-  const named = brandMentions(answers).filter(
-    (brand) => brand.key !== prospectKey && brand.role !== 'client',
-  );
-  return named
-    .filter((brand) => brand.answers > 1 || named.length <= AUDIT_MAX_RIVALS)
-    .slice(0, AUDIT_MAX_RIVALS);
+const bare = (value: string): string => fold(value).replace(/[^\p{L}\p{N}]/gu, '');
+
+/** A rival taken from the answers. */
+export interface FoundRival {
+  /** The spelling most answers use. */
+  readonly name: string;
+  /** Every spelling the answers use, that one first. */
+  readonly names: readonly string[];
+  /** Answers that name it. */
+  readonly answers: number;
 }
 
-const bare = (value: string): string => fold(value).replace(/[^\p{L}\p{N}]/gu, '');
+/**
+ * The five brands named in most answers, when no rivals were given (F1-17). The caller passes the
+ * non-branded answers: the one question about the prospect should not pick its rivals. Names that
+ * differ only by a word of the category are one brand ("Zoho" and "Zoho CRM" in CRM software).
+ * Brands named in a single answer are left out while enough others are named more often.
+ */
+export function foundRivals(
+  answers: readonly MetricAnswer[],
+  prospectKey: string,
+  category: string | null = null,
+): FoundRival[] {
+  const spellings = new Map<string, Map<string, number>>();
+  const merged = answers.map((answer) => ({
+    ...answer,
+    brands: answer.brands.map((brand) => {
+      if (brand.role !== 'unknown') return brand;
+      const key = `found:${bare(shortName(brand.name, category)) || brand.key}`;
+      const uses = spellings.get(key) ?? new Map<string, number>();
+      uses.set(brand.name, (uses.get(brand.name) ?? 0) + 1);
+      spellings.set(key, uses);
+      return { ...brand, key };
+    }),
+  }));
+  const named = brandMentions(merged).filter((brand) => brand.key !== prospectKey && brand.role !== 'client');
+  return named
+    .filter((brand) => brand.answers > 1 || named.length <= AUDIT_MAX_RIVALS)
+    .slice(0, AUDIT_MAX_RIVALS)
+    .map((brand) => ({
+      name: brand.name,
+      names: [
+        brand.name,
+        ...[...(spellings.get(brand.key) ?? [])]
+          .sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
+          .map(([name]) => name)
+          .filter((name) => name !== brand.name),
+      ],
+      answers: brand.answers,
+    }));
+}
 
 /**
  * Cited sites that are a rival's own: the site's name is the rival's name, alone or with a word of

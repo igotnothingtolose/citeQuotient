@@ -1,5 +1,4 @@
 import {
-  AUDIT_PAGES_CHECKED,
   ENGINES,
   ENGINE_LABELS,
   LANGUAGE_LABELS,
@@ -363,27 +362,32 @@ export function headlineOf({ prospect, leader }: Findings, short: string): strin
   return `AI recommends ${leader?.name ?? 'a rival'} in ${rival} of ${of}. ${appears}`;
 }
 
+/** Larger shares first; of two that are level, the rival the headline names. */
+const byShare =
+  ({ leader }: Findings) =>
+  (a: { key: string; share: number | null }, b: { key: string; share: number | null }): number =>
+    (b.share ?? -1) - (a.share ?? -1) || Number(b.key === leader?.key) - Number(a.key === leader?.key);
+
 function tilesOf(input: ReportInput): Tile[] {
   const { findings, prospectKey, short, rivals, crawlers, pages } = input;
   const { answers, lost, prospect } = findings;
   const sov = shareOfVoice(answers, prospectKey);
   const rate = mentionRate(answers, prospectKey);
-  const rivalShares = rivals
-    .map((rival) => ({ name: rival.name, share: shareOfVoice(answers, rival.key) }))
-    .filter(
-      (each): each is { name: string; share: MetricValue & { value: number } } => each.share.value !== null,
-    )
-    .sort((a, b) => b.share.value - a.share.value);
-  const top = rivalShares[0];
+  const top = rivals
+    .flatMap(({ key, name }) => {
+      const share = shareOfVoice(answers, key).value;
+      return share === null ? [] : [{ key, name, share }];
+    })
+    .sort(byShare(findings))[0];
   const tiles: Tile[] = [
     {
       label: 'Share of voice',
       value: formatMetric('share_of_voice', sov),
       of: null,
       note: top
-        ? sov.value !== null && sov.value > top.share.value
-          ? `${short} leads; ${top.name} has ${formatPercent(top.share.value)}`
-          : `${top.name} leads with ${formatPercent(top.share.value)}`
+        ? sov.value !== null && sov.value > top.share
+          ? `${short} leads; ${top.name} has ${formatPercent(top.share)}`
+          : `${top.name} leads with ${formatPercent(top.share)}`
         : `of the brands named in ${plural(rate.n_valid, 'answer')}`,
       warn: false,
     },
@@ -448,9 +452,12 @@ function shareBlock(input: ReportInput): AuditReport['shareOfVoice'] {
   });
   const listed = [prospectKey, ...rivals.map((rival) => rival.key)];
   const brands = [
-    row(prospectKey, short, { prospect: true, found: false }),
-    ...rivals.map((rival) => row(rival.key, rival.name, { prospect: false, found: rival.found })),
-  ].sort((a, b) => (b.all.value ?? -1) - (a.all.value ?? -1));
+    { key: prospectKey, row: row(prospectKey, short, { prospect: true, found: false }) },
+    ...rivals.map(({ key, name, found }) => ({ key, row: row(key, name, { prospect: false, found }) })),
+  ]
+    .map((brand) => ({ ...brand, share: brand.row.all.value }))
+    .sort(byShare(findings))
+    .map((brand) => brand.row);
   const others = otherBrandsShare(answers, listed);
   const rows =
     (others.numerator ?? 0) > 0
@@ -470,10 +477,13 @@ function shareBlock(input: ReportInput): AuditReport['shareOfVoice'] {
   const valid = answers.filter(isValid).length;
   const branded = questions.filter((question) => question.branded).length;
   const found = rivals.some((rival) => rival.found);
+  const answering = ENGINES.filter((engine) => on(engine).some(isValid)).map(
+    (engine) => ENGINE_NAMES[engine],
+  );
   const note = [
-    `Each brand’s share of the ${plural(counted.denominator ?? 0, 'brand mention')} in ${plural(valid, 'answer')} from ChatGPT, Gemini, Google AI Overviews and Google AI Mode${
-      branded > 0 ? `, leaving out ${brandedWords(branded, short)}` : ''
-    }.`,
+    `Each brand’s share of the ${plural(counted.denominator ?? 0, 'brand mention')} in ${plural(valid, 'answer')}${
+      answering.length > 0 ? ` from ${listWords(answering)}` : ''
+    }${branded > 0 ? `, leaving out ${brandedWords(branded, short)}` : ''}.`,
     ...(found
       ? ['No rivals were given, so the brands named most in the answers stand in: “found in answers”.']
       : []),
@@ -918,6 +928,11 @@ function methodBlock(input: ReportInput, capturedOn: string): AuditReport['metho
   });
   const noOverview = findings.all.filter((answer) => answer.status === 'no_ai_overview').length;
   const noAnswer = findings.all.filter((answer) => answer.status === 'no_answer').length;
+  // The model failed, or ran out of time: the alias matcher alone read these answers.
+  const namesOnly = findings.all.filter(
+    (answer) =>
+      isValid(answer) && (answer.extraction === 'llm_failed' || answer.extraction === 'llm_unavailable'),
+  ).length;
   const mix = PROMPT_INTENTS.map((intent) => ({
     intent,
     count: questions.filter((question) => question.intent === intent).length,
@@ -949,6 +964,9 @@ function methodBlock(input: ReportInput, capturedOn: string): AuditReport['metho
         noAnswer > 0
           ? `${plural(noAnswer, 'answer')} came back empty and ${noAnswer === 1 ? 'stays' : 'stay'} out of every figure.`
           : '',
+        namesOnly > 0
+          ? `${plural(namesOnly, 'answer')} ${namesOnly === 1 ? 'was' : 'were'} read for known brand names only, so other brands, sentiment and phrases in ${namesOnly === 1 ? 'it' : 'them'} are not counted.`
+          : '',
         named.length > 0
           ? `Models: ${named.join(', ')}${unnamed.length > 0 ? `; ${listWords(unnamed)} ${unnamed.length === 1 ? 'does' : 'do'} not name theirs` : ''}.`
           : '',
@@ -962,7 +980,11 @@ function methodBlock(input: ReportInput, capturedOn: string): AuditReport['metho
           ? ` Headline numbers leave out ${branded === 1 ? 'the branded question, which its own block covers' : 'the branded questions, which their own block covers'}.`
           : ''
       } A rival wins an engine when it is named in at least 2 of ${RUNS_PER_CHECK} runs with the best average position. Ranges show the lowest and highest of the ${RUNS_PER_CHECK} runs.`,
-      `The ${AUDIT_PAGES_CHECKED} most-cited third-party pages are read and checked. Facts are compared with your website as it read that day. Every question was asked at country level, as from ${MARKET_IN_WORDS[market]}.`,
+      `${
+        input.pages.asked === 0
+          ? 'The answers cite no third-party page to check.'
+          : `The ${input.pages.asked === 1 ? 'most-cited third-party page is' : `${formatCount(input.pages.asked)} most-cited third-party pages are`} read and checked.`
+      } Facts are compared with your website as it read that day. Every question was asked at country level, as from ${MARKET_IN_WORDS[market]}.`,
       'AI answers vary from run to run, so an audit is a snapshot. Weekly tracking shows the trend.',
     ],
   };

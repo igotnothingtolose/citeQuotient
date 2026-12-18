@@ -4,8 +4,8 @@ import type { BatchPoll, JsonRequest, LanguageModel, LlmOutcome } from '@cq/extr
 export type Reply = { readonly json: unknown } | 'invalid' | Error;
 
 /**
- * A model for guided setup's tests (step 07): no network. It answers each real-time call with the
- * next scripted reply and keeps what it was asked.
+ * A model for the tests of guided setup (step 07) and audits (step 10): no network. It answers each
+ * real-time call with the next scripted reply and keeps what it was asked.
  */
 export class ScriptedModel implements LanguageModel {
   readonly provider = 'anthropic' as const;

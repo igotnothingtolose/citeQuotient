@@ -11,8 +11,10 @@ import { describeEnv, loadEnvOrExit, sentryOptions, type EnvFor } from '@cq/conf
 import { botUserAgent } from '@cq/core';
 import { submissionsPaused } from '@cq/db/pipeline';
 import { createExtractionModel } from '@cq/extraction';
+import { PRODUCT } from '@cq/ui/brand';
 import * as Sentry from '@sentry/node';
 import postgres from 'postgres';
+import { auditsJob } from './audit/audit';
 import type { FetcherDeps } from './fetcher/fetcher';
 import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
@@ -97,11 +99,13 @@ if (!dataforseo || !pingbackUrl) {
   console.info('worker: DataForSEO or PINGBACK_URL is not set, so tasks wait unposted (local development)');
 }
 
-// The page fetcher names itself and its /bot page on the web app (SP-25); APP_URL is set once
-// deployed, and locally the bot page is the local web app's.
+// The web app: APP_URL is set once deployed, and locally it is the local one.
+const appUrl = env.APP_URL ?? 'http://localhost:3000';
+
+// The page fetcher names itself and its /bot page on the web app (SP-25).
 const fetcher: FetcherDeps = {
   store: databasePageStore(db),
-  userAgent: botUserAgent(env.APP_URL ?? 'http://localhost:3000'),
+  userAgent: botUserAgent(appUrl),
   contentParsing: dataforseo ? (request) => dataforseo.contentParsing(request) : null,
   contentParsingPaused: () => submissionsPaused(db),
   now: () => new Date(),
@@ -142,6 +146,16 @@ const screenshotsDue = screenshotsJob({
   log: console,
 });
 
+// Instant audits (step 10): every few seconds, whatever is due for each one that is running.
+const auditsDue = auditsJob({
+  fetcher,
+  readPage: suggestions.readPage,
+  resolve: siteChecks.resolve,
+  models,
+  files: raw,
+  product: { name: PRODUCT.name, url: new URL('/sign-up', appUrl).href },
+});
+
 const setupDue = setupJob({
   db,
   checkSite: (request) => checkSite(siteChecks, request),
@@ -159,6 +173,7 @@ try {
       fetchPage: (data) => fetchPageJob(fetcher, data),
       setupDue,
       screenshotsDue,
+      auditsDue,
       models,
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });

@@ -1,5 +1,5 @@
 import { createHash, createHmac } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Engine } from '@cq/core';
 
@@ -33,6 +33,8 @@ export interface FileStore {
   putFile(key: string, body: Uint8Array, contentType: string): Promise<void>;
   /** The file at `key`, or null when there is none. */
   getFile(key: string): Promise<StoredFile | null>;
+  /** Removes what is at `key`, a raw answer or a file; one that is already gone is no error. */
+  deleteFile(key: string): Promise<void>;
   readonly label: string;
 }
 
@@ -98,6 +100,13 @@ export class MemoryRawStore implements RawStore, FileStore {
   getFile(key: string): Promise<StoredFile | null> {
     return settle(() => this.files.get(checkKey(key)) ?? null);
   }
+
+  deleteFile(key: string): Promise<void> {
+    return settle(() => {
+      this.objects.delete(checkKey(key));
+      this.files.delete(key);
+    });
+  }
 }
 
 /** Runs `work` and reports its result or error as a promise, as the stores' callers expect. */
@@ -149,6 +158,10 @@ export class FolderRawStore implements RawStore, FileStore {
       throw error;
     }
   }
+
+  async deleteFile(key: string): Promise<void> {
+    await rm(path.join(this.root, checkKey(key)), { force: true });
+  }
 }
 
 export interface R2Options {
@@ -199,8 +212,14 @@ export class R2RawStore implements RawStore, FileStore {
     };
   }
 
+  async deleteFile(key: string): Promise<void> {
+    const response = await this.send('DELETE', key, '');
+    if (!response.ok && response.status !== 404)
+      throw new Error(`R2 refused to delete ${key} (HTTP ${response.status})`);
+  }
+
   private send(
-    method: 'GET' | 'PUT',
+    method: 'GET' | 'PUT' | 'DELETE',
     key: string,
     body: string | Uint8Array,
     contentType?: string,

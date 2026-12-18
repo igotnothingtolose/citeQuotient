@@ -2,6 +2,7 @@ import type { ExtractionStatus, LlmTiming } from '@cq/core';
 import {
   answerForExtraction,
   answersForExtraction,
+  auditReadsAnswers,
   claimRecompute,
   closeBatch,
   batchPolled,
@@ -71,7 +72,7 @@ export type ExtractOutcome =
       readonly timing: LlmTiming;
       readonly calls: number;
     }
-  | { readonly outcome: 'in_batch' | 'no_project' | 'already_extracted' | 'not_an_answer' };
+  | { readonly outcome: 'in_batch' | 'no_project' | 'already_extracted' | 'not_an_answer' | 'audit_over' };
 
 /** Statuses an answer keeps when it is queued again: only a list change re-maps them (recompute). */
 const SETTLED: readonly ExtractionStatus[] = ['complete', 'llm_failed'];
@@ -95,6 +96,9 @@ export async function extractAnswer(
   if (answer.status !== 'ok') return { outcome: 'not_an_answer' };
   const loaded = await loadProject(db, data.projectId);
   if (!loaded) return { outcome: 'no_project' };
+  // An answer that came in after its audit was scored is read by nobody, so no model call is spent on it.
+  if (loaded.project.audit && !(await auditReadsAnswers(db, data.projectId)))
+    return { outcome: 'audit_over' };
   const timing = await extractionTiming(db, data.answerId, data.projectId);
   const existing = await extractionFor(db, data.answerId, data.projectId);
   if (existing?.batchId) return { outcome: 'in_batch' };

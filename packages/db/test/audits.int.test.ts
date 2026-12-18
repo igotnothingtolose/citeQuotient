@@ -143,7 +143,11 @@ const draft = (overrides: Partial<AuditDraft> = {}): AuditDraft => ({
   questions: questionList(),
   site: { llmsTxt: 'absent' },
   facts: [{ field: 'price', value: 'Starter plan ₹799/month', url: 'https://corvana.com/pricing' }],
-  aliases: [{ alias: 'Corvana', match_case: false, context_words: [] }],
+  names: [
+    { brand: 'Corvana CRM', aliases: [{ alias: 'Corvana', match_case: false, context_words: [] }] },
+    { brand: 'Stackly', aliases: [{ alias: 'Stackly', match_case: true, context_words: ['crm'] }] },
+    { brand: 'Nobody here', aliases: [{ alias: 'Nobody', match_case: false, context_words: [] }] },
+  ],
   times: { drafted: 14, site: 9 },
   ...overrides,
 });
@@ -241,13 +245,20 @@ const answer = (task: CollectTarget, now: Date, overrides: Partial<ParsedAnswer>
   ...overrides,
 });
 
-const store = (tx: Tx, task: CollectTarget, now: Date, overrides: Partial<ParsedAnswer> = {}) =>
+const store = (
+  tx: Tx,
+  task: CollectTarget,
+  now: Date,
+  overrides: Partial<ParsedAnswer> = {},
+  liveTaskId?: string,
+) =>
   storeAnswer(tx, {
     task,
     parsed: answer(task, now, overrides),
-    rawObjectKey: `raw/dataforseo/${task.engine}/audit-test/${task.provider_task_id}.json`,
+    rawObjectKey: `raw/dataforseo/${task.engine}/audit-test/${liveTaskId ?? task.provider_task_id}.json`,
     rawBytes: 2048,
     costMicros: task.cost_micros,
+    ...(liveTaskId === undefined ? {} : { liveTaskId }),
     now,
   });
 
@@ -695,10 +706,15 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
         stageAttempts: 0,
         stageClaimedAt: null,
       });
-      const aliases = await tx<{ alias: string }[]>`
-        select a.alias from public.brand_aliases a join public.brands b on b.id = a.brand_id
-        where b.project_id = ${projectId}`;
-      expect(aliases.map((row) => row.alias)).toContain('Corvana');
+      // Each brand gets its own names, the rivals typed at intake too.
+      const aliases = await tx`
+        select b.name, b.role, a.alias, a.match_case, a.context_words
+        from public.brand_aliases a join public.brands b on b.id = a.brand_id
+        where b.project_id = ${projectId} and a.alias in ('Corvana', 'Stackly', 'Nobody') order by b.name`;
+      expect(aliases).toEqual([
+        { name: 'Corvana CRM', role: 'client', alias: 'Corvana', match_case: false, context_words: [] },
+        { name: 'Stackly', role: 'rival', alias: 'Stackly', match_case: true, context_words: ['crm'] },
+      ]);
       const facts = await tx`
         select field, value, source, source_url, confirmed_at from public.facts where project_id = ${projectId}`;
       expect(facts).toEqual([
@@ -821,6 +837,11 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
       const missing = await claimLiveTasks(tx, auditId, at);
       expect(missing).toHaveLength(178);
       expect(missing!.map((task) => task.id)).not.toContain(chatgpt[0]!.id);
+      // The 45 AI Overviews were never posted: nothing of theirs is on its way.
+      expect(new Set(missing!.filter((task) => task.unposted).map((task) => task.engine))).toEqual(
+        new Set(['ai_overview']),
+      );
+      expect(missing!.filter((task) => task.unposted)).toHaveLength(45);
       expect(await claimLiveTasks(tx, auditId, at)).toBeNull();
       // One that was still waiting to be posted is off the queue.
       expect(await claimable(tx, auditId, 'ai_overview', at)).toBe(0);
@@ -833,10 +854,26 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
 
       // Both requests are paid for, whichever answer arrives first.
       const [third, fourth] = chatgpt.slice(2, 4) as [CollectTarget, CollectTarget];
-      expect(await recordLiveCost(tx, third.id, 4000)).toBe(6400);
-      const live = await store(tx, third, later(startedAt, 7));
+      expect(await recordLiveCost(tx, third.id, 4000)).toEqual({ costMicros: 6400, answered: false });
+      const live = await store(tx, third, later(startedAt, 7), {}, 'live-of-the-third');
       const first = await store(tx, fourth, later(startedAt, 7));
-      expect(await recordLiveCost(tx, fourth.id, 4000)).toBe(6400);
+      expect(await recordLiveCost(tx, fourth.id, 4000)).toEqual({ costMicros: 6400, answered: true });
+      // The first answer stands: a Live one that comes second changes nothing.
+      expect((await store(tx, fourth, later(startedAt, 8), {}, 'live-of-the-fourth')).created).toBe(false);
+      const ids = await tx<{ id: string; provider_task_id: string }[]>`
+        select id, provider_task_id from public.tasks where id in (${third.id}, ${fourth.id})`;
+      expect(Object.fromEntries(ids.map((row) => [row.id, row.provider_task_id]))).toEqual({
+        [third.id]: 'live-of-the-third',
+        [fourth.id]: fourth.provider_task_id,
+      });
+      // The request the Live answer overtook is recognised by its tag and not collected.
+      expect(
+        await findTask(tx, {
+          provider: 'dataforseo',
+          providerTaskId: third.provider_task_id!,
+          ourTaskId: third.id,
+        }),
+      ).toMatchObject({ found: 'duplicate' });
       const costs = await tx<{ answer: number; used: number }[]>`
         select n.cost_micros::int as answer, u.cost_micros::int as used
         from public.answers n join public.usage_events u on u.answer_id = n.id
@@ -866,8 +903,15 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
         markdown: '',
         citations: [],
       });
-      const [gemini] = await postedTasks(tx, auditId, 'gemini');
+      const [gemini, searchError] = await postedTasks(tx, auditId, 'gemini');
       await failTasks(tx, [gemini!.id], { code: 40102, message: 'No results' }, later(startedAt, 2));
+      // A search error stored after its one retry is settled, but it is not an answer that came back.
+      await store(tx, searchError!, later(startedAt, 4), {
+        status: 'error',
+        status_code: 40101,
+        markdown: '',
+        citations: [],
+      });
       await tx`
         insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, no_sources,
                                         cited_not_named, named_not_cited, llm, facts_hash)
@@ -882,7 +926,7 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
         select count(*)::int as n from public.extraction_recomputes where project_id = ${projectId}`;
       expect(recomputes!.n).toBe(0);
       // Read, or with nothing to read: one extraction and the two answers that said nothing.
-      expect(await due(tx, auditId)).toMatchObject({ requested: 180, answered: 4, failed: 1, extracted: 3 });
+      expect(await due(tx, auditId)).toMatchObject({ requested: 180, answered: 4, failed: 2, extracted: 3 });
 
       expect(await claimAuditPages(tx, auditId, later(startedAt, 6))).toBe(true);
       expect(await claimAuditPages(tx, auditId, later(startedAt, 6))).toBe(false);
@@ -915,8 +959,37 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
         answer: { status: 'ok', modelLabel: 'gpt-6', markdown: 'PipeLoop leads, with Corvana close behind.' },
         extraction: { status: 'complete', llm: { output: { brands: [] } } },
       });
-      expect(runs.filter((row) => row.answer === null)).toHaveLength(176);
+      expect(runs.filter((row) => row.answer === null)).toHaveLength(175);
+      expect(runs.filter((row) => row.answer?.status === 'error')).toHaveLength(1);
       expect(runs.filter((row) => row.extraction !== null)).toHaveLength(1);
+
+      // One that comes in after that is kept with its task, but is not one of this audit's answers.
+      const late = await store(tx, chatgpt[3]!, later(startedAt, 10));
+      expect(late.answered).toHaveLength(1);
+      expect((await auditRuns(tx, auditId)).filter((row) => row.answer === null)).toHaveLength(175);
+    });
+  });
+
+  it('posts nothing for an audit that has closed, unless another run waits for the same answer', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { auditId, startedAt } = await drafted(tx);
+      const other = await drafted(tx);
+      const now = later(startedAt, 1);
+      await requestAuditRuns(tx, auditId, now);
+      await requestAuditRuns(tx, other.auditId, now);
+      const waiting = async () => {
+        const [row] = await tx<{ n: number }[]>`
+          select count(*)::int as n from public.tasks t join public.answer_links l on l.task_id = t.id
+          where l.audit_id = ${auditId} and t.state = 'pending'`;
+        return row!.n;
+      };
+      // Both audits ask the same questions, so they wait for the same tasks.
+      expect(await waiting()).toBe(180);
+      await closeAudit(tx, auditId, later(startedAt, 9));
+      expect(await waiting()).toBe(180);
+      await closeAudit(tx, other.auditId, later(startedAt, 9));
+      expect(await waiting()).toBe(0);
+      expect(await due(tx, other.auditId)).toMatchObject({ requested: 180, answered: 0, failed: 180 });
     });
   });
 

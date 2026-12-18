@@ -1,4 +1,4 @@
-import type { LlmTiming } from '@cq/core';
+import { storableText, type LlmTiming } from '@cq/core';
 import { costMicros } from './pricing';
 import {
   checkBatchItems,
@@ -100,7 +100,11 @@ export class GeminiModel implements LanguageModel {
 
   async extract(request: JsonRequest): Promise<LlmOutcome> {
     const started = this.now();
-    const body = await this.post(`${API}/models/${this.model}:generateContent`, this.body(request));
+    const body = await this.post(
+      `${API}/models/${this.model}:generateContent`,
+      this.body(request),
+      request.timeoutMs,
+    );
     return this.outcome(body as GeminiResponse, 'realtime', this.now() - started);
   }
 
@@ -160,7 +164,7 @@ export class GeminiModel implements LanguageModel {
     const system = request.context ? `${request.instructions}\n\n${request.context}` : request.instructions;
     return {
       systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: 'user', parts: [{ text: request.input }] }],
+      contents: [{ role: 'user', parts: [{ text: storableText(request.input) }] }],
       generationConfig: {
         responseMimeType: 'application/json',
         responseJsonSchema: request.schema,
@@ -208,19 +212,23 @@ export class GeminiModel implements LanguageModel {
       : { ...call, status: 'invalid', reason: parsed.reason };
   }
 
-  private post(url: string, body: unknown): Promise<unknown> {
-    return this.send(url, { method: 'POST', body: JSON.stringify(body) });
+  private post(url: string, body: unknown, timeoutMs?: number): Promise<unknown> {
+    return this.send(url, { method: 'POST', body: JSON.stringify(body) }, timeoutMs);
   }
 
   private get(url: string): Promise<unknown> {
     return this.send(url, { method: 'GET' });
   }
 
-  private async send(url: string, init: { method: string; body?: string }): Promise<unknown> {
+  private async send(
+    url: string,
+    init: { method: string; body?: string },
+    timeoutMs = this.timeoutMs,
+  ): Promise<unknown> {
     const response = await this.fetcher(url, {
       ...init,
       headers: { 'content-type': 'application/json', 'x-goog-api-key': this.apiKey },
-      signal: AbortSignal.timeout(this.timeoutMs),
+      signal: AbortSignal.timeout(Math.min(timeoutMs, this.timeoutMs)),
     });
     if (!response.ok) {
       // The body may echo the request; keep only the status and Google's short message.

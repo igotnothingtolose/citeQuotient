@@ -1,4 +1,5 @@
 import type { DataForSeoClient, RawStore } from '@cq/adapters';
+import { JOB_NAMES } from '@cq/core';
 import type { AlertKind, Db } from '@cq/db/pipeline';
 
 /** A `collect` job: fetch one DataForSEO task (section 4.4). */
@@ -11,11 +12,24 @@ export interface CollectJobData {
   readonly receivedAt?: string;
 }
 
-/** An `extract` job: one answer for one linked project. Step 05 adds its processor. */
+/** An `extract` job: one answer for one linked project (step 05). */
 export interface ExtractJobData {
   readonly answerId: string;
   readonly projectId: string;
   readonly workspaceId: string;
+}
+
+/** The extraction of one answer, queued once per project that links it, however often it is linked. */
+export function extractionJobs(
+  answerId: string,
+  links: readonly { readonly projectId: string; readonly workspaceId: string }[],
+): NewJob<ExtractJobData>[] {
+  const projects = new Map(links.map((link) => [link.projectId, link.workspaceId] as const));
+  return [...projects].map(([projectId, workspaceId]) => ({
+    name: JOB_NAMES.extract,
+    jobId: `extract-${answerId}-${projectId}`,
+    data: { answerId, projectId, workspaceId },
+  }));
 }
 
 /** A job to add, with the id that keeps it from being added twice (SP-08). */
@@ -26,6 +40,8 @@ export interface NewJob<T> {
 }
 
 export interface Enqueue {
+  /** A submit run ahead of its schedule: an audit's questions are posted at once (step 10). */
+  submit(jobs: readonly NewJob<Readonly<Record<string, never>>>[]): Promise<void>;
   collect(jobs: readonly NewJob<CollectJobData>[]): Promise<void>;
   extract(jobs: readonly NewJob<ExtractJobData>[]): Promise<void>;
 }

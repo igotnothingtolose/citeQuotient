@@ -437,6 +437,9 @@ importers:
       '@cq/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
+      '@cq/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
       '@cq/build-tools':
         specifier: workspace:*
         version: link:../../tools/build
@@ -455,6 +458,9 @@ importers:
       '@cq/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding
+      '@cq/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5

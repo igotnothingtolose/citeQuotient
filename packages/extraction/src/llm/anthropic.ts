@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import type { LlmTiming } from '@cq/core';
+import { storableText, type LlmTiming } from '@cq/core';
 import { costMicros } from './pricing';
 import {
   checkBatchItems,
@@ -105,7 +105,10 @@ export class AnthropicModel implements LanguageModel {
     request: JsonRequest,
   ): Promise<LlmOutcome> {
     const started = this.now();
-    const message = await this.client.messages.create(this.params(model, effort, request));
+    const message = await this.client.messages.create(
+      this.params(model, effort, request),
+      request.timeoutMs === undefined ? undefined : { signal: AbortSignal.timeout(request.timeoutMs) },
+    );
     return this.outcome(message, 'realtime', this.now() - started, model);
   }
 
@@ -124,7 +127,7 @@ export class AnthropicModel implements LanguageModel {
       model,
       max_tokens: request.maxOutputTokens,
       system,
-      messages: [{ role: 'user', content: request.input }],
+      messages: [{ role: 'user', content: storableText(request.input) }],
       output_config: { effort, format: { type: 'json_schema', schema: { ...request.schema } } },
     };
   }

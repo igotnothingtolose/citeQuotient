@@ -25,6 +25,7 @@ export interface Harness {
   readonly ctx: PipelineContext;
   readonly fake: FakeDataForSeo;
   readonly raw: MemoryRawStore;
+  readonly submits: NewJob<unknown>[];
   readonly collects: NewJob<CollectJobData>[];
   readonly extracts: NewJob<ExtractJobData>[];
   readonly alerts: RaisedAlert[];
@@ -34,6 +35,7 @@ export interface Harness {
 export function harness(tx: Tx, options: { raw?: RawStore; budgetMicros?: number } = {}): Harness {
   const fake = new FakeDataForSeo();
   const raw = new MemoryRawStore();
+  const submits: NewJob<unknown>[] = [];
   const collects: NewJob<CollectJobData>[] = [];
   const extracts: NewJob<ExtractJobData>[] = [];
   const alerts: RaisedAlert[] = [];
@@ -45,6 +47,7 @@ export function harness(tx: Tx, options: { raw?: RawStore; budgetMicros?: number
     pingbackUrl: pingbackUrlFor('https://pingback.example.com', SECRET),
     secrets: [SECRET],
     enqueue: {
+      submit: (jobs) => Promise.resolve(void submits.push(...jobs)),
       collect: (jobs) => Promise.resolve(void collects.push(...jobs)),
       extract: (jobs) => Promise.resolve(void extracts.push(...jobs)),
     },
@@ -57,6 +60,7 @@ export function harness(tx: Tx, options: { raw?: RawStore; budgetMicros?: number
     ctx,
     fake,
     raw,
+    submits,
     collects,
     extracts,
     alerts,
