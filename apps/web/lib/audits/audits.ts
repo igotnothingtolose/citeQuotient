@@ -55,6 +55,20 @@ export const requireAudit = cache(async (workspaceId: string, auditId: string): 
   return audit;
 });
 
+/** Every domain an audit counts as the prospect's own, the one it is named after first. */
+export async function fetchAuditDomains(
+  supabase: AppSupabase,
+  audit: Pick<AuditRow, 'project_id' | 'domain'>,
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from('project_domains')
+    .select('domain')
+    .eq('project_id', audit.project_id)
+    .order('domain');
+  if (error) throw new Error(`Could not read an audit's domains: ${error.message}`);
+  return [audit.domain, ...data.map((row) => row.domain).filter((domain) => domain !== audit.domain)];
+}
+
 /** Whether a workspace runs audits: agencies do, and a brand whose plan has any (F8-01, S07-03). */
 export const runsAudits = (
   workspace: Pick<WorkspaceSummary, 'type'>,

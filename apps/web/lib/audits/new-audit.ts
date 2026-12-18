@@ -106,6 +106,8 @@ export const marketFor = (country: string): Market =>
 /** The form as it opens: empty, or an earlier audit's details. */
 export interface NewAuditValues {
   readonly domain: string;
+  /** The prospect's other domains. */
+  readonly others: readonly string[];
   readonly brandName: string;
   readonly category: string;
   readonly market: Market;

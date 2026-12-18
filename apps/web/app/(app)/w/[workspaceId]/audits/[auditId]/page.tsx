@@ -206,7 +206,9 @@ function ReportBar({
         <div>
           <div className="row" style={{ gap: 8 }}>
             <b style={{ fontSize: 16 }}>{audit.brand_name}</b>
-            {audit.tracked_project_id ? <span className="pill p-up">Tracking as a client</span> : null}
+            {audit.tracked_project_id ? (
+              <span className="pill p-up">{agency ? 'Tracking as a client' : 'Tracking'}</span>
+            ) : null}
           </div>
           <p className="small muted mt8">
             {[

@@ -217,7 +217,7 @@ function AuditTable({
         </thead>
         <tbody>
           {audits.map((audit) => (
-            <AuditLine key={audit.id} audit={audit} base={base} now={now} />
+            <AuditLine key={audit.id} audit={audit} agency={agency} base={base} now={now} />
           ))}
         </tbody>
       </table>
@@ -225,7 +225,17 @@ function AuditTable({
   );
 }
 
-function AuditLine({ audit, base, now }: { audit: AuditListItem; base: string; now: Date }) {
+function AuditLine({
+  audit,
+  agency,
+  base,
+  now,
+}: {
+  audit: AuditListItem;
+  agency: boolean;
+  base: string;
+  now: Date;
+}) {
   const link = linkState(audit, now);
   const published = audit.state === 'published';
   return (
@@ -259,7 +269,7 @@ function AuditLine({ audit, base, now }: { audit: AuditListItem; base: string; n
         )}
       </td>
       <td>
-        <StatusPill audit={audit} now={now} />
+        <StatusPill audit={audit} agency={agency} now={now} />
       </td>
       <td className="num r">
         {published ? formatCount(audit.link_views) : <span className="muted">–</span>}
@@ -286,12 +296,12 @@ function AuditLine({ audit, base, now }: { audit: AuditListItem; base: string; n
   );
 }
 
-function StatusPill({ audit, now }: { audit: AuditListItem; now: Date }) {
+function StatusPill({ audit, agency, now }: { audit: AuditListItem; agency: boolean; now: Date }) {
   switch (auditStatus(audit, now)) {
     case 'client':
       return (
         <span className="pill p-up">
-          <Icon name="check" size={12} /> Tracking as a client
+          <Icon name="check" size={12} /> {agency ? 'Tracking as a client' : 'Tracking'}
         </span>
       );
     case 'new':

@@ -2,7 +2,7 @@ import { AUDIT_QUESTIONS, remaining } from '@cq/core';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { fetchAudit, runsAudits } from '../../../../../../lib/audits/audits';
+import { fetchAudit, fetchAuditDomains, runsAudits } from '../../../../../../lib/audits/audits';
 import { auditCost } from '../../../../../../lib/audits/cost';
 import { marketFor, type NewAuditValues } from '../../../../../../lib/audits/new-audit';
 import { formatDate } from '../../../../../../lib/format';
@@ -91,11 +91,12 @@ export default async function NewAuditPage(props: PageProps<'/w/[workspaceId]/au
   }
 
   const { from } = await props.searchParams;
-  const earlier =
-    typeof from === 'string' ? await fetchAudit(await createClient(), workspace.id, from) : null;
+  const supabase = await createClient();
+  const earlier = typeof from === 'string' ? await fetchAudit(supabase, workspace.id, from) : null;
   const start: NewAuditValues = earlier
     ? {
         domain: earlier.domain,
+        others: (await fetchAuditDomains(supabase, earlier)).slice(1),
         brandName: earlier.brand_name,
         category: earlier.category,
         market: earlier.market,
@@ -105,6 +106,7 @@ export default async function NewAuditPage(props: PageProps<'/w/[workspaceId]/au
       }
     : {
         domain: '',
+        others: [],
         brandName: '',
         category: '',
         market: marketFor(workspace.billingCountry),

@@ -76,7 +76,7 @@ export function NewAuditForm({
   }, []);
 
   const [domain, setDomain] = useState(start.domain);
-  const [others, setOthers] = useState<readonly string[]>([]);
+  const [others, setOthers] = useState(start.others);
   /** Null until it is typed: the domain's own name stands in. */
   const [brandName, setBrandName] = useState<string | null>(start.brandName || null);
   const [category, setCategory] = useState(start.category);

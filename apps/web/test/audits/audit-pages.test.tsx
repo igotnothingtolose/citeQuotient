@@ -237,6 +237,11 @@ describe('the list of audits', () => {
     expect(said).toContain('Lakeview Yoga');
     expect(html).not.toContain('/audits/new');
     expect(said).not.toContain('used this period');
+    // A brand tracks itself, not a client.
+    audits(auditRow({ tracked_project_id: AUDIT_PROJECT }));
+    const tracked = (await list()).said;
+    expect(tracked).toContain('Tracking');
+    expect(tracked).not.toContain('Tracking as a client');
   });
 });
 
@@ -268,8 +273,17 @@ describe('a new audit (F1-01, F8-08)', () => {
 
   it('starts from an earlier audit’s details', async () => {
     audits(auditRow({ state: 'failed', run_at_once: false, language: 'hi', rivals: ['Sunrise', 'Prana'] }));
+    db.on('project_domains', 'select', {
+      data: [{ domain: 'lakeview.yoga' }, { domain: 'lakeviewyoga.in' }],
+      error: null,
+    });
     const { html, said } = await start({ from: AUDIT });
     expect(html).toContain('value="lakeviewyoga.in"');
+    // Its other domain comes back too, once.
+    expect(html.match(/aria-label="Another domain of theirs, \d"[^>]*value="[^"]*"/g)).toEqual([
+      expect.stringContaining('value="lakeview.yoga"'),
+    ]);
+    expect(filterValue(db.queriesOn('project_domains')[0]!, 'eq', 'project_id')).toBe(AUDIT_PROJECT);
     expect(html).toContain('value="Yoga studio"');
     expect(html).toContain('value="Sunrise"');
     expect(html).toContain('<option value="hi" selected="">Hindi</option>');
