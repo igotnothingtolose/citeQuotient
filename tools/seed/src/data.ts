@@ -56,6 +56,15 @@ export interface ProjectSpec {
   readonly source: 'user' | 'import';
 }
 
+/** An agency's own branding (step 10, F1-13): what its audits carry in place of ours. */
+export interface BrandingSpec {
+  readonly displayName: string;
+  readonly accent: string;
+  readonly footer: string;
+  readonly ctaLabel: string;
+  readonly ctaUrl: string;
+}
+
 export interface WorkspaceSpec {
   readonly type: 'agency' | 'brand';
   readonly name: string;
@@ -66,6 +75,9 @@ export interface WorkspaceSpec {
   readonly members: readonly { readonly person: PersonKey; readonly role: 'admin' | 'member' }[];
   readonly pendingInvites: readonly { readonly email: string; readonly role: 'admin' | 'member' }[];
   readonly projects: readonly ProjectSpec[];
+  readonly branding?: BrandingSpec;
+  /** The requirements' Corvana audit (step 10 section 5), published in the workspace's name. */
+  readonly corvanaAudit?: boolean;
 }
 
 /** A prompt in English unless said otherwise. */
@@ -274,6 +286,14 @@ export const NORTHLIGHT: WorkspaceSpec = {
   ],
   pendingInvites: [{ email: 'kabir@northlight.example', role: 'member' }],
   projects: [CORVANA, HALVORA, BRINDLE, QUILLMARK],
+  branding: {
+    displayName: 'Northlight Digital',
+    accent: '#3a49b8',
+    footer: 'Northlight Digital · Pune · northlight.example',
+    ctaLabel: 'Book a walkthrough',
+    ctaUrl: 'https://northlight.example/walkthrough',
+  },
+  corvanaAudit: true,
 };
 
 /** A brand workspace with its single project, so screens without a client switcher get used. */

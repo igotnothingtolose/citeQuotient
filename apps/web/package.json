@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@cq/adapters": "workspace:*",
+    "@cq/audit": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/emails": "workspace:*",

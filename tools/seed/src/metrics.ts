@@ -67,7 +67,7 @@ export async function findProject(
     join public.members m on m.workspace_id = w.id and m.role = 'owner'
     join auth.users u on u.id = m.user_id
     where w.name = ${workspace.name} and lower(u.email) = ${workspace.ownerEmail.toLowerCase()}
-      and p.brand_name = ${REAL_DATA_CLIENTS[category]}
+      and p.brand_name = ${REAL_DATA_CLIENTS[category]} and p.kind = 'tracking'
     order by p.id
     limit 1`;
   return row ?? null;

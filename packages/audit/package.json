@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./questions": "./src/questions.ts",
-    "./sample": "./src/sample.ts"
+    "./report.css": "./src/report.css",
+    "./sample": "./src/sample.ts",
+    "./view": "./src/view/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -17,10 +19,18 @@
     "@cq/core": "workspace:*",
     "@cq/evidence": "workspace:*",
     "@cq/extraction": "workspace:*",
-    "@cq/onboarding": "workspace:*"
+    "@cq/onboarding": "workspace:*",
+    "@cq/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

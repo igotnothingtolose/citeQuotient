@@ -1,5 +1,6 @@
+import type { ErrorEvent } from '@sentry/core';
 import { describe, expect, it, vi } from 'vitest';
-import { SENTRY_DATA_COLLECTION, sendTestError, sentryOptions } from '../src';
+import { SENTRY_DATA_COLLECTION, maskLinkTokens, sendTestError, sentryOptions } from '../src';
 
 describe('SENTRY_DATA_COLLECTION (SP-33)', () => {
   it('attaches nothing from requests, users, queues or databases', () => {
@@ -30,6 +31,7 @@ describe('sentryOptions', () => {
       environment: 'staging',
       initialScope: { tags: { service: 'worker' } },
       dataCollection: SENTRY_DATA_COLLECTION,
+      beforeSend: maskLinkTokens,
     });
   });
 
@@ -37,6 +39,57 @@ describe('sentryOptions', () => {
     const options = sentryOptions('pingback', { APP_ENV: 'development' });
     expect(options.enabled).toBe(false);
     expect(options.dsn).toBeUndefined();
+  });
+});
+
+describe('maskLinkTokens (SP-32, F1-13)', () => {
+  // As long as a real one, and plainly not one.
+  const TOKEN = 'a-report-link-token'.padEnd(43, '0');
+  const ID = '0b6f1c1e-5a56-4c0e-9d53-0f4f7c8f2a10';
+
+  it('sends no link that works, wherever an SDK puts the address', () => {
+    const event: ErrorEvent = {
+      type: undefined,
+      event_id: 'e1',
+      message: `Failed to load /a/${TOKEN}/pdf`,
+      transaction: `/a/${TOKEN}`,
+      request: { url: `https://app.example.com/a/${TOKEN}` },
+      contexts: { nextjs: { request_path: `/e/${TOKEN}/${ID}`, router_path: '/e/[token]/[linkId]' } },
+      breadcrumbs: [{ category: 'navigation', data: { from: '/', to: `/invite/${TOKEN}` } }],
+      exception: {
+        values: [
+          {
+            type: 'Error',
+            value: `no answer from https://app.example.com/a/${TOKEN}`,
+            stacktrace: { frames: [{ filename: `https://app.example.com/a/${TOKEN}`, lineno: 1 }] },
+          },
+        ],
+      },
+    };
+    const sent = maskLinkTokens(event);
+    expect(JSON.stringify(sent)).not.toContain(TOKEN);
+    expect(sent.request?.url).toBe('https://app.example.com/a/[token]');
+    expect(sent.contexts?.nextjs).toEqual({
+      request_path: `/e/[token]/${ID}`,
+      router_path: '/e/[token]/[linkId]',
+    });
+    expect(sent.exception?.values?.[0]?.stacktrace?.frames?.[0]).toEqual({
+      filename: 'https://app.example.com/a/[token]',
+      lineno: 1,
+    });
+  });
+
+  it('leaves the rest of an error as it was', () => {
+    const event: ErrorEvent = {
+      type: undefined,
+      event_id: 'e2',
+      timestamp: 1_797_000_000,
+      level: 'error',
+      request: { url: `https://app.example.com/w/${ID}/projects/${ID}` },
+      exception: { values: [{ type: 'TypeError', value: 'x is not a function' }] },
+      tags: { service: 'web' },
+    };
+    expect(maskLinkTokens(event)).toEqual(event);
   });
 });
 

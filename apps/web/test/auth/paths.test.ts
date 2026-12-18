@@ -22,6 +22,9 @@ describe('isPublicPath', () => {
     expect(isPublicPath('/invite/abc')).toBe(true);
     // A client opens shared evidence without an account (step 09 section 4.4).
     expect(isPublicPath('/e/token/link')).toBe(true);
+    // A prospect opens an audit report without an account (step 10 section 4.5).
+    expect(isPublicPath('/a/token')).toBe(true);
+    expect(isPublicPath('/a/token/view')).toBe(true);
   });
 
   it('keeps everything else behind a session', () => {
@@ -38,6 +41,8 @@ describe('isPublicPath', () => {
       '/invite',
       '/e',
       '/evidence',
+      '/a',
+      '/audits',
       '/workspaces/new',
       '/workspaces/6f1c2a3b-0000-4000-8000-000000000001/plan',
       '/w/6f1c2a3b-0000-4000-8000-000000000001/team',

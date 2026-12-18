@@ -18,10 +18,10 @@ const PUBLIC_PAGES = new Set([
 
 /**
  * Email links and the Google callback arrive before there is a session; an invite link says what
- * to do to accept it, signed in or not; a client opens shared evidence without an account (step 09
- * section 4.4).
+ * to do to accept it, signed in or not; a client opens shared evidence (step 09 section 4.4) and a
+ * prospect an audit report (step 10 section 4.5) without an account.
  */
-const PUBLIC_PREFIXES = ['/auth/', '/invite/', '/e/'];
+const PUBLIC_PREFIXES = ['/auth/', '/invite/', '/e/', '/a/'];
 
 /** Pages only for people who are signed out; signed-in people go to the app instead. */
 export const SIGNED_OUT_PAGES = new Set(['/sign-in', '/sign-up', '/forgot-password']);

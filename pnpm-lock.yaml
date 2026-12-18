@@ -363,6 +363,9 @@ importers:
       '@cq/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
+      '@cq/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
       '@cq/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -507,10 +510,25 @@ importers:
       '@cq/onboarding':
         specifier: workspace:*
         version: link:../onboarding
+      '@cq/ui':
+        specifier: workspace:*
+        version: link:../ui
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -759,6 +777,9 @@ importers:
       '@cq/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
+      '@cq/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
       '@cq/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -771,6 +792,9 @@ importers:
       '@cq/fixture-tools':
         specifier: workspace:*
         version: link:../fixtures
+      '@cq/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@cq/worker':
         specifier: workspace:*
         version: link:../../apps/worker

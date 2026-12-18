@@ -65,6 +65,7 @@ async function northlight(tx: Tx): Promise<{ workspaceId: string; ownerId: strin
     facts: 0,
     prompts: 0,
     people: 0,
+    reports: [],
   };
   const name = `Spec test ${suffix}`;
   await writeWorkspace(tx, people, { ...NORTHLIGHT, name, members: [], pendingInvites: [] }, summary);

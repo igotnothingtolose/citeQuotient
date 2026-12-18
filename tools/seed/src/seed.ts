@@ -1,8 +1,20 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { PRICE_MICROS } from '@cq/adapters';
+import { reportBranding } from '@cq/audit';
+import { corvanaAudit, corvanaReport } from '@cq/audit/sample';
 import { LEGAL_VERSIONS } from '@cq/config/legal';
-import { aliasScript, isBrandedPrompt } from '@cq/core';
+import { aliasScript, auditEstimateMicros, isBrandedPrompt } from '@cq/core';
+import { newLinkToken } from '@cq/db/pipeline';
+import { PRODUCT } from '@cq/ui/brand';
 import type postgres from 'postgres';
-import { PEOPLE, type BrandSpec, type PersonKey, type ProjectSpec, type WorkspaceSpec } from './data';
+import {
+  PEOPLE,
+  type BrandSpec,
+  type BrandingSpec,
+  type PersonKey,
+  type ProjectSpec,
+  type WorkspaceSpec,
+} from './data';
 
 type Tx = postgres.TransactionSql;
 
@@ -14,6 +26,8 @@ export interface SeedSummary {
   facts: number;
   prompts: number;
   people: number;
+  /** The published demo audits' links, as `/a/{token}`. */
+  reports: string[];
 }
 
 /**
@@ -88,6 +102,57 @@ async function writeProject(tx: Tx, workspaceId: string, project: ProjectSpec, s
   summary.prompts += project.prompts.length;
 }
 
+/** The branding columns an agency fills in once (F1-13). */
+export const brandingRow = (branding: BrandingSpec) => ({
+  display_name: branding.displayName,
+  accent: branding.accent,
+  logo: null,
+  footer: branding.footer,
+  cta_label: branding.ctaLabel,
+  cta_url: branding.ctaUrl,
+});
+
+/**
+ * The requirements' Corvana audit (step 10 section 5) as the worker leaves a published one: its own
+ * hidden project, the report and the branding frozen together, and a link that works for 90 days from
+ * today, as if the agency had extended it. It was sold: Corvana is now a client. Nothing was asked of
+ * an engine for it, so it has no answers of its own.
+ */
+async function writeCorvanaAudit(tx: Tx, workspaceId: string, spec: WorkspaceSpec): Promise<string> {
+  const { brand, domain, category, market, language, questions, rivals, startedAt } = corvanaAudit;
+  const branding = reportBranding({
+    whiteLabel: true,
+    workspaceName: spec.name,
+    branding: spec.branding ? brandingRow(spec.branding) : null,
+    product: { name: PRODUCT.name, url: 'http://localhost:3000/sign-up' },
+  });
+  const [client] = await tx<{ id: string }[]>`
+    select id from public.projects
+    where workspace_id = ${workspaceId} and brand_name = ${brand} and kind = 'tracking'`;
+  const [hidden] = await tx<{ id: string }[]>`
+    insert into public.projects (workspace_id, brand_name, market, language, status, kind)
+    values (${workspaceId}, ${brand}, ${market}, ${language}, 'archived', 'audit')
+    returning id`;
+  const token = newLinkToken();
+  const after = (minutes: number) => new Date(Date.parse(startedAt) + minutes * 60_000).toISOString();
+  await tx`
+    insert into public.audits (workspace_id, project_id, created_at, domain, brand_name, category, market, language,
+                               rivals, question_count, settings_key, state, started_at, submitted_at, live_at,
+                               closed_at, published_at, answers_requested, answers_returned, cost_micros, currency,
+                               report, branding, link_token, link_hash, link_expires_at, link_views,
+                               tracked_project_id)
+    values (${workspaceId}, ${hidden!.id}, ${startedAt}, ${domain}, ${brand}, ${category}, ${market}, ${language},
+            ${tx.array(rivals.map((rival) => rival.name))}::text[], ${questions.length}, ${sha256(`seed:${brand}`)},
+            'published', ${startedAt}, ${after(1)}, ${after(6)}, ${after(7)}, ${after(8)}, 240, 236,
+            ${auditEstimateMicros(questions.length, PRICE_MICROS.priority.chatgpt)}, 'USD',
+            ${tx.json(JSON.parse(JSON.stringify(corvanaReport)) as postgres.JSONValue)},
+            ${tx.json(JSON.parse(JSON.stringify(branding)) as postgres.JSONValue)},
+            ${token}, ${sha256(token)}, now() + interval '90 days', 14, ${client?.id ?? null})`;
+  return `/a/${token}`;
+}
+
+const sha256 = (text: string): string => createHash('sha256').update(text).digest('hex');
+
 export async function writeWorkspace(
   tx: Tx,
   people: Readonly<Record<PersonKey, string>>,
@@ -113,6 +178,9 @@ export async function writeWorkspace(
              values (${workspaceId}, ${invite.email}, ${invite.role}, ${tokenHash})`;
   }
   for (const project of spec.projects) await writeProject(tx, workspaceId, project, summary);
+  if (spec.branding)
+    await tx`insert into public.workspace_branding ${tx({ workspace_id: workspaceId, ...brandingRow(spec.branding) })}`;
+  if (spec.corvanaAudit) summary.reports.push(await writeCorvanaAudit(tx, workspaceId, spec));
   summary.workspaces += 1;
 }
 
@@ -133,6 +201,7 @@ export async function writeSeed(
     facts: 0,
     prompts: 0,
     people: Object.keys(PEOPLE).length,
+    reports: [],
   };
   await sql.begin(async (tx) => {
     const owners = [...new Set(workspaces.map((spec) => people[spec.owner]))];

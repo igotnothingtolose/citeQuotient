@@ -32,3 +32,42 @@
 .shared .card-h h1 {
   font-size: 18px;
 }
+
+/* The audit report's bar and desk (step 10 section 4.5): the agency's mark, name and accent. */
+.shared .report-bar .mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 16px/1.1 var(--fd);
+}
+.shared .report-bar .mark img {
+  display: block;
+  max-height: 28px;
+  max-width: 160px;
+}
+.shared .report-bar .btn.cta {
+  border-color: var(--p-acc);
+  background: var(--p-acc);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .shared .report-bar .shared-on {
+    display: none;
+  }
+  .shared .wrap.report {
+    padding: 0;
+  }
+}
+/* The reader may print the page too: the report's own sheets, nothing around them. */
+@media print {
+  .shared {
+    background: none;
+  }
+  .shared .report-bar {
+    display: none;
+  }
+  .shared .wrap.report {
+    max-width: none;
+    padding: 0;
+  }
+}

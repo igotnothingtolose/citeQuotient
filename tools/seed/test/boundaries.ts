@@ -574,7 +574,8 @@ export async function loadTarget(sql: Sql, name: string, ownerEmail: string): Pr
   if (!workspace) throw new Error(`No "${name}" workspace owned by ${ownerEmail}: run \`pnpm seed\` first.`);
   const target = { name, workspaceId: workspace.id, ownerId: workspace.owner_id };
   const [project] = await sql<{ id: string }[]>`
-    select id from public.projects where workspace_id = ${target.workspaceId} order by created_at, id limit 1`;
+    select id from public.projects
+    where workspace_id = ${target.workspaceId} and kind = 'tracking' order by created_at, id limit 1`;
   const [rival] = await sql<{ brand_id: string }[]>`
     select brand_id from public.rival_domains where workspace_id = ${target.workspaceId} limit 1`;
   const [prompt] = await sql<{ id: string }[]>`

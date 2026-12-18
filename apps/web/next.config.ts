@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   // Internal packages ship TypeScript source; Next compiles them with the app.
   transpilePackages: [
     '@cq/adapters',
+    '@cq/audit',
     '@cq/config',
     '@cq/core',
     '@cq/emails',

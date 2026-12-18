@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { contrastOnWhite, reportBranding } from '@cq/audit';
 import { isBrandedPrompt, LANGUAGES } from '@cq/core';
 import { REPO_ROOT } from '@cq/fixture-tools';
 import { describe, expect, it } from 'vitest';
 import { BRINDLE_BRAND, NORTHLIGHT, PEOPLE, REAL_DATA_INTENTS, type ProjectSpec } from '../src/data';
 import { DEMO_PASSWORD, isLocalUrl, localSupabase, requireKey } from '../src/env';
 import { realDataWorkspace } from '../src/real-data';
+import { brandingRow } from '../src/seed';
 
 const realData = realDataWorkspace();
 const allProjects: ProjectSpec[] = [...NORTHLIGHT.projects, ...realData.projects, ...BRINDLE_BRAND.projects];
@@ -71,6 +73,27 @@ describe('the fictional data (section 4.8)', () => {
       'Salesmint',
     ]);
     expect(NORTHLIGHT.pendingInvites.map((invite) => invite.email)).toEqual(['kabir@northlight.example']);
+  });
+
+  it('gives Northlight its own branding, which its demo audit carries as set (F1-13)', () => {
+    expect(NORTHLIGHT.corvanaAudit).toBe(true);
+    expect([realData, BRINDLE_BRAND].some((spec) => spec.branding || spec.corvanaAudit)).toBe(false);
+    const row = brandingRow(NORTHLIGHT.branding!);
+    expect(contrastOnWhite(row.accent)).toBeGreaterThanOrEqual(4.5);
+    const carried = reportBranding({
+      whiteLabel: true,
+      workspaceName: NORTHLIGHT.name,
+      branding: row,
+      product: { name: 'CiteQuotient', url: 'http://localhost:3000/sign-up' },
+    });
+    expect(carried).toMatchObject({
+      owner: 'agency',
+      name: 'Northlight Digital',
+      accent: '#3a49b8',
+      footer: 'Northlight Digital · Pune · northlight.example',
+      cta: { label: 'Book a walkthrough', url: 'https://northlight.example/walkthrough' },
+    });
+    expect(JSON.stringify(carried)).not.toContain('CiteQuotient');
   });
 
   it('gives the brand workspace exactly one project', () => {
