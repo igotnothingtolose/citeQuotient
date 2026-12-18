@@ -1,0 +1,27 @@
+{
+  "name": "@cq/audit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The instant audit (step 10): question drafting, the AI crawler table, page checks, fix ranking, the report's frozen model and its A4 pages. Pure functions and React components, no I/O.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./questions": "./src/questions.ts",
+    "./sample": "./src/sample.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cq/core": "workspace:*",
+    "@cq/evidence": "workspace:*",
+    "@cq/extraction": "workspace:*",
+    "@cq/onboarding": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

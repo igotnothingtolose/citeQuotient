@@ -1,5 +1,7 @@
+import { AUDIT_PAGES_MICROS, AUDIT_REASONING_MICROS } from '../audits';
+import { EXTRACTION_BUDGET_MICROS } from '../extraction';
 import { ENGINES, RUNS_PER_CHECK, type Engine } from '../scope';
-import { brandInCell, winnerOf, type Cell } from './gaps';
+import { brandInCell, isWinPresence, winnerOf, type Cell } from './gaps';
 
 /*
  * The instant audit's maths (F1-16; step 06 section 4.3): answers and cost, the lost-question rule,
@@ -28,22 +30,83 @@ export function auditCostMicros(input: {
 }
 
 /**
+ * What an audit is expected to cost in all (F1-18), in micros: its answers, $0.0005 each to parse,
+ * and what its pages and its drafting, facts and fixes calls take. About $0.76 for 20 questions on
+ * the priority queue.
+ */
+export function auditEstimateMicros(questions: number, priceMicros: number): number {
+  const answers = auditAnswers(questions);
+  return (
+    auditCostMicros({ answers, priceMicros }) +
+    answers * EXTRACTION_BUDGET_MICROS +
+    AUDIT_PAGES_MICROS +
+    AUDIT_REASONING_MICROS
+  );
+}
+
+/** The rival that takes a question from the prospect. */
+export interface LostQuestion {
+  readonly key: string;
+  readonly name: string;
+  /** The engines it wins, the prospect in none of their runs. */
+  readonly engines: readonly Engine[];
+}
+
+/**
  * A lost question (F1): some rival wins on at least 2 engines, and the prospect appears in none of
  * the 3 runs on those engines. Cells are the question's cells, one per engine; any brand but the
- * prospect counts as a rival, since an audit finds the rivals in the answers.
+ * prospect counts as a rival, since an audit finds the rivals in the answers. When several rivals
+ * take it, the one that wins on most engines is named, then the one named in most runs.
  */
-export function isLostQuestion(cells: readonly Cell[], prospectKey: string): boolean {
-  const winsByBrand = new Map<string, Cell[]>();
+export function lostQuestion(cells: readonly Cell[], prospectKey: string): LostQuestion | null {
+  const winsByBrand = new Map<string, { name: string; won: Cell[] }>();
   for (const cell of cells) {
     for (const brand of winnerOf(cell)?.brands ?? []) {
       if (brand.key === prospectKey) continue;
-      winsByBrand.set(brand.key, [...(winsByBrand.get(brand.key) ?? []), cell]);
+      const entry = winsByBrand.get(brand.key) ?? { name: brand.name, won: [] };
+      entry.won.push(cell);
+      winsByBrand.set(brand.key, entry);
     }
   }
-  for (const won of winsByBrand.values()) {
-    if (won.length >= 2 && won.every((cell) => (brandInCell(cell, prospectKey)?.k ?? 0) === 0)) return true;
+  const runsNaming = (key: string): number =>
+    cells.reduce((sum, cell) => sum + (brandInCell(cell, key)?.k ?? 0), 0);
+  const takers = [...winsByBrand]
+    .filter(
+      ([, { won }]) => won.length >= 2 && won.every((cell) => (brandInCell(cell, prospectKey)?.k ?? 0) === 0),
+    )
+    .map(([key, { name, won }]) => ({ key, name, engines: won.map((cell) => cell.engine) }))
+    .sort(
+      (a, b) =>
+        b.engines.length - a.engines.length ||
+        runsNaming(b.key) - runsNaming(a.key) ||
+        a.name.localeCompare(b.name),
+    );
+  return takers[0] ?? null;
+}
+
+export const isLostQuestion = (cells: readonly Cell[], prospectKey: string): boolean =>
+  lostQuestion(cells, prospectKey) !== null;
+
+/** How many of the questions asked a brand turns up in: the headline's two counts (S10-02). */
+export interface QuestionCounts {
+  readonly questions: number;
+  /** Some engine names the brand in at least 2 of 3 runs, the presence a win needs: "recommended". */
+  readonly recommended: number;
+  /** At least one valid answer names the brand: "appears in". */
+  readonly named: number;
+}
+
+export function questionCounts(cells: readonly Cell[], key: string): QuestionCounts {
+  const questions = new Set<string>();
+  const recommended = new Set<string>();
+  const named = new Set<string>();
+  for (const cell of cells) {
+    questions.add(cell.prompt_id);
+    const k = brandInCell(cell, key)?.k ?? 0;
+    if (k > 0) named.add(cell.prompt_id);
+    if (isWinPresence(k)) recommended.add(cell.prompt_id);
   }
-  return false;
+  return { questions: questions.size, recommended: recommended.size, named: named.size };
 }
 
 export interface FixInput {

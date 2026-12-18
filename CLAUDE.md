@@ -56,6 +56,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `packages/adapters`      | DataForSEO client and adapters, one per engine, writing the common answer record; cache keys, unique keys and tags                                                  |
 | `packages/extraction`    | Alias matcher, LLM interface, citation classification                                                                                                               |
 | `packages/onboarding`    | Guided project setup's rules, shared by the web app and the worker: sites as typed, domain and rival checks, alias, facts and prompt suggestions                    |
+| `packages/audit`         | The instant audit (step 10): question drafting, crawler check, rival pages, facts, fix scoring, the clock, the report as plain data and its page; no I/O            |
 | `packages/evidence`      | Evidence (step 09): stored answers parsed into a safe tree and rendered with step 05's highlights; the sanitiser, its tests and the answer styles                   |
 | `packages/db`            | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                                                             |
 | `packages/ui`            | Components and design tokens shared by the app and report pages                                                                                                     |

@@ -13,12 +13,16 @@ import { parseSiteInput } from './sites';
  */
 
 export const FACT_PAGES = ['home', 'about', 'pricing'] as const;
-export type FactPage = (typeof FACT_PAGES)[number];
+/** The five key pages an audit reads facts from (step 10; F1-06): the facts sheet's three, and two more. */
+export const KEY_PAGES = [...FACT_PAGES, 'services', 'contact'] as const;
+export type FactPage = (typeof KEY_PAGES)[number];
 
-/** Where the about and pricing pages usually are, tried in order on the site's final address. */
+/** Where the pages besides the home page usually are, tried in order on the site's final address. */
 export const FACT_PAGE_PATHS: Readonly<Record<Exclude<FactPage, 'home'>, readonly string[]>> = {
   about: ['/about', '/about-us', '/company'],
   pricing: ['/pricing', '/plans', '/price'],
+  services: ['/services', '/products', '/features'],
+  contact: ['/contact', '/contact-us', '/locations'],
 };
 
 /** What a `facts` request asks about (`setup_requests.params`): the site, as the domain check read it. */
@@ -58,7 +62,7 @@ List only facts the pages state about the company itself, in the pages' own word
 - founding_year: the four-digit year the company was founded, started or established;
 - other: another fact a buyer might check, such as a customer count or certification.
 
-For each fact, give the page it came from (home, about or pricing). Set sure to false when the page is unclear, the fact may be out of date, or it is a marketing claim rather than a plain fact. Never guess or add facts the pages do not state.`;
+For each fact, give the page it came from, by its name. Set sure to false when the page is unclear, the fact may be out of date, or it is a marketing claim rather than a plain fact. Never guess or add facts the pages do not state.`;
 
 export const FACTS_SCHEMA = {
   type: 'object',
@@ -74,7 +78,7 @@ export const FACTS_SCHEMA = {
         properties: {
           field: { type: 'string', enum: [...FACT_FIELDS] },
           value: { type: 'string' },
-          page: { type: 'string', enum: [...FACT_PAGES] },
+          page: { type: 'string', enum: [...KEY_PAGES] },
           sure: { type: 'boolean' },
         },
       },
@@ -185,7 +189,7 @@ export function readFactsResult(value: unknown): FactsResult | null {
   const tried = (pages as unknown[]).flatMap((item): FactPageRead[] => {
     const read = jsonRecord(item);
     const page = read?.page;
-    if (!read || typeof page !== 'string' || !(FACT_PAGES as readonly string[]).includes(page)) return [];
+    if (!read || typeof page !== 'string' || !(KEY_PAGES as readonly string[]).includes(page)) return [];
     const { url, status, reason } = read;
     if (typeof url !== 'string' || (status !== 'ok' && status !== 'not_checked')) return [];
     return [{ page: page as FactPage, url, status, reason: typeof reason === 'string' ? reason : null }];
