@@ -80,6 +80,7 @@ export function auditFindings(
   const mentions = brandMentions(answers);
 
   const share = (key: string): number => shareOfVoice(answers, key, { bootstrap: false }).value ?? 0;
+  const wins = (key: string): number => cells.filter((cell) => winsCell(cell, key)).length;
   const leader =
     mentions
       .filter((brand) => brand.key !== prospectKey)
@@ -88,6 +89,7 @@ export function auditFindings(
         (a, b) =>
           b.counts.recommended - a.counts.recommended ||
           share(b.key) - share(a.key) ||
+          wins(b.key) - wins(a.key) ||
           a.name.localeCompare(b.name),
       )[0] ?? null;
 

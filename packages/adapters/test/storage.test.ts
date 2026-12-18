@@ -176,6 +176,43 @@ describe('R2RawStore', () => {
     expect(calls[1]?.method).toBe('GET');
   });
 
+  it('deletes an object, and takes one that is already gone as deleted (step 10 section 4.6)', async () => {
+    const calls: Array<{ url: string; method: string; body: unknown; signed: string }> = [];
+    const answers = [
+      new Response(null, { status: 204 }),
+      new Response('', { status: 404 }),
+      new Response('', { status: 503 }),
+    ];
+    const fakeFetch = ((url: string | URL | Request, init?: RequestInit) => {
+      calls.push({
+        url: url instanceof Request ? url.url : url.toString(),
+        method: init?.method ?? 'GET',
+        body: init?.body,
+        signed: new Headers(init?.headers).get('authorization') ?? '',
+      });
+      return Promise.resolve(answers.shift()!);
+    }) as typeof fetch;
+    const store = new R2RawStore({
+      accountId,
+      accessKeyId: 'access-key-id',
+      secretAccessKey: 'not-a-real-secret',
+      bucket: 'cq-staging',
+      fetch: fakeFetch,
+    });
+    const key = 'raw/dataforseo/chatgpt/2026/12/15/t1.json';
+    await store.deleteFile(key);
+    await store.deleteFile(key);
+    await expect(store.deleteFile(key)).rejects.toThrow(/refused to delete .*HTTP 503/);
+    expect(calls).toHaveLength(3);
+    expect(calls[0]).toMatchObject({
+      url: `https://${accountId}.r2.cloudflarestorage.com/cq-staging/${key}`,
+      method: 'DELETE',
+      body: undefined,
+    });
+    expect(calls[0]?.signed).toContain('SignedHeaders=host;x-amz-content-sha256;x-amz-date');
+    await expect(store.deleteFile('raw/../secrets.json')).rejects.toThrow(RangeError);
+  });
+
   it('refuses keys that could leave the raw folder', async () => {
     const store = new MemoryRawStore();
     await expect(store.put('raw/../secrets.json', '{}')).rejects.toThrow(RangeError);
@@ -192,6 +229,10 @@ describe('R2RawStore', () => {
     });
     expect(await store.get(`screenshots/${WS}/${SHOT}.png`)).toBeNull();
     expect(await store.getFile('screenshots/none.png')).toBeNull();
+    await store.put('raw/t1.json', '{}');
+    await store.deleteFile('raw/t1.json');
+    await store.deleteFile(`screenshots/${WS}/${SHOT}.png`);
+    expect([store.objects.size, store.files.size]).toEqual([0, 0]);
   });
 });
 
@@ -214,5 +255,8 @@ describe('FolderRawStore', () => {
       contentType: 'image/png',
     });
     expect(await store.getFile(`screenshots/${WS}/none.png`)).toBeNull();
+    await store.deleteFile(`screenshots/${WS}/${SHOT}.png`);
+    await store.deleteFile(`screenshots/${WS}/${SHOT}.png`);
+    expect(await store.getFile(`screenshots/${WS}/${SHOT}.png`)).toBeNull();
   });
 });

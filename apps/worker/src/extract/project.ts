@@ -87,7 +87,8 @@ export async function loadProject(db: Db, projectId: string): Promise<LoadedProj
   const project = await projectForExtraction(db, projectId);
   if (!project) return null;
   const cache = new LearnedCache();
-  const extractor = new ProjectExtractor(project, { learned: cache.lookup });
+  // An audit finds its rivals in the answers, so an answer that names no tracked brand is read too.
+  const extractor = new ProjectExtractor(project, { learned: cache.lookup, everyAnswer: project.audit });
   return { project, extractor, cache };
 }
 

@@ -102,20 +102,32 @@ export function dnsResolver(options: ResolverOptions = {}): (host: string) => Pr
 /** A page read again after this long, so a check sees the site as it is now. */
 export const SETUP_PAGE_MAX_AGE_MS = 60_000;
 
+/** A page as read, with its structured data (JSON-LD), where an audit looks for FAQ markup. */
+export interface PageRead extends HomePageRead {
+  readonly jsonLd?: readonly unknown[];
+}
+
 /**
  * A page through the page fetcher, as guided setup reads it: stored in the page cache, with a
- * usage event for the workspace under `usageSource` (F8-21), re-read when the stored copy is older
- * than `maxAgeMs`.
+ * usage event for the workspace (and for a project, when an audit asks) under `usageSource`
+ * (F8-21), re-read when the stored copy is older than `maxAgeMs`.
  */
 export type SetupPageReader = (
   url: string,
   workspaceId: string,
   usageSource: string,
-) => Promise<HomePageRead>;
+  projectId?: string,
+) => Promise<PageRead>;
 
 export function fetcherPageReader(fetcher: FetcherDeps, maxAgeMs: number): SetupPageReader {
-  return async (url, workspaceId, usageSource) => {
-    const result = await fetchPage(fetcher, { url, workspaceId, usageSource, maxAgeMs });
+  return async (url, workspaceId, usageSource, projectId) => {
+    const result = await fetchPage(fetcher, {
+      url,
+      workspaceId,
+      usageSource,
+      maxAgeMs,
+      projectId: projectId ?? null,
+    });
     const stored = result.normalizedUrl
       ? await fetcher.store.cachedPage(result.normalizedUrl, fetcher.now())
       : null;
@@ -138,6 +150,7 @@ export function fetcherPageReader(fetcher: FetcherDeps, maxAgeMs: number): Setup
       finalUrl: stored.final_url ?? url,
       title: stored.title,
       text: stored.text,
+      jsonLd: stored.json_ld,
     };
   };
 }

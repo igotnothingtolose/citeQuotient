@@ -116,6 +116,21 @@ describe('AnthropicModel', () => {
     expect(body).not.toHaveProperty('tools');
   });
 
+  it('gives a call somebody waits for its own time limit, its retries included (step 10)', async () => {
+    const silent: typeof fetch = (_input, init) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+      });
+    const started = Date.now();
+    await expect(
+      new AnthropicModel({ apiKey: 'k', fetch: silent }).extract({ ...REQUEST, timeoutMs: 40 }),
+    ).rejects.toThrow();
+    await expect(
+      new GeminiModel({ apiKey: 'k', fetch: silent }).extract({ ...REQUEST, timeoutMs: 40 }),
+    ).rejects.toThrow();
+    expect(Date.now() - started).toBeLessThan(5_000);
+  });
+
   it('reports cut-off, refused and non-JSON output as invalid', async () => {
     for (const [text, stop, reason] of [
       ['{"brands": [', 'max_tokens', 'stopped: max_tokens'],

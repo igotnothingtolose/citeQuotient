@@ -8,7 +8,7 @@ import {
   statusAction,
   type DfsTask,
 } from '@cq/adapters';
-import { JOB_NAMES, type AnswerStatus } from '@cq/core';
+import type { AnswerStatus } from '@cq/core';
 import {
   findTask,
   pauseSubmissions,
@@ -18,13 +18,10 @@ import {
   retryAfterSearchError,
   storeAnswer,
 } from '@cq/db/pipeline';
-import {
-  redact,
-  type CollectJobData,
-  type ExtractJobData,
-  type NewJob,
-  type PipelineContext,
-} from './context';
+import { extractionJobs, redact, type CollectJobData, type PipelineContext } from './context';
+
+/** A Live call takes up to two minutes; a task asked again that way is left to it this long. */
+export const LIVE_ANSWER_MS = 150_000;
 
 export type CollectOutcome =
   /** No task of ours has this id or tag, such as step 02's leftovers: DataForSEO is not called. */
@@ -36,6 +33,8 @@ export type CollectOutcome =
   | { readonly outcome: 'waiting'; readonly taskId: string }
   /** A search engine error (40101) on the first attempt: one retry was queued. */
   | { readonly outcome: 'retried'; readonly taskId: string; readonly retryId: string }
+  /** The same, while an audit's Live re-request for the task is on its way: that is the retry (F1-08). */
+  | { readonly outcome: 'left_to_live'; readonly taskId: string }
   | {
       readonly outcome: 'stored';
       readonly taskId: string;
@@ -95,6 +94,9 @@ export async function collectTask(ctx: PipelineContext, job: CollectJobData): Pr
   await ctx.raw.put(key, body);
 
   if (action === 'retry_once' && task.attempt < 2) {
+    // A new attempt would take the waiting runs with it, away from the Live answer about to come.
+    const asked = task.live_at === null ? null : now.getTime() - new Date(task.live_at).getTime();
+    if (asked !== null && asked < LIVE_ANSWER_MS) return { outcome: 'left_to_live', taskId: task.id };
     const retryId = await retryAfterSearchError(
       ctx.db,
       task,
@@ -116,17 +118,7 @@ export async function collectTask(ctx: PipelineContext, job: CollectJobData): Pr
     now,
   });
 
-  const jobs: NewJob<ExtractJobData>[] = [];
-  const projects = new Set<string>();
-  for (const link of stored.answered) {
-    if (projects.has(link.projectId)) continue;
-    projects.add(link.projectId);
-    jobs.push({
-      name: JOB_NAMES.extract,
-      jobId: `extract-${stored.answerId}-${link.projectId}`,
-      data: { answerId: stored.answerId, projectId: link.projectId, workspaceId: link.workspaceId },
-    });
-  }
+  const jobs = extractionJobs(stored.answerId, stored.answered);
   await ctx.enqueue.extract(jobs);
   return {
     outcome: 'stored',

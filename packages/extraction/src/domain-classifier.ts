@@ -56,6 +56,7 @@ export interface DomainClassification {
 export async function classifyDomains(
   model: LanguageModel,
   sites: readonly string[],
+  options: { readonly timeoutMs?: number } = {},
 ): Promise<DomainClassification> {
   const wanted = [
     ...new Set(sites.map((site) => site.trim().toLowerCase()).filter((site) => site !== '')),
@@ -71,6 +72,7 @@ export async function classifyDomains(
         input: chunk.join('\n'),
         schema: DOMAIN_SCHEMA,
         maxOutputTokens: 2048,
+        ...options,
       });
       calls.push(callOf(outcome));
       const parsed = outcome.status === 'ok' ? DOMAIN_OUTPUT.safeParse(outcome.json) : null;

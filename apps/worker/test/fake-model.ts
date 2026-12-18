@@ -55,7 +55,7 @@ export class FakeModel implements LanguageModel {
     return Promise.resolve(this.answer(request, 'realtime'));
   }
 
-  reason(): Promise<LlmOutcome> {
+  reason(_request: JsonRequest): Promise<LlmOutcome> {
     return Promise.reject(new Error('not used by extraction'));
   }
 

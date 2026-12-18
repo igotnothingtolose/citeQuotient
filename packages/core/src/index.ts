@@ -12,3 +12,4 @@ export * from './extraction';
 export * from './metrics';
 export * from './plans';
 export * from './csv';
+export * from './text';

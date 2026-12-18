@@ -13,6 +13,38 @@ export function fixtureTask(engine: Engine): DfsTask {
   return JSON.parse(readFileSync(new URL(`A01_${engine}_r1.json`, RAW), 'utf8')) as DfsTask;
 }
 
+/**
+ * A finished task whose answer says `markdown` and cites `urls`, in the shape of the stored real one
+ * for its engine. Null is a Google page without an AI Overview.
+ */
+export function answerTask(
+  engine: Engine,
+  id: string,
+  body: Readonly<Record<string, unknown>>,
+  markdown: string | null,
+  urls: readonly string[] = [],
+): DfsTask {
+  const stored = fixtureTask(engine);
+  const sources = urls.map((url) => ({ url, domain: new URL(url).hostname, title: null }));
+  const google = engine === 'ai_overview' || engine === 'ai_mode';
+  return {
+    ...stored,
+    id,
+    data: { ...(stored.data ?? {}), ...body },
+    result: [
+      {
+        keyword: body.keyword,
+        location_code: body.location_code,
+        language_code: body.language_code,
+        datetime: '2026-12-18 10:03:00 +00:00',
+        ...(google
+          ? { items: markdown === null ? [] : [{ type: 'ai_overview', markdown, references: sources }] }
+          : { model: engine === 'chatgpt' ? 'gpt-6' : '3.5 Flash-Lite', markdown, sources, items: [] }),
+      },
+    ],
+  };
+}
+
 export interface FakeCall {
   readonly method: string;
   readonly path: string;
@@ -40,6 +72,11 @@ export class FakeDataForSeo {
   });
   /** Replaces the whole task_post answer, such as a 40200 refusal or a lost connection. */
   postCall: ((engine: Engine) => Response | Promise<Response>) | null = null;
+  /** The answer to one Live call (step 10): the task, a whole response, or an error that loses the answer. */
+  liveTask: (body: Body, engine: Engine) => DfsTask | Response | Promise<DfsTask | Response> = (
+    body,
+    engine,
+  ) => ({ ...fixtureTask(engine), id: randomUUID(), cost: 0.004, data: body });
   balance: number | null = 50;
   /** Failed pingbacks in the account's error log, per API section. */
   errorLog: Array<Body & { readonly api: string }> = [];
@@ -61,6 +98,12 @@ export class FakeDataForSeo {
           return answer;
         });
         return json({ status_code: 20000, status_message: 'Ok.', cost: tasks.length * 0.0012, tasks });
+      }
+      if (method === 'POST' && url.pathname === ENDPOINTS[engine].live) {
+        const [task] = body as Body[];
+        const answer = await this.liveTask(task ?? {}, engine);
+        if (answer instanceof Response) return answer;
+        return json({ status_code: 20000, status_message: 'Ok.', cost: answer.cost ?? 0, tasks: [answer] });
       }
       const getPrefix = ENDPOINTS[engine].get('');
       if (method === 'GET' && url.pathname.startsWith(getPrefix)) {
@@ -115,6 +158,11 @@ export class FakeDataForSeo {
 
   postsTo(engine: Engine): FakeCall[] {
     return this.calls.filter((call) => call.method === 'POST' && call.path === ENDPOINTS[engine].post);
+  }
+
+  lives(): FakeCall[] {
+    const paths = new Set(ENGINES.map((engine) => ENDPOINTS[engine].live));
+    return this.calls.filter((call) => call.method === 'POST' && paths.has(call.path));
   }
 
   gets(): FakeCall[] {

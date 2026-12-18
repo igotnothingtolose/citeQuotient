@@ -9,7 +9,7 @@ import {
   tagFor,
   type DfsTask,
 } from '@cq/adapters';
-import { ENGINES, type Engine } from '@cq/core';
+import { ENGINES, type Engine, type ProviderQueue } from '@cq/core';
 import {
   claimTasks,
   failTasks,
@@ -184,7 +184,7 @@ async function postBatch(
   return { posted: posted.length, backedOff: backOff.length, failed, unknown, paused: pause !== null };
 }
 
-interface Pause {
+export interface Pause {
   readonly kind: 'payment_required' | 'ip_not_allowed';
   readonly code: number;
   readonly message: string;
@@ -237,7 +237,7 @@ async function refusedCall(
  * while paused (`collection_paused`); a founder resumes from /admin once the balance or the
  * allow-list is fixed.
  */
-async function pauseFor(ctx: PipelineContext, pause: Pause, now: Date): Promise<void> {
+export async function pauseFor(ctx: PipelineContext, pause: Pause, now: Date): Promise<void> {
   await pauseSubmissions(ctx.db, { code: pause.code, message: pause.message }, now);
   const message =
     pause.kind === 'payment_required'
@@ -248,7 +248,7 @@ async function pauseFor(ctx: PipelineContext, pause: Pause, now: Date): Promise<
 }
 
 /** What DataForSEO charged for the task; the list price when its answer did not say (S04-02). */
-function costOf(result: DfsTask, queue: PostQueue, engine: Engine): number {
+export function costOf(result: DfsTask, queue: ProviderQueue, engine: Engine): number {
   return typeof result.cost === 'number' && Number.isFinite(result.cost) && result.cost >= 0
     ? microsFromDollars(result.cost)
     : PRICE_MICROS[queue][engine];

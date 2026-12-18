@@ -249,16 +249,20 @@ export function robotsVerdict(
   return 'allowed';
 }
 
+/** A site's robots.txt, from the day's copy or read now and kept for the day. */
+export async function robotsFile(deps: FetcherDeps, target: URL, now: Date): Promise<RobotsRecord> {
+  const kept = await deps.store.cachedRobots(target.origin, now);
+  if (kept) return kept;
+  const { record, keepMs } = await readRobots(deps, target);
+  await deps.store.saveRobots(target.origin, record, now, keepMs);
+  return record;
+}
+
 /** Asks robots.txt about each URL the fetch reaches, reading each origin's file once a day. */
-function robotsChecker(deps: FetcherDeps, now: Date): (target: URL) => Promise<string | null> {
+export function robotsChecker(deps: FetcherDeps, now: Date): (target: URL) => Promise<string | null> {
   const seen = new Map<string, RobotsRecord>();
   return async (target) => {
-    let record = seen.get(target.origin) ?? (await deps.store.cachedRobots(target.origin, now));
-    if (!record) {
-      const read = await readRobots(deps, target);
-      record = read.record;
-      await deps.store.saveRobots(target.origin, record, now, read.keepMs);
-    }
+    const record = seen.get(target.origin) ?? (await robotsFile(deps, target, now));
     seen.set(target.origin, record);
     const verdict = robotsVerdict(record, robotsPath(target));
     return verdict === 'allowed' ? null : verdict;

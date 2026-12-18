@@ -172,7 +172,14 @@ export class ProjectExtractor {
 
   constructor(
     project: ExtractionProject,
-    private readonly options: { readonly learned?: (site: string) => LearnedSource | undefined } = {},
+    private readonly options: {
+      readonly learned?: (site: string) => LearnedSource | undefined;
+      /**
+       * No answer is skipped (an audit, step 10): who is named when the prospect is not is what its
+       * rivals, lost questions and share of voice are made of, so the model reads those answers too.
+       */
+      readonly everyAnswer?: boolean;
+    } = {},
   ) {
     this.brands = new Map(project.brands.map((brand) => [brand.id, brand]));
     this.matcher = new AliasMatcher(project.brands);
@@ -329,7 +336,7 @@ export class ProjectExtractor {
   }
 
   private skipRule(answer: AnswerInput, alias: MatchResult): boolean {
-    if (answer.engine !== 'chatgpt') return false;
+    if (this.options.everyAnswer || answer.engine !== 'chatgpt') return false;
     if (alias.mentions.length > 0 || alias.review.length > 0) return false;
     // ChatGPT's own brand list must agree that no tracked brand is named.
     return answer.providerBrandEntities.every((entity) => {

@@ -48,6 +48,27 @@ describe('rivals found in the answers (F1-17: none given)', () => {
     expect(rivals.map((rival) => rival.answers)).toEqual([7, 6, 5, 4, 3]);
   });
 
+  it('are one brand each, however the answers spell it', () => {
+    const answers = [
+      answer(1, named('Zoho CRM', 1), named('HubSpot', 2)),
+      answer(2, named('Zoho', 1), named('HubSpot CRM', 2)),
+      // Both spellings in one answer are one mention.
+      answer(3, named('Zoho CRM', 1), named('Zoho', 2)),
+      answer(4, named('Zoho CRM', 1)),
+    ];
+    expect(foundRivals(answers, 'corvana', 'CRM software')).toEqual([
+      { name: 'Zoho CRM', names: ['Zoho CRM', 'Zoho'], answers: 4 },
+      { name: 'HubSpot', names: ['HubSpot', 'HubSpot CRM'], answers: 2 },
+    ]);
+    // Outside the category the word is part of the name.
+    expect(foundRivals(answers, 'corvana', 'accounting software').map((rival) => rival.name)).toEqual([
+      'Zoho CRM',
+      'Zoho',
+      'HubSpot',
+      'HubSpot CRM',
+    ]);
+  });
+
   it('keep a brand named once only when there are few', () => {
     expect(foundRivals([answer(1, named('PipeLoop', 1))], 'corvana').map((rival) => rival.name)).toEqual([
       'PipeLoop',

@@ -21,6 +21,11 @@ export interface StoreAnswerInput {
   readonly rawBytes: number;
   /** What the task cost when it was posted (decision S04-02). */
   readonly costMicros: number;
+  /**
+   * DataForSEO's id of the Live call that gave this answer (step 10): the task takes it, so a
+   * screenshot of the answer shows this one, and the first request's own answer is not collected.
+   */
+  readonly liveTaskId?: string;
   readonly now: Date;
 }
 
@@ -65,11 +70,14 @@ export async function storeAnswer(db: Db, input: StoreAnswerInput): Promise<Stor
     if (!answerId) throw new Error('the answer was neither stored nor found');
 
     // A task adopted by its tag never learned what its post cost: it takes the answer's cost.
+    const live = inserted ? (input.liveTaskId ?? null) : null;
     await tx`
       update public.tasks
       set state = 'collected', fetched_at = ${iso(now)}, status_code = ${parsed.status_code},
           status_message = ${parsed.status_message},
-          cost_micros = case when cost_micros = 0 then ${input.costMicros}::bigint else cost_micros end
+          cost_micros = case when cost_micros = 0 then ${input.costMicros}::bigint else cost_micros end,
+          provider_task_id = coalesce(${live}::text, provider_task_id),
+          posted_at = case when ${live}::text is null then posted_at else coalesce(posted_at, ${iso(now)}::timestamptz) end
       where id = ${task.id}`;
     const answered = await tx<AnsweredLink[]>`
       update public.answer_links

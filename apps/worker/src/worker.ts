@@ -28,16 +28,24 @@ export const CONCURRENCY = {
   submit: 1,
   /** task_get calls in parallel; DataForSEO allows 2,000 calls a minute. */
   collect: 10,
-  /** Answers extracted at once; each makes at most two LLM calls in real time (SP-19). */
-  extract: 4,
+  /**
+   * Answers extracted at once; each makes at most two LLM calls in real time (SP-19) and mostly waits
+   * for them. An audit's 240 answers are read within minutes of coming in (step 10).
+   */
+  extract: 12,
   /** One scheduled job at a time: a project's week is computed by one worker. */
   metrics: 1,
   /** Pages from many sites at once; each site is asked once per page. */
   fetch: 5,
+  /**
+   * Looks for audits with something due. A look that finds an audit to prepare or score holds its
+   * slot until that is done, while the next looks go on (step 10).
+   */
+  report: 20,
   alert: 1,
 } as const satisfies Partial<Record<QueueName, number>>;
 
-/** The queues a processor works; report and billing-sync come later. */
+/** The queues a processor works; billing-sync comes with step 15. */
 export const PROCESSED_QUEUES = Object.keys(CONCURRENCY) as QueueName[];
 
 /** A repeatable job's timing: every so many milliseconds, or a cron pattern in UTC. */
@@ -47,6 +55,8 @@ export type ScheduleTiming = { readonly every: number } | { readonly pattern: st
 export const SETUP_EVERY_MS = 2_000;
 /** How often the screenshot job looks for requests from the evidence card (step 09). */
 export const SCREENSHOTS_EVERY_MS = 5_000;
+/** How often the audit job looks for audits with something due (step 10): the clock of the 10 minutes. */
+export const AUDITS_EVERY_MS = 3_000;
 
 /** Repeatable jobs (SP-08): step 13 adds the report schedule. */
 export const SCHEDULES = [
@@ -65,6 +75,8 @@ export const SCHEDULES = [
   { queue: 'fetch', name: JOB_NAMES.setupDue, every: SETUP_EVERY_MS },
   /** A member waits on the card for these, so they are looked for every 5 seconds (step 09). */
   { queue: 'fetch', name: JOB_NAMES.screenshotsDue, every: SCREENSHOTS_EVERY_MS },
+  /** Every running audit's next step: prepare, submit, Live, close, score, publish (step 10). */
+  { queue: 'report', name: JOB_NAMES.auditsDue, every: AUDITS_EVERY_MS },
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
@@ -83,6 +95,8 @@ export interface PipelineSetup {
   readonly setupDue?: () => Promise<unknown>;
   /** Screenshots on request from the evidence card (step 09 section 4.3). */
   readonly screenshotsDue?: () => Promise<unknown>;
+  /** The instant audits with something due (step 10 section 4.1). */
+  readonly auditsDue?: (ctx: PipelineContext) => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
   readonly models?: ExtractionModels;
   /** Sends a job's error to Sentry (errors only, S01-12). */
@@ -110,7 +124,7 @@ export interface StartedWorker {
 
 /**
  * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the processors of
- * steps 04 to 07 and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * steps 04 to 10 and their schedules. Throws when Redis cannot be reached, so the platform restarts
  * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
@@ -161,6 +175,9 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
         return unknownJob(job);
       };
     }
+    const { auditsDue } = setup;
+    if (auditsDue)
+      processors.report = (job) => (job.name === JOB_NAMES.auditsDue ? auditsDue(ctx) : unknownJob(job));
     const reporter = throttledReporter(setup.report);
     for (const [name, processor] of Object.entries(processors) as [
       QueueName,
@@ -320,6 +337,7 @@ function enqueueOn(queues: ReadonlyMap<QueueName, Queue>): Enqueue {
     );
   };
   return {
+    submit: (jobs) => add('submit', jobs),
     collect: (jobs) => add('collect', jobs),
     extract: (jobs) => add('extract', jobs),
   };

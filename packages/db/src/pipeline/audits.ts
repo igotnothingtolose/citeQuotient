@@ -4,6 +4,7 @@ import {
   AUDIT_LINK_DAYS,
   ENGINES,
   RUNS_PER_CHECK,
+  storableText,
   type AnswerStatus,
   type AuditPdfState,
   type AuditState,
@@ -37,7 +38,13 @@ export const AUDIT_STAGE_ATTEMPTS = 3;
 export const AUDIT_PDF_STALE_MS = 2 * MINUTE_MS;
 export const AUDIT_PDF_ATTEMPTS = 3;
 
-const json = (db: Db, value: unknown) => db.json(value as Parameters<Db['json']>[0]);
+/** Page and answer text cut to a length can hold characters jsonb refuses, so they are dropped. */
+const json = (db: Db, value: unknown) =>
+  db.json(
+    JSON.parse(
+      JSON.stringify(value, (_key, each: unknown) => (typeof each === 'string' ? storableText(each) : each)),
+    ) as Parameters<Db['json']>[0],
+  );
 
 /** Whole seconds from an audit's start, for its timing log. */
 const secondsFrom = (start: Date, now: Date): number =>
@@ -64,7 +71,9 @@ export interface DueAudit {
   readonly pdfAttempts: number;
   readonly pdfClaimedAt: Date | null;
   readonly requested: number;
+  /** Answers that came back, "no answer" and "no AI Overview" included. */
   readonly answered: number;
+  /** Requests that ended without one: refused, or a search error twice. */
   readonly failed: number;
   readonly extracted: number;
 }
@@ -272,31 +281,36 @@ export interface AuditDraft {
     readonly value: string;
     readonly url: string | null;
   }[];
-  /** The names the prospect goes by, in the shape `private.add_setup_aliases` reads. */
-  readonly aliases: readonly {
-    readonly alias: string;
-    readonly match_case: boolean;
-    readonly context_words: readonly string[];
+  /** The names the prospect and the rivals typed at intake go by, per brand as the audit stores it. */
+  readonly names: readonly {
+    readonly brand: string;
+    /** In the shape `private.add_setup_aliases` reads. */
+    readonly aliases: readonly {
+      readonly alias: string;
+      readonly match_case: boolean;
+      readonly context_words: readonly string[];
+    }[];
   }[];
   /** Seconds from the start at which the questions and the site check were done. */
   readonly times: Readonly<Record<string, unknown>>;
 }
 
 /**
- * Ends the drafting stage: the questions become the hidden project's prompts, the prospect's names
- * and facts its brand and facts sheet, and the audit goes on to collect answers, or waits for its
- * questions to be edited. False when the audit has moved on or gone.
+ * Ends the drafting stage: the questions become the hidden project's prompts, the names its brands'
+ * aliases, the site's facts its facts sheet, and the audit goes on to collect answers, or waits for
+ * its questions to be edited. False when the audit has moved on or gone.
  */
 export async function saveAuditDraft(db: Db, auditId: string, draft: AuditDraft): Promise<boolean> {
   return atomic(db, async (tx) => {
     const [audit] = await tx<{ workspace_id: string; project_id: string; state: AuditState }[]>`
       select workspace_id, project_id, state from public.audits where id = ${auditId} for update`;
     if (audit?.state !== 'drafting') return false;
-    const [client] = await tx<{ id: string }[]>`
-      select id from public.brands
-      where project_id = ${audit.project_id} and role = 'client' and parent_brand_id is null`;
-    if (client && draft.aliases.length > 0)
-      await tx`select private.add_setup_aliases(${audit.workspace_id}, ${client.id}, ${json(tx, draft.aliases)})`;
+    if (draft.names.length > 0)
+      await tx`
+        select private.add_setup_aliases(b.workspace_id, b.id, n.aliases)
+        from jsonb_to_recordset(${json(tx, draft.names)}) as n(brand text, aliases jsonb)
+        join public.brands b
+          on b.project_id = ${audit.project_id} and b.parent_brand_id is null and b.name = n.brand`;
     if (draft.facts.length > 0)
       await tx`
         insert into public.facts (workspace_id, project_id, field, value, source, source_url)
@@ -422,39 +436,69 @@ export async function answeredRuns(db: Db, auditId: string): Promise<string[]> {
 
 // The straggler rule (F1-08) ------------------------------------------------------------------------
 
+/** A task to ask for again in Live mode. */
+export interface LiveTask extends CollectTarget {
+  /** It was still waiting to be posted: nothing is on its way if the Live call fails. */
+  readonly unposted: boolean;
+}
+
 /**
  * Takes an audit's missing answers to ask for again in Live mode, once per audit and once per task:
  * a Live answer is paid for twice over, and another audit waiting for the same task gets this one's.
  * A task still waiting to be posted is taken off the queue. Null when the audit has had its turn.
  */
-export async function claimLiveTasks(db: Db, auditId: string, now: Date): Promise<CollectTarget[] | null> {
+export async function claimLiveTasks(db: Db, auditId: string, now: Date): Promise<LiveTask[] | null> {
   return atomic(db, async (tx) => {
     const [audit] = await tx<{ started_at: Date }[]>`
       update public.audits set live_at = ${iso(now)}
       where id = ${auditId} and state = 'collecting' and submitted_at is not null and live_at is null
       returning started_at`;
     if (!audit) return null;
-    const rows = await tx<CollectTarget[]>`
-      update public.tasks
-      set live_at = ${iso(now)},
-          claimed_at = case when state = 'pending' then ${iso(now)}::timestamptz else claimed_at end,
-          state = case when state = 'pending' then 'posting'::public.task_state else state end
-      where live_at is null and state <> 'collected'
-        and id in (
-          select l.task_id from public.answer_links l
-          where l.audit_id = ${auditId} and l.answer_id is null
-        )
-      returning ${tx.unsafe(COLLECT_TARGET)}`;
+    const missing = tx`
+      live_at is null and id in (
+        select l.task_id from public.answer_links l where l.audit_id = ${auditId} and l.answer_id is null
+      )`;
+    // A task is off the queue before anything else could post it.
+    const unposted = await tx<LiveTask[]>`
+      update public.tasks set live_at = ${iso(now)}, claimed_at = ${iso(now)}, state = 'posting'
+      where state = 'pending' and ${missing}
+      returning ${tx.unsafe(COLLECT_TARGET)}, true as unposted`;
+    const posted = await tx<LiveTask[]>`
+      update public.tasks set live_at = ${iso(now)}
+      where state <> 'collected' and ${missing}
+      returning ${tx.unsafe(COLLECT_TARGET)}, false as unposted`;
+    const rows = [...posted, ...unposted];
     await noteAuditTimes(tx, auditId, { live: secondsFrom(audit.started_at, now), live_asked: rows.length });
-    return [...rows];
+    return rows;
   });
 }
 
 /**
- * Adds what a Live re-request cost to its task, and to its answer when the first request's came back
- * meanwhile. Returns what the task has cost in all.
+ * Questions that were never posted and that Live did not answer either: they go back on the queue for
+ * whoever still waits for them, and end here when only closed audits asked.
  */
-export async function recordLiveCost(db: Db, taskId: string, costMicros: number): Promise<number> {
+export async function giveBackLiveTasks(db: Db, taskIds: readonly string[]): Promise<void> {
+  if (taskIds.length === 0) return;
+  await db`
+    update public.tasks t
+    set claimed_at = null, status_message = 'No answer in Live mode.',
+        state = case when exists (
+          select 1 from public.answer_links l
+          left join public.audits a on a.id = l.audit_id
+          where l.task_id = t.id and l.answer_id is null and (a.id is null or a.state = 'collecting')
+        ) then 'pending' else 'failed' end::public.task_state
+    where t.id = any(${db.array([...taskIds])}::uuid[]) and t.state = 'posting' and t.provider_task_id is null`;
+}
+
+/**
+ * Adds what a Live re-request cost to its task, and to its answer when the first request's came back
+ * meanwhile. Returns what the task has cost in all, and whether it already has its answer.
+ */
+export async function recordLiveCost(
+  db: Db,
+  taskId: string,
+  costMicros: number,
+): Promise<{ readonly costMicros: number; readonly answered: boolean }> {
   return atomic(db, async (tx) => {
     const [task] = await tx<{ cost_micros: number }[]>`
       update public.tasks set cost_micros = cost_micros + ${costMicros} where id = ${taskId}
@@ -466,7 +510,7 @@ export async function recordLiveCost(db: Db, taskId: string, costMicros: number)
       tx,
       answers.map((row) => row.id),
     );
-    return Number(task?.cost_micros ?? costMicros);
+    return { costMicros: Number(task?.cost_micros ?? costMicros), answered: answers.length > 0 };
   });
 }
 
@@ -497,13 +541,17 @@ export async function closeAudit(db: Db, auditId: string, now: Date): Promise<Cl
         last: number | null;
       }[]
     >`
-      select l.engine, count(*)::int as requested, count(l.answer_id)::int as answered,
+      select l.engine, count(*)::int as requested, count(n.id)::int as answered,
              (count(*) filter (where t.live_at is not null))::int as live,
              extract(epoch from percentile_disc(0.5) within group (order by l.answered_at)
+                                  filter (where n.id is not null)
                                 - ${iso(audit.started_at)}::timestamptz)::int as median,
-             extract(epoch from max(l.answered_at) - ${iso(audit.started_at)}::timestamptz)::int as last
+             extract(epoch from max(l.answered_at) filter (where n.id is not null)
+                                - ${iso(audit.started_at)}::timestamptz)::int as last
       from public.answer_links l
       join public.tasks t on t.id = l.task_id
+      -- A search error stored after its retry is not an answer that came back.
+      left join public.answers n on n.id = l.answer_id and n.status <> 'error'
       where l.audit_id = ${auditId}
       group by l.engine
       order by l.engine`;
@@ -519,6 +567,17 @@ export async function closeAudit(db: Db, auditId: string, now: Date): Promise<Cl
           answers_returned = ${returned}, timing = timing || ${json(tx, times)},
           stage_claimed_at = null, stage_attempts = 0
       where id = ${auditId}`;
+    // A question still waiting to be posted (a pause, an hourly limit) would be paid for and read by
+    // nobody, unless another run waits for the same answer.
+    await tx`
+      update public.tasks t
+      set state = 'failed', status_message = 'The audit closed before this was posted.'
+      where t.state = 'pending'
+        and t.id in (select l.task_id from public.answer_links l where l.audit_id = ${auditId})
+        and not exists (
+          select 1 from public.answer_links o
+          where o.task_id = t.id and o.answer_id is null and o.audit_id is distinct from ${auditId}
+        )`;
     return { requested, returned };
   });
 }
@@ -555,7 +614,10 @@ export interface AuditRunRow {
   readonly extraction: { readonly status: ExtractionStatus; readonly llm: unknown } | null;
 }
 
-/** Every requested run of an audit, returned or not, in the order of its questions' ids. */
+/**
+ * Every requested run of an audit, returned or not, in the order of its questions' ids. An answer
+ * that came in after the audit closed is not one of its answers (F1-08).
+ */
 export async function auditRuns(db: Db, auditId: string): Promise<AuditRunRow[]> {
   const rows = await db<
     {
@@ -576,8 +638,10 @@ export async function auditRuns(db: Db, auditId: string): Promise<AuditRunRow[]>
     select l.prompt_version_id, l.engine, l.run_index, n.id as answer_id, n.status, n.model_label, n.markdown,
            n.citations, n.provider_brand_entities, n.captured_at, x.status as extraction_status, x.llm
     from public.answer_links l
-    left join public.answers n on n.id = l.answer_id
-    left join public.extractions x on x.answer_id = l.answer_id and x.project_id = l.project_id
+    join public.audits a on a.id = l.audit_id
+    left join public.answers n
+      on n.id = l.answer_id and (a.closed_at is null or l.answered_at <= a.closed_at)
+    left join public.extractions x on x.answer_id = n.id and x.project_id = l.project_id
     where l.audit_id = ${auditId}
     order by l.prompt_version_id, l.engine, l.run_index`;
   return rows.map((row) => {

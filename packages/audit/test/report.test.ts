@@ -310,7 +310,7 @@ describe('audits that go differently (F1-17, section 4.9)', () => {
     const built = build({
       ...untracked,
       rivals: found.map((brand) => ({
-        id: brand.key,
+        id: `name:${brand.name.toLowerCase()}`,
         name: brand.name,
         role: 'rival' as const,
         aliases: [],
@@ -337,6 +337,18 @@ describe('audits that go differently (F1-17, section 4.9)', () => {
     );
   });
 
+  it('answers the model could not read count for the brands we know, and the method says so (SP-35)', () => {
+    const unread = withRuns((run) =>
+      run.engine === 'gemini' && run.prompt_id === 'q01' && run.extraction
+        ? { ...run, extraction: { ...run.extraction, status: 'llm_failed' } }
+        : run,
+    );
+    expect(build(unread).method.notes[0]).toContain(
+      '3 answers were read for known brand names only, so other brands, sentiment and phrases in them are not counted.',
+    );
+    expect(report.method.notes[0]).not.toContain('known brand names only');
+  });
+
   it('one slow engine: the report publishes with what came back, engine by engine', () => {
     const slow = withRuns((run) =>
       run.engine === 'gemini'
@@ -345,9 +357,46 @@ describe('audits that go differently (F1-17, section 4.9)', () => {
     );
     const built = build(slow);
     expect(built.method.notes[0]).toContain('Gemini 0 of 60');
+    // Its answers are in no figure, so the share of voice does not say they are.
+    expect(built.shareOfVoice.note).toContain(
+      'answers from ChatGPT, Google AI Overviews and Google AI Mode, leaving out',
+    );
     expect(built.shareOfVoice.rows[0]?.engines[1]?.value).toBeNull();
     expect(built.shareOfVoice.rows[0]?.engines[1]?.text).not.toContain('0.0%');
     expect(built.headline).toMatch(/^AI recommends PipeLoop in \d+ of 19 buyer questions\./);
+  });
+
+  it('two rivals named equally often: the one that wins the questions leads, in every block', () => {
+    // Briskly is named wherever PipeLoop is, right after it, and nowhere else.
+    const level = withRuns((run) => {
+      const pipeLoop = run.extraction?.brands.find((brand) => brand.brand_id === SAMPLE_BRANDS.pipeloop);
+      if (!run.extraction) return run;
+      const second = pipeLoop && {
+        ...pipeLoop,
+        brand_id: SAMPLE_BRANDS.briskly,
+        name: 'Briskly',
+        position: 2,
+      };
+      return {
+        ...run,
+        extraction: {
+          ...run.extraction,
+          brands: pipeLoop && second ? [{ ...pipeLoop, position: 1 }, second] : [],
+        },
+      };
+    });
+    const built = build(level);
+    expect(built.headline).toMatch(/^AI recommends PipeLoop in \d+ of 19 buyer questions\./);
+    expect(built.tiles[0]!.note).toBe('PipeLoop leads with 50.0%');
+    expect(built.shareOfVoice.rows.slice(0, 2).map((row) => row.name)).toEqual(['PipeLoop', 'Briskly']);
+  });
+
+  it('few third-party pages cited: the method says how many were checked', () => {
+    const checked = (count: number): string | undefined =>
+      build({ ...corvanaAudit, pages: corvanaAudit.pages.slice(0, count) }).method.notes[2];
+    expect(checked(0)).toMatch(/^The answers cite no third-party page to check\. Facts are/);
+    expect(checked(1)).toMatch(/^The most-cited third-party page is read and checked\. Facts are/);
+    expect(checked(2)).toMatch(/^The 2 most-cited third-party pages are read and checked\. Facts are/);
   });
 
   it('robots.txt that timed out: “could not check”, and no fix made of it', () => {

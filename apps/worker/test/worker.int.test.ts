@@ -83,7 +83,15 @@ describe('startWorker (needs Redis)', () => {
         pipeline: { context: h.ctx, report: () => undefined, schedules: false },
       });
       expect([...worker.workers.keys()].sort()).toEqual(['alert', 'collect', 'extract', 'metrics', 'submit']);
-      expect(PROCESSED_QUEUES).toEqual(['submit', 'collect', 'extract', 'metrics', 'fetch', 'alert']);
+      expect(PROCESSED_QUEUES).toEqual([
+        'submit',
+        'collect',
+        'extract',
+        'metrics',
+        'fetch',
+        'report',
+        'alert',
+      ]);
       const collect = worker.queues.get('collect') as Queue;
       // As the pingback service adds it (apps/pingback/src/pingbacks.ts).
       const job = await collect.add(

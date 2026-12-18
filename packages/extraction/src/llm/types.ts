@@ -26,6 +26,11 @@ export interface JsonRequest {
   readonly schema: JsonSchema;
   /** Room for the output (and any thinking, which counts toward it). */
   readonly maxOutputTokens: number;
+  /**
+   * How long the call may take, its own retries included, when somebody waits for it (an audit):
+   * shorter than the client's limit. Batches do not read it.
+   */
+  readonly timeoutMs?: number;
 }
 
 export interface LlmUsage {

@@ -271,6 +271,12 @@ describe('ProjectExtractor: failures, retries and the skip rule', () => {
     await extractor.extractNow({ ...chatgpt, providerBrandEntities: [{ title: 'Corvana CRM' }] }, disagree);
     expect(disagree.requests).toHaveLength(1);
 
+    // An audit reads every answer: who is named when the prospect is not is what it is about (step 10).
+    const audit = new ScriptedModel([{ brands: [], claims: [] }]);
+    const read = await new ProjectExtractor(PROJECT, { everyAnswer: true }).extractNow(chatgpt, audit);
+    expect(audit.requests).toHaveLength(1);
+    expect(read.llm.skipped).toBe(false);
+
     // Other engines always go through the LLM, which may find a brand the alias list misses.
     const gemini = new ScriptedModel([{ brands: [], claims: [] }]);
     await extractor.extractNow({ ...chatgpt, engine: 'gemini' }, gemini);

@@ -197,10 +197,12 @@ export interface CollectTarget extends PostableTask {
   readonly cache_key: string;
   readonly cost_micros: number;
   readonly posted_at: string | null;
+  /** When an audit asked for the same answer again in Live mode (step 10); null for other tasks. */
+  readonly live_at: string | null;
 }
 
 /** The columns of a `CollectTarget`. */
-export const COLLECT_TARGET = `${POSTABLE}, provider, provider_task_id, state, cache_key, cost_micros::float8 as cost_micros, posted_at`;
+export const COLLECT_TARGET = `${POSTABLE}, provider, provider_task_id, state, cache_key, cost_micros::float8 as cost_micros, posted_at, live_at`;
 
 export type FoundTask =
   | { readonly found: 'ours'; readonly task: CollectTarget }
