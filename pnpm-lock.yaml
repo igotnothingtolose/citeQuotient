@@ -363,6 +363,9 @@ importers:
       '@cq/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
+      '@cq/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
       '@cq/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -774,6 +777,9 @@ importers:
       '@cq/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
+      '@cq/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
       '@cq/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -786,6 +792,9 @@ importers:
       '@cq/fixture-tools':
         specifier: workspace:*
         version: link:../fixtures
+      '@cq/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@cq/worker':
         specifier: workspace:*
         version: link:../../apps/worker

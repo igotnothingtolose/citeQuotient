@@ -79,6 +79,7 @@ async function demoWorkspace(tx: Tx): Promise<DemoWorkspace> {
     facts: 0,
     prompts: 0,
     people: 0,
+    reports: [],
   };
   const name = `Metrics test ${suffix}`;
   await writeWorkspace(tx, people, { ...realDataWorkspace(), name }, summary);

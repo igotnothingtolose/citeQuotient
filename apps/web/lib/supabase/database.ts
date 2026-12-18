@@ -1,3 +1,4 @@
+import type { AuditReport, ReportBranding } from '@cq/audit';
 import type { LegalDocument } from '@cq/config/legal';
 import type {
   AnswerStatus,
@@ -475,6 +476,25 @@ export type SharedEvidence =
   | { state: 'answer'; agency: { name: string }; card: EvidenceRecord }
   | { state: 'missing' | 'stopped'; agency: { name: string } };
 
+/** The report's PDF (step 10 section 4.5), made after the web report is published. */
+export type AuditPdfState = 'none' | 'pending' | 'ready' | 'failed';
+
+/**
+ * An audit's report behind its public link (shared_audit): the report and the branding frozen with
+ * it, or why there is none, in the same name. Null when no such link was ever issued.
+ */
+export type SharedAudit =
+  | {
+      state: 'live';
+      report: AuditReport;
+      branding: ReportBranding;
+      published_at: string;
+      expires_at: string;
+      pdf: AuditPdfState;
+    }
+  | { state: 'expired'; branding: ReportBranding; expired_at: string }
+  | { state: 'stopped'; branding: ReportBranding };
+
 export type ScreenshotState = 'pending' | 'running' | 'done' | 'failed';
 
 /** A request for a screenshot of an answer's results page (step 09 section 4.3): never its cost. */
@@ -726,6 +746,10 @@ export type Database = {
       /** Step 09 (section 4.4): one answer under a client link, without a session. */
       shared_evidence: { Args: { p_token: string; p_link_id: string }; Returns: SharedEvidence | null };
       answer_screenshot: { Args: { p_link_id: string }; Returns: ScreenshotOffer | null };
+      /** Step 10 (F1-13): the report behind its public link, without a session. */
+      shared_audit: { Args: { p_token: string }; Returns: SharedAudit | null };
+      /** Step 10: one opening of a live link, the workspace's own people left out. */
+      count_audit_view: { Args: { p_token: string }; Returns: undefined };
       /** Founders only: a trial or pilot runs some days longer. */
       admin_extend_plan: { Args: { p_workspace_id: string; p_days: number }; Returns: WorkspaceRow };
     };

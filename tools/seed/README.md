@@ -17,6 +17,8 @@ Creates, in the local database:
 | Real-data demo     | agency | Priya Nair (Owner)                                                                                 | Agencies in Noida (client EZ Rankings), CRM software in India (LeadSquared) and skincare in India (Minimalist), from `prompts.csv` and `brands.csv` |
 | Brindle Pet Foods  | brand  | Tom Hargreaves (Owner), Lucy Okafor (Member); one invite pending                                   | Brindle Pet Foods, its only project                                                                                                                 |
 
+Northlight also has its own branding and one published audit, the requirements' Corvana example (step 10 section 5): the command ends by printing the address a prospect would open, `http://localhost:3000/a/…`, a new one each time. No engine was asked for it, so it has a report but no stored answers.
+
 Sign in at http://localhost:3000 as `priya@northlight.example` (agency Owner), `arjun@northlight.example` (Admin), `sana@northlight.example` (Member) or `tom@brindle.example` (brand Owner). Every seeded account's password is `northlight-demo`. The addresses are on `.example`, so no email can reach anyone.
 
 Run it again at any time: it replaces the workspaces the seeded Owners own, with everything in them, and leaves the audit log's old entries. It refuses to run when `DATABASE_URL` or `SUPABASE_URL` points anywhere but this machine, or when `APP_ENV` is staging or production (decision S03-09). The content, and why these clients, is decision S03-10.

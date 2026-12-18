@@ -104,7 +104,7 @@ export async function writeSpecClient(
     })();
   const [project] = await tx<{ id: string; market: Market }[]>`
     select id, market from public.projects
-    where workspace_id = ${workspace} and brand_name = ${client.project}
+    where workspace_id = ${workspace} and brand_name = ${client.project} and kind = 'tracking'
     order by created_at
     limit 1`;
   if (!project) throw new Error(`No ${client.project} project in the workspace: run pnpm seed first.`);
@@ -382,6 +382,7 @@ export async function writeGrowthSizing(tx: Tx, ownerId: string): Promise<SeedSu
     facts: 0,
     prompts: 0,
     people: 0,
+    reports: [],
   };
   const people = Object.fromEntries(Object.keys(PEOPLE).map((key) => [key, ownerId])) as Parameters<
     typeof writeWorkspace

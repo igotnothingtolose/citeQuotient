@@ -1,3 +1,4 @@
+import { corvanaReport } from '@cq/audit/sample';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BRINDLE_BRAND, NORTHLIGHT, PEOPLE, type Person } from '../src/data';
@@ -547,6 +548,16 @@ describe('step 10: audits and their public link (F1-13, F1-17)', () => {
     expect(await open(`${token}x`)).toEqual({ status: 200, body: null });
     const count = await api(null, 'POST', 'rpc/count_audit_view', { p_token: token });
     expect(count.status).toBeLessThan(300);
+  });
+
+  it('opens the seeded Corvana audit whole, in the agency’s name (section 5)', async () => {
+    const [demo] = await sql<{ link_token: string }[]>`
+      select link_token from public.audits
+      where workspace_id = ${workspaces.northlight.workspaceId} and brand_name = 'Corvana CRM'`;
+    const { body } = await api(null, 'POST', 'rpc/shared_audit', { p_token: demo!.link_token });
+    expect(body).toMatchObject({ state: 'live', branding: { owner: 'agency', name: 'Northlight Digital' } });
+    // What the page draws is the report as it was computed: storing it changed nothing.
+    expect((body as { report: unknown }).report).toEqual(JSON.parse(JSON.stringify(corvanaReport)));
   });
 });
 

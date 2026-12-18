@@ -27,6 +27,8 @@ try {
     `Sign in at http://localhost:3000 as ${PEOPLE.priya.email} (agency Owner) or ${PEOPLE.tom.email} ` +
       '(brand Owner); tools/seed/README.md gives the password.',
   );
+  for (const path of summary.reports)
+    console.log(`The Corvana audit’s report, as a prospect opens it: http://localhost:3000${path}`);
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;

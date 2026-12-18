@@ -65,6 +65,7 @@ async function demoWorkspace(tx: Tx): Promise<DemoWorkspace & { readonly id: str
     facts: 0,
     prompts: 0,
     people: 0,
+    reports: [],
   };
   const name = `Import test ${suffix}`;
   await writeWorkspace(tx, people, { ...realDataWorkspace(), name }, summary);
