@@ -42,6 +42,7 @@ jobs:
       - name: Lint
         # Type-aware linting of the whole monorepo outgrew Node's default heap on this runner (about
         # 2 GB) with step 04's code: the lint already took 46 s at step 03, then ran out of memory.
+        # In step 10 it outgrew 4 GB, so the apps and the packages are linted one after the other.
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: pnpm lint

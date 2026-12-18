@@ -63,8 +63,9 @@ case "$service" in
     echo "$logs"
     [ "$code" = "200" ] || { echo "FAIL: the print answered HTTP $code" >&2; exit 1; }
     [ "$(head -c 5 "$pdf")" = "%PDF-" ] || { echo "FAIL: not a PDF" >&2; exit 1; }
-    pages="$(grep -aoE '/Type */Page[^s]' "$pdf" | wc -l | tr -d ' ')"
-    boxes="$(grep -aoE '/MediaBox *\[[^]]*\]' "$pdf" | sort -u)"
+    # Chromium ends "/Type /Page" with a line break; a count of none must reach the message below.
+    pages="$({ LC_ALL=C grep -aoE '/Type */Page($|[^s])' "$pdf" || true; } | wc -l | tr -d ' ')"
+    boxes="$({ LC_ALL=C grep -aoE '/MediaBox *\[[^]]*\]' "$pdf" || true; } | sort -u)"
     echo "printed $pages pages, $(wc -c < "$pdf" | tr -d ' ') bytes, $boxes"
     [ "$pages" = "2" ] || { echo "FAIL: expected 2 pages" >&2; exit 1; }
     grep -q '\[0 0 59[45][0-9.]* 84[12][0-9.]*\]' <<<"$boxes" || { echo "FAIL: the pages are not A4" >&2; exit 1; }

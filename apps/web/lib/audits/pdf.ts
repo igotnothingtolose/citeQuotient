@@ -12,9 +12,8 @@ import { isReportToken } from './shared';
 /** "AI visibility audit - Corvana CRM.pdf", in a header any browser reads. */
 export function pdfDisposition(brand: string): string {
   // Characters a file's name cannot hold on some system, control characters among them.
-  // eslint-disable-next-line no-control-regex
   const name = brand
-    .replace(/[\u0000-\u001f\u007f"*/:<>?\\|]+/g, ' ')
+    .replace(/[\p{Cc}"*/:<>?\\|]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   const encoded = encodeURIComponent(`AI visibility audit - ${name}.pdf`).replace(
