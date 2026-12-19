@@ -28,6 +28,8 @@ import type { AppSupabase } from '../lib/supabase/server';
 import { fetchMyWorkspaces } from '../lib/workspaces/access';
 import { billingResponse, membersResponse } from '../lib/workspaces/api';
 import { describeAuditEntry } from '../lib/workspaces/audit';
+import { fetchBranding, saveBranding } from '../lib/workspaces/branding';
+import { brandingValues, readBranding } from '../lib/workspaces/branding-rules';
 import {
   acceptInvite,
   cancelDeletion,
@@ -866,5 +868,31 @@ describe('the audit screens against the local Supabase (step 10)', () => {
       error: WORKSPACE_MESSAGES.notYours,
     });
     expect(await fetchAudits(owner.supabase, workspaceId)).toEqual([]);
+  });
+
+  it('saves what the branding form reads, for the Owner and nobody outside (F1-13, SP-05)', async () => {
+    const typed = {
+      displayName: 'Northlight Studio',
+      accent: 'F2B705',
+      logo: 'data:image/png;base64,iVBORw0KGgo=',
+      footer: 'Northlight Studio · Bengaluru',
+      ctaLabel: 'Book a call',
+      ctaUrl: 'northlight.example/call',
+    };
+    const { branding, problems } = readBranding(typed);
+    expect(problems).toEqual({});
+    expect(await fetchBranding(owner.supabase, workspaceId)).toBeNull();
+    expect(await saveBranding(owner.supabase, workspaceId, branding)).toEqual({ ok: true });
+    // The database's own limits take everything the form lets through, as it is.
+    expect(await fetchBranding(owner.supabase, workspaceId)).toEqual(branding);
+
+    const { branding: fewer } = readBranding({ ...brandingValues(null), displayName: 'Northlight' });
+    expect(await saveBranding(owner.supabase, workspaceId, fewer)).toEqual({ ok: true });
+    expect(await saveBranding(outsider.supabase, workspaceId, branding)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notAdmin,
+    });
+    expect(await fetchBranding(outsider.supabase, workspaceId)).toBeNull();
+    expect(await fetchBranding(owner.supabase, workspaceId)).toEqual(fewer);
   });
 });

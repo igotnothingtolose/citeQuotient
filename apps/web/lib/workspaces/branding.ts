@@ -44,9 +44,11 @@ export async function saveBranding(
     .from('workspace_branding')
     .insert({ workspace_id: workspaceId, ...branding });
   if (!error) return { ok: true };
-  if (error.code === '42501') return { ok: false, error: WORKSPACE_MESSAGES.notAdmin };
+  const notAllowed: Failure = { ok: false, error: WORKSPACE_MESSAGES.notAdmin };
+  if (error.code === '42501') return notAllowed;
   if (error.code !== '23505') return refused(error, CONTEXT);
   // Somebody else's first save came in between.
   const again = await change();
-  return again.error ? refused(again.error, CONTEXT) : { ok: true };
+  if (again.error) return refused(again.error, CONTEXT);
+  return again.data.length > 0 ? { ok: true } : notAllowed;
 }

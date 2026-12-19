@@ -212,6 +212,12 @@ describe('saving it', () => {
     db.on('workspace_branding', 'insert', { data: null, error: { code: '23505', message: 'duplicate key' } });
     expect(await saveBranding(db.client, W, branding)).toEqual({ ok: true });
     expect(db.queriesOn('workspace_branding', 'update')).toHaveLength(2);
+    // Never "Saved" when the second try changed nothing either.
+    db.on('workspace_branding', 'update', { data: [], error: null });
+    expect(await saveBranding(db.client, W, branding)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notAdmin,
+    });
 
     const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     db.on('workspace_branding', 'update', { data: null, error: { code: '57014', message: 'timeout' } });
