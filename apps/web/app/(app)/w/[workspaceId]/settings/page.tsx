@@ -156,7 +156,7 @@ async function ReportBranding({ workspace }: { workspace: WorkspaceSummary }) {
           <p>
             {usage.whiteLabel
               ? `Set once for the workspace. Every report from now on, its link and its PDF carry ${name}’s name, mark, colour and call to action, and ours appears nowhere.`
-              : `On ${usage.planName ?? 'this plan'}, reports carry our branding. What is set here takes its place on a paid Agency plan.`}
+              : `Reports carry our branding on your current plan${usage.planName ? ` (${usage.planName})` : ''}. What is set here takes its place on a paid Agency plan.`}
           </p>
         </div>
       </div>

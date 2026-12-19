@@ -89,7 +89,7 @@ describe('report branding in Settings', () => {
 
   it('says when the plan still puts our branding on reports', async () => {
     const html = await settings({}, 'trial');
-    expect(html).toContain('On 14-day trial, reports carry our branding.');
+    expect(html).toContain('Reports carry our branding on your current plan (14-day trial).');
     expect(html).toContain('Save branding');
   });
 });
