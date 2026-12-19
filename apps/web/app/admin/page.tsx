@@ -906,7 +906,8 @@ function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
  * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
  * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
- * section 4.6); and every instant audit with its times and cost (step 10). Only the people in `platform_admins` see it; to anyone else it does not exist.
+ * section 4.6); and every instant audit with its times and cost (step 10). Only the people in
+ * `platform_admins` see it; to anyone else it does not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
