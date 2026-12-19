@@ -2,7 +2,7 @@ import { isBrandedPrompt, type AliasRule, type Language, type Market } from '@cq
 
 /**
  * Prompt suggestions (step 07 section 4.2; F8-06): a project's first prompts, from an audit's
- * questions once step 10 runs audits, or from category templates for each intent — discovery,
+ * questions (step 10, S10-36), or from category templates for each intent — discovery,
  * comparison, problem, price and brand — in the project's languages. Templates follow the
  * prototype's drafted questions and, for Hinglish and Hindi, the phrasing of `prompts.csv`. Each
  * starts weekly; a prompt naming the client or one of its aliases is branded and kept out of the

@@ -291,6 +291,23 @@ read -rs DATABASE_URL && export DATABASE_URL
 
 5. **Spend alert** (instruction 6). Set `DAILY_SPEND_BUDGET_USD` on the staging worker to `0.01`, redeploy it, and run a smoke: within 5 minutes of the spend passing the budget, the "Daily spend" alert shows on `/admin` and arrives as a Sentry issue email. Put the budget back afterwards.
 
+### Step 10's live audits (founders only, after the staging deploy)
+
+Each audit of 20 questions spends about $0.76 of DataForSEO and Anthropic credit, so only a founder runs them, and only once the balance is topped up (decision S02-01). They need step 10 on staging:
+
+- the migrations applied, the pingback service and the PDF service running, and the founder in `platform_admins` ("Founders' access to `/admin`", above);
+- the worker with the variables of step 04's checks, plus `ANTHROPIC_API_KEY`, `RENDERER_URL` and `RENDERER_TOKEN`. Without the key an audit still finishes, but its questions come from the templates and its answers are read for known brand names only, so neither its time nor its cost says anything about Gate 1;
+- the web app with its four read-only `R2_*` variables (`docs/runbooks/secrets.md`), which serve the PDFs;
+- an agency workspace with audits left: a pilot has 10 (`/admin` → New pilot workspace), so does Agency Starter. Set its report branding in Settings first, since a report keeps the branding it was published with.
+
+1. **Three audits at different times of day** (testing instruction 2; acceptance criteria 1 and 11; Gate 1). Audits → New audit, for a brand of each category in `fixtures/dataforseo-2026-12-04/brands.csv`, one of them in Hinglish, run at once. Then open `/admin` → Audits. Each line has the time from the start to the link, what each engine returned and when, the answers asked for again, and the cost; "Engines and stages" has the rest, and the line above the table sums them up. Gate 1 passes when every link was live inside 10 minutes and at least one audit asked for answers again. The times are kept with each audit, so nothing has to be copied, but deleting an audit takes its line away. If the queue misses minute 6 too often, the choices are in section 10 of the step file.
+
+2. **The reports on a phone, signed out** (instruction 3; criterion 7). "Copy link" on the report, and open it on a phone that is not signed in; "Uptime monitor" below says how a phone gets past the preview's protection. Download the PDF there and compare it page by page with the web report and with the demo report: six A4 pages, the same blocks, the agency's branding and none of ours. The report's count of views goes up by one for each browser tab that opened it, and not for members of the workspace.
+
+3. **Two awkward sites** (instruction 4). Audit a site that turns automated readers away, then one without a `robots.txt` (that address answers 404). On the first, what could not be read says "not checked" or "could not check"; on the second, every crawler is allowed.
+
+4. **The cost** (instruction 5; criterion 11). On `/admin`, each audit's cost should be within 15% of its plan, and its DataForSEO part should equal what DataForSEO's dashboard shows for the same tasks. It is lower when another check asked the same questions in the same hour, since the two share the answers. If the dashboard shows less, because it gives money back for a request that failed, tell Claude: our record takes the price in DataForSEO's answer to each post.
+
 ## Storage on Cloudflare R2
 
 R2 holds raw answers, PDFs and logos (decision R-05). Nothing in step 01 reads it. Step 02 keeps the weekly repeat's raw files in the staging bucket under `repeat/week-N/` (about 100 MB for the whole step), and the worker uses the bucket from step 04.
