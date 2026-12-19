@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { text } from '../../lib/auth/input';
 import { MESSAGES } from '../../lib/auth/messages';
 import { createAudit, deleteAudit, extendLink, printAgain, runAudit } from '../../lib/audits/flows';
+import { startTracking } from '../../lib/audits/start';
 import { clientIpFrom, originFrom } from '../../lib/auth/request';
 import { getSessionUser, type SessionUser } from '../../lib/auth/session';
 import { emailLinkOrigin, emailTransport } from '../../lib/email/send';
@@ -33,14 +34,8 @@ import { requestScreenshot } from '../../lib/evidence/screenshots';
 import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/workspaces/prompt-flows';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
-import { choosePlan } from '../../lib/workspaces/plans';
-import {
-  fileFactsRead,
-  fileNameCheck,
-  fileSiteCheck,
-  readSetupAnswers,
-  saveProjectSetup,
-} from '../../lib/workspaces/setup';
+import { choosePlan, firstPage } from '../../lib/workspaces/plans';
+import { fileFactsRead, fileNameCheck, fileSiteCheck, readSetupAnswers } from '../../lib/workspaces/setup';
 import type {
   AuditStartedState,
   FormState,
@@ -139,15 +134,12 @@ export async function choosePlanAction(_previous: FormState, formData: FormData)
   );
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
-  // Guided project setup comes next on a plan that tracks (section 4.1; step 10's audit will come
-  // first once it lands). The Free plan has no projects, so its workspace opens instead.
   const { data: plan } = await caller.supabase
     .from('plans')
-    .select('tracking, projects_limit')
+    .select('kind, tracking, projects_limit, audits_limit')
     .eq('id', result.workspace.plan_id ?? '')
     .maybeSingle();
-  const setup = plan?.tracking === true && plan.projects_limit !== 0;
-  redirect(setup ? `/w/${caller.workspace.id}/projects/new` : `/w/${caller.workspace.id}`);
+  redirect(`/w/${caller.workspace.id}${plan ? firstPage(plan) : ''}`);
 }
 
 export async function requestDeletionAction(_previous: FormState, formData: FormData): Promise<FormState> {
@@ -441,11 +433,15 @@ export async function readSetupAction(
   return result.ok ? { answers: result.answers } : { error: result.error };
 }
 
-/** "Start tracking": saves the setup as confirmed, in one go. */
-export async function saveSetupAction(workspaceId: string, draft: unknown): Promise<SetupSavedState> {
+/** "Start tracking": saves the setup as confirmed, in one go, and ties it to the audit it came from. */
+export async function saveSetupAction(
+  workspaceId: string,
+  draft: unknown,
+  auditId?: string,
+): Promise<SetupSavedState> {
   const caller = await callerIn(workspaceId);
   if (!isCaller(caller)) return caller;
-  const result = await saveProjectSetup(caller.supabase, caller.workspace.id, draft);
+  const result = await startTracking(caller.supabase, caller.workspace.id, draft, auditId);
   if (!result.ok)
     return result.limit ? { error: result.error, limit: result.limit } : { error: result.error };
   refresh(caller.workspace.id);

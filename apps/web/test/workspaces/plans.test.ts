@@ -4,6 +4,7 @@ import {
   currencyFor,
   fetchPlanUsage,
   fetchPlans,
+  firstPage,
   planLabel,
   planNotice,
   planPrice,
@@ -22,14 +23,22 @@ const ids = (plans: ReadonlyArray<{ id: string }>) => plans.map((plan) => plan.i
 const byId = (id: string) => PLANS.find((plan) => plan.id === id)!;
 
 describe('the plans a screen offers (step 07 sections 4.1 and 4.3)', () => {
-  it('offers an agency Starter and Growth next to the trial, and a brand the Brand plan', () => {
+  it('offers an agency Starter and Growth next to the trial, and a brand Free and Brand', () => {
     expect(ids(signupPlans(PLANS, 'agency'))).toEqual(['starter', 'growth']);
-    // Free is listed but not self-serve until step 10 brings its audits (S07-03).
-    expect(ids(signupPlans(PLANS, 'brand'))).toEqual(['brand']);
-    const freeOpen = PLANS.map((plan) => (plan.id === 'free' ? { ...plan, self_serve: true } : plan));
-    expect(ids(signupPlans(freeOpen, 'brand'))).toEqual(['free', 'brand']);
+    expect(ids(signupPlans(PLANS, 'brand'))).toEqual(['free', 'brand']);
+    // A Free plan that is closed to sign-up is not offered.
+    const freeClosed = PLANS.map((plan) => (plan.id === 'free' ? { ...plan, self_serve: false } : plan));
+    expect(ids(signupPlans(freeClosed, 'brand'))).toEqual(['brand']);
     expect(trialPlan(PLANS)?.id).toBe('trial');
     expect(trialPlan(PLANS.filter((plan) => plan.kind !== 'trial'))).toBeUndefined();
+  });
+
+  it('starts the trial and the Free plan with an audit, and a plan that tracks with guided setup', () => {
+    expect(firstPage(byId('trial'))).toBe('/audits/new');
+    expect(firstPage(byId('free'))).toBe('/audits/new');
+    expect(firstPage(byId('brand'))).toBe('/projects/new');
+    expect(firstPage(byId('starter'))).toBe('/projects/new');
+    expect(firstPage({ ...byId('free'), audits_limit: 0 })).toBe('');
   });
 
   it('lists the public plans on /pricing, the trial apart and the pilot never', () => {

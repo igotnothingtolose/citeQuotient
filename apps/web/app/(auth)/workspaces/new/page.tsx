@@ -32,6 +32,9 @@ export default async function NewWorkspacePage() {
           <span>
             <i>3</i>Plan
           </span>
+          <span>
+            <i>4</i>First audit
+          </span>
         </div>
       ) : null}
       <div>

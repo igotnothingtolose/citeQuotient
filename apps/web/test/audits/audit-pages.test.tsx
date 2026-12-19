@@ -13,7 +13,9 @@ import { AUDIT, AUDIT_PROJECT, ME, TOKEN, WORKSPACE, auditRow, progressRow } fro
 
 const access = vi.hoisted(() => ({ requireWorkspace: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
+const projects = vi.hoisted(() => ({ listProjects: vi.fn() }));
 vi.mock('../../lib/workspaces/access', () => access);
+vi.mock('../../lib/workspaces/projects', async (actual) => ({ ...(await actual<object>()), ...projects }));
 vi.mock('../../lib/supabase/server', () => server);
 vi.mock('../../app/(app)/actions', () => ({
   createAuditAction: vi.fn(),
@@ -122,6 +124,7 @@ beforeEach(() => {
   vi.useFakeTimers({ now: new Date('2026-12-18T12:00:00Z'), toFake: ['Date'] });
   db = fakeDb();
   server.createClient.mockResolvedValue(db.client);
+  projects.listProjects.mockResolvedValue([]);
   signedIn();
 });
 afterEach(() => {
@@ -403,6 +406,28 @@ describe('a published audit (F1-13, F1-14)', () => {
     expect(said).toContain('No login needed to view · Northlight’s branding on every page, ours on none');
     expect(html.match(/data-sheet/g)).toHaveLength(6);
     expect(said).toContain('AI recommends PipeLoop in 14 of 19 buyer questions.');
+  });
+
+  it('leads to tracking the brand, and to its client once it is tracked (F8-01)', async () => {
+    const setup = `href="/w/${WORKSPACE}/projects/new?audit=${AUDIT}"`;
+    audits(published());
+    const fresh = await audit();
+    expect(fresh.html).toContain(setup);
+    expect(fresh.said).toContain('Start tracking this brand');
+
+    audits(published({ tracked_project_id: AUDIT_PROJECT }));
+    const tracked = await audit();
+    expect(tracked.html).toContain(`href="/w/${WORKSPACE}/projects/${AUDIT_PROJECT}"`);
+    expect(tracked.said).toContain('Open client');
+    expect(tracked.html).not.toContain(setup);
+
+    // A brand workspace tracks one brand: offered until it does.
+    signedIn({ type: 'brand' }, {}, 'trial');
+    audits(published());
+    projects.listProjects.mockResolvedValue([]);
+    expect((await audit()).html).toContain(setup);
+    projects.listProjects.mockResolvedValue([{ id: AUDIT_PROJECT, name: 'Lakeview Yoga' }]);
+    expect((await audit()).html).not.toContain(setup);
   });
 
   it('offers no dead link: an expired one is extended first, and then printed', async () => {

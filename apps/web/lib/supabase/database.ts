@@ -436,6 +436,14 @@ export type DomainLabelRow = {
   created_at: string;
 };
 
+/** The brands an answer names (step 05), of which the screens read no more than this themselves. */
+export type ExtractionBrandsRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  brands: StoredBrand[];
+};
+
 /** Step 05's re-classification of a project's past answers, as members may see it. */
 export type ExtractionRecomputeRow = {
   id: number;
@@ -778,6 +786,7 @@ export type Database = {
         Relationships: [];
       };
       /** Filed by the triggers, run by step 05's worker. */
+      extractions: ReadOnly<ExtractionBrandsRow>;
       extraction_recomputes: ReadOnly<ExtractionRecomputeRow>;
       /** Step 13's reports and live client view create and revoke them. */
       client_links: ReadOnly<ClientLinkRow>;

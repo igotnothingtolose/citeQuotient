@@ -113,7 +113,7 @@ describe('plans as data (F8-20, section 4.3)', () => {
         days: flags[2],
       });
       expect(plans).toEqual([
-        row('free', 'Free', 'free', 'brand', [true, false], [0, 0], [0, 0, 0, 3], [false, false, null]),
+        row('free', 'Free', 'free', 'brand', [true, true], [0, 0], [0, 0, 0, 3], [false, false, null]),
         row(
           'brand',
           'Brand',
@@ -208,6 +208,21 @@ describe('choosing a plan at sign-up (F8-01, section 4.1)', () => {
     });
   });
 
+  it('starts the Free plan for a brand: three audits a month, no project and no end (F8-20)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner', { confirmed: true, domain: 'lakeview.test' });
+      const ws = await createWorkspace(tx, owner, 'brand', 'Lakeview Yoga', null);
+      const usage = await asUser(tx, owner, async (as) => {
+        await as`select public.choose_plan(${ws.id}, 'free')`;
+        return as<{ plan_id: string; ends_at: Date | null; audits_limit: number; projects_limit: number }[]>`
+          select plan_id, ends_at, audits_limit, projects_limit from public.plan_usage(${ws.id})`;
+      });
+      expect(usage.map((row) => ({ ...row }))).toEqual([
+        { plan_id: 'free', ends_at: null, audits_limit: 3, projects_limit: 0 },
+      ]);
+    });
+  });
+
   it('refuses what a person may not choose: paid plans before payment, others’ plans, others’ workspaces', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const owner = await createUser(tx, 'owner', { confirmed: true, domain: 'halvora.test' });
@@ -221,7 +236,7 @@ describe('choosing a plan at sign-up (F8-01, section 4.1)', () => {
       expect(await choose(owner, 'starter')).toMatchObject({ hint: 'payment_required' });
       expect(await choose(owner, 'scale')).toMatchObject({ hint: 'plan_unavailable' });
       expect(await choose(owner, 'pilot')).toMatchObject({ hint: 'plan_unavailable' });
-      expect(await choose(owner, 'free')).toMatchObject({ hint: 'plan_unavailable' }); // not self-serve yet
+      expect(await choose(owner, 'free')).toMatchObject({ hint: 'plan_unavailable' }); // for brands
       expect(await choose(owner, 'nothing')).toMatchObject({ hint: 'plan_unavailable' });
       expect(await choose(admin, 'trial')).toMatchObject({ hint: 'not_owner' });
       expect(await choose(outsider, 'trial')).toMatchObject({ hint: 'not_owner' });

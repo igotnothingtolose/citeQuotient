@@ -2,7 +2,11 @@ import { atLimit, limitPrompt, remaining } from '@cq/core';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { fetchAudit } from '../../../../../../lib/audits/audits';
+import { fetchAuditStart } from '../../../../../../lib/audits/start';
+import { createClient } from '../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../lib/workspaces/access';
+import { isUuid } from '../../../../../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../../../../../lib/workspaces/messages';
 import { getPlanUsage, projectsUsed } from '../../../../../../lib/workspaces/plans';
 import { listProjects } from '../../../../../../lib/workspaces/projects';
@@ -15,23 +19,34 @@ export const metadata: Metadata = { title: 'New project' };
 /**
  * Guided project setup (step 07 section 4.2): Domain, Rivals, Aliases, Facts sheet and Prompts,
  * each checked or confirmed before tracking starts. A workspace at its project limit sees the
- * upgrade prompt instead (F8-08); a brand workspace that has its project goes to it.
+ * upgrade prompt instead (F8-08); a brand workspace that has its project goes to it. `?audit=` starts
+ * from a published audit of this workspace (step 10), or opens the client already made from it.
  */
 export default async function NewProjectPage(props: PageProps<'/w/[workspaceId]/projects/new'>) {
   const { workspaceId } = await props.params;
-  const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/new`);
+  const { audit: from } = await props.searchParams;
+  const query = isUuid(from) ? `?audit=${from}` : '';
+  const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/new${query}`);
   const agency = workspace.type === 'agency';
   if (!agency) {
     const [project] = await listProjects(workspace.id);
     if (project) redirect(`/w/${workspace.id}/projects/${project.id}`);
   }
+  const supabase = await createClient();
+  const asked = isUuid(from) ? await fetchAudit(supabase, workspace.id, from) : null;
+  const audit = asked?.state === 'published' ? asked : null;
+  if (audit?.tracked_project_id) redirect(`/w/${workspace.id}/projects/${audit.tracked_project_id}`);
   const usage = await getPlanUsage(workspace.id);
   const title = agency ? 'New client project' : 'Set up your brand';
   const head = (
     <PageHead
       title={title}
       eyebrow={projectsUsed(usage)}
-      sub="Guided setup. Every domain is checked before tracking starts, so nothing silently tracks the wrong site."
+      sub={
+        audit
+          ? `Starting from the audit of ${audit.brand_name}. Every domain is checked before tracking starts.`
+          : 'Guided setup. Every domain is checked before tracking starts, so nothing silently tracks the wrong site.'
+      }
     />
   );
   const owner = canManageBilling(workspace.role);
@@ -92,6 +107,7 @@ export default async function NewProjectPage(props: PageProps<'/w/[workspaceId]/
           daily,
         }}
         billingHref={owner ? `/w/${workspace.id}/billing` : null}
+        audit={audit ? await fetchAuditStart(supabase, audit) : null}
       />
     </div>
   );

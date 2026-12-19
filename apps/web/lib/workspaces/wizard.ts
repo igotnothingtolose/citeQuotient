@@ -7,8 +7,15 @@ import {
   type AliasSource,
   type NameCheck,
 } from '@cq/onboarding/aliases';
-import { brandedBy, suggestPrompts, type PromptInput, type PromptIntent } from '@cq/onboarding/prompts';
+import {
+  brandedBy,
+  suggestPrompts,
+  type PromptInput,
+  type PromptIntent,
+  type PromptSuggestion,
+} from '@cq/onboarding/prompts';
 import type { FactsResult, NameChecksResult } from '@cq/onboarding';
+import type { AuditStart } from '../audits/start';
 import { WORKSPACE_MESSAGES } from './messages';
 import type { SetupAnswer, SetupDraft, SiteCheckView } from './setup';
 
@@ -173,6 +180,8 @@ export interface AliasChoice {
   readonly contextText?: string;
 }
 
+const DEVANAGARI = /[\u0900-\u097F]/u;
+
 export const aliasKey = (alias: string): string =>
   alias.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 
@@ -210,7 +219,8 @@ export function aliasRows(
     const row: AliasRow = {
       key,
       alias: suggestion.alias,
-      devanagari: suggestion.script === 'devanagari',
+      // A name found in an audit's answers may be in Devanagari as well.
+      devanagari: suggestion.script === 'devanagari' || DEVANAGARI.test(suggestion.alias),
       source: key === own ? 'The brand name: always counts' : ALIAS_SOURCE_WORDS[suggestion.source],
       generic: suggestion.generic,
       matchCase: suggestion.matchCase,
@@ -229,7 +239,7 @@ export function aliasRows(
     rows.push({
       key,
       alias,
-      devanagari: /[\u0900-\u097F]/u.test(alias),
+      devanagari: DEVANAGARI.test(alias),
       source: 'Added by you',
       generic: false,
       matchCase: false,
@@ -356,11 +366,38 @@ export interface AddedPrompt {
 
 export const promptKey = (text: string): string => text.trim().replace(/\s+/g, ' ').toLowerCase();
 
+/** The part of an audit that prompts can start from. */
+export type AuditedQuestions = Pick<AuditStart, 'market' | 'language' | 'questions'>;
+
+/** Whether an audit's questions fit the project: they were written for its market and language. */
+export const questionsFit = (
+  input: Pick<PromptInput, 'market' | 'languages'>,
+  audit: AuditedQuestions | null,
+): audit is AuditedQuestions =>
+  audit !== null &&
+  audit.questions.length > 0 &&
+  audit.market === input.market &&
+  input.languages.includes(audit.language);
+
+/**
+ * The prompts a setup starts from (F8-06): the questions of the brand's audit, where they fit, and
+ * the intent templates otherwise, also for a language the audit did not ask in.
+ */
+export function startingPrompts(input: PromptInput, audit: AuditedQuestions | null): PromptSuggestion[] {
+  if (!questionsFit(input, audit)) return suggestPrompts(input);
+  const others = input.languages.filter((language) => language !== audit.language);
+  return [
+    ...suggestPrompts({ ...input, languages: [audit.language], auditQuestions: audit.questions }),
+    ...(others.length > 0 ? suggestPrompts({ ...input, languages: others }) : []),
+  ];
+}
+
 /** The suggested prompts, ticked and weekly unless the person changed them, then their own. */
 export function promptRows(
   input: PromptInput,
   choices: Readonly<Record<string, PromptChoice>>,
   added: readonly AddedPrompt[],
+  audit: AuditedQuestions | null = null,
 ): PromptRow[] {
   const rows: PromptRow[] = [];
   const push = (prompt: AddedPrompt, branded: boolean, manual: boolean) => {
@@ -378,7 +415,7 @@ export function promptRows(
       manual,
     });
   };
-  for (const suggestion of suggestPrompts(input)) push(suggestion, suggestion.branded, false);
+  for (const suggestion of startingPrompts(input, audit)) push(suggestion, suggestion.branded, false);
   for (const prompt of added) push(prompt, brandedBy(prompt.text, input.brand, input.aliases ?? []), true);
   return rows;
 }

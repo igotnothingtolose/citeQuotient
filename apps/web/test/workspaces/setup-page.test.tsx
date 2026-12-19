@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
+import { AUDIT, AUDIT_PROJECT, auditRow } from '../audits/rows';
 import { fakeDb, type FakeDb } from './fake-db';
 import { usageRow } from './plan-rows';
 
@@ -133,5 +134,58 @@ describe('guided project setup (step 07 section 4.2)', () => {
     const ended = renderToStaticMarkup(await NewProjectPage(params));
     expect(ended).toContain('This workspace’s plan has ended');
     expect(ended).toContain('nothing has been deleted');
+  });
+});
+
+describe('guided project setup of an audited brand (step 10; F8-01, F8-04, F8-06)', () => {
+  const from = (audit: string) => ({ ...params, searchParams: Promise.resolve({ audit }) });
+  const usage = (plan: string) =>
+    db.onRpc('plan_usage', { data: [usageRow(plan, '2026-12-01T00:00:00Z')], error: null });
+
+  it('starts from the audit’s details, and checks its domain again once the check is gone', async () => {
+    signedIn(workspace());
+    usage('starter');
+    db.on('audits', 'select', { data: [auditRow({ market: 'UK', language: 'hinglish' })], error: null });
+    const html = renderToStaticMarkup(await NewProjectPage(from(AUDIT)));
+    expect(html).toContain(
+      'Starting from the audit of Lakeview Yoga. Every domain is checked before tracking starts.',
+    );
+    expect(html).toContain('value="lakeviewyoga.in"');
+    expect(html).toContain('value="Lakeview Yoga"');
+    expect(html).toContain('value="Yoga studio"');
+    expect(html).toContain('<option value="UK" selected="">United Kingdom</option>');
+    expect(html).toContain('<option value="hinglish" selected="">Hinglish</option>');
+    expect(html).toContain('Check domain');
+    expect(html).not.toContain('was checked for the audit');
+    expect(access.requireWorkspace).toHaveBeenCalledWith(W, `/w/${W}/projects/new?audit=${AUDIT}`);
+  });
+
+  it('opens the client already made from it', async () => {
+    signedIn(workspace());
+    usage('starter');
+    db.on('audits', 'select', { data: [auditRow({ tracked_project_id: AUDIT_PROJECT })], error: null });
+    await expect(NewProjectPage(from(AUDIT))).rejects.toThrow(`redirect:/w/${W}/projects/${AUDIT_PROJECT}`);
+  });
+
+  it('is an ordinary setup for an audit that is not out yet, not ours, or no audit at all', async () => {
+    signedIn(workspace());
+    usage('starter');
+    db.on('audits', 'select', { data: [auditRow({ state: 'collecting' })], error: null });
+    for (const audit of [AUDIT, 'nonsense']) {
+      const html = renderToStaticMarkup(await NewProjectPage(from(audit)));
+      expect(html).toContain('so nothing silently tracks the wrong site');
+      expect(html).not.toContain('Lakeview Yoga');
+    }
+    db.on('audits', 'select', { data: [], error: null });
+    expect(renderToStaticMarkup(await NewProjectPage(from(AUDIT)))).not.toContain('Lakeview Yoga');
+  });
+
+  it('shows the Free plan, which tracks nothing, what would', async () => {
+    signedIn(workspace({ type: 'brand', planId: 'free' }));
+    usage('free');
+    db.on('audits', 'select', { data: [auditRow()], error: null });
+    const html = renderToStaticMarkup(await NewProjectPage(from(AUDIT)));
+    expect(html).toContain('Free has no projects');
+    expect(html).toContain('See plans');
   });
 });

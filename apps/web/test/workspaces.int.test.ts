@@ -21,6 +21,7 @@ import {
 import { fetchAudit, fetchAudits, hasAudits } from '../lib/audits/audits';
 import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit } from '../lib/audits/flows';
 import { fetchProgress } from '../lib/audits/progress';
+import { fetchAuditStart } from '../lib/audits/start';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
 import type { Database } from '../lib/supabase/database';
 import type { AppSupabase } from '../lib/supabase/server';
@@ -51,6 +52,7 @@ import {
   readSetupAnswers,
   saveProjectSetup,
 } from '../lib/workspaces/setup';
+import { auditRow } from './audits/rows';
 
 /*
  * Workspaces, the team and invites against the local Supabase (`pnpm db:start`; the Supabase CLI in
@@ -831,6 +833,11 @@ describe('the audit screens against the local Supabase (step 10)', () => {
     expect(await fetchAudit(owner.supabase, workspaceId, nothing)).toBeNull();
     expect(await hasAudits(owner.supabase, workspaceId)).toBe(false);
     expect(await fetchProgress(owner.supabase, nothing)).toBeNull();
+    const start = await fetchAuditStart(
+      owner.supabase,
+      auditRow({ workspace_id: workspaceId, project_id: nothing, rivals: [] }),
+    );
+    expect(start).toMatchObject({ domains: ['lakeviewyoga.in'], checks: [], names: [], rivals: [] });
     expect(await extendLink(owner.supabase, nothing)).toEqual(notFound);
     expect(await printAgain(owner.supabase, nothing)).toEqual(notFound);
     expect(await trackAudit(owner.supabase, nothing, nothing)).toEqual(notFound);

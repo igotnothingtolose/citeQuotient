@@ -10,7 +10,8 @@ export const metadata: Metadata = { title: 'Choose a plan' };
 
 /**
  * Sign-up's Plan step (step 07 section 4.1; the prototype's sign-up, step 3): the 14-day trial with
- * no card and one project, or a plan. The Free plan starts at once; paid plans start with payment,
+ * no card and one project, or a plan. The trial and the Free plan start at once, each with an audit
+ * (step 10); paid plans start with payment,
  * which billing adds (step 15), so they are shown with their prices and cannot be chosen yet. Only
  * the Owner chooses, once; anyone else, or a workspace that has a plan, goes to the workspace.
  */
@@ -36,6 +37,9 @@ export default async function ChoosePlanPage(props: PageProps<'/workspaces/[work
           </span>
           <span className="on" aria-current="step">
             <i>3</i>Plan
+          </span>
+          <span>
+            <i>4</i>First audit
           </span>
         </div>
       ) : null}
