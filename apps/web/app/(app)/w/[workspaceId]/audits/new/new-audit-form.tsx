@@ -55,6 +55,7 @@ export function NewAuditForm({
   workspaceId,
   agency,
   branding,
+  brandingHref,
   start,
   billingHref,
 }: {
@@ -62,6 +63,8 @@ export function NewAuditForm({
   agency: boolean;
   /** The agency whose branding the report carries; null where it carries ours (F1-14). */
   branding: string | null;
+  /** Where to set that branding, for somebody who may while nothing is set yet. */
+  brandingHref: string | null;
   start: NewAuditValues;
   billingHref: string | null;
 }) {
@@ -378,6 +381,12 @@ export function NewAuditForm({
           <p className="small muted mt12">
             A web link that needs no login, and the same page as a PDF, in{' '}
             {branding ? `${branding}’s` : 'our'} branding.
+            {brandingHref ? (
+              <>
+                {' '}
+                <Link href={brandingHref}>Add your logo and colour first</Link>.
+              </>
+            ) : null}
           </p>
         </section>
       </div>

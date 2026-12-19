@@ -164,6 +164,14 @@ hr {
 .btn svg {
   flex: none;
 }
+/* A label that opens a file: its input is hidden, so the button shows the keyboard's focus. */
+.btn:has(> input[type='file']) {
+  position: relative;
+}
+.btn:has(> input[type='file']:focus-visible) {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
 .linkbtn {
   background: none;
   border: 0;
@@ -218,6 +226,32 @@ textarea {
 /* Not in the prototype: a field with a validation message. */
 input[aria-invalid='true'] {
   border-color: var(--bad);
+}
+/* The branding form: a colour, and a logo on the report's white paper in both themes. */
+.swatch {
+  flex: none;
+  width: 46px;
+  height: 42px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.logoprev {
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: #5b616d;
+}
+.logoprev img {
+  display: block;
+  max-width: 200px;
+  max-height: 40px;
 }
 textarea {
   min-height: 96px;

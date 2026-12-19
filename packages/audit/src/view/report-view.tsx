@@ -1,7 +1,6 @@
 import { ENGINES, ENGINE_LABELS, LANGUAGE_LABELS, MARKET_LABELS, formatPercent } from '@cq/core';
-import type { CSSProperties } from 'react';
-import type { ReportBranding } from '../branding';
 import type { BrandedQuestion } from '../report';
+import { CallToAction, accentStyle } from './brand';
 import {
   Bar,
   CitedLink,
@@ -65,10 +64,6 @@ export function AuditReportView({ report, branding }: PageProps) {
     </div>
   );
 }
-
-/** The report's colour, for everything on its pages. */
-export const accentStyle = (branding: Pick<ReportBranding, 'accent'>): CSSProperties =>
-  ({ '--p-acc': branding.accent }) as CSSProperties;
 
 /** What only a screen can show, and how many rows of it paper leaves out. */
 function MoreOnTheWeb({ count, what }: { count: number; what: string }) {
@@ -645,7 +640,6 @@ function BrandedQuestions({ rows, lang }: { rows: readonly BrandedQuestion[]; la
 
 function FixesPage({ report, branding }: PageProps) {
   const { fixes, method, language } = report;
-  const { cta } = branding;
   const lang = langOf(language);
   return (
     <>
@@ -700,25 +694,7 @@ function FixesPage({ report, branding }: PageProps) {
         </p>
       ))}
 
-      <div className="pcta">
-        <div>
-          <b>{cta.title}</b>
-          <span>{cta.text}</span>
-        </div>
-        {cta.label ? (
-          cta.url ? (
-            <a href={cta.url} target="_blank" rel="noopener noreferrer">
-              {cta.label}
-              {/* A printed link says where it goes. */}
-              <span className="pprint">
-                : {cta.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-              </span>
-            </a>
-          ) : (
-            <b>{cta.label}</b>
-          )
-        ) : null}
-      </div>
+      <CallToAction branding={branding} />
     </>
   );
 }

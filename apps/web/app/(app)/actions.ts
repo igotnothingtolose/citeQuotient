@@ -29,12 +29,15 @@ import {
   type TeamContext,
 } from '../../lib/workspaces/flows';
 import { addClientAlias, aliasNotice, removeClientAlias } from '../../lib/workspaces/aliases';
+import { saveBranding } from '../../lib/workspaces/branding';
+import { readBranding, type BrandingField } from '../../lib/workspaces/branding-rules';
 import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
 import { requestScreenshot } from '../../lib/evidence/screenshots';
 import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/workspaces/prompt-flows';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { choosePlan, firstPage } from '../../lib/workspaces/plans';
+import { canManageTeam } from '../../lib/workspaces/roles';
 import { fileFactsRead, fileNameCheck, fileSiteCheck, readSetupAnswers } from '../../lib/workspaces/setup';
 import type {
   AuditStartedState,
@@ -158,6 +161,28 @@ export async function cancelDeletionAction(_previous: FormState, formData: FormD
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: 'Deletion is cancelled. The workspace stays.' };
+}
+
+/** "Save branding" (F1-13): what reports carry from now on. */
+export async function saveBrandingAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  if (!canManageTeam(caller.workspace.role)) return { error: WORKSPACE_MESSAGES.notAdmin };
+  const typed = (field: BrandingField) => text(formData.get(field));
+  const { branding, problems } = readBranding({
+    displayName: typed('displayName'),
+    accent: typed('accent'),
+    logo: typed('logo'),
+    footer: typed('footer'),
+    ctaLabel: typed('ctaLabel'),
+    ctaUrl: typed('ctaUrl'),
+  });
+  const [problem] = Object.values(problems);
+  if (problem) return { error: problem };
+  const result = await saveBranding(caller.supabase, caller.workspace.id, branding);
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Saved.' };
 }
 
 // The team -----------------------------------------------------------------------------------------

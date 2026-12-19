@@ -8,9 +8,10 @@ import { marketFor, type NewAuditValues } from '../../../../../../lib/audits/new
 import { formatDate } from '../../../../../../lib/format';
 import { createClient } from '../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../lib/workspaces/access';
+import { fetchBranding } from '../../../../../../lib/workspaces/branding';
 import { WORKSPACE_MESSAGES } from '../../../../../../lib/workspaces/messages';
 import { getPlanUsage, type PlanUsage } from '../../../../../../lib/workspaces/plans';
-import { canManageBilling } from '../../../../../../lib/workspaces/roles';
+import { canManageBilling, canManageTeam } from '../../../../../../lib/workspaces/roles';
 import { Notice, PageHead } from '../../../../shell/parts';
 import { NewAuditForm } from './new-audit-form';
 
@@ -92,6 +93,7 @@ export default async function NewAuditPage(props: PageProps<'/w/[workspaceId]/au
 
   const { from } = await props.searchParams;
   const supabase = await createClient();
+  const look = usage.whiteLabel ? await fetchBranding(supabase, workspace.id) : null;
   const earlier = typeof from === 'string' ? await fetchAudit(supabase, workspace.id, from) : null;
   const start: NewAuditValues = earlier
     ? {
@@ -120,7 +122,13 @@ export default async function NewAuditPage(props: PageProps<'/w/[workspaceId]/au
       <NewAuditForm
         workspaceId={workspace.id}
         agency={agency}
-        branding={usage.whiteLabel ? workspace.name : null}
+        branding={usage.whiteLabel ? (look?.display_name ?? workspace.name) : null}
+        // A report keeps the branding it is published with, so it is worth setting before the first one.
+        brandingHref={
+          usage.whiteLabel && look === null && canManageTeam(workspace.role)
+            ? `/w/${workspace.id}/settings#branding`
+            : null
+        }
         start={start}
         billingHref={canManageBilling(workspace.role) ? `/w/${workspace.id}/billing` : null}
       />

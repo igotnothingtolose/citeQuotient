@@ -1,2 +1,3 @@
-export { AuditReportView, accentStyle } from './report-view';
-export { REPORT_PAGES, ReportMark, type PageProps } from './parts';
+export { ReportMark, accentStyle } from './brand';
+export { AuditReportView } from './report-view';
+export { REPORT_PAGES, type PageProps } from './parts';
