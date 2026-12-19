@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   ENGINES,
+  auditCostGap,
   auditEstimateMicros,
+  auditInTime,
+  auditRecord,
   brandMentions,
   cellsOf,
   citedPages,
@@ -247,5 +250,37 @@ describe('what an audit takes (F1-18)', () => {
     expect(isAuditRunning('review')).toBe(false);
     expect(isAuditRunning('published')).toBe(false);
     expect(ENGINES).toHaveLength(4);
+  });
+});
+
+describe('how audits really went (Gate 1; F1-18)', () => {
+  it('holds a time against 10 minutes, and a cost against 15% of the plan either way', () => {
+    expect([599, 600, 601].map(auditInTime)).toEqual([true, true, false]);
+    expect(auditCostGap(761_000, 761_000)).toEqual({ share: 0, close: true });
+    // $0.76 and 15%: from $0.646 to $0.874.
+    expect([646_000, 645_999, 874_000, 874_001].map((cost) => auditCostGap(cost, 760_000).close)).toEqual([
+      true,
+      false,
+      true,
+      false,
+    ]);
+    expect(auditCostGap(570_000, 760_000).share).toBe(-0.25);
+    expect(() => auditCostGap(1, 0)).toThrow(RangeError);
+  });
+
+  it('takes audits together: how many were in time, the typical and the longest, and the whole cost', () => {
+    const run = (seconds: number, costMicros: number) => ({ seconds, costMicros, plannedMicros: 760_000 });
+    expect(auditRecord([])).toBeNull();
+    expect(
+      auditRecord([run(640, 1_000_000), run(400, 700_000), run(450, 700_000), run(470, 640_000)]),
+    ).toEqual({
+      inTime: 3,
+      typicalSeconds: 450,
+      longestSeconds: 640,
+      costMicros: 3_040_000,
+      // One was dear and one cheap; together they cost their plan.
+      cost: { share: 0, close: true },
+    });
+    expect(auditRecord([run(462, 760_000)])).toMatchObject({ typicalSeconds: 462, longestSeconds: 462 });
   });
 });

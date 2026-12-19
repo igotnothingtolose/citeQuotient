@@ -281,6 +281,20 @@
       "when": 1797614820366,
       "tag": "20261218172700_first_audits",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797661325063,
+      "tag": "20261219062205_usage_by_project",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797661326462,
+      "tag": "20261219062206_audit_cost",
+      "breakpoints": true
     }
   ]
 }

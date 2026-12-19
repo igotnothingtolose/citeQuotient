@@ -804,6 +804,8 @@ export const usageEvents = pgTable(
     }).onDelete('cascade'),
     uniqueIndex('usage_events_source_key').on(t.source),
     index('usage_events_workspace_occurred_idx').on(t.workspace_id, t.occurred_at),
+    // What an audit cost, and what goes with a project that is deleted (step 10).
+    index('usage_events_project_id_idx').on(t.project_id),
     index('usage_events_answer_id_idx').on(t.answer_id),
     check('usage_events_quantity_positive', sql`${t.quantity} > 0`),
     check('usage_events_cost_not_negative', sql`${t.cost_micros} >= 0`),

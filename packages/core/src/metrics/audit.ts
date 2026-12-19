@@ -146,3 +146,51 @@ export function auditTimeBudget(engineMinutes: Partial<Readonly<Record<Engine, n
   const minutes = slowest + AUDIT_EXTRACTION_TAIL_MINUTES + AUDIT_RENDER_MINUTES;
   return { minutes, within: minutes <= AUDIT_TIME_LIMIT_MINUTES };
 }
+
+/** Whether an audit's link was live inside its 10 minutes (Gate 1). */
+export const auditInTime = (seconds: number): boolean => seconds <= AUDIT_TIME_LIMIT_MINUTES * 60;
+
+/** An audit's measured cost stays this close to its plan (F1-18; step 10 section 7). */
+export const AUDIT_COST_TOLERANCE = 0.15;
+
+/** How far a cost is from its plan, as a share of the plan, and whether that is close enough. */
+export function auditCostGap(
+  costMicros: number,
+  plannedMicros: number,
+): { readonly share: number; readonly close: boolean } {
+  if (!(plannedMicros > 0)) throw new RangeError('an audit is planned to cost something');
+  const gap = costMicros - plannedMicros;
+  return { share: gap / plannedMicros, close: Math.abs(gap) <= plannedMicros * AUDIT_COST_TOLERANCE };
+}
+
+/** One audit that ran to its published link. */
+export interface AuditRun {
+  /** From the start to the link. */
+  readonly seconds: number;
+  readonly costMicros: number;
+  readonly plannedMicros: number;
+}
+
+/** Audits taken together, as Gate 1 asks; null before one has run. */
+export function auditRecord(runs: readonly AuditRun[]): {
+  readonly inTime: number;
+  /** Half of them took this long or less. */
+  readonly typicalSeconds: number;
+  readonly longestSeconds: number;
+  readonly costMicros: number;
+  readonly cost: ReturnType<typeof auditCostGap>;
+} | null {
+  if (runs.length === 0) return null;
+  const seconds = runs.map((run) => run.seconds).sort((a, b) => a - b);
+  const costMicros = runs.reduce((sum, run) => sum + run.costMicros, 0);
+  return {
+    inTime: seconds.filter(auditInTime).length,
+    typicalSeconds: seconds[Math.ceil(seconds.length / 2) - 1]!,
+    longestSeconds: seconds.at(-1)!,
+    costMicros,
+    cost: auditCostGap(
+      costMicros,
+      runs.reduce((sum, run) => sum + run.plannedMicros, 0),
+    ),
+  };
+}

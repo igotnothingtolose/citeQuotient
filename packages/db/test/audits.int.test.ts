@@ -35,6 +35,7 @@ import {
   releaseAuditStage,
   requestAuditRuns,
   requestRuns,
+  retryAfterSearchError,
   saveAuditDraft,
   saveAuditPdf,
   settleDeletedFiles,
@@ -1015,7 +1016,8 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
       expect(await auditsUsed(tx, owner, ws.id)).toMatchObject({ audits_used: 0 });
       const [failed] = await tx`
         select state, failure, cost_micros::int as cost from public.audits where id = ${auditId}`;
-      expect(failed).toEqual({ state: 'failed', failure: 'answers', cost: 5500 });
+      // ChatGPT's 45 requests were charged when they were posted, though one answered; and a model call.
+      expect(failed).toEqual({ state: 'failed', failure: 'answers', cost: 45 * 2400 + 3100 });
       // What was posted may still answer; what was not is gone.
       const left = await tx<{ engine: Engine; n: number }[]>`
         select engine, count(*)::int as n from public.answer_links where audit_id = ${auditId} group by engine`;
@@ -1023,6 +1025,46 @@ describe('the worker’s stages (sections 4.1 and 4.6)', () => {
       expect(await claimable(tx, auditId, 'gemini', now)).toBe(0);
       expect(await auditReadsAnswers(tx, (await auditDetails(tx, auditId))!.projectId)).toBe(false);
       expect(await due(tx, auditId)).toBeUndefined();
+    });
+  });
+});
+
+describe('what an audit cost (F1-18, section 4.8)', () => {
+  it('counts every request it was charged for, its share of those others wait for, and its model calls', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { ws, auditId, projectId, startedAt } = await drafted(tx);
+      const other = await drafted(tx);
+      const now = later(startedAt, 1);
+      const cost = async (id: string) => {
+        const [row] = await tx<{ cost: number }[]>`select private.audit_cost(${id})::int as cost`;
+        return row!.cost;
+      };
+      // Both ask the same questions in the same hour, so each pays half of ChatGPT's 45 requests.
+      await requestAuditRuns(tx, auditId, now);
+      await requestAuditRuns(tx, other.auditId, now);
+      expect(await cost(auditId)).toBe(0);
+      await post(tx, auditId, now, ['chatgpt']);
+      expect(await cost(auditId)).toBe(45 * 1200);
+
+      // An answer adds nothing: it was paid for when it was asked for.
+      const [answered, again] = await postedTasks(tx, auditId, 'chatgpt');
+      await store(tx, answered!, now);
+      expect(await cost(auditId)).toBe(45 * 1200);
+
+      // After a search error the question is asked again, and both requests were charged.
+      await retryAfterSearchError(tx, again!, { code: 40101, message: 'Search Engine Error.' }, now);
+      expect(await cost(auditId)).toBe(45 * 1200);
+      await post(tx, auditId, now, ['chatgpt']);
+      expect(await cost(auditId)).toBe(46 * 1200);
+
+      await meterAuditCalls(
+        tx,
+        { workspaceId: ws.id, projectId },
+        [{ costMicros: 3100, source: `audit-test:${auditId}` }],
+        now,
+      );
+      expect(await cost(auditId)).toBe(46 * 1200 + 3100);
+      expect(await cost(other.auditId)).toBe(46 * 1200);
     });
   });
 });
@@ -1056,7 +1098,8 @@ describe('the report and its link (F1-13, F1-17)', () => {
       const [row] = await tx`
         select cost_micros::int as cost, timing->'scored' as scored, (timing->>'published')::int >= 0 as timed
         from public.audits where id = ${auditId}`;
-      expect(row).toEqual({ cost: 7200, scored: 540, timed: true });
+      // All 180 requests were charged, though three answered.
+      expect(row).toEqual({ cost: 180 * 2400, scored: 540, timed: true });
       expect(await progress(tx, owner, auditId)).toMatchObject({ state: 'published', pdf_state: 'pending' });
       expect(startedAt.getTime()).toBeLessThanOrEqual(at.getTime());
 
@@ -1232,7 +1275,7 @@ describe('deleting an audit (sections 4.6 and 4.9, SP-32)', () => {
       expect(await auditsUsed(tx, owner, ws.id)).toMatchObject({ audits_used: 1 });
       const [event] = await tx`
         select cost_micros::int as cost from public.usage_events where source = ${`audit:${auditId}`}`;
-      expect(event).toEqual({ cost: 7200 });
+      expect(event).toEqual({ cost: 180 * 2400 });
       const [entry] = await tx`
         select action, actor_id, details from public.audit_log where entity = 'audit' and entity_id = ${auditId}`;
       expect(entry).toEqual({
@@ -1280,13 +1323,23 @@ describe('the founders’ list and a workspace’s branding', () => {
   it('lists every audit with its times and cost, to the founders only (Gate 1)', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const { owner, ws } = await agency(tx);
-      const { auditId } = await fillAudit(tx, ws.id, { createdBy: owner.id });
+      const { auditId, projectId } = await fillAudit(tx, ws.id, { createdBy: owner.id });
+      await meterAuditCalls(
+        tx,
+        { workspaceId: ws.id, projectId },
+        [130_000, 20_000].map((costMicros) => ({
+          costMicros,
+          source: `audit-test:${auditId}:${costMicros}`,
+        })),
+        new Date(),
+      );
       const list = (user: TestUser) =>
         asUser(
           tx,
           user,
-          (as) => as<{ id: string; workspace_name: string; cost: number; answers_returned: number }[]>`
-            select id, workspace_name, cost_micros::int as cost, answers_returned from public.admin_audits()`,
+          (as) => as<{ id: string; workspace_name: string; cost: number; models: number }[]>`
+            select id, workspace_name, cost_micros::int as cost, model_micros::int as models, answers_returned
+            from public.admin_audits()`,
         );
       expect(await refusal(list(owner))).toMatchObject({ hint: 'not_founder' });
       await tx`insert into public.platform_admins (user_id, note) values (${owner.id}, 'test')`;
@@ -1294,6 +1347,7 @@ describe('the founders’ list and a workspace’s branding', () => {
         id: auditId,
         workspace_name: 'Northlight Digital',
         cost: 760_000,
+        models: 150_000,
         answers_returned: 236,
       });
     });

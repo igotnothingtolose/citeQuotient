@@ -2,7 +2,7 @@ import { fold } from '@cq/extraction/text';
 
 /**
  * Alias suggestions (step 07 section 4.2; F8-04): the names a brand goes by, from its name, its
- * site's title and its domain (and, once step 10's audits run, the names found in the answers).
+ * site's title and its domain; setup from an audit adds the names its answers used (S10-36).
  * The worker's LLM adds Devanagari transliterations and says which names are everyday words, which
  * then count only near a context word. Nothing is saved until the person confirms the list.
  *

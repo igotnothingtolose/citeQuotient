@@ -30,6 +30,10 @@
 .console details summary {
   cursor: pointer;
 }
+.console details ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+}
 .console pre {
   margin: 8px 0 0;
   padding: 10px 12px;

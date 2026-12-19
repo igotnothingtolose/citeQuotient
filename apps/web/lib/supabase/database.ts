@@ -606,8 +606,11 @@ export type AdminAuditRow = {
   timing: AuditTiming;
   answers_requested: number | null;
   answers_returned: number | null;
-  cost_micros: number | null;
-  currency: string | null;
+  /** Everything spent on it, added up when it is published or stops; 0 until then. */
+  cost_micros: number;
+  /** The part of it that its model calls took; the rest is DataForSEO's. */
+  model_micros: number;
+  currency: string;
   pdf_bytes: number | null;
 };
 

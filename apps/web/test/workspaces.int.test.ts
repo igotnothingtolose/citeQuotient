@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { PRODUCT } from '@cq/ui';
 import { createServerClient } from '@supabase/ssr';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fetchAuditLog } from '../lib/admin/audits';
 import {
   ADMIN_MESSAGES,
   fetchOpsView,
@@ -712,6 +713,7 @@ describe('the founders’ console against the local Supabase (step 04 section 4.
     expect(await resolveAlert(customer.supabase, nothing)).toEqual(refused);
     // Step 07's workspace tools (section 4.6): the same functions, refused to a customer.
     await expect(fetchAdminWorkspaces(customer.supabase)).rejects.toThrow('could not be read (42501)');
+    await expect(fetchAuditLog(customer.supabase)).rejects.toThrow('could not be read (42501)');
     expect(
       await createPilotWorkspace(customer.supabase, {
         email: customer.email,
