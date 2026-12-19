@@ -12,7 +12,7 @@ import {
   trackAudit,
   type AuditDraftInput,
 } from '../../lib/audits/flows';
-import { auditDate, auditStatus, byPeriod, linkState } from '../../lib/audits/list';
+import { auditDate, auditStatus, auditsToTrack, byPeriod, linkState } from '../../lib/audits/list';
 import { memberPdfResponse } from '../../lib/audits/pdf';
 import { progressResponse, progressView } from '../../lib/audits/progress';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
@@ -121,6 +121,33 @@ describe('the audits list', () => {
     expect(await hasAudits(db.client, WORKSPACE)).toBe(false);
     db.on('audits', 'select', { data: [{ id: AUDIT }], error: null });
     expect(await hasAudits(db.client, WORKSPACE)).toBe(true);
+  });
+});
+
+describe('the audits project setup offers to start from (F8-06)', () => {
+  const ids = (audits: Parameters<typeof auditsToTrack>[0]) =>
+    auditsToTrack(audits.map((audit, index) => ({ ...audit, id: index }))).map((audit) => audit.id);
+  const of = (domain: string, more: object = {}) => ({ ...listItem({ domain, ...more }) });
+
+  it('are the published ones, the newest of each domain, three at most', () => {
+    expect(
+      ids([
+        of('a.test', { state: 'collecting', published_at: null }),
+        of('a.test'),
+        of('b.test', { state: 'failed', published_at: null }),
+        of('a.test'),
+        of('b.test'),
+        of('c.test'),
+        of('d.test'),
+      ]),
+    ).toEqual([1, 4, 5]);
+    expect(ids([])).toEqual([]);
+  });
+
+  it('leaves out a domain that is tracked already, whichever of its audits led there', () => {
+    expect(ids([of('a.test'), of('b.test'), of('a.test', { tracked_project_id: AUDIT_PROJECT })])).toEqual([
+      1,
+    ]);
   });
 });
 

@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { formatDate } from '../../lib/format';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
 import { AUDIT, AUDIT_PROJECT, auditRow } from '../audits/rows';
 import { fakeDb, type FakeDb } from './fake-db';
@@ -158,6 +159,26 @@ describe('guided project setup of an audited brand (step 10; F8-01, F8-04, F8-06
     expect(html).toContain('Check domain');
     expect(html).not.toContain('was checked for the audit');
     expect(access.requireWorkspace).toHaveBeenCalledWith(W, `/w/${W}/projects/new?audit=${AUDIT}`);
+  });
+
+  it('offers the audits nobody tracks yet when setup is opened on its own', async () => {
+    signedIn(workspace({ type: 'brand', planId: 'trial' }));
+    usage('trial');
+    db.on('audits', 'select', {
+      data: [
+        auditRow(),
+        auditRow({ id: P, domain: 'tarango.in', brand_name: 'Tarango', tracked_project_id: P }),
+      ],
+      error: null,
+    });
+    const html = renderToStaticMarkup(await NewProjectPage(params));
+    expect(html).toContain('Already audited?');
+    expect(html).toContain(`href="/w/${W}/projects/new?audit=${AUDIT}"`);
+    expect(html).toContain(`Lakeview Yoga, ${formatDate(auditRow().published_at!)}`);
+    expect(html).not.toContain('Tarango');
+    // Once one is chosen there is nothing more to offer.
+    db.on('audits', 'select', { data: [auditRow()], error: null });
+    expect(renderToStaticMarkup(await NewProjectPage(from(AUDIT)))).not.toContain('Already audited?');
   });
 
   it('opens the client already made from it', async () => {
