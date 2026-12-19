@@ -41,6 +41,10 @@ export interface ShellProps {
   readonly projects: readonly ShellProject[];
   readonly canManageTeam: boolean;
   readonly canManageBilling: boolean;
+  /** Agencies, and brands whose plan has audits or that ran some before (step 10). */
+  readonly showAudits: boolean;
+  /** A brand workspace whose plan holds a project that is not set up yet. */
+  readonly brandToSetUp?: boolean;
   /** "3 of 5 projects used on Agency Starter", under the client menu's "New client project". */
   readonly projectsUsed?: string | null;
   readonly me: {
@@ -225,10 +229,13 @@ export function Shell(props: ShellProps) {
           </button>
           <nav className="nav">
             {agency ? (
-              <>
-                <NavLink href={`${base}/projects`} label="All clients" icon="grid" current={pathname} />
-                <NavLink href={`${base}/audits`} label="Audits" icon="zap" current={pathname} />
-              </>
+              <NavLink href={`${base}/projects`} label="All clients" icon="grid" current={pathname} />
+            ) : null}
+            {props.brandToSetUp ? (
+              <NavLink href={`${base}/projects`} label="Your brand" icon="grid" current={pathname} />
+            ) : null}
+            {props.showAudits ? (
+              <NavLink href={`${base}/audits`} label="Audits" icon="zap" current={pathname} />
             ) : null}
             <NavLink href={`${base}/alerts`} label="Alerts" icon="bell" current={pathname} />
             {project && projectBase ? (

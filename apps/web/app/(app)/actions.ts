@@ -5,12 +5,14 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { text } from '../../lib/auth/input';
 import { MESSAGES } from '../../lib/auth/messages';
+import { createAudit, deleteAudit, extendLink, printAgain, runAudit } from '../../lib/audits/flows';
 import { clientIpFrom, originFrom } from '../../lib/auth/request';
 import { getSessionUser, type SessionUser } from '../../lib/auth/session';
 import { emailLinkOrigin, emailTransport } from '../../lib/email/send';
 import { createClient, type AppSupabase } from '../../lib/supabase/server';
 import { fetchMyWorkspaces, type WorkspaceSummary } from '../../lib/workspaces/access';
 import { rememberWorkspace } from '../../lib/workspaces/cookie';
+import { formatDate } from '../../lib/format';
 import {
   acceptInvite,
   cancelDeletion,
@@ -40,6 +42,7 @@ import {
   saveProjectSetup,
 } from '../../lib/workspaces/setup';
 import type {
+  AuditStartedState,
   FormState,
   InviteFormState,
   SetupAnswersState,
@@ -447,4 +450,60 @@ export async function saveSetupAction(workspaceId: string, draft: unknown): Prom
     return result.limit ? { error: result.error, limit: result.limit } : { error: result.error };
   refresh(caller.workspace.id);
   return { projectId: result.projectId };
+}
+
+// Instant audits (step 10) --------------------------------------------------------------------------
+
+/** Starts an audit of checked domains: at once, or with its questions drafted first (F1-01, F1-02). */
+export async function createAuditAction(workspaceId: string, draft: unknown): Promise<AuditStartedState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await createAudit(caller.supabase, caller.workspace.id, draft);
+  if (!result.ok) return { error: result.error, limit: result.limit };
+  refresh(caller.workspace.id);
+  return { auditId: result.auditId, reused: result.reused };
+}
+
+/** "Run audit", with the questions as the person left them. */
+export async function runAuditAction(
+  workspaceId: string,
+  auditId: string,
+  questions: unknown,
+): Promise<AuditStartedState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await runAudit(caller.supabase, caller.workspace.id, auditId, questions);
+  if (!result.ok) return { error: result.error, limit: result.limit };
+  refresh(caller.workspace.id);
+  return { auditId: result.auditId, reused: result.reused };
+}
+
+/** "Extend 90 days" on a report's link (F1-13). */
+export async function extendLinkAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await extendLink(caller.supabase, text(formData.get('auditId')));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: `The link now works until ${formatDate(result.until)}.` };
+}
+
+/** "Make the PDF", when there is none or printing it failed. */
+export async function printAgainAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await printAgain(caller.supabase, text(formData.get('auditId')));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return {};
+}
+
+/** Deletes an audit with its report and link; the list comes next, since the audit's page is gone. */
+export async function deleteAuditAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await deleteAudit(caller.supabase, text(formData.get('auditId')));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  redirect(`/w/${caller.workspace.id}/audits`);
 }

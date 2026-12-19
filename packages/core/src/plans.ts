@@ -122,10 +122,42 @@ export function auditsLeft(left: number, kind: PlanKind): string {
   return `${left.toLocaleString('en-IN')} ${left === 1 ? 'audit' : 'audits'} left ${period}`;
 }
 
+const DAY_MS = 86_400_000;
+
+/** A plan's period as a person counts it: "day 14 of 31". The end is the first moment of the next one. */
+export function periodDay(
+  period: { readonly start: string; readonly end: string },
+  now: Date,
+): { readonly day: number; readonly days: number } {
+  const start = Date.parse(period.start);
+  const days = Math.max(1, Math.round((Date.parse(period.end) - start) / DAY_MS));
+  return { day: Math.min(days, Math.max(1, Math.floor((now.getTime() - start) / DAY_MS) + 1)), days };
+}
+
+/**
+ * When an allowance runs out at the pace so far: the day of the period and its date. Null when it
+ * lasts the period, when nothing has been used or everything has, and when nothing limits it.
+ */
+export function runsOutOn(
+  limit: number | null,
+  used: number,
+  period: { readonly start: string; readonly end: string },
+  now: Date,
+): { readonly day: number; readonly date: Date } | null {
+  if (limit === null || used === 0 || used >= limit) return null;
+  const { day: today, days } = periodDay(period, now);
+  const day = Math.round((today * limit) / used);
+  if (day > days) return null;
+  return { day, date: new Date(Date.parse(period.start) + (day - 1) * DAY_MS) };
+}
+
+/** The share of an allowance from which the meters warn (F8-08): 80%. */
+export const LIMIT_WARN_SHARE = 0.8;
+
 /** Whole days from `now` until `endsAt`, rounded up; 0 once it has passed. */
 export function daysLeft(endsAt: string | Date, now: Date): number {
   const end = typeof endsAt === 'string' ? Date.parse(endsAt) : endsAt.getTime();
-  return Math.max(0, Math.ceil((end - now.getTime()) / 86_400_000));
+  return Math.max(0, Math.ceil((end - now.getTime()) / DAY_MS));
 }
 
 /** Whether a trial or pilot has ended. Plans that renew never end here (payments are step 15). */

@@ -55,13 +55,14 @@ export const SETUP_LIMITS = {
 /** How many requests the browser asks about at once. */
 export const MAX_ASKED = 20;
 
-const SINGLE_LINE = (value: string, max: number): string | null => {
+/** One line of 1 to `max` characters, its spaces tidied; null for anything else. */
+export const SINGLE_LINE = (value: string, max: number): string | null => {
   const clean = value.trim().replace(/\s+/g, ' ');
   return clean.length >= 1 && clean.length <= max && !/\p{Cc}/u.test(clean) ? clean : null;
 };
 
 /** Request ids, in lower case: 1 to `max` of them, each a uuid, or null. */
-function uuids(value: unknown, max: number): string[] | null {
+export function uuids(value: unknown, max: number): string[] | null {
   if (!Array.isArray(value) || value.length === 0 || value.length > max) return null;
   const out: string[] = [];
   for (const item of value as unknown[]) {
@@ -279,15 +280,15 @@ export interface SetupDraft {
   }[];
 }
 
-const record = (value: unknown): Record<string, unknown> | null =>
+export const record = (value: unknown): Record<string, unknown> | null =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : null;
 
-const list = (value: unknown, max: number): unknown[] | null =>
+export const list = (value: unknown, max: number): unknown[] | null =>
   Array.isArray(value) && value.length <= max ? value : null;
 
-const oneOf = <T extends string>(options: readonly T[], value: unknown): T | null =>
+export const oneOf = <T extends string>(options: readonly T[], value: unknown): T | null =>
   options.find((option) => option === value) ?? null;
 
 function readAliases(value: unknown): SetupAliasPayload[] | null {

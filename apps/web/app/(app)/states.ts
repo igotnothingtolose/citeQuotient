@@ -47,3 +47,10 @@ export interface SetupSavedState extends FormState {
   readonly projectId?: string;
   readonly limit?: LimitKind;
 }
+
+/** A started audit, or today's earlier one that answers it; or why not, with the limit it ran into. */
+export interface AuditStartedState extends FormState {
+  readonly auditId?: string;
+  readonly reused?: boolean;
+  readonly limit?: LimitKind | undefined;
+}

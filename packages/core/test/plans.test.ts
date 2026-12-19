@@ -12,8 +12,10 @@ import {
   formatPlanPrice,
   limitOfHint,
   limitPrompt,
+  periodDay,
   planEnded,
   remaining,
+  runsOutOn,
 } from '../src/plans';
 
 describe('plans: the vocabulary (step 07 section 4.3)', () => {
@@ -88,6 +90,35 @@ describe('plans: trials and pilots (section 4.8)', () => {
     expect(planEnded('2026-12-16T10:00:00Z', now)).toBe(true);
     expect(planEnded('2026-12-16T10:00:01Z', now)).toBe(false);
     expect(planEnded(null, now)).toBe(false);
+  });
+});
+
+describe('plans: the pace of an allowance (the Audits screen, F8-08)', () => {
+  const december = { start: '2026-12-01T00:00:00Z', end: '2027-01-01T00:00:00Z' };
+
+  it('counts the days of a period from 1', () => {
+    expect(periodDay(december, new Date('2026-12-01T00:00:00Z'))).toEqual({ day: 1, days: 31 });
+    expect(periodDay(december, new Date('2026-12-14T09:00:00Z'))).toEqual({ day: 14, days: 31 });
+    expect(periodDay(december, new Date('2026-12-31T23:59:59Z'))).toEqual({ day: 31, days: 31 });
+    // A page opened as the period turns over, or with a clock that runs behind.
+    expect(periodDay(december, new Date('2027-01-01T00:00:00Z'))).toEqual({ day: 31, days: 31 });
+    expect(periodDay(december, new Date('2026-11-30T23:59:59Z')).day).toBe(1);
+  });
+
+  it('says the day the allowance runs out at the pace so far', () => {
+    // 7 of 10 in 14 days: one every two days, so the tenth falls on day 20.
+    expect(runsOutOn(10, 7, december, new Date('2026-12-14T09:00:00Z'))).toEqual({
+      day: 20,
+      date: new Date('2026-12-20T00:00:00Z'),
+    });
+  });
+
+  it('says nothing when it lasts the period, is untouched or used up, or has no limit', () => {
+    const day14 = new Date('2026-12-14T09:00:00Z');
+    expect(runsOutOn(10, 4, december, day14)).toBeNull(); // day 35
+    expect(runsOutOn(10, 0, december, day14)).toBeNull();
+    expect(runsOutOn(10, 10, december, day14)).toBeNull();
+    expect(runsOutOn(null, 60, december, day14)).toBeNull();
   });
 });
 

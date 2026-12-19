@@ -3,14 +3,22 @@
 import { useState } from 'react';
 import { Icon } from './icons';
 
-/** The prototype's "Copy CSV": puts text on the clipboard and says so. */
-export function CopyButton({ text, label }: { text: string; label: string }) {
+/** The prototype's "Copy CSV" and "Copy link": puts text on the clipboard and says so. */
+export function CopyButton({
+  text,
+  label,
+  className = 'btn',
+}: {
+  text: string;
+  label: string;
+  className?: string;
+}) {
   const [copied, setCopied] = useState<boolean | null>(null);
   return (
     <>
       <button
         type="button"
-        className="btn"
+        className={className}
         onClick={() => {
           navigator.clipboard.writeText(text).then(
             () => setCopied(true),
