@@ -81,6 +81,7 @@ describe('/admin', () => {
     db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
     db.onRpc('admin_workspaces', { data: [], error: null });
     db.onRpc('admin_tracking_volume', { data: [], error: null });
+    db.onRpc('admin_audits', { data: [], error: null });
     db.on('plans', 'select', { data: PLANS, error: null });
   });
 
@@ -197,6 +198,7 @@ describe('/admin: workspaces, pilots and plans (step 07 section 4.6)', () => {
     db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
     db.on('plans', 'select', { data: PLANS, error: null });
     db.onRpc('admin_tracking_volume', { data: [], error: null });
+    db.onRpc('admin_audits', { data: [], error: null });
   });
 
   it('lists every workspace with its Owner, plan and usage against the limits', async () => {
@@ -270,6 +272,7 @@ describe('/admin: the planned tracking volume (step 08 section 7)', () => {
     db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
     db.on('plans', 'select', { data: PLANS, error: null });
     db.onRpc('admin_workspaces', { data: [], error: null });
+    db.onRpc('admin_audits', { data: [], error: null });
   });
 
   const row = (project: string, name: string, weekly: number, daily: number, tracking = true) => ({
@@ -306,5 +309,79 @@ describe('/admin: the planned tracking volume (step 08 section 7)', () => {
     // The untracked project adds nothing to the total.
     expect(html).toContain('<b>1</b> project tracked, weekly checks on');
     expect(html).toContain('<b>17,629</b> answers and <b>$29.97</b> a month planned');
+  });
+});
+
+describe('/admin: instant audits, timed and costed (step 10; Gate 1)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    db = fakeDb();
+    server.createClient.mockResolvedValue(db.client);
+    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
+    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
+    db.on('plans', 'select', { data: PLANS, error: null });
+    db.onRpc('admin_workspaces', { data: [], error: null });
+    db.onRpc('admin_tracking_volume', { data: [], error: null });
+  });
+
+  const audit = (overrides: Record<string, unknown> = {}) => ({
+    id: '7a2b3c4d-0000-4000-8000-0000000000b1',
+    workspace_name: 'Northlight Digital',
+    domain: 'corvana.com',
+    brand_name: 'Corvana CRM',
+    market: 'IN',
+    language: 'en',
+    questions: 20,
+    state: 'published',
+    failure: null,
+    created_at: ago(60),
+    started_at: ago(60),
+    published_at: ago(52),
+    timing: {
+      closed: 400,
+      published: 462,
+      engines: { gemini: { requested: 60, answered: 56, median: 95, last: 398, live: 9 } },
+    },
+    answers_requested: 240,
+    answers_returned: 236,
+    cost_micros: 730_000,
+    currency: 'USD',
+    pdf_bytes: 640_000,
+    ...overrides,
+  });
+
+  it('holds the published ones against Gate 1 and lists each with its times, answers and cost', async () => {
+    db.onRpc('admin_audits', {
+      data: [
+        audit(),
+        audit({
+          id: '7a2b3c4d-0000-4000-8000-0000000000b2',
+          timing: { published: 640 },
+          cost_micros: 1_200_000,
+        }),
+      ],
+      error: null,
+    });
+    const html = await render();
+    expect(html).toContain('href="#audits"');
+    expect(html).toContain('Gate 1 asks for a link inside 10 minutes of the start');
+    expect(html).toContain('within 15% of the plan, $0.76 for 20 questions');
+    expect(html).toContain('<b>2</b> published, <b>1</b> of them inside 10 minutes');
+    expect(html).toContain('<b class="num">7m 42s</b>');
+    expect(html).toContain('<b class="num warnnum">10m 40s</b>');
+    expect(html).toContain('236 of 240 answers, 9 asked again');
+    expect(html).toContain('Gemini: 56 of 60, half within 1m 35s, the last at 6m 38s, 9 asked again');
+    expect(html).toContain('$0.73<br/><span class="small muted">4% under its plan</span>');
+    expect(html).toContain('$1.20<br/><span class="small warnnum">58% over its plan</span>');
+  });
+
+  it('says when there is nothing to hold against it', async () => {
+    db.onRpc('admin_audits', { data: [], error: null });
+    expect(await render()).toContain('No audits yet');
+    db.onRpc('admin_audits', { data: [audit({ state: 'collecting', cost_micros: null })], error: null });
+    const html = await render();
+    expect(html).toContain('None is published yet');
+    expect(html).toContain('Collecting answers');
+    expect(html).toContain('Not added up yet');
   });
 });

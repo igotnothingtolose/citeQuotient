@@ -1,4 +1,7 @@
 import {
+  AUDIT_COST_TOLERANCE,
+  AUDIT_QUESTIONS,
+  AUDIT_TIME_LIMIT_MINUTES,
   EXTRACTION_BUDGET_MICROS,
   FAILURE_RATE_ALERT,
   FAILURE_RATE_MIN_FINISHED,
@@ -10,12 +13,14 @@ import {
   WEEKS_PER_MONTH,
   countOf,
   formatMicros,
+  formatPercent,
 } from '@cq/core';
 import { Logo, PRODUCT } from '@cq/ui';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { AUDITS_LISTED, fetchAuditLog, type AuditLine, type AuditLog } from '../../lib/admin/audits';
 import {
   ALERT_LABELS,
   DEAD_LETTER_STATES,
@@ -33,6 +38,7 @@ import {
 } from '../../lib/admin/ops';
 import { DAILY_CHECK_WORDS, fetchTrackingVolume, type VolumeView } from '../../lib/admin/volume';
 import { customLimitsLine, fetchAdminWorkspaces, type AdminWorkspace } from '../../lib/admin/workspaces';
+import { auditCost } from '../../lib/audits/cost';
 import { requireConsentedUser } from '../../lib/auth/session';
 import { formatDate, formatDateTime } from '../../lib/format';
 import type { PlanRow, WorkspaceType } from '../../lib/supabase/database';
@@ -772,6 +778,103 @@ function Volume({ volume }: { volume: VolumeView }) {
   );
 }
 
+// Instant audits, timed and costed (step 10; Gate 1) ---------------------------------------------------
+
+function AuditRow({ audit }: { audit: AuditLine }) {
+  return (
+    <tr className={audit.published ? undefined : 'dim'}>
+      <td>
+        <b>{audit.brand}</b> <span className="small">{audit.domain}</span>
+        <br />
+        <span className="small muted">
+          {audit.workspace} · {formatDateTime(audit.at)}
+        </span>
+        <br />
+        <span className="small muted">{audit.setting}</span>
+      </td>
+      <td className="small">
+        {audit.took ? (
+          <>
+            <b className={audit.took.inTime ? 'num' : 'num warnnum'}>{audit.took.words}</b>
+            <br />
+          </>
+        ) : null}
+        {audit.state}
+      </td>
+      <td className="small">
+        {audit.answers ?? <span className="muted">None counted yet</span>}
+        {audit.again > 0 ? `, ${audit.again} asked again` : ''}
+        {audit.engines.length + audit.stages.length > 0 ? (
+          <details>
+            <summary>Engines and stages</summary>
+            <ul>
+              {audit.engines.map((engine) => (
+                <li key={engine}>{engine}</li>
+              ))}
+            </ul>
+            <p className="muted mt8">From the start: {audit.stages.join(' · ')}.</p>
+          </details>
+        ) : null}
+      </td>
+      <td className="r num">
+        {audit.cost ? (
+          <>
+            {audit.cost.words}
+            <br />
+            <span className={`small ${audit.cost.close ? 'muted' : 'warnnum'}`}>{audit.cost.gap}</span>
+          </>
+        ) : (
+          <span className="small muted">Not added up yet</span>
+        )}
+      </td>
+    </tr>
+  );
+}
+
+function Audits({ log: { lines, record } }: { log: AuditLog }) {
+  return (
+    <Card
+      id="audits"
+      title="Instant audits, timed and costed"
+      sub={`Newest first${lines.length >= AUDITS_LISTED ? `, the latest ${AUDITS_LISTED}` : ''}. Gate 1 asks for a link inside ${AUDIT_TIME_LIMIT_MINUTES} minutes of the start, and the measured cost should stay within ${formatPercent(AUDIT_COST_TOLERANCE, 0)} of the plan, ${auditCost(AUDIT_QUESTIONS)} for ${AUDIT_QUESTIONS} questions. Compare the cost with DataForSEO’s dashboard.`}
+    >
+      {lines.length === 0 ? (
+        <Empty title="No audits yet">Each one shows here with its times, its engines and its cost.</Empty>
+      ) : (
+        <>
+          {record ? (
+            <p className="small">
+              <b>{record.published}</b> published, <b>{record.inTime}</b> of them inside{' '}
+              {AUDIT_TIME_LIMIT_MINUTES} minutes · half took <b>{record.typical}</b> or less, the longest{' '}
+              <b>{record.longest}</b> · <b>{record.again}</b> asked for missing answers again ·{' '}
+              <b>{record.cost}</b> in all, <span className={record.close ? '' : 'warnnum'}>{record.gap}</span>
+            </p>
+          ) : (
+            <p className="small muted">None is published yet, so there is nothing to hold against Gate 1.</p>
+          )}
+          <div className="scroll">
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>Audit</th>
+                  <th>Start to link</th>
+                  <th>Answers</th>
+                  <th className="r">Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lines.map((audit) => (
+                  <AuditRow key={audit.id} audit={audit} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </Card>
+  );
+}
+
 function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
   const pilot = plans.find((plan) => plan.id === 'pilot');
   const terms = pilot
@@ -803,18 +906,19 @@ function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
  * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
  * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
- * section 4.6). Only the people in `platform_admins` see it; to anyone else it does not exist.
+ * section 4.6); and every instant audit with its times and cost (step 10). Only the people in `platform_admins` see it; to anyone else it does not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
   const now = new Date();
-  const [view, workspaces, plans, volume] = await Promise.all([
+  const [view, workspaces, plans, volume, audits] = await Promise.all([
     fetchOpsView(supabase, now),
     fetchAdminWorkspaces(supabase),
     fetchPlans(supabase),
     fetchTrackingVolume(supabase),
+    fetchAuditLog(supabase),
   ]);
   const { snapshot } = view;
 
@@ -829,6 +933,9 @@ export default async function AdminPage() {
         </a>
         <a href="#volume" className="btn sm">
           Volume
+        </a>
+        <a href="#audits" className="btn sm">
+          Audits
         </a>
         <Link href="/" className="btn sm">
           <Icon name="arrowl" size={15} />
@@ -873,6 +980,7 @@ export default async function AdminPage() {
           <DeadLetters view={view} />
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
           <Volume volume={volume} />
+          <Audits log={audits} />
           <NewPilot plans={plans} />
         </div>
       </main>
