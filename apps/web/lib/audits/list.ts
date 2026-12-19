@@ -86,3 +86,23 @@ export function byPeriod<T extends Pick<AuditListItem, 'created_at' | 'started_a
     earlier: sorted.filter((audit) => Date.parse(auditDate(audit)) < start),
   };
 }
+
+/** Audits offered at most where a project is set up without one. */
+const OFFERED = 3;
+
+/**
+ * The audits a new project could start from (F8-06): published, and of a domain nobody tracks yet. The
+ * newest of each domain, from a list that has the newest first.
+ */
+export function auditsToTrack<T extends Pick<AuditListItem, 'domain' | 'state' | 'tracked_project_id'>>(
+  audits: readonly T[],
+): T[] {
+  const taken = new Set(audits.filter((audit) => audit.tracked_project_id).map((audit) => audit.domain));
+  const offered: T[] = [];
+  for (const audit of audits) {
+    if (audit.state !== 'published' || taken.has(audit.domain)) continue;
+    taken.add(audit.domain);
+    offered.push(audit);
+  }
+  return offered.slice(0, OFFERED);
+}

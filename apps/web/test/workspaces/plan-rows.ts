@@ -36,6 +36,7 @@ export const PLANS: PlanRow[] = [
     kind: 'free',
     audience: 'brand',
     sort: 10,
+    self_serve: true,
     price_inr_minor: 0,
     price_usd_minor: 0,
     projects_limit: 0,
@@ -137,8 +138,8 @@ export const PLANS: PlanRow[] = [
     daily_prompts_limit: 0,
     audits_limit: 1,
     days: 14,
-    blurb: 'No card. One project, tracked weekly on four engines.',
-    features: ['1 project', '25 weekly prompts'],
+    blurb: 'No card. One project. It starts with an audit of a domain you choose.',
+    features: ['1 instant audit', '1 project', '25 weekly prompts'],
   }),
   plan({
     id: 'pilot',

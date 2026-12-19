@@ -27,7 +27,7 @@ import type { AuditRow } from '../../../../../../lib/supabase/database';
 import { createClient } from '../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../lib/workspaces/access';
 import { getPlanUsage } from '../../../../../../lib/workspaces/plans';
-import { fetchClientAliases } from '../../../../../../lib/workspaces/projects';
+import { fetchClientAliases, listProjects } from '../../../../../../lib/workspaces/projects';
 import { canManageTeam } from '../../../../../../lib/workspaces/roles';
 import '../../../../audits.css';
 import { deleteAuditAction, extendLinkAction, printAgainAction } from '../../../../actions';
@@ -170,6 +170,8 @@ export default async function AuditPage(props: PageProps<'/w/[workspaceId]/audit
             agency={workspace.type === 'agency'}
             origin={originFrom(await headers())}
             now={now}
+            // A brand workspace tracks one brand: once it does, there is nothing left to start.
+            track={workspace.type === 'agency' || (await listProjects(workspace.id)).length === 0}
             remove={remove}
           />
           {audit.report && audit.branding ? (
@@ -187,6 +189,7 @@ function ReportBar({
   agency,
   origin,
   now,
+  track,
   remove,
 }: {
   audit: AuditRow;
@@ -194,6 +197,8 @@ function ReportBar({
   agency: boolean;
   origin: string;
   now: Date;
+  /** Whether the workspace can still make a project of it. */
+  track: boolean;
   remove: ReactNode;
 }) {
   const link = linkState(audit, now);
@@ -230,6 +235,16 @@ function ReportBar({
               <Icon name="eye" size={16} />
               {agency ? 'Open as the prospect sees it' : 'Open as others see it'}
             </a>
+          ) : null}
+          {audit.tracked_project_id ? (
+            <Link href={`/w/${workspaceId}/projects/${audit.tracked_project_id}`} className="btn">
+              {agency ? 'Open client' : 'Open your brand'}
+            </Link>
+          ) : track ? (
+            <Link href={`/w/${workspaceId}/projects/new?audit=${audit.id}`} className="btn pri">
+              <Icon name="plus" size={16} />
+              Start tracking this brand
+            </Link>
           ) : null}
         </div>
       </div>

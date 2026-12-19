@@ -63,7 +63,7 @@ describe("sign-up's Plan step (step 07 section 4.1)", () => {
     const html = renderToStaticMarkup(await ChoosePlanPage(params));
     expect(html).toContain('Start with a trial, or pick a plan');
     expect(html).toContain('14-day trial');
-    expect(html).toContain('No card. One project, tracked weekly on four engines.');
+    expect(html).toContain('It starts with an audit of a domain you choose.');
     expect(html).toContain('or pay now');
     expect(html).toContain('Agency Starter');
     expect(html).toContain('₹9,999');
@@ -72,12 +72,15 @@ describe("sign-up's Plan step (step 07 section 4.1)", () => {
     expect(html).not.toContain('Agency Scale');
     expect(html).toContain('Start my trial');
     // The sign-up steps, with the Plan step current, for someone's first workspace.
-    expect(html).toMatch(/<span class="on" aria-current="step"><i>3<\/i>Plan<\/span>/);
+    expect(html).toMatch(
+      /<span class="on" aria-current="step"><i>3<\/i>Plan<\/span><span><i>4<\/i>First audit<\/span>/,
+    );
   });
 
-  it('offers a brand the Brand plan, priced in dollars outside India', async () => {
+  it('offers a brand Free and Brand, priced in dollars outside India', async () => {
     signedIn(workspace({ type: 'brand', billingCountry: 'US' }));
     const html = renderToStaticMarkup(await ChoosePlanPage(params));
+    expect(html).toContain('Three audits a month in our branding. No tracking.');
     expect(html).toContain('>Brand<');
     expect(html).toContain('$39');
     expect(html).not.toContain('Agency Starter');

@@ -12,6 +12,7 @@ import {
   languagesOf,
   namesOf,
   promptRows,
+  questionsFit,
   readContextWords,
   setupDraft,
   siteOf,
@@ -175,6 +176,24 @@ describe('aliases (F8-04)', () => {
     expect(readContextWords(' , ,')).toEqual([]);
   });
 
+  it('adds what the audit’s answers called the brand, in any script', () => {
+    const rows = aliasRows(
+      { name: 'Corvana CRM', site: 'corvana.com', answerNames: ['Corvana', 'कोर्वाना', 'Corvana Labs'] },
+      null,
+      { devanagari: false },
+      {},
+      [],
+    );
+    const row = (alias: string) => rows.find((one) => one.alias === alias);
+    expect(row('कोर्वाना')).toMatchObject({
+      source: 'Named in the audit’s answers',
+      devanagari: true,
+      on: true,
+    });
+    expect(row('Corvana Labs')?.source).toBe('Named in the audit’s answers');
+    expect(rows.filter((one) => one.key === 'corvana')).toHaveLength(1);
+  });
+
   it('keeps what the person unticked or added', () => {
     const rows = aliasRows(corvana, null, { devanagari: true }, { corvana: { on: false } }, [
       'Corvana Sales',
@@ -228,6 +247,33 @@ describe('prompts (F8-06)', () => {
     expect(new Set(rows.map((row) => row.language))).toEqual(new Set(['en', 'hinglish']));
     expect(rows.every((row) => row.on && row.schedule === 'weekly')).toBe(true);
     expect(rows.filter((row) => row.intent === 'brand').every((row) => row.branded)).toBe(true);
+  });
+
+  it('starts from the questions of the brand’s audit instead, in their own language', () => {
+    const audit = {
+      market: 'IN',
+      language: 'en',
+      questions: [
+        { text: 'best crm for small teams', intent: 'discovery', language: 'en' },
+        { text: 'is Corvana CRM worth it', intent: 'brand', language: 'en' },
+      ],
+    } as const;
+    const english = promptRows({ ...input, languages: ['en'] }, {}, [], audit);
+    expect(english.map(({ text, branded, on, schedule }) => [text, branded, on, schedule])).toEqual([
+      ['best crm for small teams', false, true, 'weekly'],
+      ['is Corvana CRM worth it', true, true, 'weekly'],
+    ]);
+    // A language it did not ask in starts from the templates, after its own questions.
+    const both = promptRows({ ...input, languages: ['en', 'hinglish'] }, {}, [], audit);
+    expect(both.slice(0, 2).map((row) => row.text)).toEqual(english.map((row) => row.text));
+    expect(new Set(both.slice(2).map((row) => row.language))).toEqual(new Set(['hinglish']));
+    expect(both.length).toBeGreaterThan(8);
+    // Questions about another market, or in no chosen language, are not this project's.
+    expect(questionsFit({ market: 'US', languages: ['en'] }, audit)).toBe(false);
+    expect(questionsFit({ market: 'IN', languages: ['hi'] }, audit)).toBe(false);
+    expect(promptRows({ ...input, market: 'US', languages: ['en'] }, {}, [], audit)).toEqual(
+      promptRows({ ...input, market: 'US', languages: ['en'] }, {}, []),
+    );
   });
 
   it('marks a prompt the person adds as branded by the alias rule', () => {

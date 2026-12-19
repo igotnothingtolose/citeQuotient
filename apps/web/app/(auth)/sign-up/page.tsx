@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Create your account' };
 
 /**
  * Sign-up, the prototype's "Account" step (SP-02, SP-33). The "Workspace" step follows the first
- * sign-in, then the "Plan" step (step 07); the prototype's "First audit" step arrives with step 10.
+ * sign-in, then the "Plan" step (step 07) and the first audit (step 10).
  */
 export default async function SignUpPage(props: PageProps<'/sign-up'>) {
   const params = await props.searchParams;

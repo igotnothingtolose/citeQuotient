@@ -16,6 +16,7 @@ import { INTENT_LABELS, PROMPT_INTENTS, type PromptInput, type PromptIntent } fr
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import type { AuditStart } from '../../../../../../lib/audits/start';
 import { WORKSPACE_MESSAGES } from '../../../../../../lib/workspaces/messages';
 import type { SiteCheckView } from '../../../../../../lib/workspaces/setup';
 import {
@@ -34,6 +35,7 @@ import {
   namesOf,
   promptKey,
   promptRows,
+  questionsFit,
   setupDraft,
   siteOf,
   statusOf,
@@ -79,7 +81,16 @@ interface SiteEntry {
 interface RivalEntry extends SiteEntry {
   /** The name as typed; null keeps the one the check suggests. */
   readonly name: string | null;
+  /** The audit's rival it is, by the audit's name for it. */
+  readonly from: string | null;
 }
+
+/** A domain the audit has had checked: its answer is there from the start. */
+const checkedEntry = (key: string, input: string, id: string): SiteEntry => ({
+  key,
+  input,
+  filed: { id, error: null, filedAt: 0 },
+});
 
 const PAGE_WORDS: Readonly<Record<string, string>> = { home: 'home', about: 'about', pricing: 'pricing' };
 const REASON_WORDS: Readonly<Record<string, string>> = {
@@ -187,6 +198,46 @@ function SiteRow({
   );
 }
 
+/** A rival the audit compared with: setup has its name, and tracking needs its site, checked. */
+function AuditRival({
+  name,
+  site,
+  onAdd,
+}: {
+  name: string;
+  site: string | null;
+  onAdd: (site: string) => void;
+}) {
+  const id = useId();
+  const [typed, setTyped] = useState(site ?? '');
+  return (
+    <form
+      style={{ padding: '9px 0', borderBottom: '1px solid var(--line2)' }}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (typed.trim() !== '') onAdd(typed.trim());
+      }}
+    >
+      <label htmlFor={id}>
+        <b>{name}</b> <span className="small muted">from the audit</span>
+      </label>
+      <div className="row nowrap mt8">
+        <input
+          id={id}
+          type="text"
+          value={typed}
+          onChange={(event) => setTyped(event.target.value)}
+          placeholder="Its domain"
+          autoComplete="off"
+        />
+        <button type="submit" className="btn">
+          Check and add
+        </button>
+      </div>
+    </form>
+  );
+}
+
 /** One brand's aliases: tick boxes, context words for everyday words, and a way to add one. */
 function AliasList({
   brand,
@@ -274,18 +325,22 @@ function AliasList({
 /**
  * The prototype's new-project wizard (F8-02 to F8-06): each domain and rival is checked by the
  * worker before it can be saved, aliases and facts are suggested and confirmed, and prompts start
- * from intent templates within the plan's limits. Nothing is saved until "Start tracking".
+ * from intent templates within the plan's limits. Nothing is saved until "Start tracking". A brand
+ * that was audited starts from what the audit knows: its details and checked domains, the rivals, the
+ * names its answers use, and its questions as prompts (step 10).
  */
 export function SetupWizard({
   workspaceId,
   agency,
   room,
   billingHref,
+  audit = null,
 }: {
   workspaceId: string;
   agency: boolean;
   room: PlanRoom;
   billingHref: string | null;
+  audit?: AuditStart | null;
 }) {
   const router = useRouter();
   const ids = useId();
@@ -303,19 +358,26 @@ export function SetupWizard({
 
   const [stage, setStage] = useState<Stage>(1);
   const [tried, setTried] = useState(false);
-  const [domainInput, setDomainInput] = useState('');
-  const [brandName, setBrandName] = useState('');
-  const [category, setCategory] = useState('');
-  const [market, setMarket] = useState<Market>('IN');
-  const [languageChoice, setLanguageChoice] = useState<LanguageChoice>('en');
-  const [primary, setPrimary] = useState<SiteEntry | null>(null);
-  const [extras, setExtras] = useState<SiteEntry[]>([]);
+  const [domainInput, setDomainInput] = useState(audit?.domains[0] ?? '');
+  const [brandName, setBrandName] = useState(audit?.brandName ?? '');
+  const [category, setCategory] = useState(audit?.category ?? '');
+  const [market, setMarket] = useState<Market>(audit?.market ?? 'IN');
+  const [languageChoice, setLanguageChoice] = useState<LanguageChoice>(audit?.language ?? 'en');
+  const [audited] = useState<readonly SiteEntry[]>(() =>
+    (audit?.checks ?? []).map((check, index) =>
+      checkedEntry(`audit${index}`, audit?.domains[index] ?? '', check.id),
+    ),
+  );
+  const [primary, setPrimary] = useState<SiteEntry | null>(audited[0] ?? null);
+  const [extras, setExtras] = useState<readonly SiteEntry[]>(audited.slice(1));
   const [extraInput, setExtraInput] = useState('');
-  const [rivals, setRivals] = useState<RivalEntry[]>([]);
+  const [rivals, setRivals] = useState<readonly RivalEntry[]>([]);
   const [rivalInput, setRivalInput] = useState('');
   const [nameCheck, setNameCheck] = useState<{ key: string; filed: Filed } | null>(null);
   const [factsRead, setFactsRead] = useState<{ site: string; filed: Filed } | null>(null);
-  const [answers, setAnswers] = useState<Answers>({});
+  const [answers, setAnswers] = useState<Answers>(() =>
+    Object.fromEntries((audit?.checks ?? []).map((check) => [check.id, check])),
+  );
   const [now, setNow] = useState(() => Date.now());
   const [aliasChoices, setAliasChoices] = useState<Record<string, Record<string, AliasChoice>>>({});
   const [aliasAdded, setAliasAdded] = useState<Record<string, string[]>>({});
@@ -382,6 +444,23 @@ export function SetupWizard({
   const brand = brandName.trim().replace(/\s+/g, ' ') || (primaryAccepted ? (primarySite.name ?? '') : '');
   const categoryText = category.trim().replace(/\s+/g, ' ');
 
+  /** A list's new entry shows at once; its answer lands only while it is still listed. */
+  const fileInto = <T extends SiteEntry>(
+    setList: (update: (current: readonly T[]) => readonly T[]) => void,
+    entry: T,
+    run: () => Promise<SetupFiledState>,
+  ) => {
+    setList((current) => [...current, entry]);
+    void file(run, (filed) =>
+      setList((current) => current.map((item) => (item.key === entry.key ? { ...item, filed } : item))),
+    );
+  };
+
+  const fileExtra = (typed: string) =>
+    fileInto(setExtras, { key: newKey(), input: typed, filed: freshFiled() }, () =>
+      fileSiteCheckAction(workspaceId, 'domain', typed),
+    );
+
   const checkDomain = () => {
     const typed = domainInput.trim();
     if (typed === '') {
@@ -397,18 +476,10 @@ export function SetupWizard({
         if (latest.current.primary === key) setPrimary({ key, input: typed, filed });
       },
     );
-  };
-
-  /** A list's new entry shows at once; its answer lands only while it is still listed. */
-  const fileInto = <T extends SiteEntry>(
-    setList: (update: (current: T[]) => T[]) => void,
-    entry: T,
-    run: () => Promise<SetupFiledState>,
-  ) => {
-    setList((current) => [...current, entry]);
-    void file(run, (filed) =>
-      setList((current) => current.map((item) => (item.key === entry.key ? { ...item, filed } : item))),
-    );
+    // An older audit's checks are gone, so its other domains are checked again along with the first.
+    if (audit?.checks.length === 0 && typed === audit.domains[0] && extras.length === 0) {
+      for (const domain of audit.domains.slice(1)) fileExtra(domain);
+    }
   };
 
   const addExtra = (event: FormEvent) => {
@@ -416,9 +487,7 @@ export function SetupWizard({
     const typed = extraInput.trim();
     if (typed === '' || extras.length >= MAX_DOMAINS - 1) return;
     setExtraInput('');
-    fileInto(setExtras, { key: newKey(), input: typed, filed: freshFiled() }, () =>
-      fileSiteCheckAction(workspaceId, 'domain', typed),
-    );
+    fileExtra(typed);
   };
 
   const ownHosts = new Set<string>();
@@ -468,15 +537,24 @@ export function SetupWizard({
   };
 
   // Stage 2: rivals --------------------------------------------------------------------------------------
+  const fileRival = (typed: string, from: string | null) => {
+    if (typed === '' || rivals.length >= MAX_RIVALS) return;
+    fileInto(setRivals, { key: newKey(), input: typed, filed: freshFiled(), name: from, from }, () =>
+      fileSiteCheckAction(workspaceId, 'rival', typed),
+    );
+  };
   const addRival = (event: FormEvent) => {
     event.preventDefault();
     const typed = rivalInput.trim();
     if (typed === '' || rivals.length >= MAX_RIVALS) return;
     setRivalInput('');
-    fileInto(setRivals, { key: newKey(), input: typed, filed: freshFiled(), name: null }, () =>
-      fileSiteCheckAction(workspaceId, 'rival', typed),
-    );
+    fileRival(typed, null);
   };
+  /** The audit's rivals that are not on the list, while there is room for them. */
+  const waitingRivals =
+    rivals.length >= MAX_RIVALS
+      ? []
+      : (audit?.rivals ?? []).filter((rival) => !rivals.some((entry) => entry.from === rival.name));
 
   const rivalHosts = new Set<string>();
   const rivalNames = new Set<string>([brand.toLowerCase()]);
@@ -504,16 +582,25 @@ export function SetupWizard({
     return { entry, status, site, name, problem, nameProblem, ready };
   });
 
-  const aliasInputFor = (name: string, site: SiteCheckView | null): AliasInput => ({
+  const aliasInputFor = (
+    name: string,
+    site: SiteCheckView | null,
+    answerNames: readonly string[] = [],
+  ): AliasInput => ({
     name,
     site: site?.site ?? null,
     title: site?.title ?? null,
     category: categoryText,
+    answerNames,
   });
-  const clientInput = aliasInputFor(brand, primarySite);
+  const clientInput = aliasInputFor(brand, primarySite, audit?.names);
   const rivalInputs = rivalViews.map((view) => ({
     key: view.entry.key,
-    input: aliasInputFor(view.name, view.site),
+    input: aliasInputFor(
+      view.name,
+      view.site,
+      audit?.rivals.find((rival) => rival.name === view.entry.from)?.names,
+    ),
   }));
 
   const continueFrom2 = () => {
@@ -605,7 +692,7 @@ export function SetupWizard({
       .filter((row) => row.on)
       .map((row) => ({ alias: row.alias, matchCase: row.matchCase })),
   };
-  const prompts = promptRows(promptInput, promptChoices, promptsAdded);
+  const prompts = promptRows(promptInput, promptChoices, promptsAdded, audit);
   const tally = tallyPrompts(prompts, room);
   const choosePrompt = (key: string, change: PromptChoice) =>
     setPromptChoices((current) => ({ ...current, [key]: { ...current[key], ...change } }));
@@ -639,7 +726,7 @@ export function SetupWizard({
       prompts,
     });
     try {
-      const result = await saveSetupAction(workspaceId, draft);
+      const result = await saveSetupAction(workspaceId, draft, audit?.auditId);
       if (result.projectId) {
         router.push(`/w/${workspaceId}/projects/${result.projectId}`);
         return;
@@ -741,6 +828,11 @@ export function SetupWizard({
             </select>
           </div>
         </div>
+        {primary && primary === audited[0] ? (
+          <Notice tone="acc" icon="check">
+            {primary.input} was checked for the audit, so it needs no new check.
+          </Notice>
+        ) : null}
         {primary && primaryStatus ? (
           <CheckResult
             status={primaryStatus}
@@ -817,7 +909,7 @@ export function SetupWizard({
           Up to 5 rivals. Each is checked like your domain: paths become product pages, typos are flagged, and
           social profiles are rejected.
         </p>
-        {rivalViews.length === 0 ? (
+        {rivalViews.length === 0 && waitingRivals.length === 0 ? (
           <p className="muted small">
             No rivals yet. Rivals are optional; answers are still read for every brand they name.
           </p>
@@ -869,6 +961,14 @@ export function SetupWizard({
             </div>
           ))
         )}
+        {waitingRivals.map((rival) => (
+          <AuditRival
+            key={rival.name}
+            name={rival.name}
+            site={rival.site}
+            onAdd={(site) => fileRival(site, rival.name)}
+          />
+        ))}
         <form className="row nowrap mt12" onSubmit={addRival}>
           <input
             type="text"
@@ -894,7 +994,8 @@ export function SetupWizard({
     body = (
       <div className="card">
         <p className="small muted mb12">
-          Suggested from the site title and the brand name
+          Suggested from the site title
+          {audit ? ', the brand name and the audit’s answers' : ' and the brand name'}
           {devanagari ? ', plus Devanagari transliterations' : ''}. Confirm the ones that should count as{' '}
           {brand}.
         </p>
@@ -1103,7 +1204,10 @@ export function SetupWizard({
       <div className="card">
         <div className="row between mb12">
           <p className="small muted">
-            Suggested by intent, for {MARKET_LABELS[market]} in {languageWords}. Each runs weekly
+            {questionsFit(promptInput, audit)
+              ? 'Imported from the audit’s questions.'
+              : `Suggested by intent, for ${MARKET_LABELS[market]} in ${languageWords}.`}{' '}
+            Each runs weekly
             {room.daily ? ' unless you make it daily' : ''}.
           </p>
           <span className="small">

@@ -2,6 +2,7 @@ export * from './questions';
 export * from './crawlers';
 export * from './pages';
 export * from './rivals';
+export * from './names';
 export * from './site-facts';
 export * from './fix-defaults';
 export * from './fixes';

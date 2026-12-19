@@ -15,8 +15,7 @@ export const publicPlans = (plans: readonly PlanRow[]): PlanRow[] =>
 /**
  * The plans sign-up offers a new workspace next to the trial, as the prototype does: Agency
  * Starter and Agency Growth for an agency, Free and Brand for a brand. Agency Scale is a deal made
- * with the founders, so it is listed on /pricing only, and the Free plan only once it is self-serve
- * (step 10 opens it with its audits; decision S07-03).
+ * with the founders, so it is listed on /pricing only.
  */
 export function signupPlans(plans: readonly PlanRow[], type: WorkspaceType): PlanRow[] {
   return plans.filter(
@@ -30,6 +29,18 @@ export function signupPlans(plans: readonly PlanRow[], type: WorkspaceType): Pla
 /** The trial a new workspace can start, if the plans table offers one. */
 export const trialPlan = (plans: readonly PlanRow[]): PlanRow | undefined =>
   plans.find((plan) => plan.kind === 'trial' && plan.self_serve);
+
+/**
+ * Where a workspace goes once it has chosen a plan (F8-01): the trial starts with an audit of a domain
+ * the person picks, and audits are all the Free plan has; a plan that tracks starts with guided setup.
+ */
+export function firstPage(
+  plan: Pick<PlanRow, 'kind' | 'tracking' | 'projects_limit' | 'audits_limit'>,
+): '/audits/new' | '/projects/new' | '' {
+  const tracks = plan.tracking && plan.projects_limit !== 0;
+  if (plan.audits_limit !== 0 && (plan.kind === 'trial' || !tracks)) return '/audits/new';
+  return tracks ? '/projects/new' : '';
+}
 
 /**
  * Prices follow the billing country (section 4.1): rupees in India, pounds in the UK once the

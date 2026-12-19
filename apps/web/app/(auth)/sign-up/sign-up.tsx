@@ -6,7 +6,7 @@ import { createAccount } from '../actions';
 import type { SignUpState } from '../states';
 import { Banner, FieldError, GoogleButton, ResendConfirmation } from '../ui';
 
-const STEPS = ['Account', 'Workspace', 'Plan'] as const;
+const STEPS = ['Account', 'Workspace', 'Plan', 'First audit'] as const;
 const NOT_YET: SignUpState = {};
 
 function Steps() {
