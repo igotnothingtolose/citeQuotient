@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./branding": "./src/view/brand.tsx",
     "./questions": "./src/questions.ts",
     "./report.css": "./src/report.css",
     "./sample": "./src/sample.ts",

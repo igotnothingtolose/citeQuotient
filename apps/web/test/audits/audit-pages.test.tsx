@@ -264,6 +264,30 @@ describe('a new audit (F1-01, F8-08)', () => {
     expect(said).toContain('in Northlight’s branding.');
   });
 
+  it('names the branding the report will carry, and asks for it while it can still be on the first one', async () => {
+    const settings = `href="/w/${WORKSPACE}/settings#branding"`;
+    expect((await start()).html).toContain(settings);
+    signedIn({ role: 'member' });
+    expect((await start()).html).not.toContain(settings);
+    signedIn();
+    db.on('workspace_branding', 'select', {
+      data: [
+        {
+          display_name: 'Northlight Digital',
+          accent: null,
+          logo: null,
+          footer: null,
+          cta_label: null,
+          cta_url: null,
+        },
+      ],
+      error: null,
+    });
+    const { html, said } = await start();
+    expect(said).toContain('in Northlight Digital’s branding.');
+    expect(html).not.toContain(settings);
+  });
+
   it('speaks to a brand of its own report, in our branding where the plan has none', async () => {
     signedIn({ type: 'brand', billingCountry: 'GB' }, { audits_used: 2 }, 'free');
     const { html, said } = await start();

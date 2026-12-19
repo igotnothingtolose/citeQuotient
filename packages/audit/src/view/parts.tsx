@@ -1,10 +1,10 @@
 import { ENGINE_LABELS, type Language } from '@cq/core';
 import { AnswerView, LANG_ATTRIBUTES, LINK_REL, NO_MODEL_LABEL, captureTime } from '@cq/evidence';
-import { Logo } from '@cq/ui';
 import type { ReactNode } from 'react';
 import type { ReportBranding } from '../branding';
 import { MARKET_TIME_ZONES, type AuditReport, type ExactAnswer, type Figure } from '../report';
 import { listWords } from '../words';
+import { ReportMark } from './brand';
 
 /** What every page of the report is drawn from. */
 export interface PageProps {
@@ -14,28 +14,6 @@ export interface PageProps {
 
 /** The report's six A4 pages (DR-01). */
 export const REPORT_PAGES = 6;
-
-/** Whose report it is: the logo, or a mark and the name. An agency's never shows ours (F1-13). */
-export function ReportMark({ branding }: { branding: ReportBranding }) {
-  if (branding.logo)
-    return (
-      // A data URL frozen with the report: there is nothing to optimise and nobody to fetch it from.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={branding.logo} alt={branding.name} />
-    );
-  return (
-    <>
-      {branding.owner === 'ours' ? (
-        <Logo size={20} />
-      ) : (
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-          <path d="M9 0 10.9 7.1 18 9 10.9 10.9 9 18 7.1 10.9 0 9 7.1 7.1Z" fill="var(--p-acc)" />
-        </svg>
-      )}
-      <span>{branding.name}</span>
-    </>
-  );
-}
 
 /** One A4 page: a sheet of paper on screen, a page of the PDF in print. */
 export function Sheet({
