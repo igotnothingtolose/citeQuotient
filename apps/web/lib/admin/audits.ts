@@ -110,10 +110,10 @@ function enginesOf({ timing }: AdminAuditRow): string[] {
   });
 }
 
-/** "7% under its plan", or "as planned" when it rounds to nothing. */
+/** "7% under plan", or "as planned" when it rounds to nothing. */
 export function gapWords(share: number): string {
   const percent = formatPercent(Math.abs(share), 0);
-  return percent === '0%' ? 'as planned' : `${percent} ${share < 0 ? 'under' : 'over'} its plan`;
+  return percent === '0%' ? 'as planned' : `${percent} ${share < 0 ? 'under' : 'over'} plan`;
 }
 
 const planOf = (row: AdminAuditRow): number => auditEstimateMicros(row.questions, PRIORITY_PRICE_MICROS);

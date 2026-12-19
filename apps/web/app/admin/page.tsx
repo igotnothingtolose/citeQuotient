@@ -783,7 +783,7 @@ function Volume({ volume }: { volume: VolumeView }) {
 function AuditRow({ audit }: { audit: AuditLine }) {
   return (
     <tr className={audit.published ? undefined : 'dim'}>
-      <td>
+      <td style={{ minWidth: 240 }}>
         <b>{audit.brand}</b> <span className="small">{audit.domain}</span>
         <br />
         <span className="small muted">
@@ -801,7 +801,7 @@ function AuditRow({ audit }: { audit: AuditLine }) {
         ) : null}
         {audit.state}
       </td>
-      <td className="small">
+      <td className="small" style={{ minWidth: 260 }}>
         {audit.answers ?? <span className="muted">None counted yet</span>}
         {audit.again > 0 ? `, ${audit.again} asked again` : ''}
         {audit.engines.length + audit.stages.length > 0 ? (

@@ -80,16 +80,16 @@ describe('one audit in the log', () => {
         'ChatGPT: 60 of 60, half within 1m 10s, the last at 3m 05s',
         'AI Mode: 56 of 60, half within 1m 35s, the last at 6m 38s, 9 asked again',
       ],
-      cost: { words: '$0.73', gap: '4% under its plan', close: true },
+      cost: { words: '$0.73', gap: '4% under plan', close: true },
     });
   });
 
   it('marks one that took longer than 10 minutes, or cost more than 15% off its plan', () => {
     const slow = auditLine(row({ timing: { published: 640 }, cost_micros: 1_145_000 }));
     expect(slow.took).toEqual({ words: '10m 40s', inTime: false });
-    expect(slow.cost).toEqual({ words: '$1.15', gap: '50% over its plan', close: false });
+    expect(slow.cost).toEqual({ words: '$1.15', gap: '50% over plan', close: false });
     // 25 questions are planned to cost more.
-    expect(auditLine(row({ questions: 25, cost_micros: 930_000 })).cost?.gap).toBe('1% under its plan');
+    expect(auditLine(row({ questions: 25, cost_micros: 930_000 })).cost?.gap).toBe('1% under plan');
     expect(gapWords(0.004)).toBe('as planned');
     expect(gapWords(-0.004)).toBe('as planned');
   });
@@ -150,7 +150,7 @@ describe('the audits together (Gate 1)', () => {
       longest: '10m 40s',
       again: 1,
       cost: '$1.73',
-      gap: '14% over its plan',
+      gap: '14% over plan',
       close: true,
     });
     expect(auditLog([row({ state: 'failed' })]).record).toBeNull();
