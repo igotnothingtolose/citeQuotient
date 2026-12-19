@@ -822,6 +822,8 @@ function AuditRow({ audit }: { audit: AuditLine }) {
             {audit.cost.words}
             <br />
             <span className={`small ${audit.cost.close ? 'muted' : 'warnnum'}`}>{audit.cost.gap}</span>
+            <br />
+            <span className="small muted">DataForSEO {audit.cost.data}</span>
           </>
         ) : (
           <span className="small muted">Not added up yet</span>
@@ -836,7 +838,7 @@ function Audits({ log: { lines, record } }: { log: AuditLog }) {
     <Card
       id="audits"
       title="Instant audits, timed and costed"
-      sub={`Newest first${lines.length >= AUDITS_LISTED ? `, the latest ${AUDITS_LISTED}` : ''}. Gate 1 asks for a link inside ${AUDIT_TIME_LIMIT_MINUTES} minutes of the start, and the measured cost should stay within ${formatPercent(AUDIT_COST_TOLERANCE, 0)} of the plan, ${auditCost(AUDIT_QUESTIONS)} for ${AUDIT_QUESTIONS} questions. Compare the cost with DataForSEO’s dashboard.`}
+      sub={`Newest first${lines.length >= AUDITS_LISTED ? `, the latest ${AUDITS_LISTED}` : ''}. Gate 1 asks for a link inside ${AUDIT_TIME_LIMIT_MINUTES} minutes of the start, and the measured cost should stay within ${formatPercent(AUDIT_COST_TOLERANCE, 0)} of the plan, ${auditCost(AUDIT_QUESTIONS)} for ${AUDIT_QUESTIONS} questions. DataForSEO’s part is what its dashboard should show for the same tasks; the models took the rest.`}
     >
       {lines.length === 0 ? (
         <Empty title="No audits yet">Each one shows here with its times, its engines and its cost.</Empty>

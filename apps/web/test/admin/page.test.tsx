@@ -345,6 +345,7 @@ describe('/admin: instant audits, timed and costed (step 10; Gate 1)', () => {
     answers_requested: 240,
     answers_returned: 236,
     cost_micros: 730_000,
+    model_micros: 134_000,
     currency: 'USD',
     pdf_bytes: 640_000,
     ...overrides,
@@ -371,14 +372,16 @@ describe('/admin: instant audits, timed and costed (step 10; Gate 1)', () => {
     expect(html).toContain('<b class="num warnnum">10m 40s</b>');
     expect(html).toContain('236 of 240 answers, 9 asked again');
     expect(html).toContain('Gemini: 56 of 60, half within 1m 35s, the last at 6m 38s, 9 asked again');
-    expect(html).toContain('$0.73<br/><span class="small muted">4% under plan</span>');
+    expect(html).toContain(
+      '$0.73<br/><span class="small muted">4% under plan</span><br/><span class="small muted">DataForSEO $0.60</span>',
+    );
     expect(html).toContain('$1.20<br/><span class="small warnnum">58% over plan</span>');
   });
 
   it('says when there is nothing to hold against it', async () => {
     db.onRpc('admin_audits', { data: [], error: null });
     expect(await render()).toContain('No audits yet');
-    db.onRpc('admin_audits', { data: [audit({ state: 'collecting', cost_micros: null })], error: null });
+    db.onRpc('admin_audits', { data: [audit({ state: 'collecting', cost_micros: 0 })], error: null });
     const html = await render();
     expect(html).toContain('None is published yet');
     expect(html).toContain('Collecting answers');

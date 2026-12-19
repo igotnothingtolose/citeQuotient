@@ -46,7 +46,14 @@ export interface AuditLine {
   readonly again: number;
   /** "ChatGPT: 60 of 60, half within 1m 10s, the last at 3m 05s". */
   readonly engines: readonly string[];
-  readonly cost: { readonly words: string; readonly gap: string; readonly close: boolean } | null;
+  /** Null until it is published or has stopped. */
+  readonly cost: {
+    readonly words: string;
+    readonly gap: string;
+    readonly close: boolean;
+    /** DataForSEO's part, which its dashboard shows too; the models took the rest. */
+    readonly data: string;
+  } | null;
 }
 
 const STATES: Readonly<Record<Exclude<AuditState, 'failed'>, string>> = {
@@ -119,12 +126,14 @@ export function gapWords(share: number): string {
 const planOf = (row: AdminAuditRow): number => auditEstimateMicros(row.questions, PRIORITY_PRICE_MICROS);
 
 function costOf(row: AdminAuditRow): AuditLine['cost'] {
-  if (row.cost_micros === null) return null;
+  // The database adds it up at the end: until then it says 0.
+  if (row.state !== 'published' && row.state !== 'failed') return null;
   const words = formatDollars(row.cost_micros);
+  const data = formatDollars(row.cost_micros - row.model_micros);
   // One that stopped early was never going to cost its plan.
-  if (row.state !== 'published') return { words, gap: 'stopped early', close: true };
+  if (row.state === 'failed') return { words, gap: 'stopped early', close: true, data };
   const { share, close } = auditCostGap(row.cost_micros, planOf(row));
-  return { words, gap: gapWords(share), close };
+  return { words, gap: gapWords(share), close, data };
 }
 
 export function auditLine(row: AdminAuditRow): AuditLine {
@@ -175,7 +184,7 @@ export function auditLog(rows: readonly AdminAuditRow[]): AuditLog {
   const record = auditRecord(
     ran.map((row) => ({
       seconds: row.timing.published ?? 0,
-      costMicros: row.cost_micros ?? 0,
+      costMicros: row.cost_micros,
       plannedMicros: planOf(row),
     })),
   );

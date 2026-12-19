@@ -44,6 +44,7 @@ function row(overrides: Partial<AdminAuditRow> = {}): AdminAuditRow {
     answers_requested: 240,
     answers_returned: 236,
     cost_micros: 730_000,
+    model_micros: 134_000,
     currency: 'USD',
     pdf_bytes: 640_000,
     ...overrides,
@@ -80,14 +81,14 @@ describe('one audit in the log', () => {
         'ChatGPT: 60 of 60, half within 1m 10s, the last at 3m 05s',
         'AI Mode: 56 of 60, half within 1m 35s, the last at 6m 38s, 9 asked again',
       ],
-      cost: { words: '$0.73', gap: '4% under plan', close: true },
+      cost: { words: '$0.73', gap: '4% under plan', close: true, data: '$0.60' },
     });
   });
 
   it('marks one that took longer than 10 minutes, or cost more than 15% off its plan', () => {
     const slow = auditLine(row({ timing: { published: 640 }, cost_micros: 1_145_000 }));
     expect(slow.took).toEqual({ words: '10m 40s', inTime: false });
-    expect(slow.cost).toEqual({ words: '$1.15', gap: '50% over plan', close: false });
+    expect(slow.cost).toMatchObject({ words: '$1.15', gap: '50% over plan', close: false });
     // 25 questions are planned to cost more.
     expect(auditLine(row({ questions: 25, cost_micros: 930_000 })).cost?.gap).toBe('1% under plan');
     expect(gapWords(0.004)).toBe('as planned');
@@ -108,7 +109,9 @@ describe('one audit in the log', () => {
       timing: {},
       answers_requested: null,
       answers_returned: null,
-      cost_micros: null,
+      // As the database has it until an audit ends.
+      cost_micros: 0,
+      model_micros: 30_000,
     };
     expect(auditLine(row({ ...unfinished, state: 'review', started_at: null }))).toMatchObject({
       state: 'Questions to check, not run yet',
@@ -122,6 +125,7 @@ describe('one audit in the log', () => {
       state: 'Collecting answers',
       took: null,
       stages: ['engines asked 30s'],
+      cost: null,
     });
     expect(auditLine(row({ state: 'failed', failure: 'answers', cost_micros: 210_000 }))).toMatchObject({
       state: 'Did not finish: too few answers came back',
@@ -140,7 +144,7 @@ describe('the audits together (Gate 1)', () => {
       row(),
       row({ timing: { published: 640 }, cost_micros: 1_000_000 }),
       row({ state: 'failed', failure: 'site', cost_micros: 9_000_000 }),
-      row({ state: 'collecting', cost_micros: null }),
+      row({ state: 'collecting', cost_micros: 0 }),
     ]);
     expect(log.lines).toHaveLength(4);
     expect(log.record).toEqual({

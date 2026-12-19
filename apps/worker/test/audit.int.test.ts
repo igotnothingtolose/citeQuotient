@@ -484,8 +484,13 @@ describe('an audit from the checked domain to its link (F1-01 to F1-15)', () => 
       expect((await tick()).done).toEqual(['close']);
       at(9.1);
       expect((await tick()).done).toEqual(['score']);
-      const { state, report, answers_returned: returned } = await auditRow(tx, auditId);
+      const { state, report, answers_returned: returned, cost_micros: cost } = await auditRow(tx, auditId);
       expect({ state, returned }).toEqual({ state: 'published', returned: (ANSWERS * 3) / 4 });
+      // Gemini's requests were charged when they were posted, so the audit's cost has them too.
+      const [spent] = await tx<{ cost: number }[]>`
+        select coalesce(sum(cost_micros), 0)::int as cost from public.usage_events
+        where project_id = ${audit.projectId}`;
+      expect(cost).toBe(spent!.cost + (ANSWERS / 4) * 2400);
       const [notes] = report!.method.notes;
       expect(notes).toContain('Gemini 0 of 45');
       expect(notes).toContain('read for known brand names only');

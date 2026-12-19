@@ -758,16 +758,11 @@ export async function publishAudit(
         timing = a.timing || ${json(db, publication.times)}
                  || jsonb_build_object('published',
                       greatest(0, round(extract(epoch from ${iso(now)}::timestamptz - a.started_at)))::int),
-        cost_micros = ${auditCost(db)}, stage_claimed_at = null, stage_attempts = 0
+        cost_micros = private.audit_cost(a.id), stage_claimed_at = null, stage_attempts = 0
     where a.id = ${auditId} and a.state = 'scoring'
     returning a.id`;
   return rows.length === 1;
 }
-
-/** Everything spent on the audit `a`: its answers' shares, its pages and its model calls (F1-18). */
-const auditCost = (db: Db) => db`(
-  select coalesce(sum(u.cost_micros), 0) from public.usage_events u where u.project_id = a.project_id
-)`;
 
 /**
  * Stops an audit for a reason of `AUDIT_FAILURES` in `@cq/audit`. It does not count against the
@@ -777,7 +772,7 @@ export async function failAudit(db: Db, auditId: string, failure: string, now: D
   return atomic(db, async (tx) => {
     const rows = await tx`
       update public.audits a
-      set state = 'failed', failed_at = ${iso(now)}, failure = ${failure}, cost_micros = ${auditCost(tx)},
+      set state = 'failed', failed_at = ${iso(now)}, failure = ${failure}, cost_micros = private.audit_cost(a.id),
           stage_claimed_at = null
       where a.id = ${auditId} and a.state in ('drafting', 'collecting', 'scoring')
       returning a.id`;
