@@ -143,6 +143,7 @@ export function extractionRecord(extraction: Extraction): ExtractionRecord {
       name: brand.name,
       first_offset: brand.firstOffset,
       seen_by: [...brand.seenBy],
+      counts_for: brand.countsFor,
     })),
     claims: extraction.claims.map(storedClaim),
     citations: sources.citations.map((citation) => ({

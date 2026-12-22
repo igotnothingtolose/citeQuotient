@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   EXTRACTION_INSTRUCTIONS,
   factsHash,
+  isDescription,
   ProjectExtractor,
   readingText,
   verbatimForm,
@@ -151,8 +152,13 @@ describe('ProjectExtractor: the sample card', () => {
 
     // Ledgerly: the LLM and ChatGPT's own list agree; Hubbly CRM only ChatGPT saw.
     expect(extraction.newBrands).toEqual([
-      { name: 'Ledgerly', firstOffset: SAMPLE.indexOf('Ledgerly'), seenBy: ['chatgpt', 'llm'] },
-      { name: 'Hubbly CRM', firstOffset: null, seenBy: ['chatgpt'] },
+      {
+        name: 'Ledgerly',
+        firstOffset: SAMPLE.indexOf('Ledgerly'),
+        seenBy: ['chatgpt', 'llm'],
+        countsFor: null,
+      },
+      { name: 'Hubbly CRM', firstOffset: null, seenBy: ['chatgpt'], countsFor: null },
     ]);
     expect(extraction.sources.flags).toEqual({
       noSources: false,
@@ -264,7 +270,9 @@ describe('ProjectExtractor: failures, retries and the skip rule', () => {
     expect(skipped).toMatchObject({ status: 'complete', brands: [], costMicros: 0 });
     expect(skipped.llm.skipped).toBe(true);
     expect(skipped.sources.flags.noSources).toBe(true);
-    expect(skipped.newBrands).toEqual([{ name: 'Hubbly', firstOffset: null, seenBy: ['chatgpt'] }]);
+    expect(skipped.newBrands).toEqual([
+      { name: 'Hubbly', firstOffset: null, seenBy: ['chatgpt'], countsFor: null },
+    ]);
 
     // ChatGPT's list names a tracked brand the text does not: the lists disagree, so the LLM runs.
     const disagree = new ScriptedModel([{ brands: [], claims: [] }]);
@@ -435,6 +443,138 @@ describe('ProjectExtractor: recomputing without the LLM (F3-14, F4-07)', () => {
   });
 });
 
+describe('the new-brand queue’s candidates (step 11: F4-07, F4-08, F4-11, F4-12)', () => {
+  const text = `According to SaaSReviewHub, PipeLoop CRM is a popular pick. Ledgerly is newer.
+Corvana Desk handles support, and PipeLoop PRO 2.0 Mobile App for Field Sales Teams is out.`;
+  const answer: AnswerInput = {
+    engine: 'chatgpt',
+    markdown: text,
+    citations: [],
+    providerBrandEntities: [
+      { title: 'PipeLoop CRM' },
+      { title: 'PipeLoop PRO 2.0 Mobile App' },
+      { title: 'Customer relationship management software' },
+    ],
+  };
+  const said = (name: string, matched_brand_id: string | null) => ({
+    name,
+    matched_brand_id,
+    sentiment: 'neutral',
+    phrases: [],
+  });
+  const output = {
+    brands: [
+      said('SaaSReviewHub', null),
+      said('PipeLoop CRM', 'b3'),
+      said('Ledgerly', null),
+      said('Corvana Desk', null),
+      said('PipeLoop PRO 2.0 Mobile App for Field Sales Teams', 'b3'),
+    ],
+    claims: [],
+  };
+  const read = async (project: ExtractionProject) =>
+    new ProjectExtractor(project).extractNow(answer, new ScriptedModel([structuredClone(output)]));
+  const named = (extraction: Awaited<ReturnType<typeof read>>) =>
+    extraction.brands.map((brand) => [brand.position, brand.name, brand.role]);
+  const queued = (extraction: Awaited<ReturnType<typeof read>>) =>
+    extraction.newBrands.map((brand) => [brand.name, brand.countsFor, brand.seenBy.join('+')]);
+
+  it('asks about a longer name around a tracked brand’s, which counts for that brand meanwhile', async () => {
+    const extraction = await read(PROJECT);
+    expect(named(extraction)).toEqual([
+      [1, 'SaaSReviewHub', 'unknown'],
+      [2, 'PipeLoop', 'rival'],
+      [3, 'Ledgerly', 'unknown'],
+      [4, 'Corvana', 'client'],
+    ]);
+    // Not the title of one product, nor ChatGPT's description of the category.
+    expect(queued(extraction)).toEqual([
+      ['SaaSReviewHub', null, 'llm'],
+      ['PipeLoop CRM', 'pipeloop', 'chatgpt+llm'],
+      ['Ledgerly', null, 'llm'],
+      ['Corvana Desk', 'corvana', 'llm'],
+    ]);
+  });
+
+  it('merges a name as an alias, or keeps a product apart under its parent brand', async () => {
+    const merged = await read({
+      ...PROJECT,
+      brands: BRANDS.map((brand) =>
+        brand.id === 'pipeloop' ? { ...brand, aliases: [{ alias: 'PipeLoop CRM' }] } : brand,
+      ),
+    });
+    expect(queued(merged).map(([name]) => name)).not.toContain('PipeLoop CRM');
+    expect(merged.brands[1]).toMatchObject({ name: 'PipeLoop', spans: [{ alias: 'PipeLoop CRM' }, {}] });
+
+    const apart = await read({
+      ...PROJECT,
+      brands: [...BRANDS, { id: 'desk', name: 'Corvana Desk', role: 'client', aliases: [] }],
+    });
+    expect(queued(apart).map(([name]) => name)).not.toContain('Corvana Desk');
+    expect(named(apart).at(-1)).toEqual([4, 'Corvana Desk', 'client']);
+    expect(apart.brands.some((brand) => brand.brandId === 'corvana')).toBe(false);
+  });
+
+  it('leaves out a name that is not a brand, and keeps counting a real one nobody tracks', async () => {
+    const extraction = await read({
+      ...PROJECT,
+      ignored: [
+        { name: 'saasreviewhub', notABrand: true },
+        { name: 'Ledgerly', notABrand: false },
+        { name: 'PipeLoop CRM', notABrand: true },
+      ],
+    });
+    // PipeLoop moves up to first: the publisher no longer takes a place.
+    expect(named(extraction)).toEqual([
+      [1, 'PipeLoop', 'rival'],
+      [2, 'Ledgerly', 'unknown'],
+      [3, 'Corvana', 'client'],
+    ]);
+    expect(queued(extraction)).toEqual([['Corvana Desk', 'corvana', 'llm']]);
+  });
+
+  it('never ignores a brand the project tracks', async () => {
+    const extraction = await read({
+      ...PROJECT,
+      brands: [...BRANDS, { id: 'hub', name: 'SaaSReviewHub', role: 'rival', aliases: [] }],
+      ignored: [{ name: 'SaaSReviewHub', notABrand: true }],
+    });
+    expect(named(extraction)[0]).toEqual([1, 'SaaSReviewHub', 'rival']);
+  });
+
+  it('leaves out a name nobody could add, merge or ignore: one over 120 characters', async () => {
+    const long = `Ledgerly ${'Accounting '.repeat(12)}Suite`;
+    const extraction = await new ProjectExtractor(PROJECT).extractNow(
+      { ...answer, markdown: `Try PipeLoop. ${long} is new.`, providerBrandEntities: [{ title: long }] },
+      new ScriptedModel([{ brands: [said('PipeLoop', 'b3'), said(long, null)], claims: [] }]),
+    );
+    expect(named(extraction)).toEqual([
+      [1, 'PipeLoop', 'rival'],
+      [2, long, 'unknown'],
+    ]);
+    expect(extraction.newBrands).toEqual([]);
+  });
+
+  it('tells ChatGPT’s descriptions from names', () => {
+    for (const description of [
+      'Customer relationship management software',
+      'SEO and digital marketing agency',
+      'Indian skincare brand',
+      'Sales pipeline CRM software',
+    ])
+      expect(isDescription(description), description).toBe(true);
+    for (const name of [
+      'Zoho CRM',
+      'Dot & Key',
+      'Freshsales',
+      'The Derma Co',
+      'Digital eSearch',
+      'कोर्वाना डेस्क',
+    ])
+      expect(isDescription(name), name).toBe(false);
+  });
+});
+
 describe('the verbatim rule (SP-20)', () => {
   it('ignores case, accents, markdown emphasis and spacing, but not wording', () => {
     const answer = verbatimForm(
@@ -496,5 +636,40 @@ describe('the 360 stored answers', () => {
       }
     }
     expect({ skipped, requests }).toEqual({ skipped: 0, requests: 360 });
+  });
+
+  it('queues only real names from ChatGPT’s brand list, none of its descriptions (F4-11)', () => {
+    const found = new Map<string, { answers: number; prompts: Set<string> }>();
+    for (const answer of storedAnswers()) {
+      const extraction = extractors.get(answer.category)?.pending({
+        engine: answer.engine,
+        markdown: answer.parsed.markdown,
+        citations: answer.parsed.citations,
+        providerBrandEntities: answer.parsed.provider_brand_entities,
+      });
+      for (const brand of extraction?.newBrands ?? []) {
+        const entry = found.get(brand.name) ?? { answers: 0, prompts: new Set() };
+        entry.answers += 1;
+        entry.prompts.add(answer.promptId);
+        found.set(brand.name, entry);
+      }
+    }
+    // Over the queue's threshold: 2% of a category's 120 answers, or 3 prompts. Before step 11 four
+    // descriptions were too, "Customer relationship management software" (6 answers) the first.
+    const queue = [...found]
+      .filter(([, { answers, prompts }]) => answers >= 0.02 * 120 || prompts.size >= 3)
+      .map(([name]) => name);
+    expect(queue.sort()).toEqual([
+      'Ads Builder',
+      'Ads Conversions',
+      'Chemist at Play 10% Vitamin C Serum',
+      'Digitabytes',
+      'Digital Ultras | Digital Marketing Agency in Delhi',
+      'Digital eSearch',
+      'SIXSOFTMEDIA - Digital Marketing Company Noida',
+      'Social Up Marketing',
+      'UV Doux Silicone Sunscreen Gel SPF 50',
+      'eCom Conversion - Performance Marketing Agency',
+    ]);
   });
 });

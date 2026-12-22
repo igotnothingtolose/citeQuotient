@@ -381,6 +381,31 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.workspace_branding set display_name = 'Taken' where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.workspace_branding where workspace_id = ${b.workspaceId}`,
   },
+  ignored_names: {
+    select: (tx, b) => tx`select * from public.ignored_names where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.ignored_names (workspace_id, project_id, name, reason)
+         values (${b.workspaceId}, ${b.projectId}, 'Intruder', 'not_a_brand')`,
+    update: (tx, b) =>
+      tx`update public.ignored_names set reason = 'not_a_brand' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.ignored_names where workspace_id = ${b.workspaceId}`,
+  },
+  rival_changes: {
+    select: (tx, b) => tx`select * from public.rival_changes where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.rival_changes (workspace_id, project_id, name, change)
+         values (${b.workspaceId}, ${b.projectId}, 'Forged', 'added')`,
+    update: (tx, b) =>
+      tx`update public.rival_changes set changed_at = now() where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.rival_changes where workspace_id = ${b.workspaceId}`,
+  },
+  // Only the founders see or change it: anybody else finds it empty (F4-08).
+  global_ignored_names: {
+    select: (tx) => tx`select id, name from public.global_ignored_names`,
+    insert: (tx) => tx`insert into public.global_ignored_names (name, kind) values ('Intruder', 'generic')`,
+    update: (tx) => tx`update public.global_ignored_names set kind = 'generic'`,
+    remove: (tx) => tx`delete from public.global_ignored_names`,
+  },
   schedule_slots: {
     serviceOnly: true,
     select: (tx) => tx`select slot_key from public.schedule_slots`,
@@ -438,6 +463,14 @@ async function twoWorkspaces(tx: Tx) {
     (as) =>
       as`insert into public.workspace_branding (workspace_id, display_name) values (${b.id}, 'Rival Agency')`,
   );
+  // A name B ignores and a rival B added after its first answer, which marks the day (step 11).
+  await asUser(
+    tx,
+    bob,
+    (as) => as`insert into public.ignored_names (workspace_id, project_id, name, reason)
+               values (${b.id}, ${bRows.projectId}, 'SaaSReviewHub', 'not_a_brand')`,
+  );
+  await asUser(tx, bob, (as) => as`select public.add_rival(${bRows.projectId}, 'Ledgerly')`);
   const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
   return { alice, bob, a, b, aRows, bRows, target };
 }
@@ -504,6 +537,12 @@ describe('row-level security across workspaces (SP-05)', () => {
       await expect(
         asUser(tx, alice, (as) => as`select * from public.list_workspace_members(${b.id})`),
       ).rejects.toThrow(/Only Owners and Admins/);
+      await expect(
+        asUser(tx, alice, (as) => as`select public.add_rival(${bRows.projectId}, 'Intruder')`),
+      ).rejects.toThrow(/Not a member/);
+      await expect(
+        asUser(tx, alice, (as) => as`select public.add_rival_site(${bRows.rivalBrandId}, 'x')`),
+      ).rejects.toThrow(/Not a member/);
     });
   });
 

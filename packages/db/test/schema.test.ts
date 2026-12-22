@@ -95,18 +95,25 @@ const STEP_09_WORKSPACE = ['client_links', 'screenshots'];
 /** Step 10's instant audits, and the branding their reports carry (F1-13). */
 const STEP_10_WORKSPACE = ['audits', 'workspace_branding'];
 
+/** Step 11's names a project ignores, and the days its rivals changed (F4-08, F4-12). */
+const STEP_11_WORKSPACE = ['ignored_names', 'rival_changes'];
+
+/** Step 11's global ignore list, which the founders keep for every project (F4-08). */
+const STEP_11_SHARED = ['global_ignored_names'];
+
 const SHARED = [
   ...STEP_04_SHARED,
   ...STEP_05_SHARED,
   ...STEP_06_SHARED,
   ...STEP_07_SHARED,
   ...STEP_08_SHARED,
+  ...STEP_11_SHARED,
 ];
 
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 10)', () => {
+describe('the schema (steps 03 to 11)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [
@@ -117,6 +124,7 @@ describe('the schema (steps 03 to 10)', () => {
         ...STEP_07_WORKSPACE,
         ...STEP_09_WORKSPACE,
         ...STEP_10_WORKSPACE,
+        ...STEP_11_WORKSPACE,
         ...SHARED,
       ].sort(),
     );

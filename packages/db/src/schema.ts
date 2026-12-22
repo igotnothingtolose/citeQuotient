@@ -1791,6 +1791,86 @@ export const workspaceBranding = pgTable(
   ],
 );
 
+// Competitor gaps (step 11) ------------------------------------------------------------------------
+
+/**
+ * Why a project ignores a name: it is not a brand (a publisher, a list fragment), so it leaves the
+ * answers' brand lists, positions and share of voice; or it is a real brand nobody here tracks, which
+ * still counts and only leaves the new-brand queue.
+ */
+export const ignoredReason = pgEnum('ignored_reason', ['not_a_brand', 'not_tracked']);
+/** What a name on the global ignore list is (step 11 section 4.4). */
+export const ignoredKind = pgEnum('ignored_kind', ['publisher', 'marketplace', 'generic']);
+export const rivalChangeKind = pgEnum('rival_change_kind', ['added', 'removed']);
+
+/**
+ * Names a project's people ignored in its new-brand queue (F4-07, F4-08). A change files a recompute,
+ * so the decision reaches past answers. A tracked brand's own names are never ignored.
+ */
+export const ignoredNames = pgTable(
+  'ignored_names',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    name: text().notNull(),
+    reason: ignoredReason().notNull(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'ignored_names_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('ignored_names_project_name_key').on(t.project_id, sql`lower(${t.name})`),
+    check('ignored_names_name_length', sql`char_length(btrim(${t.name})) between 1 and 120`),
+  ],
+);
+
+/**
+ * The global ignore list (F4-08): publishers, marketplaces and generic words that are not brands in
+ * anybody's project or audit. The founders keep it on /admin; a migration writes its first entries.
+ */
+export const globalIgnoredNames = pgTable(
+  'global_ignored_names',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    name: text().notNull(),
+    kind: ignoredKind().notNull(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('global_ignored_names_name_key').on(sql`lower(${t.name})`),
+    check('global_ignored_names_name_length', sql`char_length(btrim(${t.name})) between 1 and 120`),
+  ],
+);
+
+/**
+ * When a project's rivals changed (F4-09, F4-12): the history is recomputed from stored answers, and
+ * the screens mark the day. A trigger writes a row once the project has answers, never during setup.
+ */
+export const rivalChanges = pgTable(
+  'rival_changes',
+  {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    /** The rival's name on that day; the brand itself may be gone. */
+    name: text().notNull(),
+    change: rivalChangeKind().notNull(),
+    changed_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'rival_changes_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    index('rival_changes_project_idx').on(t.project_id, t.changed_at),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;

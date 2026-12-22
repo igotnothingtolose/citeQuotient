@@ -1,5 +1,14 @@
 import { randomUUID } from 'node:crypto';
-import type { AnswerStatus, Engine } from '@cq/core';
+import {
+  clientLabel,
+  metricRowOf,
+  storedCellOf,
+  storedNewBrandCounts,
+  winnerOf,
+  type AnswerStatus,
+  type Engine,
+  type StoredMetricValue,
+} from '@cq/core';
 import {
   createUser,
   createWorkspace,
@@ -533,6 +542,179 @@ describe('recompute when a project changes its lists (F3-14, F4-07)', () => {
           { subtypes: { review_site: 0, news: 0, directory: 0, marketplace: 1, other: 2 } },
         ],
       });
+    });
+  });
+
+  it('applies each decision of the new-brand queue to past answers and their weeks (F4-07, F4-09)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      // Requests a local database already holds are set aside for this transaction.
+      await tx`update public.metric_requests set started_at = now(), finished_at = now() where finished_at is null`;
+      const alice = await project(tx, 'alice', 'daily');
+      const { projectId, workspaceId } = alice;
+      const model = new FakeModel({ unknown: ['SaaSReviewHub', 'Ledgerly', 'PipeLoop CRM'] });
+      const { deps, later } = await depsFor(tx, withModel(model));
+      // The same question a week earlier, so the history has two checks of three runs each.
+      const [earlier] = await tx<{ id: string }[]>`
+        insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
+        values (${workspaceId}, ${projectId}, ${alice.promptId}, date_trunc('hour', now()) - interval '7 days', 12)
+        returning id`;
+      const checks = [{ ...alice, checkId: earlier!.id, runs: new Map<Engine, number>() }, alice];
+      const answerIds: string[] = [];
+      for (const setup of checks)
+        for (let run = 1; run <= 3; run += 1)
+          answerIds.push(
+            await answer(tx, setup, {
+              markdown: 'SaaSReviewHub ranks Ledgerly first, PipeLoop CRM second and Corvana third.',
+            }),
+          );
+      for (const answerId of answerIds) await extractAnswer(deps, { answerId, projectId, workspaceId });
+      await tx`update public.checks set status = 'complete', closed_at = now(), runs_returned = 3
+               where project_id = ${projectId}`;
+      const metrics = {
+        db: tx,
+        now: () => new Date(deps.now().getTime() + METRICS_QUIET_MS + 1000),
+        log: quiet,
+      };
+      expect((await computeDue(metrics)).weeks).toBeGreaterThanOrEqual(2);
+
+      /** Each check's cell and week, oldest first: who wins, the client's label and share, the queue. */
+      const weeks = async () => {
+        const rows = (
+          await tx<{ row: StoredMetricValue }[]>`
+            select to_jsonb(m) - 'id' - 'computed_at' as row from public.metric_values m
+            where project_id = ${projectId} and branded = false and model_label is null and intent is null
+              and language is null and engine is null and grain = 'week'
+              and metric in ('share_of_voice', 'new_brands')
+            union all
+            select to_jsonb(m) - 'id' - 'computed_at' from public.metric_values m
+            where project_id = ${projectId} and metric = 'cell' and engine = 'gemini'`
+        ).map(({ row }) => metricRowOf(row));
+        return [...new Set(rows.map((row) => row.week))].sort().map((week) => {
+          const own = rows.filter((row) => row.week === week);
+          const cell = own.flatMap((row) => storedCellOf(row) ?? [])[0]!;
+          const share = own.find(
+            (row) => row.metric === 'share_of_voice' && row.brand_id === alice.clientBrandId,
+          )!.result;
+          return {
+            winner: winnerOf(cell)?.brands.map((brand) => [brand.name, brand.role]),
+            order: cell.brands.map((brand) => brand.name),
+            client: clientLabel(cell, alice.clientBrandId),
+            share: [share.numerator, share.denominator],
+            queue: own
+              .flatMap((row) => storedNewBrandCounts(row)?.names ?? [])
+              .filter((name) => name.queued)
+              .map((name) => [name.name, name.answers, name.counts_for === alice.rivalBrandId]),
+          };
+        });
+      };
+      const both = (week: unknown) => [week, week];
+      // Four brands an answer, the publisher among them, and it "wins". "PipeLoop CRM" counts for
+      // PipeLoop already, whose name it contains.
+      expect(await weeks()).toEqual(
+        both({
+          winner: [['SaaSReviewHub', 'unknown']],
+          order: ['SaaSReviewHub', 'Ledgerly', 'PipeLoop', 'Corvana'],
+          client: 'weak',
+          share: [3, 12],
+          queue: [
+            ['Ledgerly', 3, false],
+            ['PipeLoop CRM', 3, true],
+            ['SaaSReviewHub', 3, false],
+          ],
+        }),
+      );
+      const calls = model.requests.length;
+      const usage = await llmUsage(tx, workspaceId);
+      const decided = async () => {
+        later(minutes(2));
+        expect(await recompute(deps)).toEqual({ projects: 1, updated: 6, queued: 0 });
+        await computeDue(metrics);
+        return weeks();
+      };
+
+      // Ignore: a publisher leaves the brand lists, so positions and shares of voice close up.
+      await tx`insert into public.ignored_names (workspace_id, project_id, name, reason)
+               values (${workspaceId}, ${projectId}, 'saasreviewhub', 'not_a_brand')`;
+      const ignored = {
+        winner: [['Ledgerly', 'unknown']],
+        order: ['Ledgerly', 'PipeLoop', 'Corvana'],
+        client: 'weak',
+        share: [3, 9],
+      };
+      expect(await decided()).toEqual(
+        both({
+          ...ignored,
+          queue: [
+            ['Ledgerly', 3, false],
+            ['PipeLoop CRM', 3, true],
+          ],
+        }),
+      );
+
+      // Merge: the name becomes PipeLoop's, whose answers these already were.
+      await tx`insert into public.brand_aliases (workspace_id, brand_id, alias, script)
+               values (${workspaceId}, ${alice.rivalBrandId}, 'PipeLoop CRM', 'latin')`;
+      expect(await decided()).toEqual(both({ ...ignored, queue: [['Ledgerly', 3, false]] }));
+
+      // Ignore a real brand nobody tracks: only the queue forgets it.
+      await tx`insert into public.ignored_names (workspace_id, project_id, name, reason)
+               values (${workspaceId}, ${projectId}, 'Ledgerly', 'not_tracked')`;
+      expect(await decided()).toEqual(both({ ...ignored, queue: [] }));
+
+      // Add as a rival, which puts the name back in play: it wins the question in both checks.
+      await tx`delete from public.ignored_names where project_id = ${projectId} and name = 'Ledgerly'`;
+      await tx`insert into public.brands (workspace_id, project_id, name, role, source)
+               values (${workspaceId}, ${projectId}, 'Ledgerly', 'rival', 'answers')`;
+      expect(await decided()).toEqual(both({ ...ignored, winner: [['Ledgerly', 'rival']], queue: [] }));
+      expect(await tx`select name, change from public.rival_changes where project_id = ${projectId}`).toEqual(
+        [{ name: 'Ledgerly', change: 'added' }],
+      );
+
+      // All of it from stored answers and stored model output.
+      expect(model.requests.length).toBe(calls);
+      expect(await llmUsage(tx, workspaceId)).toEqual(usage);
+    });
+  });
+
+  it('keeps the global ignore list’s names out of every project, past answers and new ones (F4-08)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const projects = [await project(tx, 'alice', 'daily'), await project(tx, 'bob', 'daily')];
+      const model = new FakeModel({ unknown: ['SaaSReviewHub', 'Ledgerly'] });
+      const { deps, later } = await depsFor(tx, withModel(model));
+      const markdown = 'According to SaaSReviewHub, Corvana and Ledgerly lead.';
+      const names = async (answerId: string, projectId: string) => {
+        const row = await extraction(tx, answerId, projectId);
+        return [row!.brands, row!.new_brands].map((list) => list.map((brand) => brand.name));
+      };
+      const past: [string, string][] = [];
+      for (const setup of projects) {
+        const answerId = await answer(tx, setup, { markdown });
+        await extractAnswer(deps, { answerId, projectId: setup.projectId, workspaceId: setup.workspaceId });
+        expect(await names(answerId, setup.projectId)).toEqual([
+          ['SaaSReviewHub', 'Corvana', 'Ledgerly'],
+          ['SaaSReviewHub', 'Ledgerly'],
+        ]);
+        past.push([answerId, setup.projectId]);
+      }
+
+      await tx`insert into public.global_ignored_names (name, kind) values ('SaaSReviewHub', 'publisher')`;
+      // Only these two projects matter here, whatever else a local database holds.
+      await tx`delete from public.extraction_recomputes
+               where started_at is null
+                 and project_id <> all(${tx.array(projects.map((setup) => setup.projectId))}::uuid[])`;
+      later(minutes(2));
+      expect(await recompute(deps)).toEqual({ projects: 2, updated: 2, queued: 0 });
+      const without = [['Corvana', 'Ledgerly'], ['Ledgerly']];
+      for (const [answerId, projectId] of past) expect(await names(answerId, projectId)).toEqual(without);
+
+      const [first] = projects;
+      const next = await answer(tx, first!, { markdown });
+      await extractAnswer(deps, {
+        answerId: next,
+        projectId: first!.projectId,
+        workspaceId: first!.workspaceId,
+      });
+      expect(await names(next, first!.projectId)).toEqual(without);
     });
   });
 

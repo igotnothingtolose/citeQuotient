@@ -55,6 +55,8 @@ export interface ProjectForExtraction {
     readonly brandId: string | null;
     readonly subtype: SourceSubtype | null;
   }[];
+  /** The names the project ignores, and the global list, whose names are never brands (F4-08). */
+  readonly ignored: readonly { readonly name: string; readonly notABrand: boolean }[];
 }
 
 export async function projectForExtraction(db: Db, projectId: string): Promise<ProjectForExtraction | null> {
@@ -91,6 +93,11 @@ export async function projectForExtraction(db: Db, projectId: string): Promise<P
   >`
     select domain, class, brand_id, subtype from public.project_domain_labels
     where project_id = ${projectId} order by domain`;
+  const ignored = await db<{ name: string; not_a_brand: boolean }[]>`
+    select name, reason = 'not_a_brand' as not_a_brand from public.ignored_names where project_id = ${projectId}
+    union all
+    select name, true from public.global_ignored_names
+    order by name`;
   return {
     projectId: project.id,
     workspaceId: project.workspace_id,
@@ -126,6 +133,7 @@ export async function projectForExtraction(db: Db, projectId: string): Promise<P
       brandId: row.brand_id,
       subtype: row.subtype,
     })),
+    ignored: ignored.map((row) => ({ name: row.name, notABrand: row.not_a_brand })),
   };
 }
 

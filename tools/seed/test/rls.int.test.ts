@@ -220,6 +220,16 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
         status: 403,
         body: apiError({ code: '42501', hint: 'not_admin' }),
       });
+      const rival = { p_project_id: theirs().projectId, p_name: 'Intruder' };
+      const site = { p_brand_id: theirs().brandId, p_request_id: '00000000-0000-4000-8000-000000000000' };
+      for (const [fn, body] of [
+        ['add_rival', rival],
+        ['add_rival_site', site],
+      ] as const)
+        expect(await api(session(), 'POST', `rpc/${fn}`, body), fn).toEqual({
+          status: 403,
+          body: apiError({ code: '42501', hint: 'not_member' }),
+        });
     });
 
     it('can still run them on the own workspace', async () => {
@@ -322,6 +332,14 @@ describe('step 04: tables outside any workspace', () => {
     const action = { p_id: '00000000-0000-4000-8000-000000000000', p_action: 'retry' };
     expect(await api(sessions[who], 'POST', 'rpc/request_dead_letter_action', action)).toEqual(DENIED);
     expect(await api(sessions[who], 'POST', 'rpc/resolve_ops_alert', { p_id: action.p_id })).toEqual(DENIED);
+    // Nor change the global ignore list, which decides about names in every project (step 11, F4-08).
+    expect(
+      await api(sessions[who], 'POST', 'global_ignored_names', { name: 'Intruder', kind: 'generic' }),
+    ).toEqual(DENIED);
+    expect(await api(sessions[who], 'DELETE', 'global_ignored_names?name=eq.G2')).toEqual(NONE);
+    expect(await sql`select name from public.global_ignored_names where name in ('G2', 'Intruder')`).toEqual([
+      { name: 'G2' },
+    ]);
     const paused = await api(sessions[who], 'POST', 'rpc/collection_paused', {});
     expect(paused.status).toBe(200);
     expect(typeof paused.body).toBe('boolean');
@@ -785,5 +803,15 @@ describe('with no session (the anon key alone)', () => {
   it('cannot create a workspace', async () => {
     const body = { p_type: 'agency', p_name: 'Intruder', p_billing_country: 'IN' };
     expect(await api(null, 'POST', 'rpc/create_workspace', body)).toEqual(refused(401, '42501'));
+  });
+
+  it('cannot add a rival or its website', async () => {
+    const { projectId, brandId } = workspaces.northlight;
+    expect(await api(null, 'POST', 'rpc/add_rival', { p_project_id: projectId, p_name: 'Intruder' })).toEqual(
+      refused(401, '42501'),
+    );
+    expect(await api(null, 'POST', 'rpc/add_rival_site', { p_brand_id: brandId, p_request_id: 'x' })).toEqual(
+      refused(401, '42501'),
+    );
   });
 });
