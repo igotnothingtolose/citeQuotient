@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 10 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 11 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -439,6 +439,36 @@ export const TABLES = {
     update: { set: { display_name: 'Taken' }, outcome: 'filtered' },
     remove: 'denied',
   },
+  ignored_names: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      name: 'Intruder',
+      reason: 'not_a_brand',
+    }),
+    crossInsert: (b, a) => ({
+      workspace_id: a.workspaceId,
+      project_id: b.projectId,
+      name: 'Intruder',
+      reason: 'not_a_brand',
+    }),
+    update: { set: { reason: 'not_a_brand' }, outcome: 'denied' },
+    remove: 'filtered',
+  },
+  rival_changes: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      name: 'Intruder',
+      change: 'added',
+    }),
+    update: { set: { name: 'Taken' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -472,6 +502,7 @@ export const FOUNDER_TABLES = [
   'ops_snapshots',
   'dead_letters',
   'noise_params',
+  'global_ignored_names',
 ] as const;
 
 /** The value of the table's scope column that marks a row as the target's. */
@@ -631,8 +662,9 @@ export interface PipelineRows {
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
  * files a recompute request, a stored metric value, a guided-setup check, a client link, a published
- * audit and a branding) and one row in every workers' and founders' table, so each table the suite covers holds something to
- * protect; `removePipelineRows` deletes them again. The task is marked failed so no worker ever
+ * audit, a branding, an ignored name and a rival change) and one row in every workers' and founders'
+ * table, so each table the suite covers holds something to protect; `removePipelineRows` deletes them
+ * again. The task is marked failed so no worker ever
  * posts it. The founder is a throwaway account that is neither Priya nor Tom.
  */
 export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[]): Promise<PipelineRows> {
@@ -762,6 +794,14 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         on conflict (workspace_id) do nothing
         returning workspace_id as id`;
       if (branding) rows.other.push({ table: 'workspace_branding:workspace_id', id: branding.id });
+      // A name the project ignores, and the day its rivals changed (step 11).
+      await tx`
+        insert into public.ignored_names (workspace_id, project_id, name, reason)
+        values (${workspaceId}, ${prompt.project_id}, ${`RLS suite ${randomUUID().slice(0, 8)}`}, 'not_a_brand')`;
+      const [change] = await tx<{ id: string }[]>`
+        insert into public.rival_changes (workspace_id, project_id, name, change)
+        values (${workspaceId}, ${prompt.project_id}, 'RLS suite', 'added') returning id::text`;
+      rows.other.push({ table: 'rival_changes', id: change!.id });
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);
@@ -816,6 +856,8 @@ export async function removePipelineRows(sql: Sql, rows: PipelineRows): Promise<
   await sql.begin(async (tx) => {
     await tx`delete from public.project_domain_labels
              where project_id = any(${tx.array(rows.projectIds)}::uuid[]) and domain like 'rls-suite-%'`;
+    await tx`delete from public.ignored_names
+             where project_id = any(${tx.array(rows.projectIds)}::uuid[]) and name like 'RLS suite %'`;
     await tx`delete from public.extractions where answer_id = any(${tx.array(rows.answerIds)}::uuid[])`;
     await tx`delete from public.extraction_recomputes
              where project_id = any(${tx.array(rows.projectIds)}::uuid[]) and id > ${rows.recomputeFloor}`;

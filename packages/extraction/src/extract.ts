@@ -11,6 +11,7 @@ import {
 import { callOf, type JsonRequest, type LanguageModel, type LlmCall, type LlmOutcome } from './llm/types';
 import {
   AliasMatcher,
+  brandAliases,
   type MatchResult,
   type MentionSpan,
   type ReviewItem,
@@ -41,13 +42,25 @@ import { foldText } from './text';
  * - a tracked brand only the LLM found counts when its name is in the answer word for word;
  *   brands the project does not track are kept, ordered with the rest, as "unknown" (F3 sample
  *   card), and feed the new-brand queue with ChatGPT's own brand list (F4-11);
+ * - a name somebody said is not a brand (a publisher, a generic word) is left out of both (F4-08);
  * - position is the rank of each brand's first mention by character offset (F3-11);
  * - sentiment and phrases come from the LLM; a phrase that is not word for word in the answer is
  *   dropped (SP-20), and a brand the LLM did not describe has no sentiment ("not checked");
  * - claims are kept only with a facts sheet and a word-for-word quote.
  */
 
-export const EXTRACTOR_VERSION = '05.1';
+export const EXTRACTOR_VERSION = '11.1';
+
+/** A name a person has decided about, for one project or for all of them (F4-07, F4-08). */
+export interface IgnoredName {
+  readonly name: string;
+  /**
+   * Not a brand that competes (a publisher, a marketplace, a generic word): it leaves the answer's
+   * brands, so positions and share of voice are counted without it. False for a real brand the
+   * project does not want to track: it still counts, and only leaves the queue.
+   */
+  readonly notABrand: boolean;
+}
 
 /** Everything a project knows that extraction uses. */
 export interface ExtractionProject {
@@ -57,6 +70,8 @@ export interface ExtractionProject {
   readonly ownDomains: readonly string[];
   readonly rivalDomains: readonly RivalDomain[];
   readonly labels: readonly DomainLabel[];
+  /** The global ignore list and the project's own. A tracked brand's own names are never ignored. */
+  readonly ignored?: readonly IgnoredName[];
 }
 
 /** One stored answer, as the adapters parsed it. */
@@ -100,6 +115,11 @@ export interface NewBrand {
   readonly name: string;
   readonly firstOffset: number | null;
   readonly seenBy: readonly ('llm' | 'chatgpt')[];
+  /**
+   * The tracked brand this answer counts for, because the name contains one of its names: "PipeLoop
+   * CRM" counts for PipeLoop until a person merges it or keeps it apart (F4-12).
+   */
+  readonly countsFor: string | null;
 }
 
 /** The LLM's output with ids mapped to brands, kept so a recompute can re-map it without a call. */
@@ -169,6 +189,11 @@ export class ProjectExtractor {
   private readonly sources: SourceClassifier;
   private readonly prompt: ProjectPrompt;
   private readonly hasFacts: boolean;
+  /** Every name of a tracked brand, as `verbatimForm` writes it. */
+  private readonly trackedNames: ReadonlySet<string>;
+  /** Ignored names, the same way: all of them, and those that are not brands. */
+  private readonly ignored: ReadonlySet<string>;
+  private readonly notBrands: ReadonlySet<string>;
 
   constructor(
     project: ExtractionProject,
@@ -192,6 +217,14 @@ export class ProjectExtractor {
     this.prompt = projectPrompt(project.brands, project.facts);
     this.hasFacts = project.facts.length > 0;
     this.factsHash = factsHash(project.facts);
+    this.trackedNames = new Set(
+      project.brands.flatMap((brand) => brandAliases(brand).map((spec) => verbatimForm(spec.alias))),
+    );
+    const ignored = project.ignored ?? [];
+    this.ignored = new Set(ignored.map((entry) => verbatimForm(entry.name)));
+    this.notBrands = new Set(
+      ignored.filter((entry) => entry.notABrand).map((entry) => verbatimForm(entry.name)),
+    );
   }
 
   /** The short brand ids and facts sheet this project's requests carry now. */
@@ -413,6 +446,7 @@ export class ProjectExtractor {
           if (entry && entry.foundBy === 'alias') entry.foundBy = 'both';
           continue;
         }
+        if (item.brandId === null && this.notBrands.has(verbatimForm(item.name))) continue;
         const spans = locate(text, item.name, on).filter(
           (span) => !taken().some((other) => overlaps(span, other)),
         );
@@ -497,7 +531,7 @@ export class ProjectExtractor {
       status,
       brands,
       review,
-      newBrands: this.newBrands(answer, brands),
+      newBrands: this.newBrands(answer, brands, items),
       claims,
       sources,
       llm,
@@ -505,42 +539,76 @@ export class ProjectExtractor {
     };
   }
 
-  /** Unknown brands the LLM found, cross-checked with ChatGPT's own brand list (F4-07, F4-11). */
-  private newBrands(answer: AnswerInput, brands: readonly ExtractedBrand[]): NewBrand[] {
+  /**
+   * Names for the new-brand queue: unknown brands the LLM found, and longer names around a tracked
+   * brand's, cross-checked with ChatGPT's own brand list (F4-07, F4-11, F4-12). Ignored names never
+   * come back, nor does one too long to become a brand or an alias.
+   */
+  private newBrands(
+    answer: AnswerInput,
+    brands: readonly ExtractedBrand[],
+    items: readonly { readonly name: string; readonly brandId: string | null }[],
+  ): NewBrand[] {
     const on = answer.capturedOn ?? null;
+    const text = answer.markdown ?? '';
     const out = new Map<
       string,
-      { name: string; firstOffset: number | null; seenBy: Set<'llm' | 'chatgpt'> }
+      {
+        name: string;
+        firstOffset: number | null;
+        seenBy: Set<'llm' | 'chatgpt'>;
+        countsFor: string | null;
+      }
     >();
     for (const brand of brands) {
-      if (brand.brandId === null) {
-        out.set(verbatimForm(brand.name), {
-          name: brand.name,
-          firstOffset: brand.firstOffset,
-          seenBy: new Set(['llm']),
-        });
-      }
+      const key = verbatimForm(brand.name);
+      if (brand.brandId !== null || this.ignored.has(key)) continue;
+      out.set(key, {
+        name: brand.name,
+        firstOffset: brand.firstOffset,
+        seenBy: new Set(['llm']),
+        countsFor: null,
+      });
+    }
+    for (const item of items) {
+      const key = verbatimForm(item.name);
+      if (item.brandId === null || out.has(key) || this.ignored.has(key)) continue;
+      if (this.trackedNames.has(key) || isProductTitle(item.name)) continue;
+      const first = locate(text, item.name, on)[0];
+      if (!first) continue; // Not in the answer word for word.
+      out.set(key, {
+        name: item.name.trim(),
+        firstOffset: first.start,
+        seenBy: new Set(['llm']),
+        countsFor: item.brandId,
+      });
     }
     for (const entity of answer.providerBrandEntities) {
       const title = entity.title.trim();
-      if (title === '') continue;
-      const tracked = this.matcher.match(title, { on });
-      if (tracked.mentions.length > 0 || tracked.review.length > 0) continue;
       const key = verbatimForm(title);
+      if (key === '' || this.ignored.has(key)) continue;
       const seen = out.get(key);
-      if (seen) seen.seenBy.add('chatgpt');
-      else
-        out.set(key, {
-          name: title,
-          firstOffset: locate(answer.markdown ?? '', title, on)[0]?.start ?? null,
-          seenBy: new Set(['chatgpt']),
-        });
+      if (seen) {
+        seen.seenBy.add('chatgpt');
+        continue;
+      }
+      // Its list also holds a tracked brand's products, one by one, and plain descriptions.
+      const tracked = this.matcher.match(title, { on });
+      if (tracked.mentions.length > 0 || tracked.review.length > 0 || isDescription(title)) continue;
+      out.set(key, {
+        name: title,
+        firstOffset: locate(text, title, on)[0]?.start ?? null,
+        seenBy: new Set(['chatgpt']),
+        countsFor: null,
+      });
     }
     return [...out.values()]
+      .filter((entry) => entry.name.length <= MAX_NAME_LENGTH)
       .map((entry) => ({
         name: entry.name,
         firstOffset: entry.firstOffset,
         seenBy: [...entry.seenBy].sort(),
+        countsFor: entry.countsFor,
       }))
       .sort(
         (a, b) => (a.firstOffset ?? Number.MAX_SAFE_INTEGER) - (b.firstOffset ?? Number.MAX_SAFE_INTEGER),
@@ -575,6 +643,35 @@ interface Mutable {
   readonly name: string;
   spans: MentionSpan[];
   foundBy: 'alias' | 'llm' | 'both';
+}
+
+/** A brand's name, an alias and an ignored name hold at most this many characters. */
+const MAX_NAME_LENGTH = 120;
+
+/** Words in a name of a brand or a product line; a longer one is a product's title. */
+const MAX_NAME_WORDS = 5;
+
+/**
+ * "Minimalist 10% Niacinamide Serum": one product's title, not a name its brand goes by. A brand can
+ * have dozens, and each already counts for it, so they are not worth a person's decision.
+ */
+const isProductTitle = (name: string): boolean =>
+  /\d/.test(name) || name.trim().split(/\s+/).length > MAX_NAME_WORDS;
+
+/**
+ * Whether an entry of ChatGPT's brand list describes instead of naming: "Customer relationship
+ * management software", "SEO and digital marketing agency". Past its first word it has only
+ * lower-case words, acronyms and numbers, with a lower-case word among them ("Zoho CRM" has none).
+ */
+export function isDescription(title: string): boolean {
+  const words = title
+    .trim()
+    .split(/\s+/)
+    .slice(1)
+    .map((word) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+    .filter((word) => word !== '');
+  const plain = words.filter((word) => /^\p{Ll}[\p{Ll}'’-]*$/u.test(word));
+  return plain.length > 0 && words.every((word) => plain.includes(word) || /^[\p{Lu}\p{N}]+s?$/u.test(word));
 }
 
 /** Where a name appears in the answer, by the alias matcher's own rules (whole words, links ignored). */

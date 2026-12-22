@@ -80,6 +80,12 @@ export const WORKSPACE_MESSAGES = {
     'DataForSEO keeps a results page for 7 days after the check, so this one can no longer be taken.',
   screenshotCap: 'This workspace has taken all its screenshots for this month.',
   screenshotRequested: 'A screenshot of this answer is already taken or on its way.',
+  // Step 11: a project's rivals.
+  rivalLimit: 'Projects track up to 5 rivals. Remove one in Project setup to add another.',
+  rivalName: 'Enter the rival’s name, up to 120 characters.',
+  brandNameTaken: 'This project already tracks a brand by that name.',
+  rivalSiteOwn: 'That is this project’s own domain, not a rival’s.',
+  rivalSiteTaken: 'Another rival in this project already has that domain.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -175,6 +181,16 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.setupInvalid;
     case 'brand_workspace_has_project':
       return WORKSPACE_MESSAGES.brandHasProject;
+    case 'rival_limit':
+      return WORKSPACE_MESSAGES.rivalLimit;
+    case 'brand_name':
+      return WORKSPACE_MESSAGES.rivalName;
+    case 'brand_name_taken':
+      return WORKSPACE_MESSAGES.brandNameTaken;
+    case 'rival_site_own':
+      return WORKSPACE_MESSAGES.rivalSiteOwn;
+    case 'rival_site_taken':
+      return WORKSPACE_MESSAGES.rivalSiteTaken;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }
