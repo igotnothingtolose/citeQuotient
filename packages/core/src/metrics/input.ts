@@ -1,6 +1,6 @@
 import type { AnswerStatus, CitationKind } from '../answers';
-import type { CitationClass, SourceSubtype } from '../citations';
-import type { ExtractionStatus, Sentiment, StoredBrand, StoredCitation } from '../extraction';
+import { readsLikeListicle, type CitationClass, type SourceSubtype } from '../citations';
+import type { ExtractionStatus, Sentiment, StoredBrand, StoredCitation, StoredNewBrand } from '../extraction';
 import type { Engine } from '../scope';
 import { EMPTY_BASIS, type MetricBasis, type MetricState, type ModelLabel } from './value';
 
@@ -36,6 +36,18 @@ export interface MetricCitation {
   /** What "a domain counted once per answer" counts: the site of a website, `profile:<name>` for a business profile. */
   readonly site: string;
   readonly brand_id: string | null;
+  /** A ranked list ("10 best CRMs") on a site no list names: one of F4's source types (S11-04). */
+  readonly listicle?: boolean;
+}
+
+/** A name for the new-brand queue (F4-07), once per answer. */
+export interface MetricNewBrand {
+  /** As `brandKey` gives an untracked brand: the name in lower case, its spaces collapsed. */
+  readonly key: string;
+  readonly name: string;
+  readonly seen_by: StoredNewBrand['seen_by'];
+  /** The tracked brand its answers count for today, because the name contains one of that brand's. */
+  readonly counts_for: string | null;
 }
 
 /** Requested, but no answer came back (refused, never returned, or the check closed without it). */
@@ -53,6 +65,8 @@ export interface MetricAnswer {
   readonly model_label: string | null;
   readonly brands: readonly MetricBrand[];
   readonly citations: readonly MetricCitation[];
+  /** The names it uses that match no tracked brand's (step 11's queue). */
+  readonly new_brands?: readonly MetricNewBrand[];
 }
 
 /** A brand's key: its id when tracked, else its name in lower case with spaces collapsed. */
@@ -80,6 +94,7 @@ export interface StoredRun {
     readonly status: ExtractionStatus;
     readonly brands: readonly StoredBrand[];
     readonly citations: readonly StoredCitation[];
+    readonly new_brands?: readonly StoredNewBrand[];
   } | null;
 }
 
@@ -112,6 +127,17 @@ export function metricAnswerOf(run: StoredRun): MetricAnswer {
       subtype: citation.subtype,
       site: citationSite(citation),
       brand_id: citation.brand_id,
+      listicle:
+        citation.kind === 'website' &&
+        citation.class === 'third_party' &&
+        citation.subtype === null &&
+        readsLikeListicle(citation.title, citation.url),
+    })),
+    new_brands: (extraction?.new_brands ?? []).map((brand) => ({
+      key: brandKey(null, brand.name),
+      name: brand.name,
+      seen_by: brand.seen_by,
+      counts_for: brand.counts_for ?? null,
     })),
   };
 }

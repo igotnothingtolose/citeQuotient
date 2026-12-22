@@ -106,7 +106,14 @@ describe('a stored run as the metric layer reads it', () => {
       extraction: { status: 'llm_failed', brands: [], citations: [citation({})] },
     });
     expect(answer.citations).toEqual([
-      { kind: 'website', class: 'third_party', subtype: 'review_site', site: 'g2.com', brand_id: null },
+      {
+        kind: 'website',
+        class: 'third_party',
+        subtype: 'review_site',
+        site: 'g2.com',
+        brand_id: null,
+        listicle: false,
+      },
     ]);
     expect(answer.extraction).toBe('llm_failed');
   });

@@ -111,6 +111,12 @@ export interface StoredNewBrand {
   readonly name: string;
   readonly first_offset: number | null;
   readonly seen_by: readonly ('llm' | 'chatgpt')[];
+  /**
+   * The tracked brand this answer counts for, because the name contains one of that brand's: "PipeLoop
+   * CRM" counts for PipeLoop until a person decides (F4-12). Null, or absent on rows from before step
+   * 11, for a name that matches no tracked brand's.
+   */
+  readonly counts_for?: string | null;
 }
 
 /** A statement about the client checked against its facts sheet; `contradicts` is a wrong fact. */

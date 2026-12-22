@@ -12,7 +12,8 @@ import { numberValue, stateValue, type MetricState, type MetricValue } from './v
 /*
  * Who wins each question (F1, F4; step 06 section 4.3; F4-02, F4-04, F4-10): presence, the winner
  * rule and its ties, client and rival labels, gaps, gap rate, head-to-head, open questions and the
- * new-brand threshold. A cell is one prompt on one engine in one check.
+ * new-brand threshold. A cell is one prompt on one engine in one check. The screens read the stored
+ * cells through `cells.ts`, with these same functions.
  */
 
 /** One brand's presence in a cell. */
@@ -25,6 +26,12 @@ export interface CellBrand {
   readonly k: number;
   /** Mean position over the runs that name it; null when no run does. */
   readonly average_position: number | null;
+  /**
+   * The week's headline answers that name it. All brands of a week are out of the same mentions, so
+   * the one with more has the higher share of voice, which settles a tie (S11-05). Absent where there
+   * is no week, as in an audit.
+   */
+  readonly week_mentions?: number;
 }
 
 export interface Cell {
@@ -46,8 +53,13 @@ export const WIN_PRESENCE = 2 / 3;
 const EPSILON = 1e-9;
 export const isWinPresence = (k: number): boolean => presence(k) >= WIN_PRESENCE - EPSILON;
 
-/** Builds a cell from the answers of one prompt on one engine. */
-export function cellOf(prompt_id: string, engine: Engine, answers: readonly MetricAnswer[]): Cell {
+/** Builds a cell from the answers of one prompt on one engine; `week` holds each brand's mentions that week. */
+export function cellOf(
+  prompt_id: string,
+  engine: Engine,
+  answers: readonly MetricAnswer[],
+  week?: ReadonlyMap<string, number>,
+): Cell {
   const valid = answers.filter(isValid);
   const sums = new Map<string, { brand: CellBrand; positions: number[] }>();
   for (const answer of valid) {
@@ -73,6 +85,7 @@ export function cellOf(prompt_id: string, engine: Engine, answers: readonly Metr
       ...brand,
       k: positions.length,
       average_position: positions.reduce((a, b) => a + b, 0) / positions.length,
+      ...(week ? { week_mentions: week.get(brand.key) ?? 0 } : {}),
     }))
     .sort(
       (a, b) =>
@@ -106,10 +119,15 @@ export interface Winner {
   readonly shared: boolean;
 }
 
+const withMost = (brands: readonly CellBrand[], count: (brand: CellBrand) => number): CellBrand[] => {
+  const most = Math.max(...brands.map(count));
+  return brands.filter((brand) => count(brand) === most);
+};
+
 /**
- * The winner rule (F1, F4-02): among brands with π ≥ 2/3, the best (lowest) average position;
- * ties go to the higher share of voice (in one cell, the brand named in more runs), then the win
- * is shared. Null when nobody qualifies, or the cell has no value.
+ * The winner rule (F1, F4-02): among brands with π ≥ 2/3, the best (lowest) average position. Ties go
+ * to the higher share of voice, first in the cell (the brand named in more runs) and then over the
+ * week; brands level on that too share the win. Null when nobody qualifies, or the cell has no value.
  */
 export function winnerOf(cell: Cell): Winner | null {
   if (cell.state) return null;
@@ -117,13 +135,25 @@ export function winnerOf(cell: Cell): Winner | null {
   if (candidates.length === 0) return null;
   const best = Math.min(...candidates.map((brand) => brand.average_position ?? Infinity));
   const atBest = candidates.filter((brand) => (brand.average_position ?? Infinity) - best < EPSILON);
-  const mostRuns = Math.max(...atBest.map((brand) => brand.k));
-  const winners = atBest.filter((brand) => brand.k === mostRuns);
+  const winners = withMost(
+    withMost(atBest, (brand) => brand.k),
+    (brand) => brand.week_mentions ?? 0,
+  );
   return { brands: winners, shared: winners.length > 1 };
 }
 
 export const winsCell = (cell: Cell, key: string): boolean =>
   winnerOf(cell)?.brands.some((brand) => brand.key === key) ?? false;
+
+/**
+ * The engine was asked and showed no answer, or no AI Overview: nobody can win the cell, so it is
+ * open (S11-02). A cell nobody could check, or with too few runs, stays out of every label.
+ */
+const NOBODY_ANSWERED: ReadonlySet<MetricState> = new Set(['no_ai_overview', 'no_answer']);
+
+/** Nobody wins the cell: no brand is in at least 2 runs, or the engine showed no answer to win. */
+const isOpen = (cell: Cell): boolean =>
+  cell.state ? NOBODY_ANSWERED.has(cell.state) : winnerOf(cell) === null;
 
 /** F4-04's client labels. */
 export const CLIENT_LABELS = ['strong', 'weak', 'missing', 'open'] as const;
@@ -137,25 +167,31 @@ export const CLIENT_LABEL_NAMES: Readonly<Record<ClientLabel, string>> = {
 };
 
 /**
- * Open (no winner); Strong (the client wins, alone or shared); Weak (another brand wins, the client
- * is named in 1–3 runs); Missing (another brand wins, the client in no run). Null for a cell with
- * no value, which keeps its own state.
+ * Open (nobody wins, or the engine showed no answer); Strong (the client wins, alone or shared); Weak
+ * (another brand wins, the client is named in 1–3 runs); Missing (another brand wins, the client in no
+ * run). Null for a cell not checked or with too few runs, which keeps its own state.
  */
 export function clientLabel(cell: Cell, clientKey: string): ClientLabel | null {
-  if (cell.state) return null;
+  if (isOpen(cell)) return 'open';
   const winner = winnerOf(cell);
-  if (!winner) return 'open';
+  if (!winner) return null;
   if (winner.brands.some((brand) => brand.key === clientKey)) return 'strong';
   return kIn(cell, clientKey) > 0 ? 'weak' : 'missing';
 }
 
-/** Step 11's per-rival labels; `even` is the exact tie the requirements leave open (decision S06-09). */
+/**
+ * Step 11's per-rival labels. The requirements name five; `even` is an exact tie, `sometimes` a rival
+ * in 1 of 3 runs (section 4.6), and `other_wins` a cell another brand wins without this rival, which
+ * would otherwise read "nobody wins" (S11-03).
+ */
 export const RIVAL_LABELS = [
   'they_win_you_absent',
   'they_rank_higher',
-  'you_rank_higher',
   'even',
+  'you_rank_higher',
+  'sometimes',
   'you_win',
+  'other_wins',
   'nobody_wins',
 ] as const;
 export type RivalLabel = (typeof RIVAL_LABELS)[number];
@@ -163,9 +199,11 @@ export type RivalLabel = (typeof RIVAL_LABELS)[number];
 export const RIVAL_LABEL_NAMES: Readonly<Record<RivalLabel, string>> = {
   they_win_you_absent: "They win, you're absent",
   they_rank_higher: 'Both present, they rank higher',
-  you_rank_higher: 'Both present, you rank higher',
   even: 'Both present, level',
+  you_rank_higher: 'Both present, you rank higher',
+  sometimes: 'Sometimes named',
   you_win: 'You win',
+  other_wins: 'Another brand wins',
   nobody_wins: 'Nobody wins',
 };
 
@@ -176,18 +214,24 @@ function compareInCell(a: CellBrand, b: CellBrand): number {
   return b.k - a.k;
 }
 
-/** A rival against the client in one cell. */
+/**
+ * A rival against the client in one cell. A rival in 1 of 3 runs is "sometimes", whoever else is
+ * there; one in 2 or 3 runs ranks above a client named only once, as the winner rule would have it.
+ */
 export function rivalLabel(cell: Cell, rivalKey: string, clientKey: string): RivalLabel | null {
+  if (isOpen(cell) && cell.state) return 'nobody_wins';
   if (cell.state) return null;
   const rival = brandInCell(cell, rivalKey);
   const client = brandInCell(cell, clientKey);
-  if (rival && isWinPresence(rival.k) && !client) return 'they_win_you_absent';
-  if (rival && client) {
+  if (rival) {
+    if (!isWinPresence(rival.k)) return 'sometimes';
+    if (!client) return 'they_win_you_absent';
+    if (!isWinPresence(client.k)) return 'they_rank_higher';
     const order = compareInCell(rival, client);
     return order < 0 ? 'they_rank_higher' : order > 0 ? 'you_rank_higher' : 'even';
   }
   if (winsCell(cell, clientKey)) return 'you_win';
-  return 'nobody_wins';
+  return isOpen(cell) ? 'nobody_wins' : 'other_wins';
 }
 
 /** A gap (F4-10): the rival in at least 2 runs, the client in none. */
@@ -204,30 +248,60 @@ export function gapRate(cells: readonly Cell[], rivalKey: string, clientKey: str
   return numberValue({ value: gaps / cells.length, numerator: gaps, denominator: cells.length });
 }
 
+/** The cells where a rival and the client meet, and who ranks higher in them. */
+export interface HeadToHeadRecord {
+  /** Cells where each is named in at least 2 of 3 runs. */
+  readonly both: number;
+  readonly rival_higher: number;
+  readonly client_higher: number;
+  /** Same average position in the same number of runs. */
+  readonly level: number;
+}
+
 /**
- * Head-to-head H_r = cells where both appear and the rival ranks higher ÷ cells where both appear.
- * "Not mentioned" when they never appear together.
+ * The head-to-head record. Both must be named in at least 2 of 3 runs, the presence a win needs, so
+ * one stray mention never counts as a meeting (S11-01).
  */
-export function headToHead(cells: readonly Cell[], rivalKey: string, clientKey: string): MetricValue {
-  let both = 0;
+export function headToHeadRecord(
+  cells: readonly Cell[],
+  rivalKey: string,
+  clientKey: string,
+): HeadToHeadRecord {
   let rivalHigher = 0;
+  let clientHigher = 0;
+  let level = 0;
   for (const cell of cells) {
     if (cell.state) continue;
     const rival = brandInCell(cell, rivalKey);
     const client = brandInCell(cell, clientKey);
-    if (!rival || !client) continue;
-    both += 1;
-    if (compareInCell(rival, client) < 0) rivalHigher += 1;
+    if (!rival || !client || !isWinPresence(rival.k) || !isWinPresence(client.k)) continue;
+    const order = compareInCell(rival, client);
+    if (order < 0) rivalHigher += 1;
+    else if (order > 0) clientHigher += 1;
+    else level += 1;
   }
-  if (both === 0) return stateValue('not_mentioned');
-  return numberValue({ value: rivalHigher / both, numerator: rivalHigher, denominator: both });
+  return {
+    both: rivalHigher + clientHigher + level,
+    rival_higher: rivalHigher,
+    client_higher: clientHigher,
+    level,
+  };
 }
 
-/** Open questions: cells with a value and no winner, the cheapest to win (F4-10). */
-export const openQuestions = (cells: readonly Cell[]): Cell[] =>
-  cells.filter((cell) => !cell.state && winnerOf(cell) === null);
+/**
+ * Head-to-head H_r = cells where both appear and the rival ranks higher ÷ cells where both appear.
+ * "Not enough mentions" when they never meet.
+ */
+export function headToHead(cells: readonly Cell[], rivalKey: string, clientKey: string): MetricValue {
+  const { both, rival_higher } = headToHeadRecord(cells, rivalKey, clientKey);
+  if (both === 0) return stateValue('not_enough_mentions');
+  return numberValue({ value: rival_higher / both, numerator: rival_higher, denominator: both });
+}
 
-/** Counts of each client label over the cells with a value. */
+/** Open questions: cells nobody wins, the cheapest to win (F4-10). */
+export const openQuestions = <T extends Cell>(cells: readonly T[]): T[] => cells.filter(isOpen);
+
+/** Counts of each client label over the cells that have one. */
 export function clientLabelCounts(cells: readonly Cell[], clientKey: string): Record<ClientLabel, number> {
   const counts: Record<ClientLabel, number> = { strong: 0, weak: 0, missing: 0, open: 0 };
   for (const cell of cells) {

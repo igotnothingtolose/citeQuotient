@@ -1,0 +1,1 @@
+ALTER TYPE "public"."metric_name" ADD VALUE 'new_brands' BEFORE 'model_two_labels';
