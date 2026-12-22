@@ -5,6 +5,7 @@ import {
   materialiseWeek,
   metricRowOf,
   seriesKey,
+  storedNewBrandCounts,
   type Engine,
   type MetricRow,
   type StoredBrand,
@@ -276,6 +277,33 @@ describe('metric values (section 4.6, criteria 6 and 8)', () => {
         n_valid: 12,
         n_requested: 12,
         verdict: 'baseline',
+      });
+    });
+  });
+
+  it('count the names that match no tracked brand, for the new-brand queue (step 11, F4-07)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const { answerIds } = await weekCheck(tx, alice, WEEK, () => true);
+      const ledgerly = { name: 'Ledgerly', first_offset: 40, seen_by: ['llm', 'chatgpt'] };
+      for (const id of answerIds.slice(0, 4))
+        await tx`update public.extractions set new_brands = ${jsonb(tx, [ledgerly])} where answer_id = ${id}`;
+      await computeMetricWeek(tx, alice.rows.projectId, WEEK, NOW);
+      const rows = await asUser(tx, alice.user, (as) => storedRows(as, alice.rows.projectId, WEEK));
+      const row = rows.find((entry) => entry.metric === 'new_brands');
+      expect(row && storedNewBrandCounts(row)).toEqual({
+        valid: 12,
+        names: [
+          {
+            key: 'name:ledgerly',
+            name: 'Ledgerly',
+            answers: 4,
+            prompts: 1,
+            seen_by: ['chatgpt', 'llm'],
+            counts_for: null,
+            queued: true,
+          },
+        ],
       });
     });
   });

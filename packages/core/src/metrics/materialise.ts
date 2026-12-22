@@ -1,12 +1,12 @@
 import { ENGINES, type Engine } from '../scope';
 import { SENTIMENT_GATE, SENTIMENTS, type GateResult } from '../extraction';
+import { latestCells, rivalSummary, type StoredCell } from './cells';
 import { rateVerdict, meanVerdict, NOISE_BAND_SIGMAS } from './change';
 import {
+  brandMentions,
   cellOf,
   clientLabel,
   clientLabelCounts,
-  gapRate,
-  headToHead,
   isGap,
   openQuestions,
   rivalLabel,
@@ -15,8 +15,10 @@ import {
 } from './gaps';
 import { basisOf, isValid, type MetricAnswer } from './input';
 import { modelAnnotations, splitEngines, labelsByEngine } from './labels';
+import { newBrandCounts, newBrandsToStore } from './new-brands';
 import type { NoiseParams } from './noise';
 import { dailyWindow, DAILY_WINDOW_CHECKS } from './planning';
+import { sourceCounts } from './sources';
 import { Z_95, changeTest, varianceOf } from './stats';
 import {
   averagePosition,
@@ -66,6 +68,7 @@ export const METRIC_NAMES = [
   'head_to_head',
   'client_labels',
   'open_questions',
+  'new_brands',
   'model_two_labels',
   'model_label_changed',
   'branded_remarked',
@@ -242,20 +245,24 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
   const rows: MetricRow[] = [];
   const tagged: TaggedAnswer[] = [];
 
-  for (const check of input.checks) {
-    const prompt = promptOfCheck(input, check);
-    if (!prompt) continue;
-    rows.push(...promptRows(input, check, prompt, options));
-  }
   for (const { check, answers } of weekAnswers(input)) {
     const prompt = promptOfCheck(input, check);
     if (!prompt) continue;
     for (const answer of answers) tagged.push({ answer, prompt, partial: check.status === 'partial' });
   }
-  const remarked = remarkedPrompts(input);
-
   const headline = tagged.filter((entry) => !entry.prompt.branded);
   const branded = tagged.filter((entry) => entry.prompt.branded);
+  // Every brand's share of voice, as its answers, which settles a tie in a cell (F4-02).
+  const mentions = new Map(
+    brandMentions(headline.map((entry) => entry.answer)).map((brand) => [brand.key, brand.answers]),
+  );
+  for (const check of input.checks) {
+    const prompt = promptOfCheck(input, check);
+    if (!prompt) continue;
+    rows.push(...promptRows(input, check, prompt, options, mentions));
+  }
+  const remarked = remarkedPrompts(input);
+
   const scopes: Scope[] = [];
   const base = { intent: null, language: null, model_label: null } as const;
   for (const engine of [null, ...ENGINES]) scopes.push({ ...base, engine, branded: false });
@@ -394,13 +401,22 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
         noise_band: null,
         detail: { direction: moved.direction, brands: moved.brands },
       });
-    const scoped = cellsOf(input, scope.engine);
+    const scoped = cellsOf(input, scope.engine, mentions);
     const cells = scoped.map((entry) => entry.cell);
     const cellBasis = basisOf(scoped.flatMap((entry) => entry.answers));
     for (const rival of input.rivalBrandIds) {
-      row('gap_rate', rival, withBasis(gapRate(cells, rival, client), cellBasis));
-      row('head_to_head', rival, withBasis(headToHead(cells, rival, client), cellBasis), {
-        source_types_behind_wins: sourceMixBehindWins(scoped, rival),
+      const summary = rivalSummary(cells, rival, client);
+      row('gap_rate', rival, withBasis(summary.gap_rate, cellBasis), {
+        prompts: summary.gap_prompts,
+        by_intent: summary.gaps_by_intent,
+      });
+      row('head_to_head', rival, withBasis(summary.head_to_head, cellBasis), {
+        ...summary.record,
+        source_types_behind_wins: {
+          cells: summary.wins,
+          total: summary.win_sources.total,
+          sources: summary.win_sources.sources.map(({ kind, count }) => ({ kind, count })),
+        },
       });
     }
     const counts = clientLabelCounts(cells, client);
@@ -426,7 +442,24 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
             { value: open.length / labelled, numerator: open.length, denominator: labelled },
             cellBasis,
           ),
-      { cells: open.map((cell) => ({ prompt_id: cell.prompt_id, engine: cell.engine })) },
+      {
+        cells: open.map((cell) => ({
+          prompt_id: cell.prompt_id,
+          engine: cell.engine,
+          ...(cell.state ? { state: cell.state } : {}),
+        })),
+      },
+    );
+    // The new-brand queue's names (F4-07), counted over every engine together.
+    if (scope.engine !== null) continue;
+    const names = newBrandCounts(answers);
+    row(
+      'new_brands',
+      null,
+      basis.n_valid === 0
+        ? stateValue('not_checked', basis)
+        : numberValue({ value: names.names.filter((name) => name.queued).length }, basis),
+      { names: newBrandsToStore(names) },
     );
   }
 
@@ -681,6 +714,7 @@ function promptRows(
   check: CheckInput,
   prompt: PromptInfo,
   options: MetricOptions,
+  mentions: ReadonlyMap<string, number>,
 ): MetricRow[] {
   const client = input.clientBrandId;
   const rows: MetricRow[] = [];
@@ -723,8 +757,10 @@ function promptRows(
       row('coverage', null, coverage(answers)),
     );
     if (engine === null) continue;
-    const cell = cellOf(prompt.id, engine, answers);
-    rows.push(row('cell', null, withBasis(cellValue(cell), basisOf(answers)), cellDetail(input, cell)));
+    const cell = cellOf(prompt.id, engine, answers, mentions);
+    rows.push(
+      row('cell', null, withBasis(cellValue(cell), basisOf(answers)), cellDetail(input, cell, answers)),
+    );
   }
   return rows;
 }
@@ -737,8 +773,12 @@ function cellValue(cell: Cell): MetricValue {
   return cell.state ? stateValue(cell.state) : numberValue({ value: cell.runs });
 }
 
-/** What step 11 reads from a cell: every brand's presence, the winner and the labels. */
-function cellDetail(input: ProjectWeekInput, cell: Cell): Record<string, unknown> {
+/** What step 11 reads from a cell: every brand's presence, the winner, the labels and the sources. */
+function cellDetail(
+  input: ProjectWeekInput,
+  cell: Cell,
+  answers: readonly MetricAnswer[],
+): Record<string, unknown> {
   const client = input.clientBrandId;
   const winner = winnerOf(cell);
   return {
@@ -750,6 +790,7 @@ function cellDetail(input: ProjectWeekInput, cell: Cell): Record<string, unknown
       role: brand.role,
       k: brand.k,
       average_position: brand.average_position,
+      week_mentions: brand.week_mentions,
     })),
     winners: winner?.brands.map((brand) => brand.key) ?? [],
     shared: winner?.shared ?? false,
@@ -758,6 +799,7 @@ function cellDetail(input: ProjectWeekInput, cell: Cell): Record<string, unknown
       input.rivalBrandIds.map((rival) => [rival, rivalLabel(cell, rival, client)]),
     ),
     gaps: input.rivalBrandIds.filter((rival) => isGap(cell, rival, client)),
+    sources: sourceCounts(answers),
   };
 }
 
@@ -768,34 +810,37 @@ function cellDetail(input: ProjectWeekInput, cell: Cell): Record<string, unknown
 function cellsOf(
   input: ProjectWeekInput,
   engine: Engine | null,
-): { readonly cell: Cell; readonly answers: readonly MetricAnswer[] }[] {
-  const latest = new Map<string, CheckInput>();
-  for (const check of input.checks) {
-    if (promptOfCheck(input, check)?.branded !== false) continue;
-    const known = latest.get(check.prompt_id);
-    if (!known || known.checked_on < check.checked_on) latest.set(check.prompt_id, check);
-  }
-  const cells: { cell: Cell; answers: MetricAnswer[] }[] = [];
-  for (const promptId of [...latest.keys()].sort()) {
-    const check = latest.get(promptId);
-    if (!check) continue;
+  mentions: ReadonlyMap<string, number>,
+): { readonly cell: StoredCell; readonly answers: readonly MetricAnswer[] }[] {
+  const checks = input.checks.flatMap((check) => {
+    const prompt = promptOfCheck(input, check);
+    return prompt?.branded === false
+      ? [{ prompt_id: check.prompt_id, check_id: check.id, checked_on: check.checked_on, check, prompt }]
+      : [];
+  });
+  const cells: { cell: StoredCell; answers: MetricAnswer[] }[] = [];
+  for (const { check, prompt } of latestCells(checks).sort((a, b) =>
+    a.prompt_id.localeCompare(b.prompt_id),
+  )) {
     const own = answersOfCheck(input, check);
     for (const each of engine === null ? ENGINES : [engine]) {
       const answers = own.filter((answer) => answer.engine === each);
-      if (answers.length > 0) cells.push({ cell: cellOf(promptId, each, answers), answers });
+      if (answers.length === 0) continue;
+      cells.push({
+        cell: {
+          ...cellOf(check.prompt_id, each, answers, mentions),
+          check_id: check.id,
+          checked_on: check.checked_on,
+          intent: prompt.intent,
+          language: prompt.language,
+          branded: false,
+          sources: sourceCounts(answers),
+        },
+        answers,
+      });
     }
   }
   return cells;
-}
-
-/** F4's "source types behind wins": the source mix of the answers in the cells the rival wins. */
-function sourceMixBehindWins(
-  cells: readonly { readonly cell: Cell; readonly answers: readonly MetricAnswer[] }[],
-  rival: string,
-): Record<string, unknown> {
-  const won = cells.filter(({ cell }) => winnerOf(cell)?.brands.some((brand) => brand.key === rival));
-  const mix = sourceMix(won.flatMap(({ answers }) => answers));
-  return { cells: won.length, total: mix.total, by_type: mix.byType, by_subtype: mix.bySubtype };
 }
 
 /** Last week's disclosed labels per engine, read from its stored rows. */

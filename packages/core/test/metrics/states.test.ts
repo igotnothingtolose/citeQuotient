@@ -100,7 +100,8 @@ describe('states', () => {
     );
     expect(answersState(noOverview)).toBe('no_ai_overview');
     expect(cellOf('p1', 'ai_overview', noOverview).state).toBe('no_ai_overview');
-    expect(clientLabel(cellOf('p1', 'ai_overview', noOverview), CLIENT)).toBeNull();
+    // Nobody can win an answer the engine did not show: the cell is open, and keeps its state (S11-02).
+    expect(clientLabel(cellOf('p1', 'ai_overview', noOverview), CLIENT)).toBe('open');
     const noAnswer = times(3, (i) => answer({ run: i + 1, status: 'no_answer' }));
     expect(mentionRate(noAnswer, CLIENT).state).toBe('no_answer');
   });
