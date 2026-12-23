@@ -24,6 +24,7 @@ export function Drawer({
 }) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pressedBeside = useRef(false);
   const titleId = useId();
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -38,9 +39,13 @@ export function Drawer({
       onClose={(event) => {
         if (event.target === event.currentTarget) router.replace(closeHref, { scroll: false });
       }}
-      // The drawer's content covers it, so a click on the element itself is one beside the drawer.
+      // The drawer's content covers it, so a click on the element itself is one beside the drawer. So
+      // is text selected inside and let go beside it, which must not close what somebody is copying from.
+      onPointerDown={(event) => {
+        pressedBeside.current = event.target === event.currentTarget;
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
+        if (pressedBeside.current && event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
       <div className="drawer-h">
