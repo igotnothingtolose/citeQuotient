@@ -232,6 +232,8 @@ async function keepPage(audit: Running, url: string, page: Partial<PageRecord>) 
       content_type: 'text/html',
       title: null,
       text: null,
+      other_text: null,
+      last_modified: null,
       json_ld: [],
       truncated: false,
       bytes: 1_000,
