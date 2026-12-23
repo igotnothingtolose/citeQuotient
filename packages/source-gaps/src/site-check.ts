@@ -59,7 +59,7 @@ export function siteFindings(input: SiteCheckInput): SiteFindings {
 
   const comparison = read.find((page) => page.role === 'comparison' || isComparison(page.url, page.title));
   const faqMarkup = pageWith('FAQPage');
-  const faq = faqMarkup ?? read.find((page) => page.role === 'faq' || hasQuestions(page.text))?.url ?? null;
+  const faq = faqMarkup ?? read.find((page) => page.role === 'faq' || hasFaq(page))?.url ?? null;
 
   return {
     version: 1,
@@ -132,10 +132,14 @@ const QUESTIONS_HEADING =
 /** A heading of its own that opens a page's questions and answers. */
 const hasQuestions = (text: string | null): boolean => text !== null && QUESTIONS_HEADING.test(text);
 
+/** Whether a page answers common questions, by its markup or by a heading that says so. */
+export const hasFaq = ({ text, jsonLd }: Pick<OwnPage, 'text' | 'jsonLd'>): boolean =>
+  hasQuestions(text) || schemaTypes(jsonLd ?? []).has('FAQPage');
+
 // Finding the pages -------------------------------------------------------------------------------
 
 const COMPARES = /(?:^|[^\p{L}])(?:vs|versus|compar(?:e|ed|ison|isons)|alternatives?)(?:$|[^\p{L}])/iu;
-const ANSWERS_QUESTIONS = /(?:^|[^\p{L}])(?:faqs?|frequently-asked(?:-questions)?)(?:$|[^\p{L}])/iu;
+const ANSWERS_QUESTIONS = /(?:^|[^\p{L}])(?:faqs?|frequently[- ]asked(?:[- ]questions)?)(?:$|[^\p{L}])/iu;
 
 function wordsIn(url: string): string {
   try {
@@ -150,6 +154,20 @@ export const isComparison = (url: string, title: string | null = null): boolean 
   COMPARES.test(wordsIn(url)) || COMPARES.test(title ?? '');
 
 export const isFaq = (url: string): boolean => ANSWERS_QUESTIONS.test(wordsIn(url));
+
+/**
+ * Whether a page is what its address promises. Some sites answer an address they do not have with
+ * another page, or with "not found" and no error, so the page has to say it itself, in its title or
+ * its text.
+ */
+export function servesAs(
+  role: 'comparison' | 'faq',
+  { title, text }: Pick<OwnPage, 'title' | 'text'>,
+): boolean {
+  if (role === 'comparison') return COMPARES.test(title ?? '') || COMPARES.test(text ?? '');
+  const asked = (text ?? '').split('\n').filter((line) => /[?？]\s*$/u.test(line)).length;
+  return ANSWERS_QUESTIONS.test(title ?? '') || hasQuestions(text) || asked >= 2;
+}
 
 /** Where a comparison page and an FAQ usually are, tried when nothing else leads to one. */
 export const USUAL_PATHS = {
