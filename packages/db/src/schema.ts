@@ -840,11 +840,13 @@ export const pages = pgTable(
     /** The server's `Last-Modified`, unless it only gives the time it was asked (step 12; F5-08). */
     last_modified: at(),
     /**
-     * What the page's images say of themselves, one to a line: their alt text, or the file's name.
-     * Reader mode leaves images out, and a brand may be on a page only as a logo (F5-14). Null when
-     * the page came through Content Parsing, which gives no images.
+     * What reader mode leaves out, one piece to a line: comments, menus, sidebars and footers, what
+     * the images say of themselves ("image: " and the alt text or the file's name), and the sites the
+     * page links to ("link: "). A brand that is only here, or only a logo, makes "does not name you" a
+     * doubt, not a claim (F5-05, F5-14). Null for a page that came through Content Parsing, which gives
+     * the main text alone.
      */
-    image_text: text(),
+    other_text: text(),
     truncated: boolean().notNull().default(false),
     bytes: integer().notNull().default(0),
     elapsed_ms: integer().notNull().default(0),

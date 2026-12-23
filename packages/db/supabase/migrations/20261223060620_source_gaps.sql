@@ -159,7 +159,7 @@ CREATE TABLE "source_snapshots" (
 );
 --> statement-breakpoint
 ALTER TABLE "pages" ADD COLUMN "last_modified" timestamp with time zone;--> statement-breakpoint
-ALTER TABLE "pages" ADD COLUMN "image_text" text;--> statement-breakpoint
+ALTER TABLE "pages" ADD COLUMN "other_text" text;--> statement-breakpoint
 ALTER TABLE "cited_sites" ADD CONSTRAINT "cited_sites_brand_id_brands_id_fk" FOREIGN KEY ("brand_id") REFERENCES "public"."brands"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "cited_sites" ADD CONSTRAINT "cited_sites_project_fk" FOREIGN KEY ("project_id","workspace_id") REFERENCES "public"."projects"("id","workspace_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "fix_targets" ADD CONSTRAINT "fix_targets_fix_fk" FOREIGN KEY ("fix_id","project_id") REFERENCES "public"."fixes"("id","project_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint

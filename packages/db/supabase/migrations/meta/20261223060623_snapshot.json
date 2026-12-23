@@ -5139,8 +5139,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "image_text": {
-          "name": "image_text",
+        "other_text": {
+          "name": "other_text",
           "type": "text",
           "primaryKey": false,
           "notNull": false
