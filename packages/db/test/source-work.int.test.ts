@@ -51,7 +51,9 @@ const after = (from: Date, ms: number) => new Date(from.getTime() + ms);
 
 /** A project with one cited page that lists its rival (`fillSources`), and nothing asked for. */
 async function customer(tx: Tx) {
-  // Requests a local database already holds are set aside for this transaction.
+  // The web app's tests file requests of their own at the same time: what they commit from here on stays
+  // out of this transaction's sight, and what a database already holds is set aside for it.
+  await tx`set transaction isolation level repeatable read`;
   await tx`update public.source_requests set state = 'done', finished_at = now() where state in ('pending', 'running')`;
   const user = await createUser(tx, 'alice');
   const ws = await createWorkspace(tx, user, 'agency', 'Northlight Digital');

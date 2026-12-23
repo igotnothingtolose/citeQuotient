@@ -63,6 +63,8 @@ async function start(
     readonly siteChecked?: boolean;
   } = {},
 ) {
+  // What other suites commit from here on stays out of this transaction's sight.
+  await tx`set transaction isolation level repeatable read`;
   await tx`update public.source_requests set state = 'done', finished_at = now() where state in ('pending', 'running')`;
   await tx`update public.projects set status = 'archived' where status <> 'archived'`;
   const user = await createUser(tx, 'priya');
