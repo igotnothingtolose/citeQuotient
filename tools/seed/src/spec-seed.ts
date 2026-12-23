@@ -1,17 +1,28 @@
 import { randomUUID } from 'node:crypto';
 import { cacheKey, providerLanguageCode } from '@cq/adapters';
 import { MARKET_LOCATION_CODES, TRACKING_DEVICE, weeklySlotOf, type Language, type Market } from '@cq/core';
-import { computeMetricWeek } from '@cq/db/pipeline';
+import { computeMetricWeek, projectForExtraction, saveLearnedSites } from '@cq/db/pipeline';
 import type postgres from 'postgres';
 import { NORTHLIGHT, PEOPLE, type ProjectSpec, type PromptSpec, type WorkspaceSpec } from './data';
 import { writeWorkspace, type SeedSummary } from './seed';
-import { SPEC_CLIENTS, SPEC_NOISE, SPEC_WEEKS, specChecks, type SpecBrandRef, type SpecClient } from './spec';
+import {
+  SPEC_CLIENTS,
+  SPEC_LEARNED_SITES,
+  SPEC_NOISE,
+  SPEC_WEEKS,
+  specChecks,
+  specExtractor,
+  type SpecBrandRef,
+  type SpecClient,
+} from './spec';
 
 /*
- * `pnpm seed:spec` (step 08 section 8, instruction 1): writes section 5's fixtures into the
- * workspaces `pnpm seed` made, then computes their weeks with the metric layer, as the metrics job
- * does. Every fixture answer is stored like a collected one (a task, the answer, its link to the
- * check and the project's extraction), so each number opens its answers (F2-17). Local only.
+ * `pnpm seed:spec` (step 08 section 8, instruction 1; step 11 section 8, instruction 1): writes
+ * section 5's fixtures into the workspaces `pnpm seed` made, then computes their weeks with the
+ * metric layer, as the metrics job does. Every fixture answer is stored like a collected one (a
+ * task, the answer, its link to the check and the project's extraction), so each number opens its
+ * answers (F2-17), and a change to a project's brands or ignore list recomputes them (F4-07). Local
+ * only.
  */
 
 type Tx = postgres.TransactionSql;
@@ -126,7 +137,17 @@ export async function writeSpecClient(
   const promptRows = new Map(prompts.map((prompt) => [prompt.text, prompt]));
 
   await clearSpecWeeks(tx, project.id);
-  const checks = specChecks(client, spec, refs);
+  // The names its agency took off the queue, then the extractor the workers would build from all this.
+  if (client.setAside)
+    await tx`
+      insert into public.ignored_names (workspace_id, project_id, name, reason)
+      select ${workspace}, ${project.id}, name, 'not_tracked'
+      from unnest(${tx.array([...client.setAside])}::text[]) as name
+      on conflict do nothing`;
+  await saveLearnedSites(tx, SPEC_LEARNED_SITES, SPEC_EXTRACTOR, now);
+  const known = await projectForExtraction(tx, project.id);
+  if (!known) throw new Error(`${client.project}: the project cannot be read`);
+  const checks = specChecks(client, spec, refs, specExtractor(known));
   const checkRows = [];
   const taskRows = [];
   const answerRows = [];
@@ -254,19 +275,23 @@ export async function writeSpecClient(
       run_index smallint, cache_key text, task_id uuid, answer_id uuid, answered_at timestamptz)`;
   await tx`
     insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, brands,
-                                    citations, domains, no_sources, cited_not_named, named_not_cited, llm,
-                                    facts_hash, extracted_at)
-    select r.workspace_id, r.project_id, r.answer_id, ${SPEC_EXTRACTOR}, 'complete', r.brands, r.citations,
-           r.domains, r.no_sources, r.cited_not_named, r.named_not_cited, '{}'::jsonb, '', r.extracted_at
+                                    review, new_brands, claims, citations, domains, no_sources, cited_not_named,
+                                    named_not_cited, llm, facts_hash, extracted_at)
+    select r.workspace_id, r.project_id, r.answer_id, ${SPEC_EXTRACTOR}, 'complete', r.brands, r.review,
+           r.new_brands, r.claims, r.citations, r.domains, r.no_sources, r.cited_not_named, r.named_not_cited,
+           r.llm, r.facts_hash, r.extracted_at
     from jsonb_to_recordset(${asJson(tx, extractionRows)}) as r(
-      workspace_id uuid, project_id uuid, answer_id uuid, brands jsonb, citations jsonb, domains jsonb,
-      no_sources boolean, cited_not_named boolean, named_not_cited boolean, extracted_at timestamptz)`;
+      workspace_id uuid, project_id uuid, answer_id uuid, brands jsonb, review jsonb, new_brands jsonb,
+      claims jsonb, citations jsonb, domains jsonb, no_sources boolean, cited_not_named boolean,
+      named_not_cited boolean, llm jsonb, facts_hash text, extracted_at timestamptz)`;
 
   // The weeks, oldest first so the second one's verdicts read the first, with the fixture's σ.
   let metricRows = 0;
   for (const week of SPEC_WEEKS)
     metricRows += (await computeMetricWeek(tx, project.id, week, now, SPEC_NOISE)).rows;
-  // The extractions above filed requests to compute these weeks; the job would redo them without σ.
+  // The names and extractions above, and the seed's brands, filed requests to extract these answers
+  // again and to compute these weeks. Nothing would change but the verdicts, computed without σ.
+  await tx`delete from public.extraction_recomputes where project_id = ${project.id} and started_at is null`;
   await tx`delete from public.metric_requests
            where project_id = ${project.id} and week = any(${tx.array([...SPEC_WEEKS])}::date[])
              and started_at is null`;

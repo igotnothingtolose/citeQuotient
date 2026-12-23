@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { MemoryRawStore } from '@cq/adapters';
-import { ENGINES } from '@cq/core';
+import { ENGINES, storedNewBrandCounts } from '@cq/core';
 import { metricProject } from '@cq/db/pipeline';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it, vi } from 'vitest';
@@ -25,6 +25,7 @@ import {
   storedAnswersWeek,
   storedWeek,
 } from '../src/metrics';
+import { keepNamesToReview } from '../src/names-to-review';
 import { REAL_DATA_DIR, realDataWorkspace } from '../src/real-data';
 import { writeWorkspace, type SeedSummary } from '../src/seed';
 
@@ -179,6 +180,40 @@ describe('pnpm metrics:recompute on the stored answers (step 06 section 8)', () 
         differences.map((difference) => (difference.at === 'B07 ai_overview: Salesforce' ? 2 : 1)),
       );
       expect(fetchSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  it('fills the CRM project’s new-brand queue from summary.csv when asked (step 11 section 5)', async () => {
+    await rolledBack(async (tx) => {
+      const { project, rows } = await recomputed(tx, 'B', 'demo-crm-india');
+      const queued = (from: typeof rows) =>
+        storedNewBrandCounts(from.find(({ row }) => row.metric === 'new_brands')!.row)!
+          .names.filter((name) => name.queued)
+          .map(({ name, answers, prompts }) => `${name}: ${answers}, ${prompts}`);
+      // Without a model nobody reported an unknown brand in 2% of the answers.
+      expect(queued(rows)).toEqual([]);
+
+      // Every answer but the 3 to B07 on ChatGPT, where run_test.py left no name.
+      expect(await keepNamesToReview(tx, project.id, readStoredSummary())).toBe(117);
+      expect(await keepNamesToReview(tx, project.id, readStoredSummary())).toBe(0);
+      await recomputeProject(tx, project.id, new Date());
+      const again = await storedWeek(tx, project.id, storedAnswersWeek());
+      const names = queued(again);
+      // Brands first, then the noise a person clears; the generic words are on the global list.
+      expect(names.slice(0, 4)).toEqual([
+        'AiSensy: 14, 3',
+        'Antoc: 8, 2',
+        'PropFlo: 8, 2',
+        'ExtraaEdge: 8, 1',
+      ]);
+      expect(names).toContain('Large sales team: 4, 2');
+      expect(names.some((name) => /^(CRM Software|CRM Platform|Platform):/i.test(name))).toBe(false);
+      // The tracked brands' counts are the same as before.
+      const tracked = (from: typeof rows) =>
+        compareWithSummary(cellCounts(from), readStoredSummary()).map((cell) =>
+          cell.brands.filter((brand) => brand.summary > 0),
+        );
+      expect(tracked(again)).toEqual(tracked(rows));
     });
   });
 

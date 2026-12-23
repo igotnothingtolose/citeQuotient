@@ -109,29 +109,41 @@ export interface BrandCounts {
 /** A summary.csv row, with run_test.py's id for the prompt. */
 export interface SummaryCell extends BrandCounts {
   readonly promptId: string;
+  /** Names its answers mark as brands and brands.csv does not hold, up to 10 (`names_to_review`). */
+  readonly toReview: readonly string[];
 }
 
 const FREQUENCY = /^(.+) \((\d+)\/(\d+)\)$/;
 
 /**
  * run_test.py's summary.csv: per prompt and surface, the answers present (n) and, per brand, the
- * answers that name it, written "Brand (c/n)".
+ * answers that name it, written "Brand (c/n)"; the names it left for review are written the same way.
  */
 export function readSummary(text: string): SummaryCell[] {
   return parseCsvRecords(text).map((row) => {
     const promptId = row.prompt_id ?? '';
     const engine = row.surface ?? '';
     if (!isEngine(engine)) throw new Error(`summary.csv: unknown surface "${engine}" for ${promptId}`);
-    const brands = new Map<string, number>();
-    for (const part of (row.brands_by_frequency ?? '').split('; ')) {
-      if (part.trim() === '') continue;
-      const match = FREQUENCY.exec(part.trim());
-      if (!match) throw new Error(`summary.csv: cannot read "${part}" for ${promptId} ${engine}`);
-      brands.set(match[1]!, Number(match[2]));
-    }
+    const counts = (column: string | undefined) => {
+      const found = new Map<string, number>();
+      for (const part of (column ?? '').split('; ')) {
+        if (part.trim() === '') continue;
+        const match = FREQUENCY.exec(part.trim());
+        if (!match) throw new Error(`summary.csv: cannot read "${part}" for ${promptId} ${engine}`);
+        found.set(match[1]!, Number(match[2]));
+      }
+      return found;
+    };
     const runs = Number((row.answers_present ?? '').split('/')[0]);
     if (!Number.isInteger(runs)) throw new Error(`summary.csv: no answers_present for ${promptId} ${engine}`);
-    return { promptId, prompt: (row.prompt ?? '').trim(), engine, runs, brands };
+    return {
+      promptId,
+      prompt: (row.prompt ?? '').trim(),
+      engine,
+      runs,
+      brands: counts(row.brands_by_frequency),
+      toReview: [...counts(row.names_to_review).keys()],
+    };
   });
 }
 

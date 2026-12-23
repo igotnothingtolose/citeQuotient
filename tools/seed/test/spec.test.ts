@@ -1,20 +1,30 @@
 import {
   ENGINES,
+  WIN_SOURCE_LABELS,
   changeWithVerdict,
+  clientLabelCounts,
   findMetric,
   formatMetric,
   formatPercent,
   formatRange,
+  latestCells,
+  leadingSources,
   materialiseWeek,
   mdcWords,
   metricAnswerOf,
+  rivalSummary,
+  storedCellOf,
+  storedNewBrandCounts,
+  winnerOf,
   type CheckInput,
   type Engine,
   type HistoryRow,
   type MetricName,
   type MetricRow,
   type PromptInfo,
+  type StoredCell,
 } from '@cq/core';
+import { extractionRecord, readLlmRecord } from '@cq/extraction';
 import { describe, expect, it } from 'vitest';
 import { NORTHLIGHT, type ProjectSpec } from '../src/data';
 import {
@@ -22,15 +32,17 @@ import {
   SPEC_NOISE,
   SPEC_WEEKS,
   specChecks,
+  specExtractor,
+  specProject,
   type SpecBrandRef,
   type SpecCheck,
   type SpecClient,
 } from '../src/spec';
 
 /*
- * Step 08's acceptance fixtures (section 5): the answers `pnpm seed:spec` writes, put through the
- * metric layer exactly as the metrics job does (the week before first, so the verdicts read it),
- * give every number section 5 lists, in the words the screens use.
+ * The acceptance fixtures of steps 08 and 11 (section 5 of each): the answers `pnpm seed:spec`
+ * writes, put through the metric layer exactly as the metrics job does (the week before first, so
+ * the verdicts read it), give every number section 5 lists, in the words the screens use.
  */
 
 const [LAST_WEEK, WEEK] = SPEC_WEEKS;
@@ -75,9 +87,7 @@ function checkInputs(checks: readonly SpecCheck[], week: string): CheckInput[] {
           run: answer.run,
           status: answer.status,
           model_label: answer.modelLabel,
-          extraction: answer.extraction
-            ? { status: 'complete', brands: answer.extraction.brands, citations: answer.extraction.citations }
-            : null,
+          extraction: answer.extraction,
         }),
       ),
     }));
@@ -340,7 +350,138 @@ describe('Northlight’s all-clients screen (section 5)', () => {
   });
 });
 
+describe('the Corvana Competitors page (step 11 section 5)', () => {
+  const corvana = of('Corvana CRM');
+  const idFor = (name: string) => corvana.brands.find((brand) => brand.name === name)!.id;
+  const client = idFor('Corvana');
+  const cells: StoredCell[] = latestCells(
+    corvana.rows.filter((row) => row.week === WEEK).flatMap((row) => storedCellOf(row) ?? []),
+  );
+  const counted = cells.filter((cell) => !cell.branded);
+
+  it('labels the 100 cells of the 25 non-branded prompts: missing 42, weak 34, strong 13, open 11', () => {
+    expect([cells.length, counted.length]).toEqual([112, 100]);
+    expect(clientLabelCounts(counted, client)).toEqual({ missing: 42, weak: 34, strong: 13, open: 11 });
+    // The same numbers as the metrics job stored with the week.
+    expect(at(corvana, 'client_labels', 'Corvana').detail?.counts).toEqual({
+      missing: 42,
+      weak: 34,
+      strong: 13,
+      open: 11,
+    });
+    expect(at(corvana, 'open_questions', null).result).toMatchObject({ numerator: 11, denominator: 100 });
+  });
+
+  it('names who wins each question, or nobody, or that there was no AI Overview', () => {
+    const winners = (prompt: string) =>
+      ENGINES.map((engine) => {
+        const cell = cells.find((each) => each.prompt_id === prompt && each.engine === engine)!;
+        if (cell.state !== null) return cell.state;
+        return winnerOf(cell)?.brands.map((brand) => brand.name) ?? 'nobody';
+      });
+    expect(winners('best CRM for small business in India')).toEqual([
+      ['PipeLoop'],
+      ['Briskly'],
+      ['PipeLoop'],
+      ['PipeLoop'],
+    ]);
+    expect(winners('CRM with WhatsApp integration')).toEqual([
+      ['Briskly'],
+      'nobody',
+      'no_ai_overview',
+      ['Briskly'],
+    ]);
+    expect(winners('CRM under ₹1,000 a month')).toEqual([
+      ['Salesmint'],
+      'nobody',
+      ['Corvana'],
+      ['Salesmint'],
+    ]);
+    // Branded: in the matrix, marked, and counted nowhere (F4-04).
+    expect(winners('Corvana vs PipeLoop')).toEqual([['Corvana'], ['Corvana'], ['Corvana'], ['PipeLoop']]);
+    expect(cells.filter((cell) => cell.branded).map((cell) => cell.prompt_id)).toHaveLength(12);
+  });
+
+  it('gives each rival its gaps, head-to-head and the sources behind its wins', () => {
+    const line = (rival: string) => {
+      const summary = rivalSummary(counted, idFor(rival), client);
+      const { rival_higher: higher, client_higher: lower, both } = summary.record;
+      return {
+        gaps: [summary.gaps.length, summary.gap_prompts],
+        ahead:
+          higher > lower ? `${rival} ahead in ${higher} of ${both}` : `Corvana ahead in ${lower} of ${both}`,
+        sources: leadingSources(summary.win_sources)
+          .map((source) => `${WIN_SOURCE_LABELS[source.kind]} ${formatPercent(source.share, 0)}`)
+          .join(', '),
+      };
+    };
+    expect(line('PipeLoop')).toEqual({
+      gaps: [23, 14],
+      ahead: 'PipeLoop ahead in 17 of 24',
+      sources: 'review sites 46%, own site 28%, YouTube 11%',
+    });
+    expect(line('Briskly')).toEqual({
+      gaps: [15, 9],
+      ahead: 'Briskly ahead in 12 of 21',
+      sources: 'listicles 39%, Reddit 22%, own site 20%',
+    });
+    expect(line('Salesmint')).toEqual({
+      gaps: [9, 6],
+      ahead: 'Corvana ahead in 11 of 18',
+      sources: 'own site 41%, news 19%',
+    });
+    // F4's own worked numbers: a 23% gap rate, and 97 of 210 citations to review sites.
+    const pipeloop = rivalSummary(counted, idFor('PipeLoop'), client);
+    expect(formatMetric('gap_rate', pipeloop.gap_rate)).toBe('23.0%');
+    expect([
+      pipeloop.win_sources.total,
+      pipeloop.win_sources.sources.find((source) => source.kind === 'review_site')?.count,
+    ]).toEqual([210, 97]);
+    expect(at(corvana, 'gap_rate', 'PipeLoop').result).toMatchObject({ numerator: 23, denominator: 100 });
+    expect(at(corvana, 'head_to_head', 'Salesmint').detail).toMatchObject({ both: 18, client_higher: 11 });
+  });
+
+  it('queues three names: a new rival, a rival’s product name and a review site', () => {
+    const names = storedNewBrandCounts(at(corvana, 'new_brands', null))!;
+    expect(names.valid).toBe(294);
+    expect(
+      names.names.map(({ name, answers, prompts, queued, counts_for }) => [
+        name,
+        answers,
+        prompts,
+        queued,
+        counts_for,
+      ]),
+    ).toEqual([
+      ['Ledgerly', 16, 6, true, null],
+      ['PipeLoop CRM', 12, 4, true, idFor('PipeLoop')],
+      ['SaaSReviewHub', 9, 7, true, null],
+    ]);
+    expect(formatPercent(names.names[0]!.answers / names.valid)).toBe('5.4%');
+    // None of them was in the answers of the week before.
+    expect(storedNewBrandCounts(at(corvana, 'new_brands', null, { week: LAST_WEEK }))!.names).toEqual([]);
+  });
+});
+
 describe('the fixture’s answers', () => {
+  it('are stored as a recompute would store them, so one changes nothing (F4-07)', () => {
+    for (const { client, project, brands, checks } of computed.values()) {
+      const extractor = specExtractor(specProject(client, project, brands));
+      const answers = checks.flatMap(({ week, answers: own }) => own.map((answer) => ({ week, ...answer })));
+      // One in 7 of the 2,200: every client, week, engine and run, in reach of a busy CI runner.
+      const sample = answers.filter((_, index) => index % 7 === 0);
+      expect(new Set(sample.map(({ week, engine, run }) => `${week} ${engine} ${run}`)).size).toBe(24);
+      for (const { week, engine, markdown, citations, extraction } of sample) {
+        if (!extraction) continue;
+        expect(extraction.review).toEqual([]);
+        const answer = { engine, markdown, citations, providerBrandEntities: [], capturedOn: week };
+        const stored = readLlmRecord(JSON.parse(JSON.stringify(extraction.llm)));
+        expect(extractor.needsNewCall(answer, stored)).toBe(false);
+        expect(extractionRecord(extractor.remap(answer, stored, 'complete'))).toEqual(extraction);
+      }
+    }
+  });
+
   it('name each brand where extraction says, and use every phrase word for word (SP-20)', () => {
     for (const data of computed.values()) {
       for (const check of data.checks) {
@@ -378,7 +519,7 @@ describe('the fixture’s answers', () => {
   });
 
   it('are the same on every run of the generator', () => {
-    const again = compute(SPEC_CLIENTS[1]!);
-    expect(again.checks).toEqual(of('Corvana CRM').checks);
+    const { client, project, brands, checks } = of('Corvana CRM');
+    expect(specChecks(client, project, brands)).toEqual(checks);
   });
 });

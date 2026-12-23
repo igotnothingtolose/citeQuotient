@@ -3,23 +3,27 @@ import {
   isBrandedPrompt,
   seededRandom,
   type AnswerStatus,
-  type CitationClass,
   type Engine,
   type NoiseParams,
   type Sentiment,
   type SourceSubtype,
-  type StoredBrand,
-  type StoredCitation,
-  type StoredDomain,
 } from '@cq/core';
+import type { LearnedSite } from '@cq/db/pipeline';
+import {
+  ProjectExtractor,
+  extractionRecord,
+  type ExtractionProject,
+  type ExtractionRecord,
+} from '@cq/extraction';
 import type { ProjectSpec } from './data';
 
 /*
- * The acceptance fixtures of step 08 (section 5; `pnpm seed:spec`): two weeks of answers for
- * Northlight Digital's four clients, fictional like the clients themselves, built so that the
- * metric layer turns them into exactly the numbers section 5 lists. Nothing here states a metric:
- * the plans below say which answers name which brand, where, with which sentiment and phrases, and
- * which cite which sites; `materialiseWeek` does the counting, as it does for real answers.
+ * The acceptance fixtures of steps 08 and 11 (section 5 of each; `pnpm seed:spec`): two weeks of
+ * answers for Northlight Digital's four clients, fictional like the clients themselves, built so
+ * that the metric layer turns them into exactly the numbers section 5 lists. Nothing here states a
+ * metric: the plans below say which answers name which brand, where, with which sentiment and
+ * phrases, and which cite which sites. The project's own extractor reads each answer and
+ * `materialiseWeek` does the counting, as they do for real answers.
  */
 
 /** The fixture's weeks: the week before, then the week of 30 November 2026 that section 5 shows. */
@@ -60,6 +64,13 @@ export interface ScopePlan {
   /** Each brand's mentions by sentiment over the week, the client's included. */
   readonly sentiment: Readonly<Record<string, Sentiments>>;
   readonly phrases?: Readonly<Record<string, readonly PhrasePlan[]>>;
+  /**
+   * Every answer written out, where section 5 fixes who wins which question (step 11); drawn at
+   * random without it. Per prompt, its engines in order, split by "|", each with its three runs. A
+   * run is the brands it names, in order, a colon, and the sites it cites: a letter each, from the
+   * client's `key`. "-" is a run without an answer. The totals above must still hold.
+   */
+  readonly answers?: Readonly<Record<string, string>>;
 }
 
 export interface SpecClient {
@@ -67,16 +78,31 @@ export interface SpecClient {
   readonly project: string;
   /** Brands the answers name that the project does not track. */
   readonly others: readonly string[];
-  /** Sites cited beside the brands' own, by class. */
+  /** Of the names above, those the agency took off its new-brand queue as brands it does not track. */
+  readonly setAside?: readonly string[];
+  /** Sites cited beside the brands' own. */
   readonly sources: readonly SpecSource[];
+  /** What the letters of the written-out answers stand for. */
+  readonly key?: SpecKey;
   readonly weeks: Readonly<Record<SpecWeek, { readonly headline: ScopePlan; readonly branded: ScopePlan }>>;
 }
 
 export interface SpecSource {
   readonly host: string;
   readonly title: string;
-  readonly class: Extract<CitationClass, 'community' | 'third_party'>;
-  readonly subtype?: SourceSubtype;
+  /** The page cited; without it, one named after the question. */
+  readonly path?: string;
+  /** What the per-domain classifier says of a site the fixed lists do not know (F3-12). */
+  readonly learned?: SourceSubtype | null;
+}
+
+export interface SpecKey {
+  /** A brand, or a brand and how the answer writes its name: PipeLoop as "PipeLoop CRM". */
+  readonly brands: Readonly<Record<string, string | readonly [brand: string, writtenAs: string]>>;
+  /** A brand's own site, by its name, or another site. */
+  readonly sites: Readonly<Record<string, string | SpecSource>>;
+  /** Names that are not options but sites the answer's last line recommends, so always named last. */
+  readonly publishers: readonly string[];
 }
 
 /** The model labels the fixture's answers carry (SP-36): the ones the stored answers report. */
@@ -109,55 +135,111 @@ export const SPEC_NOISE: NoiseParams = { rho: {}, sigma: (_engine, metric) => SP
 // The fixtures --------------------------------------------------------------------------------------
 
 const SOFTWARE_SOURCES: readonly SpecSource[] = [
-  { host: 'g2.com', title: 'Best CRM software: reviews', class: 'third_party', subtype: 'review_site' },
-  { host: 'capterra.in', title: 'CRM software in India', class: 'third_party', subtype: 'review_site' },
-  {
-    host: 'economictimes.indiatimes.com',
-    title: 'CRM tools for SMEs',
-    class: 'third_party',
-    subtype: 'news',
-  },
-  { host: 'reddit.com', title: 'r/smallbusiness: which CRM?', class: 'community' },
-  { host: 'quora.com', title: 'Which CRM is best for a small team?', class: 'community' },
+  { host: 'g2.com', title: 'Best CRM software: reviews' },
+  { host: 'capterra.in', title: 'CRM software in India' },
+  { host: 'economictimes.indiatimes.com', title: 'CRM tools for SMEs' },
+  { host: 'reddit.com', title: 'r/smallbusiness: which CRM?' },
+  { host: 'quora.com', title: 'Which CRM is best for a small team?' },
 ];
 
 const SKINCARE_SOURCES: readonly SpecSource[] = [
-  { host: 'nykaa.com', title: 'Serums for sensitive skin', class: 'third_party', subtype: 'marketplace' },
-  { host: 'vogue.in', title: 'Skincare brands to know', class: 'third_party', subtype: 'news' },
-  { host: 'reddit.com', title: 'r/IndianSkincareAddicts', class: 'community' },
-  { host: 'femina.in', title: 'Gentle skincare picks', class: 'third_party', subtype: 'news' },
+  { host: 'nykaa.com', title: 'Serums for sensitive skin' },
+  { host: 'vogue.in', title: 'Skincare brands to know' },
+  { host: 'reddit.com', title: 'r/IndianSkincareAddicts' },
+  { host: 'femina.in', title: 'Gentle skincare picks' },
 ];
 
 const PET_SOURCES: readonly SpecSource[] = [
-  { host: 'which.co.uk', title: 'Best dog food brands', class: 'third_party', subtype: 'review_site' },
-  { host: 'reddit.com', title: 'r/DogAdvice: food recommendations', class: 'community' },
-  { host: 'petsathome.com', title: 'Dog food', class: 'third_party', subtype: 'marketplace' },
+  { host: 'which.co.uk', title: 'Best dog food brands', learned: 'review_site' },
+  { host: 'reddit.com', title: 'r/DogAdvice: food recommendations' },
+  { host: 'petsathome.com', title: 'Dog food', learned: 'marketplace' },
 ];
 
 const LEGAL_SOURCES: readonly SpecSource[] = [
-  { host: 'avvo.com', title: 'Immigration lawyers', class: 'third_party', subtype: 'directory' },
-  { host: 'reddit.com', title: 'r/immigration: finding a lawyer', class: 'community' },
-  { host: 'martindale.com', title: 'Law firm ratings', class: 'third_party', subtype: 'directory' },
+  { host: 'avvo.com', title: 'Immigration lawyers', learned: 'directory' },
+  { host: 'reddit.com', title: 'r/immigration: finding a lawyer' },
+  { host: 'martindale.com', title: 'Law firm ratings', learned: 'directory' },
 ];
 
+/** Real brands to Corvana's agency, which chose not to track them. */
+const CORVANA_OTHERS = [
+  'Zentrail',
+  'Kestrel Sales',
+  'Orbitly',
+  'Dealhive',
+  'Nimbus CRM',
+  'Pathwise',
+  'Clearbook',
+  'Fernway',
+] as const;
+
 /**
- * Corvana CRM, section 5's overview, prompt table, brand descriptions and branded panel. The week
- * before gives the changes: mention rate 30.8%, share of voice 13.6%, average position 3.4 and
- * citation rate 12.9%.
+ * Corvana's written-out answers. The two last brands and Q reach the new-brand queue: Ledgerly, a
+ * new rival; SaaSReviewHub, a review site that answers name; and PipeLoop by its product name.
+ */
+const CORVANA_KEY: SpecKey = {
+  brands: {
+    C: 'Corvana',
+    P: 'PipeLoop',
+    Q: ['PipeLoop', 'PipeLoop CRM'],
+    B: 'Briskly',
+    S: 'Salesmint',
+    a: 'Zentrail',
+    b: 'Kestrel Sales',
+    c: 'Orbitly',
+    d: 'Dealhive',
+    e: 'Nimbus CRM',
+    f: 'Pathwise',
+    g: 'Clearbook',
+    h: 'Fernway',
+    L: 'Ledgerly',
+    H: 'SaaSReviewHub',
+  },
+  sites: {
+    o: 'Corvana',
+    p: 'PipeLoop',
+    b: 'Briskly',
+    s: 'Salesmint',
+    g: { host: 'g2.com', title: 'Best CRM software: reviews', path: 'categories/crm' },
+    k: { host: 'capterra.in', title: 'CRM software in India', path: 'directory/crm' },
+    u: {
+      host: 'saasreviewhub.com',
+      title: 'PipeLoop alternatives',
+      path: 'pipeloop-alternatives',
+      learned: 'review_site',
+    },
+    l: {
+      host: 'bestcrmguide.in',
+      title: 'Top 10 CRM tools for Indian SMEs',
+      path: 'top-crm-india',
+      learned: null,
+    },
+    m: {
+      host: 'smbtools.in',
+      title: 'Best CRM software for Indian startups (2026)',
+      path: 'best-crm-startups-india',
+      learned: null,
+    },
+    n: { host: 'economictimes.indiatimes.com', title: 'CRM tools for SMEs', path: 'small-biz/crm-tools' },
+    y: { host: 'youtube.com', title: 'Top 5 CRMs for small business (video)', path: 'watch?v=top5crms' },
+    d: { host: 'reddit.com', title: 'r/smallbusiness: which CRM?', path: 'r/smallbusiness/which-crm' },
+    q: { host: 'quora.com', title: 'Which CRM is best for a small team?', path: 'best-crm-small-team' },
+  },
+  publishers: ['SaaSReviewHub'],
+};
+
+/**
+ * Corvana CRM. Step 08's section 5: the overview, prompt table, brand descriptions and branded
+ * panel; the week before gives the changes (mention rate 30.8%, share of voice 13.6%, average
+ * position 3.4, citation rate 12.9%). Step 11's section 5: the Competitors page of 30 November, whose
+ * answers are written out because it fixes who wins which question.
  */
 const CORVANA: SpecClient = {
   project: 'Corvana CRM',
-  others: [
-    'Zentrail',
-    'Kestrel Sales',
-    'Orbitly',
-    'Dealhive',
-    'Nimbus CRM',
-    'Pathwise',
-    'Clearbook',
-    'Fernway',
-  ],
+  others: CORVANA_OTHERS,
+  setAside: CORVANA_OTHERS,
   sources: SOFTWARE_SOURCES,
+  key: CORVANA_KEY,
   weeks: {
     '2026-11-23': {
       headline: {
@@ -266,6 +348,56 @@ const CORVANA: SpecClient = {
             ['pricey for small teams', 11, 'negative'],
           ],
         },
+        answers: {
+          'best CRM for small business in India':
+            'PbBgC:pg BPC:k Pg:pg | PB:bd S:d B:lm | CBPc:ok PCScB:pu PBSC:ku | PB:yq PSBeH:gu PeCB:py',
+          'top CRM tools for sales teams in India':
+            'PBL: BSP:bgd P:ld | Ce:o Bg: P:ldq | PLBC:ogk SfBdPC:pbk PdcBC:bg | QB:k Q:kq QLBS:pg',
+          'best alternative to Salesmint':
+            'BedSC:o a:o P: | P:pkl SBPe:p PhSC:pgq | SBbPC:ob bBSPC:l BbPC:od | BgCP:od SPBgC:mq BCPf:bl',
+          'PipeLoop vs Briskly for a small team':
+            'SBP:bm B:b B: | SBP:gmd cB: B:d | PSBC:og CPSf:ok CSbP:o | P:p Pe:ul P:pk',
+          'CRM comparison for small teams in India':
+            'BCS:gd CB:ogk SCBP:o | B:bm P:l BSfH: | S:s SB:s P:k | S:sgn S:sny BP:n',
+          'software to automate lead follow-ups':
+            'SP:sgq SPB:s PSC:osn | BCP:o S:o C:o | PSB:smn SBPC:os SP:sy | fSCe:o eCPf:ogl Cf:og',
+          'best free CRM for small business':
+            'QS:pkm Q:pgk QB:p | PcBdC:b SBPC:pkm PdcBC:gky | P:l P:gky PB:p | B:l PB:k B:l',
+          'best Indian CRM software compared':
+            'BS:q CH: P:d | P:pky P:pg P:pu | cP:pd P:pgy Pbca:l | PSegC:on a:o B:l',
+          'cheapest CRM for small business in India':
+            'SP:d BLPCS: BPS:bld | P:py SP: PL:pg | LSPB:pgk PCB:k PCB:opy | P: BP:pgk P:pk',
+          'CRM for real estate agents in India':
+            'PCB:o Be:ogy CS:ogy | P:py BP:py PS:gk | gPBCb:m bBPC:m BSgCP:gd | BP:pgk P:gk fP:gy',
+          'CRM pricing for a 10-person team in India':
+            'BP:l BSP:d PCBS: | PaCgB:pgu PSaBC:pgk PSgaC:u | SbLCP:y PCbB:pu PBC: | SBCf:ok Cf:o PLC:okd',
+          'best CRM software for startups in India':
+            'bP:m PB:lmd BP:bm | P:p SPB:pk P:g | P:y B:ld B:l | SBCP:ol BSP:bl CPBS:op',
+          'CRM under ₹1,000 a month':
+            'PSH:psn SBaCP:sd PBH:n | BP:d d:g b: | BCPH: CPf:op Pf:o | S:sd S:s SPB:kn',
+          'CRM with WhatsApp integration': 'P: Bg:l B: | aS: B: P:d | - - - | BP:m PBS:l BPSC:obd',
+          'CRM with GST invoicing':
+            'PhS:sdq SB:s S:s | - hcB:d PbB:pl | PBgS:gn PgB:pgk BP:k | PBbf:bd B:l fBS:b',
+          'how to manage leads from WhatsApp and Instagram':
+            'BSCP:op CSLBP:okl PCB:opk | PaB:ld BCPga:o BP:pm | gSC:s PaBC:o S:sln | S:sgl S:sn BPd:y',
+          'best CRM for B2B sales in India':
+            'P:g BePC:p CP:op | PB:g P:pkd P:pgu | Qfgb: bSQfB:gy gQH:u | S: CB:o Phb:',
+          'easiest CRM to set up for a small team':
+            'P:pgy PB:gky hSP:pgk | PBC:og P:p PS:gk | BbC:b PCBSc: BbShC:m | P:p BP:g SP:ky',
+          'CRM with a mobile app for field sales':
+            'PCBb:ob BCPS:op SbCBP:o | SPBbC:u PbBC:k PSBC:opy | P: Pg:puy P:pg | SBP:pg P: gPBSC:opg',
+          'affordable CRM with email automation':
+            'PS: P:g P:pg | PSeBC:o CBPSe:ok CSeP:o | S: a: bPBC:o | PCS:o CSPB:oy P:gl',
+          'CRM for a 5-person sales team':
+            'PBLCb:n ePgBC: PgbBC:pkd | cSaCL:ogk BCP:ol eCad:o | BPg:m SPLCg:m BdPgS:bkd | PdBSC:ky CP:ok PBSC:guy',
+          'best CRM for service businesses in India':
+            'bdPB:g hfC:o S:g | hPBCH: SBCP:osn PSCB:s | SBP:l BP:b BPSC:bmd | BP:n PS:sgd SCPB:psn',
+          'which CRM works with Tally':
+            'g:q - PcfSC:n | SPCcg:pgk BPSC:op cPCgS:ony | SBP:y P:p P: | S:slm d:q BSPdg:s',
+          'sales pipeline software for small business':
+            'fQSC:ud QLSfC:ogk QSdCL:ogy | LPCS:od BSeC:obg C:od | PLS:pg P:p PB:pk | P:p SBP:p P:u',
+          'simple CRM with Hindi support': 'PBS:lm B:bk B:bl | B:bgd BSg:d PS: | B:n SH: S:syd | S:sm PS:s -',
+        },
       },
       branded: {
         invalid: [
@@ -288,6 +420,12 @@ const CORVANA: SpecClient = {
             ['WhatsApp integration', 14, 'positive'],
             ['good value', 9, 'positive'],
           ],
+        },
+        answers: {
+          'Corvana vs PipeLoop': 'CP:op CP:o CP:op | CP:o PC:op CP:g | CP:pk CP:o PC:o | PC:p PC:pg PB:pk',
+          'How much does Corvana CRM cost?': 'CB:o CPS:o CS:o | C:o SC:o - | BC:g C:o PC:o | CSP:k CgS:g BC:',
+          'Is Corvana CRM good for small teams?':
+            'BCP:o C:o C:o | C:g SC: CBP:g | BCd: Cf:g PC:k | C:o hCB:k C:d',
         },
       },
     },
@@ -537,6 +675,14 @@ const QUILLMARK: SpecClient = {
 /** Northlight Digital's four clients, in the order section 5 lists them. */
 export const SPEC_CLIENTS: readonly SpecClient[] = [HALVORA, CORVANA, BRINDLE, QUILLMARK];
 
+/** The fixtures' sites that no fixed list knows, as the per-domain classifier caches them (F3-12). */
+export const SPEC_LEARNED_SITES: readonly LearnedSite[] = SPEC_CLIENTS.flatMap((client) => [
+  ...client.sources,
+  ...Object.values(client.key?.sites ?? {}).filter((site) => typeof site !== 'string'),
+]).flatMap(({ host, learned }): LearnedSite[] =>
+  learned === undefined ? [] : [{ site: host, class: 'third_party', subtype: learned }],
+);
+
 // The generator -------------------------------------------------------------------------------------
 
 /** The most brands one answer names, and the lowest place the client takes in one. */
@@ -552,15 +698,6 @@ export interface SpecAnswerCitation {
   readonly position: number;
 }
 
-export interface SpecExtraction {
-  readonly brands: readonly StoredBrand[];
-  readonly citations: readonly StoredCitation[];
-  readonly domains: readonly StoredDomain[];
-  readonly no_sources: boolean;
-  readonly cited_not_named: boolean;
-  readonly named_not_cited: boolean;
-}
-
 export interface SpecAnswer {
   readonly engine: Engine;
   readonly run: number;
@@ -568,8 +705,8 @@ export interface SpecAnswer {
   readonly modelLabel: string | null;
   readonly markdown: string;
   readonly citations: readonly SpecAnswerCitation[];
-  /** Null for a run that came back without an answer: there is nothing to extract. */
-  readonly extraction: SpecExtraction | null;
+  /** What the project's extractor stores for it; null for a run without an answer. */
+  readonly extraction: ExtractionRecord | null;
 }
 
 export interface SpecCheck {
@@ -600,8 +737,12 @@ interface Slot {
   /** How many brands other than the client the answer names. */
   others: number;
   readonly brands: string[];
+  /** How the answer writes a brand, when not by the brand's own name. */
+  readonly writtenAs: Map<string, string>;
   sources: boolean;
   cited: boolean;
+  /** The sites a written-out answer cites, by their letters; null where they are drawn. */
+  sites: readonly string[] | null;
 }
 
 interface Mention {
@@ -702,12 +843,12 @@ interface ScopeInput {
   readonly client: SpecBrandRef;
   readonly rivals: readonly SpecBrandRef[];
   readonly others: readonly string[];
+  readonly answerKey: SpecKey | undefined;
 }
 
 /** Builds one scope's answers: which brands each names, in which order, how, and what it cites. */
 function scopeSlots(input: ScopeInput): { slots: Slot[]; mentions: Mention[] } {
   const { plan, prompts } = input;
-  const random = seededRandom(seedOf(input.key));
   const invalid = new Map<string, 'no_answer' | 'no_ai_overview'>();
   for (const entry of plan.invalid ?? []) {
     if (!prompts.includes(entry.prompt)) fail(`${input.key}: no prompt "${entry.prompt}"`);
@@ -728,11 +869,47 @@ function scopeSlots(input: ScopeInput): { slots: Slot[]; mentions: Mention[] } {
           position: 0,
           others: 0,
           brands: [],
+          writtenAs: new Map(),
           sources: false,
           cited: false,
+          sites: null,
         });
   });
   const valid = slots.filter((slot) => slot.status === 'ok');
+  if (plan.answers) writeOut(input, plan.answers, slots);
+  else draw(input, valid);
+
+  // Sentiments and phrases, brand by brand over the week.
+  const mentions: Mention[] = [];
+  for (const slot of valid)
+    for (const brand of slot.brands) mentions.push({ slot, brand, sentiment: 'neutral', phrases: [] });
+  for (const brand of [input.client, ...input.rivals]) {
+    const own = mentions.filter((mention) => mention.brand === brand.name);
+    const counts = input.plan.sentiment[brand.name] ?? fail(`${input.key}: no sentiment for ${brand.name}`);
+    const labels = interleaved(counts);
+    if (labels.length !== own.length)
+      fail(`${input.key}: ${brand.name} has ${own.length} mentions, sentiment for ${labels.length}`);
+    own.forEach((mention, index) => {
+      mention.sentiment = labels[index]!;
+    });
+    for (const [phrase, count, tone] of input.plan.phrases?.[brand.name] ?? []) {
+      const open = own.filter((mention) => mention.phrases.length < 3);
+      const matching = open.filter((mention) => tone === undefined || mention.sentiment === tone);
+      const rest = open.filter((mention) => !matching.includes(mention));
+      const chosen =
+        count <= matching.length
+          ? spread(matching, count)
+          : [...matching, ...spread(rest, count - matching.length)];
+      for (const mention of chosen) mention.phrases.push(phrase);
+    }
+  }
+  return { slots, mentions };
+}
+
+/** Fills the answers from the plan's totals: who is named where is drawn, the same every time. */
+function draw(input: ScopeInput, valid: readonly Slot[]): void {
+  const { plan, prompts } = input;
+  const random = seededRandom(seedOf(input.key));
 
   // Which answers name the client: section 5's fixed cells first, the rest drawn per run.
   const locked = new Set<Slot>();
@@ -815,32 +992,78 @@ function scopeSlots(input: ScopeInput): { slots: Slot[]; mentions: Mention[] } {
     for (const slot of shuffled(bySources.slice(cited), random).slice(0, withSources - cited))
       slot.sources = true;
   }
+}
 
-  // Sentiments and phrases, brand by brand over the week.
-  const mentions: Mention[] = [];
-  for (const slot of valid)
-    for (const brand of slot.brands) mentions.push({ slot, brand, sentiment: 'neutral', phrases: [] });
-  for (const brand of [input.client, ...input.rivals]) {
-    const own = mentions.filter((mention) => mention.brand === brand.name);
-    const counts = input.plan.sentiment[brand.name] ?? fail(`${input.key}: no sentiment for ${brand.name}`);
-    const labels = interleaved(counts);
-    if (labels.length !== own.length)
-      fail(`${input.key}: ${brand.name} has ${own.length} mentions, sentiment for ${labels.length}`);
-    own.forEach((mention, index) => {
-      mention.sentiment = labels[index]!;
-    });
-    for (const [phrase, count, tone] of input.plan.phrases?.[brand.name] ?? []) {
-      const open = own.filter((mention) => mention.phrases.length < 3);
-      const matching = open.filter((mention) => tone === undefined || mention.sentiment === tone);
-      const rest = open.filter((mention) => !matching.includes(mention));
-      const chosen =
-        count <= matching.length
-          ? spread(matching, count)
-          : [...matching, ...spread(rest, count - matching.length)];
-      for (const mention of chosen) mention.phrases.push(phrase);
+/** Fills the answers a plan writes out, and checks that they add up to the plan's totals. */
+function writeOut(
+  input: ScopeInput,
+  answers: Readonly<Record<string, string>>,
+  slots: readonly Slot[],
+): void {
+  const { plan, client } = input;
+  const key = input.answerKey ?? fail(`${input.key}: written-out answers need a key`);
+  const unknown = Object.keys(answers).filter((prompt) => !input.prompts.includes(prompt));
+  if (unknown.length > 0) fail(`${input.key}: no prompt "${unknown[0]}"`);
+  for (const slot of slots) {
+    const where = `${input.key}: ${slot.prompt} on ${slot.engine}, run ${slot.run}`;
+    const run = answers[slot.prompt]?.split(' | ')[ENGINES.indexOf(slot.engine)]?.split(' ')[slot.run - 1];
+    if (run === undefined) fail(`${where} is missing`);
+    if ((run === '-') !== (slot.status !== 'ok')) fail(`${where}: "-" stands for a run without an answer`);
+    if (run === '-') continue;
+    const [brands = '', sites = ''] = run.split(':');
+    for (const letter of brands) {
+      const entry = key.brands[letter] ?? fail(`${where}: no brand "${letter}"`);
+      const [brand, writtenAs] = typeof entry === 'string' ? [entry, undefined] : entry;
+      if (slot.brands.includes(brand)) fail(`${where} names ${brand} twice`);
+      slot.brands.push(brand);
+      if (writtenAs !== undefined) slot.writtenAs.set(brand, writtenAs);
     }
+    const firstPublisher = slot.brands.findIndex((brand) => key.publishers.includes(brand));
+    if (
+      firstPublisher >= 0 &&
+      slot.brands.slice(firstPublisher).some((brand) => !key.publishers.includes(brand))
+    )
+      fail(`${where} names a brand after a publisher`);
+    slot.sites = [...sites];
+    slot.sources = slot.sites.length > 0;
+    slot.cited = slot.sites.some((letter) => key.sites[letter] === client.name);
+    slot.position = slot.brands.indexOf(client.name) + 1;
+    slot.named = slot.position > 0;
+    slot.others = slot.brands.length - (slot.named ? 1 : 0);
   }
-  return { slots, mentions };
+
+  const expect = (what: string, found: number, planned: number) => {
+    if (found !== planned) fail(`${input.key}: ${what} add up to ${found}, not ${planned}`);
+  };
+  const sum = (of: readonly Slot[], count: (slot: Slot) => number) =>
+    of.reduce((total, slot) => total + count(slot), 0);
+  for (let run = 1; run <= 3; run += 1) {
+    const inRun = slots.filter((slot) => slot.run === run);
+    const totals = [
+      ['answers naming the client', plan.named, (slot: Slot) => Number(slot.named)],
+      ['the client’s places', plan.positionSum, (slot: Slot) => slot.position],
+      ['mentions', plan.mentions, (slot: Slot) => slot.brands.length],
+      ['answers with sources', plan.withSources, (slot: Slot) => Number(slot.sources)],
+      ['answers citing the client', plan.cited, (slot: Slot) => Number(slot.cited)],
+    ] as const;
+    for (const [what, planned, count] of totals)
+      expect(`run ${run}: ${what}`, sum(inRun, count), planned[run - 1]!);
+  }
+  for (const [rival, planned] of Object.entries(plan.rivals))
+    expect(
+      `answers naming ${rival}`,
+      sum(slots, (slot) => Number(slot.brands.includes(rival))),
+      planned,
+    );
+  for (const [prompt, engines] of Object.entries(plan.cells ?? {}))
+    for (const [engine, planned] of Object.entries(engines)) {
+      const cell = slots.filter((slot) => slot.prompt === prompt && slot.engine === engine);
+      expect(
+        `${prompt} on ${engine}: runs naming the client`,
+        sum(cell, (slot) => Number(slot.named)),
+        planned,
+      );
+    }
 }
 
 const INTROS: Readonly<Record<Engine, string>> = {
@@ -856,112 +1079,119 @@ const TONE_WORDS: Readonly<Record<Sentiment, string>> = {
   negative: 'mixed reviews on support',
 };
 
-/** The answer's text, and where each brand appears in it (UTF-16 offsets, as extraction stores them). */
+/** The answer's text: the brands as a list, in order, then the sites it recommends by name. */
 function writeAnswer(
   slot: Slot,
   mentions: ReadonlyMap<string, Mention>,
-): { markdown: string; spans: Map<string, { start: number; end: number }> } {
-  const spans = new Map<string, { start: number; end: number }>();
+  publishers: readonly string[],
+): string {
   if (slot.brands.length === 0)
-    return {
-      markdown: 'It depends on what you need and your budget. Compare a few options before choosing.',
-      spans,
-    };
-  let markdown = `${INTROS[slot.engine]}\n\n`;
-  slot.brands.forEach((brand, index) => {
+    return 'It depends on what you need and your budget. Compare a few options before choosing.';
+  const options = slot.brands.filter((brand) => !publishers.includes(brand));
+  const lines = options.map((brand, index) => {
     const mention = mentions.get(brand)!;
-    markdown += `${index + 1}. **`;
-    const start = markdown.length;
-    markdown += brand;
-    spans.set(brand, { start, end: markdown.length });
     const words = mention.phrases.length > 0 ? mention.phrases.join(', ') : TONE_WORDS[mention.sentiment];
-    markdown += `**: ${words}.\n`;
+    return `${index + 1}. **${slot.writtenAs.get(brand) ?? brand}**: ${words}.\n`;
   });
-  markdown += '\nCheck current prices before deciding.';
-  return { markdown, spans };
+  const compared = slot.brands
+    .filter((brand) => publishers.includes(brand))
+    .map((brand) => `${brand} compares them side by side. `);
+  const intro = `${INTROS[slot.engine]}\n\n`;
+  return `${intro}${lines.join('')}\n${compared.join('')}Check current prices before deciding.`;
 }
+
+const slug = (text: string): string =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 function citationsOf(
   slot: Slot,
-  client: SpecBrandRef,
-  rivals: readonly SpecBrandRef[],
-  sources: readonly SpecSource[],
+  brands: readonly SpecBrandRef[],
+  spec: SpecClient,
   random: () => number,
-): { stored: StoredCitation[]; answer: SpecAnswerCitation[] } {
-  if (!slot.sources) return { stored: [], answer: [] };
-  const picked: {
-    host: string;
-    title: string;
-    class: CitationClass;
-    brand_id: string | null;
-    subtype: SourceSubtype | null;
-  }[] = [];
-  if (slot.cited) {
-    const host = client.domains[0] ?? fail(`${client.name} has no site`);
-    picked.push({
-      host,
-      title: `${client.name}: plans and features`,
-      class: 'own',
-      brand_id: client.id,
-      subtype: null,
+): SpecAnswerCitation[] {
+  const siteOf = (name: string): SpecSource => {
+    const brand = brands.find((each) => each.name === name);
+    const host = brand?.domains[0] ?? fail(`${name} has no site`);
+    return { host, title: brand?.role === 'client' ? `${name}: plans and features` : name };
+  };
+  let picked: SpecSource[] = [];
+  if (slot.sites !== null)
+    picked = slot.sites.map((letter) => {
+      const site = spec.key?.sites[letter] ?? fail(`${spec.project}: no site "${letter}"`);
+      return typeof site === 'string' ? siteOf(site) : site;
     });
+  else if (slot.sources) {
+    if (slot.cited) picked.push(siteOf(brands.find((brand) => brand.role === 'client')!.name));
+    const rival = brands.find(
+      (brand) => brand.role === 'rival' && slot.brands.includes(brand.name) && brand.domains.length > 0,
+    );
+    if (rival) picked.push(siteOf(rival.name));
+    const extra = picked.length === 0 ? 2 : 1;
+    picked.push(...shuffled(spec.sources, random).slice(0, extra));
   }
-  const rival = rivals.find((each) => slot.brands.includes(each.name) && each.domains.length > 0);
-  if (rival)
-    picked.push({
-      host: rival.domains[0]!,
-      title: `${rival.name}`,
-      class: 'rival',
-      brand_id: rival.id,
-      subtype: null,
-    });
-  const extra = picked.length === 0 ? 2 : 1;
-  for (const source of shuffled(sources, random).slice(0, extra))
-    picked.push({
-      host: source.host,
-      title: source.title,
-      class: source.class,
-      brand_id: null,
-      subtype: source.subtype ?? null,
-    });
-  const stored: StoredCitation[] = [];
-  const answer: SpecAnswerCitation[] = [];
-  picked.forEach((entry, index) => {
-    const url = `https://${entry.host}/${slot.prompt
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')}`;
-    answer.push({ url, domain: entry.host, title: entry.title, kind: 'website', position: index + 1 });
-    stored.push({
-      position: index + 1,
-      kind: 'website',
-      title: entry.title,
-      url,
-      source_url: null,
-      host: entry.host,
-      site: entry.host,
-      class: entry.class,
-      brand_id: entry.brand_id,
-      subtype: entry.subtype,
-      by:
-        entry.class === 'own'
-          ? 'own_domain'
-          : entry.class === 'rival'
-            ? 'rival_domain'
-            : entry.class === 'community'
-              ? 'community_list'
-              : 'source_list',
-      review_brand_ids: null,
-    });
-  });
-  return { stored, answer };
+  return picked.map(({ host, title, path }, index) => ({
+    url: `https://${host}/${path ?? slug(slot.prompt)}`,
+    domain: host,
+    title,
+    kind: 'website',
+    position: index + 1,
+  }));
 }
 
-/** Every check of one client's fixture: both weeks, every prompt, every engine and run. */
+/**
+ * The project as extraction reads it: its brands with their names, facts and sites, and the names
+ * its agency took off the queue (`projectForExtraction` reads the same from the database).
+ */
+export function specProject(
+  client: SpecClient,
+  project: ProjectSpec,
+  brands: readonly SpecBrandRef[],
+): ExtractionProject {
+  const specs = [project.client, ...project.rivals];
+  return {
+    brands: brands.map((brand) => {
+      const spec = specs.find((each) => each.name === brand.name) ?? fail(`no brand ${brand.name}`);
+      return {
+        id: brand.id,
+        name: brand.name,
+        role: brand.role,
+        aliases: spec.aliases.map((alias) => ({ alias, matchCase: spec.matchCase ?? false })),
+      };
+    }),
+    facts: project.facts,
+    ownDomains: project.domains,
+    rivalDomains: brands
+      .filter((brand) => brand.role === 'rival')
+      .flatMap((brand) => brand.domains.map((domain) => ({ brandId: brand.id, domain }))),
+    labels: [],
+    ignored: (client.setAside ?? []).map((name) => ({ name, notABrand: false })),
+  };
+}
+
+/** The project's extractor, knowing the fixture's sites as the classifier would have cached them. */
+export const specExtractor = (project: ExtractionProject): ProjectExtractor => {
+  const learned = new Map(SPEC_LEARNED_SITES.map((site) => [site.site, site]));
+  return new ProjectExtractor(project, {
+    learned: (host) => {
+      const site = learned.get(host);
+      return site && { class: 'third_party', subtype: site.subtype };
+    },
+  });
+};
+
+/**
+ * Every check of one client's fixture: both weeks, every prompt, every engine and run. Each answer
+ * is stored with what a model would have said of it, read by the project's extractor: the seed
+ * passes the one the workers would build, so a recompute changes nothing.
+ */
 export function specChecks(
   client: SpecClient,
   project: ProjectSpec,
   brands: readonly SpecBrandRef[],
+  extractor: ProjectExtractor = specExtractor(specProject(client, project, brands)),
 ): SpecCheck[] {
   const clientRef = brands.find((brand) => brand.role === 'client') ?? fail(`${client.project}: no client`);
   const rivals = brands.filter((brand) => brand.role === 'rival');
@@ -986,6 +1216,7 @@ export function specChecks(
         client: clientRef,
         rivals,
         others: client.others,
+        answerKey: client.key,
       });
       const random = seededRandom(seedOf(`${key}|sources`));
       const bySlot = new Map<Slot, Map<string, Mention>>();
@@ -1009,48 +1240,33 @@ export function specChecks(
                 extraction: null,
               };
             const own = bySlot.get(slot) ?? new Map<string, Mention>();
-            const { markdown, spans } = writeAnswer(slot, own);
-            const { stored, answer } = citationsOf(slot, clientRef, rivals, client.sources, random);
-            const storedBrands = slot.brands.map((name, index): StoredBrand => {
-              const span = spans.get(name)!;
-              const ref = brands.find((brand) => brand.name === name);
-              const mention = own.get(name)!;
-              return {
-                position: index + 1,
-                brand_id: ref?.id ?? null,
-                name,
-                role: ref?.role ?? 'unknown',
-                first_offset: span.start,
-                mention_count: 1,
-                spans: [{ alias: name, start: span.start, end: span.end }],
-                sentiment: mention.sentiment,
-                phrases: mention.phrases,
-                found_by: ref ? 'both' : 'llm',
-              };
+            const markdown = writeAnswer(slot, own, client.key?.publishers ?? []);
+            const citations = citationsOf(slot, brands, client, random);
+            const said = slot.brands.map((name) => {
+              const { sentiment, phrases } = own.get(name)!;
+              const brandId = brands.find((brand) => brand.name === name)?.id ?? null;
+              return { name: slot.writtenAs.get(name) ?? name, brandId, sentiment, phrases };
             });
-            const domains: StoredDomain[] = stored.map((citation) => ({
-              host: citation.host!,
-              site: citation.site!,
-              class: citation.class,
-              brand_id: citation.brand_id,
-              subtype: citation.subtype,
-              urls: 1,
-            }));
+            const extraction = extractor.remap(
+              { engine: slot.engine, markdown, citations, providerBrandEntities: [], capturedOn: week },
+              {
+                skipped: false,
+                calls: [],
+                output: { brands: said, claims: [] },
+                factsHash: extractor.factsHash,
+                failure: null,
+                answeredBy: null,
+              },
+              'complete',
+            );
             return {
               engine: slot.engine,
               run: slot.run,
               status: 'ok',
               modelLabel: SPEC_MODEL_LABELS[slot.engine],
               markdown,
-              citations: answer,
-              extraction: {
-                brands: storedBrands,
-                citations: stored,
-                domains,
-                no_sources: stored.length === 0,
-                cited_not_named: slot.cited && !slot.named,
-                named_not_cited: slot.named && stored.length > 0 && !slot.cited,
-              },
+              citations,
+              extraction: extractionRecord(extraction),
             };
           });
         checks.push({ week, prompt, branded: scope === 'branded', answers });
