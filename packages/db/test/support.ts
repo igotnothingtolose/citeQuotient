@@ -1,5 +1,13 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { ENGINES, RUNS_PER_CHECK, type Engine, type StoredBrand, type StoredCitation } from '@cq/core';
+import {
+  ENGINES,
+  RUNS_PER_CHECK,
+  periodHolding,
+  type Engine,
+  type ReportKind,
+  type StoredBrand,
+  type StoredCitation,
+} from '@cq/core';
 import type postgres from 'postgres';
 
 export const DATABASE_URL =
@@ -485,6 +493,76 @@ export async function fillSources(
   await tx`insert into public.source_requests (workspace_id, project_id, kind, fix_id, state, attempts, started_at, finished_at)
            values (${workspaceId}, ${rows.projectId}, 'brief', ${fix!.id}, 'done', 1, now(), now())`;
   return { pageId: page!.id, fixId: fix!.id };
+}
+
+export interface ReportRows {
+  readonly reportId: string;
+  readonly linkId: string;
+  /** Opens the report at `/r/<agency>/<token>`. */
+  readonly token: string;
+}
+
+/**
+ * A client report as the worker leaves it once it is made (step 13): held until somebody approves it,
+ * with its link. `sendOn` makes it one a schedule asked for; `evidence` are the answers it cites.
+ */
+export async function fillReport(
+  tx: Tx,
+  project: { readonly workspaceId: string; readonly projectId: string },
+  options: {
+    readonly kind?: ReportKind;
+    readonly from?: string;
+    readonly sendOn?: string;
+    readonly evidence?: readonly string[];
+  } = {},
+): Promise<ReportRows> {
+  const { kind = 'monthly', from = '2026-11-01', sendOn = null, evidence = [] } = options;
+  const [report] = await tx<{ id: string }[]>`
+    insert into public.client_reports (workspace_id, project_id, kind, period_from, period_to, trigger, send_on, hold,
+                                       state, made_at, report, branding)
+    values (${project.workspaceId}, ${project.projectId}, ${kind}, ${from}, ${periodHolding(kind, from).to},
+            ${sendOn ? 'schedule' : 'person'}, ${sendOn}, true, 'held', now(),
+            ${tx.json({ version: 1, evidence: [...evidence] })},
+            ${tx.json({ owner: 'agency', name: 'Northlight Digital' })})
+    returning id`;
+  const [link] = await tx<{ id: string; token: string }[]>`
+    select l.id, l.token
+    from private.add_client_link(${project.workspaceId}, ${project.projectId}, 'report', 'northlight-digital',
+                                 ${report!.id}) l`;
+  return { reportId: report!.id, linkId: link!.id, token: link!.token };
+}
+
+/**
+ * Step 13's rows for one project, as its members and the worker leave them: a monthly schedule, one
+ * recipient, a report that went out to them, and the live view's link.
+ */
+export async function fillReports(
+  tx: Tx,
+  user: TestUser,
+  project: { readonly workspaceId: string; readonly projectId: string },
+): Promise<ReportRows & { readonly recipientId: string; readonly viewId: string }> {
+  await asUser(
+    tx,
+    user,
+    (as) =>
+      as`select public.set_report_schedule(${project.projectId}, 'monthly', true, 'first_of_month', true)`,
+  );
+  const [recipient] = await asUser(
+    tx,
+    user,
+    (as) => as<{ id: string }[]>`
+      select public.add_report_recipient(${project.projectId}, 'meera@corvana.example', 'Meera Kulkarni',
+                                         'Head of marketing', 'Asia/Kolkata') as id`,
+  );
+  const report = await fillReport(tx, project);
+  await asUser(tx, user, (as) => as`select public.approve_report(${report.reportId})`);
+  const [view] = await asUser(
+    tx,
+    user,
+    (as) => as<{ id: string }[]>`
+      select public.issue_view_link(${project.projectId}, 'northlight-digital') as id`,
+  );
+  return { ...report, recipientId: recipient!.id, viewId: view!.id };
 }
 
 // Whole checks ---------------------------------------------------------------------------------------

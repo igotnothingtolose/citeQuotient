@@ -11,6 +11,7 @@ import {
   fillMetrics,
   fillOperations,
   fillPipeline,
+  fillReports,
   fillSetup,
   fillSources,
   fillWorkspace,
@@ -55,6 +56,9 @@ interface Target {
   readonly rivalBrandId: string;
   readonly pageId: string;
   readonly fixId: string;
+  readonly reportId: string;
+  readonly recipientId: string;
+  readonly viewId: string;
   readonly owner: TestUser;
 }
 
@@ -343,13 +347,15 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.setup_requests set input = 'taken.com' where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.setup_requests where workspace_id = ${b.workspaceId}`,
   },
-  // Step 09: members read their client links, never the hashes; step 13 creates and revokes them.
+  // Steps 09 and 13: members read their client links, never the hashes; the functions and the worker
+  // make and revoke them.
   client_links: {
     select: (tx, b) =>
-      tx`select id, revoked_at from public.client_links where workspace_id = ${b.workspaceId}`,
+      tx`select id, token, revoked_at from public.client_links where workspace_id = ${b.workspaceId}`,
     insert: (tx, b) =>
-      tx`insert into public.client_links (workspace_id, project_id, token_hash)
-         values (${b.workspaceId}, ${b.projectId}, ${sha256Hex('forged link')})`,
+      tx`insert into public.client_links (workspace_id, project_id, kind, sections, agency_path, token, token_hash)
+         values (${b.workspaceId}, ${b.projectId}, 'view', '{tiles}', 'forged', ${'f'.repeat(43)},
+                 ${sha256Hex('forged link')})`,
     update: (tx, b) =>
       tx`update public.client_links set revoked_at = now() where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.client_links where workspace_id = ${b.workspaceId}`,
@@ -467,6 +473,47 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.source_requests set fresh = true where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.source_requests where workspace_id = ${b.workspaceId}`,
   },
+  // Step 13: members change schedules, recipients and reports through the functions; the worker writes
+  // the reports and what became of their emails.
+  report_schedules: {
+    select: (tx, b) => tx`select * from public.report_schedules where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.report_schedules (workspace_id, project_id, kind, enabled, send_on)
+         values (${b.workspaceId}, ${b.projectId}, 'weekly', true, 'monday')`,
+    update: (tx, b) =>
+      tx`update public.report_schedules set enabled = false where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.report_schedules where workspace_id = ${b.workspaceId}`,
+  },
+  report_recipients: {
+    select: (tx, b) =>
+      tx`select id, email, paused from public.report_recipients where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.report_recipients (workspace_id, project_id, email, time_zone, unsubscribe_token)
+         values (${b.workspaceId}, ${b.projectId}, 'intruder@example.com', 'UTC', ${'f'.repeat(43)})`,
+    update: (tx, b) =>
+      tx`update public.report_recipients set email = 'intruder@example.com' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.report_recipients where workspace_id = ${b.workspaceId}`,
+  },
+  client_reports: {
+    select: (tx, b) =>
+      tx`select id, state, report from public.client_reports where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.client_reports (workspace_id, project_id, kind, period_from, period_to, trigger, hold)
+         values (${b.workspaceId}, ${b.projectId}, 'weekly', '2026-11-30', '2026-12-07', 'person', false)`,
+    update: (tx, b) =>
+      tx`update public.client_reports set report = '{}' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.client_reports where workspace_id = ${b.workspaceId}`,
+  },
+  report_deliveries: {
+    select: (tx, b) =>
+      tx`select id, email, state from public.report_deliveries where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.report_deliveries (workspace_id, project_id, report_id, email, due_at)
+         values (${b.workspaceId}, ${b.projectId}, ${b.reportId}, 'intruder@example.com', now())`,
+    update: (tx, b) =>
+      tx`update public.report_deliveries set email = 'intruder@example.com' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.report_deliveries where workspace_id = ${b.workspaceId}`,
+  },
   // Only the founders see or change it: anybody else finds it empty (F4-08).
   global_ignored_names: {
     select: (tx) => tx`select id, name from public.global_ignored_names`,
@@ -516,9 +563,6 @@ async function twoWorkspaces(tx: Tx) {
   await fillMetrics(tx, b.id, bRows, bPipeline);
   await fillOperations(tx, bob);
   await fillSetup(tx, bob, b.id, 'rivalagency.com');
-  // A client link to B's project (step 09), as step 13's reports will hold one.
-  await tx`insert into public.client_links (workspace_id, project_id, token_hash)
-           values (${b.id}, ${bRows.projectId}, ${sha256Hex('client link of B')})`;
   // A screenshot of B's answer (step 09), as the worker leaves one.
   await tx`insert into public.screenshots (workspace_id, project_id, link_id, state, image_key, image_type, image_bytes)
            values (${b.id}, ${bRows.projectId}, ${bPipeline.linkId}, 'done', ${`screenshots/${b.id}/b.png`},
@@ -541,7 +585,13 @@ async function twoWorkspaces(tx: Tx) {
   await asUser(tx, bob, (as) => as`select public.add_rival(${bRows.projectId}, 'Ledgerly')`);
   // B's cited pages, site check and fix list (step 12).
   const bSources = await fillSources(tx, b.id, bRows);
-  const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline, ...bSources };
+  // B's schedule, recipient, a report that went out to them and the live view's link (step 13).
+  const { reportId, recipientId, viewId } = await fillReports(tx, bob, {
+    workspaceId: b.id,
+    projectId: bRows.projectId,
+  });
+  const bReports = { reportId, recipientId, viewId };
+  const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline, ...bSources, ...bReports };
   return { alice, bob, a, b, aRows, bRows, target };
 }
 
@@ -613,8 +663,9 @@ describe('row-level security across workspaces (SP-05)', () => {
       await expect(
         asUser(tx, alice, (as) => as`select public.add_rival_site(${bRows.rivalBrandId}, 'x')`),
       ).rejects.toThrow(/Not a member/);
-      // Step 12's functions, on B's project, page and fix; a row that does not exist reads the same.
-      const calls: ((as: Tx, ids: { project: string; page: string; fix: string }) => Promise<unknown>)[] = [
+      // Steps 12 and 13's functions, on rows of B's; one that does not exist reads the same.
+      type Ids = Record<'project' | 'page' | 'fix' | 'report' | 'recipient' | 'view', string>;
+      const calls: ((as: Tx, ids: Ids) => Promise<unknown>)[] = [
         (as, { project }) => as`select public.create_fix(${project}, 'community', 'Intruder')`,
         (as, { project }) => as`select public.request_site_check(${project})`,
         (as, { page }) => as`select public.mark_page_names_us(${page}, true)`,
@@ -623,19 +674,49 @@ describe('row-level security across workspaces (SP-05)', () => {
         (as, { fix }) => as`select public.set_fix_status(${fix}, 'won', 'Taken')`,
         (as, { fix }) => as`select public.dismiss_fix_suggestion(${fix})`,
         (as, { fix }) => as`select public.request_fix_brief(${fix})`,
+        (as, { project }) =>
+          as`select public.set_report_schedule(${project}, 'weekly', true, 'monday', false)`,
+        (as, { project }) =>
+          as`select public.add_report_recipient(${project}, 'intruder@example.com', null, null, 'UTC')`,
+        (as, { recipient }) => as`select public.update_report_recipient(${recipient}, 'x', null, 'UTC')`,
+        (as, { recipient }) => as`select public.remove_report_recipient(${recipient})`,
+        (as, { recipient }) => as`select public.resume_report_recipient(${recipient})`,
+        (as, { project }) => as`select public.request_report(${project}, 'monthly', '2026-12-01')`,
+        (as, { report }) => as`select public.approve_report(${report})`,
+        (as, { report }) => as`select public.discard_report(${report})`,
+        (as, { report }) => as`select public.comment_report(${report}, 'report', 'Intruder')`,
+        (as, { report }) => as`select public.resend_report(${report})`,
+        (as, { report }) => as`select public.request_report_pdf(${report})`,
+        (as, { project }) => as`select public.issue_view_link(${project}, 'intruder')`,
+        (as, { view }) => as`select public.set_view_sections(${view}, '{fixes}')`,
+        (as, { view }) => as`select public.set_view_passcode(${view}, null)`,
       ];
       const nobody = '00000000-0000-4000-8000-000000000000';
+      const none: Ids = {
+        project: nobody,
+        page: nobody,
+        fix: nobody,
+        report: nobody,
+        recipient: nobody,
+        view: nobody,
+      };
+      const theirs: Ids = {
+        project: target.projectId,
+        page: target.pageId,
+        fix: target.fixId,
+        report: target.reportId,
+        recipient: target.recipientId,
+        view: target.viewId,
+      };
       for (const call of calls) {
-        for (const ids of [
-          { project: target.projectId, page: target.pageId, fix: target.fixId },
-          { project: nobody, page: nobody, fix: nobody },
-        ])
+        for (const ids of [theirs, none])
           await expect(
             asUser(tx, alice, (as) => call(as, ids)),
             call.toString(),
           ).rejects.toThrow(/Not a member of this project/);
         await expect(
-          asAnon(tx, (as) => call(as, { project: nobody, page: nobody, fix: nobody })),
+          asAnon(tx, (as) => call(as, none)),
+          call.toString(),
         ).rejects.toThrow(DENIED);
       }
     });

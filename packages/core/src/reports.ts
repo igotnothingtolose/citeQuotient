@@ -40,9 +40,10 @@ export const REPORT_LEAD_HOURS = 2;
  * - `preparing`: its numbers are being frozen and its summary written;
  * - `held`: it waits for someone at the agency to approve it (F6-06);
  * - `released`: it goes to each recipient when due, and its link is live;
+ * - `discarded`: someone at the agency decided not to send it;
  * - `failed`: it could not be made.
  */
-export const REPORT_STATES = ['preparing', 'held', 'released', 'failed'] as const;
+export const REPORT_STATES = ['preparing', 'held', 'released', 'discarded', 'failed'] as const;
 export type ReportState = (typeof REPORT_STATES)[number];
 
 /** Why a report was made: its schedule came round, or somebody pressed "Generate now". */
@@ -59,6 +60,22 @@ export type RecipientPause = (typeof RECIPIENT_PAUSES)[number];
 
 /** The addresses one project's reports go to at most. */
 export const REPORT_MAX_RECIPIENTS = 20;
+
+/**
+ * What an agency's comment can stand beside (F6-14): the report as a whole, or one of its numbers. The
+ * numbers themselves never change.
+ */
+export const REPORT_COMMENT_PLACES = [
+  'report',
+  'share_of_voice',
+  'mention_rate',
+  'average_position',
+  'citation_rate',
+] as const;
+export type ReportCommentPlace = (typeof REPORT_COMMENT_PLACES)[number];
+
+/** The most characters of a comment: a few sentences, so that its page still fits. */
+export const REPORT_COMMENT_MAX = 400;
 
 /** What a link opens: one frozen report, or the client's live view (F6-10, F6-12). */
 export const CLIENT_LINK_KINDS = ['report', 'view'] as const;

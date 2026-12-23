@@ -351,6 +351,20 @@
       "when": 1798023229153,
       "tag": "20261223105349_fix_owners",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1798050030027,
+      "tag": "20261223182030_client_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798050032595,
+      "tag": "20261223182032_client_reports_access",
+      "breakpoints": true
     }
   ]
 }

@@ -6,6 +6,7 @@ import { loadLocalEnvFile, localSupabase, requireKey } from '../src/env';
 import {
   FOUNDER_TABLES,
   PUBLIC_TABLES,
+  RLS_PASSCODE,
   SHARED_TABLES,
   TABLE_NAMES,
   WORKER_TABLES,
@@ -459,10 +460,10 @@ describe('step 09: the evidence card and the cited domains (F3-10, F3-14)', () =
     },
   );
 
-  it('opens one answer of a client link’s own project without a session, and nothing else', async () => {
+  it('opens one answer a client’s report cites without a session, and nothing else', async () => {
     const mine = await suiteLink(workspaces.northlight.workspaceId);
     const theirs = await suiteLink(workspaces.brindle.workspaceId);
-    const token = pipelineRows!.clientLinkTokens[workspaces.northlight.workspaceId]!;
+    const { token, viewToken } = pipelineRows!.reports[workspaces.northlight.workspaceId]!;
     const shared = (sharedToken: string, linkId: string) =>
       api(null, 'POST', 'rpc/shared_evidence', { p_token: sharedToken, p_link_id: linkId });
 
@@ -475,11 +476,16 @@ describe('step 09: the evidence card and the cited domains (F3-10, F3-14)', () =
     });
     // The card as stored for it, never the raw file, cache key, costs or the link's hash (SP-33).
     expect(JSON.stringify(result.body)).not.toMatch(/raw_object_key|cache_key|cost_micros|token_hash/);
-    // Another workspace's answer under this link: the agency's name, and no answer.
-    expect(await shared(token, theirs.id)).toEqual({
-      status: 200,
-      body: { state: 'missing', agency: { name: NORTHLIGHT.name } },
-    });
+    // Another workspace's answer under this link, or any under the live view's: the agency, and no answer.
+    for (const [opened, linkId] of [
+      [token, theirs.id],
+      [viewToken, mine.id],
+    ] as const) {
+      const { status, body } = await shared(opened, linkId);
+      expect(status).toBe(200);
+      expect(body).toMatchObject({ state: 'missing', agency: { name: NORTHLIGHT.name } });
+      expect(body).not.toHaveProperty('card');
+    }
     // A token nobody issued, or not a token at all: nothing, not even a name.
     expect(await shared('A'.repeat(43), mine.id)).toEqual({ status: 200, body: null });
     expect(await shared(`${token}x`, mine.id)).toEqual({ status: 200, body: null });
@@ -579,6 +585,94 @@ describe('step 10: audits and their public link (F1-13, F1-17)', () => {
     expect(body).toMatchObject({ state: 'live', branding: { owner: 'agency', name: 'Northlight Digital' } });
     // What the page draws is the report as it was computed: storing it changed nothing.
     expect((body as { report: unknown }).report).toEqual(JSON.parse(JSON.stringify(corvanaReport)));
+  });
+});
+
+describe('step 13: client reports, their readers and the live view (F6-06, F6-10 to F6-12)', () => {
+  const people = ['priya', 'tom'] as const;
+  const reportOf = (target: Target) => pipelineRows!.reports[target.workspaceId]!;
+  const other = (who: 'priya' | 'tom') => (who === 'priya' ? workspaces.brindle : workspaces.northlight);
+  /** Every function a member changes reports with, called on this workspace's rows. */
+  const changes = (target: Target): [string, Row][] => {
+    const project = { p_project_id: target.projectId };
+    const { id, recipientId, viewId } = reportOf(target);
+    return [
+      [
+        'set_report_schedule',
+        { ...project, p_kind: 'weekly', p_enabled: true, p_send_on: 'monday', p_hold: true },
+      ],
+      ['add_report_recipient', { ...project, p_email: 'intruder@example.com', p_time_zone: 'UTC' }],
+      [
+        'update_report_recipient',
+        { p_recipient_id: recipientId, p_name: 'Intruder', p_note: null, p_time_zone: 'UTC' },
+      ],
+      ['remove_report_recipient', { p_recipient_id: recipientId }],
+      ['resume_report_recipient', { p_recipient_id: recipientId }],
+      ['request_report', { ...project, p_kind: 'monthly', p_from: '2026-12-01' }],
+      ['approve_report', { p_report_id: id }],
+      ['discard_report', { p_report_id: id }],
+      ['comment_report', { p_report_id: id, p_place: 'report', p_comment: 'Intruder' }],
+      ['resend_report', { p_report_id: id }],
+      ['request_report_pdf', { p_report_id: id }],
+      ['issue_view_link', { ...project, p_agency_path: 'intruder' }],
+      ['set_view_sections', { p_link_id: viewId, p_sections: ['fixes'] }],
+      ['set_view_passcode', { p_link_id: viewId, p_passcode: null }],
+    ];
+  };
+
+  it.each(people)('%s cannot change a report, a reader or a link of the other workspace', async (who) => {
+    for (const [fn, body] of changes(other(who)))
+      expect(await api(sessions[who], 'POST', `rpc/${fn}`, body), fn).toEqual({
+        status: 403,
+        body: apiError({ code: '42501', hint: 'not_member' }),
+      });
+  });
+
+  it('refuses everything but the links themselves without a session', async () => {
+    for (const [fn, body] of changes(workspaces.northlight))
+      expect(await api(null, 'POST', `rpc/${fn}`, body), fn).toEqual(refused(401, '42501'));
+  });
+
+  it('never shows a member what stops a reader’s emails, a passcode or the worker’s bookkeeping', async () => {
+    for (const path of [
+      'report_recipients?select=unsubscribe_token',
+      'client_links?select=token_hash',
+      'client_links?select=passcode_hash',
+      'client_reports?select=pdf_key',
+      'client_reports?select=attempts',
+      'report_deliveries?select=provider_id',
+    ])
+      expect(await api(sessions.priya, 'GET', path), path).toEqual(DENIED);
+  });
+
+  it('opens a report by its link alone, and says nothing about a link nobody issued', async () => {
+    const { id, token, viewToken } = reportOf(workspaces.northlight);
+    const open = (p_token: string) => api(null, 'POST', 'rpc/shared_report', { p_token });
+    const result = await open(token);
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({
+      state: 'live',
+      path: 'rls-suite',
+      report: { headline: 'RLS suite' },
+    });
+    // The report and its branding, never the workspace, the row's id, its readers or the PDF's place.
+    expect(JSON.stringify(result.body)).not.toMatch(/workspace|project|recipient|token|pdf_key/);
+    expect(JSON.stringify(result.body)).not.toContain(id);
+    for (const wrong of ['A'.repeat(43), `${token}x`, viewToken])
+      expect(await open(wrong)).toEqual({ status: 200, body: null });
+    const count = await api(null, 'POST', 'rpc/count_link_view', { p_token: token });
+    expect(count.status).toBeLessThan(300);
+  });
+
+  it('unlocks a live view with its passcode, and tells a reader’s own token only', async () => {
+    const { viewToken, unsubscribeToken } = reportOf(workspaces.northlight);
+    const unlock = (p_passcode: string) =>
+      api(null, 'POST', 'rpc/unlock_view', { p_token: viewToken, p_passcode });
+    expect(await unlock('0000')).toEqual({ status: 200, body: { state: 'wrong' } });
+    expect((await unlock(RLS_PASSCODE)).body).toMatchObject({ state: 'open' });
+    const reader = (p_token: string) => api(null, 'POST', 'rpc/report_emails', { p_token });
+    expect((await reader(unsubscribeToken)).body).toMatchObject({ on: true });
+    expect(await reader('A'.repeat(43))).toEqual({ status: 200, body: null });
   });
 });
 

@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 12 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 13 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -43,6 +43,7 @@ export interface TableSpec {
 }
 
 const HASH = 'f'.repeat(64);
+const TOKEN = 'f'.repeat(43);
 const INTRUDER_PROMPT = { text: 'Intruder', intent: 'discovery', language: 'en', country: 'IN' } as const;
 
 export const TABLES = {
@@ -340,12 +341,36 @@ export const TABLES = {
     update: { set: { input: 'taken.example' }, outcome: 'denied' },
     remove: 'denied',
   },
-  // Step 09: members read their client links, never the token hashes; step 13 creates them.
+  // Steps 09 and 13: members read their client links, never a hash or the passcode's bookkeeping; the
+  // functions and the worker make and revoke them.
   client_links: {
     scope: 'workspace_id',
     key: ['id'],
-    columns: ['id', 'workspace_id', 'project_id', 'created_by', 'created_at', 'revoked_at'],
-    insert: (b) => ({ workspace_id: b.workspaceId, project_id: b.projectId, token_hash: HASH }),
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'kind',
+      'report_id',
+      'token',
+      'agency_path',
+      'created_by',
+      'created_at',
+      'revoked_at',
+      'sections',
+      'has_passcode',
+      'views',
+      'last_viewed_at',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      kind: 'view',
+      sections: ['tiles'],
+      agency_path: 'intruder',
+      token: TOKEN,
+      token_hash: HASH,
+    }),
     update: { set: { revoked_at: '2026-12-17T00:00:00Z' }, outcome: 'denied' },
     remove: 'denied',
   },
@@ -553,6 +578,123 @@ export const TABLES = {
     update: { set: { fresh: true }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 13: members change schedules, recipients and reports through the functions; the worker writes the
+  // reports and what became of their emails. Nobody reads a reader's unsubscribe token or the
+  // worker's bookkeeping.
+  report_schedules: {
+    scope: 'workspace_id',
+    key: ['project_id', 'kind'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      kind: 'weekly',
+      enabled: true,
+      send_on: 'monday',
+    }),
+    update: { set: { enabled: false }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  report_recipients: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'email',
+      'name',
+      'note',
+      'time_zone',
+      'paused',
+      'paused_at',
+      'paused_note',
+      'removed_at',
+      'created_by',
+      'created_at',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      email: 'intruder@example.com',
+      time_zone: 'UTC',
+      unsubscribe_token: TOKEN,
+    }),
+    update: { set: { email: 'taken@example.com' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  client_reports: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'kind',
+      'period_from',
+      'period_to',
+      'trigger',
+      'requested_by',
+      'created_at',
+      'send_on',
+      'hold',
+      'state',
+      'made_at',
+      'failure',
+      'released_at',
+      'released_by',
+      'report',
+      'branding',
+      'baseline',
+      'comments',
+      'pdf_state',
+      'pdf_bytes',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      kind: 'weekly',
+      period_from: '2026-11-30',
+      period_to: '2026-12-07',
+      trigger: 'person',
+      hold: false,
+    }),
+    update: { set: { report: {} }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  report_deliveries: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'project_id',
+      'report_id',
+      'recipient_id',
+      'email',
+      'name',
+      'round',
+      'due_at',
+      'state',
+      'sent_at',
+      'with_pdf',
+      'failure',
+      'delivered_at',
+      'bounced_at',
+      'complained_at',
+      'opens',
+      'last_opened_at',
+      'created_at',
+    ],
+    insert: (b): Row => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      report_id: b.rows.client_reports.id,
+      email: 'intruder@example.com',
+      due_at: '2026-12-17T00:00:00Z',
+    }),
+    update: { set: { email: 'taken@example.com' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -725,6 +867,19 @@ export async function fingerprints(sql: Sql, target: Target): Promise<Record<Tab
 
 // Step 04's rows for the suite ------------------------------------------------------------------
 
+/** What the suite reaches of a released report, and what it may not. */
+export interface SuiteReport {
+  readonly id: string;
+  readonly token: string;
+  readonly recipientId: string;
+  readonly unsubscribeToken: string;
+  /** The project's live view, which asks for `RLS_PASSCODE`. */
+  readonly viewId: string;
+  readonly viewToken: string;
+}
+
+export const RLS_PASSCODE = 'rls suite';
+
 export interface PipelineRows {
   /** The last recompute request before the suite's rows, so the ones they file can be removed. */
   readonly recomputeFloor: number;
@@ -736,8 +891,8 @@ export interface PipelineRows {
   readonly answerIds: string[];
   readonly userIds: string[];
   readonly other: Array<{ readonly table: string; readonly id: string }>;
-  /** Each workspace's client link token (step 09), by workspace id: only its hash is stored. */
-  readonly clientLinkTokens: Record<string, string>;
+  /** Each workspace's released report (step 13), by workspace id: it cites the suite's own answer. */
+  readonly reports: Record<string, SuiteReport>;
   /** Each workspace's published audit (step 10), by workspace id, with its link's token. */
   readonly audits: Record<string, { readonly id: string; readonly token: string }>;
 }
@@ -745,8 +900,8 @@ export interface PipelineRows {
 /**
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
- * files a recompute request, a stored metric value, a guided-setup check, a client link, a published
- * audit, a branding, an ignored name and a rival change) and one row in every workers' and founders'
+ * files a recompute request, a stored metric value, a guided-setup check, a client report that went out,
+ * a published audit, a branding, an ignored name and a rival change) and one row in every workers' and founders'
  * table, so each table the suite covers holds something to protect; `removePipelineRows` deletes them
  * again. The task is marked failed so no worker ever
  * posts it. The founder is a throwaway account that is neither Priya nor Tom.
@@ -765,7 +920,7 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
     answerIds: [],
     userIds: [],
     other: [],
-    clientLinkTokens: {},
+    reports: {},
     audits: {},
   };
   await sql.begin(async (tx) => {
@@ -838,14 +993,51 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         from public.members m where m.workspace_id = ${workspaceId} and m.role = 'owner'
         returning id`;
       rows.other.push({ table: 'setup_requests', id: setup!.id });
-      // A client link to the project's answers (step 09), as reports and the live view will hold.
-      const token = randomBytes(32).toString('base64url');
-      const [clientLink] = await tx<{ id: string }[]>`
-        insert into public.client_links (workspace_id, project_id, token_hash)
-        values (${workspaceId}, ${prompt.project_id}, ${createHash('sha256').update(token).digest('hex')})
+      // Step 13, as members and the worker leave it: a schedule, a recipient, a report that went out to
+      // them and cites the answer above, and the live view. Removing the report removes its link and email.
+      const [schedule] = await tx<{ id: string }[]>`
+        insert into public.report_schedules (project_id, workspace_id, kind, enabled, send_on)
+        values (${prompt.project_id}, ${workspaceId}, 'monthly', false, 'first_of_month')
+        on conflict (project_id, kind) do nothing
+        returning project_id as id`;
+      if (schedule) rows.other.push({ table: 'report_schedules:project_id', id: schedule.id });
+      const unsubscribeToken = randomBytes(32).toString('base64url');
+      const [recipient] = await tx<{ id: string }[]>`
+        insert into public.report_recipients (workspace_id, project_id, email, time_zone, unsubscribe_token)
+        values (${workspaceId}, ${prompt.project_id}, ${`rls-suite.${randomUUID().slice(0, 8)}@example.com`}, 'UTC',
+                ${unsubscribeToken})
         returning id`;
-      rows.other.push({ table: 'client_links', id: clientLink!.id });
-      rows.clientLinkTokens[workspaceId] = token;
+      const [report] = await tx<{ id: string }[]>`
+        insert into public.client_reports (workspace_id, project_id, kind, period_from, period_to, trigger, hold,
+                                           state, made_at, released_at, report, branding)
+        values (${workspaceId}, ${prompt.project_id}, 'weekly', '2000-01-03', '2000-01-10', 'person', true, 'released',
+                now(), now(), ${tx.json({ version: 1, headline: 'RLS suite', evidence: [link!.id] })},
+                ${tx.json({ owner: 'agency', name: 'RLS suite' })})
+        returning id`;
+      await tx`
+        insert into public.report_deliveries (workspace_id, project_id, report_id, recipient_id, email, due_at, state)
+        values (${workspaceId}, ${prompt.project_id}, ${report!.id}, ${recipient!.id}, 'rls-suite@example.com', now(),
+                'cancelled')`;
+      const [reportLink] = await tx<{ token: string }[]>`
+        select token from private.add_client_link(${workspaceId}, ${prompt.project_id}, 'report', 'rls-suite',
+                                                  ${report!.id})`;
+      const [view] = await tx<{ id: string; token: string }[]>`
+        select id, token from private.add_client_link(${workspaceId}, ${prompt.project_id}, 'view', 'rls-suite', null,
+                                                      '{tiles}',
+                                                      extensions.crypt(${RLS_PASSCODE}, extensions.gen_salt('bf', 4)))`;
+      rows.other.push(
+        { table: 'client_reports', id: report!.id },
+        { table: 'report_recipients', id: recipient!.id },
+        { table: 'client_links', id: view!.id },
+      );
+      rows.reports[workspaceId] = {
+        id: report!.id,
+        token: reportLink!.token,
+        recipientId: recipient!.id,
+        unsubscribeToken,
+        viewId: view!.id,
+        viewToken: view!.token,
+      };
       // A screenshot of the run's results page, as the worker leaves one (step 09); removing the
       // link removes it too.
       const [screenshot] = await tx<{ id: string }[]>`
