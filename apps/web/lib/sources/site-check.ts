@@ -108,7 +108,15 @@ export function siteCheckView(
 ): SiteCheckView {
   const fixOf = (finding: string): FixPill | null => fixPill(fixes.filter((fix) => fix.finding === finding));
   const { domain, comparison, faq, facts, llmsTxt, pages } = findings;
-  const unreadable = `No page of ${domain} could be read, so nobody knows.`;
+  /** Why nobody can say whether there is such a page: its address could not be read, or no page could. */
+  const unread = (role: 'comparison' | 'faq'): string => {
+    const address = pages.some((page) => page.state === 'read')
+      ? pages.find((page) => page.role === role && page.state === 'not_checked')
+      : undefined;
+    return address
+      ? `${shortUrl(address.url)} could not be read, so nobody knows.`
+      : `No page of ${domain} could be read, so nobody knows.`;
+  };
 
   const comparisonItem: CheckItem = {
     name: 'Comparison page',
@@ -129,7 +137,7 @@ export function siteCheckView(
               },
             ],
           }
-        : { mark: NOT_CHECKED, found: [{ text: unreadable, fix: null }] }),
+        : { mark: NOT_CHECKED, found: [{ text: unread('comparison'), fix: null }] }),
   };
 
   const faqItem: CheckItem = {
@@ -154,7 +162,7 @@ export function siteCheckView(
               },
             ],
           }
-        : { mark: NOT_CHECKED, found: [{ text: unreadable, fix: null }] }),
+        : { mark: NOT_CHECKED, found: [{ text: unread('faq'), fix: null }] }),
   };
 
   return {
