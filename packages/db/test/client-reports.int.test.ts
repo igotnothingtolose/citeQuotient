@@ -655,7 +655,7 @@ describe('a report by its link (F6-10, F6-12)', () => {
         path: 'northlight-digital',
         draft: false,
         send_on: '2026-12-01',
-        released_at: expect.stringMatching(/^\d{4}-\d\d-\d\dT/),
+        released_at: expect.stringMatching(/^\d{4}-\d\d-\d\dT/) as string,
         report: { version: 1, evidence: [] },
         branding: { owner: 'agency', name: 'Northlight Digital' },
         comments: { report: 'A quiet month.' },
