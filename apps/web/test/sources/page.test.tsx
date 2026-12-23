@@ -525,6 +525,7 @@ describe('the site check (F5-07, F5-08)', () => {
         siteCheck({
           findings: {
             ...FINDINGS,
+            pages: FINDINGS.pages.map((page) => ({ ...page, state: 'not_checked', reason: 'timeout' })),
             comparison: { state: 'not_checked', url: null },
             faq: { state: 'not_checked', url: null, markup: 'not_checked' },
             schema: FINDINGS.schema.map((entry) => ({ ...entry, state: 'not_checked', url: null })),
@@ -548,5 +549,28 @@ describe('the site check (F5-07, F5-08)', () => {
     expect(page).toContain('llms.txt Not checked');
     expect([...page.matchAll(/Not checked No page’s markup could be read/g)]).toHaveLength(5);
     expect(page).not.toContain('Missing');
+  });
+
+  it('names the one address it could not read, when it read the rest of the site', async () => {
+    db.on(
+      'site_checks',
+      'select',
+      table([
+        siteCheck({
+          findings: {
+            ...FINDINGS,
+            pages: FINDINGS.pages.map((page) =>
+              page.role === 'comparison' ? { ...page, state: 'not_checked', reason: 'timeout' } : page,
+            ),
+            comparison: { state: 'not_checked', url: null },
+          },
+        }),
+      ]),
+    );
+    const page = text(await render({ tab: 'check' }));
+    expect(page).toContain(
+      'Comparison page Not checked corvana.com/compare could not be read, so nobody knows.',
+    );
+    expect(page).not.toContain('No page of corvana.com could be read');
   });
 });
