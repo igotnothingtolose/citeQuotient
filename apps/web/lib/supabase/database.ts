@@ -249,6 +249,16 @@ export type IgnoredNameRow = {
   created_at: string;
 };
 
+/** What a name on the founders' list is, being no brand in any project (S11-10). */
+export type IgnoredKind = 'publisher' | 'marketplace' | 'generic';
+
+export type GlobalIgnoredNameRow = {
+  id: string;
+  name: string;
+  kind: IgnoredKind;
+  created_at: string;
+};
+
 export type PromptRow = {
   id: string;
   workspace_id: string;
@@ -840,6 +850,13 @@ export type Database = {
       ops_alerts: ReadOnly<OpsAlertRow>;
       ops_snapshots: ReadOnly<OpsSnapshotRow>;
       dead_letters: ReadOnly<DeadLetterRow>;
+      global_ignored_names: {
+        Row: GlobalIgnoredNameRow;
+        /** The founders' own to add to and take from, by row-level security (step 11, F4-08). */
+        Insert: Pick<GlobalIgnoredNameRow, 'name' | 'kind'>;
+        Update: Never;
+        Relationships: [];
+      };
       metric_values: ReadOnly<MetricValueRow>;
       metric_requests: ReadOnly<MetricRequestRow>;
       checks: ReadOnly<CheckRow>;

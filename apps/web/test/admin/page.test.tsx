@@ -91,6 +91,7 @@ describe('/admin', () => {
     expect(session.requireConsentedUser).toHaveBeenCalledWith('/admin');
     expect(db.queriesOn('ops_snapshots')).toEqual([]);
     expect(db.queriesOn('dead_letters')).toEqual([]);
+    expect(db.queriesOn('global_ignored_names')).toEqual([]);
   });
 
   it('shows queues, dead letters, the balance, the day’s spend and the failure rate per engine', async () => {
@@ -260,6 +261,47 @@ describe('/admin: workspaces, pilots and plans (step 07 section 4.6)', () => {
     expect(html).toContain('Its Owner signs up and confirms their email first.');
     expect(html).toContain('<option value="IN" selected="">India</option>');
     expect(html).toContain('Create pilot workspace');
+  });
+});
+
+describe('/admin: names that are no brand in any project (step 11 section 4.4; F4-08)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    db = fakeDb();
+    server.createClient.mockResolvedValue(db.client);
+    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
+    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
+    db.on('plans', 'select', { data: PLANS, error: null });
+    for (const rpc of ['admin_workspaces', 'admin_tracking_volume', 'admin_audits'])
+      db.onRpc(rpc, { data: [], error: null });
+  });
+
+  it('lists them by what they are, each to be taken off, with a form that adds one', async () => {
+    db.on('global_ignored_names', 'select', {
+      data: [
+        { id: '1', name: 'Amazon', kind: 'marketplace' },
+        { id: '2', name: 'G2', kind: 'publisher' },
+        { id: '3', name: 'सीआरएम', kind: 'generic' },
+      ],
+      error: null,
+    });
+    const html = await render();
+    expect(html).toContain('href="#ignored-names"');
+    expect(html).toContain('Names that are no brand');
+    // What a change does, and what the list never does to a rival the agency tracks.
+    expect(html).toContain('has every tracked project’s past answers read again, at no cost');
+    expect(html).toContain('A project that tracks one of them as a rival still counts it.');
+    expect(html).toContain('All 3 names');
+    expect(html).toContain('Publishers, review sites and communities (1)');
+    expect(html).toContain('Marketplaces and shops (1)');
+    expect(html).toContain('Generic words (1)');
+    for (const name of ['Amazon', 'G2', 'सीआरएम'])
+      expect(html).toContain(`<span class="sr">Take off </span>${name}`);
+    expect(html).toContain('<option value="publisher">Publisher, review site or community</option>');
+    expect(html).toContain('Add to the list');
+    // Nothing is asked, and nothing searched, until somebody types or clicks.
+    expect(html).not.toContain('On the list already');
+    expect(html).not.toContain('<dialog');
   });
 });
 

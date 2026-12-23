@@ -5,6 +5,7 @@ import { PRODUCT } from '@cq/ui';
 import { createServerClient } from '@supabase/ssr';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { fetchAuditLog } from '../lib/admin/audits';
+import { addGlobalName, fetchGlobalNames, removeGlobalName } from '../lib/admin/ignored';
 import {
   ADMIN_MESSAGES,
   fetchOpsView,
@@ -1071,6 +1072,10 @@ describe('the founders’ console against the local Supabase (step 04 section 4.
     expect(await extendWorkspacePlan(customer.supabase, { workspaceId: nothing, days: '30' })).toEqual(
       refused,
     );
+    // Step 11's global ignore list (F4-08): empty to a customer, who can neither add nor take off.
+    expect((await fetchGlobalNames(customer.supabase)).flatMap((group) => group.names)).toEqual([]);
+    expect(await addGlobalName(customer.supabase, { name: 'Intruder', kind: 'generic' })).toEqual(refused);
+    expect((await removeGlobalName(customer.supabase, nothing)).ok).toBe(false);
   });
 });
 
