@@ -82,10 +82,10 @@ interface Run {
 }
 
 /** One closed check of the customer's prompt with the runs given, collected and extracted. */
-async function check(tx: Tx, c: Customer, runs: readonly Run[]) {
+async function check(tx: Tx, c: Customer, runs: readonly Run[], at = '2031-01-14T06:00:00Z') {
   const [row] = await tx<{ id: string }[]>`
     insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
-    values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId}, '2031-01-14T06:00:00Z', ${runs.length})
+    values (${c.ws.id}, ${c.rows.projectId}, ${c.rows.promptId}, ${at}, ${runs.length})
     returning id`;
   const links = new Map<string, string>();
   for (const run of runs) {
@@ -172,12 +172,12 @@ const behind = (
   as: Tx,
   projectId: string,
   checkIds: readonly string[],
-  { run = null as number | null, flag = null as string | null } = {},
+  { run = null as number | null, flag = null as string | null, links = null as string[] | null } = {},
 ) =>
   as<Behind[]>`
     select link_id, engine, run_index, citations, no_sources, cited_not_named, named_not_cited, total::text
     from public.answers_behind(${projectId}, ${as.array([...checkIds])}::uuid[], null, null, null, 25, 0,
-                               ${run}::smallint, ${flag})`;
+                               ${run}::smallint, ${flag}, ${links ? as.array(links) : null}::uuid[])`;
 
 describe('the answers behind a number, with permalinks and flags (section 4.5)', () => {
   it('gives each answer its link id, filters by run and by flag, and leaves out answers waiting for the LLM', async () => {
@@ -209,6 +209,29 @@ describe('the answers behind a number, with permalinks and flags (section 4.5)',
 
       const bob = await customer(tx, 'bob', 'Rival Agency');
       expect(await asUser(tx, bob.user, (as) => behind(as, alice.rows.projectId, [checkId]))).toEqual([]);
+    });
+  });
+
+  it('lists only the answers named, those that cite a site or a page, within the checks (step 12, F5-01)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const { checkId, links } = await check(tx, alice, runs(alice));
+      const { links: elsewhere } = await check(tx, alice, runs(alice), '2031-01-21T06:00:00Z');
+      const named = [links.get('chatgpt:1')!, links.get('chatgpt:3')!];
+      const read = async (filters: Parameters<typeof behind>[3]) =>
+        (await asUser(tx, alice.user, (as) => behind(as, alice.rows.projectId, [checkId], filters))).map(
+          (row) => [`${row.engine}:${row.run_index}`, row.total],
+        );
+      expect((await read({ links: named })).sort()).toEqual([
+        ['chatgpt:1', '2'],
+        ['chatgpt:3', '2'],
+      ]);
+      // Another check's answer is not listed, and the other filters still hold.
+      expect(await read({ links: [elsewhere.get('chatgpt:1')!] })).toEqual([]);
+      expect(await read({ links: named, run: 3 })).toEqual([['chatgpt:3', '1']]);
+      // A source no answer cites any more has none, which is not the same as no filter.
+      expect(await read({ links: [] })).toEqual([]);
+      expect(await read({ links: null })).toHaveLength(4);
     });
   });
 });
@@ -507,6 +530,7 @@ describe('the processed CSV’s answers: the list’s own, without their text (s
     readonly phrase?: string;
     readonly run?: number;
     readonly flag?: string;
+    readonly links?: readonly string[];
   }
   const exported = (
     as: Tx,
@@ -520,13 +544,13 @@ describe('the processed CSV’s answers: the list’s own, without their text (s
       select * from public.answers_export(${projectId}, ${as.array([...checkIds])}::uuid[],
                                           ${f.engine ?? null}::public.engine, ${f.brand ?? null}::uuid,
                                           ${f.phrase ?? null}, ${f.run ?? null}::smallint, ${f.flag ?? null},
-                                          ${limit}, ${offset})`;
+                                          ${limit}, ${offset}, ${f.links ? as.array([...f.links]) : null}::uuid[])`;
   const listed = (as: Tx, projectId: string, checkIds: readonly string[], f: Filters = {}) =>
     as<{ link_id: string }[]>`
       select link_id from public.answers_behind(${projectId}, ${as.array([...checkIds])}::uuid[],
                                                 ${f.engine ?? null}::public.engine, ${f.brand ?? null}::uuid,
                                                 ${f.phrase ?? null}, 100, 0, ${f.run ?? null}::smallint,
-                                                ${f.flag ?? null})`;
+                                                ${f.flag ?? null}, ${f.links ? as.array([...f.links]) : null}::uuid[])`;
 
   /** The runs with what the CSV must leave out: a phrase, a cited page's title, a business profile. */
   function withText(c: Customer): Run[] {
@@ -562,9 +586,10 @@ describe('the processed CSV’s answers: the list’s own, without their text (s
   it('lists the same answers as the list, for every filter, in its order, a page at a time', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const alice = await customer(tx, 'alice', 'Northlight Digital');
-      const { checkId } = await check(tx, alice, withText(alice));
+      const { checkId, links } = await check(tx, alice, withText(alice));
       const projectId = alice.rows.projectId;
       const ids = (rows: readonly Record<string, unknown>[]) => rows.map((row) => row.link_id);
+      const cited = [links.get('chatgpt:1')!, links.get('gemini:1')!];
       for (const filters of [
         {},
         { engine: 'chatgpt' },
@@ -578,6 +603,9 @@ describe('the processed CSV’s answers: the list’s own, without their text (s
         { brand: alice.rows.rivalBrandId, phrase: '  Simple   Pipeline ' },
         { brand: alice.rows.rivalBrandId, phrase: 'popular pick' },
         { brand: alice.rows.clientBrandId },
+        { links: cited },
+        { links: cited, engine: 'gemini' },
+        { links: [] },
       ] satisfies Filters[]) {
         const theirs = await asUser(tx, alice.user, (as) => listed(as, projectId, [checkId], filters));
         const ours = await asUser(tx, alice.user, (as) => exported(as, projectId, [checkId], filters));

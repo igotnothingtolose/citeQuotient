@@ -26,6 +26,16 @@ export function formatDateTime(iso: string | Date): string {
   return `${DATE_TIME.format(typeof iso === 'string' ? new Date(iso) : iso)} UTC`;
 }
 
+const DAY_MONTH = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** Days as a range, `to` left out: "6 Nov to 5 Dec 2026", "20 Dec 2026 to 18 Jan 2027". */
+export function formatDays(from: string, to: string): string {
+  const first = new Date(from);
+  const last = new Date(Date.parse(to) - 86_400_000);
+  const start = first.getUTCFullYear() === last.getUTCFullYear() ? DAY_MONTH : DATE;
+  return `${start.format(first)} to ${DATE.format(last)}`;
+}
+
 /** Up to two initials, for avatars: "Asha Rao" → "AR", "asha@example.com" → "A". */
 export function initials(nameOrEmail: string): string {
   const words = nameOrEmail

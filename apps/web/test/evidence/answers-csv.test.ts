@@ -248,6 +248,7 @@ describe('the processed CSV of the answers behind a number (section 4.7, SP-33)'
           p_flag: null,
           p_limit: 1000,
           p_offset: 0,
+          p_link_ids: null,
         },
       },
     ]);
@@ -322,6 +323,41 @@ describe('the processed CSV of the answers behind a number (section 4.7, SP-33)'
     ]);
     // Every answer, whatever page of the list the address was on.
     expect(rows(await response.text())).toHaveLength(1001);
+  });
+
+  it('lists the answers that cite a page, each in the week of its own check (step 12, F5-01)', async () => {
+    const caller = member();
+    const page = 'c0000000-0000-4000-8000-000000000001';
+    db.on('checks', 'select', table([check('w1', PROMPT, '2026-11-23T09:00:00.000Z')]));
+    db.on(
+      'source_snapshots',
+      'select',
+      table([{ project_id: PROJECT, window_from: '2026-11-06', window_to: '2026-12-06' }]),
+    );
+    db.on(
+      'source_pages',
+      'select',
+      table([
+        {
+          id: page,
+          project_id: PROJECT,
+          url: 'https://saasreviewhub.com/pipeloop-alternatives',
+          title: `PipeLoop alternatives: ${'x'.repeat(200)}`,
+          site: 'saasreviewhub.com',
+          class: 'third_party',
+          link_ids: [LINK],
+        },
+      ]),
+    );
+    db.onRpc('answers_export', { data: [exported()], error: null });
+    const response = await answersCsvResponse(caller, WS, PROJECT, params(`source=${page}`), ORIGIN);
+    expect(db.rpcCalls.map((call) => call.args)).toEqual([
+      expect.objectContaining({ p_check_ids: ['w1'], p_link_ids: [LINK] }),
+    ]);
+    expect(rows(await response.text()).map((row) => row.Week)).toEqual(['2026-11-23']);
+    expect(response.headers.get('content-disposition')).toBe(
+      `attachment; filename="corvana-crm-answers-citing-pipeloop-alternatives-${'x'.repeat(36)}-2026-11-06.csv"`,
+    );
   });
 
   it('says there is nothing to download before the first numbers, and fails without guessing', async () => {

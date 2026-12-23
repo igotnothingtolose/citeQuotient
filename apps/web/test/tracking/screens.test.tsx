@@ -312,6 +312,7 @@ describe('the answers behind a number (F2-17)', () => {
           p_offset: 0,
           p_run: null,
           p_flag: null,
+          p_link_ids: null,
         },
       },
     ]);
@@ -346,6 +347,87 @@ describe('the answers behind a number (F2-17)', () => {
     // An address with anything else is read without that filter.
     await Answers(params({ week: WEEK, flag: 'everything', run: '4' }));
     expect(db.rpcCalls[1]?.args).toMatchObject({ p_run: null, p_flag: null });
+  });
+
+  it('lists the answers that cite a site or a page over the 30 days they were counted in (F5-01)', async () => {
+    const page = 'c0000000-0000-4000-8000-000000000001';
+    const other = 'a1000000-0000-4000-8000-000000000002';
+    db.on(
+      'source_snapshots',
+      'select',
+      table([{ project_id: P, window_from: '2026-11-06', window_to: '2026-12-06' }]),
+    );
+    db.on(
+      'source_pages',
+      'select',
+      table([
+        {
+          id: page,
+          project_id: P,
+          url: 'https://www.saasreviewhub.com/pipeloop-alternatives/',
+          title: 'PipeLoop alternatives | SaaSReviewHub',
+          site: 'saasreviewhub.com',
+          class: 'third_party',
+          link_ids: [LINK],
+        },
+      ]),
+    );
+    db.on(
+      'cited_sites',
+      'select',
+      table([
+        { project_id: P, site: 'saasreviewhub.com', link_ids: [LINK, other] },
+        { project_id: P, site: 'profile:Corvana Pune', link_ids: [LINK] },
+      ]),
+    );
+    db.on(
+      'checks',
+      'select',
+      table([
+        check('w0', PROMPTS[0]!.id, '2026-11-02T09:00:00.000Z'),
+        check('w1', PROMPTS[0]!.id, '2026-11-23T09:00:00.000Z'),
+        check('w2', PROMPTS[1]!.id, '2026-11-30T09:00:00.000Z'),
+        check('b1', PROMPTS[25]!.id, '2026-11-30T09:00:00.000Z', { is_branded: true }),
+      ]),
+    );
+    db.onRpc('answers_behind', { data: [], error: null });
+
+    // A question, a week or an intent in the address says nothing here: the count had none.
+    const html = renderToStaticMarkup(
+      await Answers(params({ source: page, week: WEEK, intent: 'price', prompt: DAILY, engine: 'gemini' })),
+    );
+    expect(db.rpcCalls[0]?.args).toMatchObject({
+      p_check_ids: ['w1', 'w2'],
+      p_link_ids: [LINK],
+      p_engine: 'gemini',
+    });
+    expect(text(html)).toContain('Answers citing “PipeLoop alternatives” on Gemini');
+    expect(text(html)).toContain('Corvana · 6 Nov to 5 Dec 2026 · 0 answers · newest first');
+    expect(text(html)).toContain(
+      'No answer of these 30 days cites “PipeLoop alternatives” within these filters.',
+    );
+    expect(html).toContain(`<a class="btn" href="/w/${W}/projects/${P}/sources">`);
+
+    const site = renderToStaticMarkup(await Answers(params({ site: 'saasreviewhub.com' })));
+    expect(db.rpcCalls[1]?.args).toMatchObject({ p_link_ids: [LINK, other], p_engine: null });
+    expect(text(site)).toContain('Answers citing saasreviewhub.com');
+    expect(site).toContain(`<a class="btn" href="/w/${W}/projects/${P}/sources?tab=sites">`);
+    const profile = renderToStaticMarkup(await Answers(params({ site: 'profile:Corvana Pune' })));
+    expect(text(profile)).toContain('Answers citing the business profile “Corvana Pune”');
+
+    // A page of another project's, or one no answer cites any more, has no answers to ask for.
+    const gone = renderToStaticMarkup(
+      await Answers(params({ source: 'c0000000-0000-4000-8000-000000000009' })),
+    );
+    expect(text(gone)).toContain('No answer of these 30 days cites this page.');
+    expect(db.rpcCalls).toHaveLength(3);
+  });
+
+  it('says a source’s answers are not counted yet before the project’s first count (SP-35)', async () => {
+    db.on('source_snapshots', 'select', { data: [], error: null });
+    const html = renderToStaticMarkup(await Answers(params({ site: 'saasreviewhub.com' })));
+    expect(text(html)).toContain('Not checked yet');
+    expect(db.rpcCalls).toEqual([]);
   });
 
   it('reads the branded panel’s checks for its links, and one check’s window for a daily cell', async () => {

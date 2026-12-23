@@ -61,6 +61,7 @@ const PROJECT_PAGES: ReadonlyArray<readonly [segment: string, label: string, ico
   ['', 'Overview', 'chart'],
   ['prompts', 'Prompts', 'list'],
   ['competitors', 'Competitors', 'target'],
+  ['sources', 'Sources', 'layers'],
   ['fixes', 'Fix list', 'checksq'],
   ['reports', 'Reports', 'file'],
   ['setup', 'Project setup', 'sliders'],

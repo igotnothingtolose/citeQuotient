@@ -181,6 +181,16 @@ describe('what the answers of 30 days cite (F5-01 to F5-03, F5-06)', () => {
         { page_key: 'https://corvana.com/pricing', answers: 3, previous_answers: 1, score: 0 },
       ]);
 
+      // The client's page is cited 3 times against 1, on too few answers for a verdict (DR-02).
+      const verdictOf = async (key: string) =>
+        (
+          await tx<{ change_verdict: string | null }[]>`
+            select change_verdict from public.source_pages
+            where project_id = ${c.rows.projectId} and page_key = ${key}`
+        )[0]?.change_verdict;
+      expect(await verdictOf('https://corvana.com/pricing')).toBe('too_early_to_tell');
+      expect(await verdictOf(LIST)).toBeNull();
+
       // Behind the count of the list page: its questions, engines and the answers themselves.
       const [page] = await tx<
         { title: string; prompt_ids: string[]; engines: Engine[]; link_ids: string[] }[]

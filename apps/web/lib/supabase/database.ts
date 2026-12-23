@@ -5,17 +5,27 @@ import type {
   AuditPdfState,
   AuditState,
   CitationClass,
+  CitationKind,
   ClassifiedBy,
   Engine,
   ExtractionStatus,
+  FixPriority,
+  FixStatus,
+  FixTarget,
+  FixType,
   Language,
   Market,
+  MetricBasis,
+  PageDecider,
+  PageVerdict,
   PlanAudience,
   PlanKind,
+  SourceRequestKind,
   SourceSubtype,
   StoredBrand,
   StoredCitation,
   StoredMetricValue,
+  Verdict,
 } from '@cq/core';
 import type { EvidenceRecord } from '@cq/evidence';
 
@@ -747,6 +757,153 @@ export type ScreenshotOffer = {
 /** The flags the answers screen filters on (step 09, F3-05). */
 export type AnswerFlag = 'cited_not_named' | 'named_not_cited' | 'no_sources';
 
+/** When a project's sources were counted, over which days and which answers (step 12, DR-02). */
+export type SourceSnapshotRow = {
+  project_id: string;
+  workspace_id: string;
+  /** From this day up to, not including, `window_to` (UTC). */
+  window_from: string;
+  window_to: string;
+  answers: number;
+  previous_answers: number;
+  basis: Plain<MetricBasis>;
+  other_brands: string[];
+  computed_at: string;
+};
+
+/** A site or business profile the answers of the last 30 days cite (step 12, F5-02). */
+export type CitedSiteRow = {
+  project_id: string;
+  workspace_id: string;
+  /** The site, or `profile:<name>` for a business profile. */
+  site: string;
+  kind: CitationKind;
+  class: CitationClass;
+  subtype: SourceSubtype | null;
+  brand_id: string | null;
+  /** The tracked brands a profile in doubt may belong to. */
+  review_brand_ids: string[];
+  answers: number;
+  naming: number;
+  prompt_ids: string[];
+  engines: Engine[];
+  link_ids: string[];
+};
+
+/** A page the answers cite, with what reading it found (step 12, F5-01 to F5-06). */
+export type SourcePageRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  page_key: string;
+  url: string;
+  title: string | null;
+  host: string | null;
+  site: string;
+  class: CitationClass;
+  subtype: SourceSubtype | null;
+  answers: number;
+  /** Answers that cited it in the 30 days before; the client's own pages only. */
+  previous_answers: number | null;
+  /** Whether the change since then is more than normal swing. */
+  change_verdict: Verdict | null;
+  score: number;
+  prompt_ids: string[];
+  engines: Engine[];
+  link_ids: string[];
+  /** Null until somebody read it. */
+  verdict: PageVerdict | null;
+  decided_by: PageDecider | null;
+  reason: string | null;
+  page_kind: 'page' | 'video' | 'pdf' | null;
+  /** `readNamed` in `@cq/source-gaps` reads it. */
+  named: unknown;
+  snippet: string | null;
+  payment_note: string | null;
+  checked_at: string | null;
+  recheck_at: string | null;
+  brands_key: string | null;
+  gap_since: string | null;
+  resolved_at: string | null;
+  names_us_at: string | null;
+  names_us_by: string | null;
+};
+
+/** A check of the client's own site (step 12, F5-07 and F5-08). */
+export type SiteCheckRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  checked_at: string;
+  pages: number;
+  /** `readSiteFindings` in `@cq/source-gaps` reads it. */
+  findings: unknown;
+};
+
+/** A fix (step 12, F5-09 to F5-12). */
+export type FixRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  type: FixType;
+  title: string;
+  page_url: string | null;
+  source_page_id: string | null;
+  finding: string | null;
+  finding_note: string | null;
+  priority: FixPriority;
+  status: FixStatus;
+  owner_role: string | null;
+  owner_id: string | null;
+  due_on: string | null;
+  notes: string;
+  /** Null for a fix a site check added. */
+  created_by: string | null;
+  created_at: string;
+  /** `readFixBrief` and `readFixEvidence` in `@cq/source-gaps` read these two. */
+  brief: unknown;
+  brief_at: string | null;
+  done_at: string | null;
+  won_at: string | null;
+  won_by: string | null;
+  won_note: string | null;
+  evidence: unknown;
+  evidence_at: string | null;
+  won_supported: boolean;
+  dismissed_weeks: number | null;
+};
+
+export type FixTargetRow = {
+  fix_id: string;
+  prompt_id: string;
+  project_id: string;
+  workspace_id: string;
+  engines: Engine[] | null;
+};
+
+export type SourceRequestState = 'pending' | 'running' | 'done' | 'failed';
+
+/** What the worker is asked to do for a project's sources (step 12). */
+export type SourceRequestRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  kind: SourceRequestKind;
+  page_id: string | null;
+  fix_id: string | null;
+  fresh: boolean;
+  state: SourceRequestState;
+  requested_by: string | null;
+  attempts: number;
+  created_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+  failure: string | null;
+};
+
+/** The questions of a fix as its functions take them. */
+export type FixTargetArg = Plain<FixTarget>;
+
 export type Database = {
   public: {
     Tables: {
@@ -880,6 +1037,20 @@ export type Database = {
         Update: Never;
         Relationships: [];
       };
+      /** Step 12: counted and read by the worker; people change them through the functions below. */
+      source_snapshots: ReadOnly<SourceSnapshotRow>;
+      cited_sites: ReadOnly<CitedSiteRow>;
+      source_pages: ReadOnly<SourcePageRow>;
+      site_checks: ReadOnly<SiteCheckRow>;
+      fixes: {
+        Row: FixRow;
+        Insert: Never;
+        /** Who a fix belongs to; the rest changes through the functions below, which keep its rules. */
+        Update: Partial<Pick<FixRow, 'owner_role' | 'owner_id'>>;
+        Relationships: [];
+      };
+      fix_targets: ReadOnly<FixTargetRow>;
+      source_requests: ReadOnly<SourceRequestRow>;
       /** Step 10: started, changed and deleted only through the functions below. */
       audits: ReadOnly<AuditRow>;
       workspace_branding: {
@@ -971,6 +1142,8 @@ export type Database = {
           p_run?: number | null;
           /** Step 09: answers with this flag, once extracted. */
           p_flag?: AnswerFlag | null;
+          /** Step 12: only these answers, those that cite a site or a page. */
+          p_link_ids?: string[] | null;
         };
         Returns: AnswerBehindRow[];
       };
@@ -986,6 +1159,7 @@ export type Database = {
           p_flag?: AnswerFlag | null;
           p_limit?: number;
           p_offset?: number;
+          p_link_ids?: string[] | null;
         };
         Returns: AnswerExportRow[];
       };
@@ -1023,6 +1197,45 @@ export type Database = {
       /** "Start tracking this brand": ties the audit to the client project made from it. */
       track_audit: { Args: { p_audit_id: string; p_project_id: string }; Returns: undefined };
       delete_audit: { Args: { p_audit_id: string }; Returns: undefined };
+      /** Step 12 (F5-09): adds a fix and asks for its brief; returns the fix's id. */
+      create_fix: {
+        Args: {
+          p_project_id: string;
+          p_type: FixType;
+          p_title: string;
+          p_targets?: FixTargetArg[];
+          p_page_id?: string | null;
+          p_page_url?: string | null;
+          p_owner_role?: string | null;
+          p_owner_id?: string | null;
+          p_due_on?: string | null;
+          p_notes?: string | null;
+        };
+        Returns: string;
+      };
+      /** Without `p_targets` its questions stay; once it is done they are settled (S12-09). */
+      update_fix: {
+        Args: {
+          p_fix_id: string;
+          p_title: string;
+          p_page_url: string | null;
+          p_due_on: string | null;
+          p_notes: string;
+          p_targets?: FixTargetArg[] | null;
+        };
+        Returns: undefined;
+      };
+      /** "Won" needs the evidence or a note (F5-11). */
+      set_fix_status: {
+        Args: { p_fix_id: string; p_status: FixStatus; p_note?: string | null };
+        Returns: undefined;
+      };
+      dismiss_fix_suggestion: { Args: { p_fix_id: string }; Returns: undefined };
+      request_fix_brief: { Args: { p_fix_id: string }; Returns: undefined };
+      /** A person's "names us", or taking it back (F5-05). */
+      mark_page_names_us: { Args: { p_page_id: string; p_names: boolean }; Returns: undefined };
+      request_page_check: { Args: { p_page_id: string }; Returns: undefined };
+      request_site_check: { Args: { p_project_id: string }; Returns: undefined };
       /** Founders only. */
       admin_audits: { Args: Record<PropertyKey, never>; Returns: AdminAuditRow[] };
       /** Founders only: a trial or pilot runs some days longer. */
@@ -1053,6 +1266,13 @@ export type Database = {
       extraction_status: ExtractionStatus;
       audit_state: AuditState;
       audit_pdf_state: AuditPdfState;
+      fix_type: FixType;
+      fix_status: FixStatus;
+      fix_priority: FixPriority;
+      page_verdict: PageVerdict;
+      page_decider: PageDecider;
+      source_request_kind: SourceRequestKind;
+      source_request_state: SourceRequestState;
     };
     CompositeTypes: Never;
   };
