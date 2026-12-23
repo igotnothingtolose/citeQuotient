@@ -37,9 +37,12 @@ async function dbNow(tx: Tx): Promise<Date> {
   return row!.now;
 }
 
-/** Requests a local database already holds are set aside for this transaction. */
-const setAside = (tx: Tx) =>
-  tx`update public.setup_requests set state = 'failed', finished_at = now() where state in ('pending', 'running')`;
+/** Requests a local database already holds are set aside for this transaction: the first thing it does. */
+async function setAside(tx: Tx): Promise<void> {
+  // What other suites commit from here on stays out of its sight.
+  await tx`set transaction isolation level repeatable read`;
+  await tx`update public.setup_requests set state = 'failed', finished_at = now() where state in ('pending', 'running')`;
+}
 
 async function team(tx: Tx) {
   const priya = await createUser(tx, 'priya');
