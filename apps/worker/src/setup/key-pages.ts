@@ -19,10 +19,11 @@ export interface KeyPage extends FactPageRead {
   readonly missing: boolean;
 }
 
-const readable = (page: PageRead): boolean =>
+export const readable = (page: PageRead): boolean =>
   page.status === 'ok' && page.text !== null && page.text.trim() !== '';
 
-const markupOf = (page: PageRead): readonly unknown[] | null => {
+/** A page's structured data; null when only its text reached us. */
+export const markupOf = (page: PageRead): readonly unknown[] | null => {
   const jsonLd = page.jsonLd ?? [];
   return page.method === 'own' || jsonLd.length > 0 ? jsonLd : null;
 };
