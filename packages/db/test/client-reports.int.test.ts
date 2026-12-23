@@ -879,11 +879,13 @@ describe('branding and files (F6-01, SP-33)', () => {
                      values (${a.workspaceId}, ${sender}, ${reply})
                      on conflict (workspace_id) do update set sender_name = excluded.sender_name, reply_to = excluded.reply_to`,
         );
+      const saved = () =>
+        tx`select sender_name, reply_to from public.workspace_branding where workspace_id = ${a.workspaceId}`;
       await expect(set(member, 'Northlight', 'hello@northlight.example')).rejects.toThrow(
         /row-level security/,
       );
       await set(a.user, '  Northlight   Digital ', ' Hello@Northlight.example ');
-      expect(await tx`select sender_name, reply_to from public.workspace_branding`).toEqual([
+      expect(await saved()).toEqual([
         { sender_name: 'Northlight Digital', reply_to: 'hello@northlight.example' },
       ]);
       // Nothing that could make the From line name another address.
@@ -893,9 +895,7 @@ describe('branding and files (F6-01, SP-33)', () => {
         /workspace_branding_reply_to/,
       );
       await set(a.user, ' ', '');
-      expect(await tx`select sender_name, reply_to from public.workspace_branding`).toEqual([
-        { sender_name: null, reply_to: null },
-      ]);
+      expect(await saved()).toEqual([{ sender_name: null, reply_to: null }]);
     });
   });
 
