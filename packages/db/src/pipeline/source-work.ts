@@ -17,6 +17,7 @@ import {
 } from '@cq/core';
 import { atomic, HOUR_MS, iso, json, MINUTE_MS, type Db } from './db';
 import type { MeteredCall } from './extractions';
+import { isTracked, projectSourceWindows } from './sources';
 
 /*
  * The work source gaps ask of the worker (step 12): a cited page to read (F5-04, F5-05), the client's
@@ -117,8 +118,8 @@ export async function filePageChecks(
 
 /**
  * Asks for the monthly check of every client's own site (section 4.4), from the 1st of the month
- * (UTC): the active projects of an earlier month whose site was not checked since. One that failed is
- * asked for again the next day. Returns how many were asked for.
+ * (UTC): the tracked projects of an earlier month whose site was not checked since. One that failed
+ * is asked for again the next day. Returns how many were asked for.
  */
 export async function fileSiteChecks(db: Db, now: Date): Promise<number> {
   const month = iso(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)));
@@ -127,7 +128,7 @@ export async function fileSiteChecks(db: Db, now: Date): Promise<number> {
     select p.workspace_id, p.id, 'site_check', ${iso(now)}
     from public.projects p
     join public.workspaces w on w.id = p.workspace_id and w.status = 'active'
-    where p.kind = 'tracking' and p.status = 'active' and p.created_at < ${month}::timestamptz
+    where p.kind = 'tracking' and ${isTracked(db)} and p.created_at < ${month}::timestamptz
       and exists (select 1 from public.project_domains d where d.project_id = p.id)
       and exists (select 1 from public.brands b
                   where b.project_id = p.id and b.role = 'client' and b.parent_brand_id is null)
@@ -441,7 +442,7 @@ export interface SiteOfProject {
     readonly title: string | null;
     readonly prompts: readonly string[];
   }[];
-  /** What the answers of the last 30 days say against the facts sheet, and to which questions. */
+  /** What the answers of its 30 days say against the facts sheet, and to which questions. */
   readonly claims: readonly {
     readonly field: FactField;
     readonly value: string;
@@ -467,6 +468,7 @@ export async function siteOfProject(db: Db, projectId: string, now: Date): Promi
     select url, title, prompt_ids as prompts from public.source_pages
     where project_id = ${projectId} and class = 'own' and answers > 0
     order by answers desc, url`;
+  const { current } = await projectSourceWindows(db, projectId, now);
   const claims = await db<SiteOfProject['claims'][number][]>`
     with recursive versions as (
       select id, id as head, supersedes_id from public.prompts
@@ -481,7 +483,7 @@ export async function siteOfProject(db: Db, projectId: string, now: Date): Promi
     join public.answer_links l on l.check_id = c.id
     join public.extractions e on e.answer_id = l.answer_id and e.project_id = l.project_id
     cross join lateral jsonb_array_elements(e.claims) as x(item)
-    where c.project_id = ${projectId} and c.scheduled_for >= ${daysBefore(now, SOURCE_DAYS)}::timestamptz
+    where c.project_id = ${projectId} and c.scheduled_for >= ${`${current.from}T00:00:00Z`}::timestamptz
       and x.item->>'contradicts' = 'true'
     group by 1, 2
     order by 1, 2`;

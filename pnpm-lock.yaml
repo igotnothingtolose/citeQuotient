@@ -869,6 +869,9 @@ importers:
       '@cq/fixture-tools':
         specifier: workspace:*
         version: link:../fixtures
+      '@cq/source-gaps':
+        specifier: workspace:*
+        version: link:../../packages/source-gaps
       '@cq/ui':
         specifier: workspace:*
         version: link:../../packages/ui

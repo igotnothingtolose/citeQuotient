@@ -1,6 +1,7 @@
 import {
   METRIC_STATE_LABELS,
   SITE_LABEL_NAMES,
+  SOURCE_DAYS,
   VERDICT_LABELS,
   formatCount,
   formatMetric,
@@ -154,6 +155,21 @@ export const ownLines = (pages: readonly CountedPage[]): OwnLine[] =>
       verdict: page.change_verdict === null ? '' : VERDICT_LABELS[page.change_verdict],
     };
   });
+
+/** A client that is tracked is counted every week, and a check can take a day or two to close. */
+const COUNTED_WITHIN_MS = 10 * 86_400_000;
+
+/**
+ * The days the counts cover: "last 30 days", or "30 days to 5 Dec 2026" once they stand still, as they
+ * do for a client nobody checks any more (S12-43).
+ */
+export function daysWords(snapshot: Pick<SourceSnapshotRow, 'window_to'> | null, now: Date): string {
+  if (!snapshot) return `last ${SOURCE_DAYS} days`;
+  const end = Date.parse(snapshot.window_to);
+  return now.getTime() - end < COUNTED_WITHIN_MS
+    ? `last ${SOURCE_DAYS} days`
+    : `${SOURCE_DAYS} days to ${formatDate(new Date(end - 86_400_000))}`;
+}
 
 /** How many answers each of the two windows had, which a change is read against (S12-01). */
 export const windowsWords = ({

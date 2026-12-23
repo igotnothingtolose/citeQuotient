@@ -46,7 +46,7 @@ Never edit or delete a migration once it is merged: add a new one. CI fails when
 
 `pnpm metrics:recompute --project demo-crm-india` computes and stores a demo project's metric values (step 06) and sets them beside the stored answers' `summary.csv`; `pnpm noise:estimate` measures ρ and σ from the weekly checks in the local database. With `pnpm dev` running, the worker computes a project's week on its own a minute after its checks close or their extractions change. `tools/seed/README.md` describes both commands.
 
-`pnpm seed:spec` writes the acceptance fixtures of steps 08 and 11 into the seeded Northlight workspace: two weeks of checks for its four clients that show both steps' section 5 numbers on the tracking screens and on Corvana's Competitors page, and a Growth-sized project whose planned volume the internal console shows at `/admin#volume`. Run it again after every `pnpm seed`. Nothing is sent to DataForSEO or an LLM.
+`pnpm seed:spec` writes the acceptance fixtures of steps 08, 11 and 12: two weeks of checks for the seeded Northlight workspace's four clients that show the first two steps' section 5 numbers on the tracking screens and on Corvana's Competitors page; a workspace of its own, Lanternfish Digital, whose Sources and Fix list screens show step 12's; and a Growth-sized project whose planned volume the internal console shows at `/admin#volume`. Run it again after every `pnpm seed`. Nothing is fetched, and nothing is sent to DataForSEO or an LLM.
 
 ## Signing in locally
 

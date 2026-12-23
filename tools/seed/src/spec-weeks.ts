@@ -35,7 +35,8 @@ export interface SpecWeeksData {
 const idOf = (project: number, brand: number) =>
   `5bec0000-0000-4000-8000-${String(project).padStart(4, '0')}${String(brand).padStart(8, '0')}`;
 
-function brandRefs(project: ProjectSpec, index: number): SpecBrandRef[] {
+/** A project's brands under made-up ids, the client first. */
+export function brandRefs(project: ProjectSpec, index: number): SpecBrandRef[] {
   return [
     { id: idOf(index, 0), name: project.client.name, role: 'client', domains: project.domains },
     ...project.rivals.map((rival, at): SpecBrandRef => ({
@@ -48,7 +49,7 @@ function brandRefs(project: ProjectSpec, index: number): SpecBrandRef[] {
 }
 
 /** A week's checks as the metrics job reads them. */
-function checkInputs(checks: readonly SpecCheck[], week: string): CheckInput[] {
+export function checkInputs(checks: readonly SpecCheck[], week: string): CheckInput[] {
   return checks
     .filter((check) => check.week === week)
     .map((check) => ({

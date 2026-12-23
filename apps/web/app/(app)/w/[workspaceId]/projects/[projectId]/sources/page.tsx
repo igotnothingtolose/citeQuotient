@@ -24,6 +24,7 @@ import {
 import { nextSiteCheck, siteCheckView } from '../../../../../../../lib/sources/site-check';
 import {
   citationShareView,
+  daysWords,
   ownLines,
   pageLines,
   profilesInDoubt,
@@ -34,6 +35,7 @@ import { createClient } from '../../../../../../../lib/supabase/server';
 import { fetchMetricWeeks, fetchRows, fetchUpdating } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
 import { clientOf, fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
+import { getPlanUsage } from '../../../../../../../lib/workspaces/plans';
 import { fetchPromptVersions, requireProject } from '../../../../../../../lib/workspaces/projects';
 import { topRivals } from '../../../../../../../lib/workspaces/rivals';
 import { Icon } from '../../../../../shell/icons';
@@ -48,8 +50,8 @@ export const metadata: Metadata = { title: 'Sources' };
 
 /**
  * The Sources screen (step 12; F5-01 to F5-08, F5-13): the pages answers cite, whom they help, and what
- * the client's own site lacks. Every count was made by the metric layer over the last 30 days and stored
- * by the worker (SP-34), and opens the answers it counts (F2-17).
+ * the client's own site lacks. Every count was made by the metric layer over 30 days and stored by the
+ * worker (SP-34), and opens the answers it counts (F2-17).
  */
 export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/sources'>) {
   const { workspaceId, projectId } = await props.params;
@@ -61,10 +63,13 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
   const project = await requireProject(workspace.id, projectId);
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const supabase = await createClient();
-  const [brands, snapshot] = await Promise.all([
+  const [brands, snapshot, plan] = await Promise.all([
     fetchTrackedBrands(supabase, workspace.id, project.id),
     fetchSnapshot(supabase, project.id),
+    getPlanUsage(workspace.id),
   ]);
+  // As the schedule sees it: nothing is checked for a paused client, or once the trial is over (S07-04).
+  const tracked = project.status === 'active' && plan.tracking && !plan.ended;
   const client = clientOf(brands);
   const now = new Date();
   const brand = client
@@ -100,7 +105,7 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
                 }
               : null
           }
-          next={nextSiteCheck(now)}
+          next={tracked ? nextSiteCheck(now) : null}
           asked={askedOf(requests, check?.checked_at ?? null, now)}
         />
       );
@@ -110,13 +115,15 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
       return (
         <div className="card">
           <Empty title={client ? 'No data yet' : 'No client brand yet'}>
-            {client ? (
+            {!client ? (
+              'Sources are read for a client, so they start once the project has one.'
+            ) : tracked ? (
               <>
                 The pages answers cite appear after the first check, at <LocalTime iso={next.toISOString()} />
                 .
               </>
             ) : (
-              'Sources are read for a client, so they start once the project has one.'
+              'The pages answers cite appear after the first check, once the client is tracked.'
             )}
           </Empty>
         </div>
@@ -195,6 +202,7 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
         domain={project.domain}
         share={citationShareView(share, brand)}
         lines={ownLines(pages)}
+        days={daysWords(snapshot, now)}
         windows={windowsWords(snapshot)}
       />
     );
@@ -205,7 +213,7 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
     <div className="wrap">
       <PageHead
         title="Sources"
-        sub={`Pages AI cites for ${project.name}’s questions over the last 30 days, who they help, and what to fix on ${project.domain ?? 'its site'}.`}
+        sub={`Pages AI cites for ${project.name}’s questions over the ${daysWords(snapshot, now)}, who they help, and what to fix on ${project.domain ?? 'its site'}.`}
       />
       <nav className="tabs" aria-label="Sources">
         {SOURCE_TABS.map((name) => (

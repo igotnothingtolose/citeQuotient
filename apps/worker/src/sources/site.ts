@@ -1,7 +1,8 @@
-import { claimKey, lostPrompts, rivalSummary, sourceWindows, type StoredCell } from '@cq/core';
+import { claimKey, lostPrompts, rivalSummary, type StoredCell } from '@cq/core';
 import {
   failSourceRequest,
   latestPromptCells,
+  projectSourceWindows,
   siteOfProject,
   storeSiteCheck,
   type ClaimedSourceRequest,
@@ -157,9 +158,11 @@ async function compareFacts(
   return { compared: settled.length, conflicts: settled.flat() };
 }
 
-/** Who wins which question now, by each question's latest check in the last 30 days (F5-06). */
-export const cellsNow = (db: Db, projectId: string, now: Date): Promise<StoredCell[]> =>
-  latestPromptCells(db, projectId, new Date(`${sourceWindows(now).current.from}T00:00:00Z`));
+/** Who wins which question now, by each question's latest check in the 30 days it is counted over (F5-06). */
+export async function cellsNow(db: Db, projectId: string, now: Date): Promise<StoredCell[]> {
+  const { current } = await projectSourceWindows(db, projectId, now);
+  return latestPromptCells(db, projectId, new Date(`${current.from}T00:00:00Z`));
+}
 
 /** The project's rivals, the one that wins most of its questions first. */
 export function rivalsByWins(

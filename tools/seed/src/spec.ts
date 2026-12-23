@@ -710,7 +710,8 @@ export interface SpecAnswer {
 }
 
 export interface SpecCheck {
-  readonly week: SpecWeek;
+  /** The Monday it belongs to, `YYYY-MM-DD`. */
+  readonly week: string;
   readonly prompt: string;
   readonly branded: boolean;
   /** Every engine × run, in engine then run order. */
@@ -1073,11 +1074,21 @@ const INTROS: Readonly<Record<Engine, string>> = {
   ai_mode: 'People often compare these:',
 };
 
-const TONE_WORDS: Readonly<Record<Sentiment, string>> = {
+export const TONE_WORDS: Readonly<Record<Sentiment, string>> = {
   positive: 'well reviewed by its users',
   neutral: 'a common choice',
   negative: 'mixed reviews on support',
 };
+
+/** An answer's text: the options in order, each with what it says of it, then what follows them. */
+export const answerText = (
+  engine: Engine,
+  options: readonly { readonly name: string; readonly words: string }[],
+  after = '',
+): string =>
+  `${INTROS[engine]}\n\n${options
+    .map(({ name, words }, index) => `${index + 1}. **${name}**: ${words}.\n`)
+    .join('')}\n${after}Check current prices before deciding.`;
 
 /** The answer's text: the brands as a list, in order, then the sites it recommends by name. */
 function writeAnswer(
@@ -1087,17 +1098,17 @@ function writeAnswer(
 ): string {
   if (slot.brands.length === 0)
     return 'It depends on what you need and your budget. Compare a few options before choosing.';
-  const options = slot.brands.filter((brand) => !publishers.includes(brand));
-  const lines = options.map((brand, index) => {
-    const mention = mentions.get(brand)!;
-    const words = mention.phrases.length > 0 ? mention.phrases.join(', ') : TONE_WORDS[mention.sentiment];
-    return `${index + 1}. **${slot.writtenAs.get(brand) ?? brand}**: ${words}.\n`;
-  });
+  const options = slot.brands
+    .filter((brand) => !publishers.includes(brand))
+    .map((brand) => {
+      const mention = mentions.get(brand)!;
+      const words = mention.phrases.length > 0 ? mention.phrases.join(', ') : TONE_WORDS[mention.sentiment];
+      return { name: slot.writtenAs.get(brand) ?? brand, words };
+    });
   const compared = slot.brands
     .filter((brand) => publishers.includes(brand))
     .map((brand) => `${brand} compares them side by side. `);
-  const intro = `${INTROS[slot.engine]}\n\n`;
-  return `${intro}${lines.join('')}\n${compared.join('')}Check current prices before deciding.`;
+  return answerText(slot.engine, options, compared.join(''));
 }
 
 const slug = (text: string): string =>
@@ -1146,7 +1157,7 @@ function citationsOf(
  * its agency took off the queue (`projectForExtraction` reads the same from the database).
  */
 export function specProject(
-  client: SpecClient,
+  client: Pick<SpecClient, 'setAside'>,
   project: ProjectSpec,
   brands: readonly SpecBrandRef[],
 ): ExtractionProject {
@@ -1172,8 +1183,11 @@ export function specProject(
 }
 
 /** The project's extractor, knowing the fixture's sites as the classifier would have cached them. */
-export const specExtractor = (project: ExtractionProject): ProjectExtractor => {
-  const learned = new Map(SPEC_LEARNED_SITES.map((site) => [site.site, site]));
+export const specExtractor = (
+  project: ExtractionProject,
+  sites: readonly LearnedSite[] = SPEC_LEARNED_SITES,
+): ProjectExtractor => {
+  const learned = new Map(sites.map((site) => [site.site, site]));
   return new ProjectExtractor(project, {
     learned: (host) => {
       const site = learned.get(host);
@@ -1181,6 +1195,39 @@ export const specExtractor = (project: ExtractionProject): ProjectExtractor => {
     },
   });
 };
+
+/** An answer that came back, with what a model would have said of it, read by the project's extractor. */
+export function specAnswer(
+  extractor: ProjectExtractor,
+  answer: Pick<SpecAnswer, 'engine' | 'run' | 'markdown' | 'citations'>,
+  week: string,
+  said: readonly {
+    readonly name: string;
+    readonly brandId: string | null;
+    readonly sentiment: Sentiment;
+    readonly phrases: readonly string[];
+  }[],
+): SpecAnswer {
+  const { engine, markdown, citations } = answer;
+  const extraction = extractor.remap(
+    { engine, markdown, citations, providerBrandEntities: [], capturedOn: week },
+    {
+      skipped: false,
+      calls: [],
+      output: { brands: said, claims: [] },
+      factsHash: extractor.factsHash,
+      failure: null,
+      answeredBy: null,
+    },
+    'complete',
+  );
+  return {
+    ...answer,
+    status: 'ok',
+    modelLabel: SPEC_MODEL_LABELS[engine],
+    extraction: extractionRecord(extraction),
+  };
+}
 
 /**
  * Every check of one client's fixture: both weeks, every prompt, every engine and run. Each answer
@@ -1247,27 +1294,12 @@ export function specChecks(
               const brandId = brands.find((brand) => brand.name === name)?.id ?? null;
               return { name: slot.writtenAs.get(name) ?? name, brandId, sentiment, phrases };
             });
-            const extraction = extractor.remap(
-              { engine: slot.engine, markdown, citations, providerBrandEntities: [], capturedOn: week },
-              {
-                skipped: false,
-                calls: [],
-                output: { brands: said, claims: [] },
-                factsHash: extractor.factsHash,
-                failure: null,
-                answeredBy: null,
-              },
-              'complete',
+            return specAnswer(
+              extractor,
+              { engine: slot.engine, run: slot.run, markdown, citations },
+              week,
+              said,
             );
-            return {
-              engine: slot.engine,
-              run: slot.run,
-              status: 'ok',
-              modelLabel: SPEC_MODEL_LABELS[slot.engine],
-              markdown,
-              citations,
-              extraction: extractionRecord(extraction),
-            };
           });
         checks.push({ week, prompt, branded: scope === 'branded', answers });
       }

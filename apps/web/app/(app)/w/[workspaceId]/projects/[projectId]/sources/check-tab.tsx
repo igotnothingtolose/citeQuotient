@@ -55,8 +55,8 @@ export function CheckTab({
   domain: string | null;
   /** Null before the first check. */
   check: { readonly checkedAt: string; readonly pages: number; readonly view: SiteCheckView } | null;
-  /** When the schedule checks next. */
-  next: Date;
+  /** When the schedule checks next; null for a client that is not tracked: paused, or its trial over. */
+  next: Date | null;
   asked: Asked;
 }) {
   const { base, brand } = tab;
@@ -90,7 +90,10 @@ export function CheckTab({
         <div className="card">
           <Empty title="Site check runs on the 1st" actions={again}>
             The monthly check reads about 10 key pages on {site}: comparison page, FAQ, schema, facts, AI
-            crawler access and freshness. The next runs on {formatDate(next)}.
+            crawler access and freshness.{' '}
+            {next
+              ? `The next runs on ${formatDate(next)}.`
+              : 'It does not run while the client is not tracked.'}
           </Empty>
         </div>
       </>
@@ -103,7 +106,8 @@ export function CheckTab({
       <div className="row between mb16">
         <p className="secsub" style={{ margin: 0 }}>
           Monthly check of {formatCount(check.pages)} key {check.pages === 1 ? 'page' : 'pages'} on {site}.
-          Last run {formatDate(check.checkedAt)}; next {formatDate(next)}.
+          Last run {formatDate(check.checkedAt)};{' '}
+          {next ? `next ${formatDate(next)}` : 'no next one while the client is not tracked'}.
         </p>
         {again}
       </div>

@@ -63,8 +63,8 @@ export async function countSources(
     try {
       const counted = await computeSources(db, due.projectId, deps.now(), pageKey, noise);
       run.projects += 1;
-      // A paused project's pages wait until it goes on.
-      const project = counted && due.active ? await sourceProject(db, due.projectId) : null;
+      // The pages of a project that is not tracked now wait until it goes on.
+      const project = counted && due.tracked ? await sourceProject(db, due.projectId) : null;
       if (project)
         run.pages += await filePageChecks(
           db,

@@ -30,6 +30,17 @@ export interface SeedSummary {
   reports: string[];
 }
 
+export const emptySummary = (): SeedSummary => ({
+  workspaces: 0,
+  projects: 0,
+  brands: 0,
+  aliases: 0,
+  facts: 0,
+  prompts: 0,
+  people: 0,
+  reports: [],
+});
+
 /**
  * Acts as `userId` for the rest of the transaction, so the database functions run for them and
  * the audit log names them, as it would for a person using the app.
@@ -193,16 +204,7 @@ export async function writeSeed(
   people: Readonly<Record<PersonKey, string>>,
   workspaces: readonly WorkspaceSpec[],
 ): Promise<SeedSummary> {
-  const summary: SeedSummary = {
-    workspaces: 0,
-    projects: 0,
-    brands: 0,
-    aliases: 0,
-    facts: 0,
-    prompts: 0,
-    people: Object.keys(PEOPLE).length,
-    reports: [],
-  };
+  const summary: SeedSummary = { ...emptySummary(), people: Object.keys(PEOPLE).length };
   await sql.begin(async (tx) => {
     const owners = [...new Set(workspaces.map((spec) => people[spec.owner]))];
     await tx`

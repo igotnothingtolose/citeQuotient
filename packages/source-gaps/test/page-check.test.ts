@@ -25,8 +25,8 @@ describe('the check of a cited page (F5-05)', () => {
       title: 'PipeLoop alternatives',
     }).check;
     expect(hub.verdict).toBe('rivals_not_you');
-    // What the text says proves more than the title.
-    expect(hub.named.map((named) => named.name)).toEqual(['Briskly', 'Salesmint', 'PipeLoop']);
+    // The page offers these two in place of the brand in its title.
+    expect(hub.named.map((named) => named.name)).toEqual(['Briskly', 'Salesmint']);
     expect(hub.snippet).toBe('Briskly and Salesmint are the closest picks for small teams.');
 
     const thread = read('Which CRM do you use for a small sales team?', {
@@ -37,6 +37,29 @@ describe('the check of a cited page (F5-05)', () => {
     }).check;
     expect(thread.verdict).toBe('rivals_not_you');
     expect(thread.snippet).toBe('We moved from spreadsheets to PipeLoop last year.');
+  });
+
+  it('lists whom a page of alternatives offers, not the rival it offers them for', () => {
+    const named = (title: string, text = 'Looking past PipeLoop? Try Briskly or Salesmint.') =>
+      read(text, { title }).check.named.map((brand) => brand.name);
+    for (const title of [
+      'PipeLoop alternatives',
+      'The 9 best PipeLoop CRM alternatives in 2026',
+      'Top alternatives to PipeLoop',
+      'PipeLoop competitors, compared',
+      'PipeLoop alternatives to consider this year',
+      'PipeLoop के विकल्प',
+    ])
+      expect(named(title), title).toEqual(['Briskly', 'Salesmint']);
+    expect(named('Is PipeLoop a good alternative to Salesmint?')).toEqual(['PipeLoop', 'Briskly']);
+    expect(named('Briskly: the best PipeLoop alternative')).toEqual(['Briskly', 'Salesmint']);
+    // A rival a page is about is named like any other, and so is one whose alternatives nobody tracks.
+    expect(named('PipeLoop review')).toEqual(['PipeLoop', 'Briskly', 'Salesmint']);
+    expect(named('PipeLoop vs Briskly: the alternatives')).toEqual(['PipeLoop', 'Briskly', 'Salesmint']);
+    expect(read('Ledgerly does it for less.', { title: 'PipeLoop alternatives' }).check).toMatchObject({
+      verdict: 'rivals_not_you',
+      named: [{ name: 'PipeLoop' }, { name: 'Ledgerly' }],
+    });
   });
 
   it('never says so of a page that names the client, in its text, its title or its address', () => {

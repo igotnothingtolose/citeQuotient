@@ -137,6 +137,10 @@ export function fixPill(fixes: readonly FixOfSource[]): (FixPill & { readonly op
   };
 }
 
+/** Whether a fix still to be done has its brief: the next step for its page is to open it. */
+const briefReady = (fixes: readonly FixOfSource[]): boolean =>
+  fixes.some(({ status, brief_at }) => (status === 'todo' || status === 'in_progress') && brief_at !== null);
+
 const NAMES = { gap: 'No', not_sure: 'Not sure', not_checked: 'Not checked' } as const;
 
 function gapCard(page: ReadPage, { brand, software, fixes, requests, now }: GapContext): GapCard {
@@ -144,7 +148,8 @@ function gapCard(page: ReadPage, { brand, software, fixes, requests, now }: GapC
     page.verdict === 'rivals_not_you' ? 'gap' : page.verdict === 'not_sure' ? 'not_sure' : 'not_checked';
   const named = readNamed(page.named).map((each) => each.name);
   const beside = state === 'not_checked' ? null : titleOnlyWords(page.page_kind);
-  const pill = fixPill(fixes.filter((fix) => fix.source_page_id === page.id));
+  const own = fixes.filter((fix) => fix.source_page_id === page.id);
+  const pill = fixPill(own);
   return {
     id: page.id,
     title: page.title === null ? shortUrl(page.url) : ownTitle(page.title, page.site),
@@ -164,7 +169,7 @@ function gapCard(page: ReadPage, { brand, software, fixes, requests, now }: GapC
     ],
     suggested:
       state === 'gap'
-        ? suggestedAction(page, software)
+        ? `${suggestedAction(page, software)}${briefReady(own) ? '; brief ready' : ''}`
         : state === 'not_sure'
           ? `${CHECK_BY_HAND}: mark it if it names ${brand}, or create a fix if it does not`
           : `${CHECK_BY_HAND}, and mark it if it names ${brand}`,
