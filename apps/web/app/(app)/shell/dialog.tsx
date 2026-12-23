@@ -10,18 +10,26 @@ export function Modal({
   title,
   children,
   footer,
+  wide = false,
   onClose,
 }: {
   dialogRef: RefObject<HTMLDialogElement | null>;
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** For a form with more than a few fields. */
+  wide?: boolean;
   /** However it closed: its buttons, Escape or the page. */
   onClose?: () => void;
 }) {
   const titleId = useId();
   return (
-    <dialog ref={dialogRef} className="modal" aria-labelledby={titleId} onClose={onClose}>
+    <dialog
+      ref={dialogRef}
+      className={wide ? 'modal wide' : 'modal'}
+      aria-labelledby={titleId}
+      onClose={onClose}
+    >
       <div className="modal-h">
         <h3 id={titleId}>{title}</h3>
         <button

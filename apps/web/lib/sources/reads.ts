@@ -1,19 +1,22 @@
+import { FIX_STATUSES, isOpenFix, type SourceRequestKind } from '@cq/core';
 import { ownTitle } from '@cq/source-gaps/words';
 import type {
   CitedSiteRow,
   FixRow,
+  FixTargetRow,
   SiteCheckRow,
   SourcePageRow,
   SourceRequestRow,
   SourceSnapshotRow,
+  WorkspacePersonRow,
 } from '../supabase/database';
 import type { AppSupabase } from '../supabase/server';
 import type { SourceTab } from './address';
 
 /*
- * What the Sources screen reads (step 12), with the signed-in person's session (SP-05): the counts the
- * worker made with the metric layer (SP-34), what it found on each page and on the client's own site,
- * and what it has been asked to do. A screen computes none of it again.
+ * What the Sources screen and the fix list read (step 12), with the signed-in person's session (SP-05):
+ * the counts the worker made with the metric layer (SP-34), what it found on each page and on the
+ * client's own site, the fixes, and what it has been asked to do. A screen computes none of it again.
  */
 
 /** Rows per request: the Data API returns at most 1,000. */
@@ -214,22 +217,145 @@ export type RequestOfSource = Pick<
   'page_id' | 'state' | 'requested_by' | 'fresh' | 'created_at' | 'finished_at' | 'failure'
 >;
 
-/** What was asked of the worker for a project's pages, or for its own site, the newest first. */
+/**
+ * What was asked of the worker for a project's pages, its own site, or a fix's brief, the newest first.
+ */
 export const fetchRequests = (
   supabase: AppSupabase,
   projectId: string,
-  kind: 'page_check' | 'site_check',
+  kind: SourceRequestKind,
+  fixId?: string,
 ): Promise<RequestOfSource[]> =>
-  all('source requests', (from, to) =>
-    supabase
+  all('source requests', (from, to) => {
+    const asked = supabase
       .from('source_requests')
       .select('page_id, state, requested_by, fresh, created_at, finished_at, failure')
       .eq('project_id', projectId)
-      .eq('kind', kind)
+      .eq('kind', kind);
+    return (fixId === undefined ? asked : asked.eq('fix_id', fixId))
+      .order('created_at', { ascending: false })
+      .order('id')
+      .range(from, to);
+  });
+
+// The fix list --------------------------------------------------------------------------------------
+
+/** A fix as the list shows it. Its brief is read with the one that is open. */
+export type FixOfList = Pick<
+  FixRow,
+  | 'id'
+  | 'type'
+  | 'title'
+  | 'page_url'
+  | 'source_page_id'
+  | 'finding_note'
+  | 'priority'
+  | 'status'
+  | 'owner_role'
+  | 'owner_id'
+  | 'due_on'
+  | 'notes'
+  | 'created_at'
+  | 'done_at'
+  | 'won_at'
+  | 'won_note'
+  | 'evidence'
+  | 'won_supported'
+  | 'dismissed_weeks'
+>;
+
+/** A project's fixes, the newest first; `fixLines` puts them in the order the list shows. */
+export const fetchFixes = (supabase: AppSupabase, projectId: string): Promise<FixOfList[]> =>
+  all('fixes', (from, to) =>
+    supabase
+      .from('fixes')
+      .select(
+        'id, type, title, page_url, source_page_id, finding_note, priority, status, owner_role, owner_id, due_on, notes, created_at, done_at, won_at, won_note, evidence, won_supported, dismissed_weeks',
+      )
+      .eq('project_id', projectId)
       .order('created_at', { ascending: false })
       .order('id')
       .range(from, to),
   );
+
+export type TargetOfFix = Pick<FixTargetRow, 'fix_id' | 'prompt_id' | 'engines'>;
+
+/** The questions of a project's fixes, each as it is asked now (F5-09). */
+export const fetchFixTargets = (supabase: AppSupabase, projectId: string): Promise<TargetOfFix[]> =>
+  all('target questions', (from, to) =>
+    supabase
+      .from('fix_targets')
+      .select('fix_id, prompt_id, engines')
+      .eq('project_id', projectId)
+      .order('fix_id')
+      .order('prompt_id')
+      .range(from, to),
+  );
+
+/** The brief of one fix, and when it was written; null until it is (F5-10). */
+export async function fetchBrief(
+  supabase: AppSupabase,
+  projectId: string,
+  fixId: string,
+): Promise<Pick<FixRow, 'brief' | 'brief_at'> | null> {
+  const { data, error } = await supabase
+    .from('fixes')
+    .select('brief, brief_at')
+    .eq('project_id', projectId)
+    .eq('id', fixId)
+    .maybeSingle();
+  if (error) throw new Error(`Could not read a brief: ${error.message}`);
+  return data;
+}
+
+export type PageOfFix = Pick<SourcePageRow, 'id' | 'answers' | 'named'>;
+
+/**
+ * The page a fix is about among those the answers cite: the one it came from, else the one with its
+ * address. Null when no answer has cited it.
+ */
+export async function fetchPageOfFix(
+  supabase: AppSupabase,
+  projectId: string,
+  fix: Pick<FixRow, 'source_page_id' | 'page_url'>,
+): Promise<PageOfFix | null> {
+  if (fix.source_page_id === null && fix.page_url === null) return null;
+  const pages = supabase.from('source_pages').select('id, answers, named').eq('project_id', projectId);
+  const { data, error } = await (
+    fix.source_page_id === null ? pages.eq('url', fix.page_url ?? '') : pages.eq('id', fix.source_page_id)
+  )
+    .order('answers', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`Could not read a fix’s page: ${error.message}`);
+  return data;
+}
+
+/** The people a fix can be given to, by name (F5-09). */
+export async function fetchPeople(supabase: AppSupabase, workspaceId: string): Promise<WorkspacePersonRow[]> {
+  const { data, error } = await supabase.rpc('workspace_people', { p_workspace_id: workspaceId });
+  if (error) throw new Error(`Could not read who is in the workspace: ${error.message}`);
+  return data;
+}
+
+/** How many fixes of each project are still to be done: the count in the menu. */
+export async function fetchOpenFixes(
+  supabase: AppSupabase,
+  workspaceId: string,
+): Promise<Map<string, number>> {
+  const rows = await all('open fixes', (from, to) =>
+    supabase
+      .from('fixes')
+      .select('project_id')
+      .eq('workspace_id', workspaceId)
+      .in('status', FIX_STATUSES.filter(isOpenFix))
+      .order('id')
+      .range(from, to),
+  );
+  const counts = new Map<string, number>();
+  for (const { project_id } of rows) counts.set(project_id, (counts.get(project_id) ?? 0) + 1);
+  return counts;
+}
 
 // The answers behind a count ------------------------------------------------------------------------
 

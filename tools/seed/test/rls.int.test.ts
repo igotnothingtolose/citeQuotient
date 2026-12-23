@@ -223,6 +223,7 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
       const rival = { p_project_id: theirs().projectId, p_name: 'Intruder' };
       const site = { p_brand_id: theirs().brandId, p_request_id: '00000000-0000-4000-8000-000000000000' };
       for (const [fn, body] of [
+        ['workspace_people', workspace],
         ['add_rival', rival],
         ['add_rival_site', site],
       ] as const)
@@ -261,12 +262,14 @@ describe.each(DIRECTIONS)('$label', ({ who, own, other }) => {
         cancel: await attempt(tx, (sp) => sp`select public.cancel_workspace_deletion(${b.workspaceId})`),
         edit: await attempt(tx, (sp) => sp`select public.edit_prompt_text(${b.promptId}, 'Taken', false)`),
         team: await attempt(tx, (sp) => sp`select * from public.list_workspace_members(${b.workspaceId})`),
+        people: await attempt(tx, (sp) => sp`select * from public.workspace_people(${b.workspaceId})`),
       }));
       expect(outcome).toEqual({
         request: { code: '42501' },
         cancel: { code: '42501' },
         edit: { code: 'P0001' },
         team: { code: '42501' },
+        people: { code: '42501' },
       });
     });
 

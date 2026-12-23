@@ -33,6 +33,8 @@ export interface ShellProject {
   readonly detail: string;
   readonly colour: string;
   readonly initials: string;
+  /** Its fixes still to be done, which the menu counts (step 12). */
+  readonly openFixes?: number;
 }
 
 export interface ShellProps {
@@ -72,16 +74,25 @@ function NavLink({
   label,
   icon,
   current,
+  count = 0,
 }: {
   href: string;
   label: string;
   icon: IconName;
   current: string;
+  /** How many are open, beside the label; nothing when none are. */
+  count?: number;
 }) {
   return (
     <Link href={href} aria-current={current === href ? 'page' : undefined}>
       <Icon name={icon} />
       <span>{label}</span>
+      {count > 0 ? (
+        <span className="count num">
+          {count}
+          <span className="sr"> open</span>
+        </span>
+      ) : null}
     </Link>
   );
 }
@@ -253,6 +264,7 @@ export function Shell(props: ShellProps) {
                       icon={icon}
                       // A rival's own page is part of Competitors.
                       current={section?.[0] === segment ? href : pathname}
+                      count={segment === 'fixes' ? project.openFixes : undefined}
                     />
                   );
                 })}

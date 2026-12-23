@@ -46,6 +46,14 @@ import {
   restoreName,
   restoredNotice,
 } from '../../lib/workspaces/queue';
+import {
+  addFix,
+  askForBrief,
+  editFix,
+  putOffSuggestion,
+  setFixOwner,
+  setFixStatus,
+} from '../../lib/sources/fix-flows';
 import { askForPageCheck, askForSiteCheck, createFixForPage, markNamesUs } from '../../lib/sources/flows';
 import {
   addRival,
@@ -567,6 +575,84 @@ export async function siteCheckAction(_previous: FormState, formData: FormData):
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: 'Asked. The site is read again now.' };
+}
+
+// The fix list (step 12) ----------------------------------------------------------------------------
+
+/** "Add a fix" and "Edit fix" are one form; only the second names a fix. */
+export async function fixSaveAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const field = (name: string) => formData.get(name);
+  const form = {
+    title: field('title'),
+    page: field('page'),
+    dueOn: field('dueOn'),
+    notes: field('notes'),
+    ownerRole: field('ownerRole'),
+    ownerId: field('ownerId'),
+    promptIds: formData.getAll('promptId'),
+    engines: formData.getAll('engine'),
+  };
+  const fixId = field('fixId');
+  const result =
+    fixId === null
+      ? await addFix(supabase, { ...form, projectId: field('projectId'), type: field('type') })
+      : await editFix(supabase, workspace.id, {
+          ...form,
+          fixId,
+          ownerBefore: { role: field('ownerRoleBefore'), id: field('ownerIdBefore') },
+          targetsChanged: field('targetsChanged') === '1',
+        });
+  if (!result.ok) return { error: result.error };
+  refresh(workspace.id);
+  return {
+    notice:
+      fixId === null
+        ? 'Fix added. Its brief is being written.'
+        : 'Saved. The brief stays as it is until you regenerate it.',
+  };
+}
+
+export async function fixOwnerAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await setFixOwner(caller.supabase, caller.workspace.id, {
+    fixId: formData.get('fixId'),
+    owner: formData.get('owner'),
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: result.notice };
+}
+
+/** Where a fix stands: the menu in the list, the buttons of its drawer, and "Confirm Won". */
+export async function fixStatusAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const fixId = formData.get('fixId');
+  const status = formData.get('status');
+  if (status === 'later') {
+    const result = await putOffSuggestion(supabase, fixId);
+    if (!result.ok) return { error: result.error };
+    refresh(workspace.id);
+    return { notice: 'Kept as Done. It is suggested again if another week of answers says the same.' };
+  }
+  const result = await setFixStatus(supabase, { fixId, status, note: formData.get('note') }, new Date());
+  if (!result.ok) return { error: result.error };
+  refresh(workspace.id);
+  return { notice: result.notice };
+}
+
+export async function fixBriefAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await askForBrief(caller.supabase, formData.get('fixId'));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Asked. The brief is being written.' };
 }
 
 // A screenshot of an answer's results page, asked for on its evidence card (step 09 section 4.3).

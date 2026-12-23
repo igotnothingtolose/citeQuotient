@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { fixHref, parseSourcesQuery, sourcesHref } from '../../lib/sources/address';
+import {
+  fixHref,
+  fixesHref,
+  parseFixesQuery,
+  parseSourcesQuery,
+  sourcesHref,
+} from '../../lib/sources/address';
 import { askedOf, fixPill, modelsWords } from '../../lib/sources/gaps';
-import { pageWords, siteWords } from '../../lib/sources/reads';
+import { fetchOpenFixes, pageWords, siteWords } from '../../lib/sources/reads';
 import { nextSiteCheck } from '../../lib/sources/site-check';
-import { formatDays } from '../../lib/format';
-import { NOW, fix, request } from './rows';
+import { formatDay, formatDays } from '../../lib/format';
+import { table } from '../tracking/table';
+import { fakeDb } from '../workspaces/fake-db';
+import { FIXES, NOW, P, W, fix, fixId, request } from './rows';
 
 describe('the address of the Sources screen', () => {
   it('names the tab, and what is open in it', () => {
@@ -28,7 +36,38 @@ describe('the address of the Sources screen', () => {
       archive: false,
       site: 'profile:R&D पुणे',
     });
-    expect(fixHref('/w/a/projects/b', 'f1')).toBe('/w/a/projects/b/fixes?fix=f1');
+  });
+});
+
+describe('the address of the fix list', () => {
+  it('names the view, and the fix that is open', () => {
+    expect(parseFixesQuery({})).toEqual({ view: 'table', fix: null });
+    expect(parseFixesQuery({ view: 'board', fix: fixId(1).toUpperCase() })).toEqual({
+      view: 'board',
+      fix: fixId(1),
+    });
+    expect(parseFixesQuery({ view: 'calendar', fix: 'f1' })).toEqual({ view: 'table', fix: null });
+    expect(fixesHref('/w/a/projects/b')).toBe('/w/a/projects/b/fixes');
+    expect(fixHref('/w/a/projects/b', fixId(1))).toBe(`/w/a/projects/b/fixes?fix=${fixId(1)}`);
+    const board = fixesHref('/w/a/projects/b', { view: 'board', fix: fixId(1) });
+    expect(parseFixesQuery(new URL(board, 'https://app.example').searchParams)).toEqual({
+      view: 'board',
+      fix: fixId(1),
+    });
+  });
+});
+
+describe('the open fixes the menu counts (F5-09)', () => {
+  it('counts what is to do or in progress, for each project', async () => {
+    const other = '7a2b3c4d-0000-4000-8000-000000000009';
+    const db = fakeDb();
+    db.on('fixes', 'select', table([...FIXES, fix(9, { project_id: other, status: 'todo' })]));
+    expect(await fetchOpenFixes(db.client, W)).toEqual(
+      new Map([
+        [P, 2],
+        [other, 1],
+      ]),
+    );
   });
 });
 
@@ -36,6 +75,8 @@ describe('the words around the counts', () => {
   it('writes days as a range, the end left out of the data and in the words', () => {
     expect(formatDays('2026-11-06', '2026-12-06')).toBe('6 Nov to 5 Dec 2026');
     expect(formatDays('2026-12-20', '2027-01-19')).toBe('20 Dec 2026 to 18 Jan 2027');
+    expect(formatDay('2026-12-20', NOW)).toBe('20 Dec');
+    expect(formatDay('2027-01-10', NOW)).toBe('10 Jan 2027');
   });
 
   it('names a page by its title without the site’s name, or by its address', () => {

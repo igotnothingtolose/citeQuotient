@@ -28,6 +28,12 @@ export function formatDateTime(iso: string | Date): string {
 
 const DAY_MONTH = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
+/** A day beside others of this year: "20 Dec", or "10 Jan 2027" in another year than `now`. */
+export function formatDay(iso: string, now: Date): string {
+  const day = new Date(iso);
+  return (day.getUTCFullYear() === now.getUTCFullYear() ? DAY_MONTH : DATE).format(day);
+}
+
 /** Days as a range, `to` left out: "6 Nov to 5 Dec 2026", "20 Dec 2026 to 18 Jan 2027". */
 export function formatDays(from: string, to: string): string {
   const first = new Date(from);
