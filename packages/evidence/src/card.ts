@@ -178,6 +178,10 @@ const EXTRACTION_NOTES: Readonly<Record<ExtractionStatus, string | null>> = {
     'No extraction model was available: brands are from the alias match only; sentiment and phrases are not checked.',
 };
 
+/** An answer the skip rule keeps from the model (SP-23), whose brands ChatGPT itself lists (S11-29). */
+const CHATGPT_LIST_NOTE =
+  'The extraction model has not read this answer, which named no brand you tracked when it came in. Its unknown brands are from ChatGPT’s own list; sentiment and phrases are not checked.';
+
 export const ROLE_WORDS: Readonly<Record<CardBrand['kind'], string>> = {
   client: 'Client',
   rival: 'Rival',
@@ -214,6 +218,7 @@ export function evidenceCard(record: EvidenceRecord, options: CardOptions = {}):
   if (state === 'answer' && extraction === null) notes.push('Brands and sources are not extracted yet.');
   const note = extracted ? EXTRACTION_NOTES[extracted.status] : null;
   if (note) notes.push(note);
+  if (extracted?.brands.some((brand) => brand.found_by === 'chatgpt')) notes.push(CHATGPT_LIST_NOTE);
   if (held && extracted)
     notes.push(
       `Sentiment labels on ${ENGINE_LABELS[engine]} are held back: they missed step 05’s accuracy bar.`,

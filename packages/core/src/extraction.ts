@@ -97,7 +97,8 @@ export interface StoredBrand {
   readonly sentiment: Sentiment | null;
   /** Up to three phrases, word for word from the answer (SP-20). */
   readonly phrases: readonly string[];
-  readonly found_by: 'alias' | 'llm' | 'both';
+  /** Which stage found it; `chatgpt` for a brand of ChatGPT's own list in an answer the LLM skips (SP-23). */
+  readonly found_by: 'alias' | 'llm' | 'both' | 'chatgpt';
 }
 
 /** A doubtful alias match waiting for a person; never in metrics. */

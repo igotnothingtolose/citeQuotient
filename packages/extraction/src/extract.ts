@@ -42,6 +42,8 @@ import { foldText } from './text';
  * - a tracked brand only the LLM found counts when its name is in the answer word for word;
  *   brands the project does not track are kept, ordered with the rest, as "unknown" (F3 sample
  *   card), and feed the new-brand queue with ChatGPT's own brand list (F4-11);
+ * - an answer the skip rule keeps from the LLM names no tracked brand; whom it names instead is
+ *   what ChatGPT's own list says, word for word in the answer (S11-29);
  * - a name somebody said is not a brand (a publisher, a generic word) is left out of both (F4-08);
  * - position is the rank of each brand's first mention by character offset (F3-11);
  * - sentiment and phrases come from the LLM; a phrase that is not word for word in the answer is
@@ -49,7 +51,7 @@ import { foldText } from './text';
  * - claims are kept only with a facts sheet and a word-for-word quote.
  */
 
-export const EXTRACTOR_VERSION = '11.1';
+export const EXTRACTOR_VERSION = '11.2';
 
 /** A name a person has decided about, for one project or for all of them (F4-07, F4-08). */
 export interface IgnoredName {
@@ -99,8 +101,8 @@ export interface ExtractedBrand {
   /** Null when not checked: no LLM result, or the LLM did not describe the brand. */
   readonly sentiment: Sentiment | null;
   readonly phrases: readonly string[];
-  /** Which stage found it. */
-  readonly foundBy: 'alias' | 'llm' | 'both';
+  /** Which stage found it: `chatgpt` is its own brand list, in an answer the LLM was not asked about. */
+  readonly foundBy: 'alias' | 'llm' | 'both' | 'chatgpt';
 }
 
 export interface Claim {
@@ -134,7 +136,7 @@ export interface StoredLlmOutput {
 }
 
 export interface LlmRecord {
-  /** The skip rule held (SP-23): a ChatGPT answer naming no tracked brand, by both lists. */
+  /** The skip rule held (SP-23): a ChatGPT answer that named no tracked brand then, by both lists. */
   readonly skipped: boolean;
   /** Every call made for this extraction, the retry included (each is a usage event). */
   readonly calls: readonly LlmCall[];
@@ -371,11 +373,17 @@ export class ProjectExtractor {
   private skipRule(answer: AnswerInput, alias: MatchResult): boolean {
     if (this.options.everyAnswer || answer.engine !== 'chatgpt') return false;
     if (alias.mentions.length > 0 || alias.review.length > 0) return false;
+    const on = answer.capturedOn ?? null;
+    const listed = answer.providerBrandEntities.map((entity) => entity.title);
     // ChatGPT's own brand list must agree that no tracked brand is named.
-    return answer.providerBrandEntities.every((entity) => {
-      const found = this.matcher.match(entity.title, { on: answer.capturedOn ?? null });
+    const agrees = listed.every((title) => {
+      const found = this.matcher.match(title, { on });
       return found.mentions.length === 0 && found.review.length === 0;
     });
+    // A list of descriptions alone does not say whom the answer names, so the model has to (S11-29).
+    const speaks = (title: string): boolean =>
+      !isDescription(title) && locate(answer.markdown ?? '', title, on).length > 0;
+    return agrees && (listed.length === 0 || listed.some(speaks));
   }
 
   private assemble(
@@ -398,6 +406,11 @@ export class ProjectExtractor {
     let review = [...alias.review];
     const unknown = new Map<string, Mutable>();
     const output = llm.output;
+    /** Where the answer holds a name, outside what a brand found before it holds already. */
+    const locateFree = (name: string): MentionSpan[] => {
+      const taken = [...named.values(), ...unknown.values()].flatMap((entry) => entry.spans);
+      return locate(text, name, on).filter((span) => !taken.some((other) => overlaps(span, other)));
+    };
 
     // Each LLM brand, resolved against the current brand list (a rival added since is found again).
     // A name that is one of a tracked brand's names but cannot be settled to one brand is neither
@@ -438,8 +451,6 @@ export class ProjectExtractor {
           !(item.reason === 'shared_alias' && settled.has(`${item.start}:${item.end}`)),
       );
 
-      const taken = (): MentionSpan[] =>
-        [...named.values(), ...unknown.values()].flatMap((entry) => entry.spans);
       for (const item of items) {
         if (item.brandId !== null && named.has(item.brandId)) {
           const entry = named.get(item.brandId);
@@ -447,9 +458,7 @@ export class ProjectExtractor {
           continue;
         }
         if (item.brandId === null && this.notBrands.has(verbatimForm(item.name))) continue;
-        const spans = locate(text, item.name, on).filter(
-          (span) => !taken().some((other) => overlaps(span, other)),
-        );
+        const spans = locateFree(item.name);
         if (spans.length === 0) continue; // Not in the answer word for word: not counted.
         if (item.brandId !== null) {
           named.set(item.brandId, {
@@ -463,6 +472,18 @@ export class ProjectExtractor {
           if (!unknown.has(key))
             unknown.set(key, { brandId: null, name: item.name.trim(), spans, foundBy: 'llm' });
         }
+      }
+    } else if (llm.skipped) {
+      // Whom ChatGPT names when it names no tracked brand counts like any other (S06-04): without
+      // it, a question somebody else wins would read as won by nobody (F4-02).
+      for (const { title } of answer.providerBrandEntities) {
+        const name = title.trim();
+        const key = verbatimForm(name);
+        if (unknown.has(key) || this.notBrands.has(key) || isDescription(name)) continue;
+        // A brand goes by it since the answer was skipped: it counts for that brand, or is in doubt.
+        if (this.resolve(name, null, on).tracked) continue;
+        const spans = locateFree(name);
+        if (spans.length > 0) unknown.set(key, { brandId: null, name, spans, foundBy: 'chatgpt' });
       }
     }
 
@@ -566,7 +587,7 @@ export class ProjectExtractor {
       out.set(key, {
         name: brand.name,
         firstOffset: brand.firstOffset,
-        seenBy: new Set(['llm']),
+        seenBy: new Set([brand.foundBy === 'chatgpt' ? 'chatgpt' : 'llm']),
         countsFor: null,
       });
     }
@@ -642,7 +663,7 @@ interface Mutable {
   readonly brandId: string | null;
   readonly name: string;
   spans: MentionSpan[];
-  foundBy: 'alias' | 'llm' | 'both';
+  foundBy: ExtractedBrand['foundBy'];
 }
 
 /** A brand's name, an alias and an ignored name hold at most this many characters. */
