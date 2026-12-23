@@ -40,7 +40,7 @@ begin
   end if;
   if not v_open then
     raise exception 'This project is archived, or its workspace is scheduled for deletion'
-      using hint = 'workspace_unavailable';
+      using hint = 'project_closed';
   end if;
   return v_workspace;
 end;

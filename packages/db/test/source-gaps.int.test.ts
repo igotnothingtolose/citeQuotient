@@ -176,7 +176,7 @@ describe('adding a fix (F5-09, F5-10)', () => {
       );
 
       await tx`update public.projects set status = 'archived' where id = ${alice.rows.projectId}`;
-      expect(await hint({})).toBe('workspace_unavailable');
+      expect(await hint({})).toBe('project_closed');
     });
   });
 

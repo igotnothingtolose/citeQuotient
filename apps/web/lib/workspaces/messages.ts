@@ -94,6 +94,24 @@ export const WORKSPACE_MESSAGES = {
   ignoreReason: 'Choose why this name should be ignored.',
   ignoredAlready: 'That name is on this project’s ignore list already.',
   ignoredNotFound: 'That name is no longer on this project’s ignore list.',
+  // Step 12: source gaps and the fix list.
+  projectClosed:
+    'This project is archived, or its workspace is scheduled for deletion, so nothing in it can change.',
+  sourceRate: 'You’ve asked for as many checks or briefs as we allow in an hour. Try again in a while.',
+  fixType: 'Choose what kind of fix this is.',
+  fixTitle: 'Give the fix a title of up to 200 characters.',
+  fixPage: 'Enter the page’s full address, such as https://brand.com/pricing.',
+  fixOwner: 'Choose an owner: a role in a few words, or someone on the team.',
+  fixNotes: 'Notes take up to 4,000 characters.',
+  fixExists: 'The fix list already has a fix for that page.',
+  fixTargets: 'A target question changed since you opened this. Reload, then choose the questions again.',
+  fixTargetsSettled:
+    'The target questions are settled once a fix is done, so the result is measured on the questions it set out to move.',
+  fixStatus: 'Choose To do, In progress, Done or Won.',
+  fixNote: 'The note takes up to 1,000 characters.',
+  fixNoteNeeded: '“Won” needs before-and-after evidence. Without it, add a note that says why.',
+  pageNotChecked:
+    'That page is not checked: it is the client’s own, or somebody has marked that it names them.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -199,6 +217,34 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.rivalSiteOwn;
     case 'rival_site_taken':
       return WORKSPACE_MESSAGES.rivalSiteTaken;
+    case 'project_closed':
+      return WORKSPACE_MESSAGES.projectClosed;
+    case 'source_rate':
+      return WORKSPACE_MESSAGES.sourceRate;
+    case 'fix_type':
+      return WORKSPACE_MESSAGES.fixType;
+    case 'fix_title':
+      return WORKSPACE_MESSAGES.fixTitle;
+    case 'fix_page':
+      return WORKSPACE_MESSAGES.fixPage;
+    case 'fix_owner':
+      return WORKSPACE_MESSAGES.fixOwner;
+    case 'fix_notes':
+      return WORKSPACE_MESSAGES.fixNotes;
+    case 'fix_exists':
+      return WORKSPACE_MESSAGES.fixExists;
+    case 'fix_targets':
+      return WORKSPACE_MESSAGES.fixTargets;
+    case 'fix_targets_settled':
+      return WORKSPACE_MESSAGES.fixTargetsSettled;
+    case 'fix_status':
+      return WORKSPACE_MESSAGES.fixStatus;
+    case 'fix_note':
+      return WORKSPACE_MESSAGES.fixNote;
+    case 'note_needed':
+      return WORKSPACE_MESSAGES.fixNoteNeeded;
+    case 'page_class':
+      return WORKSPACE_MESSAGES.pageNotChecked;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }
