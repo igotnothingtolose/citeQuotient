@@ -39,11 +39,13 @@ async function addPrompt(
   {
     text = `best crm ${randomUUID()}`,
     schedule = 'weekly',
-  }: { text?: string; schedule?: 'weekly' | 'daily' } = {},
+    createdAt,
+  }: { text?: string; schedule?: 'weekly' | 'daily'; createdAt?: Date } = {},
 ) {
   const [row] = await tx<{ id: string; created_at: Date }[]>`
-    insert into public.prompts (workspace_id, project_id, text, intent, language, country, schedule)
-    values (${ws}, ${project}, ${text}, 'discovery', 'en', 'IN', ${schedule})
+    insert into public.prompts (workspace_id, project_id, text, intent, language, country, schedule, created_at)
+    values (${ws}, ${project}, ${text}, 'discovery', 'en', 'IN', ${schedule},
+            coalesce(${createdAt?.toISOString() ?? null}::timestamptz, now()))
     returning id, created_at`;
   return { id: row!.id, createdAt: new Date(row!.created_at) };
 }
@@ -110,7 +112,11 @@ describe('the tracking scheduler (F2-06)', () => {
   it('runs a daily prompt once a day on every engine, at the fixed hour', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const { ws, rows } = await customer(tx, 'daily');
-      const prompt = await addPrompt(tx, ws.id, rows.projectId, { schedule: 'daily' });
+      // Added at the coming midnight, whatever the hour is now: a prompt added during the daily hour
+      // gets that hour's check too, which would make three.
+      const midnight = new Date();
+      midnight.setUTCHours(24, 0, 0, 0);
+      const prompt = await addPrompt(tx, ws.id, rows.projectId, { schedule: 'daily', createdAt: midnight });
       const day1 = nextCheckAt('daily', 0, prompt.createdAt);
       expect(day1.getUTCHours()).toBe(DAILY_CHECK_HOUR_UTC);
       const day2 = new Date(day1.getTime() + 24 * 60 * MINUTE);
