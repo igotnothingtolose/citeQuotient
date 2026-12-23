@@ -1314,9 +1314,11 @@ describe('the Sources screen and the fix list against the local Supabase (step 1
       status: 'active',
     });
     await add('brands', { project_id: projectId, name: 'Corvana', role: 'client' });
+    // Words of its own: clients who ask the same question are checked in one hour, and the scheduler's
+    // tests, which run beside this, ask "best crm for small business in india".
     promptId = await add('prompts', {
       project_id: projectId,
-      text: 'best crm for small business in india',
+      text: `which crm would a small sales team pick ${randomUUID().slice(0, 8)}`,
       intent: 'discovery',
       language: 'en',
       country: 'IN',
