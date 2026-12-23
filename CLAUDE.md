@@ -60,6 +60,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `packages/audit`         | The instant audit (step 10): question drafting, crawler check, rival pages, facts, fix scoring, the clock, the report as plain data and its page; no I/O            |
 | `packages/evidence`      | Evidence (step 09): stored answers parsed into a safe tree and rendered with step 05's highlights; the sanitiser, its tests and the answer styles                   |
 | `packages/source-gaps`   | Source gaps and fixes (step 12): the check of a cited page, the monthly check of the client's own site, the fixes it proposes and their briefs; no I/O              |
+| `packages/reports`       | Client reports (step 13): the frozen monthly report and weekly summary, the checks of their AI-written summary, their branding and their pages; no I/O              |
 | `packages/db`            | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                                                             |
 | `packages/ui`            | Components and design tokens shared by the app and report pages                                                                                                     |
 | `packages/emails`        | Email templates                                                                                                                                                     |
