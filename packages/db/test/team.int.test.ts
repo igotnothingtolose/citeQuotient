@@ -78,3 +78,46 @@ describe('list_workspace_members: the Team page (SP-04, decision S03-18)', () =>
     });
   });
 });
+
+describe('workspace_people: who a fix can be given to (step 12, F5-09)', () => {
+  const listPeople = (tx: Tx, workspaceId: string) =>
+    tx<{ user_id: string; name: string }[]>`
+      select user_id, name from public.workspace_people(${workspaceId})`;
+
+  it('gives every member the names of the people who are in the workspace, and nothing else', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { owner, admin, member, ws } = await team(tx);
+      const expected = [
+        { user_id: owner.id, name: 'Asha Rao' },
+        { user_id: admin.id, name: 'Ravi Menon' },
+        // Somebody without a name goes by the part of their email before the @, never the whole of it.
+        { user_id: member.id, name: member.email.toLowerCase().split('@')[0] },
+      ];
+      for (const person of [owner, admin, member]) {
+        const people = await asUser(tx, person, (as) => listPeople(as, ws.id));
+        expect(people).toHaveLength(3);
+        expect(people).toEqual(expect.arrayContaining(expected));
+      }
+    });
+  });
+
+  it('leaves out a suspended person, and refuses one', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { owner, member, ws } = await team(tx);
+      await tx`update public.members set status = 'suspended' where user_id = ${member.id}`;
+      const people = await asUser(tx, owner, (as) => listPeople(as, ws.id));
+      expect(people.map((person) => person.user_id)).not.toContain(member.id);
+      await expect(asUser(tx, member, (as) => listPeople(as, ws.id))).rejects.toThrow(/Only its members/);
+    });
+  });
+
+  it('refuses outsiders and the anonymous key, naming nothing', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { ws } = await team(tx);
+      const outsider = await createUser(tx, 'outsider');
+      await createWorkspace(tx, outsider, 'brand', 'Brindle Pet Foods');
+      await expect(asUser(tx, outsider, (as) => listPeople(as, ws.id))).rejects.toThrow(/Only its members/);
+      await expect(asAnon(tx, (as) => listPeople(as, ws.id))).rejects.toThrow(/permission denied/);
+    });
+  });
+});

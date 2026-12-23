@@ -227,6 +227,11 @@ textarea {
 input[aria-invalid='true'] {
   border-color: var(--bad);
 }
+/* Not in the prototype: a field that can only be read. */
+.field input:disabled {
+  background: var(--sunk);
+  color: var(--mute);
+}
 /* The branding form: a colour, and a logo on the report's white paper in both themes. */
 .swatch {
   flex: none;
@@ -754,7 +759,10 @@ dialog.modal {
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
 }
-dialog.modal::backdrop {
+dialog.modal.wide {
+  width: min(820px, calc(100vw - 32px));
+}
+dialog:is(.modal, .drawer)::backdrop {
   background: rgb(0 0 0 / 0.4);
 }
 .modal-h {
@@ -776,6 +784,50 @@ dialog.modal::backdrop {
   gap: 8px;
   justify-content: flex-end;
   flex-wrap: wrap;
+}
+
+/* The prototype's drawer, on the native <dialog> element: one item of a list, over the right of the page */
+dialog.drawer {
+  width: min(720px, 100%);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+/* Only while it is open: a closed dialog must stay out of sight. */
+dialog.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.drawer-h {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.drawer-h h2 {
+  font-size: 19px;
+}
+.drawer-b {
+  flex: 1;
+  overflow: auto;
+  padding: 18px 20px 40px;
+}
+
+/* A list to tick things off in: it scrolls inside a dialog */
+.picklist {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 12px;
 }
 
 /* Steps of a guided flow (the new-project wizard) */

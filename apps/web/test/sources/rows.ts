@@ -3,6 +3,7 @@ import type { SiteFindings } from '@cq/source-gaps/stored';
 import type {
   CitedSiteRow,
   FixRow,
+  FixTargetRow,
   PromptRow,
   SiteCheckRow,
   SourcePageRow,
@@ -266,6 +267,91 @@ export const fix = (index: number, extra: Partial<FixRow> = {}): FixRow => ({
   dismissed_weeks: null,
   ...extra,
 });
+
+/** Section 5's fix list, in no order: what each asks for, who does it, where it stands and by when. */
+export const FIXES: FixRow[] = [
+  fix(3, {
+    type: 'add_schema',
+    title: 'Add FAQ schema to the pricing page',
+    page_url: 'https://corvana.com/pricing',
+    finding: 'schema:FAQPage',
+    finding_note: 'corvana.com/pricing answers questions, but no page marks them up as an FAQ.',
+    status: 'done',
+    owner_role: 'Agency developer',
+    due_on: '2026-11-10',
+    done_at: '2026-11-10T09:00:00Z',
+    created_by: null,
+    evidence: {
+      before: { mentions: 22, runs: 144, weeks: 4 },
+      after: { mentions: 18, runs: 72, weeks: 2 },
+      delta: 0.097,
+      z: null,
+      z_eff: null,
+      deff: 2.2,
+      verdict: 'too_early_to_tell',
+      left_out: 0,
+    },
+  }),
+  fix(4, {
+    type: 'update_fact',
+    title: 'Correct the old ₹499 price on the About page',
+    page_url: 'https://corvana.com/about',
+    status: 'won',
+    owner_role: 'Client',
+    due_on: '2026-10-20',
+    done_at: '2026-10-19T09:00:00Z',
+    won_at: '2026-11-24T09:00:00Z',
+    won_note: 'The page shows ₹799 now, and no answer has repeated the old price since.',
+  }),
+  fix(2, {
+    type: 'comparison_page',
+    title: 'Publish a Corvana vs PipeLoop comparison page',
+    page_url: 'https://corvana.com/compare/pipeloop',
+    owner_role: 'Client marketing',
+    due_on: '2027-01-10',
+  }),
+  fix(1, {
+    title: 'Get listed on “PipeLoop alternatives”',
+    page_url: ALTERNATIVES.url,
+    source_page_id: ALTERNATIVES.id,
+    status: 'in_progress',
+    owner_role: 'Agency content lead',
+    due_on: '2026-12-20',
+  }),
+];
+
+/** Section 5's before and after: 17 of 288 runs, then 49 of 288. */
+export const REAL_RISE = {
+  before: { mentions: 17, runs: 288, weeks: 4 },
+  after: { mentions: 49, runs: 288, weeks: 4 },
+  delta: 49 / 288 - 17 / 288,
+  z: 4.19,
+  z_eff: 2.82,
+  deff: 2.2,
+  verdict: 'real_change',
+  left_out: 0,
+} as const;
+
+/** The first questions as a fix's targets. */
+export const targetsOfFix = (
+  index: number,
+  count: number,
+  engines: FixTargetRow['engines'] = null,
+): FixTargetRow[] =>
+  promptIds(count).map((prompt_id) => ({
+    fix_id: fixId(index),
+    prompt_id,
+    project_id: P,
+    workspace_id: W,
+    engines,
+  }));
+
+export const TARGETS: FixTargetRow[] = [
+  ...targetsOfFix(1, 4),
+  ...targetsOfFix(2, 4),
+  ...targetsOfFix(3, 3),
+  ...targetsOfFix(4, 2),
+];
 
 export const request = (extra: Partial<SourceRequestRow> = {}): SourceRequestRow => ({
   id: id('d0', 1),

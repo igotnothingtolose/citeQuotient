@@ -308,6 +308,9 @@ export type TeamMemberRow = {
   last_sign_in_at: string | null;
 };
 
+/** Somebody in a workspace, by name alone: who a fix can be given to (step 12, F5-09). */
+export type WorkspacePersonRow = { user_id: string; name: string };
+
 // Step 07: guided setup's requests to the worker, and what the setup saves.
 
 export type SetupRequestKind = 'domain' | 'rival' | 'aliases' | 'facts';
@@ -1079,6 +1082,8 @@ export type Database = {
         Returns: PromptRow;
       };
       list_workspace_members: { Args: { p_workspace_id: string }; Returns: TeamMemberRow[] };
+      /** Every member may ask: the names of the people in the workspace, and nothing else about them. */
+      workspace_people: { Args: { p_workspace_id: string }; Returns: WorkspacePersonRow[] };
       /** The Owner's first plan: the 14-day trial or the Free plan (paid plans start with payment). */
       choose_plan: { Args: { p_workspace_id: string; p_plan_id: string }; Returns: WorkspaceRow };
       plan_usage: { Args: { p_workspace_id: string }; Returns: PlanUsageRow[] };

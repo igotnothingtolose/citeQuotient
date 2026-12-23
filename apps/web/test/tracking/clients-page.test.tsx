@@ -231,7 +231,7 @@ describe('the client switcher (F2-15)', () => {
 });
 
 describe('the shell’s client switcher (F2-15, section 4.7)', () => {
-  const shell = (type: 'agency' | 'brand') => {
+  const shell = (type: 'agency' | 'brand', openFixes = 0) => {
     navigation.search = new URLSearchParams('week=2026-11-30&engine=gemini');
     navigation.segments = ['projects', P.corvana];
     navigation.pathname = `/w/${W}/projects/${P.corvana}`;
@@ -254,6 +254,7 @@ describe('the shell’s client switcher (F2-15, section 4.7)', () => {
             detail: 'corvana.com · India',
             colour: '#000',
             initials: 'CC',
+            openFixes,
           },
           {
             id: P.halvora,
@@ -278,6 +279,14 @@ describe('the shell’s client switcher (F2-15, section 4.7)', () => {
     expect(html).toContain('popoverTarget="client-menu"');
     expect(html).toContain('id="client-menu"');
     expect(html).toContain(`href="/w/${W}/projects/${P.halvora}?week=2026-11-30&amp;engine=gemini"`);
+  });
+
+  it('counts the open fixes of the client shown beside “Fix list”, and nothing when none are (F5-09)', () => {
+    const fixes = (html: string) => new RegExp(`<a [^>]*/projects/${P.corvana}/fixes".*?</a>`).exec(html)![0];
+    expect(fixes(shell('agency', 2))).toContain(
+      '<span>Fix list</span><span class="count num">2<span class="sr"> open</span></span>',
+    );
+    expect(fixes(shell('agency'))).not.toContain('count');
   });
 
   it('gives a brand workspace none: its one project is always its own brand', () => {

@@ -2,6 +2,7 @@ import { MARKET_LABELS } from '@cq/core';
 import Link from 'next/link';
 import { auditsOnly, hasAudits, runsAudits } from '../../../../lib/audits/audits';
 import { avatarColour, formatDate, initials } from '../../../../lib/format';
+import { fetchOpenFixes } from '../../../../lib/sources/reads';
 import { createClient } from '../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../lib/workspaces/access';
 import { getPlanUsage, planLabel, planNotice, projectsUsed } from '../../../../lib/workspaces/plans';
@@ -27,8 +28,13 @@ import { Shell, type ShellWorkspace } from '../../shell/shell';
 export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceId]'>) {
   const { workspaceId } = await props.params;
   const { user, workspace, workspaces } = await requireWorkspace(workspaceId, `/w/${workspaceId}`);
-  const [projects, usage] = await Promise.all([listProjects(workspace.id), getPlanUsage(workspace.id)]);
-  const showAudits = runsAudits(workspace, usage) || (await hasAudits(await createClient(), workspace.id));
+  const supabase = await createClient();
+  const [projects, usage, openFixes] = await Promise.all([
+    listProjects(workspace.id),
+    getPlanUsage(workspace.id),
+    fetchOpenFixes(supabase, workspace.id),
+  ]);
+  const showAudits = runsAudits(workspace, usage) || (await hasAudits(supabase, workspace.id));
   const now = new Date();
   const isOwner = workspace.role === 'owner';
   const notice = planNotice(usage, now, isOwner);
@@ -93,6 +99,7 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
         detail: [project.domain, MARKET_LABELS[project.market]].filter(Boolean).join(' · '),
         colour: avatarColour(project.id),
         initials: initials(project.name),
+        openFixes: openFixes.get(project.id) ?? 0,
       }))}
       canManageTeam={canManageTeam(workspace.role)}
       canManageBilling={canManageBilling(workspace.role)}
