@@ -1,3 +1,5 @@
+import { BEFORE_AFTER_MIN_AFTER_WEEKS, BEFORE_AFTER_MIN_RUNS, type BeforeAfterWindow } from './reports';
+import type { FixEvidence } from './source-gaps';
 import { mdcForPrompts } from './stats';
 import { METRIC_STATE_LABELS, VERDICT_LABELS, type Interval, type MetricValue, type Verdict } from './value';
 
@@ -178,4 +180,47 @@ export function verdictPill(
     default:
       return null;
   }
+}
+
+/** Said beside every before and after: a change on the questions, never the fix's doing (F5-11, F6-16). */
+export const NOT_PROOF = 'This is a change on the targeted questions, not proof the fix alone caused it.';
+
+/** What a before-and-after verdict needs, in words (F5-12). */
+export const VERDICT_NEEDS = `A verdict needs at least ${BEFORE_AFTER_MIN_AFTER_WEEKS} weeks of “after” data and ${BEFORE_AFTER_MIN_RUNS} runs in each window.`;
+
+/** "17 of 288 runs (5.9%)". */
+const windowWords = ({ mentions, runs }: BeforeAfterWindow, unit = ' runs'): string =>
+  `${formatCount(mentions)} of ${formatCount(runs)}${unit} (${formatPercent(runs === 0 ? 0 : mentions / runs)})`;
+
+/**
+ * A fix's before and after in words (F5-12): "Presence on the 6 target questions rose from 17 of 288
+ * runs (5.9%) in the 4 weeks before to 49 of 288 (17.0%) in weeks 2 to 5 after." While it is too early
+ * for a verdict, what is known so far; `over` says the last of its weeks is in, so no more will come.
+ */
+export function evidenceWords(
+  evidence: Pick<FixEvidence, 'before' | 'after' | 'delta' | 'verdict' | 'left_out'>,
+  questions: number,
+  over = false,
+): string {
+  const { before, after, delta, verdict, left_out } = evidence;
+  const without =
+    left_out === 0
+      ? ''
+      : left_out === 1
+        ? ' 1 question is left out: it was edited, paused or added in these weeks.'
+        : ` ${formatCount(left_out)} questions are left out: they were edited, paused or added in these weeks.`;
+  if (verdict !== 'real_change' && verdict !== 'within_normal_swing') {
+    const known =
+      before.runs > 0 ? ` Before: ${windowWords(before)}.` : ' No answers from the 4 weeks before.';
+    if (!over) return `${VERDICT_NEEDS}${known}`;
+    return `No verdict: ${formatCount(before.runs)} runs in the 4 weeks before and ${formatCount(after.runs)} in weeks 2 to 5 after. ${VERDICT_NEEDS}${without}`;
+  }
+  const level = delta === null || delta === 0;
+  const moved = level ? 'was' : delta > 0 ? 'rose from' : 'fell from';
+  const since =
+    after.weeks >= 4 || over ? 'in weeks 2 to 5 after' : `in the ${after.weeks} weeks measured since`;
+  const targets = questions === 1 ? 'target question' : `${formatCount(questions)} target questions`;
+  return `Presence on the ${targets} ${moved} ${windowWords(before)} in the 4 weeks before ${
+    level ? 'and' : 'to'
+  } ${windowWords(after, '')} ${since}.${without}`;
 }
