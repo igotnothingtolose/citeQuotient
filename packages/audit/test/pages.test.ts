@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { CitedPage } from '@cq/core';
 import type { TrackedBrand } from '@cq/extraction';
-import { pageChecker, rivalPagesOf, SNIPPET_CHARS, snippetAround, type PageText } from '../src/pages';
+import {
+  lineAround,
+  pageChecker,
+  rivalPagesOf,
+  SNIPPET_CHARS,
+  snippetAround,
+  type PageText,
+} from '../src/pages';
 
 const brand = (
   id: string,
@@ -94,6 +101,18 @@ describe('snippets', () => {
     const line = `${'A long first sentence about nothing much at all. '.repeat(4)}We moved from spreadsheets to PipeLoop last year. ${'More text follows here. '.repeat(6)}`;
     const start = line.indexOf('PipeLoop');
     expect(snippetAround(line, start, start + 8)).toBe('We moved from spreadsheets to PipeLoop last year.');
+  });
+
+  it('come from the words nearby on a page that is one line without end', () => {
+    const line = `${'Nothing to see here yet. '.repeat(40_000)}PipeLoop is our pick. ${'More text follows. '.repeat(40_000)}`;
+    const start = line.indexOf('PipeLoop');
+    expect(snippetAround(line, start, start + 8)).toBe('PipeLoop is our pick.');
+    const { line: near, from } = lineAround(line, start, start + 8);
+    expect(near.length).toBeLessThan(5_000);
+    expect(line.slice(from, from + near.length)).toBe(near);
+    const rows = 'Tools\nPipeLoop | from ₹900\nBriskly | from ₹700';
+    expect(lineAround(rows, 6, 14)).toEqual({ line: 'PipeLoop | from ₹900', from: 6 });
+    expect(lineAround(rows, 0, 5)).toEqual({ line: 'Tools', from: 0 });
   });
 
   it('work in Devanagari', () => {
