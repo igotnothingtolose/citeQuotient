@@ -57,7 +57,8 @@ as $$
   select case p_kind when 'page_check' then 60 when 'site_check' then 10 else 60 end;
 $$;
 
--- Files a person's request, or joins the open one for the same page, site or brief.
+-- Files a person's request, or joins the open one for the same page, site or brief. Each costs money, so
+-- a workspace without a plan, or whose trial or pilot has ended, is refused as it is for a new project.
 create function private.file_source_request(
   p_workspace_id uuid,
   p_project_id uuid,
@@ -73,7 +74,10 @@ set search_path = ''
 as $$
 declare
   v_limit integer := private.source_request_limit(p_kind);
+  v_plan record;
 begin
+  select l.plan_id, l.plan_name, l.ended into v_plan from private.plan_limits(p_workspace_id) l;
+  perform private.require_current_plan(v_plan.plan_id, v_plan.ended, v_plan.plan_name);
   -- A workspace's requests are counted one at a time, so two at once cannot both take the last place.
   perform pg_advisory_xact_lock(hashtextextended('source_requests:' || p_workspace_id::text, 0));
   if (

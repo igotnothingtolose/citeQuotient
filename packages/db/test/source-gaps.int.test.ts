@@ -462,4 +462,42 @@ describe('asking the worker (F5-04, F5-07, F5-10)', () => {
       await ask(alice);
     });
   });
+
+  it('is refused once the trial has ended, and what is there can still be changed (S07-04)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice');
+      const call = (work: (me: Tx) => Promise<unknown>) => refusal(as(tx, alice, work));
+      const mark = (names: boolean) => (me: Tx) =>
+        me`select public.mark_page_names_us(${alice.pageId}, ${names})`;
+      await as(tx, alice, mark(true));
+      await tx`
+        update public.workspaces
+        set plan_id = 'trial', plan_started_at = now() - interval '15 days', plan_ends_at = now() - interval '1 day'
+        where id = ${alice.ws.id}`;
+      const refused = [
+        await call((me) => me`select public.request_site_check(${alice.rows.projectId})`),
+        await call((me) => me`select public.request_fix_brief(${alice.fixId})`),
+        await call(mark(false)),
+        await refusal(createFix(tx, alice)),
+      ];
+      expect(refused.map((error) => error.hint)).toEqual(Array(4).fill('plan_ended'));
+      expect(await openRequests(tx, alice)).toEqual([]);
+      const [page] = await tx<{ verdict: string }[]>`
+        select verdict from public.source_pages where id = ${alice.pageId}`;
+      expect(page!.verdict).toBe('names_you');
+
+      await as(
+        tx,
+        alice,
+        (me) => me`select public.update_fix(${alice.fixId}, 'Get listed after all', null, null, '')`,
+      );
+      await setStatus(tx, alice, alice.fixId, 'done');
+      expect(await fixOf(tx, alice.fixId)).toMatchObject({ title: 'Get listed after all', status: 'done' });
+
+      await tx`update public.workspaces set plan_id = null, plan_started_at = null, plan_ends_at = null
+               where id = ${alice.ws.id}`;
+      const check = await call((me) => me`select public.request_site_check(${alice.rows.projectId})`);
+      expect(check.hint).toBe('no_plan');
+    });
+  });
 });
