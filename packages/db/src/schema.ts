@@ -2061,7 +2061,7 @@ export const sourcePages = pgTable(
 );
 
 /**
- * Each check of the client's own site (F5-07, F5-08), as it was found: `SiteCheck` in `@cq/sources`.
+ * Each check of the client's own site (F5-07, F5-08), as it was found: `SiteFindings` in `@cq/source-gaps`.
  * Monthly, and whenever a person asks.
  */
 export const siteChecks = pgTable(
@@ -2118,7 +2118,7 @@ export const fixes = pgTable(
     /** Null for a fix a site check added. */
     created_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
     created_at: createdAt(),
-    /** `FixBrief` in `@cq/sources`; null until it is written. */
+    /** `FixBrief` in `@cq/source-gaps`; null until it is written. */
     brief: jsonb(),
     brief_at: at(),
     /** From when its questions are watched (F5-11). */

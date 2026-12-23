@@ -397,6 +397,20 @@ describe('a page a person marks “names us” (F5-05)', () => {
 });
 
 describe('asking the worker (F5-04, F5-07, F5-10)', () => {
+  it('reads a page afresh for a person, even when the schedule had asked for it first', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice');
+      await tx`
+        insert into public.source_requests (workspace_id, project_id, kind, page_id)
+        values (${alice.ws.id}, ${alice.rows.projectId}, 'page_check', ${alice.pageId})`;
+      await as(tx, alice, (me) => me`select public.request_page_check(${alice.pageId})`);
+      const requests = await tx<{ fresh: boolean; requested_by: string | null }[]>`
+        select fresh, requested_by from public.source_requests
+        where page_id = ${alice.pageId} and state = 'pending'`;
+      expect([...requests]).toEqual([{ fresh: true, requested_by: null }]);
+    });
+  });
+
   it('files one open request for each page, site and brief', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const alice = await customer(tx, 'alice');

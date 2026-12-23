@@ -57,7 +57,7 @@ as $$
   select case p_kind when 'page_check' then 60 when 'site_check' then 10 else 60 end;
 $$;
 
--- Files a person's request, or leaves the open one for the same page, site or brief in place.
+-- Files a person's request, or joins the open one for the same page, site or brief.
 create function private.file_source_request(
   p_workspace_id uuid,
   p_project_id uuid,
@@ -91,6 +91,15 @@ begin
   insert into public.source_requests (workspace_id, project_id, kind, page_id, fix_id, fresh, requested_by)
   values (p_workspace_id, p_project_id, p_kind, p_page_id, p_fix_id, p_fresh, (select auth.uid()))
   on conflict do nothing;
+  -- The schedule's request was waiting already: a person who wants it read again now gets that.
+  if not found and p_fresh then
+    update public.source_requests r
+    set fresh = true
+    where r.project_id = p_project_id
+      and r.kind = p_kind
+      and r.page_id is not distinct from p_page_id
+      and r.state = 'pending';
+  end if;
 end;
 $$;
 
