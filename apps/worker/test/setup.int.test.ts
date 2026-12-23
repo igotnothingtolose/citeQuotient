@@ -45,6 +45,8 @@ const recorded: Omit<SiteCheckDeps, 'now'> = {
 };
 
 async function start(tx: Tx) {
+  // What other suites commit from here on stays out of this transaction's sight.
+  await tx`set transaction isolation level repeatable read`;
   // Checks a local database already holds are set aside for this transaction.
   await tx`update public.setup_requests set state = 'failed', finished_at = now() where state in ('pending', 'running')`;
   const [row] = await tx<{ now: Date }[]>`select now() as now`;

@@ -22,6 +22,7 @@
     "@cq/evidence": "workspace:*",
     "@cq/extraction": "workspace:*",
     "@cq/onboarding": "workspace:*",
+    "@cq/source-gaps": "workspace:*",
     "@cq/ui": "workspace:*",
     "@sentry/nextjs": "catalog:",
     "@supabase/ssr": "catalog:",

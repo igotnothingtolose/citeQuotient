@@ -112,6 +112,7 @@ export const WORKSPACE_MESSAGES = {
   fixNoteNeeded: '“Won” needs before-and-after evidence. Without it, add a note that says why.',
   pageNotChecked:
     'That page is not checked: it is the client’s own, or somebody has marked that it names them.',
+  pageGone: 'That page is no longer among this project’s sources. Reload to see the latest list.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */

@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
     '@cq/evidence',
     '@cq/extraction',
     '@cq/onboarding',
+    '@cq/source-gaps',
     '@cq/ui',
   ],
   outputFileTracingRoot: repoRoot,

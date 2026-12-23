@@ -96,9 +96,13 @@ export function brandsWords(brands: readonly StoredBrand[] | null): string | nul
 }
 
 /** What the list shows, in words: "Answers counted in the week of 30 Nov 2026 on Gemini". */
-export function answersTitle(query: AnswersQuery, names: { brand?: string; prompt?: string }): string {
+export function answersTitle(
+  query: AnswersQuery,
+  names: { brand?: string; prompt?: string; cited?: string },
+): string {
   const parts = [
     query.branded ? 'Branded answers' : 'Answers',
+    names.cited ? `citing ${names.cited}` : null,
     query.flag ? `flagged “${ANSWER_FLAG_LABELS[query.flag]}”` : null,
     query.brand && names.brand ? `naming ${names.brand}` : null,
     query.phrase ? `that call it “${query.phrase}”` : null,

@@ -212,6 +212,10 @@ export function titleOnlyWords(kind: string | null): string | null {
 
 // What a brief may not leave out ------------------------------------------------------------------
 
+/** That a place on a page seems to be paid for, in the page's own words (F5-14). */
+export const paymentWords = (payment: string): string =>
+  `Likely paid placement: the page says “${payment.replace(/[.\s]+$/, '')}”. Whether to pay for a place is your decision.`;
+
 /**
  * The notes under a brief, whatever its words (F5-10, F5-14): that a place on the page seems to be
  * paid for, which the agency decides about, and how to take part in a thread honestly.
@@ -223,10 +227,7 @@ export function briefNotes(
   named: readonly NamedBrand[] = [],
 ): string[] {
   const notes: string[] = [];
-  if (brief.payment !== null)
-    notes.push(
-      `Likely paid placement: the page says “${brief.payment}”. Whether to pay for a place is your decision.`,
-    );
+  if (brief.payment !== null) notes.push(paymentWords(brief.payment));
   if (type === 'community')
     notes.push(
       `${named.length > 0 ? `Named in the thread: ${named.map((each) => each.name).join(', ')}. ` : ''}Take part openly: reply as a named person from ${brand}, say so, and follow the community’s rules. Never post as a customer or ask others to post for you.`,

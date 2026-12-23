@@ -18,6 +18,7 @@ import {
   repeatedWrongFacts,
   shareOfVoice,
   siteLabelOf,
+  siteShare,
   type Engine,
   type StoredCitation,
   type StoredClaim,
@@ -40,6 +41,9 @@ describe('who a cited site helps (F1-14, F5-02)', () => {
     expect(siteLabelOf(3, 0)).toBe('missing');
     expect(siteLabelOf(2, 0)).toBeNull();
     expect(siteLabelOf(2, 2)).toBeNull();
+    expect(siteShare(58, 0)).toBe(0);
+    expect(siteShare(36, 17)).toBeCloseTo(0.4722, 4);
+    expect(siteShare(21, 21)).toBe(1);
   });
 
   it('counts a site once per answer, in valid answers only', () => {

@@ -56,11 +56,12 @@ export async function countSources(
 ): Promise<SourcesRun> {
   const { db } = deps;
   const sites = await fileSiteChecks(db, deps.now());
+  const noise = await currentNoiseParams(db);
   const run = { projects: 0, pages: 0 };
   const errors: unknown[] = [];
   for (const due of await sourcesDue(db, deps.now(), PROJECTS_PER_RUN)) {
     try {
-      const counted = await computeSources(db, due.projectId, deps.now(), pageKey);
+      const counted = await computeSources(db, due.projectId, deps.now(), pageKey, noise);
       run.projects += 1;
       // A paused project's pages wait until it goes on.
       const project = counted && due.active ? await sourceProject(db, due.projectId) : null;
@@ -77,7 +78,7 @@ export async function countSources(
       errors.push(error);
     }
   }
-  const fixes = await measureFixes(db, deps.now(), { noise: await currentNoiseParams(db) });
+  const fixes = await measureFixes(db, deps.now(), { noise });
   if (errors.length > 0) throw errors[0];
   return { ...run, sites, ...fixes };
 }

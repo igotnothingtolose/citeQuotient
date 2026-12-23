@@ -45,7 +45,11 @@ export function table(rows: readonly Record<string, unknown>[]): (query: Query) 
     for (const [, column, options] of orders) {
       const ascending = (options as { ascending?: boolean } | undefined)?.ascending !== false;
       kept.sort((a, b) => {
-        const order = sortable(a[column]).localeCompare(sortable(b[column]));
+        const [one, other] = [a[column], b[column]];
+        const order =
+          typeof one === 'number' && typeof other === 'number'
+            ? one - other
+            : sortable(one).localeCompare(sortable(other));
         return ascending ? order : -order;
       });
     }

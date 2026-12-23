@@ -2006,6 +2006,8 @@ export const sourcePages = pgTable(
     answers: integer().notNull().default(0),
     /** Answers that cited it in the 30 days before: counted for the client's own pages. */
     previous_answers: integer(),
+    /** Whether the change since then is more than normal swing (`ownCitedPages`, DR-02). */
+    change_verdict: metricVerdict(),
     /** S(u), the page's priority (F5-06). */
     score: integer().notNull().default(0),
     prompt_ids: uuids(),
@@ -2046,6 +2048,7 @@ export const sourcePages = pgTable(
     index('source_pages_site_idx').on(t.project_id, t.site),
     index('source_pages_names_us_by_idx').on(t.names_us_by),
     check('source_pages_counts', sql`${t.answers} >= 0 and ${t.previous_answers} >= 0 and ${t.score} >= 0`),
+    check('source_pages_change', sql`${t.change_verdict} is null or ${t.previous_answers} is not null`),
     check('source_pages_named', sql`jsonb_typeof(${t.named}) = 'array'`),
     check(
       'source_pages_page_kind',

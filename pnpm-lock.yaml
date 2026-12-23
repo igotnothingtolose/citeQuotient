@@ -427,6 +427,9 @@ importers:
       '@cq/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding
+      '@cq/source-gaps':
+        specifier: workspace:*
+        version: link:../../packages/source-gaps
       '@cq/ui':
         specifier: workspace:*
         version: link:../../packages/ui

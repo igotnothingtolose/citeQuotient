@@ -23,10 +23,10 @@ export const SITE_LABEL_NAMES: Readonly<Record<SiteLabel, string>> = {
 /** A site cited in fewer answers than this stays unlabelled (F5-02). */
 export const SITE_LABEL_MIN_ANSWERS = 3;
 
-/**
- * m_s = answers citing the site that name the client ÷ answers citing it: 0 is Missing, 1 is
- * Unique, anything between is Shared; null under 3 citing answers.
- */
+/** m_s = answers citing the site that name the client ÷ answers citing it (F5-02). */
+export const siteShare = (citing: number, naming: number): number => (citing === 0 ? 0 : naming / citing);
+
+/** m_s of 0 is Missing, 1 is Unique, anything between is Shared; null under 3 citing answers. */
 export function siteLabelOf(citing: number, naming: number): SiteLabel | null {
   if (citing < SITE_LABEL_MIN_ANSWERS) return null;
   if (naming === 0) return 'missing';

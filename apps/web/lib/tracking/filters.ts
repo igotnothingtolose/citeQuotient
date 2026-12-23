@@ -57,9 +57,10 @@ export const NO_FILTERS: TrackingFilters = {
   metric: 'mention_rate',
 };
 
-type Params = Readonly<Record<string, string | string[] | undefined>> | URLSearchParams;
+export type Params = Readonly<Record<string, string | string[] | undefined>> | URLSearchParams;
 
-function param(params: Params, key: string): string | null {
+/** The first value an address gives a name, or null. */
+export function param(params: Params, key: string): string | null {
   const value = params instanceof URLSearchParams ? params.get(key) : params[key];
   const first = Array.isArray(value) ? value[0] : value;
   return typeof first === 'string' && first !== '' ? first : null;
@@ -196,6 +197,12 @@ export interface AnswersQuery {
   readonly run: number | null;
   /** Answers with this flag, once extracted (step 09, F3-05 and F3-07). */
   readonly flag: AnswerFlag | null;
+  /**
+   * The answers of the last 30 days that cite this site, or this page by its id, instead of a week's
+   * (step 12, F5-01).
+   */
+  readonly site: string | null;
+  readonly source: string | null;
   readonly page: number;
 }
 
@@ -219,32 +226,54 @@ export const ALL_ANSWERS: AnswersQuery = {
   check: null,
   run: null,
   flag: null,
+  site: null,
+  source: null,
   page: 1,
 };
 
 /** Longest phrase a link carries; phrases are a few words (SP-20). */
 const MAX_PHRASE = 200;
 
+/** Longest name of a cited site: a host name, or a business profile's name after `profile:`. */
+const MAX_SITE = 300;
+
+/** A cited site as an address carries it, or null. */
+export function parseSite(params: Params): string | null {
+  const site = param(params, 'site');
+  return site !== null && site.length <= MAX_SITE && !/\p{Cc}/u.test(site) ? site : null;
+}
+
 export function parseAnswersQuery(params: Params): AnswersQuery {
   const brand = param(params, 'brand');
   const check = param(params, 'check');
   const phrase = param(params, 'phrase');
+  const source = param(params, 'source');
   const page = Number(param(params, 'page'));
   const run = Number(param(params, 'run'));
   const filters = parseFilters(params);
-  return {
-    week: filters.week,
+  const within = {
     engine: filters.engine,
+    brand: isUuid(brand) ? brand.toLowerCase() : null,
+    phrase: isUuid(brand) && phrase !== null && phrase.length <= MAX_PHRASE ? phrase : null,
+    run: Number.isInteger(run) && run >= 1 && run <= RUNS_PER_CHECK ? run : null,
+    flag: oneOf(ANSWER_FLAGS, param(params, 'flag')),
+    page: Number.isInteger(page) && page >= 1 && page <= 10_000 ? page : 1,
+  };
+  const cited = {
+    source: isUuid(source) ? source.toLowerCase() : null,
+    site: isUuid(source) ? null : parseSite(params),
+  };
+  // A source's answers are those its count was made of, whatever week, question or check an address adds.
+  if (cited.source !== null || cited.site !== null) return { ...ALL_ANSWERS, ...within, ...cited };
+  return {
+    ...ALL_ANSWERS,
+    ...within,
+    week: filters.week,
     intent: filters.intent,
     language: filters.language,
     prompt: filters.prompt,
     branded: param(params, 'branded') === '1',
-    brand: isUuid(brand) ? brand.toLowerCase() : null,
-    phrase: isUuid(brand) && phrase !== null && phrase.length <= MAX_PHRASE ? phrase : null,
     check: isUuid(check) ? check.toLowerCase() : null,
-    run: Number.isInteger(run) && run >= 1 && run <= RUNS_PER_CHECK ? run : null,
-    flag: oneOf(ANSWER_FLAGS, param(params, 'flag')),
-    page: Number.isInteger(page) && page >= 1 && page <= 10_000 ? page : 1,
   };
 }
 
@@ -263,6 +292,8 @@ export function answersHref(projectBase: string, query: Partial<AnswersQuery>): 
   if (q.check) search.set('check', q.check);
   if (q.run) search.set('run', String(q.run));
   if (q.flag) search.set('flag', q.flag);
+  if (q.site) search.set('site', q.site);
+  if (q.source) search.set('source', q.source);
   if (q.page > 1) search.set('page', String(q.page));
   const text = search.toString();
   return `${projectBase}/answers${text === '' ? '' : `?${text}`}`;

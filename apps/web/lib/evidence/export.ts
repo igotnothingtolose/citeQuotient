@@ -5,7 +5,7 @@ import type { AppSupabase } from '../supabase/server';
 import type { CheckOfAnswers } from '../tracking/answers';
 import { answersScope } from '../tracking/behind';
 import { csvResponse } from '../tracking/export';
-import { INTENT_LABELS, parseAnswersQuery, type AnswersQuery } from '../tracking/filters';
+import { INTENT_LABELS, parseAnswersQuery, weekOf, type AnswersQuery } from '../tracking/filters';
 import { fetchMetricWeeks, fetchProjectBrands } from '../tracking/reads';
 import { json, workspaceFor, type Caller } from '../workspaces/api';
 import { isUuid } from '../workspaces/ids';
@@ -23,14 +23,18 @@ import { fetchPromptVersions } from '../workspaces/projects';
 /** The Data API returns at most 1,000 rows a request; answers_export pages at the same size. */
 const PAGE = 1000;
 
-/** Far more than a week of any plan's answers: a list longer than this is an error, not a file. */
+/** Far more than any plan's answers of 30 days: a list longer than this is an error, not a file. */
 const MAX_PAGES = 50;
+
+/** What a file's name keeps of a cited page's title. */
+const NAME_CHARS = 60;
 
 /** Every answer of these checks that the list's filters keep, in the list's order. */
 async function fetchExport(
   supabase: AppSupabase,
   projectId: string,
   checks: readonly CheckOfAnswers[],
+  links: readonly string[] | null,
   query: AnswersQuery,
 ): Promise<AnswerExportRow[]> {
   if (checks.length === 0) return [];
@@ -47,6 +51,7 @@ async function fetchExport(
       p_flag: query.flag,
       p_limit: PAGE,
       p_offset: offset,
+      p_link_ids: links === null ? null : [...links],
     });
     if (error) throw new Error(`Could not read answers: ${error.message}`);
     rows.push(...data);
@@ -84,47 +89,49 @@ export async function answersCsvResponse(
     const versionById = new Map(versions.map((version) => [version.id, version]));
     const client = brands.find((brand) => brand.role === 'client');
     const weeks = client ? await fetchMetricWeeks(caller.supabase, project.id, client.id) : [];
-    const { checks, week } = await answersScope(caller.supabase, project.id, query, versionById, weeks);
-    if (!week) return json(404, { error: 'no_answers_yet' });
+    const scope = await answersScope(caller.supabase, project.id, query, versionById, weeks);
+    const { checks, week, citing } = scope;
+    if (week === null && citing === null) return json(404, { error: 'no_answers_yet' });
     const checkById = new Map(checks.map((check) => [check.id, check]));
-    const runs = (await fetchExport(caller.supabase, project.id, checks, query)).flatMap(
-      (row): ProcessedRun[] => {
-        const check = checkById.get(row.check_id);
-        const version = versionById.get(row.prompt_version_id);
-        if (!check || !version) return [];
-        return [
-          {
-            week,
-            checkedOn: check.checked_on,
-            prompt: version.text,
-            branded: check.is_branded,
-            intent: INTENT_LABELS[version.intent],
-            language: version.language,
-            country: version.country,
-            engine: row.engine,
-            run: version.schedule === 'daily' ? 'Daily check' : `${row.run_index} of ${RUNS_PER_CHECK}`,
-            modelLabel: row.model_label,
-            capturedAt: row.captured_at,
-            status: row.status,
-            extraction:
-              row.extraction_status === null
-                ? null
-                : {
-                    status: row.extraction_status,
-                    brands: row.brands ?? [],
-                    citations: row.citations ?? [],
-                    no_sources: row.no_sources ?? false,
-                    cited_not_named: row.cited_not_named ?? false,
-                    named_not_cited: row.named_not_cited ?? false,
-                  },
-            card: `${origin}/w/${workspace.id}/projects/${project.id}/answers/${row.link_id}`,
-          },
-        ];
-      },
-    );
+    const answers = await fetchExport(caller.supabase, project.id, checks, citing?.links ?? null, query);
+    const runs = answers.flatMap((row): ProcessedRun[] => {
+      const check = checkById.get(row.check_id);
+      const version = versionById.get(row.prompt_version_id);
+      if (!check || !version) return [];
+      return [
+        {
+          week: week ?? weekOf(new Date(check.scheduled_for)),
+          checkedOn: check.checked_on,
+          prompt: version.text,
+          branded: check.is_branded,
+          intent: INTENT_LABELS[version.intent],
+          language: version.language,
+          country: version.country,
+          engine: row.engine,
+          run: version.schedule === 'daily' ? 'Daily check' : `${row.run_index} of ${RUNS_PER_CHECK}`,
+          modelLabel: row.model_label,
+          capturedAt: row.captured_at,
+          status: row.status,
+          extraction:
+            row.extraction_status === null
+              ? null
+              : {
+                  status: row.extraction_status,
+                  brands: row.brands ?? [],
+                  citations: row.citations ?? [],
+                  no_sources: row.no_sources ?? false,
+                  cited_not_named: row.cited_not_named ?? false,
+                  named_not_cited: row.named_not_cited ?? false,
+                },
+          card: `${origin}/w/${workspace.id}/projects/${project.id}/answers/${row.link_id}`,
+        },
+      ];
+    });
     return csvResponse(
       processedCsv(runs, { client: client?.name ?? null }),
-      csvFileName(project.brand_name, 'answers', week),
+      citing
+        ? csvFileName(project.brand_name, 'answers', 'citing', citing.cited.slice(0, NAME_CHARS), citing.from)
+        : csvFileName(project.brand_name, 'answers', week ?? ''),
     );
   } catch (failure) {
     console.error(failure instanceof Error ? failure.message : 'Reading answers failed');

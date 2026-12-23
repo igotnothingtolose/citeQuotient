@@ -25,6 +25,19 @@ import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit 
 import { fetchProgress } from '../lib/audits/progress';
 import { fetchAuditStart } from '../lib/audits/start';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
+import { askForPageCheck, askForSiteCheck, createFixForPage, markNamesUs } from '../lib/sources/flows';
+import {
+  fetchCiting,
+  fetchFixesOfSources,
+  fetchOwnPages,
+  fetchPagesOfSite,
+  fetchReadPages,
+  fetchRequests,
+  fetchSiteCheck,
+  fetchSites,
+  fetchSnapshot,
+  fetchUnreadPages,
+} from '../lib/sources/reads';
 import type { Database } from '../lib/supabase/database';
 import type { AppSupabase } from '../lib/supabase/server';
 import { fetchMyWorkspaces } from '../lib/workspaces/access';
@@ -1240,5 +1253,95 @@ describe('the audit screens against the local Supabase (step 10)', () => {
     });
     expect(await fetchBranding(outsider.supabase, workspaceId)).toBeNull();
     expect(await fetchBranding(owner.supabase, workspaceId)).toEqual(fewer);
+  });
+});
+
+describe('the Sources screen against the local Supabase (step 12)', () => {
+  /** An id that is nobody's. */
+  const NOTHING = '00000000-0000-4000-8000-000000000000';
+  const notYours = { ok: false, error: WORKSPACE_MESSAGES.notYours };
+  let priya: Person;
+  let outsider: Person;
+  let workspaceId: string;
+  let projectId: string;
+
+  beforeAll(async () => {
+    [priya, outsider] = await Promise.all([
+      person('sources', 'Priya Shah'),
+      person('sources-outsider', 'Sam Outside'),
+    ]);
+    const created = await createWorkspace(priya.supabase, {
+      type: 'agency',
+      name: 'Sources Agency',
+      country: 'IN',
+    });
+    if (!created.ok) throw new Error(created.error);
+    workspaceId = created.workspace.id;
+    const chosen = await priya.supabase.rpc('choose_plan', {
+      p_workspace_id: workspaceId,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
+    const add = async (table: string, row: Record<string, unknown>): Promise<string> => {
+      const { data, error } = await untyped(priya.supabase)
+        .from(table)
+        .insert({ workspace_id: workspaceId, ...row })
+        .select('id')
+        .single();
+      expect(error, table).toBeNull();
+      return data!.id;
+    };
+    projectId = await add('projects', {
+      brand_name: 'Corvana',
+      market: 'IN',
+      language: 'en',
+      status: 'active',
+    });
+    await add('brands', { project_id: projectId, name: 'Corvana', role: 'client' });
+  }, 60_000);
+
+  it('runs every query and function of the Sources screen on the real schema (F5-01 to F5-08, SP-05)', async () => {
+    // Only the worker counts answers and reads pages, so there is nothing to see here. A column that
+    // members may not read, or a wrong argument, fails all the same.
+    const { supabase } = priya;
+    expect(await fetchSnapshot(supabase, projectId)).toBeNull();
+    expect(await fetchReadPages(supabase, projectId)).toEqual([]);
+    expect(await fetchUnreadPages(supabase, projectId)).toEqual([]);
+    expect(await fetchSites(supabase, projectId)).toEqual([]);
+    expect(await fetchPagesOfSite(supabase, projectId, 'bestcrmguide.in')).toEqual([]);
+    expect(await fetchOwnPages(supabase, projectId)).toEqual([]);
+    expect(await fetchSiteCheck(supabase, projectId)).toBeNull();
+    expect(await fetchFixesOfSources(supabase, projectId)).toEqual([]);
+    expect(await fetchRequests(supabase, projectId, 'page_check')).toEqual([]);
+    expect(await fetchCiting(supabase, projectId, { site: 'bestcrmguide.in', source: null })).toBeNull();
+    // The answers behind a source, in the list and in its CSV.
+    const cited = { p_project_id: projectId, p_check_ids: [NOTHING], p_link_ids: [NOTHING] };
+    expect(await supabase.rpc('answers_behind', cited)).toMatchObject({ data: [], error: null });
+    expect(await supabase.rpc('answers_export', cited)).toMatchObject({ data: [], error: null });
+
+    expect(await createFixForPage(supabase, workspaceId, { projectId, pageId: NOTHING }, new Date())).toEqual(
+      { ok: false, error: WORKSPACE_MESSAGES.pageGone },
+    );
+    const { error } = await supabase.rpc('create_fix', {
+      p_project_id: projectId,
+      p_type: 'get_listed',
+      p_title: 'Get listed',
+      p_targets: [],
+      p_page_id: NOTHING,
+      p_due_on: '2027-01-10',
+    });
+    expect(error?.hint).toBe('fix_page');
+    expect(await markNamesUs(supabase, NOTHING, true)).toEqual(notYours);
+    expect(await askForPageCheck(supabase, NOTHING)).toEqual(notYours);
+  });
+
+  it('has the client’s site checked for a member who asks, once at a time (F5-07, SP-05)', async () => {
+    expect(await askForSiteCheck(priya.supabase, projectId)).toEqual({ ok: true });
+    expect(await askForSiteCheck(priya.supabase, projectId)).toEqual({ ok: true });
+    expect(await fetchRequests(priya.supabase, projectId, 'site_check')).toMatchObject([
+      { page_id: null, state: 'pending', requested_by: priya.id, fresh: true, failure: null },
+    ]);
+    expect(await askForSiteCheck(outsider.supabase, projectId)).toEqual(notYours);
+    expect(await fetchRequests(outsider.supabase, projectId, 'site_check')).toEqual([]);
   });
 });
