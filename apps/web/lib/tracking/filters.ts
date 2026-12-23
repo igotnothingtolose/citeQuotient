@@ -162,6 +162,21 @@ export function competitorsHref(
   return `${projectBase}/competitors${rival === null ? '' : `/${rival}`}${text === '' ? '' : `?${text}`}`;
 }
 
+/**
+ * The new-brand queue with a name an answer uses and the project does not track (S09-05), in the
+ * week of that answer.
+ */
+export function queueHref(projectBase: string, name: string, week: string | null): string {
+  const query = new URLSearchParams(week ? { week, name } : { name });
+  return `${projectBase}/competitors?${query.toString()}#new-brands`;
+}
+
+/** The name an address asks the queue about: one line, as long as a brand's name can be. */
+export function parseAskedName(params: Params): string | null {
+  const name = param(params, 'name')?.trim().replace(/\s+/g, ' ') ?? '';
+  return name !== '' && name.length <= 120 && !/\p{Cc}/u.test(name) ? name : null;
+}
+
 /** What the answers screen lists (F2-17): the answers behind one number. */
 export interface AnswersQuery {
   readonly week: string | null;

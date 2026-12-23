@@ -5,7 +5,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SPEC_CLIENTS } from '../../../../tools/seed/src/spec';
 import { specWeeks } from '../../../../tools/seed/src/spec-weeks';
 import type { PromptRow, RivalChangeRow } from '../../lib/supabase/database';
+import { queueView } from '../../lib/tracking/new-brands';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
+import type { TrackedBrand } from '../../lib/workspaces/aliases';
 import type * as ProjectsModule from '../../lib/workspaces/projects';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import { WEEK, rate, row } from './rows';
@@ -37,6 +39,8 @@ const { default: Competitors } =
   await import('../../app/(app)/w/[workspaceId]/projects/[projectId]/competitors/page');
 const { default: Rival } =
   await import('../../app/(app)/w/[workspaceId]/projects/[projectId]/competitors/[brandId]/page');
+const { IgnoreDialog, MergeDialog } =
+  await import('../../app/(app)/w/[workspaceId]/projects/[projectId]/competitors/new-brands-card');
 
 const W = '6f1c2a3b-0000-4000-8000-000000000001';
 const P = '7a2b3c4d-0000-4000-8000-000000000002';
@@ -91,8 +95,18 @@ const stored = (rows: readonly MetricRow[], project = P) =>
     computed_at: '2026-12-02T00:00:00Z',
     ...storedMetricValue({ workspace_id: W, project_id: project }, each),
   }));
+const brandRow = (id: string, name: string, role: TrackedBrand['role'], extra: object = {}) => ({
+  id,
+  name,
+  role,
+  workspace_id: W,
+  project_id: P,
+  parent_brand_id: null,
+  source: 'user',
+  ...extra,
+});
 const brandRows = (of = data, project = P) =>
-  of.brands.map(({ id, name, role }) => ({ id, name, role, project_id: project, parent_brand_id: null }));
+  of.brands.map(({ id, name, role }) => brandRow(id, name, role, { project_id: project }));
 const change = (id: number, name: string, what: 'added' | 'removed', changed_at: string): RivalChangeRow => ({
   id,
   workspace_id: W,
@@ -328,14 +342,7 @@ describe('the Competitors page, on step 11 section 5’s fixture', () => {
 
   it('says a rival just added has its numbers on the way, rather than showing zeros (SP-35)', async () => {
     const added = 'ffffffff-0000-4000-8000-000000000001';
-    db.on(
-      'brands',
-      'select',
-      table([
-        ...brandRows(),
-        { id: added, name: 'Zentrail', role: 'rival', project_id: P, parent_brand_id: null },
-      ]),
-    );
+    db.on('brands', 'select', table([...brandRows(), brandRow(added, 'Zentrail', 'rival')]));
     expect(text(await page())).toContain(
       'Zentrail No website yet, so its citations read as others’ Just added: its gaps and head-to-head follow in a few minutes, from the answers already stored.',
     );
@@ -385,6 +392,251 @@ describe('the Competitors page, on step 11 section 5’s fixture', () => {
       expect(text(html)).toContain('No non-branded prompt was checked here in this week');
       expect(text(html)).not.toMatch(/\b0 (cells|prompts|non-branded)|Gap rate/);
     }
+  });
+});
+
+/** The queue's lines: each name with its reason, answers, prompts, suggestion and buttons. */
+function queueOf(html: string): string[][] {
+  const card = html.slice(html.indexOf('id="new-brands"'));
+  const body = /<tbody>(.*?)<\/tbody>/s.exec(card)?.[1] ?? '';
+  return body
+    .split('</tr>')
+    .slice(0, -1)
+    .map((tr) =>
+      tr
+        .split('</td>')
+        .slice(0, -1)
+        .map((cell) => text(cell).trim()),
+    );
+}
+
+describe('the new-brand queue (F4-07, F4-08, F4-11), on the same fixture', () => {
+  it('ranks the three names of section 5 with what each probably is and why', async () => {
+    const html = await page();
+    expect(text(html)).toContain(
+      'New brands found in answers Names the model found that match no alias, ranked by answers and prompts, out of 294 valid answers on every engine. Decisions apply to past answers too.',
+    );
+    const lines = queueOf(html);
+    expect(lines.map((line) => line.slice(0, 4))).toEqual([
+      ['Ledgerly Under 1% of answers the week before.', '16 (5.4%)', '6', 'Add as rival'],
+      [
+        'PipeLoop CRM Contains PipeLoop’s name, so its answers count for it today.',
+        '12 (4.1%)',
+        '4',
+        'Merge into PipeLoop',
+      ],
+      [
+        'SaaSReviewHub The answers also cite saasreviewhub.com, a review site.',
+        '9 (3.1%)',
+        '7',
+        'Ignore: review site',
+      ],
+    ]);
+    // The three decisions, on every name, each naming it for a screen reader.
+    for (const [name] of lines) {
+      const brandName = name!.split(/ (?:Under|Contains|The) /)[0]!;
+      expect(lines.find((line) => line[0] === name)![4]).toBe(
+        `Add as rival : ${brandName} Merge… ${brandName} Ignore ${brandName}`,
+      );
+    }
+  });
+
+  it('follows the week, not the engine or the intent, which it says', async () => {
+    const filtered = await page({ engine: 'gemini', intent: 'price' });
+    expect(queueOf(filtered)).toHaveLength(3);
+    expect(text(filtered)).toContain('out of 294 valid answers on every engine');
+    const names = (html: string) => queueOf(html).map(([name]) => name);
+    expect(names(await page({ week: LAST }))).not.toEqual(names(filtered));
+  });
+
+  it('drops a name once it is decided, and lists the ignored ones to put back', async () => {
+    const [ledgerly] = queueOf(await page());
+    db.on(
+      'brands',
+      'select',
+      table([...brandRows(), brandRow('0c0c0c0c-0000-4000-8000-0000000000aa', 'Ledgerly', 'rival')]),
+    );
+    db.on(
+      'ignored_names',
+      'select',
+      table([
+        { id: 'i1', project_id: P, name: 'SaaSReviewHub', reason: 'not_a_brand' },
+        { id: 'i2', project_id: P, name: 'Zentrail', reason: 'not_tracked' },
+      ]),
+    );
+    const html = await page();
+    expect(ledgerly![0]).toContain('Ledgerly');
+    expect(queueOf(html).map(([name]) => name)).toEqual([expect.stringContaining('PipeLoop CRM')]);
+    expect(text(html)).toContain(
+      'Ignored for this project (2) SaaSReviewHub Not a brand, so in no count Put back Zentrail Not tracked, still counted Put back',
+    );
+  });
+
+  it('says when the queue is clear, was never counted, or had no answer to read (SP-35)', async () => {
+    const rowsWith = (change: (row: MetricRow) => MetricRow | null) =>
+      table(
+        stored(data.rows.flatMap((each) => (each.metric === 'new_brands' ? (change(each) ?? []) : each))),
+      );
+    db.on(
+      'metric_values',
+      'select',
+      rowsWith((each) => ({ ...each, detail: { names: [] } })),
+    );
+    expect(text(await page())).toContain(
+      'Queue is clear A name enters the queue when it reaches 2% of valid answers or 3 prompts.',
+    );
+    db.on(
+      'metric_values',
+      'select',
+      rowsWith(() => null),
+    );
+    const uncounted = text(await page());
+    expect(uncounted).toContain('Not counted yet');
+    expect(uncounted).not.toContain('Queue is clear');
+    db.on(
+      'metric_values',
+      'select',
+      rowsWith((each) => ({
+        ...each,
+        result: { ...each.result, value: null, state: 'not_checked', n_valid: 0 },
+        detail: { names: [] },
+      })),
+    );
+    expect(text(await page())).toContain('No answer of this week could be read, so no name was counted.');
+  });
+
+  it('shows the name an evidence card asked about, even below the bar (S09-05)', async () => {
+    const asked = await page({ name: 'Ledgerly' });
+    expect(asked.match(/<tr class="asked">/g)).toHaveLength(1);
+    expect(asked).toMatch(/<tr class="asked"><td[^>]*><b>Ledgerly<\/b>/);
+    const rare = await page({ name: 'Zentrail' });
+    expect(queueOf(rare)[0]!.slice(0, 3)).toEqual([
+      'Zentrail Below the queue’s bar of 2% of valid answers or 3 prompts, so it was not queued.',
+      'Under 1%',
+      'Under 3',
+    ]);
+    expect(text(await page({ name: 'PipeLoop' }))).toContain(
+      'This project already tracks PipeLoop, so there is nothing to decide.',
+    );
+    // What the address says is text on the page, never markup.
+    const markup = await page({ name: '<img src=x onerror=alert(1)>' });
+    expect(markup).not.toContain('<img');
+    expect(markup).toContain('&lt;img src=x onerror=alert(1)&gt;');
+  });
+
+  it('says why no rival can be added once the project tracks five', async () => {
+    const extra = [4, 5].map((index) => brandRow(`extra-${index}`, `Rival ${index}`, 'rival'));
+    const room = await page();
+    expect(room).not.toContain('disabled=""');
+    db.on('brands', 'select', table([...brandRows(), ...extra]));
+    const html = await page();
+    expect(text(html)).toContain(
+      'Projects track up to 5 rivals. Remove one on Project setup to add another.',
+    );
+    expect(html).toContain(`href="${BASE}/setup#rivals"`);
+    expect(html.match(/<button[^>]*disabled=""[^>]*>Add as rival/g)).toHaveLength(3);
+    // Merging and ignoring stay possible.
+    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>(Merge|Ignore)/);
+  });
+
+  it('lists the matches in doubt under it, with the way to their rules (section 4.6)', async () => {
+    const doubt = {
+      key: 'loop',
+      name: 'Loop',
+      reason: 'no_context_word',
+      brand_ids: [PIPELOOP],
+      answers: 5,
+      prompts: 3,
+    };
+    db.on(
+      'metric_values',
+      'select',
+      table(
+        stored(
+          data.rows.map((each) =>
+            each.metric === 'new_brands' ? { ...each, detail: { ...each.detail, doubtful: [doubt] } } : each,
+          ),
+        ),
+      ),
+    );
+    const html = await page();
+    expect(text(html)).toContain(
+      'Matches in doubt Loop in 5 answers across 3 prompts without one of its context words nearby, so not counted for PipeLoop. Edit names behind Loop',
+    );
+    expect(html).toContain(`href="${BASE}/setup#rivals"`);
+  });
+
+  it('says that numbers are being updated, while past answers are read again or a week is computed', async () => {
+    const words = 'Numbers are being updated from the stored answers.';
+    expect(text(await page())).not.toContain(words);
+    for (const name of ['extraction_recomputes', 'metric_requests']) {
+      db.on(name, 'select', table([{ id: 1, project_id: P, finished_at: null }]));
+      expect(text(await page()), name).toContain(words);
+      db.on(name, 'select', table([{ id: 1, project_id: P, finished_at: '2026-12-02T00:00:00Z' }]));
+      expect(text(await page()), name).not.toContain(words);
+    }
+  });
+});
+
+describe('deciding on a name', () => {
+  const dialog = {
+    ids: { workspaceId: W, projectId: P },
+    dialogRef: { current: null },
+    onClose: vi.fn(),
+    onDone: vi.fn(),
+  };
+  const line = (name: string) => {
+    const view = queueView({
+      rows: data.rows.filter((each) => each.metric === 'new_brands'),
+      week: WEEK,
+      brands: brandRows().map((each) => ({ ...each, source: 'user' as const, aliases: [] })),
+      ignored: [],
+    });
+    return { line: view.lines.find((each) => each.name === name)!, brands: view.brands };
+  };
+
+  it('merges into the suggested brand, as another name of it unless the product is kept apart', () => {
+    const { line: pipeloopCrm, brands } = line('PipeLoop CRM');
+    const html = renderToStaticMarkup(<MergeDialog {...dialog} line={pipeloopCrm} brands={brands} />);
+    expect(text(html)).toContain(
+      'Merge “PipeLoop CRM” Merge into Choose a brand Corvana (client) PipeLoop Briskly Salesmint Another name of PipeLoop A product of PipeLoop, counted apart Its 12 answers count for PipeLoop already, because PipeLoop’s name is part of it.',
+    );
+    expect(html).toContain(`<option value="${PIPELOOP}" selected="">PipeLoop</option>`);
+    expect(html).toContain('<input type="radio" name="as" checked="" value="alias"/>');
+    expect(html).toContain('<input type="hidden" name="name" value="PipeLoop CRM"/>');
+  });
+
+  it('asks for the brand when none is likely', () => {
+    const { line: ledgerly, brands } = line('Ledgerly');
+    const html = renderToStaticMarkup(<MergeDialog {...dialog} line={ledgerly} brands={brands} />);
+    expect(html).toContain('<option value="" selected="">Choose a brand</option>');
+    expect(html).not.toContain('name="as"');
+    expect(text(html)).toContain(
+      'Merging makes “Ledgerly” an alias, so its 16 answers count for the brand you pick, in past checks too.',
+    );
+  });
+
+  it('asks which kind of ignoring is meant, a publisher’s being the one that leaves the counts', () => {
+    const ignore = (name: string) =>
+      renderToStaticMarkup(<IgnoreDialog {...dialog} line={line(name).line} countsFor={null} />);
+    expect(text(ignore('SaaSReviewHub'))).toMatch(
+      /It isn’t a brand A publisher, .* are counted without it\. It’s a brand you don’t want to track .* Share of voice keeps counting it/,
+    );
+    expect(ignore('SaaSReviewHub')).toContain(
+      '<input type="radio" name="reason" checked="" value="not_a_brand"/>',
+    );
+    expect(ignore('Ledgerly')).toContain(
+      '<input type="radio" name="reason" checked="" value="not_tracked"/>',
+    );
+  });
+
+  it('only leaves the queue when its answers count for a tracked brand already', () => {
+    const html = renderToStaticMarkup(
+      <IgnoreDialog {...dialog} line={line('PipeLoop CRM').line} countsFor="PipeLoop" />,
+    );
+    expect(text(html)).toContain('Its answers keep counting for PipeLoop, whose name is part of it.');
+    expect(html).toContain('<input type="hidden" name="reason" value="not_tracked"/>');
+    expect(html).not.toContain('type="radio"');
   });
 });
 
@@ -496,8 +748,18 @@ describe('two competing clients of one agency (section 4.6)', () => {
     for (const { name } of competitor.brands) expect(shown).not.toContain(name);
     await expect(rivalPage(competitor.brands[1]!.id)).rejects.toThrow('not-found');
     // Every read names the project, and the websites those of its own rivals alone.
-    for (const name of ['metric_values', 'brands', 'rival_changes'])
+    for (const name of [
+      'metric_values',
+      'brands',
+      'rival_changes',
+      'ignored_names',
+      'project_domains',
+      'extraction_recomputes',
+      'metric_requests',
+    ]) {
+      expect(db.queriesOn(name), name).not.toEqual([]);
       for (const query of db.queriesOn(name)) expect(query.filters).toContainEqual(['eq', 'project_id', P]);
+    }
     const rivals = data.brands.filter((brand) => brand.role === 'rival').map((brand) => brand.id);
     for (const query of db.queriesOn('rival_domains')) {
       const [, , asked] = query.filters.find(([method]) => method === 'in')!;

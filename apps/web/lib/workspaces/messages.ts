@@ -88,6 +88,12 @@ export const WORKSPACE_MESSAGES = {
   rivalSiteOwn: 'That is this project’s own domain, not a rival’s.',
   rivalSiteTaken: 'Another rival in this project already has that domain.',
   rivalNotFound: 'That rival is no longer in this project. Reload to see its rivals.',
+  // Step 11: the new-brand queue.
+  mergeBrand: 'Choose the brand this name belongs to.',
+  mergeProduct: 'A product cannot have products of its own. Choose the brand it belongs to.',
+  ignoreReason: 'Choose why this name should be ignored.',
+  ignoredAlready: 'That name is on this project’s ignore list already.',
+  ignoredNotFound: 'That name is no longer on this project’s ignore list.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */

@@ -28,7 +28,7 @@ import {
   type InviteResult,
   type TeamContext,
 } from '../../lib/workspaces/flows';
-import { aliasNotice, removeName, saveName } from '../../lib/workspaces/aliases';
+import { addProduct, aliasNotice, removeName, saveName } from '../../lib/workspaces/aliases';
 import { saveBranding } from '../../lib/workspaces/branding';
 import { readBranding, type BrandingField } from '../../lib/workspaces/branding-rules';
 import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
@@ -37,6 +37,15 @@ import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/worksp
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { choosePlan, firstPage } from '../../lib/workspaces/plans';
+import {
+  ignoreName,
+  ignoredNotice,
+  mergeName,
+  mergedNotice,
+  productNotice,
+  restoreName,
+  restoredNotice,
+} from '../../lib/workspaces/queue';
 import {
   addRival,
   addRivalSite,
@@ -439,6 +448,56 @@ export async function removeBrandAction(_previous: FormState, formData: FormData
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: brandRemovedNotice(result) };
+}
+
+// The new-brand queue (step 11; F4-07, F4-08) --------------------------------------------------------
+// Adding a name as a rival is addRivalAction above. Each decision holds for past answers too.
+
+/** Makes a name another one of a brand's, or a product kept apart from it. */
+export async function mergeNameAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const input = {
+    projectId: formData.get('projectId'),
+    brandId: formData.get('brandId'),
+    name: formData.get('name'),
+  };
+  if (formData.get('as') === 'product') {
+    const result = await addProduct(caller.supabase, caller.workspace.id, input);
+    if (!result.ok) return { error: result.error };
+    refresh(caller.workspace.id);
+    return { notice: productNotice(result) };
+  }
+  const result = await mergeName(caller.supabase, caller.workspace.id, input);
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: mergedNotice(result) };
+}
+
+export async function ignoreNameAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await ignoreName(caller.supabase, caller.workspace.id, {
+    projectId: formData.get('projectId'),
+    name: formData.get('name'),
+    reason: formData.get('reason'),
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: ignoredNotice(result) };
+}
+
+/** Takes a name off the project's ignore list. */
+export async function restoreNameAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await restoreName(caller.supabase, caller.workspace.id, {
+    projectId: formData.get('projectId'),
+    ignoredId: formData.get('ignoredId'),
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: restoredNotice(result.name) };
 }
 
 // Domain labels (step 09, F3-14) -------------------------------------------------------------------

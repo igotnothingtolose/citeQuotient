@@ -288,6 +288,15 @@ describe('metric values (section 4.6, criteria 6 and 8)', () => {
       const ledgerly = { name: 'Ledgerly', first_offset: 40, seen_by: ['llm', 'chatgpt'] };
       for (const id of answerIds.slice(0, 4))
         await tx`update public.extractions set new_brands = ${jsonb(tx, [ledgerly])} where answer_id = ${id}`;
+      // One name waits for a person: none of its context words stood near it (F4-12).
+      const doubt = {
+        alias: 'Loop',
+        start: 4,
+        end: 8,
+        brand_id: alice.rows.clientBrandId,
+        reason: 'no_context_word',
+      };
+      await tx`update public.extractions set review = ${jsonb(tx, [doubt])} where answer_id = ${answerIds[0]!}`;
       await computeMetricWeek(tx, alice.rows.projectId, WEEK, NOW);
       const rows = await asUser(tx, alice.user, (as) => storedRows(as, alice.rows.projectId, WEEK));
       const row = rows.find((entry) => entry.metric === 'new_brands');
@@ -301,7 +310,18 @@ describe('metric values (section 4.6, criteria 6 and 8)', () => {
             prompts: 1,
             seen_by: ['chatgpt', 'llm'],
             counts_for: null,
+            site: null,
             queued: true,
+          },
+        ],
+        doubtful: [
+          {
+            key: 'name:loop',
+            name: 'Loop',
+            reason: 'no_context_word',
+            brand_ids: [alice.rows.clientBrandId],
+            answers: 1,
+            prompts: 1,
           },
         ],
       });

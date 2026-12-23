@@ -46,12 +46,14 @@ import {
   type TeamContext,
 } from '../lib/workspaces/flows';
 import { WORKSPACE_MESSAGES } from '../lib/workspaces/messages';
-import { clientOf, fetchTrackedBrands, removeName, saveName } from '../lib/workspaces/aliases';
+import { addProduct, clientOf, fetchTrackedBrands, removeName, saveName } from '../lib/workspaces/aliases';
 import { fetchProjects, fetchPromptVersions, promptHistories } from '../lib/workspaces/projects';
+import { fetchIgnoredNames, ignoreName, mergeName, restoreName } from '../lib/workspaces/queue';
 import {
   addRival,
   addRivalSite,
   fetchRivalWebsites,
+  productsOf,
   removeBrand,
   removeRivalSite,
   rivalItems,
@@ -70,6 +72,7 @@ import {
   fetchProjectBrands,
   fetchRivalChanges,
   fetchRivalSites,
+  fetchUpdating,
 } from '../lib/tracking/reads';
 import { auditRow } from './audits/rows';
 
@@ -889,7 +892,13 @@ describe('a project’s rivals after setup (step 11; F4-07, F4-09, F4-12)', () =
     // The client is not a rival, and nobody outside the workspace removes one.
     expect(await remove('Corvana')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.rivalNotFound });
     expect(await remove('Briskly', outsider)).toEqual({ ok: false, error: WORKSPACE_MESSAGES.rivalNotFound });
-    expect(await remove('Briskly')).toEqual({ ok: true, name: 'Briskly', product: false });
+    expect(await remove('Briskly')).toEqual({
+      ok: true,
+      name: 'Briskly',
+      product: false,
+      branded: 0,
+      unbranded: 0,
+    });
     expect(await add('Sixthly')).toEqual({ ok: true, name: 'Sixthly' });
     expect((await brands()).map((brand) => brand.name)).toEqual([
       'Corvana',
@@ -899,6 +908,121 @@ describe('a project’s rivals after setup (step 11; F4-07, F4-09, F4-12)', () =
       'Salesmint',
       'Sixthly',
     ]);
+  });
+
+  it('merges a name the answers use into a brand, or keeps it apart as its product (F4-07, F4-12)', async () => {
+    const named = async (name: string) => (await brands()).find((brand) => brand.name === name)!;
+    const merge = async (name: string, into: string, who: Person = priya) =>
+      mergeName(who.supabase, workspaceId, { projectId, brandId: (await named(into)).id, name });
+    expect(await merge('PipeLoop CRM', 'PipeLoop')).toMatchObject({
+      ok: true,
+      change: 'added',
+      alias: 'PipeLoop CRM',
+      brand: { name: 'PipeLoop' },
+    });
+    expect((await named('PipeLoop')).aliases.map((alias) => alias.alias)).toContain('PipeLoop CRM');
+    expect(await merge('Mine', 'PipeLoop', outsider)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.projectNotFound,
+    });
+
+    const prompt = await untyped(priya.supabase)
+      .from('prompts')
+      .insert({
+        workspace_id: workspaceId,
+        project_id: projectId,
+        text: 'Is Deskflow good for support teams?',
+        intent: 'discovery',
+        language: 'en',
+        country: 'IN',
+        schedule: 'weekly',
+        status: 'active',
+        is_branded: false,
+      })
+      .select('id')
+      .single();
+    expect(prompt.error).toBeNull();
+    const marked = async () =>
+      (await fetchPromptVersions(priya.supabase, projectId)).map(({ is_branded }) => is_branded);
+    const apart = async (name: string, of: string, who: Person = priya) =>
+      addProduct(who.supabase, workspaceId, { projectId, brandId: (await named(of)).id, name });
+    // The project has its five rivals; a product takes nobody's place. It is the client's, so a prompt
+    // that names it is branded (F2-03).
+    expect(await apart('Deskflow', 'Corvana')).toMatchObject({
+      ok: true,
+      name: 'Deskflow',
+      parent: { name: 'Corvana' },
+      branded: 1,
+      unbranded: 0,
+    });
+    expect(await marked()).toEqual([true]);
+    const products = productsOf(await brands(), (await named('Corvana')).id);
+    expect(products).toMatchObject([{ name: 'Deskflow' }]);
+    expect(topRivals(await brands())).toHaveLength(5);
+    expect(await apart('Deskflow Mini', 'Deskflow')).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.mergeProduct,
+    });
+    expect(await apart('Mine', 'Corvana', outsider)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.projectNotFound,
+    });
+    expect(await removeBrand(priya.supabase, workspaceId, { projectId, brandId: products[0]!.id })).toEqual({
+      ok: true,
+      name: 'Deskflow',
+      product: true,
+      branded: 0,
+      unbranded: 1,
+    });
+    expect(await marked()).toEqual([false]);
+  });
+
+  it('keeps the project’s own ignore list, and puts a name back (F4-08, S11-09)', async () => {
+    const ignore = (name: string, reason: string, who: Person = priya) =>
+      ignoreName(who.supabase, workspaceId, { projectId, name, reason });
+    const ignored = async (who: Person = priya) => fetchIgnoredNames(who.supabase, projectId);
+    expect(await ignore('SaaSReviewHub', 'not_a_brand')).toEqual({
+      ok: true,
+      name: 'SaaSReviewHub',
+      reason: 'not_a_brand',
+      client: 'Corvana',
+    });
+    expect(await ignore('Zentrail', 'not_tracked')).toMatchObject({ ok: true });
+    // One entry a name, however it is written, and none for a name a tracked brand goes by.
+    expect(await ignore('SAASREVIEWHUB', 'not_tracked')).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.ignoredAlready,
+    });
+    expect(await ignore('Pipe Loop', 'not_tracked')).toEqual({
+      ok: false,
+      error: '“Pipe Loop” counts as PipeLoop, so it cannot be ignored.',
+    });
+    expect(await ignore('Mine', 'not_a_brand', outsider)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.projectNotFound,
+    });
+    const list = await ignored();
+    expect(list).toMatchObject([
+      { name: 'SaaSReviewHub', reason: 'not_a_brand' },
+      { name: 'Zentrail', reason: 'not_tracked' },
+    ]);
+    expect(await ignored(outsider)).toEqual([]);
+
+    const restore = (who: Person) =>
+      restoreName(who.supabase, workspaceId, { projectId, ignoredId: list[0]!.id });
+    expect(await restore(outsider)).toEqual({ ok: false, error: WORKSPACE_MESSAGES.ignoredNotFound });
+    expect(await restore(priya)).toEqual({ ok: true, name: 'SaaSReviewHub' });
+    expect(await restore(priya)).toEqual({ ok: false, error: WORKSPACE_MESSAGES.ignoredNotFound });
+    // A name added as a rival is not ignored any more.
+    const sixthly = (await brands()).find((brand) => brand.name === 'Sixthly')!;
+    await removeBrand(priya.supabase, workspaceId, { projectId, brandId: sixthly.id });
+    expect(await add('Zentrail')).toEqual({ ok: true, name: 'Zentrail' });
+    expect(await ignored()).toEqual([]);
+  });
+
+  it('lets a member ask whether the numbers are being updated (F4-09, SP-05)', async () => {
+    // The project has no answers, so no decision had anything to update.
+    for (const who of [priya, outsider]) expect(await fetchUpdating(who.supabase, projectId)).toBe(false);
   });
 });
 

@@ -753,6 +753,7 @@ describe('the new-brand queue’s counts (F4-07, F4-11)', () => {
         prompts: 2,
         seen_by: ['chatgpt', 'llm'],
         counts_for: null,
+        site: null,
         queued: true,
       },
     ]);
@@ -769,6 +770,71 @@ describe('the new-brand queue’s counts (F4-07, F4-11)', () => {
     const names = newBrandCounts(answers).names;
     expect(names.map((name) => name.name)).toEqual(['PipeLoop CRM', 'Orbitly', 'Zentrail']);
     expect(names[0]?.counts_for).toBe(PIPELOOP);
+  });
+
+  it('finds the site a name goes by among the ones the week’s answers cite', () => {
+    const hub = cited('saasreviewhub.com', { subtype: 'review_site' });
+    const counts = newBrandCounts([
+      answer({
+        run: 1,
+        new_brands: ['SaaS Review Hub', 'Ledgerly', 'monday.com', 'Freshsales', 'Zentrail'].map((name) =>
+          newBrand(name),
+        ),
+        citations: [cited('ledgerly.co.in', { listicle: true }), cited('monday.com')],
+      }),
+      // Another answer cites the review site and a rival's second website.
+      answer({
+        run: 2,
+        citations: [hub, hub, cited('freshsales.com', { class: 'rival', brand_id: PIPELOOP })],
+      }),
+      // A business profile is no website, and an answer that never came back cites nothing.
+      answer({
+        run: 3,
+        citations: [{ ...cited('profile:zentrail'), kind: 'business_profile' }],
+      }),
+      answer({ prompt_id: 'p2', status: 'no_answer', citations: [cited('zentrail.com')] }),
+    ]);
+    expect(Object.fromEntries(counts.names.map((name) => [name.name, name.site]))).toEqual({
+      'SaaS Review Hub': { site: 'saasreviewhub.com', kind: 'review_site', brand_id: null },
+      // Its own blog may publish a ranked list, so the kind is a plain third party's.
+      Ledgerly: { site: 'ledgerly.co.in', kind: 'other', brand_id: null },
+      'monday.com': { site: 'monday.com', kind: 'other', brand_id: null },
+      Freshsales: { site: 'freshsales.com', kind: 'rival', brand_id: PIPELOOP },
+      Zentrail: null,
+    });
+  });
+
+  it('counts the doubtful names apart, once per valid answer, with every brand they may be (F4-12)', () => {
+    const loop = { key: 'name:loop', name: 'Loop', brand_id: PIPELOOP, reason: 'no_context_word' as const };
+    const mint = { key: 'name:mint', name: 'Mint', reason: 'shared_alias' as const };
+    const counts = newBrandCounts([
+      answer({
+        run: 1,
+        review: [loop, loop, { ...mint, brand_id: BRISKLY }, { ...mint, brand_id: PIPELOOP }],
+      }),
+      answer({ run: 2, review: [loop] }),
+      answer({ prompt_id: 'p2', review: [loop] }),
+      answer({ prompt_id: 'p3', extraction: 'pending_llm', review: [loop] }),
+    ]);
+    expect(counts.names).toEqual([]);
+    expect(counts.doubtful).toEqual([
+      {
+        key: 'name:loop',
+        name: 'Loop',
+        reason: 'no_context_word',
+        brand_ids: [PIPELOOP],
+        answers: 3,
+        prompts: 2,
+      },
+      {
+        key: 'name:mint',
+        name: 'Mint',
+        reason: 'shared_alias',
+        brand_ids: [BRISKLY, PIPELOOP].sort(),
+        answers: 1,
+        prompts: 1,
+      },
+    ]);
   });
 
   it('stores the queued names and any at 1%, so a missing name was under 1% that week', () => {
@@ -821,6 +887,62 @@ describe('the new-brand queue’s counts (F4-07, F4-11)', () => {
     const before = earlierShares([...naming('2026-11-30', 6), ...now], '2026-12-07', 'name:ledgerly');
     expect(before[0]).toBeGreaterThan(0.01);
     expect(newRivalAlert(signal, before)).toBe(false);
+  });
+
+  it('stores each name’s site and the doubtful names with the week, and reads older rows without them', () => {
+    const input = weekInput('2026-12-07');
+    const loop = { key: 'name:loop', name: 'Loop', brand_id: PIPELOOP, reason: 'no_context_word' as const };
+    const rows = throughDatabase(
+      materialiseWeek({
+        ...input,
+        checks: input.checks.map((check) => ({
+          ...check,
+          answers: check.answers.map((entry) => ({
+            ...entry,
+            new_brands: [newBrand('SaaSReviewHub')],
+            citations: [...entry.citations, cited('saasreviewhub.com', { subtype: 'review_site' })],
+            review: [loop],
+          })),
+        })),
+      }),
+    );
+    const row = findMetric(rows, { week: '2026-12-07', metric: 'new_brands' });
+    if (!row) throw new Error('no row');
+    const stored = storedNewBrandCounts(row);
+    expect(stored?.names[0]?.site).toEqual({
+      site: 'saasreviewhub.com',
+      kind: 'review_site',
+      brand_id: null,
+    });
+    expect(stored?.doubtful).toMatchObject([
+      { name: 'Loop', reason: 'no_context_word', brand_ids: [PIPELOOP], answers: stored?.valid },
+    ]);
+
+    const older = storedNewBrandCounts({
+      ...row,
+      detail: {
+        names: [
+          { key: 'name:orbitly', name: 'Orbitly', answers: 4, prompts: 3, seen_by: ['llm'], queued: true },
+        ],
+      },
+    });
+    expect(older).toMatchObject({ names: [{ name: 'Orbitly', site: null }], doubtful: [] });
+    const damaged = storedNewBrandCounts({
+      ...row,
+      detail: {
+        names: [
+          {
+            key: 'name:orbitly',
+            name: 'Orbitly',
+            answers: 4,
+            prompts: 3,
+            site: { site: 'orbitly.com', kind: 'a kind of tomorrow' },
+          },
+        ],
+        doubtful: [{ ...loop, answers: 1, prompts: 1, reason: 'unknown' }, null, { name: 'Loop' }],
+      },
+    });
+    expect(damaged).toMatchObject({ names: [{ site: null, seen_by: [], queued: false }], doubtful: [] });
   });
 
   it('reads "not checked" for a week with no valid answer', () => {

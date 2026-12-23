@@ -68,7 +68,7 @@ export function EvidenceBody({
                       <td>
                         <span className={`bm ${MARK[brand.kind]}`}>{brand.name}</span>
                       </td>
-                      <td>{brand.role}</td>
+                      <td>{brand.reviewHref ? <a href={brand.reviewHref}>{brand.role}</a> : brand.role}</td>
                       <td>
                         <span
                           className={`pill ${brand.sentiment ? SENTIMENT_PILL[brand.sentiment] : 'p-dash'}`}

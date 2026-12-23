@@ -14,7 +14,7 @@ import {
 } from './gaps';
 import { basisOf, isValid, type MetricAnswer } from './input';
 import { modelAnnotations, splitEngines, labelsByEngine } from './labels';
-import { newBrandCounts, newBrandsToStore } from './new-brands';
+import { NEW_BRANDS_STORED, newBrandCounts, newBrandsToStore } from './new-brands';
 import type { NoiseParams } from './noise';
 import { dailyWindow, DAILY_WINDOW_CHECKS } from './planning';
 import { sourceCounts } from './sources';
@@ -427,7 +427,7 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
         ...(cell.state ? { state: cell.state } : {}),
       })),
     });
-    // The new-brand queue's names (F4-07), counted over every engine together.
+    // The new-brand queue's names (F4-07) and the doubtful ones (F4-12), over every engine together.
     if (scope.engine !== null) continue;
     const names = newBrandCounts(answers);
     row(
@@ -436,7 +436,7 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
       basis.n_valid === 0
         ? stateValue('not_checked', basis)
         : numberValue({ value: names.names.filter((name) => name.queued).length }, basis),
-      { names: newBrandsToStore(names) },
+      { names: newBrandsToStore(names), doubtful: names.doubtful.slice(0, NEW_BRANDS_STORED) },
     );
   }
 

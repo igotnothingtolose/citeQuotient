@@ -332,6 +332,13 @@ describe('the Corvana Competitors page (step 11 section 5)', () => {
       ['SaaSReviewHub', 9, 7, true, null],
     ]);
     expect(formatPercent(names.names[0]!.answers / names.valid)).toBe('5.4%');
+    // What tells the review site from a brand: the answers cite its site too.
+    expect(names.names.map((name) => name.site)).toEqual([
+      null,
+      null,
+      { site: 'saasreviewhub.com', kind: 'review_site', brand_id: null },
+    ]);
+    expect(names.doubtful).toEqual([]);
     // None of them was in the answers of the week before.
     expect(storedNewBrandCounts(at(corvana, 'new_brands', null, { week: LAST_WEEK }))!.names).toEqual([]);
   });

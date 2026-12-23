@@ -14,7 +14,7 @@ import { readContextWords } from './wizard';
  * and 4.6, F4-09 and F4-12): Project setup's Aliases and Rivals cards add, change and remove them.
  * A name that is also an everyday word counts only with its own capitals, or only near one of its
  * context words. A name another brand of the project goes by is refused, because a name two brands
- * share counts for neither (S05-08). Every change has step 05 match the project's past answers
+ * share counts for neither (S05-03). Every change has step 05 match the project's past answers
  * again.
  *
  * A change of the client's names also marks the project's prompts branded or not again, by the same
@@ -140,6 +140,7 @@ export function nameItems(brand: Pick<TrackedBrand, 'name' | 'aliases'>): NameIt
 
 // Prompts that name the client ------------------------------------------------------------------------
 
+/** How many of the project's prompts a change of the client's names moved. */
 export interface Remarked {
   /** Prompts that now name the client and leave the headline numbers. */
   readonly branded: number;
@@ -186,7 +187,14 @@ const clientRules = (brands: readonly TrackedBrand[]): AliasRule[] =>
       ...brand.aliases.map((alias) => ({ alias: alias.alias, matchCase: alias.match_case })),
     ]);
 
-const UNMOVED: Remarked = { branded: 0, unbranded: 0 };
+export const UNMOVED: Remarked = { branded: 0, unbranded: 0 };
+
+/** Marks the prompts again by the names of the brands as they are now. */
+export const remarkForBrands = (
+  supabase: AppSupabase,
+  projectId: string,
+  brands: readonly TrackedBrand[],
+): Promise<Remarked> => remarkProjectPrompts(supabase, projectId, clientRules(brands));
 
 // Changing a name --------------------------------------------------------------------------------------
 
@@ -215,7 +223,57 @@ async function remarked(
 ): Promise<Remarked> {
   if (brand.role !== 'client') return UNMOVED;
   const after = brands.map((row) => (row.id === brand.id ? { ...row, aliases } : row));
-  return remarkProjectPrompts(supabase, projectId, clientRules(after));
+  return remarkForBrands(supabase, projectId, after);
+}
+
+export interface ProductAdded extends Remarked {
+  readonly name: string;
+  /** The brand it is a product of. */
+  readonly parent: Pick<TrackedBrand, 'name' | 'role'>;
+}
+
+/**
+ * Keeps a product apart from its brand (section 4.5: "Corvana" and "Corvana Desk"): it counts as a
+ * brand of its own from here on, past answers included, and records whose product it is.
+ */
+export async function addProduct(
+  supabase: AppSupabase,
+  workspaceId: string,
+  input: { projectId: unknown; brandId: unknown; name: unknown },
+): Promise<Done<ProductAdded> | Failure> {
+  if (!isUuid(input.projectId)) return { ok: false, error: WORKSPACE_MESSAGES.projectNotFound };
+  const name = parseAlias(input.name);
+  if (!name) return { ok: false, error: WORKSPACE_MESSAGES.aliasText };
+  const brands = await fetchTrackedBrands(supabase, workspaceId, input.projectId);
+  if (brands.length === 0) return { ok: false, error: WORKSPACE_MESSAGES.projectNotFound };
+  const parent = brands.find((brand) => brand.id === input.brandId);
+  if (!parent) return { ok: false, error: WORKSPACE_MESSAGES.mergeBrand };
+  if (parent.parent_brand_id !== null) return { ok: false, error: WORKSPACE_MESSAGES.mergeProduct };
+  const owner = ownerOf(brands, name);
+  if (owner) return { ok: false, error: sharedName(name, owner) };
+
+  const { data, error } = await supabase
+    .from('brands')
+    .insert({
+      workspace_id: workspaceId,
+      project_id: input.projectId,
+      name,
+      role: parent.role,
+      parent_brand_id: parent.id,
+    })
+    .select('id, name, role, parent_brand_id, source')
+    .single();
+  if (error) {
+    if (error.code === '23505') return { ok: false, error: WORKSPACE_MESSAGES.brandNameTaken };
+    return refused(error, 'Keeping a product apart');
+  }
+  const product: TrackedBrand = { ...data, aliases: [] };
+  return {
+    ok: true,
+    name,
+    parent,
+    ...(await remarked(supabase, input.projectId, [...brands, product], product, [])),
+  };
 }
 
 /** Adds a name to a brand, or changes the rules of one it goes by. */
@@ -324,7 +382,26 @@ export async function removeName(
 
 // What the cards say -----------------------------------------------------------------------------------
 
+/** What every change ends with: step 05 reads the past answers again, then step 06 their weeks. */
+export const UPDATING = 'Past answers are being updated; the numbers follow.';
+
 const prompts = (count: number) => (count === 1 ? '1 prompt' : `${count} prompts`);
+
+/** The prompts a change of the client's names moved, and what that does; null when it moved none. */
+export function movedWords({ branded, unbranded }: Remarked): string | null {
+  const moved: string[] = [];
+  if (branded > 0)
+    moved.push(
+      `${prompts(branded)} now ${branded === 1 ? 'names' : 'name'} the client and ${branded === 1 ? 'leaves' : 'leave'} the headline numbers`,
+    );
+  if (unbranded > 0)
+    moved.push(
+      `${prompts(unbranded)} no longer ${unbranded === 1 ? 'names' : 'name'} the client and ${unbranded === 1 ? 'joins' : 'join'} the headline numbers`,
+    );
+  return moved.length > 0
+    ? `${moved.join('; ')}, from the next check. The headline series restart there, marked on the chart.`
+    : null;
+}
 
 /** What a card says after a change. */
 export function aliasNotice(result: NameChange): string {
@@ -337,18 +414,7 @@ export function aliasNotice(result: NameChange): string {
       : result.change === 'added'
         ? `Added “${result.alias}”${whose ? ` to ${whose}` : ''}${rules ? `, counted only ${rules}` : ''}.`
         : `“${result.alias}” now counts ${rules ? `only ${rules}` : 'wherever an answer names it'}.`;
-  if (brand.role !== 'client') return `${head} Past answers are being updated; the numbers follow.`;
-
-  const moved: string[] = [];
-  if (result.branded > 0)
-    moved.push(
-      `${prompts(result.branded)} now ${result.branded === 1 ? 'names' : 'name'} the client and ${result.branded === 1 ? 'leaves' : 'leave'} the headline numbers`,
-    );
-  if (result.unbranded > 0)
-    moved.push(
-      `${prompts(result.unbranded)} no longer ${result.unbranded === 1 ? 'names' : 'name'} the client and ${result.unbranded === 1 ? 'joins' : 'join'} the headline numbers`,
-    );
-  if (moved.length === 0)
-    return `${head} No prompt changed. Past answers are matched again with the client’s names.`;
-  return `${head} ${moved.join('; ')}, from the next check. The headline series restart there, marked on the chart.`;
+  if (brand.role !== 'client') return `${head} ${UPDATING}`;
+  const moved = movedWords(result);
+  return `${head} ${moved ?? 'No prompt changed. Past answers are matched again with the client’s names.'}`;
 }

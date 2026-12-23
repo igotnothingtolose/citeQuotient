@@ -112,6 +112,8 @@ export interface CardBrand {
   readonly name: string;
   readonly kind: 'client' | 'rival' | 'unknown';
   readonly role: string;
+  /** Where an unknown brand is reviewed, when the page has a queue to send it to (F4-07). */
+  readonly reviewHref: string | null;
   /** Null when not checked, or held back on an engine below step 05's sentiment bar. */
   readonly sentiment: Sentiment | null;
   readonly sentimentText: string;
@@ -225,7 +227,7 @@ export function evidenceCard(record: EvidenceRecord, options: CardOptions = {}):
     lang: LANG_ATTRIBUTES[record.prompt.language],
     notes,
     flags: extracted ? cardFlags(extracted, client?.name ?? 'The client') : [],
-    brands: extracted ? cardBrands(extracted.brands, held) : null,
+    brands: extracted ? cardBrands(extracted.brands, held, options.reviewHref) : null,
     sources: extracted ? extracted.citations.map(cardSource) : null,
     fanout: engine === 'chatgpt' && state === 'answer' ? [...(answer?.fanout_queries ?? [])] : null,
   };
@@ -285,7 +287,11 @@ function citedWords(own: StoredCitation | undefined): string {
   return `Your page ${sourceLabel(own)}`;
 }
 
-function cardBrands(brands: readonly StoredBrand[], held: boolean): CardBrand[] {
+function cardBrands(
+  brands: readonly StoredBrand[],
+  held: boolean,
+  reviewHref: HighlightOptions['reviewHref'],
+): CardBrand[] {
   return [...brands]
     .sort((a, b) => a.position - b.position)
     .map((brand) => {
@@ -295,6 +301,7 @@ function cardBrands(brands: readonly StoredBrand[], held: boolean): CardBrand[] 
         name: brand.name,
         kind: brand.role,
         role: ROLE_WORDS[brand.role],
+        reviewHref: (brand.role === 'unknown' ? reviewHref?.(brand) : undefined) ?? null,
         sentiment,
         sentimentText: held ? 'Held back' : sentiment ? SENTIMENT_WORDS[sentiment] : 'Not checked',
         phrases: brand.phrases,
