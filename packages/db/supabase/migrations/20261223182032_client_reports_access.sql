@@ -131,9 +131,9 @@ $$;
 
 -- What a link opens ---------------------------------------------------------------------------------
 
--- A released report by its link (F6-10): its frozen content and branding, and the agency's comments. A
--- draft opens for the workspace's own people alone, who may be looking it over; to anyone else it does
--- not exist yet.
+-- A released report by its link (F6-10): its frozen content and branding, the agency's comments, and
+-- when it went out. A draft opens for the workspace's own people alone, who may be looking it over; to
+-- anyone else it does not exist yet.
 create function public.shared_report(p_token text)
 returns jsonb
 language plpgsql
@@ -162,6 +162,8 @@ begin
     'state', 'live',
     'path', v_link.agency_path,
     'draft', v_report.state = 'held',
+    'send_on', v_report.send_on,
+    'released_at', v_report.released_at,
     'report', v_report.report,
     'branding', v_report.branding,
     'comments', v_report.comments,

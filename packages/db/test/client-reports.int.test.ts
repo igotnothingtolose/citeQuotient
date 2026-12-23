@@ -634,10 +634,11 @@ describe('a report by its link (F6-10, F6-12)', () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const a = await agency(tx);
       const bob = await agency(tx, 'bob');
-      const draft = await fillReport(tx, a);
+      const draft = await fillReport(tx, a, { sendOn: '2026-12-01' });
       expect(await asUser(tx, a.user, (as) => shared(as, draft.token))).toMatchObject({
         state: 'live',
         draft: true,
+        released_at: null,
       });
       expect(await asAnon(tx, (as) => shared(as, draft.token))).toBeNull();
       expect(await asUser(tx, bob.user, (as) => shared(as, draft.token))).toBeNull();
@@ -653,6 +654,8 @@ describe('a report by its link (F6-10, F6-12)', () => {
         state: 'live',
         path: 'northlight-digital',
         draft: false,
+        send_on: '2026-12-01',
+        released_at: expect.stringMatching(/^\d{4}-\d\d-\d\dT/),
         report: { version: 1, evidence: [] },
         branding: { owner: 'agency', name: 'Northlight Digital' },
         comments: { report: 'A quiet month.' },
