@@ -195,6 +195,23 @@ describe('the Aliases card (step 08; F2-03, F4-12)', () => {
     expect(html).toContain('<span lang="hi" class="dev"><b>प्लम</b></span>');
     expect(text).toContain('It is also an everyday word');
     expect(text).toContain('Without one of them nearby, the name is not counted.');
+    expect(text).not.toContain('Products of');
+  });
+
+  it('lists the client’s products kept apart, to edit or remove them (section 4.5)', async () => {
+    withBrands([
+      brand(CLIENT, 'Corvana', 'client'),
+      brand('b3', 'Corvana Desk', 'client', { parent_brand_id: CLIENT }),
+      brand(PIPELOOP, 'PipeLoop', 'rival'),
+      brand('b2', 'PipeLoop Desk', 'rival', { parent_brand_id: PIPELOOP }),
+    ]);
+    const html = renderToStaticMarkup(await ProjectSetup(props()));
+    expect(textOf(card(html, 'aliases'))).toContain(
+      'Products of Corvana, counted as brands of their own Corvana Desk Kept apart Edit Corvana Desk Corvana Desk',
+    );
+    // Each card lists its own brands' products only.
+    expect(card(html, 'aliases')).not.toContain('PipeLoop Desk');
+    expect(card(html, 'rivals')).not.toContain('Corvana Desk');
   });
 });
 

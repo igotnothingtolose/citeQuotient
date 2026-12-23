@@ -8,8 +8,10 @@ import {
   filterQuery,
   mondayOf,
   parseAnswersQuery,
+  parseAskedName,
   parseCompetitorFilters,
   parseFilters,
+  queueHref,
   weekOf,
 } from '../../lib/tracking/filters';
 
@@ -119,6 +121,24 @@ describe('the address of the answers behind a number (F2-17)', () => {
 
 describe('the Competitors page’s address (step 11, F4-06)', () => {
   const BASE = '/w/w1/projects/p1';
+
+  it('takes a name an answer uses to the new-brand queue of that answer’s week (S09-05)', () => {
+    expect(queueHref(BASE, 'Ledgerly', '2026-11-30')).toBe(
+      `${BASE}/competitors?week=2026-11-30&name=Ledgerly#new-brands`,
+    );
+    // An audit's answer belongs to no week; the queue then shows the latest.
+    const href = queueHref(BASE, 'R&D कोर्वाना #1', null);
+    expect(href).toBe(
+      `${BASE}/competitors?name=R%26D+%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%E0%A4%BE+%231#new-brands`,
+    );
+    expect(parseAskedName(new URL(href, 'https://app.example').searchParams)).toBe('R&D कोर्वाना #1');
+  });
+
+  it('reads only a name a brand could have', () => {
+    expect(parseAskedName({ name: '  Pipe   Loop ' })).toBe('Pipe Loop');
+    for (const name of [undefined, '', '   ', 'x'.repeat(121), 'a\u0007b'])
+      expect(parseAskedName({ name })).toBeNull();
+  });
 
   it('reads a week, an engine, an intent and a label of either kind', () => {
     expect(

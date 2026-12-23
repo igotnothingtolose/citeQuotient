@@ -28,6 +28,7 @@ import {
   type StoredBrand,
   type StoredCitation,
   type StoredNewBrand,
+  type StoredReviewItem,
 } from '@cq/core';
 import { atomic, iso, type Db } from './db';
 
@@ -114,6 +115,7 @@ interface RunRow {
   brands: StoredBrand[] | null;
   citations: StoredCitation[] | null;
   new_brands: StoredNewBrand[] | null;
+  review: StoredReviewItem[] | null;
 }
 
 /** The runs of these checks: every requested run, with its answer and the project's extraction. */
@@ -121,7 +123,7 @@ async function runsOf(db: Db, checkIds: readonly string[]): Promise<RunRow[]> {
   if (checkIds.length === 0) return [];
   return db<RunRow[]>`
     select l.check_id, l.prompt_version_id, l.engine, l.run_index, a.status, a.model_label,
-           e.status as extraction_status, e.brands, e.citations, e.new_brands
+           e.status as extraction_status, e.brands, e.citations, e.new_brands, e.review
     from public.answer_links l
     left join public.answers a on a.id = l.answer_id
     left join public.extractions e on e.answer_id = l.answer_id and e.project_id = l.project_id
@@ -144,6 +146,7 @@ const answerOf = (run: RunRow): MetricAnswer =>
             brands: run.brands ?? [],
             citations: run.citations ?? [],
             new_brands: run.new_brands ?? [],
+            review: run.review ?? [],
           },
   });
 

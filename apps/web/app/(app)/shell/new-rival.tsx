@@ -1,7 +1,7 @@
 'use client';
 
 import { namesToCheck, type AliasInput } from '@cq/onboarding/aliases';
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { WORKSPACE_MESSAGES } from '../../../lib/workspaces/messages';
 import type { RivalDraft } from '../../../lib/workspaces/rivals';
 import type { SiteCheckView } from '../../../lib/workspaces/setup';
@@ -67,20 +67,25 @@ export interface CheckedSite {
 export function RivalSiteForm({
   workspaceId,
   label,
+  button = 'Check and add',
+  initial = '',
   taken,
   onAsked,
   onAccepted,
 }: {
   workspaceId: string;
   label: string;
+  button?: string;
+  /** A website to start with: the one the answers cite by the rival's name. */
+  initial?: string;
   /** Websites that cannot be this rival's, with why: the client's own, and other rivals'. */
   taken: Readonly<Record<string, string>>;
   /** A check starts, so what the card said about the last change is out of date. */
-  onAsked: () => void;
+  onAsked?: () => void;
   onAccepted: (checked: CheckedSite) => void;
 }) {
   const ask = useWorker(workspaceId);
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState(initial);
   const [check, setCheck] = useState<{ readonly input: string; readonly asked: Asked } | null>(null);
   const site = check ? siteOf(check.asked.filed, check.asked.answers) : null;
   const refusal = site?.host ? taken[site.host] : undefined;
@@ -90,7 +95,7 @@ export function RivalSiteForm({
     event.preventDefault();
     const input = tidy(typed);
     if (input === '' || busy) return;
-    onAsked();
+    onAsked?.();
     const asked = await ask(
       () => fileSiteCheckAction(workspaceId, 'rival', input),
       (now) => setCheck({ input, asked: now }),
@@ -116,7 +121,7 @@ export function RivalSiteForm({
           required
         />
         <button type="submit" className="btn" style={{ flex: 'none' }} disabled={busy}>
-          Check and add
+          {button}
         </button>
       </form>
       {refusal ? (
@@ -152,6 +157,8 @@ export function useNewRival({
   const ask = useWorker(workspaceId);
   const [start, setStart] = useState<RivalStart | null>(null);
   const [name, setName] = useState('');
+  /** The name as it is now, for a website whose check comes back later. */
+  const typed = useRef('');
   const [check, setCheck] = useState<{ readonly name: string; readonly asked: Asked } | null>(null);
   const [choices, setChoices] = useState<Readonly<Record<string, AliasChoice>>>({});
   const [added, setAdded] = useState<readonly string[]>([]);
@@ -171,9 +178,13 @@ export function useNewRival({
       (now) => setCheck({ name: named, asked: now }),
     );
   };
+  const rename = (next: string) => {
+    typed.current = next;
+    setName(next);
+  };
   const begin = (from: RivalStart | null) => {
     setStart(from);
-    setName(from?.name ?? '');
+    rename(from?.name ?? '');
     setCheck(null);
     setChoices({});
     setAdded([]);
@@ -216,8 +227,19 @@ export function useNewRival({
     open: start !== null,
     begin,
     cancel: () => begin(null),
+    /** Its checked website, which comes after its name when a rival starts from an answer. */
+    site: start?.checked?.site ?? null,
+    addSite: (checked: CheckedSite) => {
+      const named = tidy(typed.current);
+      const from = { name: named, checked };
+      setStart(from);
+      // Its address and title may suggest names nobody has checked yet.
+      const asked = namesToCheck(inputFor(named, null));
+      if (namesToCheck(inputFor(named, from)).some((suggested) => !asked.includes(suggested)))
+        checkNames(named, from);
+    },
     name,
-    rename: setName,
+    rename,
     /** Once another name is typed, its own spellings are checked. */
     settle: () => {
       if (input.name !== '' && input.name !== check?.name) checkNames(input.name, start);
@@ -239,18 +261,19 @@ export function useNewRival({
   };
 }
 
-/** The step before a rival is added: its name and the names that count as it (F8-04). */
-export function NewRivalPanel({
+/** What a rival is added with: its name and the names that count as it (F8-04). */
+export function NewRivalFields({
   rival,
-  onCancel,
+  children,
 }: {
   rival: ReturnType<typeof useNewRival>;
-  onCancel: () => void;
+  /** What else can be settled before it is added. */
+  children?: ReactNode;
 }) {
   const nameId = useId();
   const named = tidy(rival.name);
   return (
-    <div className="callout mt12">
+    <>
       <div className="field">
         <label htmlFor={nameId}>Name</label>
         <input
@@ -276,14 +299,30 @@ export function NewRivalPanel({
           />
         </>
       )}
+      {children}
       {rival.error ? (
         <div className="banner bad mt12" role="alert">
           <div className="t">{rival.error}</div>
         </div>
       ) : null}
+    </>
+  );
+}
+
+/** The step before a rival is added on Project setup, once its website passed its check. */
+export function NewRivalPanel({
+  rival,
+  onCancel,
+}: {
+  rival: ReturnType<typeof useNewRival>;
+  onCancel: () => void;
+}) {
+  return (
+    <div className="callout mt12">
+      <NewRivalFields rival={rival} />
       <div className="row mt12">
         <button type="button" className="btn pri" disabled={!rival.ready} onClick={() => void rival.save()}>
-          Add {named || 'rival'}
+          Add {tidy(rival.name) || 'rival'}
         </button>
         <button type="button" className="btn ghost" onClick={onCancel}>
           Cancel

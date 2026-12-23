@@ -10,7 +10,9 @@ import {
   removeRivalSite,
   rivalAddedNotice,
   rivalItems,
+  rivalsFull,
   siteRemovedNotice,
+  takenSites,
 } from '../../lib/workspaces/rivals';
 import { fakeDb, type FakeDb } from './fake-db';
 
@@ -63,6 +65,33 @@ const tracked = (brands: readonly TrackedBrand[]) => {
 beforeEach(() => {
   db = fakeDb();
   tracked([corvana, pipeloop, desk]);
+});
+
+describe('room for a rival', () => {
+  it('is up to 5, leaving out products and rivals that came with a file (S11-11)', () => {
+    const rival = (index: number, row: Partial<TrackedBrand> = {}) =>
+      brand({ id: `b${index}`, name: `Rival ${index}`, role: 'rival', ...row });
+    const four = [1, 2, 3, 4].map((index) => rival(index));
+    expect(rivalsFull([corvana, ...four, desk, rival(5, { source: 'import' })])).toBe(false);
+    expect(rivalsFull([corvana, ...four, rival(5)])).toBe(true);
+  });
+
+  it('knows the websites a rival cannot be given, and why', () => {
+    expect(
+      takenSites(
+        [
+          { domain: 'corvana.example', final_domain: 'corvana.com' },
+          { domain: 'corvana.in', final_domain: null },
+        ],
+        ['pipeloop.com'],
+      ),
+    ).toEqual({
+      'pipeloop.com': WORKSPACE_MESSAGES.rivalSiteTaken,
+      'corvana.example': WORKSPACE_MESSAGES.rivalSiteOwn,
+      'corvana.com': WORKSPACE_MESSAGES.rivalSiteOwn,
+      'corvana.in': WORKSPACE_MESSAGES.rivalSiteOwn,
+    });
+  });
 });
 
 describe('the rivals as the card lists them', () => {
@@ -125,7 +154,7 @@ describe('adding a rival (F4-07)', () => {
     expect(db.rpcCalls[0]?.args).toMatchObject({ p_request_id: null, p_aliases: [] });
   });
 
-  it('refuses a name, or an alias, that another brand goes by (S05-08)', async () => {
+  it('refuses a name, or an alias, that another brand goes by (S05-03)', async () => {
     expect(await addRival(db.client, W, P, { ...draft, name: 'pipe loop' })).toEqual({
       ok: false,
       error: '“pipe loop” already counts as PipeLoop. A name two brands share counts for neither.',
@@ -215,12 +244,19 @@ describe('a rival’s website, and removing one', () => {
   });
 
   it('removes a rival or a product, and never the client itself', async () => {
-    db.on('brands', 'delete', { data: [{ name: 'PipeLoop', parent_brand_id: null }], error: null });
+    db.on('brands', 'delete', {
+      data: [{ name: 'PipeLoop', role: 'rival', parent_brand_id: null }],
+      error: null,
+    });
     expect(await removeBrand(db.client, W, { projectId: P, brandId: PIPELOOP })).toEqual({
       ok: true,
       name: 'PipeLoop',
       product: false,
+      branded: 0,
+      unbranded: 0,
     });
+    // A rival's names never marked a prompt.
+    expect(db.queriesOn('prompts')).toEqual([]);
     expect(db.queriesOn('brands', 'delete')[0]?.filters).toEqual([
       ['eq', 'id', PIPELOOP],
       ['eq', 'project_id', P],
@@ -233,16 +269,39 @@ describe('a rival’s website, and removing one', () => {
       ok: false,
       error: WORKSPACE_MESSAGES.rivalNotFound,
     });
-    db.on('brands', 'delete', { data: [{ name: 'Corvana Desk', parent_brand_id: CORVANA }], error: null });
-    expect(await removeBrand(db.client, W, { projectId: P, brandId: DESK })).toMatchObject({ product: true });
+  });
+
+  it('marks the prompts again without the names of a product of the client', async () => {
+    tracked([corvana, pipeloop]);
+    db.on('brands', 'delete', {
+      data: [{ name: 'Deskly', role: 'client', parent_brand_id: CORVANA }],
+      error: null,
+    });
+    db.on('prompts', 'select', {
+      data: [
+        { id: 'p1', text: 'Is Deskly any good?', is_branded: true },
+        { id: 'p2', text: 'Corvana reviews', is_branded: true },
+      ],
+      error: null,
+    });
+    const removed = await removeBrand(db.client, W, { projectId: P, brandId: DESK });
+    expect(removed).toMatchObject({ product: true, branded: 0, unbranded: 1 });
+    expect(removed.ok && brandRemovedNotice(removed)).toBe(
+      'Deskly is no longer kept apart. 1 prompt no longer names the client and joins the headline numbers, from the next check. The headline series restart there, marked on the chart. Past answers are being updated; the numbers follow.',
+    );
   });
 
   it('says what changed, and that the numbers follow', () => {
     expect(rivalAddedNotice('Ledgerly')).toBe(
       'Ledgerly is now a rival. Past answers are being updated; the numbers follow.',
     );
-    expect(brandRemovedNotice({ name: 'PipeLoop', product: false })).toContain('is no longer a rival.');
-    expect(brandRemovedNotice({ name: 'Corvana Desk', product: true })).toContain('is no longer kept apart.');
+    const unmoved = { branded: 0, unbranded: 0 };
+    expect(brandRemovedNotice({ name: 'PipeLoop', product: false, ...unmoved })).toBe(
+      'PipeLoop is no longer a rival. Past answers are being updated; the numbers follow.',
+    );
+    expect(brandRemovedNotice({ name: 'PipeLoop Desk', product: true, ...unmoved })).toBe(
+      'PipeLoop Desk is no longer kept apart. Past answers are being updated; the numbers follow.',
+    );
     expect(siteRemovedNotice('pipeloop.com')).toContain(
       'pipeloop.com no longer counts as the rival’s own site.',
     );

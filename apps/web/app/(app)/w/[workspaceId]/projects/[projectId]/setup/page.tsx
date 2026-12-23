@@ -13,9 +13,15 @@ import { createClient } from '../../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
 import { clientOf, fetchTrackedBrands, nameItems } from '../../../../../../../lib/workspaces/aliases';
 import { domainLabelsView, fetchDomainLabels } from '../../../../../../../lib/workspaces/domain-labels';
-import { WORKSPACE_MESSAGES } from '../../../../../../../lib/workspaces/messages';
 import { requireProject } from '../../../../../../../lib/workspaces/projects';
-import { fetchRivalWebsites, rivalItems, topRivals } from '../../../../../../../lib/workspaces/rivals';
+import {
+  fetchOwnDomains,
+  fetchRivalWebsites,
+  productsOf,
+  rivalItems,
+  takenSites,
+  topRivals,
+} from '../../../../../../../lib/workspaces/rivals';
 import { wantsDevanagari } from '../../../../../../../lib/workspaces/wizard';
 import { LocalTime } from '../../../../../shell/local-time';
 import { Empty, PageHead } from '../../../../../shell/parts';
@@ -45,12 +51,7 @@ export default async function ProjectSetupPage(
   const supabase = await createClient();
   const [brands, domains, daily, labels] = await Promise.all([
     fetchTrackedBrands(supabase, workspace.id, project.id),
-    supabase
-      .from('project_domains')
-      .select('domain, final_domain, is_primary')
-      .eq('project_id', project.id)
-      .order('is_primary', { ascending: false })
-      .order('domain'),
+    fetchOwnDomains(supabase, project.id),
     supabase
       .from('prompts')
       .select('id', { count: 'exact', head: true })
@@ -60,15 +61,12 @@ export default async function ProjectSetupPage(
       .is('superseded_at', null),
     fetchDomainLabels(supabase, project.id),
   ]);
-  if (domains.error) throw new Error(`Could not read domains: ${domains.error.message}`);
   const client = clientOf(brands);
   const websites = await fetchRivalWebsites(supabase, topRivals(brands));
-  const taken = Object.fromEntries([
-    ...[...websites.values()].flat().map((site) => [site.domain, WORKSPACE_MESSAGES.rivalSiteTaken] as const),
-    ...domains.data
-      .flatMap((row) => (row.final_domain ? [row.domain, row.final_domain] : [row.domain]))
-      .map((host) => [host, WORKSPACE_MESSAGES.rivalSiteOwn] as const),
-  ]);
+  const taken = takenSites(
+    domains,
+    [...websites.values()].flat().map((site) => site.domain),
+  );
   const view = labels ? domainLabelsView(labels, relabel) : null;
   const slot = weeklySlotOf(project.id);
   const next = nextCheckAt('weekly', slot, new Date());
@@ -84,7 +82,7 @@ export default async function ProjectSetupPage(
               <p>Every listed domain counts as the brand’s own. Redirects are followed.</p>
             </div>
           </div>
-          {domains.data.map((row) => (
+          {domains.map((row) => (
             <div key={row.domain} className="row between alias-row">
               <b>{row.domain}</b>
               <span className="small muted">
@@ -125,6 +123,7 @@ export default async function ProjectSetupPage(
               brandId={client.id}
               brandName={client.name}
               names={nameItems(client)}
+              products={productsOf(brands, client.id)}
             />
             <RivalsCard
               workspaceId={workspace.id}

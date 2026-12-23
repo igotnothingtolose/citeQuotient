@@ -70,6 +70,30 @@ export async function fetchRivalChanges(supabase: AppSupabase, projectId: string
   return data;
 }
 
+/**
+ * Whether the project's numbers are being brought up to date: its past answers are being read again
+ * after a change of its brands, names or labels (step 05), or a week of them is being computed (step 06).
+ */
+export async function fetchUpdating(supabase: AppSupabase, projectId: string): Promise<boolean> {
+  const [answers, weeks] = await Promise.all([
+    supabase
+      .from('extraction_recomputes')
+      .select('id')
+      .eq('project_id', projectId)
+      .is('finished_at', null)
+      .limit(1),
+    supabase
+      .from('metric_requests')
+      .select('id')
+      .eq('project_id', projectId)
+      .is('finished_at', null)
+      .limit(1),
+  ]);
+  if (answers.error) throw new Error(`Could not read recomputes: ${answers.error.message}`);
+  if (weeks.error) throw new Error(`Could not read metric requests: ${weeks.error.message}`);
+  return answers.data.length > 0 || weeks.data.length > 0;
+}
+
 /** Each project's client brand in a workspace, for the all-clients screen (F2-16). */
 export async function fetchClientBrands(
   supabase: AppSupabase,

@@ -234,6 +234,21 @@ export type RivalChangeRow = {
   changed_at: string;
 };
 
+/**
+ * Why a name stays out of a project's new-brand queue (step 11, S11-09): it is no brand and leaves
+ * every count, or it is one the agency does not track and only leaves the queue.
+ */
+export type IgnoredReason = 'not_a_brand' | 'not_tracked';
+
+export type IgnoredNameRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  name: string;
+  reason: IgnoredReason;
+  created_at: string;
+};
+
 export type PromptRow = {
   id: string;
   workspace_id: string;
@@ -474,6 +489,18 @@ export type ExtractionRecomputeRow = {
   started_at: string | null;
   finished_at: string | null;
   extractions_updated: number | null;
+};
+
+/** Step 06's computing of a project's week, as members may see it. */
+export type MetricRequestRow = {
+  id: number;
+  workspace_id: string;
+  project_id: string;
+  week: string;
+  reasons: string[];
+  requested_at: string;
+  started_at: string | null;
+  finished_at: string | null;
 };
 
 /** One site the project's answers cite, per classification (cited_domains, step 09). */
@@ -747,8 +774,18 @@ export type Database = {
       };
       projects: ReadOnly<ProjectRow>;
       project_domains: ReadOnly<ProjectDomainRow>;
-      /** Rivals are added through add_rival; removing one takes its names, sites and numbers along. */
-      brands: ReadOnly<BrandRow>;
+      brands: {
+        Row: BrandRow;
+        /**
+         * A product kept apart from its brand (step 11 section 4.5). Rivals are added through add_rival;
+         * removing a brand takes its names, sites and numbers along.
+         */
+        Insert: Pick<BrandRow, 'workspace_id' | 'project_id' | 'name' | 'role'> & {
+          parent_brand_id: string;
+        };
+        Update: Never;
+        Relationships: [];
+      };
       brand_aliases: {
         Row: BrandAliasRow;
         /** Project setup's Aliases and Rivals cards (steps 08 and 11): names after guided setup. */
@@ -760,6 +797,13 @@ export type Database = {
       /** Written from an accepted check alone, by add_rival and add_rival_site. */
       rival_domains: ReadOnly<RivalDomainRow>;
       rival_changes: ReadOnly<RivalChangeRow>;
+      ignored_names: {
+        Row: IgnoredNameRow;
+        /** The new-brand queue's "Ignore"; a name put back is deleted, never edited. */
+        Insert: Pick<IgnoredNameRow, 'workspace_id' | 'project_id' | 'name' | 'reason'>;
+        Update: Never;
+        Relationships: [];
+      };
       prompts: {
         Row: PromptRow;
         /** The prompt screen's Add prompt (step 08, F2-02): the columns members may write. */
@@ -797,6 +841,7 @@ export type Database = {
       ops_snapshots: ReadOnly<OpsSnapshotRow>;
       dead_letters: ReadOnly<DeadLetterRow>;
       metric_values: ReadOnly<MetricValueRow>;
+      metric_requests: ReadOnly<MetricRequestRow>;
       checks: ReadOnly<CheckRow>;
       project_domain_labels: {
         Row: DomainLabelRow;

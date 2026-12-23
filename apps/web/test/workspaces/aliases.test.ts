@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  addProduct,
   aliasNotice,
   clientOf,
   fetchTrackedBrands,
@@ -227,7 +228,7 @@ describe('adding a name', () => {
     ]);
   });
 
-  it('refuses a name another brand goes by, because it would count for neither (S05-08)', async () => {
+  it('refuses a name another brand goes by, because it would count for neither (S05-03)', async () => {
     tracked([
       brand(CORVANA, 'Corvana', 'client', [alias(A1, 'Corvana CRM')]),
       brand(PIPELOOP, 'PipeLoop', 'rival'),
@@ -294,6 +295,82 @@ describe('adding a name', () => {
       ok: false,
       error: WORKSPACE_MESSAGES.aliasChanged,
     });
+  });
+});
+
+describe('keeping a product apart from its brand (section 4.5)', () => {
+  const NEW = 'b0000000-0000-4000-8000-000000000009';
+  beforeEach(() => {
+    db.on('brands', 'insert', (query) => ({
+      data: [{ id: NEW, source: 'user', ...(query.payload as object) }],
+      error: null,
+    }));
+  });
+
+  it('writes it as a brand of its own that records whose product it is', async () => {
+    tracked([brand(CORVANA, 'Corvana', 'client'), brand(PIPELOOP, 'PipeLoop', 'rival')]);
+    const result = await addProduct(db.client, W, {
+      projectId: P,
+      brandId: PIPELOOP,
+      name: ' PipeLoop  Desk ',
+    });
+    expect(result).toMatchObject({
+      ok: true,
+      name: 'PipeLoop Desk',
+      parent: { name: 'PipeLoop' },
+      branded: 0,
+      unbranded: 0,
+    });
+    expect(db.queriesOn('brands', 'insert').map((query) => query.payload)).toEqual([
+      {
+        workspace_id: W,
+        project_id: P,
+        name: 'PipeLoop Desk',
+        role: 'rival',
+        parent_brand_id: PIPELOOP,
+      },
+    ]);
+    // A rival's product marks no prompt.
+    expect(db.queriesOn('prompts')).toEqual([]);
+  });
+
+  it('marks the prompts that name a product of the client: it is still the client’s (F2-03)', async () => {
+    tracked(
+      [brand(CORVANA, 'Corvana', 'client')],
+      [{ text: 'Is Deskly any good?' }, { text: 'best CRM' }, { text: 'Corvana reviews', branded: true }],
+    );
+    const result = await addProduct(db.client, W, { projectId: P, brandId: CORVANA, name: 'Deskly' });
+    expect(result).toMatchObject({ ok: true, branded: 1, unbranded: 0 });
+    expect(db.queriesOn('brands', 'insert')[0]?.payload).toMatchObject({ role: 'client' });
+    expect(db.queriesOn('prompts', 'update')).toMatchObject([
+      {
+        payload: { is_branded: true },
+        filters: [
+          ['eq', 'id', 'p1'],
+          ['is', 'superseded_at', null],
+        ],
+      },
+    ]);
+  });
+
+  it('refuses a product of a product, a tracked name, and a brand of another project', async () => {
+    tracked([
+      brand(CORVANA, 'Corvana', 'client', [alias(A1, 'Corvana CRM')]),
+      brand(DESK, 'Corvana Desk', 'client', [], CORVANA),
+    ]);
+    const add = (input: { brandId?: unknown; name?: unknown }) =>
+      addProduct(db.client, W, { projectId: P, brandId: CORVANA, name: 'Corvana Mail', ...input });
+    expect(await add({ brandId: DESK })).toEqual({ ok: false, error: WORKSPACE_MESSAGES.mergeProduct });
+    expect(await add({ name: 'corvana crm' })).toEqual({
+      ok: false,
+      error: '“corvana crm” already counts as Corvana. A name two brands share counts for neither.',
+    });
+    expect(await add({ brandId: PIPELOOP })).toEqual({ ok: false, error: WORKSPACE_MESSAGES.mergeBrand });
+    expect(await add({ name: '' })).toEqual({ ok: false, error: WORKSPACE_MESSAGES.aliasText });
+    expect(db.queriesOn('brands', 'insert')).toEqual([]);
+    // Someone else added a brand by that name meanwhile.
+    db.on('brands', 'insert', { data: null, error: { code: '23505', message: 'duplicate' } });
+    expect(await add({})).toEqual({ ok: false, error: WORKSPACE_MESSAGES.brandNameTaken });
   });
 });
 

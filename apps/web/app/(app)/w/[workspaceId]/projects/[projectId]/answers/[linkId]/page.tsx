@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { fetchCardRuns } from '../../../../../../../../lib/evidence/runs';
 import { readScreenshotOffer, screenshotView } from '../../../../../../../../lib/evidence/screenshots';
 import { createClient } from '../../../../../../../../lib/supabase/server';
-import { answersHref } from '../../../../../../../../lib/tracking/filters';
+import { answersHref, queueHref, weekOf } from '../../../../../../../../lib/tracking/filters';
 import { requireWorkspace } from '../../../../../../../../lib/workspaces/access';
 import { isUuid } from '../../../../../../../../lib/workspaces/ids';
 import { requireProject } from '../../../../../../../../lib/workspaces/projects';
@@ -50,7 +50,9 @@ export default async function EvidencePage(
   const screenshot = compare
     ? null
     : screenshotView(await readScreenshotOffer(supabase, record.link.id), workspace.id, project.id);
-  const card = evidenceCard(record);
+  // A brand the project does not track is reviewed in F4's queue, in the week of this answer (S09-05).
+  const week = record.check ? weekOf(new Date(record.check.scheduled_for)) : null;
+  const card = evidenceCard(record, { reviewHref: (brand) => queueHref(base, brand.name, week) });
   const { header } = card;
   const back = record.link.check_id
     ? answersHref(base, { check: record.link.check_id, engine: record.link.engine })

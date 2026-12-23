@@ -11,7 +11,7 @@ import { Outcome } from '../../../../../shell/parts';
 import type { FormState } from '../../../../../states';
 import { NamesEditor } from './names-editor';
 
-interface Shared {
+export interface Shared {
   readonly workspaceId: string;
   readonly projectId: string;
   /** Websites a rival cannot be given, with why. */
@@ -72,8 +72,8 @@ function Websites({ rival, shared }: { rival: RivalItem; shared: Shared }) {
   );
 }
 
-/** A rival, or a product kept apart from one: its names, and its editor behind "Edit". */
-function BrandRow({
+/** A rival, or a product kept apart from a brand: its names, and its editor behind "Edit". */
+export function BrandRow({
   brand,
   rival,
   shared,

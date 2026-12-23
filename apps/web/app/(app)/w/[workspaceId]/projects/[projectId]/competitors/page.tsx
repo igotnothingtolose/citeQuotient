@@ -1,5 +1,6 @@
 import {
   ENGINE_LABELS,
+  NEW_RIVAL_PREVIOUS_WEEKS,
   WINNER_RULE,
   clientSummary,
   countedCells,
@@ -32,26 +33,39 @@ import {
 import {
   answersHref,
   competitorsHref,
+  parseAskedName,
   parseCompetitorFilters,
 } from '../../../../../../../lib/tracking/filters';
+import { queueView } from '../../../../../../../lib/tracking/new-brands';
 import {
   fetchCells,
   fetchMetricWeeks,
-  fetchProjectBrands,
   fetchRivalChanges,
   fetchRivalSites,
   fetchRows,
+  fetchUpdating,
 } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { clientOf, fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
 import {
   fetchPromptVersions,
   promptHistories,
   requireProject,
 } from '../../../../../../../lib/workspaces/projects';
+import { fetchIgnoredNames } from '../../../../../../../lib/workspaces/queue';
+import {
+  fetchOwnDomains,
+  rivalsFull,
+  takenSites,
+  topRivals,
+} from '../../../../../../../lib/workspaces/rivals';
+import { wantsDevanagari } from '../../../../../../../lib/workspaces/wizard';
 import { Icon } from '../../../../../shell/icons';
 import { LocalTime } from '../../../../../shell/local-time';
 import { Empty, Notice, PageHead } from '../../../../../shell/parts';
+import { RefreshEvery } from '../../../../../shell/refresh-every';
 import { CompetitorFilterBar } from './competitor-filters';
+import { NewBrandsCard } from './new-brands-card';
 
 export const metadata: Metadata = { title: 'Competitors' };
 
@@ -176,7 +190,8 @@ export default async function CompetitorsPage(
   props: PageProps<'/w/[workspaceId]/projects/[projectId]/competitors'>,
 ) {
   const { workspaceId, projectId } = await props.params;
-  const asked = parseCompetitorFilters(await props.searchParams);
+  const params = await props.searchParams;
+  const asked = parseCompetitorFilters(params);
   const { workspace } = await requireWorkspace(
     workspaceId,
     `/w/${workspaceId}/projects/${projectId}/competitors`,
@@ -185,10 +200,10 @@ export default async function CompetitorsPage(
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const supabase = await createClient();
   const [brands, versions] = await Promise.all([
-    fetchProjectBrands(supabase, project.id),
+    fetchTrackedBrands(supabase, workspace.id, project.id),
     fetchPromptVersions(supabase, project.id),
   ]);
-  const client = brands.find((brand) => brand.role === 'client');
+  const client = clientOf(brands);
   const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id) : [];
   const latest = weeks[0];
   if (!client || !latest) {
@@ -214,8 +229,10 @@ export default async function CompetitorsPage(
   const week = asked.week && weeks.includes(asked.week) ? asked.week : latest;
   // The latest week stays out of the address, so a link to the page keeps showing the latest.
   const filters = { ...asked, week: week === latest ? null : week, versus: null };
-  const rivals = brands.filter((brand) => brand.role === 'rival');
-  const [cells, gapRows, sites, changes] = await Promise.all([
+  const rivals = topRivals(brands);
+  // The week and those its names were compared with (F7-03 asks for the same four).
+  const queueWeeks = weeks.filter((earlier) => earlier <= week).slice(0, 1 + NEW_RIVAL_PREVIOUS_WEEKS);
+  const [cells, gapRows, sites, changes, nameRows, ignored, domains, updating] = await Promise.all([
     fetchCells(supabase, project.id, week),
     fetchRows(supabase, project.id, { weeks: [week], metrics: ['gap_rate'], engine: null }),
     fetchRivalSites(
@@ -223,6 +240,10 @@ export default async function CompetitorsPage(
       rivals.map((rival) => rival.id),
     ),
     fetchRivalChanges(supabase, project.id),
+    fetchRows(supabase, project.id, { weeks: queueWeeks, metrics: ['new_brands'], engine: null }),
+    fetchIgnoredNames(supabase, project.id),
+    fetchOwnDomains(supabase, project.id),
+    fetchUpdating(supabase, project.id),
   ]);
 
   const counted = countedCells(cellsInScope(cells, filters));
@@ -249,6 +270,7 @@ export default async function CompetitorsPage(
     latest: week === latest,
   });
   const marks = changeMarks(changes);
+  const queue = queueView({ rows: nameRows, week, brands, ignored, asked: parseAskedName(params) });
 
   return (
     <div className="wrap">
@@ -269,6 +291,14 @@ export default async function CompetitorsPage(
         }
       />
       <CompetitorFilterBar base={base} filters={filters} weeks={weeks} intents={intentsIn(cells)} />
+      {updating ? (
+        <div className="mb16">
+          <Notice tone="info" icon="refresh">
+            Numbers are being updated from the stored answers. This page shows them as they arrive.
+          </Notice>
+          <RefreshEvery seconds={20} times={30} />
+        </div>
+      ) : null}
       {nothing ? (
         <Notice tone="info" icon="info">
           {nothing}
@@ -432,6 +462,16 @@ export default async function CompetitorsPage(
           {WINNER_RULE} A brand named in 1 of 3 runs is “sometimes”, not a win.
         </p>
       </div>
+
+      <NewBrandsCard
+        workspaceId={workspace.id}
+        projectId={project.id}
+        setupHref={`${base}/setup`}
+        view={queue}
+        taken={takenSites(domains, [...sites.values()].flat())}
+        devanagari={wantsDevanagari(project.market, [project.language])}
+        full={rivalsFull(brands)}
+      />
     </div>
   );
 }

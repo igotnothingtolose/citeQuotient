@@ -10,15 +10,18 @@ export function Modal({
   title,
   children,
   footer,
+  onClose,
 }: {
   dialogRef: RefObject<HTMLDialogElement | null>;
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** However it closed: its buttons, Escape or the page. */
+  onClose?: () => void;
 }) {
   const titleId = useId();
   return (
-    <dialog ref={dialogRef} className="modal" aria-labelledby={titleId}>
+    <dialog ref={dialogRef} className="modal" aria-labelledby={titleId} onClose={onClose}>
       <div className="modal-h">
         <h3 id={titleId}>{title}</h3>
         <button

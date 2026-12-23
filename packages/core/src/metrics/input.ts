@@ -1,6 +1,13 @@
 import type { AnswerStatus, CitationKind } from '../answers';
 import { readsLikeListicle, type CitationClass, type SourceSubtype } from '../citations';
-import type { ExtractionStatus, Sentiment, StoredBrand, StoredCitation, StoredNewBrand } from '../extraction';
+import type {
+  ExtractionStatus,
+  Sentiment,
+  StoredBrand,
+  StoredCitation,
+  StoredNewBrand,
+  StoredReviewItem,
+} from '../extraction';
 import type { Engine } from '../scope';
 import { EMPTY_BASIS, type MetricBasis, type MetricState, type ModelLabel } from './value';
 
@@ -50,6 +57,16 @@ export interface MetricNewBrand {
   readonly counts_for: string | null;
 }
 
+/** A name that may be a tracked brand's and counts for none until a person decides (F4-12, S05-03). */
+export interface MetricReviewItem {
+  /** As `brandKey` gives an untracked brand. */
+  readonly key: string;
+  readonly name: string;
+  readonly brand_id: string;
+  /** None of its context words stands near it, or two brands go by it. */
+  readonly reason: StoredReviewItem['reason'];
+}
+
 /** Requested, but no answer came back (refused, never returned, or the check closed without it). */
 export const MISSING = 'missing';
 
@@ -67,6 +84,8 @@ export interface MetricAnswer {
   readonly citations: readonly MetricCitation[];
   /** The names it uses that match no tracked brand's (step 11's queue). */
   readonly new_brands?: readonly MetricNewBrand[];
+  /** The names in it that wait for a person. */
+  readonly review?: readonly MetricReviewItem[];
 }
 
 /** A brand's key: its id when tracked, else its name in lower case with spaces collapsed. */
@@ -95,6 +114,7 @@ export interface StoredRun {
     readonly brands: readonly StoredBrand[];
     readonly citations: readonly StoredCitation[];
     readonly new_brands?: readonly StoredNewBrand[];
+    readonly review?: readonly StoredReviewItem[];
   } | null;
 }
 
@@ -138,6 +158,12 @@ export function metricAnswerOf(run: StoredRun): MetricAnswer {
       name: brand.name,
       seen_by: brand.seen_by,
       counts_for: brand.counts_for ?? null,
+    })),
+    review: (extraction?.review ?? []).map((item) => ({
+      key: brandKey(null, item.alias),
+      name: item.alias,
+      brand_id: item.brand_id,
+      reason: item.reason,
     })),
   };
 }

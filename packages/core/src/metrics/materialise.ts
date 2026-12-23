@@ -14,9 +14,9 @@ import {
 } from './gaps';
 import { basisOf, isValid, type MetricAnswer } from './input';
 import { modelAnnotations, splitEngines, labelsByEngine } from './labels';
-import { newBrandCounts, newBrandsToStore } from './new-brands';
+import { NEW_BRANDS_STORED, newBrandCounts, newBrandsToStore } from './new-brands';
 import type { NoiseParams } from './noise';
-import { dailyWindow, DAILY_WINDOW_CHECKS } from './planning';
+import { dailyWindow, DAILY_WINDOW_CHECKS, previousWeek } from './planning';
 import { sourceCounts } from './sources';
 import { Z_95, changeTest, varianceOf } from './stats';
 import {
@@ -427,7 +427,7 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
         ...(cell.state ? { state: cell.state } : {}),
       })),
     });
-    // The new-brand queue's names (F4-07), counted over every engine together.
+    // The new-brand queue's names (F4-07) and the doubtful ones (F4-12), over every engine together.
     if (scope.engine !== null) continue;
     const names = newBrandCounts(answers);
     row(
@@ -436,7 +436,7 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
       basis.n_valid === 0
         ? stateValue('not_checked', basis)
         : numberValue({ value: names.names.filter((name) => name.queued).length }, basis),
-      { names: newBrandsToStore(names) },
+      { names: newBrandsToStore(names), doubtful: names.doubtful.slice(0, NEW_BRANDS_STORED) },
     );
   }
 
@@ -943,12 +943,6 @@ const sumSq = (detail: Readonly<Record<string, unknown>> | null): number => {
   const value = detail?.sum_sq;
   return typeof value === 'number' ? value : 0;
 };
-
-/** The Monday before a `YYYY-MM-DD` Monday. */
-export function previousWeek(week: string): string {
-  const date = new Date(`${week}T00:00:00Z`);
-  return new Date(date.getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
-}
 
 /** For tests and screens: the spread of positions behind an average-position row. */
 export function positionSpread(row: Pick<MetricRow, 'result' | 'detail'>): number | null {

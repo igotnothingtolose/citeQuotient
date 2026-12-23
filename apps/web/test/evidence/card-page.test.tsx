@@ -158,7 +158,10 @@ describe('the evidence card at its permalink (F3-10)', () => {
     expect(html).toContain(`<a aria-current="page" href="${BASE}/answers/${RUN_2}">Run 2</a>`);
     expect(html).toContain(`href="${BASE}/answers/${RUN_2}?view=compare"`);
     expect(html).toContain('<span class="bm c" title="Corvana · client">Corvana</span>');
-    expect(html).toContain('<span class="bm u" title="Ledgerly · unknown brand">Ledgerly</span>');
+    // A brand the project does not track opens F4's queue, in the week of this answer (S09-05).
+    const queue = `${BASE}/competitors?week=2026-12-07&amp;name=Ledgerly#new-brands`;
+    expect(html).toContain(`<a class="bm u" href="${queue}"`);
+    expect(html).toContain(`<td><a href="${queue}">Unknown, sent to review</a></td>`);
     expect(page).toContain('5 Ledgerly Unknown, sent to review Neutral No phrase kept');
     expect(page).toContain('Sources (5)');
     expect(page).toContain('5 Google Business Profile: Briskly Technologies Rival profile');

@@ -1,20 +1,26 @@
 import { text } from '../auth/input';
-import type { BrandRow, RivalDomainRow } from '../supabase/database';
+import type { BrandRow, ProjectDomainRow, RivalDomainRow } from '../supabase/database';
 import type { AppSupabase } from '../supabase/server';
 import {
+  UNMOVED,
+  UPDATING,
   clientOf,
   fetchTrackedBrands,
+  movedWords,
   nameItems,
   ownerOf,
+  remarkForBrands,
   sameName,
   sharedName,
   type NameItem,
+  type Remarked,
   type TrackedBrand,
 } from './aliases';
 import { refused, type Done, type Failure } from './flows';
 import { isUuid } from './ids';
 import { WORKSPACE_MESSAGES } from './messages';
 import { SINGLE_LINE, readAliases, record, type SetupAliasDraft } from './setup';
+import { MAX_RIVALS } from './wizard';
 
 /*
  * A project's rivals after setup (step 11; F4-07, F4-09, F4-12): Project setup's Rivals card and the
@@ -69,6 +75,37 @@ export const productsOf = (brands: readonly TrackedBrand[], brandId: string): Pr
 
 export const topRivals = (brands: readonly TrackedBrand[]): TrackedBrand[] =>
   brands.filter((brand) => brand.role === 'rival' && brand.parent_brand_id === null);
+
+/** Whether the project tracks its 5 rivals; those that came with a file are not counted (S11-11). */
+export const rivalsFull = (brands: readonly TrackedBrand[]): boolean =>
+  topRivals(brands).filter((rival) => rival.source !== 'import').length >= MAX_RIVALS;
+
+/** The project's own websites, the main one first. */
+export async function fetchOwnDomains(
+  supabase: AppSupabase,
+  projectId: string,
+): Promise<Pick<ProjectDomainRow, 'domain' | 'final_domain' | 'is_primary'>[]> {
+  const { data, error } = await supabase
+    .from('project_domains')
+    .select('domain, final_domain, is_primary')
+    .eq('project_id', projectId)
+    .order('is_primary', { ascending: false })
+    .order('domain');
+  if (error) throw new Error(`Could not read domains: ${error.message}`);
+  return data;
+}
+
+/** Websites a rival cannot be given, with why: the project's own, and those of its rivals. */
+export const takenSites = (
+  own: readonly Pick<ProjectDomainRow, 'domain' | 'final_domain'>[],
+  rivals: Iterable<string>,
+): Record<string, string> =>
+  Object.fromEntries([
+    ...[...rivals].map((host) => [host, WORKSPACE_MESSAGES.rivalSiteTaken] as const),
+    ...own
+      .flatMap((row) => (row.final_domain ? [row.domain, row.final_domain] : [row.domain]))
+      .map((host) => [host, WORKSPACE_MESSAGES.rivalSiteOwn] as const),
+  ]);
 
 export function rivalItems(
   brands: readonly TrackedBrand[],
@@ -165,15 +202,21 @@ export async function removeRivalSite(
   return { ok: true, domain: removed.domain };
 }
 
+export interface BrandRemoved extends Remarked {
+  readonly name: string;
+  readonly product: boolean;
+}
+
 /**
  * Stops tracking a rival, or a product kept apart from any brand. Its names, websites and stored
- * numbers go with it; the client itself cannot be removed here.
+ * numbers go with it; the client itself cannot be removed here. A product of the client marked
+ * prompts branded by its names, so they are marked again without them.
  */
 export async function removeBrand(
   supabase: AppSupabase,
   workspaceId: string,
   input: { projectId: unknown; brandId: unknown },
-): Promise<Done<{ name: string; product: boolean }> | Failure> {
+): Promise<Done<BrandRemoved> | Failure> {
   if (!isUuid(input.projectId) || !isUuid(input.brandId))
     return { ok: false, error: WORKSPACE_MESSAGES.rivalNotFound };
   const { data, error } = await supabase
@@ -183,16 +226,22 @@ export async function removeBrand(
     .eq('project_id', input.projectId)
     .eq('workspace_id', workspaceId)
     .or('role.eq.rival,parent_brand_id.not.is.null')
-    .select('name, parent_brand_id');
+    .select('name, role, parent_brand_id');
   if (error) return refused(error, 'Removing a rival');
   const removed = data[0];
   if (!removed) return { ok: false, error: WORKSPACE_MESSAGES.rivalNotFound };
-  return { ok: true, name: removed.name, product: removed.parent_brand_id !== null };
+  const moved =
+    removed.role === 'client'
+      ? await remarkForBrands(
+          supabase,
+          input.projectId,
+          await fetchTrackedBrands(supabase, workspaceId, input.projectId),
+        )
+      : UNMOVED;
+  return { ok: true, name: removed.name, product: removed.parent_brand_id !== null, ...moved };
 }
 
 // What the card says --------------------------------------------------------------------------------
-
-const UPDATING = 'Past answers are being updated; the numbers follow.';
 
 export const rivalAddedNotice = (name: string): string => `${name} is now a rival. ${UPDATING}`;
 
@@ -201,7 +250,9 @@ export const siteAddedNotice = `Website saved. ${UPDATING}`;
 export const siteRemovedNotice = (domain: string): string =>
   `${domain} no longer counts as the rival’s own site. ${UPDATING}`;
 
-export const brandRemovedNotice = (removed: { name: string; product: boolean }): string =>
-  removed.product
-    ? `${removed.name} is no longer kept apart. ${UPDATING}`
+export function brandRemovedNotice(removed: BrandRemoved): string {
+  const moved = movedWords(removed);
+  return removed.product
+    ? `${removed.name} is no longer kept apart. ${moved ? `${moved} ` : ''}${UPDATING}`
     : `${removed.name} is no longer a rival. ${UPDATING}`;
+}
