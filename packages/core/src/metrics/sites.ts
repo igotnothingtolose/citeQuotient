@@ -50,16 +50,24 @@ export interface CitedSite {
   readonly engines: readonly Engine[];
 }
 
+/** The answers a count is made of, as the caller passed them: what a screen opens behind it (F2-17). */
+export interface Citing<T> {
+  readonly citing: readonly T[];
+}
+
 const inEngineOrder = (engines: ReadonlySet<Engine>): Engine[] =>
   ENGINES.filter((engine) => engines.has(engine));
 
 /** Every site the valid answers cite, the most cited first. */
-export function citedSites(answers: readonly MetricAnswer[], clientKey: string): CitedSite[] {
+export function citedSites<T extends MetricAnswer>(
+  answers: readonly T[],
+  clientKey: string,
+): (CitedSite & Citing<T>)[] {
   const sites = new Map<
     string,
     {
       first: Pick<CitedSite, 'site' | 'kind' | 'class' | 'subtype' | 'brand_id'>;
-      answers: number;
+      citing: T[];
       naming: number;
       prompts: Set<string>;
       engines: Set<Engine>;
@@ -80,12 +88,12 @@ export function citedSites(answers: readonly MetricAnswer[], clientKey: string):
           subtype: citation.subtype,
           brand_id: citation.brand_id,
         },
-        answers: 0,
+        citing: [],
         naming: 0,
         prompts: new Set<string>(),
         engines: new Set<Engine>(),
       };
-      entry.answers += 1;
+      entry.citing.push(answer);
       if (names) entry.naming += 1;
       entry.prompts.add(answer.prompt_id);
       entry.engines.add(answer.engine);
@@ -93,13 +101,14 @@ export function citedSites(answers: readonly MetricAnswer[], clientKey: string):
     }
   }
   return [...sites.values()]
-    .map(({ first, answers: citing, naming, prompts, engines }) => ({
+    .map(({ first, citing, naming, prompts, engines }) => ({
       ...first,
-      answers: citing,
+      answers: citing.length,
       naming,
-      label: siteLabelOf(citing, naming),
+      label: siteLabelOf(citing.length, naming),
       prompts: [...prompts],
       engines: inEngineOrder(engines),
+      citing,
     }))
     .sort((a, b) => b.answers - a.answers || a.site.localeCompare(b.site));
 }
@@ -127,16 +136,16 @@ export const isThirdParty = (kind: CitationClass): boolean => kind === 'third_pa
  * Every web page the valid answers cite, the most cited first, then the one cited for most
  * questions. `keyOf` says when two links are one page (the page fetcher's normalised URL).
  */
-export function citedPages(
-  runs: readonly StoredRun[],
+export function citedPages<T extends StoredRun>(
+  runs: readonly T[],
   keyOf: (url: string) => string = (url) => url,
-): CitedPage[] {
+): (CitedPage & Citing<T>)[] {
   const pages = new Map<
     string,
     {
       first: Omit<CitedPage, 'title' | 'answers' | 'prompts' | 'engines'>;
       title: string | null;
-      answers: number;
+      citing: T[];
       prompts: Set<string>;
       engines: Set<Engine>;
     }
@@ -157,14 +166,14 @@ export function citedPages(
           subtype: citation.subtype,
         },
         title: null,
-        answers: 0,
+        citing: [],
         prompts: new Set<string>(),
         engines: new Set<Engine>(),
       };
       entry.title ??= citation.title?.trim() || null;
       if (!seen.has(key)) {
         seen.add(key);
-        entry.answers += 1;
+        entry.citing.push(run);
         entry.prompts.add(run.prompt_id);
         entry.engines.add(run.engine);
       }
@@ -172,12 +181,13 @@ export function citedPages(
     }
   }
   return [...pages.values()]
-    .map(({ first, title, answers, prompts, engines }) => ({
+    .map(({ first, title, citing, prompts, engines }) => ({
       ...first,
       title,
-      answers,
+      answers: citing.length,
       prompts: [...prompts],
       engines: inEngineOrder(engines),
+      citing,
     }))
     .sort(
       (a, b) => b.answers - a.answers || b.prompts.length - a.prompts.length || a.url.localeCompare(b.url),

@@ -9,6 +9,7 @@ export * from './cells';
 export * from './new-brands';
 export * from './audit';
 export * from './sites';
+export * from './source-gaps';
 export * from './claims';
 export * from './reports';
 export * from './alerts';

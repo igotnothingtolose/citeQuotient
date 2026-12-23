@@ -1,4 +1,4 @@
-import type { CitedPage, Engine } from '@cq/core';
+import type { CitedPage, Engine, PageVerdict } from '@cq/core';
 import { AliasMatcher, type TrackedBrand } from '@cq/extraction';
 
 /**
@@ -24,15 +24,6 @@ export interface PageBrand {
   readonly id: string;
   readonly name: string;
 }
-
-/**
- * - `rivals_not_you`: names a rival, and the prospect nowhere;
- * - `names_you`: names the prospect;
- * - `no_rivals`: names neither;
- * - `not_sure`: names a rival, and something that may be the prospect, or was cut short;
- * - `not_checked`: the page could not be read.
- */
-export type PageVerdict = 'rivals_not_you' | 'names_you' | 'no_rivals' | 'not_sure' | 'not_checked';
 
 export interface PageCheck {
   readonly verdict: PageVerdict;

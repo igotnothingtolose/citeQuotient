@@ -4,6 +4,7 @@ export * from './queues';
 export * from './branded';
 export * from './answers';
 export * from './audits';
+export * from './fixes';
 export * from './ops';
 export * from './bot';
 export * from './urls';
