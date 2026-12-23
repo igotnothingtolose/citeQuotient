@@ -22,6 +22,8 @@
 .content {
   flex: 1;
   overflow: auto;
+  /* What is hidden for screen readers alone scrolls along, rather than making the page taller. */
+  position: relative;
 }
 .wrap {
   max-width: 1240px;

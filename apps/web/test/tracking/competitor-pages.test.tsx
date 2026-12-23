@@ -350,6 +350,8 @@ describe('the Competitors page, on step 11 section 5’s fixture', () => {
     db.on('brands', 'select', table(brandRows().filter((brand) => brand.role === 'client')));
     const html = await page();
     expect(text(html)).toContain('No rivals yet The matrix below names every brand that wins a question');
+    // The button above the page, and the one in the empty card, both open Project setup's Rivals card.
+    expect(html.match(new RegExp(`href="${BASE}/setup#rivals"`, 'g'))).toHaveLength(2);
     expect(rowFor(html, 'best CRM for small business in India')).toHaveLength(4);
   });
 

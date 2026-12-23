@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { FormState } from '../states';
 import { Icon } from './icons';
 
 /** The prototype's page head: optional eyebrow, title, a line under it, and actions on the right. */
@@ -79,4 +80,22 @@ export function Notice({
       {action}
     </div>
   );
+}
+
+/** How a form went: the refusal, or what changed. */
+export function Outcome({ state }: { state: FormState }) {
+  if (state.error)
+    return (
+      <div className="banner bad mt12" role="alert">
+        <div className="t">{state.error}</div>
+      </div>
+    );
+  if (state.notice)
+    return (
+      <div className="banner info mt12" role="status">
+        <Icon name="info" />
+        <div className="t">{state.notice}</div>
+      </div>
+    );
+  return null;
 }

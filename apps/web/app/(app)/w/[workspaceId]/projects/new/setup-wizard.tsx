@@ -22,6 +22,8 @@ import type { SiteCheckView } from '../../../../../../lib/workspaces/setup';
 import {
   LANGUAGE_CHOICES,
   MAX_DOMAINS,
+  MAX_RIVALS,
+  NEEDS_CONTEXT,
   POLL_MS,
   UNREACHABLE,
   aliasRows,
@@ -31,6 +33,7 @@ import {
   factsOf,
   fileRequest,
   freshFiled,
+  lacksContext,
   languagesOf,
   namesOf,
   promptKey,
@@ -44,7 +47,6 @@ import {
   wantsDevanagari,
   type AddedPrompt,
   type AliasChoice,
-  type AliasRow,
   type Answers,
   type FactChoice,
   type Filed,
@@ -61,6 +63,7 @@ import {
   readSetupAction,
   saveSetupAction,
 } from '../../../../actions';
+import { AliasList, NameCheckState } from '../../../../shell/alias-list';
 import { Icon } from '../../../../shell/icons';
 import { Notice } from '../../../../shell/parts';
 import { CheckResult, Line, Steps, Waiting } from '../../../../shell/site-check';
@@ -69,7 +72,6 @@ import type { SetupFiledState } from '../../../../states';
 const STAGES = ['Domain', 'Rivals', 'Aliases', 'Facts sheet', 'Prompts'] as const;
 type Stage = 1 | 2 | 3 | 4 | 5;
 
-const MAX_RIVALS = 5;
 const CLIENT = 'client';
 
 interface SiteEntry {
@@ -235,90 +237,6 @@ function AuditRival({
         </button>
       </div>
     </form>
-  );
-}
-
-/** One brand's aliases: tick boxes, context words for everyday words, and a way to add one. */
-function AliasList({
-  brand,
-  rows,
-  onToggle,
-  onContext,
-  onAdd,
-}: {
-  brand: string;
-  rows: readonly AliasRow[];
-  onToggle: (key: string, on: boolean) => void;
-  onContext: (key: string, text: string) => void;
-  onAdd: (alias: string) => void;
-}) {
-  const id = useId();
-  const [typed, setTyped] = useState('');
-  const add = (event: FormEvent) => {
-    event.preventDefault();
-    const alias = typed.trim().replace(/\s+/g, ' ');
-    if (alias === '' || alias.length > 120) return;
-    onAdd(alias);
-    setTyped('');
-  };
-  return (
-    <>
-      {rows.map((row) => (
-        <div key={row.key}>
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={row.on}
-              disabled={row.own}
-              onChange={(event) => onToggle(row.key, event.target.checked)}
-            />
-            <span className={row.devanagari ? 'dev' : undefined} lang={row.devanagari ? 'hi' : undefined}>
-              <b>{row.alias}</b>
-              <br />
-              <span className="small muted" lang="en">
-                {row.generic
-                  ? `${row.source}. An everyday word: counted only near one of its context words`
-                  : row.source}
-                {row.matchCase && !row.generic ? ', with this capitalisation' : ''}
-              </span>
-            </span>
-          </label>
-          {row.generic && row.on ? (
-            <div className="field" style={{ margin: '0 0 8px 28px', maxWidth: 420 }}>
-              <label htmlFor={`${id}-${row.key}`} className="small">
-                Context words for {row.alias}
-              </label>
-              <input
-                id={`${id}-${row.key}`}
-                type="text"
-                value={row.contextText}
-                placeholder="skincare, moisturiser"
-                aria-invalid={row.contextWords.length === 0 ? true : undefined}
-                onChange={(event) => onContext(row.key, event.target.value)}
-              />
-              {row.contextWords.length === 0 ? (
-                <span className="err">Add at least one word, or untick it.</span>
-              ) : (
-                <span className="hint">Separate words with commas.</span>
-              )}
-            </div>
-          ) : null}
-        </div>
-      ))}
-      <form className="row nowrap mt8" onSubmit={add}>
-        <input
-          type="text"
-          value={typed}
-          onChange={(event) => setTyped(event.target.value)}
-          placeholder="Another name it goes by"
-          aria-label={`Add an alias for ${brand}`}
-          maxLength={120}
-        />
-        <button type="submit" className="btn">
-          Add
-        </button>
-      </form>
-    </>
   );
 }
 
@@ -659,8 +577,8 @@ export function SetupWizard({
 
   const continueFrom3 = () => {
     const all = [clientAliases, ...rivalAliases.map((rival) => rival.rows)].flat();
-    if (all.some((row) => row.on && row.generic && row.contextWords.length === 0)) {
-      setStageError('Give each everyday word at least one context word, or untick it.');
+    if (lacksContext(all)) {
+      setStageError(NEEDS_CONTEXT);
       return;
     }
     setStageError(null);
@@ -999,24 +917,11 @@ export function SetupWizard({
           {devanagari ? ', plus Devanagari transliterations' : ''}. Confirm the ones that should count as{' '}
           {brand}.
         </p>
-        {nameCheckBusy ? (
-          <div className="callout mb12" aria-live="polite">
-            <Waiting text="Checking the names for Devanagari spellings and everyday words…" />
-          </div>
-        ) : nameStatus === 'slow' ? (
-          <div className="callout mb12" aria-live="polite">
-            <Waiting text="Still checking the names. You can wait, or continue without these suggestions." />
-          </div>
-        ) : nameStatus === 'refused' ? (
-          <Notice tone="warn" icon="warn">
-            {nameCheck?.filed.error ?? WORKSPACE_MESSAGES.unavailable}
-          </Notice>
-        ) : nameStatus === 'failed' || (nameResult && nameResult.llm !== 'ok') ? (
-          <Notice tone="warn" icon="warn">
-            Devanagari spellings and the everyday-word check are not available right now, so they are not
-            checked. Add any spellings you know below.
-          </Notice>
-        ) : null}
+        <NameCheckState
+          status={nameStatus}
+          error={nameCheck?.filed.error ?? null}
+          checked={nameResult === null || nameResult.llm === 'ok'}
+        />
         <AliasList
           brand={brand}
           rows={clientAliases}

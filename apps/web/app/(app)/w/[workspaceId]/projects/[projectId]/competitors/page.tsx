@@ -261,6 +261,12 @@ export default async function CompetitorsPage(
             marked, but are not counted.
           </>
         }
+        actions={
+          <Link href={`${base}/setup#rivals`} className="btn">
+            <Icon name="sliders" size={16} />
+            Edit rivals
+          </Link>
+        }
       />
       <CompetitorFilterBar base={base} filters={filters} weeks={weeks} intents={intentsIn(cells)} />
       {nothing ? (
@@ -315,7 +321,14 @@ export default async function CompetitorsPage(
                 </table>
               </div>
             ) : (
-              <Empty title="No rivals yet">
+              <Empty
+                title="No rivals yet"
+                actions={
+                  <Link href={`${base}/setup#rivals`} className="btn">
+                    Add a rival
+                  </Link>
+                }
+              >
                 The matrix below names every brand that wins a question, tracked or not. Each brand you track
                 gets its gaps, its head-to-head and the sources behind its wins here.
               </Empty>

@@ -1,12 +1,10 @@
 import { AUDIT_MAX_RIVALS, type Language, type Market } from '@cq/core';
-import type { SetupAnswer, SiteCheckView } from '../workspaces/setup';
+import type { SiteCheckView } from '../workspaces/setup';
 import {
-  POLL_MS,
-  fileRequest,
-  freshFiled,
+  askWorker,
   siteOf,
-  statusOf,
-  waitingIds,
+  type AskDeps,
+  type Asked,
   type Filed,
   type RequestStatus,
 } from '../workspaces/wizard';
@@ -31,53 +29,28 @@ export const isAccepted = (check: SiteCheck): check is SiteCheck & { readonly si
   check.status === 'done' && check.site !== null && check.site.verdict !== 'blocked';
 
 /** What a check needs of the page around it. */
-export interface SiteCheckDeps {
+export interface SiteCheckDeps extends AskDeps {
   readonly file: (site: string) => Promise<{ readonly id?: string; readonly error?: string }>;
-  readonly read: (ids: readonly string[]) => Promise<{ readonly answers?: readonly SetupAnswer[] }>;
-  readonly wait: (ms: number) => Promise<void>;
-  /** False once the person has left the page. */
-  readonly live: () => boolean;
 }
 
-/**
- * Files a domain's check and asks for the answer every two seconds until there is one, or until the
- * wizards' give-up time, when it counts as not checked (SP-35). `show` gets every change. Null when
- * the page was left meanwhile.
- */
+/** Files a domain's check and waits for its answer. Null when the page was left meanwhile. */
 export async function checkSite(
   input: string,
   deps: SiteCheckDeps,
   show: (check: SiteCheck) => void,
 ): Promise<SiteCheck | null> {
-  const answers: Record<string, SetupAnswer> = {};
-  let filed = freshFiled();
-  const now = (): SiteCheck => ({
+  const checkOf = ({ filed, status, answers }: Asked): SiteCheck => ({
     input,
     filed,
-    status: statusOf(filed, answers, Date.now()),
+    status,
     site: siteOf(filed, answers),
   });
-  await fileRequest(
+  const asked = await askWorker(
     () => deps.file(input),
-    (next) => {
-      filed = next;
-      if (deps.live()) show(now());
-    },
-    () => undefined,
+    deps,
+    (now) => show(checkOf(now)),
   );
-  for (;;) {
-    if (!deps.live()) return null;
-    const check = now();
-    show(check);
-    const waiting = waitingIds([filed], answers, Date.now());
-    if (waiting.length === 0) return check;
-    await deps.wait(POLL_MS);
-    try {
-      for (const answer of (await deps.read(waiting)).answers ?? []) answers[answer.id] = answer;
-    } catch {
-      // The connection dropped: asked again in two seconds.
-    }
-  }
+  return asked && checkOf(asked);
 }
 
 /** The same domain typed twice is checked once. */

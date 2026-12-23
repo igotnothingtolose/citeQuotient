@@ -46,8 +46,17 @@ import {
   type TeamContext,
 } from '../lib/workspaces/flows';
 import { WORKSPACE_MESSAGES } from '../lib/workspaces/messages';
-import { addClientAlias, fetchClientNames, removeClientAlias } from '../lib/workspaces/aliases';
+import { clientOf, fetchTrackedBrands, removeName, saveName } from '../lib/workspaces/aliases';
 import { fetchProjects, fetchPromptVersions, promptHistories } from '../lib/workspaces/projects';
+import {
+  addRival,
+  addRivalSite,
+  fetchRivalWebsites,
+  removeBrand,
+  removeRivalSite,
+  rivalItems,
+  topRivals,
+} from '../lib/workspaces/rivals';
 import {
   fileFactsRead,
   fileNameCheck,
@@ -642,40 +651,54 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
     const marked = async () =>
       (await fetchPromptVersions(owner.supabase, projectId)).find((row) => row.id === promptId)?.is_branded;
 
-    expect(
-      await addClientAlias(admin.supabase, { projectId, alias: '  Halvex   One ', matchCase: null }),
-    ).toEqual({
+    const client = clientOf(await fetchTrackedBrands(owner.supabase, workspace.id, projectId))!;
+    const add = (person: Person, alias: string, rules: { matchCase?: string; contextWords?: string } = {}) =>
+      saveName(person.supabase, workspace.id, {
+        projectId,
+        brandId: client.id,
+        alias,
+        matchCase: null,
+        ...rules,
+      });
+    expect(await add(admin, '  Halvex   One ')).toMatchObject({
       ok: true,
+      change: 'added',
       alias: 'Halvex One',
       branded: 1,
       unbranded: 0,
     });
     expect(await marked()).toBe(true);
-    const names = await fetchClientNames(owner.supabase, projectId);
-    expect(names?.aliases.map((alias) => [alias.alias, alias.script, alias.match_case])).toEqual([
-      ['Halvex One', 'latin', false],
-    ]);
-    // The same name twice, or the brand's own name, is refused.
-    for (const alias of ['halvex one', 'CORVANA'])
-      expect(await addClientAlias(admin.supabase, { projectId, alias, matchCase: null })).toEqual({
-        ok: false,
-        error: WORKSPACE_MESSAGES.aliasTaken,
-      });
-    // Someone outside the workspace learns nothing.
-    expect(await addClientAlias(member.supabase, { projectId, alias: 'Mine', matchCase: null })).toEqual({
-      ok: false,
-      error: WORKSPACE_MESSAGES.projectNotFound,
-    });
-
-    const aliasId = names!.aliases[0]!.id;
-    expect(await removeClientAlias(admin.supabase, { projectId, aliasId })).toEqual({
+    const names = async () =>
+      clientOf(await fetchTrackedBrands(owner.supabase, workspace.id, projectId))!.aliases.map((alias) => [
+        alias.alias,
+        alias.script,
+        alias.match_case,
+        alias.context_words,
+      ]);
+    expect(await names()).toEqual([['Halvex One', 'latin', false, []]]);
+    // The brand's own name is refused, and an alias it has is not added twice.
+    expect(await add(admin, 'CORVANA')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.aliasTaken });
+    expect(await add(admin, 'Halvex One')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.aliasTaken });
+    // Its rules change in place (F4-12): counted only near a word that says what it is.
+    expect(await add(admin, 'Halvex One', { matchCase: 'on', contextWords: 'CRM, sales' })).toMatchObject({
       ok: true,
+      change: 'changed',
+    });
+    expect(await names()).toEqual([['Halvex One', 'latin', true, ['crm', 'sales']]]);
+    // Someone outside the workspace learns nothing.
+    expect(await add(member, 'Mine')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.projectNotFound });
+
+    const aliasId = clientOf(await fetchTrackedBrands(owner.supabase, workspace.id, projectId))!.aliases[0]!
+      .id;
+    expect(await removeName(admin.supabase, workspace.id, { projectId, aliasId })).toMatchObject({
+      ok: true,
+      change: 'removed',
       alias: 'Halvex One',
       branded: 0,
       unbranded: 1,
     });
     expect(await marked()).toBe(false);
-    expect(await removeClientAlias(admin.supabase, { projectId, aliasId })).toEqual({
+    expect(await removeName(admin.supabase, workspace.id, { projectId, aliasId })).toEqual({
       ok: false,
       error: WORKSPACE_MESSAGES.aliasNotFound,
     });
@@ -735,6 +758,135 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
       cells: [],
       weeks: [],
     });
+  });
+});
+
+describe('a project’s rivals after setup (step 11; F4-07, F4-09, F4-12)', () => {
+  let priya: Person;
+  let outsider: Person;
+  let workspaceId: string;
+  let projectId: string;
+
+  beforeAll(async () => {
+    priya = await person('rivals', 'Priya Shah');
+    outsider = await person('rivals-outsider', 'Sam Outside');
+    const created = await createWorkspace(priya.supabase, {
+      type: 'agency',
+      name: 'Rivals Agency',
+      country: 'IN',
+    });
+    if (!created.ok) throw new Error('Could not create the workspace');
+    workspaceId = created.workspace.id;
+    const project = await untyped(priya.supabase)
+      .from('projects')
+      .insert({ workspace_id: workspaceId, name: 'Corvana', market: 'IN', language: 'en', status: 'active' })
+      .select('id')
+      .single();
+    projectId = project.data!.id;
+    const client = await untyped(priya.supabase)
+      .from('brands')
+      .insert({ workspace_id: workspaceId, project_id: projectId, name: 'Corvana', role: 'client' })
+      .select('id')
+      .single();
+    expect(client.error).toBeNull();
+  }, 60_000);
+
+  const brands = (who: Person = priya) => fetchTrackedBrands(who.supabase, workspaceId, projectId);
+  const add = (name: string, aliases: unknown[] = [], who: Person = priya) =>
+    addRival(who.supabase, workspaceId, projectId, { name, requestId: null, aliases });
+
+  it('adds one with the names confirmed, and refuses a name two brands would share', async () => {
+    expect(
+      await add('PipeLoop', [
+        { alias: 'Pipe Loop', matchCase: false, contextWords: [] },
+        { alias: 'Loop', matchCase: true, contextWords: ['crm'] },
+      ]),
+    ).toEqual({ ok: true, name: 'PipeLoop' });
+    const rivals = rivalItems(await brands(), new Map());
+    expect(rivals).toMatchObject([
+      {
+        name: 'PipeLoop',
+        sites: [],
+        products: [],
+        // Added without a website's check, as a name from the answers is; it counts toward the five.
+        imported: false,
+        names: [
+          { name: 'PipeLoop', own: true, rules: '' },
+          { name: 'Loop', rules: 'with these exact capitals, near “crm”' },
+          { name: 'Pipe Loop', rules: '' },
+        ],
+      },
+    ]);
+    expect(await add('pipe loop')).toEqual({
+      ok: false,
+      error: '“pipe loop” already counts as PipeLoop. A name two brands share counts for neither.',
+    });
+    expect(
+      await saveName(priya.supabase, workspaceId, {
+        projectId,
+        brandId: rivals[0]!.id,
+        alias: 'Corvana',
+        matchCase: null,
+      }),
+    ).toEqual({ ok: false, error: 'This project already tracks Corvana.' });
+    // Someone outside the workspace learns nothing.
+    expect(await add('Mine', [], outsider)).toEqual({ ok: false, error: WORKSPACE_MESSAGES.projectNotFound });
+    expect(await brands(outsider)).toEqual([]);
+  });
+
+  it('saves no website without its accepted check (S07-09)', async () => {
+    const unchecked = randomUUID();
+    const [pipeloop] = topRivals(await brands());
+    expect(await addRivalSite(priya.supabase, { brandId: pipeloop!.id, requestId: unchecked })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.setupUnchecked,
+    });
+    expect(
+      await addRival(priya.supabase, workspaceId, projectId, {
+        name: 'Briskly',
+        requestId: unchecked,
+        aliases: [],
+      }),
+    ).toEqual({ ok: false, error: WORKSPACE_MESSAGES.setupUnchecked });
+    expect(topRivals(await brands()).map((rival) => rival.name)).toEqual(['PipeLoop']);
+    // A website saved earlier can be removed by a member, and by nobody else.
+    await untyped(priya.supabase)
+      .from('rival_domains')
+      .insert({ workspace_id: workspaceId, brand_id: pipeloop!.id, domain: 'pipeloop.example' })
+      .select('id')
+      .single();
+    const [site] = (await fetchRivalWebsites(priya.supabase, [pipeloop!])).get(pipeloop!.id) ?? [];
+    expect(await removeRivalSite(outsider.supabase, workspaceId, { siteId: site!.id })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.rivalNotFound,
+    });
+    expect(await removeRivalSite(priya.supabase, workspaceId, { siteId: site!.id })).toEqual({
+      ok: true,
+      domain: 'pipeloop.example',
+    });
+  });
+
+  it('holds a project to five rivals, and makes room when one is removed (S11-11)', async () => {
+    for (const name of ['Briskly', 'Salesmint', 'Ledgerly', 'Moonmist'])
+      expect(await add(name)).toEqual({ ok: true, name });
+    expect(await add('Sixthly')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.rivalLimit });
+
+    const byName = new Map((await brands()).map((brand) => [brand.name, brand.id]));
+    const remove = (name: string, who: Person = priya) =>
+      removeBrand(who.supabase, workspaceId, { projectId, brandId: byName.get(name) });
+    // The client is not a rival, and nobody outside the workspace removes one.
+    expect(await remove('Corvana')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.rivalNotFound });
+    expect(await remove('Briskly', outsider)).toEqual({ ok: false, error: WORKSPACE_MESSAGES.rivalNotFound });
+    expect(await remove('Briskly')).toEqual({ ok: true, name: 'Briskly', product: false });
+    expect(await add('Sixthly')).toEqual({ ok: true, name: 'Sixthly' });
+    expect((await brands()).map((brand) => brand.name)).toEqual([
+      'Corvana',
+      'Ledgerly',
+      'Moonmist',
+      'PipeLoop',
+      'Salesmint',
+      'Sixthly',
+    ]);
   });
 });
 

@@ -35,6 +35,7 @@ export const WORKSPACE_MESSAGES = {
   aliasText: 'Enter a name of up to 120 characters on one line.',
   aliasTaken: 'That name already counts as the client.',
   aliasNotFound: 'That alias is no longer on the project. Reload to see its names.',
+  aliasChanged: 'That name changed meanwhile. Reload to see the brand’s names.',
   labelDomain: 'Enter a domain such as example.com.',
   labelChoice: 'Choose how this domain counts. A rival must be one of this project’s rivals.',
   labelChanged: 'That label changed meanwhile. Reload to see the project’s labels.',
@@ -86,6 +87,7 @@ export const WORKSPACE_MESSAGES = {
   brandNameTaken: 'This project already tracks a brand by that name.',
   rivalSiteOwn: 'That is this project’s own domain, not a rival’s.',
   rivalSiteTaken: 'Another rival in this project already has that domain.',
+  rivalNotFound: 'That rival is no longer in this project. Reload to see its rivals.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */

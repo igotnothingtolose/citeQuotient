@@ -291,7 +291,8 @@ export const list = (value: unknown, max: number): unknown[] | null =>
 export const oneOf = <T extends string>(options: readonly T[], value: unknown): T | null =>
   options.find((option) => option === value) ?? null;
 
-function readAliases(value: unknown): SetupAliasPayload[] | null {
+/** Confirmed aliases as the database takes them; null when one is not an alias. */
+export function readAliases(value: unknown): SetupAliasPayload[] | null {
   const items = list(value ?? [], SETUP_LIMITS.aliases);
   if (!items) return null;
   const out: SetupAliasPayload[] = [];

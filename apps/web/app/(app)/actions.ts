@@ -28,7 +28,7 @@ import {
   type InviteResult,
   type TeamContext,
 } from '../../lib/workspaces/flows';
-import { addClientAlias, aliasNotice, removeClientAlias } from '../../lib/workspaces/aliases';
+import { aliasNotice, removeName, saveName } from '../../lib/workspaces/aliases';
 import { saveBranding } from '../../lib/workspaces/branding';
 import { readBranding, type BrandingField } from '../../lib/workspaces/branding-rules';
 import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
@@ -37,6 +37,16 @@ import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/worksp
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { choosePlan, firstPage } from '../../lib/workspaces/plans';
+import {
+  addRival,
+  addRivalSite,
+  brandRemovedNotice,
+  removeBrand,
+  removeRivalSite,
+  rivalAddedNotice,
+  siteAddedNotice,
+  siteRemovedNotice,
+} from '../../lib/workspaces/rivals';
 import { canManageTeam } from '../../lib/workspaces/roles';
 import { fileFactsRead, fileNameCheck, fileSiteCheck, readSetupAnswers } from '../../lib/workspaces/setup';
 import type {
@@ -360,17 +370,75 @@ export async function aliasAction(_previous: FormState, formData: FormData): Pro
   const caller = await callerFor(formData);
   if (!isCaller(caller)) return caller;
   const projectId = formData.get('projectId');
-  const removing = formData.get('intent') === 'remove';
-  const result = removing
-    ? await removeClientAlias(caller.supabase, { projectId, aliasId: formData.get('aliasId') })
-    : await addClientAlias(caller.supabase, {
-        projectId,
-        alias: formData.get('alias'),
-        matchCase: formData.get('matchCase'),
-      });
+  const result =
+    formData.get('intent') === 'remove'
+      ? await removeName(caller.supabase, caller.workspace.id, {
+          projectId,
+          aliasId: formData.get('aliasId'),
+        })
+      : await saveName(caller.supabase, caller.workspace.id, {
+          projectId,
+          brandId: formData.get('brandId'),
+          alias: formData.get('alias'),
+          matchCase: formData.get('matchCase'),
+          contextWords: formData.get('contextWords'),
+        });
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
-  return { notice: aliasNotice(removing ? 'removed' : 'added', result) };
+  return { notice: aliasNotice(result) };
+}
+
+// Rivals (step 11; F4-07, F4-09) -------------------------------------------------------------------
+// A rival's website is checked by the worker first, through guided setup's own requests below.
+
+/** Adds a rival with the names that count as it. */
+export async function addRivalAction(
+  workspaceId: string,
+  projectId: string,
+  draft: unknown,
+): Promise<FormState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await addRival(caller.supabase, caller.workspace.id, projectId, draft);
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: rivalAddedNotice(result.name) };
+}
+
+/** Gives a rival a website that passed its check. */
+export async function addRivalSiteAction(
+  workspaceId: string,
+  brandId: string,
+  requestId: string,
+): Promise<FormState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await addRivalSite(caller.supabase, { brandId, requestId });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: siteAddedNotice };
+}
+
+export async function removeRivalSiteAction(workspaceId: string, siteId: string): Promise<FormState> {
+  const caller = await callerIn(workspaceId);
+  if (!isCaller(caller)) return caller;
+  const result = await removeRivalSite(caller.supabase, caller.workspace.id, { siteId });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: siteRemovedNotice(result.domain) };
+}
+
+/** Stops tracking a rival, or a product kept apart from any brand. */
+export async function removeBrandAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await removeBrand(caller.supabase, caller.workspace.id, {
+    projectId: formData.get('projectId'),
+    brandId: formData.get('brandId'),
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: brandRemovedNotice(result) };
 }
 
 // Domain labels (step 09, F3-14) -------------------------------------------------------------------
