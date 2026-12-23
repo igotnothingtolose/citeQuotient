@@ -170,6 +170,20 @@ describe('what a run returned instead of an answer (SP-35)', () => {
     expect(failed.brands?.map((brand) => brand.sentimentText)).toEqual(Array(5).fill('Not checked'));
   });
 
+  it('says when the brands are ChatGPT’s own list, in an answer the model was not asked about (S11-29)', () => {
+    const [, , , , unknown] = SAMPLE_RECORD.extraction!.brands;
+    const listed = without(SAMPLE_RECORD.answer, {
+      ...SAMPLE_RECORD.extraction!,
+      brands: [{ ...unknown!, position: 1, sentiment: null, phrases: [], found_by: 'chatgpt' }],
+    });
+    expect(listed.notes).toEqual([
+      'This answer names no brand you track, so the model did not read it: its brands are from ChatGPT’s own list; sentiment and phrases are not checked.',
+    ]);
+    expect(listed.brands).toMatchObject([
+      { kind: 'unknown', role: 'Unknown, sent to review', sentimentText: 'Not checked' },
+    ]);
+  });
+
   it('holds sentiment labels back on an engine below step 05’s accuracy bar, keeping the phrases', () => {
     const held = evidenceCard(SAMPLE_RECORD, {
       sentimentGate: { chatgpt: 'failed', gemini: 'passed', ai_overview: 'passed', ai_mode: 'passed' },

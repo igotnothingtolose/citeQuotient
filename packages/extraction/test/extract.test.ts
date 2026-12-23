@@ -1,6 +1,8 @@
+import { cellsOf, metricAnswerOf, winnerOf } from '@cq/core';
 import { describe, expect, it } from 'vitest';
 import {
   EXTRACTION_INSTRUCTIONS,
+  extractionRecord,
   factsHash,
   isDescription,
   ProjectExtractor,
@@ -289,6 +291,48 @@ describe('ProjectExtractor: failures, retries and the skip rule', () => {
     const gemini = new ScriptedModel([{ brands: [], claims: [] }]);
     await extractor.extractNow({ ...chatgpt, engine: 'gemini' }, gemini);
     expect(gemini.requests).toHaveLength(1);
+  });
+
+  it('counts whom ChatGPT’s own list names in an answer the LLM is not asked about (S11-29)', async () => {
+    const extractor = new ProjectExtractor({
+      ...PROJECT,
+      ignored: [
+        { name: 'CRM Weekly', notABrand: true },
+        { name: 'Zentrail', notABrand: false },
+      ],
+    });
+    const skipped = await extractor.extractNow(
+      {
+        engine: 'chatgpt',
+        markdown:
+          '**Zentrail** suits small teams, says CRM Weekly. Ledgerly costs less; Zentrail has an app.',
+        citations: [],
+        providerBrandEntities: [
+          { title: 'Ledgerly' },
+          { title: ' Zentrail ' },
+          { title: 'CRM Weekly' },
+          { title: 'Small sales teams' },
+          { title: 'Orbitly' },
+        ],
+      },
+      new ScriptedModel([]),
+    );
+    expect(skipped.llm).toMatchObject({ skipped: true, calls: [] });
+    // In the answer's order, each once; not a publisher, a description or a name the answer lacks.
+    expect(
+      skipped.brands.map((brand) => [brand.position, brand.name, brand.role, brand.mentionCount]),
+    ).toEqual([
+      [1, 'Zentrail', 'unknown', 2],
+      [2, 'Ledgerly', 'unknown', 1],
+    ]);
+    // Nobody read how the answer speaks of them.
+    for (const brand of skipped.brands)
+      expect(brand).toMatchObject({ brandId: null, foundBy: 'chatgpt', sentiment: null, phrases: [] });
+    // The queue asks about what is left to decide, as ChatGPT's list alone knows it.
+    expect(skipped.newBrands.map((brand) => [brand.name, brand.seenBy])).toEqual([
+      ['Ledgerly', ['chatgpt']],
+      ['Orbitly', ['chatgpt']],
+    ]);
   });
 
   it('does not call the LLM for an answer with no text', async () => {
@@ -636,6 +680,50 @@ describe('the 360 stored answers', () => {
       }
     }
     expect({ skipped, requests }).toEqual({ skipped: 0, requests: 360 });
+  });
+
+  it('knows who wins ChatGPT’s questions when nobody but the client is tracked (F4-02, S11-29)', () => {
+    const client = categoryBrands()
+      .get('agency_noida')
+      ?.find((brand) => brand.name === 'EZ Rankings');
+    if (!client) throw new Error('no client');
+    const alone = new ProjectExtractor({
+      ...PROJECT,
+      brands: [{ ...client, role: 'client' }],
+      rivalDomains: [],
+    });
+    const answers = storedAnswers()
+      .filter((answer) => answer.engine === 'chatgpt' && ['A05', 'A08', 'A10'].includes(answer.promptId))
+      .map(({ promptId, engine, run, parsed }) => {
+        const answer: AnswerInput = {
+          engine,
+          markdown: parsed.markdown,
+          citations: [],
+          providerBrandEntities: parsed.provider_brand_entities,
+        };
+        const prepared = alone.prepare(answer);
+        expect(prepared.skip, `${promptId} run ${run}`).toBe(true);
+        const extraction = extractionRecord(alone.finish(answer, prepared, []));
+        return metricAnswerOf({
+          prompt_id: promptId,
+          engine,
+          run,
+          status: parsed.status,
+          model_label: null,
+          extraction,
+        });
+      });
+    // Read by eye: first in all three answers; first, second and second; first in all three.
+    expect(
+      cellsOf(answers).map((cell) => [
+        cell.prompt_id,
+        winnerOf(cell)?.brands.map((brand) => [brand.name, brand.role, brand.k]),
+      ]),
+    ).toEqual([
+      ['A05', [['Social Up Marketing', 'unknown', 3]]],
+      ['A08', [['Adsdad Digital', 'unknown', 3]]],
+      ['A10', [['ROI Hunt', 'unknown', 3]]],
+    ]);
   });
 
   it('queues only real names from ChatGPT’s brand list, none of its descriptions (F4-11)', () => {
