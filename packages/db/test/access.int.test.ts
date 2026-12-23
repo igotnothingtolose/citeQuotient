@@ -12,6 +12,7 @@ import {
   fillOperations,
   fillPipeline,
   fillSetup,
+  fillSources,
   fillWorkspace,
   inRolledBackTransaction,
   sha256Hex,
@@ -52,6 +53,8 @@ interface Target {
   readonly projectId: string;
   readonly clientBrandId: string;
   readonly rivalBrandId: string;
+  readonly pageId: string;
+  readonly fixId: string;
   readonly owner: TestUser;
 }
 
@@ -399,6 +402,71 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.rival_changes set changed_at = now() where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.rival_changes where workspace_id = ${b.workspaceId}`,
   },
+  // Step 12: the worker counts sources, reads pages and checks sites; members read them.
+  source_snapshots: {
+    select: (tx, b) => tx`select * from public.source_snapshots where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.source_snapshots (project_id, workspace_id, window_from, window_to, answers,
+                                              previous_answers, basis)
+         values (${b.projectId}, ${b.workspaceId}, '2026-11-06', '2026-12-06', 1, 1, '{}')`,
+    update: (tx, b) =>
+      tx`update public.source_snapshots set answers = 0 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.source_snapshots where workspace_id = ${b.workspaceId}`,
+  },
+  cited_sites: {
+    select: (tx, b) => tx`select * from public.cited_sites where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.cited_sites (project_id, workspace_id, site, kind, class, answers, naming)
+         values (${b.projectId}, ${b.workspaceId}, 'forged.example', 'website', 'third_party', 1, 0)`,
+    update: (tx, b) => tx`update public.cited_sites set naming = 1 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.cited_sites where workspace_id = ${b.workspaceId}`,
+  },
+  source_pages: {
+    select: (tx, b) => tx`select * from public.source_pages where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.source_pages (workspace_id, project_id, page_key, url, site, class)
+         values (${b.workspaceId}, ${b.projectId}, 'https://forged.example/', 'https://forged.example/',
+                 'forged.example', 'third_party')`,
+    update: (tx, b) =>
+      tx`update public.source_pages set snippet = 'forged' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.source_pages where workspace_id = ${b.workspaceId}`,
+  },
+  site_checks: {
+    select: (tx, b) => tx`select * from public.site_checks where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.site_checks (workspace_id, project_id, pages, findings)
+         values (${b.workspaceId}, ${b.projectId}, 1, '{}')`,
+    update: (tx, b) =>
+      tx`update public.site_checks set findings = '{}' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.site_checks where workspace_id = ${b.workspaceId}`,
+  },
+  // Members change fixes through the functions, except the owner they pick in the list.
+  fixes: {
+    select: (tx, b) => tx`select * from public.fixes where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.fixes (workspace_id, project_id, type, title)
+         values (${b.workspaceId}, ${b.projectId}, 'community', 'Forged')`,
+    update: (tx, b) => tx`update public.fixes set owner_role = 'Taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.fixes where workspace_id = ${b.workspaceId}`,
+  },
+  fix_targets: {
+    select: (tx, b) => tx`select * from public.fix_targets where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.fix_targets (fix_id, prompt_id, project_id, workspace_id)
+         values (${b.fixId}, ${b.promptId}, ${b.projectId}, ${b.workspaceId})`,
+    update: (tx, b) =>
+      tx`update public.fix_targets set engines = '{chatgpt}' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.fix_targets where workspace_id = ${b.workspaceId}`,
+  },
+  source_requests: {
+    select: (tx, b) => tx`select * from public.source_requests where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.source_requests (workspace_id, project_id, kind)
+         values (${b.workspaceId}, ${b.projectId}, 'site_check')`,
+    update: (tx, b) =>
+      tx`update public.source_requests set fresh = true where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.source_requests where workspace_id = ${b.workspaceId}`,
+  },
   // Only the founders see or change it: anybody else finds it empty (F4-08).
   global_ignored_names: {
     select: (tx) => tx`select id, name from public.global_ignored_names`,
@@ -471,7 +539,9 @@ async function twoWorkspaces(tx: Tx) {
                values (${b.id}, ${bRows.projectId}, 'SaaSReviewHub', 'not_a_brand')`,
   );
   await asUser(tx, bob, (as) => as`select public.add_rival(${bRows.projectId}, 'Ledgerly')`);
-  const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline };
+  // B's cited pages, site check and fix list (step 12).
+  const bSources = await fillSources(tx, b.id, bRows);
+  const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline, ...bSources };
   return { alice, bob, a, b, aRows, bRows, target };
 }
 
@@ -524,7 +594,7 @@ describe('row-level security across workspaces (SP-05)', () => {
 
   it('refuses the functions too, saying nothing about the other workspace', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
-      const { alice, b, bRows } = await twoWorkspaces(tx);
+      const { alice, b, bRows, target } = await twoWorkspaces(tx);
       await expect(
         asUser(tx, alice, (as) => as`select public.edit_prompt_text(${bRows.promptId}, 'taken', false)`),
       ).rejects.toThrow(/Prompt not found/);
@@ -543,6 +613,31 @@ describe('row-level security across workspaces (SP-05)', () => {
       await expect(
         asUser(tx, alice, (as) => as`select public.add_rival_site(${bRows.rivalBrandId}, 'x')`),
       ).rejects.toThrow(/Not a member/);
+      // Step 12's functions, on B's project, page and fix; a row that does not exist reads the same.
+      const calls: ((as: Tx, ids: { project: string; page: string; fix: string }) => Promise<unknown>)[] = [
+        (as, { project }) => as`select public.create_fix(${project}, 'community', 'Intruder')`,
+        (as, { project }) => as`select public.request_site_check(${project})`,
+        (as, { page }) => as`select public.mark_page_names_us(${page}, true)`,
+        (as, { page }) => as`select public.request_page_check(${page})`,
+        (as, { fix }) => as`select public.update_fix(${fix}, 'Taken', null, null, null)`,
+        (as, { fix }) => as`select public.set_fix_status(${fix}, 'won', 'Taken')`,
+        (as, { fix }) => as`select public.dismiss_fix_suggestion(${fix})`,
+        (as, { fix }) => as`select public.request_fix_brief(${fix})`,
+      ];
+      const nobody = '00000000-0000-4000-8000-000000000000';
+      for (const call of calls) {
+        for (const ids of [
+          { project: target.projectId, page: target.pageId, fix: target.fixId },
+          { project: nobody, page: nobody, fix: nobody },
+        ])
+          await expect(
+            asUser(tx, alice, (as) => call(as, ids)),
+            call.toString(),
+          ).rejects.toThrow(/Not a member of this project/);
+        await expect(
+          asAnon(tx, (as) => call(as, { project: nobody, page: nobody, fix: nobody })),
+        ).rejects.toThrow(DENIED);
+      }
     });
   });
 

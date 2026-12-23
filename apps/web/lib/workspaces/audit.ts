@@ -1,3 +1,4 @@
+import { FIX_STATUS_LABELS, type FixStatus } from '@cq/core';
 import { PRODUCT } from '@cq/ui';
 import { formatDate } from '../format';
 import type { AuditLogRow, MemberRole } from '../supabase/database';
@@ -18,6 +19,9 @@ const roleLabel = (value: unknown): string =>
 
 const textOf = (value: unknown, fallback: string): string =>
   typeof value === 'string' && value !== '' ? value : fallback;
+
+const fixStatus = (value: unknown): string =>
+  typeof value === 'string' && value in FIX_STATUS_LABELS ? FIX_STATUS_LABELS[value as FixStatus] : '?';
 
 /** Who the founders' changes from /admin read as (step 07 section 4.6). */
 export const OUR_TEAM = `The ${PRODUCT.name} team`;
@@ -112,6 +116,18 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return `${entry.actor_id ? actor : 'The scheduler'} marked “${textOf(details.text, 'a prompt')}” as branded: it names the client, so it is reported apart`;
     case 'prompt.marked_not_branded':
       return `${entry.actor_id ? actor : 'The scheduler'} marked “${textOf(details.text, 'a prompt')}” as not branded: it counts toward the headline numbers`;
+    // Step 12: the fix list, and a person's word that a page names the client.
+    case 'fix.created':
+      return `${actor} added a fix: ${textOf(details.title, 'untitled')}`;
+    case 'fix.status_changed': {
+      const unproven = details.to === 'won' && details.evidence !== true;
+      const note = typeof details.note === 'string' && details.note !== '' ? `. Note: “${details.note}”` : '';
+      return `${actor} moved a fix from ${fixStatus(details.from)} to ${fixStatus(details.to)}${unproven ? ' without before-and-after evidence' : ''}: ${textOf(details.title, 'untitled')}${note}`;
+    }
+    case 'page.marked_names_client':
+      return `${actor} marked that ${textOf(details.url, 'a cited page')} names the client`;
+    case 'page.mark_removed':
+      return `${actor} took back the mark that ${textOf(details.url, 'a cited page')} names the client`;
     default:
       return `${actor}: ${entry.action}`;
   }

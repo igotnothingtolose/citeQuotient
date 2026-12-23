@@ -43,6 +43,41 @@ describe('the audit log in words (SP-32)', () => {
       'The scheduler marked “Is Halvex One worth it?” as not branded: it counts toward the headline numbers',
     ],
     [
+      entry('fix.created', 'u2', 'f1', { title: 'Get listed on “CRM tools”', type: 'get_listed' }),
+      'Arjun Mehta added a fix: Get listed on “CRM tools”',
+    ],
+    [
+      entry('fix.status_changed', 'u2', 'f1', { title: 'Add FAQ schema', from: 'in_progress', to: 'done' }),
+      'Arjun Mehta moved a fix from In progress to Done: Add FAQ schema',
+    ],
+    [
+      entry('fix.status_changed', 'u1', 'f1', {
+        title: 'Add FAQ schema',
+        from: 'done',
+        to: 'won',
+        evidence: true,
+      }),
+      'Priya Shah moved a fix from Done to Won: Add FAQ schema',
+    ],
+    [
+      entry('fix.status_changed', 'u1', 'f1', {
+        title: 'Add FAQ schema',
+        from: 'done',
+        to: 'won',
+        evidence: false,
+        note: 'The client confirmed the listing.',
+      }),
+      'Priya Shah moved a fix from Done to Won without before-and-after evidence: Add FAQ schema. Note: “The client confirmed the listing.”',
+    ],
+    [
+      entry('page.marked_names_client', 'u2', 's1', { url: 'https://crmblog.example/top-10' }),
+      'Arjun Mehta marked that https://crmblog.example/top-10 names the client',
+    ],
+    [
+      entry('page.mark_removed', 'u2', 's1', { url: 'https://crmblog.example/top-10' }),
+      'Arjun Mehta took back the mark that https://crmblog.example/top-10 names the client',
+    ],
+    [
       entry('invite.accepted', 'u9', 'i1', { email: 'kabir@x.io' }),
       'Someone no longer here accepted the invite sent to kabir@x.io',
     ],

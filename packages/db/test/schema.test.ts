@@ -101,6 +101,17 @@ const STEP_11_WORKSPACE = ['ignored_names', 'rival_changes'];
 /** Step 11's global ignore list, which the founders keep for every project (F4-08). */
 const STEP_11_SHARED = ['global_ignored_names'];
 
+/** Step 12's cited sites and pages, the client's site checks, the fix list and what the worker is asked for. */
+const STEP_12_WORKSPACE = [
+  'cited_sites',
+  'fix_targets',
+  'fixes',
+  'site_checks',
+  'source_pages',
+  'source_requests',
+  'source_snapshots',
+];
+
 const SHARED = [
   ...STEP_04_SHARED,
   ...STEP_05_SHARED,
@@ -113,7 +124,7 @@ const SHARED = [
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 11)', () => {
+describe('the schema (steps 03 to 12)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [
@@ -125,6 +136,7 @@ describe('the schema (steps 03 to 11)', () => {
         ...STEP_09_WORKSPACE,
         ...STEP_10_WORKSPACE,
         ...STEP_11_WORKSPACE,
+        ...STEP_12_WORKSPACE,
         ...SHARED,
       ].sort(),
     );

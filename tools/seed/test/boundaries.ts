@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 11 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 12 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -469,6 +469,90 @@ export const TABLES = {
     update: { set: { name: 'Taken' }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 12: the worker counts sources, reads pages and checks sites; members read them all, and change
+  // fixes through the database's functions, except the owner they pick in the list.
+  source_snapshots: {
+    scope: 'workspace_id',
+    key: ['project_id'],
+    insert: (b) => ({
+      project_id: b.projectId,
+      workspace_id: b.workspaceId,
+      window_from: '2026-11-06',
+      window_to: '2026-12-06',
+      answers: 1,
+      previous_answers: 1,
+      basis: {},
+    }),
+    update: { set: { answers: 0 }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  cited_sites: {
+    scope: 'workspace_id',
+    key: ['project_id', 'site'],
+    insert: (b) => ({
+      project_id: b.projectId,
+      workspace_id: b.workspaceId,
+      site: 'intruder.example',
+      kind: 'website',
+      class: 'third_party',
+      answers: 1,
+      naming: 0,
+    }),
+    update: { set: { naming: 1 }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  source_pages: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      page_key: 'https://intruder.example/',
+      url: 'https://intruder.example/',
+      site: 'intruder.example',
+      class: 'third_party',
+    }),
+    update: { set: { snippet: 'Taken' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  site_checks: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({ workspace_id: b.workspaceId, project_id: b.projectId, pages: 1, findings: {} }),
+    update: { set: { pages: 0 }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  fixes: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      type: 'community',
+      title: 'Intruder',
+    }),
+    update: { set: { owner_role: 'Taken' }, outcome: 'filtered' },
+    remove: 'denied',
+  },
+  fix_targets: {
+    scope: 'workspace_id',
+    key: ['fix_id', 'prompt_id'],
+    insert: (b) => ({
+      fix_id: randomUUID(),
+      prompt_id: b.promptId,
+      project_id: b.projectId,
+      workspace_id: b.workspaceId,
+    }),
+    update: { set: { engines: ['chatgpt'] }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  source_requests: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({ workspace_id: b.workspaceId, project_id: b.projectId, kind: 'site_check' }),
+    update: { set: { fresh: true }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -802,6 +886,42 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         insert into public.rival_changes (workspace_id, project_id, name, change)
         values (${workspaceId}, ${prompt.project_id}, 'RLS suite', 'added') returning id::text`;
       rows.other.push({ table: 'rival_changes', id: change!.id });
+      // Step 12: the project's source counts, a cited site and page, a check of the client's site and a
+      // fix with its question and the request for its brief; removing the fix removes those two.
+      const [counts] = await tx<{ id: string }[]>`
+        insert into public.source_snapshots (project_id, workspace_id, window_from, window_to, answers,
+                                             previous_answers, basis)
+        values (${prompt.project_id}, ${workspaceId}, '2000-01-01', '2000-01-31', 1, 0, '{}')
+        on conflict (project_id) do nothing
+        returning project_id as id`;
+      if (counts) rows.other.push({ table: 'source_snapshots:project_id', id: counts.id });
+      const citedSite = `rls-suite-${randomUUID().slice(0, 8)}.example`;
+      await tx`
+        insert into public.cited_sites (project_id, workspace_id, site, kind, class, answers, naming)
+        values (${prompt.project_id}, ${workspaceId}, ${citedSite}, 'website', 'third_party', 1, 0)`;
+      const [citedPage] = await tx<{ id: string }[]>`
+        insert into public.source_pages (workspace_id, project_id, page_key, url, site, class, answers)
+        values (${workspaceId}, ${prompt.project_id}, ${`https://${citedSite}/`}, ${`https://${citedSite}/`},
+                ${citedSite}, 'third_party', 1)
+        returning id`;
+      const [siteCheck] = await tx<{ id: string }[]>`
+        insert into public.site_checks (workspace_id, project_id, pages, findings)
+        values (${workspaceId}, ${prompt.project_id}, 0, '{}') returning id`;
+      const [fix] = await tx<{ id: string }[]>`
+        insert into public.fixes (workspace_id, project_id, type, title)
+        values (${workspaceId}, ${prompt.project_id}, 'community', 'RLS suite') returning id`;
+      await tx`
+        insert into public.fix_targets (fix_id, prompt_id, project_id, workspace_id)
+        values (${fix!.id}, ${prompt.id}, ${prompt.project_id}, ${workspaceId})`;
+      await tx`
+        insert into public.source_requests (workspace_id, project_id, kind, fix_id, state, finished_at)
+        values (${workspaceId}, ${prompt.project_id}, 'brief', ${fix!.id}, 'done', now())`;
+      rows.other.push(
+        { table: 'cited_sites:site', id: citedSite },
+        { table: 'source_pages', id: citedPage!.id },
+        { table: 'site_checks', id: siteCheck!.id },
+        { table: 'fixes', id: fix!.id },
+      );
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);
