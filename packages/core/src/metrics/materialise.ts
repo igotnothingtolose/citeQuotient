@@ -559,16 +559,21 @@ export function rollupChecks<T extends CheckOfWeek>(
  * prompt its last 3 days of the week, as runs 1 to 3, so a daily prompt weighs as much as a weekly
  * one (S06-06).
  */
-function weekAnswers(input: ProjectWeekInput): { check: CheckInput; answers: readonly MetricAnswer[] }[] {
-  const out: { check: CheckInput; answers: readonly MetricAnswer[] }[] = [];
-  const picked = rollupChecks(input.checks, (prompt) => input.prompts.get(prompt)?.schedule === 'daily');
-  const daily = new Map<string, CheckInput[]>();
-  for (const check of picked) {
-    if (!isDaily(input, check)) out.push({ check, answers: check.answers });
+export function rollupAnswers<
+  A extends { readonly run: number },
+  T extends CheckOfWeek & { readonly answers: readonly A[] },
+>(
+  checks: readonly T[],
+  isDailyPrompt: (promptId: string) => boolean,
+): { readonly check: T; readonly answers: readonly A[] }[] {
+  const out: { check: T; answers: readonly A[] }[] = [];
+  const daily = new Map<string, T[]>();
+  for (const check of rollupChecks(checks, isDailyPrompt)) {
+    if (!isDailyPrompt(check.prompt_id)) out.push({ check, answers: check.answers });
     else daily.set(check.prompt_id, [...(daily.get(check.prompt_id) ?? []), check]);
   }
   for (const days of daily.values()) {
-    const window = dailyWindow(days.map((day) => day.answers));
+    const window = dailyWindow<A>(days.map((day) => day.answers));
     let offset = 0;
     for (const day of days) {
       out.push({ check: day, answers: window.slice(offset, offset + day.answers.length) });
@@ -578,18 +583,27 @@ function weekAnswers(input: ProjectWeekInput): { check: CheckInput; answers: rea
   return out;
 }
 
+const weekAnswers = (input: ProjectWeekInput) =>
+  rollupAnswers<MetricAnswer, CheckInput>(
+    input.checks,
+    (prompt) => input.prompts.get(prompt)?.schedule === 'daily',
+  );
+
 /**
  * A brand's sentiment share, leaving out the answers of engines that failed the sentiment gate; an
  * engine of its own that failed it reads "not checked", saying why.
  */
-function gatedSentiment(
+export function gatedSentiment(
   answers: readonly MetricAnswer[],
   brand: string,
   sentiment: (typeof SENTIMENTS)[number],
   engine: Engine | null,
   options: MetricOptions,
   gate: Readonly<Record<Engine, GateResult>>,
-): { readonly value: MetricValue; readonly detail: Record<string, unknown> | null } {
+): {
+  readonly value: MetricValue;
+  readonly detail: { readonly labels_held: readonly Engine[] } | null;
+} {
   // Engines that failed step 05's sentiment gate show phrases without labels (F2-13).
   const labelsHeld = (each: Engine): boolean => gate[each] === 'failed';
   if (engine !== null && labelsHeld(engine))

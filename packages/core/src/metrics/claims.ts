@@ -1,10 +1,13 @@
 import type { FactField, StoredClaim } from '../extraction';
-import type { Engine } from '../scope';
+import { dayStart } from '../reports';
+import { ENGINES, type Engine } from '../scope';
+import { weekKey } from './reports';
 
 /*
- * Wrong facts (F1-14, F2-14): claims about the client that contradict its facts, counted over the
- * runs of one question on one engine. One run saying something odd is the ordinary variation between
- * runs; the same claim in 2 of 3 runs is what the engine tells people.
+ * Wrong facts (F1-14, F2-14, F6-04): claims about the client that contradict its facts, counted over
+ * the runs of one question on one engine. One run saying something odd is the ordinary variation
+ * between runs; the same claim in 2 of 3 runs is what the engine tells people. A report also says
+ * which of them engines have stopped repeating, and since when.
  */
 
 /** The same wrong claim must turn up in this many runs of a question on an engine. */
@@ -89,4 +92,101 @@ export function repeatedWrongFacts(answers: readonly ClaimsOfAnswer[]): Repeated
       of: runsOf.get(`${first.prompt_id}\u0000${first.engine}`)?.size ?? runs.size,
     }))
     .sort((a, b) => b.runs - a.runs);
+}
+
+// Over time ---------------------------------------------------------------------------------------
+
+/** The claims of one valid answer, with the day its check was scheduled for (`YYYY-MM-DD`). */
+export interface DatedClaims extends ClaimsOfAnswer {
+  readonly checked_on: string;
+}
+
+/** One wrong fact on one engine, over the weeks looked at. */
+export interface ClaimStory {
+  readonly engine: Engine;
+  readonly fact_field: FactField;
+  /** The claim and its sentence as they were last said. */
+  readonly claimed_value: string;
+  readonly quote: string;
+  /** The questions it was repeated on. */
+  readonly prompt_ids: readonly string[];
+  /** The last day a run said it. */
+  readonly last_seen: string;
+  /** Runs that say it in the latest week of those questions, of their valid runs: 0 when it is gone. */
+  readonly runs: number;
+  readonly of: number;
+}
+
+/**
+ * The wrong facts each engine repeated in some week (in 2 or more runs of one question), and whether
+ * it still says them (F2-14, F6-04). One it no longer says keeps the day it was last seen: "not seen on
+ * ChatGPT since 19 Nov". A question without an answer since then says nothing either way, so its last
+ * answers stand. Those still said come first, the most repeated first.
+ */
+export function claimStories(answers: readonly DatedClaims[]): ClaimStory[] {
+  const weeks = new Map<string, DatedClaims[]>();
+  for (const answer of answers) {
+    const week = weekKey(dayStart(answer.checked_on));
+    weeks.set(week, [...(weeks.get(week) ?? []), answer]);
+  }
+  const says = (answer: DatedClaims, field: FactField, key: string): StoredClaim | undefined =>
+    answer.claims.find(
+      (claim) =>
+        claim.contradicts && claim.fact_field === field && claimKey(field, claim.claimed_value) === key,
+    );
+
+  const stories = new Map<string, { engine: Engine; field: FactField; key: string; prompts: Set<string> }>();
+  for (const week of [...weeks.keys()].sort()) {
+    for (const claim of repeatedWrongFacts(weeks.get(week) ?? [])) {
+      const key = claimKey(claim.fact_field, claim.claimed_value);
+      const id = `${claim.engine}\u0000${claim.fact_field}\u0000${key}`;
+      const story = stories.get(id) ?? {
+        engine: claim.engine,
+        field: claim.fact_field,
+        key,
+        prompts: new Set<string>(),
+      };
+      story.prompts.add(claim.prompt_id);
+      stories.set(id, story);
+    }
+  }
+
+  return [...stories.values()]
+    .map(({ engine, field, key, prompts }): ClaimStory => {
+      const asked = answers.filter((answer) => answer.engine === engine && prompts.has(answer.prompt_id));
+      const saying = asked
+        .flatMap((answer) => {
+          const claim = says(answer, field, key);
+          return claim ? [{ answer, claim }] : [];
+        })
+        .sort(
+          (a, b) => a.answer.checked_on.localeCompare(b.answer.checked_on) || b.answer.run - a.answer.run,
+        );
+      const last = saying.at(-1);
+      const latest = [...prompts].flatMap((prompt) => {
+        const own = asked.filter((answer) => answer.prompt_id === prompt);
+        const week = own
+          .map((answer) => weekKey(dayStart(answer.checked_on)))
+          .sort()
+          .at(-1);
+        return own.filter((answer) => weekKey(dayStart(answer.checked_on)) === week);
+      });
+      return {
+        engine,
+        fact_field: field,
+        claimed_value: last?.claim.claimed_value.trim() ?? key,
+        quote: last?.claim.quote ?? '',
+        prompt_ids: [...prompts],
+        last_seen: last?.answer.checked_on ?? '',
+        runs: latest.filter((answer) => says(answer, field, key)).length,
+        of: latest.length,
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.runs - a.runs ||
+        b.last_seen.localeCompare(a.last_seen) ||
+        ENGINES.indexOf(a.engine) - ENGINES.indexOf(b.engine) ||
+        a.claimed_value.localeCompare(b.claimed_value),
+    );
 }
