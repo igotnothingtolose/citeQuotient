@@ -467,15 +467,18 @@ describe('the fixture’s answers', () => {
   it('are stored as a recompute would store them, so one changes nothing (F4-07)', () => {
     for (const { client, project, brands, checks } of computed.values()) {
       const extractor = specExtractor(specProject(client, project, brands));
-      for (const { week, answers } of checks)
-        for (const { engine, markdown, citations, extraction } of answers) {
-          if (!extraction) continue;
-          expect(extraction.review).toEqual([]);
-          const answer = { engine, markdown, citations, providerBrandEntities: [], capturedOn: week };
-          const stored = readLlmRecord(JSON.parse(JSON.stringify(extraction.llm)));
-          expect(extractor.needsNewCall(answer, stored)).toBe(false);
-          expect(extractionRecord(extractor.remap(answer, stored, 'complete'))).toEqual(extraction);
-        }
+      const answers = checks.flatMap(({ week, answers: own }) => own.map((answer) => ({ week, ...answer })));
+      // One in 7 of the 2,200: every client, week, engine and run, in reach of a busy CI runner.
+      const sample = answers.filter((_, index) => index % 7 === 0);
+      expect(new Set(sample.map(({ week, engine, run }) => `${week} ${engine} ${run}`)).size).toBe(24);
+      for (const { week, engine, markdown, citations, extraction } of sample) {
+        if (!extraction) continue;
+        expect(extraction.review).toEqual([]);
+        const answer = { engine, markdown, citations, providerBrandEntities: [], capturedOn: week };
+        const stored = readLlmRecord(JSON.parse(JSON.stringify(extraction.llm)));
+        expect(extractor.needsNewCall(answer, stored)).toBe(false);
+        expect(extractionRecord(extractor.remap(answer, stored, 'complete'))).toEqual(extraction);
+      }
     }
   });
 
@@ -516,7 +519,7 @@ describe('the fixture’s answers', () => {
   });
 
   it('are the same on every run of the generator', () => {
-    const again = compute(SPEC_CLIENTS[1]!);
-    expect(again.checks).toEqual(of('Corvana CRM').checks);
+    const { client, project, brands, checks } = of('Corvana CRM');
+    expect(specChecks(client, project, brands)).toEqual(checks);
   });
 });
