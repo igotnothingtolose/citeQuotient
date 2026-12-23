@@ -164,6 +164,16 @@ describe('why it is worth a look', () => {
     );
   });
 
+  it('says nothing about weeks nobody counted, as when the project was paused (SP-35)', () => {
+    // Counted three weeks ago, not since: that is not "the week before".
+    expect(only(named('Ledgerly', 16, 6), before('2026-11-09', 0)).why).toBe('Named in 6 prompts this week.');
+    // Two quiet weeks, then a gap: only the weeks right before this one are spoken for.
+    const quiet = ['2026-11-02', '2026-11-16', LAST_WEEK].map((at) => before(at, 0));
+    expect(only(named('Ledgerly', 16, 6), ...quiet).why).toBe(
+      'Under 1% of answers in each of the previous 2 weeks.',
+    );
+  });
+
   it('checks a name against ChatGPT’s own brand list (F4-11)', () => {
     expect(only(named('Ledgerly', 16, 6, { seen_by: ['chatgpt', 'llm'] })).why).toBe(
       'Named in 6 prompts this week. ChatGPT’s own brand list has it too.',

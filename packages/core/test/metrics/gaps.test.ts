@@ -879,14 +879,23 @@ describe('the new-brand queue’s counts (F4-07, F4-11)', () => {
     expect(stored?.valid).toBeLessThan(base.checks.length * 12);
 
     const shares = earlierShares([...history, ...now], '2026-12-07', 'name:ledgerly');
-    expect(shares).toEqual([0, 0]);
+    // Nobody counted the two weeks before those, which is not the same as naming it in none.
+    expect(shares).toEqual([null, null, 0, 0]);
     if (!ledgerly || !stored) throw new Error('no counts');
     const signal = { f: ledgerly.answers / stored.valid, ...ledgerly };
     expect(newRivalAlert(signal, shares)).toBe(true);
     // Named the week before too: not new.
     const before = earlierShares([...naming('2026-11-30', 6), ...now], '2026-12-07', 'name:ledgerly');
-    expect(before[0]).toBeGreaterThan(0.01);
+    expect(before.at(-1)).toBeGreaterThan(0.01);
     expect(newRivalAlert(signal, before)).toBe(false);
+    // Weeks further back than the four are not looked at, and a paused week leaves its place empty.
+    expect(
+      earlierShares(
+        [...naming('2026-11-02', 6), ...naming('2026-11-16', 6), ...naming('2026-11-30', 0), ...now],
+        '2026-12-07',
+        'name:ledgerly',
+      ),
+    ).toEqual([null, before.at(-1), null, 0]);
   });
 
   it('stores each name’s site and the doubtful names with the week, and reads older rows without them', () => {
@@ -956,7 +965,12 @@ describe('the new-brand queue’s counts (F4-07, F4-11)', () => {
     });
     const row = findMetric(none, { week: '2026-12-07', metric: 'new_brands' });
     expect(row?.result.state).toBe('not_checked');
-    expect(earlierShares(throughDatabase(none), '2026-12-14', 'name:ledgerly')).toEqual([]);
+    expect(earlierShares(throughDatabase(none), '2026-12-14', 'name:ledgerly')).toEqual([
+      null,
+      null,
+      null,
+      null,
+    ]);
   });
 
   it('carries the extraction’s names, older rows without the brand they count for included', () => {

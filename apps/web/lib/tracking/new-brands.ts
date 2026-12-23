@@ -99,15 +99,19 @@ function likelyBrand(
   return alike ? { brand: alike, why: `Reads like ${alike.name}` } : null;
 }
 
-/** "Under 1% of answers in each of the previous 4 weeks": whether the name is new, by the stored weeks. */
-function historyWords(shares: readonly number[]): string | null {
-  const last = shares.at(-1);
+/**
+ * "Under 1% of answers in each of the previous 4 weeks": whether the name is new, by the weeks right
+ * before this one, as far back as each was counted; null when the week before was not.
+ */
+function historyWords(shares: readonly (number | null)[]): string | null {
+  const counted = shares.slice(shares.lastIndexOf(null) + 1).filter((share) => share !== null);
+  const last = counted.at(-1);
   if (last === undefined) return null;
   const bar = `Under ${formatPercent(NEW_RIVAL_PREVIOUS_SHARE, 0)} of answers`;
   if (last >= NEW_RIVAL_PREVIOUS_SHARE) return `${formatPercent(last)} of answers the week before`;
-  const quiet = shares.every((share) => share < NEW_RIVAL_PREVIOUS_SHARE);
-  return quiet && shares.length > 1
-    ? `${bar} in each of the previous ${shares.length} weeks`
+  const quiet = counted.every((share) => share < NEW_RIVAL_PREVIOUS_SHARE);
+  return quiet && counted.length > 1
+    ? `${bar} in each of the previous ${counted.length} weeks`
     : `${bar} the week before`;
 }
 
@@ -146,7 +150,7 @@ function lineOf(
   count: NewBrandCount,
   valid: number,
   brands: readonly TrackedBrand[],
-  shares: readonly number[],
+  shares: readonly (number | null)[],
 ): QueueLine {
   const { suggestion, why } = judged(count, brands);
   return {

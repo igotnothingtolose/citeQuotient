@@ -1,6 +1,7 @@
 import { NEW_RIVAL_PREVIOUS_SHARE, NEW_RIVAL_PREVIOUS_WEEKS, newBrandSignal } from './gaps';
 import { isValid, type MetricAnswer, type MetricNewBrand, type MetricReviewItem } from './input';
 import type { MetricRow } from './materialise';
+import { previousWeek } from './planning';
 import { SOURCE_KINDS, sourceKind, type SourceKind } from './sources';
 
 /*
@@ -244,15 +245,19 @@ export function storedNewBrandCounts(row: MetricRow): NewBrandCounts | null {
 }
 
 /**
- * A name's share of valid answers in each of up to 4 weeks before `week`, oldest first; 0 where the
- * week stored no such name (under 1%). A week with no counts is left out: nobody looked.
+ * A name's share of valid answers in each of the 4 weeks right before `week`, oldest first, as
+ * `newRivalAlert` takes them: 0 where the week stored no such name (under 1%), null where nobody
+ * counted, because the project was paused or the week is from before names were counted.
  */
-export function earlierShares(rows: readonly MetricRow[], week: string, key: string): number[] {
-  return rows
-    .filter((row) => row.week < week)
-    .sort((a, b) => a.week.localeCompare(b.week))
-    .flatMap((row) => storedNewBrandCounts(row) ?? [])
-    .filter((counts) => counts.valid > 0)
-    .slice(-NEW_RIVAL_PREVIOUS_WEEKS)
-    .map((counts) => (counts.names.find((name) => name.key === key)?.answers ?? 0) / counts.valid);
+export function earlierShares(rows: readonly MetricRow[], week: string, key: string): (number | null)[] {
+  const weeks: string[] = [];
+  for (let at = previousWeek(week); weeks.length < NEW_RIVAL_PREVIOUS_WEEKS; at = previousWeek(at))
+    weeks.unshift(at);
+  return weeks.map((earlier) => {
+    const [counts] = rows
+      .filter((row) => row.week === earlier)
+      .flatMap((row) => storedNewBrandCounts(row) ?? []);
+    if (!counts || counts.valid === 0) return null;
+    return (counts.names.find((name) => name.key === key)?.answers ?? 0) / counts.valid;
+  });
 }

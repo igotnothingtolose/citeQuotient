@@ -3,8 +3,14 @@ import { DAILY_RUNS_PER_CHECK, ENGINES, RUNS_PER_CHECK } from '../scope';
 import type { MetricAnswer } from './input';
 
 /*
- * Volume (F2-18) and the range rule for daily prompts (gap G5; decision S06-06).
+ * Volume (F2-18), the range rule for daily prompts (gap G5; decision S06-06) and the week before.
  */
+
+/** The Monday before a `YYYY-MM-DD` Monday. */
+export function previousWeek(week: string): string {
+  const date = new Date(`${week}T00:00:00Z`);
+  return new Date(date.getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
+}
 
 /** Weeks and days in a month for planning volumes, as the requirements count them. */
 export const WEEKS_PER_MONTH = 4.33;
