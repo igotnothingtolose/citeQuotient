@@ -180,7 +180,7 @@ const EXTRACTION_NOTES: Readonly<Record<ExtractionStatus, string | null>> = {
 
 /** An answer the skip rule keeps from the model (SP-23), whose brands ChatGPT itself lists (S11-29). */
 const CHATGPT_LIST_NOTE =
-  'This answer names no brand you track, so the model did not read it: its brands are from ChatGPT’s own list; sentiment and phrases are not checked.';
+  'The extraction model has not read this answer, which named no brand you tracked when it came in. Its unknown brands are from ChatGPT’s own list; sentiment and phrases are not checked.';
 
 export const ROLE_WORDS: Readonly<Record<CardBrand['kind'], string>> = {
   client: 'Client',

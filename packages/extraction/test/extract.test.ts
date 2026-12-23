@@ -125,6 +125,14 @@ const SAMPLE_OUTPUT = {
   claims: [],
 };
 
+/** One brand as the model reports it. */
+const said = (name: string, matched_brand_id: string | null) => ({
+  name,
+  matched_brand_id,
+  sentiment: 'neutral',
+  phrases: [],
+});
+
 describe('ProjectExtractor: the sample card', () => {
   it('orders every named brand by first mention, with sentiment and verbatim phrases', async () => {
     const model = new ScriptedModel([SAMPLE_OUTPUT]);
@@ -260,7 +268,7 @@ describe('ProjectExtractor: failures, retries and the skip rule', () => {
 
   it('skips the LLM only for ChatGPT answers naming no tracked brand, when ChatGPT agrees (SP-23)', async () => {
     const extractor = new ProjectExtractor(PROJECT);
-    const plain = 'Most small teams start with a spreadsheet, then move to a CRM.';
+    const plain = 'Most small teams start with a spreadsheet, then move to Hubbly.';
     const chatgpt: AnswerInput = {
       engine: 'chatgpt',
       markdown: plain,
@@ -269,17 +277,36 @@ describe('ProjectExtractor: failures, retries and the skip rule', () => {
     };
 
     const skipped = await extractor.extractNow(chatgpt, new ScriptedModel([]));
-    expect(skipped).toMatchObject({ status: 'complete', brands: [], costMicros: 0 });
+    expect(skipped).toMatchObject({ status: 'complete', costMicros: 0 });
     expect(skipped.llm.skipped).toBe(true);
     expect(skipped.sources.flags.noSources).toBe(true);
     expect(skipped.newBrands).toEqual([
-      { name: 'Hubbly', firstOffset: null, seenBy: ['chatgpt'], countsFor: null },
+      { name: 'Hubbly', firstOffset: plain.indexOf('Hubbly'), seenBy: ['chatgpt'], countsFor: null },
     ]);
+    // So does an answer for which ChatGPT lists no brand at all.
+    const none = await extractor.extractNow({ ...chatgpt, providerBrandEntities: [] }, new ScriptedModel([]));
+    expect(none).toMatchObject({ brands: [], newBrands: [], llm: { skipped: true } });
 
     // ChatGPT's list names a tracked brand the text does not: the lists disagree, so the LLM runs.
     const disagree = new ScriptedModel([{ brands: [], claims: [] }]);
     await extractor.extractNow({ ...chatgpt, providerBrandEntities: [{ title: 'Corvana CRM' }] }, disagree);
     expect(disagree.requests).toHaveLength(1);
+
+    // A list the answer holds no name of cannot say whom it names, so the LLM has to (S11-29).
+    const mute = new ScriptedModel([{ brands: [said('Hubbly', null)], claims: [] }]);
+    const told = await extractor.extractNow(
+      {
+        ...chatgpt,
+        providerBrandEntities: [
+          { title: 'Sales pipeline CRM software' },
+          { title: 'Small teams' },
+          { title: 'WhatsApp Business CRM and automation platform' },
+        ],
+      },
+      mute,
+    );
+    expect(mute.requests).toHaveLength(1);
+    expect(told.brands).toMatchObject([{ name: 'Hubbly', role: 'unknown', foundBy: 'llm' }]);
 
     // An audit reads every answer: who is named when the prospect is not is what it is about (step 10).
     const audit = new ScriptedModel([{ brands: [], claims: [] }]);
@@ -462,6 +489,46 @@ describe('ProjectExtractor: recomputing without the LLM (F3-14, F4-07)', () => {
     expect(again.llm.calls).toBe(first.llm.calls);
   });
 
+  it('counts a skipped answer’s names for the brands they became, until the LLM reads it (F4-07)', () => {
+    const answer: AnswerInput = {
+      engine: 'chatgpt',
+      markdown: '**Zentrail** and Plum suit small teams. Ledgerly costs less; Zentrail Suite has an app.',
+      citations: [],
+      providerBrandEntities: [
+        { title: 'Zentrail Suite' },
+        { title: 'Zentrail' },
+        { title: 'Plum' },
+        { title: 'Ledgerly' },
+      ],
+    };
+    const before = new ProjectExtractor(PROJECT);
+    const skipped = before.finish(answer, before.prepare(answer), []);
+    expect(skipped.brands.map((brand) => [brand.name, brand.role])).toEqual([
+      ['Zentrail', 'unknown'],
+      ['Plum', 'unknown'],
+      ['Ledgerly', 'unknown'],
+      ['Zentrail Suite', 'unknown'],
+    ]);
+
+    // Two of them added as rivals: one certain, one a common word with none of its context words near.
+    const after = new ProjectExtractor({
+      ...PROJECT,
+      brands: [
+        ...BRANDS,
+        { id: 'zentrail', name: 'Zentrail', role: 'rival', aliases: [] },
+        { id: 'plum', name: 'Plum', role: 'rival', aliases: [{ alias: 'Plum', contextWords: ['skincare'] }] },
+      ],
+    });
+    expect(after.needsNewCall(answer, skipped.llm)).toBe(true);
+    const again = after.remap(answer, skipped.llm, skipped.status);
+    expect(again.brands.map((brand) => [brand.name, brand.role, brand.foundBy, brand.mentionCount])).toEqual([
+      ['Zentrail', 'rival', 'alias', 2],
+      ['Ledgerly', 'unknown', 'chatgpt', 1],
+    ]);
+    expect(again.review.map((item) => item.brandId)).toEqual(['plum']);
+    expect(again.newBrands.map((brand) => brand.name)).toEqual(['Ledgerly']);
+  });
+
   it('needs a new call when the facts sheet changes, or a skipped answer now names a tracked brand', async () => {
     const first = await new ProjectExtractor(PROJECT).extractNow(
       SAMPLE_ANSWER,
@@ -500,12 +567,6 @@ Corvana Desk handles support, and PipeLoop PRO 2.0 Mobile App for Field Sales Te
       { title: 'Customer relationship management software' },
     ],
   };
-  const said = (name: string, matched_brand_id: string | null) => ({
-    name,
-    matched_brand_id,
-    sentiment: 'neutral',
-    phrases: [],
-  });
   const output = {
     brands: [
       said('SaaSReviewHub', null),

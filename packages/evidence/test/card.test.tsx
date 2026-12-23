@@ -177,7 +177,7 @@ describe('what a run returned instead of an answer (SP-35)', () => {
       brands: [{ ...unknown!, position: 1, sentiment: null, phrases: [], found_by: 'chatgpt' }],
     });
     expect(listed.notes).toEqual([
-      'This answer names no brand you track, so the model did not read it: its brands are from ChatGPT’s own list; sentiment and phrases are not checked.',
+      'The extraction model has not read this answer, which named no brand you tracked when it came in. Its unknown brands are from ChatGPT’s own list; sentiment and phrases are not checked.',
     ]);
     expect(listed.brands).toMatchObject([
       { kind: 'unknown', role: 'Unknown, sent to review', sentimentText: 'Not checked' },

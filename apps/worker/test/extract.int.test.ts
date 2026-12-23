@@ -61,7 +61,14 @@ async function project(tx: Tx, name: string, schedule: 'weekly' | 'daily' = 'wee
 async function answer(
   tx: Tx,
   setup: Setup,
-  options: { engine?: Engine; markdown: string; urls?: readonly string[]; status?: AnswerStatus },
+  options: {
+    engine?: Engine;
+    markdown: string;
+    urls?: readonly string[];
+    /** ChatGPT's own brand list. */
+    listed?: readonly string[];
+    status?: AnswerStatus;
+  },
 ): Promise<string> {
   const engine = options.engine ?? 'gemini';
   const runIndex = (setup.runs.get(engine) ?? 0) + 1;
@@ -82,12 +89,13 @@ async function answer(
     returning id`;
   const [row] = await tx<{ id: string }[]>`
     insert into public.answers (task_id, provider, engine, model_label, location_code, language_code, device, captured_at,
-                                prompt_text, cache_key, run_index, status, markdown, citations, raw_object_key, raw_bytes,
-                                cost_micros)
+                                prompt_text, cache_key, run_index, status, markdown, citations,
+                                provider_brand_entities, raw_object_key, raw_bytes, cost_micros)
     values (${task!.id}, 'dataforseo', ${engine}, 'test-model', 2356, 'en', 'desktop', now(),
             'best crm for small business in india', ${cacheKey}, ${runIndex}, ${options.status ?? 'ok'},
-            ${options.markdown}, ${tx.json(citations)}, ${`raw/dataforseo/${engine}/2026/12/15/${randomUUID()}.json`},
-            1234, 1200)
+            ${options.markdown}, ${tx.json(citations)},
+            ${tx.json((options.listed ?? []).map((title) => ({ title })))},
+            ${`raw/dataforseo/${engine}/2026/12/15/${randomUUID()}.json`}, 1234, 1200)
     returning id`;
   await tx`
     insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
@@ -715,6 +723,69 @@ describe('recompute when a project changes its lists (F3-14, F4-07)', () => {
         workspaceId: first!.workspaceId,
       });
       expect(await names(next, first!.projectId)).toEqual(without);
+    });
+  });
+
+  it('counts a skipped answer’s names once when one becomes a rival, then has it read (SP-23, F4-07)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await project(tx, 'alice', 'daily');
+      const model = new FakeModel({ unknown: ['Ledgerly'] });
+      const { deps, later } = await depsFor(tx, withModel(model));
+      const answerId = await answer(tx, alice, {
+        engine: 'chatgpt',
+        markdown: 'Zentrail suits small teams. Ledgerly costs less.',
+        listed: ['Ledgerly', 'Zentrail'],
+      });
+      const read = async () => {
+        const row = (await extraction(tx, answerId, alice.projectId))!;
+        return {
+          brands: row.brands.map((brand) => [brand.name, brand.role, brand.found_by, brand.sentiment]),
+          queue: row.new_brands.map((brand) => brand.name),
+          skipped: row.llm.skipped,
+          waits: row.llm_queued,
+        };
+      };
+      await extractAnswer(deps, { answerId, projectId: alice.projectId, workspaceId: alice.workspaceId });
+      // No model was asked: these are the names of ChatGPT's own list.
+      expect(await read()).toEqual({
+        brands: [
+          ['Zentrail', 'unknown', 'chatgpt', null],
+          ['Ledgerly', 'unknown', 'chatgpt', null],
+        ],
+        queue: ['Zentrail', 'Ledgerly'],
+        skipped: true,
+        waits: false,
+      });
+
+      await tx`insert into public.brands (workspace_id, project_id, name, role, source)
+               values (${alice.workspaceId}, ${alice.projectId}, 'Zentrail', 'rival', 'answers')`;
+      later(minutes(2));
+      expect(await recompute(deps)).toEqual({ projects: 1, updated: 1, queued: 1 });
+      expect(await read()).toEqual({
+        brands: [
+          ['Zentrail', 'rival', 'alias', null],
+          ['Ledgerly', 'unknown', 'chatgpt', null],
+        ],
+        queue: ['Ledgerly'],
+        skipped: true,
+        waits: true,
+      });
+      expect(model.requests).toEqual([]);
+
+      // The next batch reads how the answer speaks of them.
+      later(BATCH_GATHER_MS);
+      expect(await submitBatch(deps)).toMatchObject({ outcome: 'submitted', items: 1 });
+      model.finish([...model.batches.keys()][0]!);
+      expect(await pollBatches(deps)).toMatchObject({ ended: 1, applied: 1 });
+      expect(await read()).toEqual({
+        brands: [
+          ['Zentrail', 'rival', 'both', 'positive'],
+          ['Ledgerly', 'unknown', 'llm', 'neutral'],
+        ],
+        queue: ['Ledgerly'],
+        skipped: false,
+        waits: false,
+      });
     });
   });
 

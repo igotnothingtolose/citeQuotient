@@ -136,7 +136,7 @@ export interface StoredLlmOutput {
 }
 
 export interface LlmRecord {
-  /** The skip rule held (SP-23): a ChatGPT answer naming no tracked brand, by both lists. */
+  /** The skip rule held (SP-23): a ChatGPT answer that named no tracked brand then, by both lists. */
   readonly skipped: boolean;
   /** Every call made for this extraction, the retry included (each is a usage event). */
   readonly calls: readonly LlmCall[];
@@ -373,11 +373,17 @@ export class ProjectExtractor {
   private skipRule(answer: AnswerInput, alias: MatchResult): boolean {
     if (this.options.everyAnswer || answer.engine !== 'chatgpt') return false;
     if (alias.mentions.length > 0 || alias.review.length > 0) return false;
+    const on = answer.capturedOn ?? null;
+    const listed = answer.providerBrandEntities.map((entity) => entity.title);
     // ChatGPT's own brand list must agree that no tracked brand is named.
-    return answer.providerBrandEntities.every((entity) => {
-      const found = this.matcher.match(entity.title, { on: answer.capturedOn ?? null });
+    const agrees = listed.every((title) => {
+      const found = this.matcher.match(title, { on });
       return found.mentions.length === 0 && found.review.length === 0;
     });
+    // A list of descriptions alone does not say whom the answer names, so the model has to (S11-29).
+    const speaks = (title: string): boolean =>
+      !isDescription(title) && locate(answer.markdown ?? '', title, on).length > 0;
+    return agrees && (listed.length === 0 || listed.some(speaks));
   }
 
   private assemble(
@@ -400,6 +406,11 @@ export class ProjectExtractor {
     let review = [...alias.review];
     const unknown = new Map<string, Mutable>();
     const output = llm.output;
+    /** Where the answer holds a name, outside what a brand found before it holds already. */
+    const locateFree = (name: string): MentionSpan[] => {
+      const taken = [...named.values(), ...unknown.values()].flatMap((entry) => entry.spans);
+      return locate(text, name, on).filter((span) => !taken.some((other) => overlaps(span, other)));
+    };
 
     // Each LLM brand, resolved against the current brand list (a rival added since is found again).
     // A name that is one of a tracked brand's names but cannot be settled to one brand is neither
@@ -440,8 +451,6 @@ export class ProjectExtractor {
           !(item.reason === 'shared_alias' && settled.has(`${item.start}:${item.end}`)),
       );
 
-      const taken = (): MentionSpan[] =>
-        [...named.values(), ...unknown.values()].flatMap((entry) => entry.spans);
       for (const item of items) {
         if (item.brandId !== null && named.has(item.brandId)) {
           const entry = named.get(item.brandId);
@@ -449,9 +458,7 @@ export class ProjectExtractor {
           continue;
         }
         if (item.brandId === null && this.notBrands.has(verbatimForm(item.name))) continue;
-        const spans = locate(text, item.name, on).filter(
-          (span) => !taken().some((other) => overlaps(span, other)),
-        );
+        const spans = locateFree(item.name);
         if (spans.length === 0) continue; // Not in the answer word for word: not counted.
         if (item.brandId !== null) {
           named.set(item.brandId, {
@@ -473,10 +480,9 @@ export class ProjectExtractor {
         const name = title.trim();
         const key = verbatimForm(name);
         if (unknown.has(key) || this.notBrands.has(key) || isDescription(name)) continue;
-        const spans = locate(text, name, on).filter(
-          (span) =>
-            ![...unknown.values()].some((entry) => entry.spans.some((other) => overlaps(span, other))),
-        );
+        // A brand goes by it since the answer was skipped: it counts for that brand, or is in doubt.
+        if (this.resolve(name, null, on).tracked) continue;
+        const spans = locateFree(name);
         if (spans.length > 0) unknown.set(key, { brandId: null, name, spans, foundBy: 'chatgpt' });
       }
     }
