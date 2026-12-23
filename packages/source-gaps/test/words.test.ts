@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { PAGE_DOUBTS } from '../src/page-check';
 import { readFixBrief, readFixEvidence, readNamed } from '../src/stored';
-import { gapFix, gapKind, reasonWords, suggestedAction, titleOnlyWords, type GapPage } from '../src/words';
+import {
+  gapFix,
+  gapKind,
+  reasonWords,
+  sellsSoftware,
+  sentenceName,
+  suggestedAction,
+  titleOnlyWords,
+  type GapPage,
+} from '../src/words';
 
 const page = (extra: Partial<GapPage> = {}): GapPage => ({
   url: 'https://bestcrmguide.in/top-crm-india',
@@ -23,29 +32,42 @@ const VIDEO = page({ title: 'Top 5 CRMs', site: 'youtube.com', class: 'community
 
 describe('what a gap is and what to do about it (F5-05, F5-14)', () => {
   it('has the acceptance fixtures’ suggested actions', () => {
-    expect([gapKind(page()), suggestedAction(page(), 'CRM software')]).toEqual([
-      'listicle',
-      'Pitch for inclusion',
-    ]);
-    expect([gapKind(HUB), suggestedAction(HUB, 'CRM software')]).toEqual([
+    expect([gapKind(page()), suggestedAction(page(), true)]).toEqual(['listicle', 'Pitch for inclusion']);
+    expect([gapKind(HUB), suggestedAction(HUB, true)]).toEqual([
       'review_site',
       'Request a listing and offer a demo account',
     ]);
-    expect([gapKind(REDDIT), suggestedAction(REDDIT, 'CRM software')]).toEqual([
+    expect([gapKind(REDDIT), suggestedAction(REDDIT, true)]).toEqual([
       'community',
       'Not editable; a disclosed founder reply where the community allows it',
     ]);
-    expect([gapKind(VIDEO), suggestedAction(VIDEO, 'CRM software')]).toEqual([
+    expect([gapKind(VIDEO), suggestedAction(VIDEO, true)]).toEqual([
       'video',
       'Offer the creator a demo account for the next round-up',
     ]);
   });
 
   it('offers a demo only for software', () => {
-    expect(suggestedAction(HUB, 'Sunscreen')).toBe('Request a listing and offer a sample or a trial');
-    expect(suggestedAction(page({ title: 'About us', subtype: 'news' }), null)).toContain(
+    expect(suggestedAction(HUB, false)).toBe('Request a listing and offer a sample or a trial');
+    expect(suggestedAction(page({ title: 'About us', subtype: 'news' }), false)).toContain(
       'a sample or a trial',
     );
+  });
+
+  it('reads from the project’s questions whether the client sells software', () => {
+    expect(
+      sellsSoftware(['best CRM for small business in India', 'WhatsApp CRM price', 'PipeLoop alternatives']),
+    ).toBe(true);
+    expect(sellsSoftware(['best sunscreen for oily skin', 'app to track skin care', 'vitamin C serum'])).toBe(
+      false,
+    );
+    expect(sellsSoftware([])).toBe(false);
+  });
+
+  it('uses the short name people say, when it is an alias', () => {
+    expect(sentenceName('Corvana CRM', ['Corvana CRM', 'Corvana', 'CorvanaCRM', 'कोरवाना'])).toBe('Corvana');
+    expect(sentenceName('Dr. Sheth’s Skin Clinic', ['Dr. Sheth’s', 'Dr'])).toBe('Dr. Sheth’s');
+    expect(sentenceName('Corvana CRM', ['Leadbox'])).toBe('Corvana CRM');
   });
 
   it('makes the fix a gap needs: a listing, or an honest reply (F5-09)', () => {

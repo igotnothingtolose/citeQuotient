@@ -36,7 +36,8 @@ export interface BriefContext {
     /** As a sentence uses it: "Corvana" for Corvana CRM. */
     readonly short: string;
     readonly domain: string | null;
-    readonly category: string | null;
+    /** Whether it sells software (`sellsSoftware`). */
+    readonly software: boolean;
     readonly market: Market;
   };
   /** The agency that writes for the client; null when the client's own team does. */
@@ -223,7 +224,7 @@ const WORDINGS: Readonly<Record<FixType, (context: BriefContext) => Wording>> = 
     const { client, page, url } = context;
     const site = siteOf(url) || 'The page';
     const others = page?.named.slice(0, 2) ?? [];
-    const trial = trialOf(client.category);
+    const trial = trialOf(client.software);
     return {
       what: `Pitch ${client.short} to the ${page?.kind === 'video' ? 'creator' : 'editor'} for inclusion. Offer ${trial} and a short, factual summary: who it’s for, its price from the facts sheet, and two things that set it apart from the brands listed.`,
       why: `${site} is cited in answers to these questions${others.length > 0 ? ` and names ${listWords(others)} but not ${client.short}` : ''}. Engines reuse pages they already trust, so a place there can carry into several answers at once.`,
@@ -313,8 +314,8 @@ function pitch({ client, agency, page, facts }: BriefContext): string {
   return [
     'Hi,',
     `${who} ${page?.title ? `Your “${oneLine(page.title)}” page` : 'Your page'} is one that buyers and AI assistants read when they choose, and ${client.short} is not on it yet.`,
-    `${client.short} is ${client.category ? `${client.category} ` : ''}for buyers in ${MARKET_IN_WORDS[client.market]}.${offers.length > 0 ? ` It offers ${listWords(offers)}.` : ''}${prices ? ` Prices: ${prices}.` : ''}`,
-    `We’d be glad to set up ${trialOf(client.category)}, so you can judge it for your next update.`,
+    `${client.short} is ${client.software ? 'software ' : ''}for buyers in ${MARKET_IN_WORDS[client.market]}.${offers.length > 0 ? ` It offers ${listWords(offers)}.` : ''}${prices ? ` Prices: ${prices}.` : ''}`,
+    `We’d be glad to set up ${trialOf(client.software)}, so you can judge it for your next update.`,
     'Thank you,\n[Your name]',
   ].join('\n\n');
 }

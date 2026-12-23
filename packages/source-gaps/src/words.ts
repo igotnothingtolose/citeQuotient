@@ -5,6 +5,7 @@ import {
   type FixType,
   type SourceSubtype,
 } from '@cq/core';
+import { fold } from '@cq/extraction/text';
 import type { FixBrief, NamedBrand } from './stored';
 
 /**
@@ -81,16 +82,34 @@ export const GAP_KIND_LABELS: Readonly<Record<GapKind, string>> = {
 const SOFTWARE =
   /\b(?:software|saas|apps?|platforms?|tools?|crm|erp|hrms|cms|api|plugins?|system)\b|सॉफ़?्टवेयर|ऐप/iu;
 
-/** Whether what a client sells is software, by its category: "CRM software", "HRMS". */
-export const isSoftware = (category: string | null): boolean => SOFTWARE.test(category ?? '');
+/**
+ * Whether what a client sells is software, by the questions its project asks: "best CRM for small
+ * business". At least half of those that do not name the client must say so. A project does not keep
+ * the category typed at setup, and its questions say it as well.
+ */
+export function sellsSoftware(questions: readonly string[]): boolean {
+  const about = questions.filter((question) => SOFTWARE.test(question)).length;
+  return about > 0 && about * 2 >= questions.length;
+}
+
+/**
+ * A brand's name as a sentence uses it: "Corvana" for Corvana CRM, when that is one of its aliases. An
+ * alias that is not how the name begins, such as an old name, never takes its place.
+ */
+export function sentenceName(name: string, aliases: readonly string[]): string {
+  const full = fold(name);
+  return aliases
+    .map((alias) => alias.trim())
+    .filter((alias) => alias.length >= 3 && full.startsWith(`${fold(alias)} `))
+    .reduce((best, alias) => (alias.length < best.length ? alias : best), name);
+}
 
 /** What an editor can be offered to judge the client by. */
-export const trialOf = (category: string | null): string =>
-  isSoftware(category) ? 'a demo account' : 'a sample or a trial';
+export const trialOf = (software: boolean): string => (software ? 'a demo account' : 'a sample or a trial');
 
 /** What to do about a page that lists rivals and not the client (F5-05, F5-14). */
-export function suggestedAction(page: GapPage, category: string | null): string {
-  const trial = trialOf(category);
+export function suggestedAction(page: GapPage, software: boolean): string {
+  const trial = trialOf(software);
   switch (gapKind(page)) {
     case 'listicle':
       return 'Pitch for inclusion';

@@ -30,7 +30,7 @@ const allowed = crawlerAccess('read', ['/'], () => true);
 const check = (pages: OwnPage[], extra: Partial<SiteCheckInput> = {}): SiteFindings =>
   siteFindings({
     domain: 'corvana.com',
-    category: 'CRM software',
+    software: true,
     pages,
     facts: { known: true, compared: pages.length, conflicts: [] },
     crawlers: allowed,
@@ -114,16 +114,16 @@ describe('the monthly check of the client’s own site (F5-07)', () => {
       SoftwareApplication: 'missing',
       Product: 'not_needed',
     });
-    expect(schemaOf(check([HOME, PRICING], { category: 'Sunscreen' }))).toMatchObject({
+    expect(schemaOf(check([HOME, PRICING], { software: false }))).toMatchObject({
       Product: 'missing',
       SoftwareApplication: 'not_needed',
     });
-    expect(schemaOf(check([HOME], { category: 'Dental clinic' }))).toMatchObject({
+    expect(schemaOf(check([HOME], { software: false }))).toMatchObject({
       Product: 'optional',
       SoftwareApplication: 'optional',
     });
     const dentist = own('home', '/', { jsonLd: [{ '@type': 'Dentist' }] });
-    expect(schemaOf(check([dentist], { category: 'Dental clinic' }))).toMatchObject({
+    expect(schemaOf(check([dentist], { software: false }))).toMatchObject({
       Organization: 'present',
       LocalBusiness: 'present',
     });
