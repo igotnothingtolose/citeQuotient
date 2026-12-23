@@ -1,5 +1,5 @@
-import { snippetAround } from '@cq/audit';
-import type { PageVerdict } from '@cq/core';
+import { lineAround, snippetAround } from '@cq/audit';
+import { cutText, type PageVerdict } from '@cq/core';
 import { AliasMatcher, brandAliases, fold, foldText, originalRange, type TrackedBrand } from '@cq/extraction';
 import { behindPaywall } from './markup';
 import { paymentNote } from './payment';
@@ -121,6 +121,8 @@ export interface PageReading {
 export const PROOF_CHARS = 200;
 const PASSAGE_CHARS = 300;
 const MAX_PASSAGES = 24;
+/** Places read closer for each name in doubt: a page may repeat an everyday word for ever. */
+const MAX_PLACES = 100;
 /** Lines of images and links read beside a table. */
 const MAX_MARKS = 12;
 /** Untracked brands listed beside the rivals a page names. */
@@ -190,9 +192,16 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
     let clientAt: { part: Part; span: Span } | null = null;
     const rivalsAt = new Map<string, { part: Part; span: Span }>();
     const others: NamedBrand[] = [];
-    const rivalSpans: Span[] = [];
+    const rivalSpans: (readonly Span[])[] = [];
     const maybeClient: Passage[] = [];
     const maybeRival = new Map<string, Passage[]>();
+    const maybe = (brandId: string): Passage[] | null => {
+      if (clients.has(brandId)) return maybeClient;
+      if (!rivalNames.has(brandId)) return null;
+      const known = maybeRival.get(brandId) ?? [];
+      maybeRival.set(brandId, known);
+      return known;
+    };
     for (const part of parts) {
       const { mentions, review } = matcher.match(part.text);
       for (const { brandId, spans } of mentions) {
@@ -201,7 +210,7 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
         else if (rivalNames.has(brandId)) {
           // The text proves more than the title does.
           if (rivalsAt.get(brandId)?.part.where !== 'main text') rivalsAt.set(brandId, { part, span });
-          if (part.where === 'main text') rivalSpans.push(...spans);
+          if (part.where === 'main text') rivalSpans.push(spans);
         } else if (
           others.length < MAX_OTHERS &&
           !others.some((other) => other.name === otherNames.get(brandId))
@@ -211,10 +220,8 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
       const domain = findDomain(part.text);
       if (domain) clientAt ??= { part, span: domain };
       for (const item of review) {
-        const passage = passageAt(part, item);
-        if (clients.has(item.brandId)) maybeClient.push(passage);
-        else if (rivalNames.has(item.brandId))
-          maybeRival.set(item.brandId, [...(maybeRival.get(item.brandId) ?? []), passage]);
+        const places = maybe(item.brandId);
+        if (places && places.length < MAX_PLACES) places.push(passageAt(part, item));
       }
     }
     // In the page's own order, those the text names before those only the title does.
@@ -266,7 +273,11 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
     doubt('ambiguous_name', maybeClient);
     doubt(
       'similar_name',
-      parts.flatMap((part) => findSimilar(part.text).map((span) => passageAt(part, span))),
+      parts.flatMap((part) =>
+        findSimilar(part.text)
+          .slice(0, MAX_PLACES)
+          .map((span) => passageAt(part, span)),
+      ),
     );
     doubt(
       'outside_text',
@@ -282,7 +293,7 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
         })
         .map(lineOutside),
     );
-    const rows = tableRows(main, rivalSpans);
+    const rows = tableRows(main, rivalSpans.flat());
     if (rows.length > 0) doubt('comparison_table', [...rows, ...marksIn(outside)]);
     if (rivals.length === 0) doubt('ambiguous_rival', [...maybeRival.values()].flat());
     if (page.truncated) doubts.push('cut_short');
@@ -335,7 +346,10 @@ const siteOf = (url: string): string => {
 };
 
 const passageAt = (part: Part, { start, end }: Span): Passage => ({
-  where: part.where === 'main text' && lineAt(part.text, start).includes(CELL) ? 'table' : part.where,
+  where:
+    part.where === 'main text' && lineAround(part.text, start, end).line.includes(CELL)
+      ? 'table'
+      : part.where,
   text: snippetAround(part.text, start, end, PASSAGE_CHARS),
 });
 
@@ -370,40 +384,30 @@ function otherBrands(brands: SourceBrands): TrackedBrand[] {
 /** The page fetcher writes a table's row on one line, its cells apart by this. */
 const CELL = ' | ';
 
-function lineAt(text: string, at: number): string {
-  const start = text.lastIndexOf('\n', at - 1) + 1;
-  const end = text.indexOf('\n', at);
-  return text.slice(start, end < 0 ? text.length : end);
-}
-
 const MAX_ROWS = 8;
 
 /** The table rows that name a rival, each after the heading row of its table. */
 function tableRows(text: string, rivals: readonly Span[]): Passage[] {
   if (rivals.length === 0 || !text.includes(CELL)) return [];
   const lines = text.split('\n');
-  const starts: number[] = [];
-  let at = 0;
-  for (const line of lines) {
-    starts.push(at);
-    at += line.length + 1;
-  }
+  const starts = rivals.map(({ start }) => start).sort((a, b) => a - b);
   const rows = new Set<number>();
-  for (const { start } of rivals) {
-    const row = starts.findLastIndex((from) => from <= start);
-    if (!lines[row]?.includes(CELL)) continue;
-    let head = row;
-    while (head > 0 && lines[head - 1]?.includes(CELL)) head -= 1;
-    rows.add(head).add(row);
+  let [at, named] = [0, 0];
+  let head: number | null = null;
+  for (const [row, line] of lines.entries()) {
+    const end = at + line.length;
+    const before = named;
+    while (named < starts.length && starts[named]! <= end) named += 1;
+    head = line.includes(CELL) ? (head ?? row) : null;
+    if (head !== null && named > before) rows.add(head).add(row);
+    if (rows.size >= MAX_ROWS) break;
+    at = end + 1;
   }
-  return [...rows]
-    .sort((a, b) => a - b)
-    .slice(0, MAX_ROWS)
-    .map((row) => ({ where: 'table', text: clip(lines[row] ?? '') }));
+  return [...rows].slice(0, MAX_ROWS).map((row) => ({ where: 'table', text: clip(lines[row] ?? '') }));
 }
 
 const clip = (line: string): string =>
-  line.length <= PASSAGE_CHARS ? line : `${line.slice(0, PASSAGE_CHARS - 1)}…`;
+  line.length <= PASSAGE_CHARS ? line : `${cutText(line, PASSAGE_CHARS - 1)}…`;
 
 /** What the page's images and links say, for a table whose heads may be logos. */
 const marksIn = (outside: readonly string[]): Passage[] =>
@@ -427,7 +431,7 @@ function domainFinder(domains: readonly string[]): (text: string) => Span | null
   if (known.length === 0) return () => null;
   const escaped = known.map((domain) => domain.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`));
   const pattern = new RegExp(
-    String.raw`(?<![\p{L}\p{N}-])(?:[a-z0-9-]+\.)*(?:${escaped.join('|')})(?![\p{L}\p{N}-]|\.[\p{L}\p{N}])`,
+    String.raw`(?<![\p{L}\p{N}-])(?:${escaped.join('|')})(?![\p{L}\p{N}-]|\.[\p{L}\p{N}])`,
     'iu',
   );
   return (text) => {

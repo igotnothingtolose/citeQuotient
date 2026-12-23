@@ -1,4 +1,5 @@
 import {
+  cutText,
   readsLikeListicle,
   sourceKind,
   type CitationClass,
@@ -154,7 +155,7 @@ function clipped(title: string): string {
   const clean = title.replace(/\s+/g, ' ').trim();
   if (clean.length <= TITLE_CHARS) return clean;
   const cut = clean.lastIndexOf(' ', TITLE_CHARS);
-  return `${clean.slice(0, cut > 40 ? cut : TITLE_CHARS)}…`;
+  return `${cutText(clean, cut > 40 ? cut : TITLE_CHARS)}…`;
 }
 
 // Why a page was not checked, or nobody is sure ---------------------------------------------------

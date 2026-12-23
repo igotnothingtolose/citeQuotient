@@ -263,6 +263,42 @@ describe('what the search cannot settle goes to a model, or to a person (F5-05, 
   });
 });
 
+describe('a page made to be slow', () => {
+  const CHARS = 400_000;
+  const long = (piece: string) => piece.repeat(Math.ceil(CHARS / piece.length));
+  const close = sourcePageChecker({
+    ...BRANDS,
+    rivals: [brand('close', 'Close', 'rival', [{ alias: 'Close', contextWords: ['crm'] }])],
+  });
+
+  it.each([
+    ['dots', 'a.'],
+    ['a word that is a rival’s name too', 'close '],
+    ['near spellings of the client', 'Corvena '],
+    ['near spellings, a line each', 'Corvena\n'],
+    ['the client’s name in two halves', 'Cor vana '],
+    ['a rival, a table row each', 'PipeLoop | ₹900\n'],
+    ['a table without an end', ' | PipeLoop'],
+  ])('is read all the same: %s', (_what, piece) => {
+    for (const reader of [check, close]) {
+      const { check: found, question } = reader(sourcePage(long(piece)));
+      expect(found.verdict).not.toBe('names_you');
+      expect(question?.passages.length ?? 0).toBeLessThanOrEqual(24);
+    }
+  });
+
+  it('finds a rival’s rows in a long table, and the heading above them', () => {
+    const rows = Array.from({ length: 5_000 }, (_, row) => `Tool ${row} | ₹${row}`);
+    const text = ['Our picks', 'Name | Price', ...rows, 'PipeLoop | ₹900', 'No table here: Briskly'].join(
+      '\n',
+    );
+    expect(read(text).question?.passages).toEqual([
+      { where: 'table', text: 'Name | Price' },
+      { where: 'table', text: 'PipeLoop | ₹900' },
+    ]);
+  });
+});
+
 describe('page text is data (F5-14)', () => {
   it('searches an instruction like any other text', () => {
     const page = read(

@@ -139,6 +139,18 @@ describe('AliasMatcher', () => {
     ]);
   });
 
+  it('reads a page that says a name over and over without slowing down', () => {
+    const matcher = new AliasMatcher([
+      brand('Acme One', [{ alias: 'Acme' }], 'client'),
+      brand('Acme Two', [{ alias: 'Acme' }]),
+      brand('Briskly'),
+    ]);
+    const { mentions, review } = matcher.match('Acme Briskly '.repeat(50_000));
+    expect(mentions.map((mention) => [mention.brandId, mention.mentionCount])).toEqual([['Briskly', 50_000]]);
+    expect(review).toHaveLength(100_000);
+    expect(new Set(review.map((item) => item.brandId))).toEqual(new Set(['Acme One', 'Acme Two']));
+  });
+
   it('does not count a brand named only in a link target, a citation chip or an image', () => {
     const matcher = new AliasMatcher([
       brand('Salesforce'),

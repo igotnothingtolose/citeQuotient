@@ -169,14 +169,12 @@ export function likelyPage(
   const plain = (value: string): string => fold(value).replace(/[^\p{L}\p{N}]+/gu, '');
   const names = rivals.map(plain).filter((name) => name.length >= 3);
   const namesRival = (url: string): boolean => names.some((name) => plain(wordsIn(url)).includes(name));
-  return (
-    urls
-      .filter((url) => (role === 'comparison' ? isComparison(url) : isFaq(url)))
-      .sort(
-        (a, b) =>
-          (role === 'comparison' ? Number(namesRival(b)) - Number(namesRival(a)) : 0) ||
-          a.length - b.length ||
-          a.localeCompare(b),
-      )[0] ?? null
-  );
+  const best = urls
+    .filter((url) => (role === 'comparison' ? isComparison(url) : isFaq(url)))
+    .map((url) => ({ url, rival: role === 'comparison' && namesRival(url) }))
+    .sort(
+      (a, b) =>
+        Number(b.rival) - Number(a.rival) || a.url.length - b.url.length || a.url.localeCompare(b.url),
+    )[0];
+  return best?.url ?? null;
 }

@@ -2,6 +2,7 @@ import { CRAWLER_WEIGHTS, crawlerOf, listWords, type CrawlerAccess } from '@cq/a
 import {
   ENGINES,
   STALE_AFTER_MONTHS,
+  cutText,
   type FactField,
   type FixPriority,
   type FixStatus,
@@ -81,7 +82,7 @@ export function siteFixes(input: SiteFixInput): SiteFix[] {
   const pricing = pages.find((page) => page.role === 'pricing' && page.state === 'read')?.url ?? null;
   const fixes: SiteFix[] = [];
   const add = (fix: Omit<SiteFix, 'priority'> & { readonly priority?: FixPriority }): void => {
-    fixes.push({ priority: 'normal', ...fix, title: fix.title.slice(0, TITLE_CHARS) });
+    fixes.push({ priority: 'normal', ...fix, title: cutText(fix.title, TITLE_CHARS) });
   };
 
   if (comparison.state === 'missing')
@@ -133,22 +134,26 @@ export function siteFixes(input: SiteFixInput): SiteFix[] {
     });
   }
 
+  // A page can contradict one fact twice; it is one thing to correct.
+  const contradicted = new Map<string, FactConflict[]>();
   for (const conflict of facts.conflicts) {
-    const what = FACT_WORDS[conflict.field];
-    const where = pageName(conflict.url, pages);
+    const finding = FINDING.fact(conflict);
+    contradicted.set(finding, [...(contradicted.get(finding) ?? []), conflict]);
+  }
+  for (const [finding, conflicts] of contradicted) {
+    const { field, sheet, says, url } = conflicts[0]!;
+    const where = pageName(url, pages);
+    const repeated = everywhere(conflicts.flatMap((conflict) => input.repeated(conflict)));
     add({
-      finding: FINDING.fact(conflict),
+      finding,
       type: 'update_fact',
       title:
-        conflict.field === 'price'
-          ? `Correct the old ${figureOf(conflict.says)} price on ${where}`
-          : `Correct the ${what} on ${where}`,
-      page_url: conflict.url,
-      note: `${short(conflict.url)} says ${conflict.says}; the facts sheet says ${conflict.sheet}.`,
-      targets: ((repeated) =>
-        repeated.length > 0 || conflict.field !== 'price' ? repeated : about('price'))(
-        everywhere(input.repeated(conflict)),
-      ),
+        field === 'price'
+          ? `Correct the old ${figureOf(says)} price on ${where}`
+          : `Correct the ${FACT_WORDS[field]} on ${where}`,
+      page_url: url,
+      note: `${short(url)} says ${listWords(conflicts.map((conflict) => conflict.says))}; the facts sheet says ${sheet}.`,
+      targets: repeated.length > 0 || field !== 'price' ? repeated : about('price'),
     });
   }
 
@@ -255,5 +260,5 @@ function clip(value: string): string {
   const clean = value.replace(/\s+/g, ' ').trim();
   if (clean.length <= NAME_CHARS) return clean;
   const cut = clean.lastIndexOf(' ', NAME_CHARS);
-  return `${clean.slice(0, cut > 40 ? cut : NAME_CHARS)}…`;
+  return `${cutText(clean, cut > 40 ? cut : NAME_CHARS)}…`;
 }

@@ -1,6 +1,6 @@
-import { claimKey, type FactField } from '@cq/core';
+import { claimKey, cutText, type FactField } from '@cq/core';
 import type { ModelRequest } from '@cq/onboarding';
-import type { FactConflict } from './stored';
+import { FIGURE_FIELDS, type FactConflict } from './stored';
 
 /**
  * The client's own pages against its facts sheet (step 12 section 4.4; F5-07): an old price left on
@@ -68,7 +68,7 @@ export const factCheckRequest = (sheet: readonly SheetFact[], page: FactsPage): 
   input: JSON.stringify(
     {
       facts: sheet.map(({ field, value }, index) => ({ id: idOf(index), kind: field, value })),
-      page: { title: page.title, text: page.text.slice(0, FACTS_PAGE_CHARS) },
+      page: { title: page.title, text: cutText(page.text, FACTS_PAGE_CHARS) },
     },
     null,
     1,
@@ -78,7 +78,6 @@ export const factCheckRequest = (sheet: readonly SheetFact[], page: FactsPage): 
 });
 
 const tidy = (value: string): string => value.replace(/\s+/g, ' ').trim();
-const FIGURES: ReadonlySet<FactField> = new Set(['price', 'founding_year']);
 
 /** The model's conflicts, kept to what the page and the sheet bear out; null when off-schema. */
 export function readFactConflicts(
@@ -96,7 +95,7 @@ export function readFactConflicts(
     const { fact_id: id, says, quote } = item as Record<string, unknown>;
     if (typeof says !== 'string' || typeof quote !== 'string') continue;
     const fact = sheet.find((_, index) => idOf(index) === id);
-    const [said, sentence] = [tidy(says).slice(0, 200), tidy(quote).slice(0, 300)];
+    const [said, sentence] = [cutText(tidy(says), 200), cutText(tidy(quote), 300)];
     if (!fact || said === '' || sentence === '' || !text.includes(sentence)) continue;
     if (!bearsOut(fact, said, sentence, sheet)) continue;
     const key = `${fact.field}:${claimKey(fact.field, said)}`;
@@ -111,7 +110,7 @@ export function readFactConflicts(
 /** A price or a year the page does not write there, or one the sheet has on another line, is no conflict. */
 function bearsOut(fact: SheetFact, says: string, quote: string, sheet: readonly SheetFact[]): boolean {
   if (claimKey(fact.field, says) === claimKey(fact.field, fact.value)) return false;
-  if (!FIGURES.has(fact.field)) return true;
+  if (!FIGURE_FIELDS.has(fact.field)) return true;
   const figures = figuresIn(says);
   if (figures.length === 0) return false;
   const written = new Set(figuresIn(quote));

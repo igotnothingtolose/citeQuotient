@@ -190,6 +190,9 @@ describe('where the comparison page and the FAQ may be', () => {
     expect(likelyPage('comparison', urls)).toBe('https://corvana.com/compare');
     expect(likelyPage('faq', urls)).toBeNull();
     expect(likelyPage('comparison', ['not a url'])).toBeNull();
+    const many = Array.from({ length: 5_000 }, (_, page) => `https://corvana.com/compare/tool-${page}`);
+    const best = 'https://corvana.com/compare/corvana-and-pipeloop';
+    expect(likelyPage('comparison', [...many, best], ['PipeLoop', 'Briskly'])).toBe(best);
   });
 });
 
@@ -338,6 +341,38 @@ describe('the fixes a site check adds (F5-07 to F5-09, F5-14)', () => {
     ]);
     const home = check([own('home', '/', { lastModified: new Date('2025-01-01T00:00:00Z') })]);
     expect(fixFor(siteFixes(input(home)), 'refresh:/')?.title).toBe('Refresh the home page');
+  });
+
+  it('knows a contradicted fact again however the model words it, and asks for one fix', () => {
+    const office = {
+      field: 'location',
+      sheet: 'Head office: Indiranagar, Bengaluru',
+      says: 'office in Koramangala',
+      quote: 'Visit our office in Koramangala, Bengaluru.',
+      url: 'https://corvana.com/contact',
+    } as const;
+    const reworded = { ...office, says: 'Koramangala, Bengaluru' };
+    expect(FINDING.fact(office)).toBe('fact:location:head office indiranagar bengaluru:/contact');
+    expect(FINDING.fact(reworded)).toBe(FINDING.fact(office));
+    expect(FINDING.fact({ ...office, sheet: 'Branch: Andheri, Mumbai' })).not.toBe(FINDING.fact(office));
+    // A figure is a figure, so another old price is another finding.
+    expect(FINDING.fact({ ...OLD_PRICE, says: 'Rs 499 per month' })).toBe(FINDING.fact(OLD_PRICE));
+    expect(FINDING.fact({ ...OLD_PRICE, says: '₹599 a month' })).not.toBe(FINDING.fact(OLD_PRICE));
+
+    const findings = check([HOME, own('contact', '/contact')], {
+      facts: { known: true, compared: 2, conflicts: [office, reworded, OLD_PRICE] },
+    });
+    const fixes = siteFixes(
+      input(findings, { repeated: ({ says }) => (says === office.says ? ['d1'] : ['d1', 'r1']) }),
+    ).filter((fix) => fix.type === 'update_fact');
+    expect(fixes.map(({ finding, title }) => [finding, title])).toEqual([
+      [FINDING.fact(office), 'Correct the location on the contact page'],
+      [FINDING.fact(OLD_PRICE), 'Correct the old ₹499 price on corvana.com/about'],
+    ]);
+    expect(fixes[0]?.note).toBe(
+      'corvana.com/contact says office in Koramangala and Koramangala, Bengaluru; the facts sheet says Head office: Indiranagar, Bengaluru.',
+    );
+    expect(ids(fixes[0])).toEqual(['d1', 'r1']);
   });
 
   it('gives each fix titles and notes the database takes', () => {
