@@ -261,22 +261,25 @@ describe('coverage of cited pages (F5-13)', () => {
 });
 
 describe('your cited pages (F5-03)', () => {
+  const [NOW, THEN] = ['2026-11-30T03:00:00Z', '2026-10-26T03:00:00Z'];
+  const on = (at: string, runs: readonly StoredRun[]) => runs.map((each) => ({ ...each, at: new Date(at) }));
+  const cites = (path: string, count: number, engines: number): StoredRun[] =>
+    times(count, (i) => run(`p${i % 5}`, [own(path)], ENGINES[i % engines], (i % 3) + 1));
+
   it('counts answers now and the change on the 30 days before', () => {
-    const cites = (path: string, count: number, engines: number): StoredRun[] =>
-      times(count, (i) => run(`p${i % 5}`, [own(path)], ENGINES[i % engines], (i % 3) + 1));
     const pages = ownCitedPages(
-      [
+      on(NOW, [
         ...cites('/pricing', 41, 3),
         ...cites('/features/whatsapp', 64, 4),
         ...cites('/blog/crm-for-real-estate', 6, 1),
         ...cites('/new', 2, 1),
         ...citing(LISTICLE, [3]),
-      ],
-      [
+      ]),
+      on(THEN, [
         ...cites('/features/whatsapp', 42, 4),
         ...cites('/pricing', 32, 3),
         ...cites('/blog/crm-for-real-estate', 9, 1),
-      ],
+      ]),
     );
     expect(pages.map((page) => [page.url, page.answers, page.engines.length, page.change])).toEqual([
       ['https://corvana.com/features/whatsapp', 64, 4, 22],
@@ -284,6 +287,28 @@ describe('your cited pages (F5-03)', () => {
       ['https://corvana.com/blog/crm-for-real-estate', 6, 1, -3],
       ['https://corvana.com/new', 2, 1, 2],
     ]);
+  });
+
+  it('says in words whether a change is more than normal swing, by the page’s share of the answers (DR-02)', () => {
+    // Four weekly checks of 12 questions on 4 engines, 3 runs each: 576 answers in each window.
+    const weeks = (first: string, citing: number): (StoredRun & { at: Date })[] =>
+      times(576, (i) => ({
+        ...run(`p${i % 12}`, i < citing ? [own('/features/whatsapp')] : [], ENGINES[i % 4], (i % 3) + 1),
+        at: new Date(Date.parse(first) + (i % 4) * 7 * 86_400_000),
+      }));
+    const verdict = (now: number, then: number, share = 1) =>
+      ownCitedPages(
+        weeks('2026-11-09T03:00:00Z', now),
+        weeks('2026-10-12T03:00:00Z', then).slice(0, 576 * share),
+      )[0]?.verdict;
+    // 64 of 576 against 42: z = 2.24, and 1.51 with the design effect of 2.2.
+    expect(verdict(64, 42)).toBe('within_normal_swing');
+    // 90 against 42: z = 4.44, 2.99 with the design effect.
+    expect(verdict(90, 42)).toBe('real_change');
+    // Half the checks and half the citations: the count doubled, the share did not move.
+    expect(verdict(64, 32, 0.5)).toBe('within_normal_swing');
+    // Nothing to compare with yet.
+    expect(verdict(64, 0, 0)).toBe('too_early_to_tell');
   });
 });
 

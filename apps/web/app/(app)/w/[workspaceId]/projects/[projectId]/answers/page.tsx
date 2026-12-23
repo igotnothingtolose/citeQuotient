@@ -1,7 +1,8 @@
 import { ENGINE_LABELS, RUNS_PER_CHECK, formatCount } from '@cq/core';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { formatDate } from '../../../../../../../lib/format';
+import { formatDate, formatDays } from '../../../../../../../lib/format';
+import { sourcesHref } from '../../../../../../../lib/sources/address';
 import { createClient } from '../../../../../../../lib/supabase/server';
 import {
   ANSWERS_PAGE,
@@ -29,8 +30,9 @@ export const metadata: Metadata = { title: 'Answers' };
 /**
  * The answers behind a number (F2-17): every number on the tracking screens links here with the
  * scope it was computed over, and this page lists the same checks' answers, newest first, by engine,
- * run or flag too (step 09 section 4.5). Each opens its evidence card (F3-01); the list shows only
- * the start of an answer, as plain text (SP-33: answers stay inside the app).
+ * run or flag too (step 09 section 4.5). A cited site's or page's count opens the answers that cite it
+ * (step 12, F5-01). Each opens its evidence card (F3-01); the list shows only the start of an answer,
+ * as plain text (SP-33: answers stay inside the app).
  */
 export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/answers'>) {
   const { workspaceId, projectId } = await props.params;
@@ -50,7 +52,13 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
   const client = brands.find((brand) => brand.role === 'client');
   const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id) : [];
 
-  const { checks, week, promptId } = await answersScope(supabase, project.id, query, versionById, weeks);
+  const { checks, week, promptId, citing } = await answersScope(
+    supabase,
+    project.id,
+    query,
+    versionById,
+    weeks,
+  );
 
   const ids = checks.map((check) => check.id);
   const result =
@@ -66,6 +74,7 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
           p_offset: (query.page - 1) * ANSWERS_PAGE,
           p_run: query.run,
           p_flag: query.flag,
+          p_link_ids: citing ? [...citing.links] : null,
         });
   if (result.error) throw new Error(`Could not read answers: ${result.error.message}`);
   const answers = result.data;
@@ -73,9 +82,12 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
   const checkById = new Map(checks.map((check) => [check.id, check]));
   const brandName = query.brand ? brands.find((brand) => brand.id === query.brand)?.name : undefined;
   const promptText = promptId ? versionById.get(promptId)?.text : undefined;
-  const title = answersTitle(query, { brand: brandName, prompt: promptText });
+  const title = answersTitle(query, { brand: brandName, prompt: promptText, cited: citing?.cited });
   const pages = Math.max(1, Math.ceil(Number(total) / ANSWERS_PAGE));
-  const back = `${base}${week ? `?week=${week}` : ''}`;
+  const back = citing
+    ? { href: sourcesHref(base, { tab: citing.tab }), label: 'Sources' }
+    : { href: `${base}${week ? `?week=${week}` : ''}`, label: 'Overview' };
+  const when = citing ? formatDays(citing.from, citing.to) : week ? `week of ${formatDate(week)}` : null;
 
   return (
     <div className="wrap">
@@ -83,8 +95,8 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
         eyebrow="Answers"
         title={title}
         sub={
-          week
-            ? `${project.name} · week of ${formatDate(week)} · ${formatCount(Number(total))} ${Number(total) === 1 ? 'answer' : 'answers'} · newest first`
+          when
+            ? `${project.name} · ${when} · ${formatCount(Number(total))} ${Number(total) === 1 ? 'answer' : 'answers'} · newest first`
             : project.name
         }
         actions={
@@ -104,33 +116,44 @@ export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/pro
                 Download CSV
               </a>
             ) : null}
-            <Link href={back} className="btn">
+            <Link href={back.href} className="btn">
               <Icon name="arrowl" size={16} />
-              Overview
+              {back.label}
             </Link>
           </>
         }
       />
-      {week ? <AnswerFilters base={base} query={{ ...query, week }} /> : null}
+      {when ? <AnswerFilters base={base} query={{ ...query, week }} /> : null}
       <div className="card">
         {answers.length === 0 ? (
-          <Empty title={week ? 'No answers here' : 'Not checked yet'}>
-            {week
-              ? query.page > 1
+          <Empty title={when ? 'No answers here' : 'Not checked yet'}>
+            {!when
+              ? 'Answers show here after the project’s first check.'
+              : query.page > 1
                 ? 'This page is past the last answer.'
                 : query.flag
                   ? `No answer here is flagged “${ANSWER_FLAG_LABELS[query.flag]}” once extracted.`
-                  : 'No answer in this week matches this number’s filters.'
-              : 'Answers show here after the project’s first check.'}
+                  : citing
+                    ? `No answer of these 30 days cites ${citing.cited}${query.engine || query.run ? ' within these filters' : ''}.`
+                    : 'No answer in this week matches this number’s filters.'}
           </Empty>
         ) : (
           <>
             <p className="small muted mb12">
-              The answers this number was computed from: every run of the week’s checks
-              {checks.some((check) => versionById.get(check.prompt_version_id)?.schedule === 'daily')
-                ? ', and for a prompt checked daily its last 3 days, each day counting as a run'
-                : ''}
-              .
+              {citing ? (
+                <>
+                  The answers this number was counted from: each valid answer of these 30 days, to a prompt
+                  that does not name {client?.name ?? 'the client'}, that cites {citing.cited}.
+                </>
+              ) : (
+                <>
+                  The answers this number was computed from: every run of the week’s checks
+                  {checks.some((check) => versionById.get(check.prompt_version_id)?.schedule === 'daily')
+                    ? ', and for a prompt checked daily its last 3 days, each day counting as a run'
+                    : ''}
+                  .
+                </>
+              )}
             </p>
             {answers.map((row) => {
               const check = checkById.get(row.check_id);

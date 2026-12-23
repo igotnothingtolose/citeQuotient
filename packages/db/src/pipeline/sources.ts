@@ -38,6 +38,7 @@ import {
   type StoredCitation,
   type StoredMetricValue,
   type StoredRun,
+  type Verdict,
 } from '@cq/core';
 import { atomic, HOUR_MS, iso, json, type Db } from './db';
 import { metricProject, type MetricProject } from './metrics';
@@ -330,6 +331,7 @@ interface PageRow {
   readonly subtype: SourceSubtype | null;
   readonly answers: number;
   readonly previous_answers: number | null;
+  readonly change_verdict: Verdict | null;
   readonly score: number;
   readonly prompt_ids: readonly string[];
   readonly engines: readonly Engine[];
@@ -347,13 +349,15 @@ export interface ComputedSources {
  * Counts what a project's answers of the last 30 days cite, with the metric layer, and stores it
  * (sections 4.1 and 4.3): every site with how often its answers name the client, the pages of others
  * with their priority, and the client's own pages with the 30 days before. `keyOf` says when two
- * addresses are one page. Null for a project without a client brand.
+ * addresses are one page; `noise` is what the verdicts on the own pages' changes are tested with. Null
+ * for a project without a client brand.
  */
 export async function computeSources(
   db: Db,
   projectId: string,
   now: Date,
   keyOf: (url: string) => string = (url) => url,
+  noise: NoiseParams = DEFAULT_NOISE,
 ): Promise<ComputedSources | null> {
   const project = await metricProject(db, projectId);
   if (!project || project.clientBrandId === null) return null;
@@ -399,11 +403,13 @@ export async function computeSources(
       .map((page) => ({
         ...rowOf(page),
         previous_answers: null,
+        change_verdict: null,
         score: pageScore(citationsByPrompt(page.citing), lost),
       })),
-    ...ownCitedPages(runs, before, keyOf).map((page) => ({
+    ...ownCitedPages(runs, before, keyOf, noise.rho).map((page) => ({
       ...rowOf(page),
       previous_answers: page.previous,
+      change_verdict: page.verdict,
       score: 0,
     })),
   ];
@@ -501,31 +507,33 @@ async function storeCounts(db: Db, project: MetricProject, counts: Counts, now: 
         and not exists (select 1 from public.fixes f where f.source_page_id = g.id)`;
     await tx`
       update public.source_pages g
-      set answers = 0, previous_answers = case when g.previous_answers is not null then 0 end, score = 0,
-          prompt_ids = '{}', engines = '{}', link_ids = '{}'
+      set answers = 0, previous_answers = case when g.previous_answers is not null then 0 end,
+          change_verdict = null, score = 0, prompt_ids = '{}', engines = '{}', link_ids = '{}'
       where g.project_id = ${projectId} and g.page_key <> all(${keys}::text[]) and g.answers > 0`;
     await tx`
       insert into public.source_pages as g (project_id, workspace_id, page_key, url, title, host, site, class, subtype,
-                                            answers, previous_answers, score, prompt_ids, engines, link_ids)
+                                            answers, previous_answers, change_verdict, score, prompt_ids, engines, link_ids)
       select ${projectId}, ${workspaceId}, x.page_key, x.url, x.title, x.host, x.site, x.class, x.subtype, x.answers,
-             x.previous_answers, x.score, x.prompt_ids, x.engines, x.link_ids
+             x.previous_answers, x.change_verdict, x.score, x.prompt_ids, x.engines, x.link_ids
       from jsonb_to_recordset(${json(tx, counts.pages)}) as x(
         page_key text, url text, title text, host text, site text, class public.citation_class,
-        subtype public.source_subtype, answers integer, previous_answers integer, score integer,
-        prompt_ids uuid[], engines public.engine[], link_ids uuid[])
+        subtype public.source_subtype, answers integer, previous_answers integer,
+        change_verdict public.metric_verdict, score integer, prompt_ids uuid[], engines public.engine[],
+        link_ids uuid[])
       on conflict (project_id, page_key) do update set
         url = excluded.url, host = excluded.host, site = excluded.site, class = excluded.class,
         subtype = excluded.subtype, answers = excluded.answers, previous_answers = excluded.previous_answers,
-        score = excluded.score, prompt_ids = excluded.prompt_ids, engines = excluded.engines,
-        link_ids = excluded.link_ids,
+        change_verdict = excluded.change_verdict, score = excluded.score, prompt_ids = excluded.prompt_ids,
+        engines = excluded.engines, link_ids = excluded.link_ids,
         -- A page that was read is known by its own title from then on.
         title = case when g.page_kind is null then coalesce(excluded.title, g.title)
                      else coalesce(g.title, excluded.title) end
-      where (g.url, g.host, g.site, g.class, g.subtype, g.answers, g.previous_answers, g.score, g.prompt_ids,
-             g.engines, g.link_ids, coalesce(g.title, ''))
+      where (g.url, g.host, g.site, g.class, g.subtype, g.answers, g.previous_answers, g.change_verdict,
+             g.score, g.prompt_ids, g.engines, g.link_ids, coalesce(g.title, ''))
         is distinct from
             (excluded.url, excluded.host, excluded.site, excluded.class, excluded.subtype, excluded.answers,
-             excluded.previous_answers, excluded.score, excluded.prompt_ids, excluded.engines, excluded.link_ids,
+             excluded.previous_answers, excluded.change_verdict, excluded.score, excluded.prompt_ids,
+             excluded.engines, excluded.link_ids,
              coalesce(case when g.page_kind is null then excluded.title else g.title end, g.title, excluded.title, ''))`;
   });
 }

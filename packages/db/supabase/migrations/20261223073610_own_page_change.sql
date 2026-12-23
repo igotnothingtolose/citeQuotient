@@ -1,0 +1,2 @@
+ALTER TABLE "source_pages" ADD COLUMN "change_verdict" "metric_verdict";--> statement-breakpoint
+ALTER TABLE "source_pages" ADD CONSTRAINT "source_pages_change" CHECK ("source_pages"."change_verdict" is null or "source_pages"."previous_answers" is not null);

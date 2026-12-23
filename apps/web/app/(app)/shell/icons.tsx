@@ -160,6 +160,12 @@ const PATHS = {
     </>
   ),
   play: <path d="M6 4l14 8-14 8z" />,
+  layers: (
+    <>
+      <path d="m12 2 10 5-10 5L2 7z" />
+      <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof PATHS;

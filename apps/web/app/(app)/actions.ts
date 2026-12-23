@@ -46,6 +46,7 @@ import {
   restoreName,
   restoredNotice,
 } from '../../lib/workspaces/queue';
+import { askForPageCheck, askForSiteCheck, createFixForPage, markNamesUs } from '../../lib/sources/flows';
 import {
   addRival,
   addRivalSite,
@@ -522,6 +523,50 @@ export async function domainLabelAction(_previous: FormState, formData: FormData
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: labelNotice(result) };
+}
+
+// Source gaps (step 12) ----------------------------------------------------------------------------
+// Each card's buttons share one form: `intent` says which was pressed.
+
+export async function sourcePageAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const pageId = formData.get('pageId');
+  const [result, notice] = await (async () => {
+    switch (formData.get('intent')) {
+      case 'fix':
+        return [
+          await createFixForPage(
+            supabase,
+            workspace.id,
+            { projectId: formData.get('projectId'), pageId },
+            new Date(),
+          ),
+          'Fix created. Its brief is being written; both are in the fix list.',
+        ] as const;
+      case 'names_us':
+        return [await markNamesUs(supabase, pageId, true), 'Marked. The page left the list.'] as const;
+      case 'undo':
+        return [await markNamesUs(supabase, pageId, false), 'Taken back. The page is read again.'] as const;
+      case 'check':
+        return [await askForPageCheck(supabase, pageId), 'Asked. The page is read again now.'] as const;
+      default:
+        return [{ ok: false, error: WORKSPACE_MESSAGES.unavailable }, ''] as const;
+    }
+  })();
+  if (!result.ok) return { error: result.error };
+  refresh(workspace.id);
+  return { notice };
+}
+
+export async function siteCheckAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await askForSiteCheck(caller.supabase, formData.get('projectId'));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Asked. The site is read again now.' };
 }
 
 // A screenshot of an answer's results page, asked for on its evidence card (step 09 section 4.3).

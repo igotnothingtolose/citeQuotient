@@ -2,7 +2,7 @@ import type { PageVerdict } from '../fixes';
 import { DAILY_RUNS_PER_CHECK, ENGINES, RUNS_PER_CHECK, type Engine } from '../scope';
 import { countedCells, type StoredCell } from './cells';
 import { brandInCell, winnerOf } from './gaps';
-import { isValid, mergedBasis, namedIn, type MetricAnswer, type StoredRun } from './input';
+import { isValid, mergedBasis, metricAnswerOf, namedIn, type MetricAnswer, type StoredRun } from './input';
 import {
   BEFORE_AFTER_MIN_AFTER_WEEKS,
   beforeAfter,
@@ -13,7 +13,7 @@ import {
 } from './reports';
 import { citedPages, type CitedPage, type Citing } from './sites';
 import { designEffectFor, type RhoByEngine } from './tracking';
-import { numberValue, stateValue, type MetricValue } from './value';
+import { numberValue, stateValue, type MetricValue, type Verdict } from './value';
 
 /*
  * Source gaps and the fix list (step 12; F5): the 30 days they read, a page's priority and which
@@ -128,20 +128,41 @@ export interface OwnPage extends CitedPage {
   readonly previous: number;
   /** Now less then. */
   readonly change: number;
+  /**
+   * Whether that change is more than normal swing (DR-02). It is the page's share of the answers that
+   * is tested, because one window can hold four weekly checks and the other five.
+   */
+  readonly verdict: Verdict;
 }
 
-/** The client's cited pages, the most cited first, with the change on the 30 days before (F5-03). */
-export function ownCitedPages<T extends StoredRun>(
+/** A run with the time its check was scheduled for. */
+export type DatedRun = StoredRun & { readonly at: Date };
+
+/**
+ * The client's cited pages, the most cited first, with the change on the 30 days before (F5-03) and
+ * step 06's test of it: a verdict needs what a before-and-after needs, 100 answers in each window.
+ */
+export function ownCitedPages<T extends DatedRun>(
   current: readonly T[],
-  previous: readonly StoredRun[],
+  previous: readonly DatedRun[],
   keyOf?: (url: string) => string,
+  rho?: RhoByEngine,
 ): (OwnPage & Citing<T>)[] {
   const before = new Map(citedPages(previous, keyOf).map((page) => [page.key, page.answers]));
+  const counted = (runs: readonly DatedRun[]) => runs.filter((run) => isValid(metricAnswerOf(run)));
+  const [now, then] = [counted(current), counted(previous)];
+  const deff = designEffectFor([...now, ...then].map(metricAnswerOf), rho);
+  const window = (runs: readonly DatedRun[], mentions: number): BeforeAfterWindow => ({
+    mentions,
+    runs: runs.length,
+    weeks: new Set(runs.map(({ at }) => weekKey(at))).size,
+  });
   return citedPages(current, keyOf)
     .filter((page) => page.class === 'own')
     .map((page) => {
-      const then = before.get(page.key) ?? 0;
-      return { ...page, previous: then, change: page.answers - then };
+      const cited = before.get(page.key) ?? 0;
+      const { verdict } = beforeAfter(window(then, cited), window(now, page.answers), deff);
+      return { ...page, previous: cited, change: page.answers - cited, verdict };
     });
 }
 

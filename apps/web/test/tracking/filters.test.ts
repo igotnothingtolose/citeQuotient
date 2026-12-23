@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ALL_ANSWERS,
   NO_FILTERS,
   addWeeks,
   answersHref,
@@ -107,6 +108,29 @@ describe('the address of the answers behind a number (F2-17)', () => {
     expect(answersHref('/w/a/projects/b', { phrase: 'orphan', branded: true, page: 2 })).toBe(
       '/w/a/projects/b/answers?branded=1&page=2',
     );
+  });
+
+  it('lists the answers that cite a site or a page, with nothing but the list’s own filters (F5-01)', () => {
+    const asked = { week: '2026-11-30', intent: 'price', prompt: PROMPT, branded: '1', check: PROMPT };
+    expect(parseAnswersQuery({ ...asked, site: 'saasreviewhub.com', engine: 'gemini', run: '2' })).toEqual({
+      ...ALL_ANSWERS,
+      site: 'saasreviewhub.com',
+      engine: 'gemini',
+      run: 2,
+    });
+    // A page is the narrower of the two.
+    const page = parseAnswersQuery({ site: 'saasreviewhub.com', source: PROMPT });
+    expect([page.source, page.site]).toEqual([PROMPT.toLowerCase(), null]);
+    expect(answersHref('/w/a/projects/b', page)).toBe(
+      `/w/a/projects/b/answers?source=${PROMPT.toLowerCase()}`,
+    );
+    const profile = answersHref('/w/a/projects/b', { site: 'profile:R&D “CRM” पुणे' });
+    expect(parseAnswersQuery(new URL(profile, 'https://app.example').searchParams).site).toBe(
+      'profile:R&D “CRM” पुणे',
+    );
+    for (const site of ['', 'x'.repeat(301), 'a\u0000b'])
+      expect(parseAnswersQuery({ ...asked, site })).toMatchObject({ site: null, week: '2026-11-30' });
+    expect(parseAnswersQuery({ source: 'c1' })).toEqual(ALL_ANSWERS);
   });
 
   it('lists one run of 3 or one flag (step 09 section 4.5)', () => {
