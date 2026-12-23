@@ -11,7 +11,7 @@ import {
 } from '@cq/core';
 import type { PromptIntent } from '@cq/onboarding/prompts';
 import { figuresIn } from './facts-check';
-import { FINDING, type FactConflict, type SiteFindings } from './stored';
+import { FINDING, pathOf, type FactConflict, type SiteFindings } from './stored';
 import { dayWords } from './words';
 
 /**
@@ -209,6 +209,42 @@ export function fixesToAdd(
     if (known === undefined) return true;
     return known.every((status) => status === 'won') && openBefore !== null && !openBefore.includes(finding);
   });
+}
+
+/**
+ * What is open after a check, by which the next one knows a finding that went away and came back: all
+ * it proposes a fix for, and what was open before and it could not judge. A page nobody could read
+ * this time does not settle what was found on it.
+ */
+export function openAfter(
+  proposed: readonly SiteFix[],
+  findings: SiteFindings,
+  openBefore: readonly string[] | null,
+): string[] {
+  const { comparison, faq, schema, facts, crawlers, pages } = findings;
+  const read = pages.filter((page) => page.state === 'read').length;
+  const looked = pages.filter((page) => page.state !== 'not_checked').map((page) => `:${pathOf(page.url)}`);
+  const pageLooked = (key: string): boolean => looked.some((path) => key.endsWith(path));
+  const judged = (key: string): boolean => {
+    if (key === FINDING.comparison) return comparison.state !== 'not_checked';
+    if (key === FINDING.faq) return faq.state !== 'not_checked';
+    if (key === FINDING.crawlers)
+      return crawlers.some(({ status }) => ['allowed', 'partly', 'blocked'].includes(status));
+    if (key === FINDING.schema('FAQPage')) return faq.markup !== 'not_checked';
+    if (key.startsWith('schema:'))
+      return schema.some(({ type, state }) => key === FINDING.schema(type) && state !== 'not_checked');
+    if (key.startsWith('fact:'))
+      return (
+        (facts.state === 'agree' || facts.state === 'conflict') && facts.pages >= read && pageLooked(key)
+      );
+    return pageLooked(key);
+  };
+  return [
+    ...new Set([
+      ...proposed.map((fix) => fix.finding),
+      ...(openBefore ?? []).filter((finding) => !judged(finding)),
+    ]),
+  ];
 }
 
 /**

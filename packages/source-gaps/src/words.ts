@@ -136,9 +136,22 @@ export const CHECK_BY_HAND = 'Check by hand';
 
 const siteName = (url: string): string => url.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/[/?#].*$/, '');
 
+const plain = (value: string): string => fold(value).replace(/[^\p{L}\p{N}]+/gu, '');
+
+/**
+ * A page's title without the site's name at its end: "Top 10 CRM tools" of "Top 10 CRM tools | CRM
+ * Guide" on crmguide.in.
+ */
+export function ownTitle(title: string, site: string): string {
+  const clean = title.replace(/\s+/g, ' ').trim();
+  const end = /^(.+)\s[|–—·•:-]\s([^|–—·•]+)$/u.exec(clean);
+  const label = plain(site.replace(/^www\./, '').split('.')[0] ?? '');
+  return end && label !== '' && plain(end[2]!) === label ? end[1]!.trim() : clean;
+}
+
 /** The fix that "Create fix" makes of a gap: a listing, or a reply where nobody can edit (F5-09). */
 export function gapFix(page: GapPage, brand: string): { readonly type: FixType; readonly title: string } {
-  const title = clipped(page.title ?? siteName(page.url));
+  const title = clipped(page.title === null ? siteName(page.url) : ownTitle(page.title, page.site));
   switch (gapKind(page)) {
     case 'community':
       return { type: 'community', title: `Reply in “${title}”, disclosed as ${brand}` };
@@ -152,10 +165,9 @@ export function gapFix(page: GapPage, brand: string): { readonly type: FixType; 
 const TITLE_CHARS = 120;
 
 function clipped(title: string): string {
-  const clean = title.replace(/\s+/g, ' ').trim();
-  if (clean.length <= TITLE_CHARS) return clean;
-  const cut = clean.lastIndexOf(' ', TITLE_CHARS);
-  return `${cutText(clean, cut > 40 ? cut : TITLE_CHARS)}…`;
+  if (title.length <= TITLE_CHARS) return title;
+  const cut = title.lastIndexOf(' ', TITLE_CHARS);
+  return `${cutText(title, cut > 40 ? cut : TITLE_CHARS)}…`;
 }
 
 // Why a page was not checked, or nobody is sure ---------------------------------------------------

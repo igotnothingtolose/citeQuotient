@@ -4,6 +4,7 @@ import { readFixBrief, readFixEvidence, readNamed } from '../src/stored';
 import {
   gapFix,
   gapKind,
+  ownTitle,
   reasonWords,
   sellsSoftware,
   sentenceName,
@@ -82,6 +83,18 @@ describe('what a gap is and what to do about it (F5-05, F5-14)', () => {
     expect(gapFix(VIDEO, 'Corvana')).toEqual({ type: 'get_listed', title: 'Get featured in “Top 5 CRMs”' });
     expect(gapFix(page({ title: null }), 'Corvana').title).toBe('Get listed on “bestcrmguide.in”');
     expect(gapFix(page({ title: 'word '.repeat(200) }), 'Corvana').title.length).toBeLessThanOrEqual(200);
+  });
+
+  it('leaves the site’s own name out of a page’s title', () => {
+    expect(ownTitle('Top 10 CRM tools | Best CRM Guide', 'bestcrmguide.in')).toBe('Top 10 CRM tools');
+    expect(ownTitle('Which CRM do you use? - Reddit', 'reddit.com')).toBe('Which CRM do you use?');
+    expect(ownTitle('CRM for estate agents – Corvana', 'corvana.com')).toBe('CRM for estate agents');
+    // Anything else at the end belongs to the title.
+    expect(ownTitle('Corvana vs PipeLoop - pricing', 'corvana.com')).toBe('Corvana vs PipeLoop - pricing');
+    expect(ownTitle('Corvana', 'corvana.com')).toBe('Corvana');
+    expect(gapFix(page({ title: 'Top 10 CRM tools | Best CRM Guide' }), 'Corvana').title).toBe(
+      'Get listed on “Top 10 CRM tools”',
+    );
   });
 });
 
