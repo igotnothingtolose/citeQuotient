@@ -17,31 +17,49 @@ export interface WinsAndLosses {
   readonly net: number;
 }
 
+/** The cells behind them, as they are this period, in the order given. */
+export interface MovedCells<T extends Cell> {
+  readonly won: readonly T[];
+  readonly lost: readonly T[];
+  readonly unsettled: number;
+}
+
 const WIN_RUNS = 2;
 
 /**
- * F6's wins and losses: the client's presence in each cell this period against the previous one,
- * matched by prompt and engine. Cells without a value on either side are not compared.
+ * Which questions a client won and lost on which engine (F6-13): its presence in each cell this period
+ * against the previous one, matched by prompt and engine. Cells without a value on either side are not
+ * compared.
  */
-export function winsAndLosses(
+export function movedCells<T extends Cell>(
   previous: readonly Cell[],
-  current: readonly Cell[],
+  current: readonly T[],
   clientKey: string,
-): WinsAndLosses {
+): MovedCells<T> {
   const before = new Map(previous.map((cell) => [`${cell.prompt_id}\u0000${cell.engine}`, cell]));
-  let wins = 0;
-  let losses = 0;
+  const won: T[] = [];
+  const lost: T[] = [];
   let unsettled = 0;
   for (const cell of current) {
     const old = before.get(`${cell.prompt_id}\u0000${cell.engine}`);
     if (!old || old.state || cell.state) continue;
     const k0 = brandInCell(old, clientKey)?.k ?? 0;
     const k1 = brandInCell(cell, clientKey)?.k ?? 0;
-    if (k0 === 0 && k1 >= WIN_RUNS) wins += 1;
-    else if (k0 >= WIN_RUNS && k1 === 0) losses += 1;
+    if (k0 === 0 && k1 >= WIN_RUNS) won.push(cell);
+    else if (k0 >= WIN_RUNS && k1 === 0) lost.push(cell);
     else if (k0 !== k1 && !(k0 >= WIN_RUNS && k1 >= WIN_RUNS)) unsettled += 1;
   }
-  return { wins, losses, unsettled, net: wins - losses };
+  return { won, lost, unsettled };
+}
+
+/** F6's wins and losses, counted. */
+export function winsAndLosses(
+  previous: readonly Cell[],
+  current: readonly Cell[],
+  clientKey: string,
+): WinsAndLosses {
+  const { won, lost, unsettled } = movedCells(previous, current, clientKey);
+  return { wins: won.length, losses: lost.length, unsettled, net: won.length - lost.length };
 }
 
 /** Counts behind a rate over a window: x of n. */

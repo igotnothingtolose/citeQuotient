@@ -1,6 +1,5 @@
 import { EXTRACTION_BUDGET_MICROS } from '../extraction';
 import { DAILY_RUNS_PER_CHECK, ENGINES, RUNS_PER_CHECK } from '../scope';
-import type { MetricAnswer } from './input';
 
 /*
  * Volume (F2-18), the range rule for daily prompts (gap G5; decision S06-06) and the week before.
@@ -60,7 +59,7 @@ export const DAILY_WINDOW_CHECKS = Math.ceil(DAILY_RANGE_RUNS / DAILY_RUNS_PER_C
  * fewer than 2 of the 3 days are valid. Days are given oldest first; each day's answers keep
  * their own run index only when a day has several runs.
  */
-export function dailyWindow(days: readonly (readonly MetricAnswer[])[]): MetricAnswer[] {
+export function dailyWindow<A extends { readonly run: number }>(days: readonly (readonly A[])[]): A[] {
   const window = days.slice(-DAILY_WINDOW_CHECKS);
   // Runs 1, 2 and 3 at one run a day, so a daily prompt sits beside weekly ones in a week's roll-up.
   const perDay = Math.max(DAILY_RUNS_PER_CHECK, ...window.flat().map((answer) => answer.run));

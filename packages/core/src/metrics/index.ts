@@ -17,6 +17,8 @@ export * from './labels';
 export * from './planning';
 export * from './noise';
 export * from './materialise';
+export * from './periods';
+export * from './view';
 export * from './snapshot';
 export * from './stored';
 export * from './display';

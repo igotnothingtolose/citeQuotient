@@ -1,8 +1,8 @@
-import { ENGINE_LABELS, type Language } from '@cq/core';
+import { ENGINE_LABELS, MARKET_TIME_ZONES, type Language } from '@cq/core';
 import { AnswerView, LANG_ATTRIBUTES, LINK_REL, NO_MODEL_LABEL, captureTime } from '@cq/evidence';
 import type { ReactNode } from 'react';
 import type { ReportBranding } from '../branding';
-import { MARKET_TIME_ZONES, type AuditReport, type ExactAnswer, type Figure } from '../report';
+import type { AuditReport, ExactAnswer, Figure } from '../report';
 import { listWords } from '../words';
 import { ReportMark } from './brand';
 

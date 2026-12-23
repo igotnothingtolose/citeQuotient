@@ -3,6 +3,7 @@ import {
   ENGINE_LABELS,
   LANGUAGE_LABELS,
   MARKET_LABELS,
+  MARKET_TIME_ZONES,
   RUNS_PER_CHECK,
   SITE_LABEL_NAMES,
   auditAnswers,
@@ -272,13 +273,6 @@ export const NEAR_SHOWN = 8;
 export const WRONG_FACTS_SHOWN = 3;
 
 const ORDER: Readonly<Record<string, number>> = Object.fromEntries(ENGINES.map((engine, i) => [engine, i]));
-
-/** The market's own clock, for the times a report prints: the person reading it is there. */
-export const MARKET_TIME_ZONES: Readonly<Record<Market, string>> = {
-  IN: 'Asia/Kolkata',
-  US: 'America/New_York',
-  UK: 'Europe/London',
-};
 
 /** "7 September 2026", in the market's time zone. */
 export function reportDate(iso: string, market: Market): string {

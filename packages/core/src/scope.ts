@@ -28,6 +28,13 @@ export const MARKET_LABELS: Readonly<Record<Market, string>> = {
   UK: 'United Kingdom',
 };
 
+/** The market's own clock: the times a report prints, and what a new recipient of one starts with. */
+export const MARKET_TIME_ZONES: Readonly<Record<Market, string>> = {
+  IN: 'Asia/Kolkata',
+  US: 'America/New_York',
+  UK: 'Europe/London',
+};
+
 /** DataForSEO country-level location codes for each market. */
 export const MARKET_LOCATION_CODES: Readonly<Record<Market, number>> = {
   IN: 2356,
