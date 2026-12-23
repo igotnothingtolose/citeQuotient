@@ -1,10 +1,16 @@
-import { iso, type Db } from './db';
+import { storableText } from '@cq/core';
+import { iso, json, type Db } from './db';
 
 /** Pages are kept 30 days by normalised URL (SP-25, SP-37); robots.txt 24 hours. */
 export const PAGE_CACHE_DAYS = 30;
 export const ROBOTS_CACHE_HOURS = 24;
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
+
+/** What is kept of a page's title: nobody writes a longer one but to fill it. */
+export const PAGE_TITLE_CHARS = 500;
+
+const storable = (text: string | null): string | null => (text === null ? null : storableText(text));
 
 export type FetchMethod = 'own' | 'content_parsing' | 'content_parsing_js';
 export type PageStatus = 'ok' | 'pdf' | 'video' | 'not_checked';
@@ -22,6 +28,10 @@ export interface PageRecord {
   readonly content_type: string | null;
   readonly title: string | null;
   readonly text: string | null;
+  /** What reader mode leaves out, one piece to a line; null when Content Parsing read the page (step 12). */
+  readonly other_text: string | null;
+  /** The page's `Last-Modified` header, when our own fetch read it. */
+  readonly last_modified: string | null;
   readonly json_ld: readonly unknown[];
   readonly truncated: boolean;
   readonly bytes: number;
@@ -32,7 +42,8 @@ export interface PageRecord {
 }
 
 const PAGE_COLUMNS = `id, normalized_url, url, final_url, method, status, reason, http_status, content_type, title,
-  text, json_ld, truncated, bytes, elapsed_ms, cost_micros::float8 as cost_micros, fetched_at, expires_at`;
+  text, other_text, last_modified, json_ld, truncated, bytes, elapsed_ms, cost_micros::float8 as cost_micros,
+  fetched_at, expires_at`;
 
 export interface StoredPage extends PageRecord {
   readonly id: string;
@@ -58,16 +69,17 @@ export async function savePage(
   const expires = new Date(Date.parse(page.fetched_at) + keepMs);
   const [row] = await db<{ id: string }[]>`
     insert into public.pages (normalized_url, url, final_url, method, status, reason, http_status, content_type,
-                              title, text, json_ld, truncated, bytes, elapsed_ms, cost_micros, currency, fetched_at,
-                              expires_at)
+                              title, text, other_text, last_modified, json_ld, truncated, bytes, elapsed_ms,
+                              cost_micros, currency, fetched_at, expires_at)
     values (${page.normalized_url}, ${page.url}, ${page.final_url}, ${page.method}, ${page.status}, ${page.reason},
-            ${page.http_status}, ${page.content_type}, ${page.title}, ${page.text},
-            ${db.json([...page.json_ld] as Parameters<Db['json']>[0])}, ${page.truncated}, ${page.bytes},
-            ${page.elapsed_ms}, ${page.cost_micros}, 'USD', ${page.fetched_at}, ${iso(expires)})
+            ${page.http_status}, ${page.content_type}, ${storable(page.title)}, ${storable(page.text)},
+            ${storable(page.other_text)}, ${page.last_modified}, ${json(db, page.json_ld)}, ${page.truncated},
+            ${page.bytes}, ${page.elapsed_ms}, ${page.cost_micros}, 'USD', ${page.fetched_at}, ${iso(expires)})
     on conflict (normalized_url) do update set
       url = excluded.url, final_url = excluded.final_url, method = excluded.method, status = excluded.status,
       reason = excluded.reason, http_status = excluded.http_status, content_type = excluded.content_type,
-      title = excluded.title, text = excluded.text, json_ld = excluded.json_ld, truncated = excluded.truncated,
+      title = excluded.title, text = excluded.text, other_text = excluded.other_text,
+      last_modified = excluded.last_modified, json_ld = excluded.json_ld, truncated = excluded.truncated,
       bytes = excluded.bytes, elapsed_ms = excluded.elapsed_ms, cost_micros = excluded.cost_micros,
       fetched_at = excluded.fetched_at, expires_at = excluded.expires_at
     returning id`;
@@ -122,7 +134,7 @@ export async function saveRobots(
   const expires = new Date(now.getTime() + keepMs);
   await db`
     insert into public.robots_cache (origin, body, http_status, fetched_at, expires_at)
-    values (${origin}, ${robots.body}, ${robots.http_status}, ${iso(now)}, ${iso(expires)})
+    values (${origin}, ${storable(robots.body)}, ${robots.http_status}, ${iso(now)}, ${iso(expires)})
     on conflict (origin) do update set body = excluded.body, http_status = excluded.http_status,
       fetched_at = excluded.fetched_at, expires_at = excluded.expires_at`;
 }

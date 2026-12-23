@@ -263,7 +263,8 @@ describe('what the search cannot settle goes to a model, or to a person (F5-05, 
   });
 });
 
-describe('a page made to be slow', () => {
+// CI's runner takes about 20 times as long as a laptop; time that grows with the square takes minutes.
+describe('a page made to be slow', { timeout: 30_000 }, () => {
   const CHARS = 400_000;
   const long = (piece: string) => piece.repeat(Math.ceil(CHARS / piece.length));
   const close = sourcePageChecker({

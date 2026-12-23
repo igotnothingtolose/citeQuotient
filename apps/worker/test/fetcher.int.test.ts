@@ -13,7 +13,7 @@ import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import { fetchPage, type FetcherDeps } from '../src/fetcher/fetcher';
 import { databasePageStore } from '../src/fetcher/store';
-import { html, site } from './test-site';
+import { html, site, text } from './test-site';
 
 // The page fetcher against the database: the 30-day page cache, robots.txt kept 24 hours, the
 // fetch log, usage events and the daily spend. Every test runs in a transaction that is rolled back.
@@ -99,6 +99,31 @@ describe('the page fetcher with the database (section 4.10)', () => {
         { kind: 'page_fetch', source: 'test:page:2', project_id: projectId, cost: 0 },
       ]);
       expect(shop.hits).toEqual(['/robots.txt', '/pricing?utm_source=answer']);
+    });
+  });
+
+  it('stores a page and a robots.txt with characters Postgres refuses, without them (step 12)', async () => {
+    const shop = await site({
+      '/robots.txt': text('User-agent: *\nAllow: /\n# \u0000\n'),
+      '/odd': html(
+        '<html><head><title>Odd\u0000 page</title><script type="application/ld+json">' +
+          '{"@type":"Product","na\\u0000me":"Corvana \\ud83d"}</script></head>' +
+          '<body><nav>Menu\u0000</nav><main><p>PipeLoop\u0000 leads.</p></main></body></html>',
+      ),
+    });
+    await inRolledBackTransaction(sql, async (tx) => {
+      const url = `${shop.origin}/odd`;
+      expect(await fetchPage(deps(tx, { now: NOW }), { url })).toMatchObject({ status: 'ok' });
+      const [page] = await tx`
+        select title, text, other_text, json_ld from public.pages where normalized_url = ${url}`;
+      expect(page).toEqual({
+        title: 'Odd page',
+        text: 'PipeLoop leads.',
+        other_text: 'Menu',
+        json_ld: [{ '@type': 'Product', name: 'Corvana ' }],
+      });
+      const [robots] = await tx`select body from public.robots_cache where origin = ${shop.origin}`;
+      expect(robots?.body).toBe('User-agent: *\nAllow: /\n# \n');
     });
   });
 

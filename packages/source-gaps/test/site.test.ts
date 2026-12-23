@@ -5,11 +5,12 @@ import {
   isComparison,
   isFaq,
   likelyPage,
+  servesAs,
   siteFindings,
   type OwnPage,
   type SiteCheckInput,
 } from '../src/site-check';
-import { fixesToAdd, siteFixes, type SiteFix, type SiteFixInput } from '../src/site-fixes';
+import { fixesToAdd, openAfter, siteFixes, type SiteFix, type SiteFixInput } from '../src/site-fixes';
 import { FINDING, readSiteFindings, type SiteFindings } from '../src/stored';
 
 const NOW = new Date('2026-12-01T06:00:00Z');
@@ -193,6 +194,19 @@ describe('where the comparison page and the FAQ may be', () => {
     const many = Array.from({ length: 5_000 }, (_, page) => `https://corvana.com/compare/tool-${page}`);
     const best = 'https://corvana.com/compare/corvana-and-pipeloop';
     expect(likelyPage('comparison', [...many, best], ['PipeLoop', 'Briskly'])).toBe(best);
+  });
+
+  it('takes a page for one only when the page says so itself', () => {
+    const says = (role: 'comparison' | 'faq', title: string | null, text: string | null) =>
+      servesAs(role, { title, text });
+    expect(says('comparison', 'Corvana vs PipeLoop', 'Two CRMs for small teams.')).toBe(true);
+    expect(says('comparison', 'Corvana', 'How we compare\nCorvana starts at ₹799.')).toBe(true);
+    // A site that answers any address with "not found" or its home page.
+    expect(says('comparison', 'Page not found', 'We looked everywhere.')).toBe(false);
+    expect(says('comparison', null, null)).toBe(false);
+    expect(says('faq', 'Frequently asked questions', 'Answers.')).toBe(true);
+    expect(says('faq', 'Help', 'Is there a trial?\nYes, 14 days.\nWhere are you?\nIn Pune.')).toBe(true);
+    expect(says('faq', 'Page not found', 'Lost?\nGo to the home page.')).toBe(false);
   });
 });
 
@@ -411,5 +425,39 @@ describe('a finding has one fix at a time', () => {
 
   it('ignores fixes a person added', () => {
     expect(fixesToAdd(proposed, [{ finding: null, status: 'todo' }], null)).toHaveLength(proposed.length);
+  });
+
+  it('keeps a finding open while nobody can look at it again (SP-35)', () => {
+    const before = [
+      FINDING.comparison,
+      FINDING.faq,
+      FINDING.schema('FAQPage'),
+      FINDING.schema('Organization'),
+      FINDING.crawlers,
+      FINDING.fact(OLD_PRICE),
+      FINDING.refresh('https://corvana.com/blog/old/'),
+    ];
+    const none = check(
+      [own('home', '/', { state: 'not_checked', reason: 'timeout', text: null, jsonLd: null })],
+      {
+        crawlers: crawlerAccess('could_not_check', [], () => true),
+        facts: { known: true, compared: 0, conflicts: [] },
+      },
+    );
+    expect(openAfter([], none, before)).toEqual(before);
+
+    // Everything looked at and nothing found: all of it went away, but for the page nobody opened.
+    const about = own('about', '/about', { jsonLd: [{ '@type': 'Organization' }] });
+    const vs = own('comparison', '/corvana-vs-pipeloop');
+    const faq = own('faq', '/faq', { jsonLd: [{ '@type': 'FAQPage' }] });
+    const clean = check([HOME, about, vs, faq]);
+    expect(openAfter([], clean, before)).toEqual([FINDING.refresh('https://corvana.com/blog/old/')]);
+    expect(openAfter([], clean, null)).toEqual([]);
+
+    // A page the model did not get to keeps its fact open; what is proposed is open in any case.
+    const half = check([HOME, about, vs, faq], { facts: { known: true, compared: 3, conflicts: [] } });
+    expect(openAfter(siteFixes(input(check([HOME]))), half, [FINDING.fact(OLD_PRICE)])).toEqual(
+      expect.arrayContaining([FINDING.comparison, FINDING.fact(OLD_PRICE)]),
+    );
   });
 });

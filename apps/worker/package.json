@@ -31,6 +31,7 @@
     "@cq/db": "workspace:*",
     "@cq/extraction": "workspace:*",
     "@cq/onboarding": "workspace:*",
+    "@cq/source-gaps": "workspace:*",
     "@cq/ui": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",

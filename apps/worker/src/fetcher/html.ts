@@ -1,3 +1,6 @@
+import { cutText } from '@cq/core';
+import { IMAGE_LINE, LINK_LINE } from '@cq/source-gaps';
+
 /**
  * Reading a fetched page without a browser (step 04 section 4.10, SP-25): a small, forgiving HTML
  * parser, the main text in reader mode, the title and description, every JSON-LD block, and the
@@ -23,6 +26,12 @@ export interface ReadPage {
   readonly ogType: string | null;
   /** The main text in reader mode: navigation, headers, footers, sidebars and banners left out. */
   readonly text: string;
+  /**
+   * What reader mode leaves out, one piece to a line: menus, comments, sidebars and footers, then what
+   * the images say (`image: `) and where links lead (`link: `). Step 12 looks here before it says that
+   * a page does not name somebody. Null when there is nothing.
+   */
+  readonly otherText: string | null;
   /** Every `application/ld+json` block that parses, as written (step 12 reads the schema types). */
   readonly jsonLd: readonly unknown[];
   /** Script elements that run code (JSON-LD and other data blocks are not counted). */
@@ -484,37 +493,49 @@ function furniture(node: HtmlElement, insideContent: boolean, stats: Map<HtmlEle
   return false;
 }
 
-/** The text of an element in reader mode, one block per line. */
-function readerText(start: HtmlElement, stats: Map<HtmlElement, Stats>): string {
+/** The text of an element in reader mode, one block per line; `read` gathers the elements it holds. */
+function readerText(
+  start: HtmlElement,
+  stats: Map<HtmlElement, Stats>,
+  read = new Set<HtmlElement>(),
+): string {
   const lines: string[] = [];
   let line = '';
+  /** The line has words. Looking through it at every cell would take for ever on a row without end. */
+  let begun = false;
+  const say = (text: string): void => {
+    line += text;
+    begun ||= /\S/.test(text);
+  };
   const flush = (): void => {
     const cleaned = line.replace(/[\s\u00a0]+/g, ' ').trim();
     if (cleaned && !/^[-|\s]*$/.test(cleaned)) lines.push(cleaned);
     line = '';
+    begun = false;
   };
   const walk = (node: HtmlNode, pre: boolean, insideContent: boolean): void => {
     if (typeof node === 'string') {
       if (!pre) {
-        line += node;
+        say(node);
         return;
       }
       const parts = node.split(/\r?\n/);
       parts.forEach((part, index) => {
         if (index > 0) flush();
-        line += part;
+        say(part);
       });
       return;
     }
     if (node !== start && furniture(node, insideContent, stats)) return;
+    read.add(node);
     if (node.tag === 'br') {
       flush();
       return;
     }
     const block = BLOCK.has(node.tag);
     if (block) flush();
-    if (node.tag === 'li') line += '- ';
-    if ((node.tag === 'td' || node.tag === 'th') && line.trim() !== '') line += ' | ';
+    if (node.tag === 'li') say('- ');
+    if ((node.tag === 'td' || node.tag === 'th') && begun) line += ' | ';
     const content = insideContent || node.tag === 'article' || node.tag === 'main';
     for (const child of node.children) walk(child, pre || node.tag === 'pre', content);
     if (block) flush();
@@ -544,31 +565,211 @@ function textOf(node: HtmlElement): string {
   return out;
 }
 
+/** The same question as whether `textOf` gives anything, answered at the first word. */
+const hasWords = (node: HtmlElement): boolean =>
+  node.children.some((child) => (typeof child === 'string' ? /\S/.test(child) : hasWords(child)));
+
 function clean(value: string | undefined | null): string | null {
   const cleaned = (value ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
   return cleaned === '' ? null : cleaned;
+}
+
+interface MainText {
+  readonly node: HtmlElement;
+  readonly text: string;
 }
 
 /**
  * The main text: the page's `<main>` when it has one, else its one big `<article>`, else the body,
  * always without navigation, headers, footers, sidebars, banners, forms and link lists.
  */
-function mainText(body: HtmlElement, stats: Map<HtmlElement, Stats>): string {
-  const mains = findAll(
-    body,
-    (node) => node.tag === 'main' || (node.attrs.role ?? '').toLowerCase() === 'main',
+function mainText(body: HtmlElement, stats: Map<HtmlElement, Stats>): MainText {
+  const longest = (nodes: readonly HtmlElement[]): MainText | null => {
+    let best: MainText | null = null;
+    // One inside another was read with it, and says no more than it does.
+    const read = new Set<HtmlElement>();
+    for (const node of nodes) {
+      if (read.has(node)) continue;
+      const text = readerText(node, stats, read);
+      if (text.length > (best?.text.length ?? 0)) best = { node, text };
+    }
+    return best;
+  };
+  const main = longest(
+    findAll(body, (node) => node.tag === 'main' || (node.attrs.role ?? '').toLowerCase() === 'main'),
   );
-  const textFor = (node: HtmlElement): string => readerText(node, stats);
-  if (mains.length > 0) {
-    const texts = mains.map(textFor);
-    const longest = texts.reduce((best, text) => (text.length > best.length ? text : best), '');
-    if (longest !== '') return longest;
-  }
-  const whole = textFor(body);
-  const articles = findAll(body, (node) => node.tag === 'article').map(textFor);
-  const article = articles.reduce((best, text) => (text.length > best.length ? text : best), '');
+  if (main) return main;
+  const whole: MainText = { node: body, text: readerText(body, stats) };
+  const article = longest(findAll(body, (node) => node.tag === 'article'));
   // Several short articles make a listing page, which reads best whole.
-  return article.length >= whole.length * 0.5 ? article : whole;
+  return article && article.text.length >= whole.text.length * 0.5 ? article : whole;
+}
+
+// What reader mode leaves out ---------------------------------------------------------------------
+
+/** Characters kept of the text left out, and of what images say and links lead to. */
+const OTHER_TEXT_CHARS = 30_000;
+const MARKS_CHARS = 5_000;
+/** Never text a visitor reads. */
+const CODE = new Set([
+  'head',
+  'title',
+  'meta',
+  'link',
+  'script',
+  'style',
+  'noscript',
+  'template',
+  'svg',
+  'math',
+  'iframe',
+  'xmp',
+  'noembed',
+  'noframes',
+]);
+/** Furniture that stands on its own, beside the blocks reader mode knows. */
+const PIECES = new Set(['nav', 'aside', 'footer', 'dialog', 'select', 'option', 'button', 'label', 'legend']);
+const IMAGE_SOURCES = ['src', 'data-src', 'data-lazy-src', 'data-original', 'srcset', 'data-srcset'];
+
+/**
+ * The parts of a page its main text leaves out, for a reader who must not miss a name: the text of its
+ * menus, comments, sidebars and footers, what its images say, and where its links lead.
+ */
+function leftOut(body: HtmlElement, main: HtmlElement, stats: Map<HtmlElement, Stats>): string | null {
+  const lines = new Set<string>();
+  const inTables = new Set<string>();
+  const images = new Set<string>();
+  const links = new Set<string>();
+  let line = '';
+  let begun = false;
+  const flush = (): void => {
+    const cleaned = clean(line);
+    if (cleaned && !/^[-|\s]*$/.test(cleaned)) lines.add(cleaned);
+    line = '';
+    begun = false;
+  };
+  const walk = (node: HtmlElement, kept: boolean, insideContent: boolean, inTable: boolean): void => {
+    const says = imageSays(node);
+    if (says) (inTable ? inTables : images).add(says);
+    if (node.tag === 'a') {
+      const to = leadsTo(node);
+      if (to) links.add(to);
+    }
+    if (CODE.has(node.tag)) return;
+    if (node.tag === 'br') {
+      if (!kept) flush();
+      return;
+    }
+    const block = !kept && (BLOCK.has(node.tag) || PIECES.has(node.tag));
+    if (block) flush();
+    if (!kept && CELLS.has(node.tag) && begun) line += ' | ';
+    const content = insideContent || node.tag === 'article' || node.tag === 'main';
+    let before: HtmlNode | undefined;
+    for (const child of node.children) {
+      if (typeof child === 'string') {
+        if (!kept) {
+          line += child;
+          begun ||= /\S/.test(child);
+        }
+      } else {
+        // Menu links often have nothing between them.
+        if (!kept && child.tag === 'a' && typeof before === 'object' && before.tag === 'a') line += ' ';
+        const stays = child === main || (kept && !furniture(child, content, stats));
+        if (stays !== kept) flush();
+        walk(child, stays, child === main ? false : content, inTable || child.tag === 'table');
+        if (stays !== kept) flush();
+      }
+      before = child;
+    }
+    if (block) flush();
+  };
+  walk(body, body === main, false, false);
+  flush();
+  const marks = (prefix: string, from: Iterable<string>): string[] =>
+    within(
+      [...from].map((mark) => `${prefix}${mark}`),
+      MARKS_CHARS,
+    );
+  const all = [
+    ...within([...lines], OTHER_TEXT_CHARS),
+    ...marks(IMAGE_LINE, new Set([...inTables, ...images])),
+    ...marks(LINK_LINE, links),
+  ];
+  return all.length > 0 ? all.join('\n') : null;
+}
+
+/** As many of the lines as fit, in their order; a line that is too long on its own is cut. */
+function within(lines: readonly string[], chars: number): string[] {
+  const kept: string[] = [];
+  let left = chars;
+  for (const line of lines) {
+    if (left <= 0) break;
+    kept.push(cutText(line, left));
+    left -= line.length + 1;
+  }
+  return kept;
+}
+
+/** What an image, a drawing or a link without words says: its label and its file's name. */
+function imageSays(node: HtmlElement): string | null {
+  if (node.tag === 'img') {
+    const parts = [clean(node.attrs.alt) ?? clean(node.attrs.title), fileName(node)];
+    return short(clean(parts.filter((part) => part !== null).join(' · ')));
+  }
+  const label = short(clean(node.attrs['aria-label']));
+  if (node.tag === 'svg') {
+    const title = /<title(?:\s[^<>]{0,200})?>([^<]{1,200})<\/title/i.exec(node.raw ?? '')?.[1];
+    return label ?? clean(title ? decodeEntities(title) : null);
+  }
+  const wordless =
+    (node.attrs.role ?? '').toLowerCase() === 'img' ||
+    ((node.tag === 'a' || node.tag === 'button') && !hasWords(node));
+  return wordless ? label : null;
+}
+
+const short = (says: string | null): string | null => (says === null ? null : cutText(says, 200));
+
+function fileName(image: HtmlElement): string | null {
+  for (const name of IMAGE_SOURCES) {
+    const source = (image.attrs[name] ?? '').trim().split(/[\s,]+/)[0] ?? '';
+    const url = addressOf(source);
+    if (!url) continue;
+    // An image service's own address carries the picture's in it.
+    const inner = addressOf(url.searchParams.get('url') ?? url.searchParams.get('src') ?? '');
+    const file = decoded((inner ?? url).pathname.split('/').at(-1) ?? '');
+    if (/\p{L}{3}/u.test(file.replace(/\.\w+$/, ''))) return cutText(file, 120);
+  }
+  return null;
+}
+
+/** Another site's name; for a link without words, its whole path too, where a logo's name may stand. */
+function leadsTo(link: HtmlElement): string | null {
+  const url = addressOf(link.attrs.href ?? '');
+  if (!url) return null;
+  const host = url.hostname === OWN_HOST ? '' : url.hostname.replace(/^www\./, '');
+  const path = !hasWords(link) && url.pathname !== '/' ? cutText(decoded(url.pathname), 120) : '';
+  return clean(host + path);
+}
+
+/** Stands for the page's own address, which this reader is not told. */
+const OWN_HOST = 'page.invalid';
+
+function addressOf(href: string): URL | null {
+  if (href.trim() === '') return null;
+  try {
+    const url = new URL(href.trim(), `https://${OWN_HOST}/`);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function decoded(path: string): string {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
 }
 
 /** Reads an HTML page: title, description, `og:type`, reader-mode text, JSON-LD and script count. */
@@ -604,11 +805,13 @@ export function readHtml(html: string): ReadPage {
   const stats = new Map<HtmlElement, Stats>();
   measure(root, stats);
   const firstHeading = findAll(body, (node) => node.tag === 'h1')[0];
+  const main = mainText(body, stats);
   return {
     title: title ?? ogTitle ?? (firstHeading ? clean(textOf(firstHeading)) : null),
     description: description ?? ogDescription,
     ogType,
-    text: mainText(body, stats),
+    text: main.text,
+    otherText: leftOut(body, main.node, stats),
     jsonLd,
     scripts,
   };
@@ -628,17 +831,35 @@ export function parseJsonLd(raw: string): unknown[] {
     .replace(/(?:\/\/\s*)?\]\]>$/, '')
     .trim();
   if (source === '') return [];
+  const read = (json: string): unknown[] => {
+    const block = JSON.parse(json) as unknown;
+    return isShallow(block) ? [block] : [];
+  };
   try {
-    return [JSON.parse(source) as unknown];
+    return read(source);
   } catch {
     // Fall through to the relaxed attempt.
   }
   const relaxed = source.replace(/\p{Cc}+/gu, ' ').replace(/,\s*([}\]])/g, '$1');
   try {
-    return [JSON.parse(relaxed) as unknown];
+    return read(relaxed);
   } catch {
     return [];
   }
+}
+
+/** Real structured data is a few levels deep. JSON nested without end could not be written back. */
+const JSON_LD_DEPTH = 100;
+
+function isShallow(block: unknown): boolean {
+  let level = [block];
+  for (let depth = 0; depth < JSON_LD_DEPTH; depth += 1) {
+    level = level.flatMap((value) =>
+      typeof value === 'object' && value !== null ? (Object.values(value) as unknown[]) : [],
+    );
+    if (level.length === 0) return true;
+  }
+  return false;
 }
 
 // Bot challenges ---------------------------------------------------------------------------------

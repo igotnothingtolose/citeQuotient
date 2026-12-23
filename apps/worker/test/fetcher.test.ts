@@ -147,6 +147,47 @@ describe('the page fetcher (step 04 section 4.10)', () => {
     expect(shop.hits).toEqual(['/robots.txt', '/pricing', '/robots.txt', '/pricing']);
   });
 
+  it('keeps when a page was last changed, and what its main text leaves out (step 12)', async () => {
+    const page =
+      '<html><head><title>Picks</title></head><body><nav><a href="/c">Corvana review</a></nav>' +
+      '<main><p>PipeLoop leads.</p></main></body></html>';
+    const shop = await site({
+      '/dated': html(page, 200, { 'last-modified': 'Wed, 14 Oct 2026 08:30:00 GMT' }),
+      '/odd': html(page, 200, { 'last-modified': 'yesterday' }),
+      '/closed': html('no', 403, { 'last-modified': 'Wed, 14 Oct 2026 08:30:00 GMT' }),
+    });
+    const store = new MemoryPageStore();
+    const fetcher = deps(store, {
+      contentParsing: contentParsing([parsed('PipeLoop leads the list.')]).call,
+    });
+    for (const path of ['/dated', '/odd', '/closed'])
+      await fetchPage(fetcher, { url: `${shop.origin}${path}` });
+
+    expect(store.page(`${shop.origin}/dated`)).toMatchObject({
+      text: 'PipeLoop leads.',
+      other_text: 'Corvana review',
+      last_modified: '2026-10-14T08:30:00.000Z',
+    });
+    expect(store.page(`${shop.origin}/odd`).last_modified).toBeNull();
+    // What another service read has neither.
+    expect(store.page(`${shop.origin}/closed`)).toMatchObject({
+      method: 'content_parsing',
+      text: 'Pricing\nPipeLoop leads the list.',
+      other_text: null,
+      last_modified: null,
+    });
+  });
+
+  it('keeps as much of a title as anybody would write (step 12)', async () => {
+    const shop = await site({
+      '/long': html(`<title>${'a'.repeat(499)}🚀${' and more'.repeat(20_000)}</title><p>PipeLoop.</p>`),
+    });
+    const store = new MemoryPageStore();
+    await fetchPage(deps(store), { url: `${shop.origin}/long` });
+    // Never half of the rocket.
+    expect(store.page(`${shop.origin}/long`).title).toBe('a'.repeat(499));
+  });
+
   it('gives "not checked" for a page robots.txt disallows, without ever requesting it', async () => {
     const shop = await site({
       '/robots.txt': text('User-agent: *\nAllow: /\n\nUser-agent: CiteQuotientBot\nDisallow: /private/'),

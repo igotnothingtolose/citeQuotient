@@ -82,6 +82,31 @@ describe('reader mode (SP-25)', () => {
     expect(parseJsonLd('')).toEqual([]);
   });
 
+  it('leaves out a JSON-LD block nested without end, which could not be stored', () => {
+    const nested = (levels: number) => `{"x":${'['.repeat(levels)}${']'.repeat(levels)}}`;
+    expect(parseJsonLd(nested(20))).toHaveLength(1);
+    expect(parseJsonLd(nested(50_000))).toEqual([]);
+  });
+
+  it('reads one <main> or <article> inside another once, and an inner one that stands apart', () => {
+    expect(readHtml(`<main><p>One</p><main><p>Two</p></main></main>`).text).toBe('One\nTwo');
+    const apart = `<article><p>Post.</p><aside><article><p>${'A long aside. '.repeat(9)}</p></article></aside></article>`;
+    expect(readHtml(`<body>${apart}</body>`).text).toMatch(/^A long aside/);
+  });
+
+  it.each([
+    ['cells without a row', '', '<td>x'],
+    ['cells in an endless row', '<main><table><tr>', '\n<td>x</td>'],
+    ['one main text inside another', '<main>'.repeat(200), '<li>x'],
+    ['one article inside another', '<article>'.repeat(200), '<p>x'],
+    ['drawings without a title', '', '<svg><title'],
+    ['a drawing with titles never closed', '<svg>', '<title '],
+    // CI's runner takes about 20 times as long as a laptop; time that grows with the square takes minutes.
+  ])('reads a page made to be slow: %s', { timeout: 30_000 }, (_what, start, piece) => {
+    const page = readHtml(start + piece.repeat(Math.ceil(400_000 / piece.length)));
+    expect(page.jsonLd).toEqual([]);
+  });
+
   it('counts scripts that run code, not data blocks', () => {
     expect(page.scripts).toBe(2);
   });
@@ -135,6 +160,83 @@ describe('reader mode (SP-25)', () => {
       readHtml('<head><meta property="og:title" content="OG title"></head><body><h1>H</h1></body>').title,
     ).toBe('OG title');
     expect(readHtml('<body><h1>Heading title</h1></body>').title).toBe('Heading title');
+  });
+});
+
+describe('what reader mode leaves out (step 12: a page is not said to leave out a name it holds)', () => {
+  const lines = (body: string) => readHtml(`<html><body>${body}</body></html>`).otherText?.split('\n') ?? [];
+  const FILLER = `<p>${'A long guide to choosing a CRM. '.repeat(10)}</p>`;
+
+  it('keeps menus, sidebars, comments and footers apart from the main text, one piece to a line', () => {
+    const page = readHtml(ARTICLE);
+    const left = page.otherText?.split('\n') ?? [];
+    for (const piece of [
+      'Home Blog',
+      'Products',
+      'Pricing',
+      'We use cookies.',
+      'Accept',
+      'Related: Other post',
+      'Share Tweet Mail',
+      '© Example 2026 · Terms',
+    ])
+      expect(left).toContain(piece);
+    for (const kept of ['Fast setup', 'Our pick', 'Plan', 'track', 'color']) {
+      expect(page.otherText).not.toContain(kept);
+    }
+  });
+
+  it('keeps the replies of a thread whole', () => {
+    expect(
+      lines(
+        `<main><h1>Which CRM?</h1>${FILLER}</main>` +
+          '<div class="comments"><p>We moved to <a href="https://pipeloop.com/x">PipeLoop</a>, and it works.</p>' +
+          '<p>Briskly for us.</p></div>',
+      ),
+    ).toEqual(['We moved to PipeLoop, and it works.', 'Briskly for us.', 'link: pipeloop.com']);
+  });
+
+  it('says what images show: their label and their file’s name, those in tables first', () => {
+    expect(
+      lines(
+        `<main>${FILLER}<img src="/hero.jpg" alt="A team">` +
+          '<img src="data:image/gif;base64,R0lGOD" data-src="https://cdn.example.com/a/corvana_logo-2x.png?w=64">' +
+          '<img src="/_next/image?url=%2Flogos%2Fbriskly.svg&w=64" alt=""><img src="/8f1c.png">' +
+          '<table><tr><th>Feature</th><th><img alt="Logo" src="/img/pipeloop.svg"></th></tr></table>' +
+          '<svg aria-label="Salesmint"></svg><svg><title>Ledgerly</title><path d="M0 0"/></svg></main>',
+      ),
+    ).toEqual([
+      'image: Logo · pipeloop.svg',
+      'image: A team · hero.jpg',
+      'image: corvana_logo-2x.png',
+      'image: briskly.svg',
+      'image: Salesmint',
+      'image: Ledgerly',
+    ]);
+  });
+
+  it('says where links lead: the other site, and the path of a link without words', () => {
+    expect(
+      lines(
+        `<main>${FILLER}<p><a href="https://www.corvana.com/pricing?ref=1">See prices</a> and ` +
+          '<a href="/about">about us</a> or <a href="mailto:a@b.example">write</a>.</p>' +
+          '<a href="/go/corvana"><img src="/1.png"></a><a href="https://corvana.com/" aria-label="Corvana"></a></main>',
+      ),
+    ).toEqual(['image: Corvana', 'link: corvana.com', 'link: /go/corvana']);
+  });
+
+  it('keeps no more than it needs, and nothing when there is nothing', () => {
+    expect(readHtml(`<html><body><p>Only this.</p></body></html>`).otherText).toBeNull();
+    const long = readHtml(
+      `<main>${FILLER}</main><footer>${Array.from({ length: 5000 }, (_, i) => `<p>Line number ${i} of many</p>`).join('')}` +
+        `${Array.from({ length: 2000 }, (_, i) => `<img alt="Picture number ${i}">`).join('')}</footer>`,
+    ).otherText;
+    expect(long?.length).toBeLessThanOrEqual(36_000);
+    expect(long).toContain('image: Picture number 1');
+    // Said twice, kept once.
+    expect(
+      lines(`<main>${FILLER}</main><nav><a href="/a">Home</a></nav><footer><p>Home</p></footer>`),
+    ).toEqual(['Home']);
   });
 });
 

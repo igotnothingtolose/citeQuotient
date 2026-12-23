@@ -5,9 +5,10 @@ import {
   type ContentParsingRequest,
   type DfsTask,
 } from '@cq/adapters';
-import { BOT_NAME } from '@cq/core';
+import { BOT_NAME, cutText } from '@cq/core';
 import {
   iso,
+  PAGE_TITLE_CHARS,
   type FetchLogEntry,
   type FetchMethod,
   type PageRecord,
@@ -45,6 +46,11 @@ export const SCRIPT_ONLY_TEXT_CHARS = 200;
 const ACCEPT = 'text/html,application/xhtml+xml;q=0.9,text/plain;q=0.8,*/*;q=0.5';
 const PASSING = new Set(['timeout', 'unreachable', 'server_error', 'rate_limited', 'robots_unreachable']);
 const VIDEO_EXTENSION = /\.(?:mp4|m4v|mov|webm|mkv|avi|wmv|flv|mpe?g|3gp|ogv)$/i;
+
+/** Whether a page that was not read may be readable soon: the fetcher kept the failure for an hour, not a day. */
+export const mayPass = (page: Pick<StoredPage, 'status' | 'fetched_at' | 'expires_at'>): boolean =>
+  page.status === 'not_checked' &&
+  new Date(page.expires_at).getTime() - new Date(page.fetched_at).getTime() <= RETRY_KEEP_MS;
 
 /** Where the fetcher keeps pages, robots.txt files, its log and usage: Postgres in the worker. */
 export interface PageStore {
@@ -115,6 +121,9 @@ interface Outcome {
   readonly finalUrl: string;
   readonly title: string | null;
   readonly text: string | null;
+  /** What reader mode leaves out, and the page's own `Last-Modified`: from our own fetch only (step 12). */
+  readonly otherText: string | null;
+  readonly lastModified: string | null;
   readonly jsonLd: readonly unknown[];
   readonly truncated: boolean;
   readonly bytes: number;
@@ -181,8 +190,10 @@ export async function fetchPage(deps: FetcherDeps, request: FetchPageRequest): P
       reason: outcome.status === 'not_checked' ? (outcome.reason ?? 'not_checked') : null,
       http_status: outcome.httpStatus,
       content_type: outcome.contentType,
-      title: outcome.title,
+      title: outcome.title === null ? null : cutText(outcome.title, PAGE_TITLE_CHARS),
       text: outcome.status === 'not_checked' ? null : outcome.text,
+      other_text: outcome.status === 'not_checked' ? null : outcome.otherText,
+      last_modified: outcome.status === 'not_checked' ? null : outcome.lastModified,
       json_ld: outcome.jsonLd,
       truncated: outcome.truncated,
       bytes: outcome.bytes,
@@ -364,6 +375,8 @@ function classify(result: GetResult, elapsedMs: number): Outcome {
     finalUrl: result.url.href,
     title: null,
     text: null,
+    otherText: null,
+    lastModified: null,
     jsonLd: [],
     truncated: false,
     bytes: 0,
@@ -385,6 +398,7 @@ function classify(result: GetResult, elapsedMs: number): Outcome {
     ...base,
     httpStatus: status,
     contentType,
+    lastModified: httpDate(headers['last-modified']),
     bytes: body.length,
     truncated: result.truncated,
   };
@@ -427,9 +441,16 @@ function classify(result: GetResult, elapsedMs: number): Outcome {
     status: 'ok',
     title: page.title,
     text: page.text,
+    otherText: page.otherText,
     jsonLd: page.jsonLd,
     keepMs: PAGE_KEEP_MS,
   };
+}
+
+/** A header's date as it is stored; what is no date says nothing. */
+function httpDate(value: string | undefined): string | null {
+  const at = Date.parse(value ?? '');
+  return Number.isNaN(at) ? null : new Date(at).toISOString();
 }
 
 // Content Parsing ----------------------------------------------------------------------------------
@@ -511,6 +532,8 @@ async function contentParsingAttempt(
     finalUrl: url,
     title: read?.title ?? null,
     text: read?.ok ? read.text : null,
+    otherText: null,
+    lastModified: null,
     jsonLd: [],
     truncated: false,
     bytes: read?.ok ? Buffer.byteLength(read.text) : 0,

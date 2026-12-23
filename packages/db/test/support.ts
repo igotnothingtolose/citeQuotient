@@ -1,4 +1,5 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { ENGINES, RUNS_PER_CHECK, type Engine, type StoredBrand, type StoredCitation } from '@cq/core';
 import type postgres from 'postgres';
 
 export const DATABASE_URL =
@@ -484,4 +485,151 @@ export async function fillSources(
   await tx`insert into public.source_requests (workspace_id, project_id, kind, fix_id, state, attempts, started_at, finished_at)
            values (${workspaceId}, ${rows.projectId}, 'brief', ${fix!.id}, 'done', 1, now(), now())`;
   return { pageId: page!.id, fixId: fix!.id };
+}
+
+// Whole checks ---------------------------------------------------------------------------------------
+
+/** One run of a check as a test writes it: the brands its answer names, in order, and what it cites. */
+export interface FilledRun {
+  readonly engine: Engine;
+  readonly run: number;
+  readonly names?: readonly Pick<StoredBrand, 'brand_id' | 'name' | 'role'>[];
+  readonly cites?: readonly StoredCitation[];
+  /** `StoredClaim[]`: what it says against the facts sheet. */
+  readonly claims?: readonly unknown[];
+}
+
+/** The runs of a weekly check, 3 on each engine, as `answer` writes them. */
+export const everyRun = (
+  answer: (engine: Engine, run: number) => Omit<FilledRun, 'engine' | 'run'>,
+): FilledRun[] =>
+  ENGINES.flatMap((engine) =>
+    Array.from({ length: RUNS_PER_CHECK }, (_, index) => ({
+      engine,
+      run: index + 1,
+      ...answer(engine, index + 1),
+    })),
+  );
+
+/** A cited page as the extraction stores it: a stranger's, unless `over` says whose. */
+export function webCitation(url: string, over: Partial<StoredCitation> = {}): StoredCitation {
+  const host = new URL(url).hostname;
+  return {
+    position: 1,
+    kind: 'website',
+    title: null,
+    url,
+    source_url: null,
+    host,
+    site: host.replace(/^www\./, ''),
+    class: 'third_party',
+    brand_id: null,
+    subtype: null,
+    by: 'default',
+    review_brand_ids: null,
+    ...over,
+  };
+}
+
+/** The Google engines disclose no model (S04-01). */
+const MODEL_LABEL: Readonly<Record<Engine, string | null>> = {
+  chatgpt: 'gpt-6',
+  gemini: 'gemini-3-pro',
+  ai_overview: null,
+  ai_mode: null,
+};
+
+/**
+ * A check of one question with every run collected and extracted, closed unless `open`, in a
+ * statement per table: for tests that need weeks of answers. Returns the runs' links in their order.
+ */
+export async function fillCheck(
+  tx: Tx,
+  project: { readonly workspaceId: string; readonly projectId: string },
+  check: {
+    readonly promptId: string;
+    /** When it was scheduled for, `2026-11-10T06:00:00Z`. */
+    readonly at: string;
+    readonly runs: readonly FilledRun[];
+    readonly open?: boolean;
+  },
+): Promise<{ readonly checkId: string; readonly linkIds: string[] }> {
+  const { workspaceId, projectId } = project;
+  const [created] = await tx<{ id: string }[]>`
+    insert into public.checks (workspace_id, project_id, prompt_version_id, scheduled_for, runs_expected)
+    values (${workspaceId}, ${projectId}, ${check.promptId}, ${check.at}::timestamptz, ${check.runs.length})
+    returning id`;
+  const checkId = created!.id;
+  const cacheKeys = new Map<Engine, string>();
+  const runs = check.runs.map(({ engine, run, names = [], cites = [], claims = [] }) => {
+    const cacheKey = cacheKeys.get(engine) ?? sha256Hex(randomUUID());
+    cacheKeys.set(engine, cacheKey);
+    return {
+      engine,
+      run,
+      cache_key: cacheKey,
+      model: MODEL_LABEL[engine],
+      task_id: randomUUID(),
+      answer_id: randomUUID(),
+      link_id: randomUUID(),
+      brands: names.map((brand, index) => ({
+        ...brand,
+        position: index + 1,
+        first_offset: index * 20,
+        mention_count: 1,
+        spans: [],
+        sentiment: null,
+        phrases: [],
+        found_by: 'alias',
+      })),
+      citations: cites.map((citation, index) => ({ ...citation, position: index + 1 })),
+      claims,
+    };
+  });
+  const rows = tx.json(runs as unknown as postgres.JSONValue);
+  const shape = tx`x(engine public.engine, run smallint, cache_key text, model text, task_id uuid, answer_id uuid,
+                     link_id uuid, brands jsonb, citations jsonb, claims jsonb)`;
+  await tx`
+    insert into public.tasks (id, unique_key, provider_task_id, engine, queue, run_index, cache_key, prompt_text,
+                              location_code, language_code, device, state, posted_at, fetched_at, status_code)
+    select x.task_id, x.cache_key || '.r' || x.run || '.a1', gen_random_uuid(), x.engine, 'standard', x.run, x.cache_key,
+           'a question', 2356, 'en', 'desktop', 'collected', now(), now(), 20000
+    from jsonb_to_recordset(${rows}) as ${shape}`;
+  await tx`
+    insert into public.answers (id, task_id, provider, engine, model_label, location_code, language_code, device,
+                                captured_at, prompt_text, cache_key, run_index, status, markdown, raw_object_key,
+                                raw_bytes)
+    select x.answer_id, x.task_id, 'dataforseo', x.engine, x.model, 2356, 'en', 'desktop', ${check.at}::timestamptz,
+           'a question', x.cache_key, x.run, 'ok', 'An answer.', 'raw/dataforseo/test/' || x.answer_id || '.json', 100
+    from jsonb_to_recordset(${rows}) as ${shape}`;
+  await tx`
+    insert into public.answer_links (id, workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
+                                     cache_key, task_id, answer_id, answered_at)
+    select x.link_id, ${workspaceId}, ${projectId}, ${check.promptId}, ${checkId}, x.engine, x.run, x.cache_key,
+           x.task_id, x.answer_id, ${check.at}::timestamptz
+    from jsonb_to_recordset(${rows}) as ${shape}`;
+  await tx`
+    insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, brands, claims,
+                                    citations, no_sources, cited_not_named, named_not_cited, llm, facts_hash)
+    select ${workspaceId}, ${projectId}, x.answer_id, '05.1', 'complete', x.brands, x.claims, x.citations,
+           x.citations = '[]', false, false, '{}', 'none'
+    from jsonb_to_recordset(${rows}) as ${shape}`;
+  if (!check.open)
+    await tx`update public.checks set status = 'complete', runs_returned = runs_expected, closed_at = now()
+             where id = ${checkId}`;
+  return { checkId, linkIds: runs.map((run) => run.link_id) };
+}
+
+/** Another question of a project; branded, or of another intent, when it says so. */
+export async function fillPrompt(
+  tx: Tx,
+  project: { readonly workspaceId: string; readonly projectId: string },
+  text: string,
+  { branded = false, intent = 'discovery' } = {},
+): Promise<string> {
+  const [row] = await tx<{ id: string }[]>`
+    insert into public.prompts (workspace_id, project_id, text, intent, language, country, is_branded)
+    values (${project.workspaceId}, ${project.projectId}, ${text}, ${intent}, 'en', 'IN', ${branded})
+    returning id`;
+  return row!.id;
 }

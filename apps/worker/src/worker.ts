@@ -35,8 +35,11 @@ export const CONCURRENCY = {
   extract: 12,
   /** One scheduled job at a time: a project's week is computed by one worker. */
   metrics: 1,
-  /** Pages from many sites at once; each site is asked once per page. */
-  fetch: 5,
+  /**
+   * Pages from many sites at once; each site is asked once per page. Three of the places are for step
+   * 12's pages, sites and briefs, which can take a minute, so guided setup never waits behind them.
+   */
+  fetch: 8,
   /**
    * Looks for audits with something due. A look that finds an audit to prepare or score holds its
    * slot until that is done, while the next looks go on (step 10).
@@ -55,6 +58,8 @@ export type ScheduleTiming = { readonly every: number } | { readonly pattern: st
 export const SETUP_EVERY_MS = 2_000;
 /** How often the screenshot job looks for requests from the evidence card (step 09). */
 export const SCREENSHOTS_EVERY_MS = 5_000;
+/** How often the worker looks for the pages, sites and briefs asked for by source gaps (step 12). */
+export const SOURCE_WORK_EVERY_MS = 3_000;
 /** How often the audit job looks for audits with something due (step 10): the clock of the 10 minutes. */
 export const AUDITS_EVERY_MS = 3_000;
 
@@ -71,10 +76,14 @@ export const SCHEDULES = [
   { queue: 'metrics', name: JOB_NAMES.metricsDue, every: 60_000 },
   /** The 1st of every month at 03:00 UTC (decision S06-15). */
   { queue: 'metrics', name: JOB_NAMES.noiseEstimate, pattern: '0 3 1 * *' },
+  /** What the answers cite, once a project's metrics are in, and the fixes being watched (step 12). */
+  { queue: 'metrics', name: JOB_NAMES.sourcesDue, every: 60_000 },
   /** Guided setup waits on these checks, so they are looked for every 2 seconds (step 07). */
   { queue: 'fetch', name: JOB_NAMES.setupDue, every: SETUP_EVERY_MS },
   /** A member waits on the card for these, so they are looked for every 5 seconds (step 09). */
   { queue: 'fetch', name: JOB_NAMES.screenshotsDue, every: SCREENSHOTS_EVERY_MS },
+  /** Cited pages, client sites and briefs: a person may be waiting for one (step 12). */
+  { queue: 'fetch', name: JOB_NAMES.sourceWorkDue, every: SOURCE_WORK_EVERY_MS },
   /** Every running audit's next step: prepare, submit, Live, close, score, publish (step 10). */
   { queue: 'report', name: JOB_NAMES.auditsDue, every: AUDITS_EVERY_MS },
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
@@ -95,6 +104,10 @@ export interface PipelineSetup {
   readonly setupDue?: () => Promise<unknown>;
   /** Screenshots on request from the evidence card (step 09 section 4.3). */
   readonly screenshotsDue?: () => Promise<unknown>;
+  /** What the answers cite, and the fixes being watched (step 12 sections 4.1 and 4.7). */
+  readonly sourcesDue?: () => Promise<unknown>;
+  /** The cited pages, client sites and briefs asked for (step 12 sections 4.2, 4.4 and 4.6). */
+  readonly sourceWorkDue?: () => Promise<unknown>;
   /** The instant audits with something due (step 10 section 4.1). */
   readonly auditsDue?: (ctx: PipelineContext) => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
@@ -124,7 +137,7 @@ export interface StartedWorker {
 
 /**
  * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the processors of
- * steps 04 to 10 and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * steps 04 to 12 and their schedules. Throws when Redis cannot be reached, so the platform restarts
  * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
@@ -163,15 +176,19 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
       collect: (job, token) => collectProcessor(ctx, job, token),
       extract: (job) =>
         extractProcessor({ db: ctx.db, models: setup.models ?? NO_MODELS, now: ctx.now, log: ctx.log }, job),
-      metrics: (job) => metricsProcessor({ db: ctx.db, now: ctx.now, log: ctx.log }, job),
+      metrics: (job) => {
+        if (job.name === JOB_NAMES.sourcesDue && setup.sourcesDue) return setup.sourcesDue();
+        return metricsProcessor({ db: ctx.db, now: ctx.now, log: ctx.log }, job);
+      },
       alert: (job) => (job.name === JOB_NAMES.monitor ? monitor(ctx, ops) : unknownJob(job)),
     };
-    if (setup.fetchPage || setup.setupDue || setup.screenshotsDue) {
-      const { fetchPage, setupDue, screenshotsDue } = setup;
+    if (setup.fetchPage || setup.setupDue || setup.screenshotsDue || setup.sourceWorkDue) {
+      const { fetchPage, setupDue, screenshotsDue, sourceWorkDue } = setup;
       processors.fetch = (job) => {
         if (job.name === JOB_NAMES.fetchPage && fetchPage) return fetchPage(job.data);
         if (job.name === JOB_NAMES.setupDue && setupDue) return setupDue();
         if (job.name === JOB_NAMES.screenshotsDue && screenshotsDue) return screenshotsDue();
+        if (job.name === JOB_NAMES.sourceWorkDue && sourceWorkDue) return sourceWorkDue();
         return unknownJob(job);
       };
     }
