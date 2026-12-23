@@ -2,6 +2,7 @@
 
 import { MONITOR_EVERY_SECONDS } from '@cq/core';
 import { revalidatePath } from 'next/cache';
+import { addGlobalName, removeGlobalName, type GlobalNameResult } from '../../lib/admin/ignored';
 import {
   ADMIN_MESSAGES,
   requestDeadLetterAction,
@@ -65,6 +66,34 @@ export async function resolveAlertAction(_previous: FormState, formData: FormDat
   const id = formData.get('id');
   if (!isUuid(id)) return { error: ADMIN_MESSAGES.invalid };
   return asFounder((supabase) => resolveAlert(supabase, id.toLowerCase()), 'Alert resolved.');
+}
+
+// The global ignore list (step 11, F4-08) -----------------------------------------------------------
+
+async function forGlobalNames(
+  run: (supabase: AppSupabase) => Promise<GlobalNameResult>,
+  what: string,
+): Promise<FormState> {
+  const user = await getSessionUser();
+  if (!user) return { error: MESSAGES.sessionExpired };
+  const result = await run(await createClient());
+  if (!result.ok) return { error: result.error };
+  revalidatePath('/admin');
+  return {
+    notice: `“${result.name}” ${what} Every tracked project’s past answers are being read again; their numbers follow.`,
+  };
+}
+
+/** A name that is no brand anywhere: a publisher, a marketplace or a generic word. */
+export async function addGlobalNameAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  return forGlobalNames(
+    (supabase) => addGlobalName(supabase, { name: formData.get('name'), kind: formData.get('kind') }),
+    'is ignored in every project.',
+  );
+}
+
+export async function removeGlobalNameAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  return forGlobalNames((supabase) => removeGlobalName(supabase, formData.get('id')), 'is off the list.');
 }
 
 // Workspaces, pilots and plans (step 07 section 4.6) ----------------------------------------------

@@ -198,6 +198,14 @@ describe('what is left to decide', () => {
     expect(view(rows, { ignored }).lines.map((line) => line.name)).toEqual(['Ledgerly']);
   });
 
+  it('lists no ignored name that a brand goes by now, since it counts for that brand (S11-09)', () => {
+    const ignored: IgnoredItem[] = [
+      { id: 'i1', name: 'pipe loop', reason: 'not_a_brand' },
+      { id: 'i2', name: 'SaaSReviewHub', reason: 'not_a_brand' },
+    ];
+    expect(view([week([])], { ignored }).ignored.map((item) => item.name)).toEqual(['SaaSReviewHub']);
+  });
+
   it('tells a week nobody counted from one with nothing to decide (SP-35)', () => {
     expect(view([])).toMatchObject({ valid: null, lines: [] });
     expect(view([week([], { at: LAST_WEEK })])).toMatchObject({ valid: null, lines: [] });

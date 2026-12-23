@@ -21,6 +21,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { AUDITS_LISTED, fetchAuditLog, type AuditLine, type AuditLog } from '../../lib/admin/audits';
+import { fetchGlobalNames, type GlobalNameGroup } from '../../lib/admin/ignored';
 import {
   ALERT_LABELS,
   DEAD_LETTER_STATES,
@@ -51,6 +52,7 @@ import { Empty, Notice, PageHead } from '../(app)/shell/parts';
 import '../(app)/shell.css';
 import { deadLetterAction, resolveAlertAction, resumeSubmissionsAction } from './actions';
 import './admin.css';
+import { GlobalNames } from './ignored-names';
 import { ExtendDialog, PilotForm, PlanDialog, type PlanChoice } from './workspace-forms';
 
 export const metadata: Metadata = { title: 'Internal console' };
@@ -877,6 +879,20 @@ function Audits({ log: { lines, record } }: { log: AuditLog }) {
   );
 }
 
+// Names that are no brand anywhere (step 11, F4-08) ---------------------------------------------------
+
+function IgnoredNames({ groups }: { groups: readonly GlobalNameGroup[] }) {
+  return (
+    <Card
+      id="ignored-names"
+      title="Names that are no brand"
+      sub="Publishers, marketplaces and generic words, for every project and audit: never queued as new brands, and left out of positions, winners and share of voice. A project that tracks one of them as a rival still counts it. A change has every tracked project’s past answers read again, at no cost."
+    >
+      <GlobalNames groups={groups} />
+    </Card>
+  );
+}
+
 function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
   const pilot = plans.find((plan) => plan.id === 'pilot');
   const terms = pilot
@@ -908,20 +924,21 @@ function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
  * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
  * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
- * section 4.6); and every instant audit with its times and cost (step 10). Only the people in
- * `platform_admins` see it; to anyone else it does not exist.
+ * section 4.6); every instant audit with its times and cost (step 10); and the names no project counts
+ * as a brand (step 11). Only the people in `platform_admins` see it; to anyone else it does not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
   const now = new Date();
-  const [view, workspaces, plans, volume, audits] = await Promise.all([
+  const [view, workspaces, plans, volume, audits, ignored] = await Promise.all([
     fetchOpsView(supabase, now),
     fetchAdminWorkspaces(supabase),
     fetchPlans(supabase),
     fetchTrackingVolume(supabase),
     fetchAuditLog(supabase),
+    fetchGlobalNames(supabase),
   ]);
   const { snapshot } = view;
 
@@ -939,6 +956,9 @@ export default async function AdminPage() {
         </a>
         <a href="#audits" className="btn sm">
           Audits
+        </a>
+        <a href="#ignored-names" className="btn sm">
+          Ignored names
         </a>
         <Link href="/" className="btn sm">
           <Icon name="arrowl" size={15} />
@@ -984,6 +1004,7 @@ export default async function AdminPage() {
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
           <Volume volume={volume} />
           <Audits log={audits} />
+          <IgnoredNames groups={ignored} />
           <NewPilot plans={plans} />
         </div>
       </main>

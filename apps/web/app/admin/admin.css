@@ -34,6 +34,17 @@
   margin: 6px 0 0;
   padding-left: 16px;
 }
+.console .names {
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+.console .names .btn {
+  font-weight: 500;
+}
 .console pre {
   margin: 8px 0 0;
   padding: 10px 12px;

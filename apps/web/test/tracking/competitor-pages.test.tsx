@@ -414,7 +414,7 @@ describe('the new-brand queue (F4-07, F4-08, F4-11), on the same fixture', () =>
   it('ranks the three names of section 5 with what each probably is and why', async () => {
     const html = await page();
     expect(text(html)).toContain(
-      'New brands found in answers Names the model found that match no alias, ranked by answers and prompts, out of 294 valid answers on every engine. Decisions apply to past answers too.',
+      'New brands found in answers Names found in the answers that match no alias, ranked by answers and prompts, out of 294 valid answers on every engine. Decisions apply to past answers too.',
     );
     const lines = queueOf(html);
     expect(lines.map((line) => line.slice(0, 4))).toEqual([

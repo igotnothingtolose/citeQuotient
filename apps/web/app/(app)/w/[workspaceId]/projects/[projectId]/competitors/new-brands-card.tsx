@@ -278,7 +278,7 @@ export function NewBrandsCard({
         <div className="t">
           <h3>New brands found in answers</h3>
           <p>
-            Names the model found that match no alias, ranked by answers and prompts
+            Names found in the answers that match no alias, ranked by answers and prompts
             {view.valid ? `, out of ${view.valid} valid answers on every engine` : null}. Decisions apply to
             past answers too.
           </p>

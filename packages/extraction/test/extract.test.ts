@@ -620,6 +620,41 @@ Corvana Desk handles support, and PipeLoop PRO 2.0 Mobile App for Field Sales Te
     expect(apart.brands.some((brand) => brand.brandId === 'corvana')).toBe(false);
   });
 
+  it('counts the Hindi and the English spelling of a brand as one, once both are its names (F4-12)', async () => {
+    const both: AnswerInput = {
+      ...answer,
+      markdown: 'ब्रिस्कली छोटी टीम के लिए अच्छा है। PipeLoop भी ठीक है। Briskly का फ्री प्लान है।',
+      providerBrandEntities: [{ title: 'Briskly' }, { title: 'ब्रिस्कली' }],
+    };
+    const ask = (project: ExtractionProject) =>
+      new ProjectExtractor(project).extractNow(
+        both,
+        new ScriptedModel([
+          { brands: [said('ब्रिस्कली', null), said('PipeLoop', 'b3'), said('Briskly', 'b2')], claims: [] },
+        ]),
+      );
+    const apart = await ask(PROJECT);
+    expect(named(apart)).toEqual([
+      [1, 'ब्रिस्कली', 'unknown'],
+      [2, 'PipeLoop', 'rival'],
+      [3, 'Briskly', 'rival'],
+    ]);
+    expect(queued(apart)).toEqual([['ब्रिस्कली', null, 'chatgpt+llm']]);
+
+    const merged = await ask({
+      ...PROJECT,
+      brands: BRANDS.map((brand) =>
+        brand.id === 'briskly' ? { ...brand, aliases: [{ alias: 'ब्रिस्कली' }] } : brand,
+      ),
+    });
+    expect(named(merged)).toEqual([
+      [1, 'Briskly', 'rival'],
+      [2, 'PipeLoop', 'rival'],
+    ]);
+    expect(merged.brands[0]?.mentionCount).toBe(2);
+    expect(queued(merged)).toEqual([]);
+  });
+
   it('leaves out a name that is not a brand, and keeps counting a real one nobody tracks', async () => {
     const extraction = await read({
       ...PROJECT,

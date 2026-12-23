@@ -179,7 +179,26 @@ describe('the global ignore list (F4-08)', () => {
       const removed = await asUser(tx, alice.user, (as) => as`delete from public.global_ignored_names`);
       expect(removed.count).toBe(0);
 
+      // What the founders' card on /admin runs: a name once, whatever its case.
       await add(founder);
+      const listed = await asUser(
+        tx,
+        founder,
+        (as) =>
+          as`select name, kind from public.global_ignored_names where name in ('G2', 'SaaSReviewHub') order by name`,
+      );
+      expect(listed).toEqual([
+        { name: 'G2', kind: 'publisher' },
+        { name: 'SaaSReviewHub', kind: 'publisher' },
+      ]);
+      await expect(
+        asUser(
+          tx,
+          founder,
+          (as) =>
+            as`insert into public.global_ignored_names (name, kind) values ('saasreviewhub', 'generic')`,
+        ),
+      ).rejects.toThrow('global_ignored_names_name_key');
       for (const { rows } of [alice, bob])
         expect(await reasons(tx, rows.projectId)).toEqual([['global_ignored_names']]);
       expect(await reasons(tx, fresh.rows.projectId)).toEqual([]);
@@ -191,11 +210,12 @@ describe('the global ignore list (F4-08)', () => {
         });
 
       // A second change joins the request that is still waiting.
-      await asUser(
+      const taken = await asUser(
         tx,
         founder,
-        (as) => as`delete from public.global_ignored_names where name = 'SaaSReviewHub'`,
+        (as) => as`delete from public.global_ignored_names where name = 'SaaSReviewHub' returning name`,
       );
+      expect(taken).toEqual([{ name: 'SaaSReviewHub' }]);
       expect(await reasons(tx, alice.rows.projectId)).toEqual([['global_ignored_names']]);
     });
   });

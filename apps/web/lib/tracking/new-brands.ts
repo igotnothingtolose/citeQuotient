@@ -267,7 +267,8 @@ export function queueView({
     valid: counts?.valid ?? null,
     lines,
     doubtful: (counts?.doubtful ?? []).flatMap((doubt) => doubtLine(doubt, brands) ?? []),
-    ignored,
+    // A name that became a brand's since counts for it whatever the list still holds (S11-09).
+    ignored: ignored.filter((item) => ownerOf(brands, item.name) === null),
     brands: brandChoices(brands),
     focus,
     settled,
