@@ -5,10 +5,12 @@ import {
   GIVE_UP_MS,
   SLOW_MS,
   aliasRows,
+  askWorker,
   checksFor,
   displayUrl,
   factRows,
   factsOf,
+  lacksContext,
   languagesOf,
   namesOf,
   promptRows,
@@ -20,6 +22,7 @@ import {
   tallyPrompts,
   waitingIds,
   wantsDevanagari,
+  type AliasRow,
   type Answers,
   type Filed,
   type PlanRoom,
@@ -117,6 +120,45 @@ describe('requests to the worker', () => {
   });
 });
 
+describe('one request and its answer', () => {
+  it('shows each state on the way, and hands over every kind of answer', async () => {
+    const seen: string[] = [];
+    let asks = 0;
+    const asked = await askWorker(
+      () => Promise.resolve({ id: 'n' }),
+      {
+        read: (ids) => {
+          expect(ids).toEqual(['n']);
+          asks += 1;
+          return Promise.resolve({
+            answers:
+              asks < 2
+                ? [{ id: 'n', state: 'waiting' }]
+                : [{ id: 'n', state: 'done', kind: 'aliases', names: NAMES }],
+          });
+        },
+        wait: () => Promise.resolve(),
+        live: () => true,
+      },
+      ({ status }) => seen.push(status),
+    );
+    expect(asks).toBe(2);
+    expect([...new Set(seen)]).toEqual(['filing', 'waiting', 'done']);
+    expect(asked && namesOf(asked.filed, asked.answers)).toBe(NAMES);
+  });
+
+  it('drops the answer nobody waits for: a newer question, or another page', async () => {
+    const shown: string[] = [];
+    const answer = askWorker(
+      () => Promise.resolve({ id: 'n' }),
+      { read: () => Promise.reject(new Error('unused')), wait: () => Promise.resolve(), live: () => false },
+      ({ status }) => shown.push(status),
+    );
+    expect(await answer).toBeNull();
+    expect(shown).toEqual([]);
+  });
+});
+
 describe('aliases (F8-04)', () => {
   const corvana = { name: 'Corvana CRM', site: 'corvana.com', title: SITE.title, category: 'CRM software' };
 
@@ -192,6 +234,27 @@ describe('aliases (F8-04)', () => {
     });
     expect(row('Corvana Labs')?.source).toBe('Named in the audit’s answers');
     expect(rows.filter((one) => one.key === 'corvana')).toHaveLength(1);
+  });
+
+  it('needs a context word for every everyday word that stays ticked', () => {
+    const row = (overrides: Partial<AliasRow>): AliasRow => ({
+      key: 'plum',
+      alias: 'Plum',
+      devanagari: false,
+      source: 'The brand name: always counts',
+      generic: true,
+      matchCase: false,
+      contextWords: [],
+      contextText: '',
+      on: true,
+      manual: false,
+      own: false,
+      ...overrides,
+    });
+    expect(lacksContext([row({})])).toBe(true);
+    expect(
+      lacksContext([row({ contextWords: ['skincare'] }), row({ on: false }), row({ generic: false })]),
+    ).toBe(false);
   });
 
   it('keeps what the person unticked or added', () => {

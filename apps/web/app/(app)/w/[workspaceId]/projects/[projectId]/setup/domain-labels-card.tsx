@@ -2,8 +2,8 @@
 
 import { useActionState, useId, useRef, useState } from 'react';
 import { domainLabelAction } from '../../../../../actions';
-import { Icon } from '../../../../../shell/icons';
 import { LocalTime } from '../../../../../shell/local-time';
+import { Outcome } from '../../../../../shell/parts';
 import type {
   CitedDomainItem,
   DomainLabelItem,
@@ -16,23 +16,6 @@ const NOTHING_YET: FormState = {};
 
 /** How many cited domains show before "Show more". */
 const SHOWN = 30;
-
-function Outcome({ state }: { state: FormState }) {
-  if (state.error)
-    return (
-      <div className="banner bad mt12" role="alert">
-        <div className="t">{state.error}</div>
-      </div>
-    );
-  if (state.notice)
-    return (
-      <div className="banner info mt12" role="status">
-        <Icon name="info" />
-        <div className="t">{state.notice}</div>
-      </div>
-    );
-  return null;
-}
 
 function DomainRows({
   rows,

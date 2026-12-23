@@ -4,7 +4,6 @@ import {
   LANGUAGE_LABELS,
   MARKET_LABELS,
   RUNS_PER_CHECK,
-  aliasScript,
   nextCheckAt,
   slotWeekday,
   weeklySlotOf,
@@ -12,13 +11,17 @@ import {
 import type { Metadata } from 'next';
 import { createClient } from '../../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
-import { fetchClientNames } from '../../../../../../../lib/workspaces/aliases';
+import { clientOf, fetchTrackedBrands, nameItems } from '../../../../../../../lib/workspaces/aliases';
 import { domainLabelsView, fetchDomainLabels } from '../../../../../../../lib/workspaces/domain-labels';
+import { WORKSPACE_MESSAGES } from '../../../../../../../lib/workspaces/messages';
 import { requireProject } from '../../../../../../../lib/workspaces/projects';
+import { fetchRivalWebsites, rivalItems, topRivals } from '../../../../../../../lib/workspaces/rivals';
+import { wantsDevanagari } from '../../../../../../../lib/workspaces/wizard';
 import { LocalTime } from '../../../../../shell/local-time';
 import { Empty, PageHead } from '../../../../../shell/parts';
 import { AliasesCard } from './aliases-card';
 import { DomainLabelsCard } from './domain-labels-card';
+import { RivalsCard } from './rivals-card';
 
 export const metadata: Metadata = { title: 'Project setup' };
 
@@ -28,9 +31,9 @@ const WEEKDAYS = ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', '
 
 /**
  * Project setup (prototype "Project setup"): the brand, its domains and schedule, the Aliases card,
- * where the client's names change after guided setup (step 08, F2-03), and the Domain labels card,
- * where the agency relabels cited domains (step 09, F3-14). Rivals and the facts sheet join this
- * page with the steps that use them (decision S08-03).
+ * where the client's names change after guided setup (step 08, F2-03), the Rivals card (step 11,
+ * F4-07 and F4-09), and the Domain labels card, where the agency relabels cited domains (step 09,
+ * F3-14). The facts sheet joins this page with the step that uses it (decision S08-03).
  */
 export default async function ProjectSetupPage(
   props: PageProps<'/w/[workspaceId]/projects/[projectId]/setup'>,
@@ -40,8 +43,8 @@ export default async function ProjectSetupPage(
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/${projectId}/setup`);
   const project = await requireProject(workspace.id, projectId);
   const supabase = await createClient();
-  const [names, domains, daily, labels] = await Promise.all([
-    fetchClientNames(supabase, project.id),
+  const [brands, domains, daily, labels] = await Promise.all([
+    fetchTrackedBrands(supabase, workspace.id, project.id),
     supabase
       .from('project_domains')
       .select('domain, final_domain, is_primary')
@@ -58,6 +61,14 @@ export default async function ProjectSetupPage(
     fetchDomainLabels(supabase, project.id),
   ]);
   if (domains.error) throw new Error(`Could not read domains: ${domains.error.message}`);
+  const client = clientOf(brands);
+  const websites = await fetchRivalWebsites(supabase, topRivals(brands));
+  const taken = Object.fromEntries([
+    ...[...websites.values()].flat().map((site) => [site.domain, WORKSPACE_MESSAGES.rivalSiteTaken] as const),
+    ...domains.data
+      .flatMap((row) => (row.final_domain ? [row.domain, row.final_domain] : [row.domain]))
+      .map((host) => [host, WORKSPACE_MESSAGES.rivalSiteOwn] as const),
+  ]);
   const view = labels ? domainLabelsView(labels, relabel) : null;
   const slot = weeklySlotOf(project.id);
   const next = nextCheckAt('weekly', slot, new Date());
@@ -106,18 +117,24 @@ export default async function ProjectSetupPage(
             same answers.
           </p>
         </div>
-        {names ? (
-          <AliasesCard
-            workspaceId={workspace.id}
-            projectId={project.id}
-            brandName={names.name}
-            aliases={names.aliases.map((alias) => ({
-              id: alias.id,
-              alias: alias.alias,
-              matchCase: alias.match_case,
-              devanagari: aliasScript(alias.alias) === 'devanagari',
-            }))}
-          />
+        {client ? (
+          <>
+            <AliasesCard
+              workspaceId={workspace.id}
+              projectId={project.id}
+              brandId={client.id}
+              brandName={client.name}
+              names={nameItems(client)}
+            />
+            <RivalsCard
+              workspaceId={workspace.id}
+              projectId={project.id}
+              rivals={rivalItems(brands, websites)}
+              taken={taken}
+              devanagari={wantsDevanagari(project.market, [project.language])}
+              updating={view?.recompute?.running ?? false}
+            />
+          </>
         ) : (
           <div className="card">
             <Empty title="No client brand yet">

@@ -747,20 +747,17 @@ export type Database = {
       };
       projects: ReadOnly<ProjectRow>;
       project_domains: ReadOnly<ProjectDomainRow>;
+      /** Rivals are added through add_rival; removing one takes its names, sites and numbers along. */
       brands: ReadOnly<BrandRow>;
       brand_aliases: {
         Row: BrandAliasRow;
-        /** Project setup's Aliases card (step 08): the client's names after guided setup. */
-        Insert: {
-          workspace_id: string;
-          brand_id: string;
-          alias: string;
-          script: 'latin' | 'devanagari';
-          match_case?: boolean;
-        };
-        Update: Never;
+        /** Project setup's Aliases and Rivals cards (steps 08 and 11): names after guided setup. */
+        Insert: Pick<BrandAliasRow, 'workspace_id' | 'brand_id' | 'alias' | 'script'> &
+          Partial<Pick<BrandAliasRow, 'match_case' | 'context_words'>>;
+        Update: Partial<Pick<BrandAliasRow, 'alias' | 'script' | 'match_case' | 'context_words'>>;
         Relationships: [];
       };
+      /** Written from an accepted check alone, by add_rival and add_rival_site. */
       rival_domains: ReadOnly<RivalDomainRow>;
       rival_changes: ReadOnly<RivalChangeRow>;
       prompts: {
@@ -857,6 +854,20 @@ export type Database = {
         Args: { p_workspace_id: string; p_setup: ProjectSetupPayload };
         Returns: string;
       };
+      /**
+       * Step 11 (F4-07): a rival by name, with its checked website unless it comes from the
+       * new-brand queue; returns the brand's id.
+       */
+      add_rival: {
+        Args: {
+          p_project_id: string;
+          p_name: string;
+          p_request_id?: string | null;
+          p_aliases?: SetupAliasPayload[] | null;
+        };
+        Returns: string;
+      };
+      add_rival_site: { Args: { p_brand_id: string; p_request_id: string }; Returns: undefined };
       /** Founders only: the workers' monitor applies the decision to the queue (decision S04-08). */
       request_dead_letter_action: {
         Args: { p_id: string; p_action: 'retry' | 'discard' };

@@ -1,13 +1,21 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CitedDomainRow, DomainLabelRow, ExtractionRecomputeRow } from '../../lib/supabase/database';
+import type {
+  BrandAliasRow,
+  BrandRow,
+  CitedDomainRow,
+  DomainLabelRow,
+  ExtractionRecomputeRow,
+  RivalDomainRow,
+} from '../../lib/supabase/database';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
-import { fakeDb, filterValue, type FakeDb } from './fake-db';
+import { fakeDb, type FakeDb } from './fake-db';
 
 /*
- * Project setup's Domain labels card (step 09 section 4.6; F3-14), as the server renders it: every
- * cited domain with its class and why, the project's labels, the relabel form, and whether past
- * answers are being classified again.
+ * Project setup as the server renders it: the names of the client and its rivals with their rules
+ * (step 08, F2-03; step 11, F4-07, F4-09, F4-12), and the Domain labels card (step 09 section 4.6,
+ * F3-14): every cited domain with its class and why, the project's labels, the relabel form, and
+ * whether past answers are being classified again.
  */
 
 const access = vi.hoisted(() => ({ requireWorkspace: vi.fn() }));
@@ -16,7 +24,17 @@ const projects = vi.hoisted(() => ({ requireProject: vi.fn() }));
 vi.mock('../../lib/workspaces/access', () => access);
 vi.mock('../../lib/supabase/server', () => server);
 vi.mock('../../lib/workspaces/projects', () => projects);
-vi.mock('../../app/(app)/actions', () => ({ aliasAction: vi.fn(), domainLabelAction: vi.fn() }));
+vi.mock('../../app/(app)/actions', () => ({
+  addRivalAction: vi.fn(),
+  addRivalSiteAction: vi.fn(),
+  aliasAction: vi.fn(),
+  domainLabelAction: vi.fn(),
+  fileNameCheckAction: vi.fn(),
+  fileSiteCheckAction: vi.fn(),
+  readSetupAction: vi.fn(),
+  removeBrandAction: vi.fn(),
+  removeRivalSiteAction: vi.fn(),
+}));
 vi.mock('next/navigation', () => ({
   notFound: () => {
     throw new Error('not-found');
@@ -89,6 +107,36 @@ function withDomains(
   db.on('extraction_recomputes', 'select', { data: recompute, error: null });
 }
 
+type Brand = Pick<BrandRow, 'id' | 'name' | 'role' | 'parent_brand_id' | 'source'>;
+const brand = (id: string, name: string, role: Brand['role'], overrides: Partial<Brand> = {}): Brand => ({
+  id,
+  name,
+  role,
+  parent_brand_id: null,
+  source: 'user',
+  ...overrides,
+});
+
+const alias = (brandId: string, name: string, overrides: Partial<BrandAliasRow> = {}) => ({
+  id: `alias of ${name}`,
+  brand_id: brandId,
+  alias: name,
+  match_case: false,
+  context_words: [],
+  script: 'latin',
+  ...overrides,
+});
+
+function withBrands(
+  brands: readonly Brand[],
+  aliases: readonly ReturnType<typeof alias>[] = [],
+  sites: readonly Pick<RivalDomainRow, 'id' | 'brand_id' | 'domain' | 'product_path'>[] = [],
+) {
+  db.on('brands', 'select', { data: brands, error: null });
+  db.on('brand_aliases', 'select', { data: aliases, error: null });
+  db.on('rival_domains', 'select', { data: sites, error: null });
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   db = fakeDb();
@@ -108,22 +156,128 @@ beforeEach(() => {
     activePrompts: 26,
   });
   db.on('projects', 'select', { data: [{ id: P, workspace_id: W }], error: null });
-  // The client brand alone when asked for it (the Aliases card), every brand otherwise.
-  db.on('brands', 'select', (query) => ({
-    data:
-      filterValue(query, 'eq', 'role') === 'client'
-        ? [{ id: CLIENT, workspace_id: W, name: 'Corvana' }]
-        : [
-            { id: CLIENT, name: 'Corvana', role: 'client' },
-            { id: PIPELOOP, name: 'PipeLoop', role: 'rival' },
-          ],
-    error: null,
-  }));
+  withBrands([brand(CLIENT, 'Corvana', 'client'), brand(PIPELOOP, 'PipeLoop', 'rival')]);
   db.on('project_domains', 'select', {
     data: [{ domain: 'corvana.com', final_domain: null, is_primary: true }],
     error: null,
   });
   withDomains([]);
+});
+
+const textOf = (html: string): string =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ');
+/** One card's markup, from its id to the next card. */
+const card = (html: string, id: string): string => {
+  const start = html.indexOf(`id="${id}"`);
+  const next = html.indexOf('class="card"', start);
+  return html.slice(start, next === -1 ? undefined : next);
+};
+
+describe('the Aliases card (step 08; F2-03, F4-12)', () => {
+  it('lists the client’s names with their rules, and asks for the rules of an everyday word', async () => {
+    withBrands(
+      [brand(CLIENT, 'Plum', 'client')],
+      [
+        alias(CLIENT, 'Plum', { context_words: ['skincare', 'serum'] }),
+        alias(CLIENT, 'Plum Goodness'),
+        alias(CLIENT, 'प्लम', { script: 'devanagari' }),
+      ],
+    );
+    const html = card(renderToStaticMarkup(await ProjectSetup(props())), 'aliases');
+    const text = textOf(html);
+    expect(text).toContain('Plum Brand name, counted only near “skincare” or “serum”');
+    // The brand's own name always counts, so only the others can be removed.
+    expect(html).not.toContain('aria-label="Remove “Plum”"');
+    expect(html).toContain('aria-label="Remove “Plum Goodness”"');
+    expect(html).toContain('<span lang="hi" class="dev"><b>प्लम</b></span>');
+    expect(text).toContain('It is also an everyday word');
+    expect(text).toContain('Without one of them nearby, the name is not counted.');
+  });
+});
+
+describe('the Rivals card (step 11; F4-07, F4-09, F4-12)', () => {
+  const rivals = async () => card(renderToStaticMarkup(await ProjectSetup(props())), 'rivals');
+
+  it('lists each rival with its names and websites, and its products under it', async () => {
+    withBrands(
+      [
+        brand(CLIENT, 'Corvana', 'client'),
+        brand('b1', 'Briskly', 'rival'),
+        brand(PIPELOOP, 'PipeLoop', 'rival'),
+        brand('b2', 'PipeLoop Desk', 'rival', { parent_brand_id: PIPELOOP }),
+      ],
+      [alias(PIPELOOP, 'Pipe Loop'), alias(PIPELOOP, 'PipeLoop CRM')],
+      [{ id: 's1', brand_id: PIPELOOP, domain: 'pipeloop.com', product_path: '/crm' }],
+    );
+    const text = textOf(await rivals());
+    expect(text).toContain('Rivals Up to 5 per project, each with its own aliases.');
+    expect(text).toContain('Briskly No website yet Edit Briskly Briskly');
+    expect(text).toContain(
+      'PipeLoop pipeloop.com · product page /crm Edit PipeLoop PipeLoop · Pipe Loop · PipeLoop CRM',
+    );
+    expect(text).toContain('PipeLoop Desk Kept apart Edit PipeLoop Desk PipeLoop Desk');
+    expect(text).toContain(
+      'Rivals are checked like your domain. Paths become product pages; social profiles are rejected.',
+    );
+    expect(text).toContain('History is recomputed from stored answers.');
+  });
+
+  it('takes a new rival by its website until there are five, imported ones aside', async () => {
+    const five = Array.from({ length: 5 }, (_, index) => brand(`b${index}`, `Rival ${index}`, 'rival'));
+    withBrands([brand(CLIENT, 'Corvana', 'client'), ...five.slice(1)]);
+    expect(await rivals()).toContain('aria-label="New rival’s website"');
+
+    withBrands([
+      brand(CLIENT, 'Corvana', 'client'),
+      ...five,
+      brand('zoho', 'Zoho', 'rival', { source: 'import' }),
+    ]);
+    const html = await rivals();
+    expect(html).not.toContain('aria-label="New rival’s website"');
+    expect(textOf(html)).toContain('Projects track up to 5 rivals. Remove one to add another.');
+    expect(textOf(html)).toContain('1 rival came with imported data and does not count toward the 5.');
+
+    withBrands([
+      brand(CLIENT, 'Corvana', 'client'),
+      ...five.map((rival) => ({ ...rival, source: 'import' as const })),
+    ]);
+    expect(await rivals()).toContain('aria-label="New rival’s website"');
+  });
+
+  it('says there is no rival yet, and that one added later has its history', async () => {
+    withBrands([brand(CLIENT, 'Corvana', 'client')]);
+    expect(textOf(await rivals())).toContain(
+      'No rivals yet. Answers are still read for every brand they name, so a rival added later has its history.',
+    );
+    // No website is asked for without a rival.
+    expect(db.queriesOn('rival_domains')).toHaveLength(0);
+  });
+
+  it('says when past answers are being read again', async () => {
+    withDomains(
+      [],
+      [],
+      [
+        {
+          id: 1,
+          workspace_id: W,
+          project_id: P,
+          needs_llm: false,
+          reasons: ['brands'],
+          requested_at: '2026-12-17T09:00:00Z',
+          started_at: null,
+          finished_at: null,
+          extractions_updated: null,
+        },
+      ],
+    );
+    expect(textOf(await rivals())).toContain(
+      'History is recomputed from stored answers, which is happening now.',
+    );
+  });
 });
 
 describe('the Domain labels card (section 4.6)', () => {

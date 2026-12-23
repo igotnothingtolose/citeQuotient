@@ -48,6 +48,8 @@ export const wantsDevanagari = (market: Market, languages: readonly Language[]):
 
 /** A brand's domains, its own first, as the database takes them (SETUP_LIMITS). */
 export const MAX_DOMAINS = 5;
+/** A project's rivals, in guided setup and after it (F8-03, S11-11). */
+export const MAX_RIVALS = 5;
 
 // Requests to the worker ----------------------------------------------------------------------------
 
@@ -142,6 +144,58 @@ export function waitingIds(
     if (status === 'waiting' || status === 'slow') ids.add(item.id);
   }
   return [...ids].slice(0, max);
+}
+
+/** What asking the worker needs of the page around it. */
+export interface AskDeps {
+  readonly read: (ids: readonly string[]) => Promise<{ readonly answers?: readonly SetupAnswer[] }>;
+  readonly wait: (ms: number) => Promise<void>;
+  /** False once the person has left the page, or asked something newer. */
+  readonly live: () => boolean;
+}
+
+/** One request, from filing it to the worker's answer. */
+export interface Asked {
+  readonly filed: Filed;
+  readonly status: RequestStatus;
+  readonly answers: Answers;
+}
+
+/**
+ * Files a request and asks for its answer every two seconds until there is one, or until the
+ * give-up time, when it counts as not checked (SP-35). `show` gets every change. Null when nobody
+ * waits for it any more.
+ */
+export async function askWorker(
+  file: () => Promise<{ readonly id?: string; readonly error?: string }>,
+  deps: AskDeps,
+  show: (asked: Asked) => void,
+): Promise<Asked | null> {
+  let answers: Answers = {};
+  let filed = freshFiled();
+  const now = (): Asked => ({ filed, status: statusOf(filed, answers, Date.now()), answers });
+  await fileRequest(
+    file,
+    (next) => {
+      filed = next;
+      if (deps.live()) show(now());
+    },
+    () => undefined,
+  );
+  for (;;) {
+    if (!deps.live()) return null;
+    const asked = now();
+    show(asked);
+    const waiting = waitingIds([filed], answers, Date.now());
+    if (waiting.length === 0) return asked;
+    await deps.wait(POLL_MS);
+    try {
+      const fresh = (await deps.read(waiting)).answers ?? [];
+      answers = { ...answers, ...Object.fromEntries(fresh.map((answer) => [answer.id, answer])) };
+    } catch {
+      // The connection dropped: asked again in two seconds.
+    }
+  }
 }
 
 // Aliases -------------------------------------------------------------------------------------------
@@ -252,6 +306,12 @@ export function aliasRows(
   }
   return rows;
 }
+
+/** Whether a ticked everyday word still lacks the context words it needs. */
+export const lacksContext = (rows: readonly AliasRow[]): boolean =>
+  rows.some((row) => row.on && row.generic && row.contextWords.length === 0);
+
+export const NEEDS_CONTEXT = 'Give each everyday word at least one context word, or untick it.';
 
 /** "beauty, skincare" from what was typed: lower case, each once, at most ten. */
 export function readContextWords(typed: string): string[] {
@@ -459,7 +519,7 @@ export function tallyPrompts(rows: readonly PromptRow[], room: PlanRoom): Prompt
 // The draft -----------------------------------------------------------------------------------------
 
 /** The ticked aliases. The brand's own name goes only when it has rules of its own to carry. */
-const confirmed = (rows: readonly AliasRow[]): SetupDraft['aliases'] =>
+export const confirmedAliases = (rows: readonly AliasRow[]): SetupDraft['aliases'] =>
   rows
     .filter((row) => row.on && (!row.own || row.generic || row.matchCase))
     .map((row) => ({
@@ -488,11 +548,11 @@ export function setupDraft(input: {
     market: input.market,
     language: input.languages[0] ?? 'en',
     domains: input.domains,
-    aliases: confirmed(input.aliases),
+    aliases: confirmedAliases(input.aliases),
     rivals: input.rivals.map((rival) => ({
       name: rival.name.trim(),
       requestId: rival.requestId,
-      aliases: confirmed(rival.aliases),
+      aliases: confirmedAliases(rival.aliases),
     })),
     facts: input.facts
       .filter((fact) => fact.on && fact.value.trim() !== '')
