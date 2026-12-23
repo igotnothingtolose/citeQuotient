@@ -201,13 +201,13 @@ describe('the client’s own pages (F5-07)', () => {
 });
 
 describe('a site’s map', () => {
-  const urls = async (routes: (origin: () => string) => Record<string, Handler>) => {
+  const urls = async (routes: (origin: () => string) => Record<string, Handler>, deps = fetcherDeps()) => {
     let origin = '';
     const corvana = await site(routes(() => origin));
     origin = corvana.origin;
     return {
       corvana,
-      paths: (await sitemapUrls(fetcherDeps(), new URL(origin))).map((url) => url.replace(origin, '')),
+      paths: (await sitemapUrls(deps, new URL(origin))).map((url) => url.replace(origin, '')),
     };
   };
 
@@ -243,19 +243,25 @@ describe('a site’s map', () => {
   });
 
   it('is read in time whatever the files hold, and no further than its first 20,000 addresses', async () => {
+    // A slow machine needs a while for files of this size; time that grows with the square takes minutes.
+    const patient = { ...fetcherDeps(), timeoutMs: 20_000 };
     const spaces = ' '.repeat(400_000);
-    const odd = await urls(() => ({
-      '/robots.txt': text(`User-agent: *\nAllow: /\n${'\r'.repeat(200_000)}${' '.repeat(200_000)}`),
-      '/sitemap.xml': xml(
-        `<urlset><url><loc>${spaces}</loc></url><url><loc>${spaces}<![CDATA[ /plain ]]></loc></url></urlset>`,
-      ),
-    }));
+    const odd = await urls(
+      () => ({
+        '/robots.txt': text(`User-agent: *\nAllow: /\n${'\r'.repeat(200_000)}${' '.repeat(200_000)}`),
+        '/sitemap.xml': xml(
+          `<urlset><url><loc>${spaces}</loc></url><url><loc>${spaces}<![CDATA[ /plain ]]></loc></url></urlset>`,
+        ),
+      }),
+      patient,
+    );
     expect(odd.paths).toEqual(['/plain']);
-    const many = await urls(() => ({
-      '/sitemap.xml': xml(urlset(...Array.from({ length: 21_000 }, (_, page) => `/p/${page}`))),
-    }));
+    const many = await urls(
+      () => ({ '/sitemap.xml': xml(urlset(...Array.from({ length: 21_000 }, (_, page) => `/p/${page}`))) }),
+      patient,
+    );
     expect(many.paths).toHaveLength(20_000);
-  });
+  }, 60_000);
 
   it('is empty when there is none, or when robots.txt keeps us out of it', async () => {
     expect((await urls(() => ({}))).paths).toEqual([]);

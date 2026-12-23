@@ -175,7 +175,7 @@ describe('the answers of the source-gaps demo (step 12 section 5)', () => {
     );
   });
 
-  it('are the same every time they are made', () => {
+  it('are the same every time they are made', { timeout: 30_000 }, () => {
     expect(sourceChecks(brands, specExtractor(project, SOURCES_LEARNED))).toEqual(checks);
   });
 

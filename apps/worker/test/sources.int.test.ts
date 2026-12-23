@@ -178,8 +178,10 @@ describe('a page that lists rivals and not the client (F5-01, F5-04, F5-05)', ()
       const { snippet, named } = await s.cited(url);
       expect(snippet).toMatch(/PipeLoop/);
       expect(named).toEqual([{ id: s.rows.rivalBrandId, name: 'PipeLoop' }]);
-      // Our own reading is free, and a page the search settles is not put to a model.
-      expect(await s.metered()).toHaveLength(0);
+      // Our own reading is counted and free, and a page the search settles is not put to a model.
+      expect([...(await s.metered())]).toEqual([
+        { kind: 'page_fetch', cost: 0, source: expect.stringMatching(/^source:.+:page$/) as string },
+      ]);
       expect(s.model.asked).toHaveLength(0);
       expect(guide.agents.every((agent) => agent === s.deps.fetcher.userAgent)).toBe(true);
 
@@ -247,7 +249,8 @@ describe('a page that lists rivals and not the client (F5-01, F5-04, F5-05)', ()
       });
       expect(s.model.asked).toHaveLength(1);
       expect([...(await s.metered())]).toEqual([
-        { kind: 'llm_call', cost: 300, source: expect.stringMatching(/^llm_call:source:.+:1:1$/) as string },
+        { kind: 'page_fetch', cost: 0, source: expect.stringMatching(/^source:.+:page$/) as string },
+        { kind: 'llm_call', cost: 300, source: expect.stringMatching(/^llm_call:source:.+:1:0$/) as string },
       ]);
     });
   });

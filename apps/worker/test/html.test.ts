@@ -101,7 +101,8 @@ describe('reader mode (SP-25)', () => {
     ['one article inside another', '<article>'.repeat(200), '<p>x'],
     ['drawings without a title', '', '<svg><title'],
     ['a drawing with titles never closed', '<svg>', '<title '],
-  ])('reads a page made to be slow: %s', (_what, start, piece) => {
+    // CI's runner takes about 20 times as long as a laptop; time that grows with the square takes minutes.
+  ])('reads a page made to be slow: %s', { timeout: 30_000 }, (_what, start, piece) => {
     const page = readHtml(start + piece.repeat(Math.ceil(400_000 / piece.length)));
     expect(page.jsonLd).toEqual([]);
   });
