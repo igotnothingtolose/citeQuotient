@@ -4,9 +4,11 @@ import {
   addWeeks,
   answersHref,
   carriedQuery,
+  competitorsHref,
   filterQuery,
   mondayOf,
   parseAnswersQuery,
+  parseCompetitorFilters,
   parseFilters,
   weekOf,
 } from '../../lib/tracking/filters';
@@ -112,5 +114,39 @@ describe('the address of the answers behind a number (F2-17)', () => {
     expect(answersHref('/w/a/projects/b', { week: '2026-11-30', run: 3, flag: 'cited_not_named' })).toBe(
       '/w/a/projects/b/answers?week=2026-11-30&run=3&flag=cited_not_named',
     );
+  });
+});
+
+describe('the Competitors page’s address (step 11, F4-06)', () => {
+  const BASE = '/w/w1/projects/p1';
+
+  it('reads a week, an engine, an intent and a label of either kind', () => {
+    expect(
+      parseCompetitorFilters({ week: '2026-11-30', engine: 'ai_mode', intent: 'price', label: 'open' }),
+    ).toEqual({ week: '2026-11-30', engine: 'ai_mode', intent: 'price', label: 'open', versus: null });
+    expect(parseCompetitorFilters({ label: 'they_rank_higher' })).toMatchObject({
+      label: null,
+      versus: 'they_rank_higher',
+    });
+    expect(parseCompetitorFilters({ week: '2026-12-01', engine: 'perplexity', label: 'winning' })).toEqual({
+      week: null,
+      engine: null,
+      intent: null,
+      label: null,
+      versus: null,
+    });
+  });
+
+  it('keeps the week, engine and intent from the page to a rival’s, each with its own labels', () => {
+    const filters = parseCompetitorFilters({ engine: 'gemini', intent: 'price', label: 'missing' });
+    expect(competitorsHref(BASE)).toBe(`${BASE}/competitors`);
+    expect(competitorsHref(BASE, filters)).toBe(
+      `${BASE}/competitors?engine=gemini&intent=price&label=missing`,
+    );
+    expect(competitorsHref(BASE, filters, 'b1')).toBe(`${BASE}/competitors/b1?engine=gemini&intent=price`);
+    expect(competitorsHref(BASE, { ...filters, versus: 'sometimes' }, 'b1')).toBe(
+      `${BASE}/competitors/b1?engine=gemini&intent=price&label=sometimes`,
+    );
+    expect(competitorsHref(BASE, { week: '2026-11-23' })).toBe(`${BASE}/competitors?week=2026-11-23`);
   });
 });

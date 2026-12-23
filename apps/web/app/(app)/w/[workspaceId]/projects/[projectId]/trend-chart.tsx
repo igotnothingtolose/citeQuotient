@@ -17,7 +17,7 @@ export interface ChartPoint {
   readonly high: number | null;
   /** The value in words ("38.1%"), or why there is none. */
   readonly text: string;
-  /** "35.7% to 39.8%". */
+  /** "35.7% to 39.8%", or what the value rests on where it has no range: "23 of 100 cells". */
   readonly range: string | null;
 }
 
@@ -54,12 +54,15 @@ export function TrendChart({
   name,
   label,
   markers,
+  rangeName,
 }: {
   points: readonly ChartPoint[];
   unit: 'percent' | 'position';
   name: string;
   label: string;
   markers: readonly ChartMarker[];
+  /** What the points' `range` is, when it is not the lowest to highest run. */
+  rangeName?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(720);
@@ -243,7 +246,7 @@ export function TrendChart({
           }}
         >
           <b>{shown.text}</b>
-          {shown.range ? ` · runs ${shown.range}` : ''}
+          {shown.range ? ` · ${rangeName ? '' : 'runs '}${shown.range}` : ''}
           <br />
           {name} · week of {LONG.format(day(shown.week))}
         </div>
@@ -256,7 +259,7 @@ export function TrendChart({
               <tr>
                 <th>Week of</th>
                 <th className="r">{name}</th>
-                <th>Lowest to highest run</th>
+                <th>{rangeName ?? 'Lowest to highest run'}</th>
               </tr>
             </thead>
             <tbody>

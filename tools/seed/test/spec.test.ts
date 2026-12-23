@@ -9,35 +9,20 @@ import {
   formatRange,
   latestCells,
   leadingSources,
-  materialiseWeek,
   mdcWords,
-  metricAnswerOf,
   rivalSummary,
   storedCellOf,
   storedNewBrandCounts,
   winnerOf,
-  type CheckInput,
   type Engine,
-  type HistoryRow,
   type MetricName,
   type MetricRow,
-  type PromptInfo,
   type StoredCell,
 } from '@cq/core';
 import { extractionRecord, readLlmRecord } from '@cq/extraction';
 import { describe, expect, it } from 'vitest';
-import { NORTHLIGHT, type ProjectSpec } from '../src/data';
-import {
-  SPEC_CLIENTS,
-  SPEC_NOISE,
-  SPEC_WEEKS,
-  specChecks,
-  specExtractor,
-  specProject,
-  type SpecBrandRef,
-  type SpecCheck,
-  type SpecClient,
-} from '../src/spec';
+import { SPEC_CLIENTS, SPEC_WEEKS, specChecks, specExtractor, specProject } from '../src/spec';
+import { specWeeks, type SpecWeeksData } from '../src/spec-weeks';
 
 /*
  * The acceptance fixtures of steps 08 and 11 (section 5 of each): the answers `pnpm seed:spec`
@@ -47,123 +32,12 @@ import {
 
 const [LAST_WEEK, WEEK] = SPEC_WEEKS;
 
-interface Computed {
-  readonly client: SpecClient;
-  readonly project: ProjectSpec;
-  readonly brands: readonly SpecBrandRef[];
-  readonly checks: readonly SpecCheck[];
-  readonly rows: readonly MetricRow[];
-}
-
-const idOf = (project: number, brand: number) =>
-  `5bec0000-0000-4000-8000-${String(project).padStart(4, '0')}${String(brand).padStart(8, '0')}`;
-
-function brandRefs(project: ProjectSpec, index: number): SpecBrandRef[] {
-  return [
-    { id: idOf(index, 0), name: project.client.name, role: 'client', domains: project.domains },
-    ...project.rivals.map((rival, at): SpecBrandRef => ({
-      id: idOf(index, at + 1),
-      name: rival.name,
-      role: 'rival',
-      domains: rival.domains ?? [],
-    })),
-  ];
-}
-
-/** A week's checks as the metrics job reads them: prompt ids are the texts here. */
-function checkInputs(checks: readonly SpecCheck[], week: string): CheckInput[] {
-  return checks
-    .filter((check) => check.week === week)
-    .map((check) => ({
-      id: `${week}|${check.prompt}`,
-      prompt_id: check.prompt,
-      checked_on: week,
-      status: 'complete',
-      branded: check.branded,
-      answers: check.answers.map((answer) =>
-        metricAnswerOf({
-          prompt_id: check.prompt,
-          engine: answer.engine,
-          run: answer.run,
-          status: answer.status,
-          model_label: answer.modelLabel,
-          extraction: answer.extraction,
-        }),
-      ),
-    }));
-}
-
-const historyOf = (rows: readonly MetricRow[]): HistoryRow[] =>
-  rows
-    .filter((row) => row.grain === 'week')
-    .map((row) => ({
-      week: row.week,
-      engine: row.engine,
-      intent: row.intent,
-      language: row.language,
-      branded: row.branded,
-      brand_id: row.brand_id,
-      model_label: row.model_label,
-      metric: row.metric,
-      value: row.result.value,
-      numerator: row.result.numerator,
-      denominator: row.result.denominator,
-      detail: row.detail,
-    }));
-
-function compute(client: SpecClient): Computed {
-  const index = NORTHLIGHT.projects.findIndex((project) => project.brandName === client.project);
-  const project = NORTHLIGHT.projects[index]!;
-  const brands = brandRefs(project, index);
-  const checks = specChecks(client, project, brands);
-  const prompts = new Map<string, PromptInfo>(
-    project.prompts.map((prompt) => [
-      prompt.text,
-      {
-        id: prompt.text,
-        intent: prompt.intent,
-        language: prompt.language,
-        branded: checks.find((check) => check.prompt === prompt.text)!.branded,
-      },
-    ]),
-  );
-  const base = {
-    clientBrandId: brands[0]!.id,
-    // As the database lists them: by name.
-    rivalBrandIds: brands
-      .filter((brand) => brand.role === 'rival')
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((brand) => brand.id),
-    prompts,
-    noise: SPEC_NOISE,
-  };
-  const before = materialiseWeek({
-    ...base,
-    week: LAST_WEEK,
-    checks: checkInputs(checks, LAST_WEEK),
-    history: [],
-  });
-  const lastWeek = new Map(
-    checks
-      .filter((check) => check.week === LAST_WEEK)
-      .map((check) => [check.prompt, { headline: !check.branded, branded: check.branded }] as const),
-  );
-  const rows = materialiseWeek({
-    ...base,
-    week: WEEK,
-    checks: checkInputs(checks, WEEK),
-    history: historyOf(before),
-    lastWeek,
-  });
-  return { client, project, brands, checks, rows: [...before, ...rows] };
-}
-
-const computed = new Map(SPEC_CLIENTS.map((client) => [client.project, compute(client)]));
+const computed = new Map(SPEC_CLIENTS.map((client) => [client.project, specWeeks(client)]));
 const of = (name: string) => computed.get(name)!;
 
 /** A week-grain row of the headline numbers (or the branded panel), all engines unless given. */
 function at(
-  data: Computed,
+  data: SpecWeeksData,
   metric: MetricName,
   brand: string | null,
   options: { week?: string; engine?: Engine; branded?: boolean } = {},
@@ -181,7 +55,7 @@ function at(
 }
 
 /** A tile as the overview shows it: the value, its range, its basis, last week and the change. */
-function tile(data: Computed, metric: MetricName) {
+function tile(data: SpecWeeksData, metric: MetricName) {
   const client = data.brands[0]!.name;
   const now = at(data, metric, client);
   const before = at(data, metric, client, { week: LAST_WEEK });
@@ -301,7 +175,7 @@ describe('the Corvana overview (section 5)', () => {
 });
 
 describe('Northlight’s all-clients screen (section 5)', () => {
-  const nonBranded = (data: Computed) =>
+  const nonBranded = (data: SpecWeeksData) =>
     data.checks.filter((check) => check.week === WEEK && !check.branded).length;
 
   it('gives Halvora its real drop and every client the change its prompts need', () => {

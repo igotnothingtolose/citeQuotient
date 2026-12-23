@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_NOISE,
+  EMPTY_BASIS,
   ENGINES,
+  RIVAL_LABELS,
   SOURCE_TYPES,
+  basisOf,
   cellOf,
+  cellsLabelled,
   clientLabel,
   clientLabelCounts,
+  clientSummary,
+  countedCells,
   earlierShares,
   findMetric,
   gapRate,
@@ -14,6 +20,7 @@ import {
   latestCells,
   leadingSources,
   materialiseWeek,
+  mergedBasis,
   metricAnswerOf,
   metricRowOf,
   newBrandCounts,
@@ -576,6 +583,7 @@ describe('views from stored cells (F4-03 to F4-06, F4-09)', () => {
       language: 'en',
       branded: false,
       sources: [{ kind, brand_id: null, count: 3 }],
+      basis: EMPTY_BASIS,
     });
     const list = [gap('a', 'news'), gap('b', 'review_site'), gap('c', 'review_site'), gap('d', 'youtube')];
     expect(rivalSummary(list, PIPELOOP, CLIENT).gaps.map((entry) => entry.prompt_id)).toEqual([
@@ -584,6 +592,65 @@ describe('views from stored cells (F4-03 to F4-06, F4-09)', () => {
       'a',
       'd',
     ]);
+  });
+
+  it('gives the client’s labels, their shares and the cells without one, as the week stores them', () => {
+    const summary = clientSummary(headline, CLIENT);
+    expect(summary.counts).toEqual(clientLabelCounts(headline, CLIENT));
+    expect(summary.labelled).toBe(headline.length);
+    const strong = findMetric(rows, { week: WEEK, metric: 'client_labels', brand_id: CLIENT });
+    expect(summary.shares.strong).toMatchObject({
+      value: strong?.result.value,
+      numerator: strong?.result.numerator,
+      denominator: strong?.result.denominator,
+    });
+    const open = findMetric(rows, { week: WEEK, metric: 'open_questions' });
+    expect(summary.shares.open.numerator).toBe(open?.result.numerator);
+    // Open cells the engine gave no answer to are told apart; cells nobody could check carry no label.
+    expect(summary.open_unanswered.no_answer).toBe(headline.filter((c) => c.state === 'no_answer').length);
+    const [first, second, ...rest] = headline;
+    const partly = clientSummary(
+      [{ ...first!, state: 'not_checked' }, { ...second!, state: 'not_enough_runs' }, ...rest],
+      CLIENT,
+    );
+    expect(partly.labelled).toBe(headline.length - 2);
+    expect(partly.unlabelled).toEqual({ not_checked: 1, not_enough_runs: 1 });
+    // Nothing checked: no share of anything, rather than 0%.
+    expect(clientSummary([{ ...first!, state: 'not_checked' }], CLIENT).shares.missing.state).toBe(
+      'not_checked',
+    );
+  });
+
+  it('rests on the answers of its cells, counted once each (DR-02)', () => {
+    const gap = findMetric(rows, { week: WEEK, metric: 'gap_rate', brand_id: PIPELOOP });
+    const { runs, n_valid, n_requested, coverage, model_labels } = gap!.result;
+    const basis = mergedBasis(headline.map((entry) => entry.basis));
+    expect(basis).toMatchObject({ runs, n_valid, n_requested, model_labels });
+    expect(basis.coverage).toBeCloseTo(coverage ?? Number.NaN, 12);
+    expect(mergedBasis([])).toEqual(EMPTY_BASIS);
+    // An engine's own cells rest on its own answers and labels.
+    const gemini = headline.filter((entry) => entry.engine === 'gemini').map((entry) => entry.basis);
+    expect(mergedBasis(gemini).model_labels.every((entry) => entry.engine === 'gemini')).toBe(true);
+    const [waiting, failed] = [
+      basisOf([answer({ run: 1, extraction: 'pending_llm' })]),
+      basisOf([answer({ run: 1, extraction: 'llm_failed' }), answer({ run: 2 })]),
+    ];
+    expect(mergedBasis([waiting, failed])).toMatchObject({ n_requested: 3, pending: 1, llm_failed: 1 });
+  });
+
+  it('lists the cells of any label, the rival’s strongest first', () => {
+    const summary = rivalSummary(headline, PIPELOOP, CLIENT);
+    for (const label of RIVAL_LABELS)
+      expect(cellsLabelled(headline, PIPELOOP, CLIENT, label)).toHaveLength(summary.labels[label]);
+    expect(cellsLabelled(headline, PIPELOOP, CLIENT, 'they_win_you_absent')).toEqual(summary.gaps);
+  });
+
+  it('counts the latest check of each prompt that does not name the client (F4-01, F4-04)', () => {
+    expect(countedCells(cellsOfRows(rows))).toEqual(headline);
+    // Re-marked as branded between two checks of a week: the last non-branded one still counts.
+    const [cellThen] = headline;
+    const now = { ...cellThen!, check_id: 'later', checked_on: '2026-12-10', branded: true };
+    expect(countedCells([cellThen!, now])).toEqual([cellThen]);
   });
 
   it('has a gap in every cell a rival holds when the client appears nowhere (F4-12)', () => {

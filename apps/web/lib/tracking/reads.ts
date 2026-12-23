@@ -1,5 +1,12 @@
-import { metricRowOf, type Engine, type MetricName, type MetricRow } from '@cq/core';
-import type { CheckRow } from '../supabase/database';
+import {
+  metricRowOf,
+  storedCellOf,
+  type Engine,
+  type MetricName,
+  type MetricRow,
+  type StoredCell,
+} from '@cq/core';
+import type { CheckRow, RivalChangeRow } from '../supabase/database';
 import type { AppSupabase } from '../supabase/server';
 import { addWeeks } from './filters';
 
@@ -29,6 +36,37 @@ export async function fetchProjectBrands(supabase: AppSupabase, projectId: strin
     .order('role')
     .order('name');
   if (error) throw new Error(`Could not read brands: ${error.message}`);
+  return data;
+}
+
+/** Each rival's websites; a rival added from the new-brand queue may have none yet (S11-11). */
+export async function fetchRivalSites(
+  supabase: AppSupabase,
+  rivalIds: readonly string[],
+): Promise<Map<string, string[]>> {
+  const sites = new Map<string, string[]>();
+  if (rivalIds.length === 0) return sites;
+  const { data, error } = await supabase
+    .from('rival_domains')
+    .select('brand_id, domain')
+    .in('brand_id', [...rivalIds])
+    .order('domain');
+  if (error) throw new Error(`Could not read rival websites: ${error.message}`);
+  for (const { brand_id, domain } of data)
+    if (!sites.get(brand_id)?.includes(domain)) sites.set(brand_id, [...(sites.get(brand_id) ?? []), domain]);
+  return sites;
+}
+
+/** The days the project's rivals changed, newest first (F4-09, S11-12). */
+export async function fetchRivalChanges(supabase: AppSupabase, projectId: string): Promise<RivalChangeRow[]> {
+  const { data, error } = await supabase
+    .from('rival_changes')
+    .select('*')
+    .eq('project_id', projectId)
+    .order('changed_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(50);
+  if (error) throw new Error(`Could not read rival changes: ${error.message}`);
   return data;
 }
 
@@ -104,6 +142,21 @@ export async function fetchRows(supabase: AppSupabase, projectId: string, q: Row
     rows.push(...data.map((row) => metricRowOf(row)));
     if (data.length < PAGE) return rows;
   }
+}
+
+/** Every cell of a week (F4): one prompt on one engine in one check, branded ones included. */
+export async function fetchCells(
+  supabase: AppSupabase,
+  projectId: string,
+  week: string,
+): Promise<StoredCell[]> {
+  const rows = await fetchRows(supabase, projectId, {
+    grain: 'prompt',
+    weeks: [week],
+    metrics: ['cell'],
+    engines: true,
+  });
+  return rows.flatMap((row) => storedCellOf(row) ?? []);
 }
 
 /**

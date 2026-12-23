@@ -1,10 +1,14 @@
 import {
+  CLIENT_LABELS,
   ENGINES,
   LANGUAGES,
+  RIVAL_LABELS,
   RUNS_PER_CHECK,
   TILE_METRICS,
+  type ClientLabel,
   type Engine,
   type Language,
+  type RivalLabel,
   type TileMetric,
 } from '@cq/core';
 import type { AnswerFlag, PromptIntent } from '../supabase/database';
@@ -120,6 +124,42 @@ export function weekOf(at: Date): string {
   const day = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate()));
   const back = (day.getUTCDay() + 6) % 7;
   return new Date(day.getTime() - back * 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * What the Competitors page and a rival's own page show (step 11 section 4.2): a week, an engine and
+ * an intent, as on the overview, and the cells of one label.
+ */
+export interface CompetitorFilters {
+  readonly week: string | null;
+  readonly engine: Engine | null;
+  readonly intent: PromptIntent | null;
+  /** The matrix's questions with this label for the client. */
+  readonly label: ClientLabel | null;
+  /** A rival's cells with this label against the client, on the rival's page. */
+  readonly versus: RivalLabel | null;
+}
+
+export function parseCompetitorFilters(params: Params): CompetitorFilters {
+  const { week, engine, intent } = parseFilters(params);
+  const label = param(params, 'label');
+  return { week, engine, intent, label: oneOf(CLIENT_LABELS, label), versus: oneOf(RIVAL_LABELS, label) };
+}
+
+/** The address of the Competitors page, or of one rival's, with these filters. */
+export function competitorsHref(
+  projectBase: string,
+  filters: Partial<CompetitorFilters> = {},
+  rival: string | null = null,
+): string {
+  const query = new URLSearchParams();
+  if (filters.week) query.set('week', filters.week);
+  if (filters.engine) query.set('engine', filters.engine);
+  if (filters.intent) query.set('intent', filters.intent);
+  const label = rival === null ? filters.label : filters.versus;
+  if (label) query.set('label', label);
+  const text = query.toString();
+  return `${projectBase}/competitors${rival === null ? '' : `/${rival}`}${text === '' ? '' : `?${text}`}`;
 }
 
 /** What the answers screen lists (F2-17): the answers behind one number. */
