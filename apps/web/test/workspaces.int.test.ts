@@ -777,11 +777,23 @@ describe('a project’s rivals after setup (step 11; F4-07, F4-09, F4-12)', () =
     });
     if (!created.ok) throw new Error('Could not create the workspace');
     workspaceId = created.workspace.id;
+    const chosen = await priya.supabase.rpc('choose_plan', {
+      p_workspace_id: workspaceId,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
     const project = await untyped(priya.supabase)
       .from('projects')
-      .insert({ workspace_id: workspaceId, name: 'Corvana', market: 'IN', language: 'en', status: 'active' })
+      .insert({
+        workspace_id: workspaceId,
+        brand_name: 'Corvana',
+        market: 'IN',
+        language: 'en',
+        status: 'active',
+      })
       .select('id')
       .single();
+    expect(project.error).toBeNull();
     projectId = project.data!.id;
     const client = await untyped(priya.supabase)
       .from('brands')
