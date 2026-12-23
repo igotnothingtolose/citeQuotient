@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import {
+  startTransition,
   useActionState,
   useEffect,
   useId,
   useRef,
   useState,
   type ComponentProps,
+  type FormEvent,
   type ReactNode,
   type RefObject,
 } from 'react';
@@ -57,11 +59,17 @@ function DecisionDialog({
   children: ReactNode;
 }) {
   const formId = useId();
-  const [state, formAction, pending] = useActionState(async (previous: FormState, formData: FormData) => {
+  const [state, dispatch, pending] = useActionState(async (previous: FormState, formData: FormData) => {
     const next = await action(previous, formData);
     if (next.notice) onDone(next);
     return next;
   }, NOTHING_YET);
+  // Not the form's own action, after which React clears a form: a refused one keeps what was chosen.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => dispatch(formData));
+  };
   return (
     <Modal
       dialogRef={dialogRef}
@@ -78,7 +86,7 @@ function DecisionDialog({
         </>
       }
     >
-      <form id={formId} action={formAction}>
+      <form id={formId} onSubmit={submit}>
         <input type="hidden" name="workspaceId" value={ids.workspaceId} />
         <input type="hidden" name="projectId" value={ids.projectId} />
         <input type="hidden" name="name" value={line.name} />

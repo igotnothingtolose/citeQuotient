@@ -616,6 +616,16 @@ describe('deciding on a name', () => {
     );
   });
 
+  it('sends its own form, because React clears one that has an action once that ends', () => {
+    // A refused decision would show other choices than the words under them describe.
+    const { line: pipeloopCrm, brands } = line('PipeLoop CRM');
+    for (const shown of [
+      <MergeDialog key="merge" {...dialog} line={pipeloopCrm} brands={brands} />,
+      <IgnoreDialog key="ignore" {...dialog} line={pipeloopCrm} countsFor={null} />,
+    ])
+      expect(renderToStaticMarkup(shown)).toMatch(/<form id="[^"]+">/);
+  });
+
   it('asks which kind of ignoring is meant, a publisher’s being the one that leaves the counts', () => {
     const ignore = (name: string) =>
       renderToStaticMarkup(<IgnoreDialog {...dialog} line={line(name).line} countsFor={null} />);
