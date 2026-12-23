@@ -24,6 +24,7 @@ import {
 import { nextSiteCheck, siteCheckView } from '../../../../../../../lib/sources/site-check';
 import {
   citationShareView,
+  daysWords,
   ownLines,
   pageLines,
   profilesInDoubt,
@@ -48,8 +49,8 @@ export const metadata: Metadata = { title: 'Sources' };
 
 /**
  * The Sources screen (step 12; F5-01 to F5-08, F5-13): the pages answers cite, whom they help, and what
- * the client's own site lacks. Every count was made by the metric layer over the last 30 days and stored
- * by the worker (SP-34), and opens the answers it counts (F2-17).
+ * the client's own site lacks. Every count was made by the metric layer over 30 days and stored by the
+ * worker (SP-34), and opens the answers it counts (F2-17).
  */
 export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/sources'>) {
   const { workspaceId, projectId } = await props.params;
@@ -100,7 +101,7 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
                 }
               : null
           }
-          next={nextSiteCheck(now)}
+          next={project.status === 'active' ? nextSiteCheck(now) : null}
           asked={askedOf(requests, check?.checked_at ?? null, now)}
         />
       );
@@ -195,6 +196,7 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
         domain={project.domain}
         share={citationShareView(share, brand)}
         lines={ownLines(pages)}
+        days={daysWords(snapshot, now)}
         windows={windowsWords(snapshot)}
       />
     );
@@ -205,7 +207,7 @@ export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/pro
     <div className="wrap">
       <PageHead
         title="Sources"
-        sub={`Pages AI cites for ${project.name}’s questions over the last 30 days, who they help, and what to fix on ${project.domain ?? 'its site'}.`}
+        sub={`Pages AI cites for ${project.name}’s questions over the ${daysWords(snapshot, now)}, who they help, and what to fix on ${project.domain ?? 'its site'}.`}
       />
       <nav className="tabs" aria-label="Sources">
         {SOURCE_TABS.map((name) => (

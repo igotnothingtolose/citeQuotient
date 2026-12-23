@@ -9,6 +9,7 @@ import {
 import { askedOf, fixPill, modelsWords } from '../../lib/sources/gaps';
 import { fetchOpenFixes, pageWords, siteWords } from '../../lib/sources/reads';
 import { nextSiteCheck } from '../../lib/sources/site-check';
+import { daysWords } from '../../lib/sources/sites';
 import { formatDay, formatDays } from '../../lib/format';
 import { table } from '../tracking/table';
 import { fakeDb } from '../workspaces/fake-db';
@@ -77,6 +78,15 @@ describe('the words around the counts', () => {
     expect(formatDays('2026-12-20', '2027-01-19')).toBe('20 Dec 2026 to 18 Jan 2027');
     expect(formatDay('2026-12-20', NOW)).toBe('20 Dec');
     expect(formatDay('2027-01-10', NOW)).toBe('10 Jan 2027');
+  });
+
+  it('counts “the last 30 days” while the counts go on, and names the days once they stand still', () => {
+    // A weekly check that closed two days late: counted until its next.
+    expect(daysWords({ window_to: '2026-12-06' }, new Date('2026-12-14T10:00:00Z'))).toBe('last 30 days');
+    expect(daysWords({ window_to: '2026-12-06' }, new Date('2026-12-16T00:00:00Z'))).toBe(
+      '30 days to 5 Dec 2026',
+    );
+    expect(daysWords(null, NOW)).toBe('last 30 days');
   });
 
   it('names a page by its title without the site’s name, or by its address', () => {

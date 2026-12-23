@@ -198,14 +198,14 @@ export async function fetchSiteCheck(
 /** A fix as the Sources screen points to it: from its page or its finding, by its status. */
 export type FixOfSource = Pick<
   FixRow,
-  'id' | 'status' | 'source_page_id' | 'finding' | 'won_at' | 'created_at'
+  'id' | 'status' | 'source_page_id' | 'finding' | 'brief_at' | 'won_at' | 'created_at'
 >;
 
 export const fetchFixesOfSources = (supabase: AppSupabase, projectId: string): Promise<FixOfSource[]> =>
   all('fixes', (from, to) =>
     supabase
       .from('fixes')
-      .select('id, status, source_page_id, finding, won_at, created_at')
+      .select('id, status, source_page_id, finding, brief_at, won_at, created_at')
       .eq('project_id', projectId)
       .order('created_at', { ascending: false })
       .order('id')

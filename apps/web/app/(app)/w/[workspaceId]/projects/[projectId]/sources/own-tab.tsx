@@ -13,12 +13,15 @@ export function OwnTab({
   domain,
   share,
   lines,
+  days,
   windows,
 }: {
   tab: TabOf;
   domain: string | null;
   share: CitationShare;
   lines: readonly OwnLine[];
+  /** "last 30 days", or the days they were for a client nobody checks any more. */
+  days: string;
   /** How many answers each window had. */
   windows: string;
 }) {
@@ -32,7 +35,7 @@ export function OwnTab({
           <div className="d">{share.basis}</div>
         </div>
         <div className="stat">
-          <div className="k">Pages cited, last 30 days</div>
+          <div className="k">Pages cited, {days}</div>
           <div className="v">{formatCount(lines.length)}</div>
           <div className="d">on {domain ?? `${brand}’s sites`}</div>
         </div>

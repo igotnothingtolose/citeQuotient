@@ -218,7 +218,7 @@ describe('the pages the schedule reads (sections 4.1 and 4.2)', () => {
 });
 
 describe('the monthly check of a client’s site (section 4.4)', () => {
-  it('is asked for from the 1st, once a month, for active projects of an earlier month', async () => {
+  it('is asked for from the 1st, once a month, for tracked projects of an earlier month', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const c = await customer(tx);
       await tx`delete from public.site_checks where project_id = ${c.rows.projectId}`;
@@ -245,6 +245,12 @@ describe('the monthly check of a client’s site (section 4.4)', () => {
       expect(await file('2027-02-01T00:00:00Z')).toBe(3);
       await tx`delete from public.source_requests where project_id = ${c.rows.projectId}`;
       await tx`update public.projects set status = 'paused' where id = ${c.rows.projectId}`;
+      expect(await file('2027-03-01T00:00:00Z')).toBe(0);
+      await tx`update public.projects set status = 'active' where id = ${c.rows.projectId}`;
+      await tx`
+        update public.workspaces
+        set plan_id = 'trial', plan_started_at = now() - interval '20 days', plan_ends_at = now() - interval '6 days'
+        where id = ${c.ws.id}`;
       expect(await file('2027-03-01T00:00:00Z')).toBe(0);
     });
   });

@@ -343,7 +343,7 @@ describe('when a project is counted again', () => {
       // Its metrics say which questions a rival wins, so they come first.
       expect(await due(NOW)).toBeUndefined();
       await settleMetrics(tx, c, NOW);
-      expect(await due(NOW)).toEqual({ ...c.project, active: true });
+      expect(await due(NOW)).toEqual({ ...c.project, tracked: true });
 
       await computeSources(tx, c.rows.projectId, NOW);
       expect(await due(after(NOW, HOUR_MS))).toBeUndefined();
@@ -361,10 +361,60 @@ describe('when a project is counted again', () => {
       expect(await due(new Date('2027-01-08T12:00:00Z'))).toBeUndefined();
       expect(await due(new Date('2027-01-09T12:00:00Z'))).toBeDefined();
 
+      // Paused, its days stand still; what is edited still counts.
       await tx`update public.projects set status = 'paused' where id = ${c.rows.projectId}`;
-      expect(await due(new Date('2027-01-09T12:00:00Z'))).toMatchObject({ active: false });
-      await tx`update public.projects set status = 'archived' where id = ${c.rows.projectId}`;
       expect(await due(new Date('2027-01-09T12:00:00Z'))).toBeUndefined();
+      await requestMetricWeeks(tx, c.project, ['2026-11-09'], 'test');
+      await settleMetrics(tx, c, new Date('2027-01-09T12:00:00Z'));
+      expect(await due(new Date('2027-01-09T13:00:00Z'))).toEqual({ ...c.project, tracked: false });
+      await tx`update public.projects set status = 'archived' where id = ${c.rows.projectId}`;
+      expect(await due(new Date('2027-01-09T13:00:00Z'))).toBeUndefined();
+    });
+  });
+
+  it('keeps the days of a client nobody checks any more, until it goes on (S12-43)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const c = await customer(tx);
+      const counted = async () => {
+        const [days] = await tx<{ from: string; to: string }[]>`
+          select to_char(window_from, 'YYYY-MM-DD') as "from", to_char(window_to, 'YYYY-MM-DD') as "to"
+          from public.source_snapshots where project_id = ${c.rows.projectId}`;
+        return { days, sites: await sitesOf(tx, c), pages: await pagesOf(tx, c) };
+      };
+      await answered(tx, c);
+      await computeSources(tx, c.rows.projectId, NOW);
+      const then = await counted();
+      expect(then.days).toEqual({ from: '2026-11-06', to: '2026-12-06' });
+
+      // Its trial is over: tracking stops and the data is kept (S07-04).
+      const spring = new Date('2027-03-01T10:00:00Z');
+      await tx`
+        update public.workspaces
+        set plan_id = 'trial', plan_started_at = now() - interval '20 days', plan_ends_at = now() - interval '6 days'
+        where id = ${c.ws.id}`;
+      await computeSources(tx, c.rows.projectId, spring);
+      expect(await counted()).toEqual(then);
+      await tx`update public.workspaces set plan_id = 'growth', plan_ends_at = null where id = ${c.ws.id}`;
+      await tx`update public.projects set status = 'paused' where id = ${c.rows.projectId}`;
+      await computeSources(tx, c.rows.projectId, spring);
+      expect(await counted()).toEqual(then);
+
+      // A check that closed after the last count, or before any, still counts.
+      await fillCheck(tx, c.project, {
+        promptId: c.rows.promptId,
+        at: '2026-12-08T06:00:00Z',
+        runs: everyRun(() => ({ names: [c.pipeloop], cites: [webCitation(LIST)] })),
+      });
+      for (const before of ['a count', 'none']) {
+        if (before === 'none')
+          await tx`delete from public.source_snapshots where project_id = ${c.rows.projectId}`;
+        await computeSources(tx, c.rows.projectId, spring);
+        expect((await counted()).days, before).toEqual({ from: '2026-11-09', to: '2026-12-09' });
+      }
+
+      await tx`update public.projects set status = 'active' where id = ${c.rows.projectId}`;
+      await computeSources(tx, c.rows.projectId, spring);
+      expect(await counted()).toMatchObject({ days: { from: '2027-01-31', to: '2027-03-02' }, sites: [] });
     });
   });
 });

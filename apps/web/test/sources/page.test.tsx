@@ -8,6 +8,7 @@ import { rate, row } from '../tracking/rows';
 import { table } from '../tracking/table';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import {
+  ALTERNATIVES,
   BASE,
   BRISKLY,
   CORVANA,
@@ -216,8 +217,15 @@ describe('pages that list rivals, not you (F5-04 to F5-06, F5-13)', () => {
 
   it('shows the fix a page has instead of making another, and what was asked of the worker', async () => {
     fixes(
-      fix(1, { source_page_id: LISTICLE.id, status: 'in_progress' }),
-      fix(2, { source_page_id: REDDIT.id, status: 'won', won_at: '2026-11-13T09:00:00Z' }),
+      fix(1, { source_page_id: LISTICLE.id, status: 'in_progress', brief_at: '2026-12-02T09:00:00Z' }),
+      fix(2, {
+        source_page_id: REDDIT.id,
+        status: 'won',
+        brief_at: '2026-10-02T09:00:00Z',
+        won_at: '2026-11-13T09:00:00Z',
+      }),
+      // Its brief is still being written.
+      fix(3, { source_page_id: ALTERNATIVES.id }),
     );
     requests(
       request({ id: 'r1', page_id: LISTICLE.id }),
@@ -243,6 +251,7 @@ describe('pages that list rivals, not you (F5-04 to F5-06, F5-13)', () => {
     const listicle = card(html, 'Top 10 CRM tools for Indian SMEs');
     expect(listicle).toContain(`href="${BASE}/fixes?fix=${fixId(1)}"`);
     expect(text(listicle)).toContain('Fix: In progress');
+    expect(text(listicle)).toContain('Suggested: Pitch for inclusion; brief ready');
     expect(listicle).not.toContain('value="fix"');
     expect(text(listicle)).toContain('Checking again…');
     // Won once, and in the list again: another fix can be made, beside the one won.
@@ -252,7 +261,11 @@ describe('pages that list rivals, not you (F5-04 to F5-06, F5-13)', () => {
     expect(text(thread)).toContain(
       'Checked again without an answer: The site did not answer in time. We try again.',
     );
-    expect(text(card(html, 'PipeLoop alternatives'))).not.toContain('We try again');
+    expect(text(thread)).not.toContain('brief ready');
+    const alternatives = card(html, 'PipeLoop alternatives');
+    expect(text(alternatives)).toContain('Fix: To do');
+    expect(text(alternatives)).toMatch(/Suggested: Request a listing and offer a demo account(?!;)/);
+    expect(text(alternatives)).not.toContain('We try again');
   });
 
   it('lists the 20 strongest of 60 gaps and keeps the rest in the archive (F5-06, F5-14)', async () => {
@@ -407,6 +420,29 @@ describe('your cited pages (F5-03)', () => {
     expect(page).toContain('Pages cited, last 30 days 3 on corvana.com');
     expect(page).toContain('These 30 days have 576 valid answers and the 30 before had 576');
     expect(html).toContain(`href="${BASE}/answers?source=${pageId(12)}"`);
+  });
+
+  it('says which days it counted once a client is not tracked any more (S12-43)', async () => {
+    projects.requireProject.mockResolvedValue({
+      id: P,
+      name: 'Corvana CRM',
+      market: 'IN',
+      language: 'en',
+      status: 'paused',
+      domain: 'corvana.com',
+      activePrompts: 14,
+      nonBrandedPrompts: 12,
+    });
+    vi.setSystemTime(new Date('2027-02-20T10:00:00Z'));
+    const own = text(await render({ tab: 'own' }));
+    expect(own).toContain('Corvana CRM’s questions over the 30 days to 5 Dec 2026, who they help');
+    expect(own).toContain('Pages cited, 30 days to 5 Dec 2026 3 on corvana.com');
+    expect(own).not.toContain('last 30 days');
+    expect(text(await render({ tab: 'check' }))).toContain(
+      'Last run 1 Dec 2026; no next one while the client is paused.',
+    );
+    db.on('site_checks', 'select', table([]));
+    expect(text(await render({ tab: 'check' }))).toContain('It does not run while the client is paused.');
   });
 
   it('colours a change only when it is a real one (DR-02)', async () => {

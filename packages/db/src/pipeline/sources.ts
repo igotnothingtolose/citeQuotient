@@ -253,25 +253,30 @@ const OTHER_BRAND_ANSWERS = 2;
 const KEY_BYTES = 2_000;
 const fits = (key: string): boolean => Buffer.byteLength(key) <= KEY_BYTES;
 
+/** Whether project `p` is still checked: not paused, in a workspace whose plan tracks (F8-08). */
+export const isTracked = (db: Db) =>
+  db`(p.status = 'active' and private.plan_allows_tracking(p.workspace_id))`;
+
 export interface DueSources {
   readonly projectId: string;
   readonly workspaceId: string;
-  /** Not paused: only then does the schedule read pages for it. */
-  readonly active: boolean;
+  /** Still checked: only then does the schedule read pages for it. */
+  readonly tracked: boolean;
 }
 
 /**
  * The projects whose counts may have changed: never counted since their first check closed; or, not
- * within the last three hours, new metrics, an edited question, a page to read again, or a check that
- * has left one of the two windows. A project waits while its metrics are being computed, because they
- * say which questions a rival wins.
+ * within the last three hours, new metrics, an edited question, or, while they are tracked, a page to
+ * read again or a check that has left one of the two windows. A project waits while its metrics are
+ * being computed, because they say which questions a rival wins.
  */
 export async function sourcesDue(db: Db, now: Date, limit: number): Promise<DueSources[]> {
   const { current } = sourceWindows(now);
-  const rows = await db<{ project_id: string; workspace_id: string; active: boolean }[]>`
-    select p.id as project_id, p.workspace_id, p.status = 'active' as active
+  const rows = await db<{ project_id: string; workspace_id: string; tracked: boolean }[]>`
+    select p.id as project_id, p.workspace_id, t.tracked
     from public.projects p
     join public.workspaces w on w.id = p.workspace_id and w.status = 'active'
+    cross join lateral (select ${isTracked(db)} as tracked) t
     left join public.source_snapshots s on s.project_id = p.id
     where p.kind = 'tracking' and p.status <> 'archived'
       and exists (select 1 from public.brands b
@@ -287,24 +292,46 @@ export async function sourcesDue(db: Db, now: Date, limit: number): Promise<DueS
                   where r.project_id = p.id and r.finished_at > s.computed_at)
           or exists (select 1 from public.prompts q
                      where q.project_id = p.id and q.superseded_at > s.computed_at)
-          or (p.status = 'active' and exists (
-                select 1 from public.source_pages g
-                where g.project_id = p.id and g.recheck_at <= ${iso(now)}::timestamptz and g.answers > 0
-                  and g.names_us_at is null))
-          or exists (select 1 from public.checks c
+          or (t.tracked and (
+                exists (select 1 from public.source_pages g
+                        where g.project_id = p.id and g.recheck_at <= ${iso(now)}::timestamptz and g.answers > 0
+                          and g.names_us_at is null)
+                or exists (
+                     select 1 from public.checks c
                      where c.project_id = p.id and c.status <> 'open' and (
                        (c.scheduled_for >= s.window_from::timestamp at time zone 'UTC'
                         and c.scheduled_for < ${startOf(current.from)}::timestamptz)
                        or (c.scheduled_for >= (s.window_from - ${SOURCE_DAYS}::int)::timestamp at time zone 'UTC'
-                           and c.scheduled_for < (${current.from}::date - ${SOURCE_DAYS}::int)::timestamp at time zone 'UTC')))
+                           and c.scheduled_for < (${current.from}::date - ${SOURCE_DAYS}::int)::timestamp at time zone 'UTC')))))
       end
     order by s.computed_at nulls first, p.id
     limit ${limit}`;
   return rows.map((row) => ({
     projectId: row.project_id,
     workspaceId: row.workspace_id,
-    active: row.active,
+    tracked: row.tracked,
   }));
+}
+
+/**
+ * The 30 days a project's sources are counted over, and the 30 before them. They end today while it is
+ * tracked. Paused, or once its plan has ended, it gets no new answers, so they end where its last count
+ * or its last check was, and what its agency works from stays as it was (S12-43).
+ */
+export async function projectSourceWindows(
+  db: Db,
+  projectId: string,
+  now: Date,
+): Promise<ReturnType<typeof sourceWindows>> {
+  const [row] = await db<{ day: string | null }[]>`
+    select to_char(greatest(
+             (select s.window_to - 1 from public.source_snapshots s where s.project_id = p.id),
+             (select (max(c.scheduled_for) at time zone 'UTC')::date from public.checks c
+              where c.project_id = p.id and c.status <> 'open')), 'YYYY-MM-DD') as day
+    from public.projects p
+    where p.id = ${projectId} and not ${isTracked(db)}`;
+  const day = row?.day ? new Date(startOf(row.day)) : now;
+  return sourceWindows(day < now ? day : now);
 }
 
 interface SiteRow {
@@ -348,9 +375,10 @@ export interface ComputedSources {
 /**
  * Counts what a project's answers of the last 30 days cite, with the metric layer, and stores it
  * (sections 4.1 and 4.3): every site with how often its answers name the client, the pages of others
- * with their priority, and the client's own pages with the 30 days before. `keyOf` says when two
- * addresses are one page; `noise` is what the verdicts on the own pages' changes are tested with. Null
- * for a project without a client brand.
+ * with their priority, and the client's own pages with the 30 days before. A project that is not
+ * tracked any more keeps the days of its last count. `keyOf` says when two addresses are one page;
+ * `noise` is what the verdicts on the own pages' changes are tested with. Null for a project without a
+ * client brand.
  */
 export async function computeSources(
   db: Db,
@@ -362,7 +390,7 @@ export async function computeSources(
   const project = await metricProject(db, projectId);
   if (!project || project.clientBrandId === null) return null;
   const client = project.clientBrandId;
-  const { current, previous } = sourceWindows(now);
+  const { current, previous } = await projectSourceWindows(db, projectId, now);
   const daysOf = ({ from, to }: DayWindow) => ({ from: new Date(startOf(from)), to: new Date(startOf(to)) });
   const runs = await sourceRuns(db, projectId, { ...daysOf(current), citations: 'all', brands: 'all' });
   const before = await sourceRuns(db, projectId, { ...daysOf(previous), citations: 'own', brands: 'none' });

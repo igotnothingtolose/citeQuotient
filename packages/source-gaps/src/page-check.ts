@@ -77,7 +77,7 @@ export interface SourcePageCheck {
   /** Why it was not checked, or why nobody is sure. */
   readonly reason: string | null;
   readonly kind: 'page' | 'video' | 'pdf';
-  /** The rivals it names, in the page's order, then the other brands. */
+  /** The rivals it names, in the page's order, then the other brands; not one it offers alternatives to. */
   readonly named: readonly NamedBrand[];
   /** The words that prove it, exactly as the page has them. */
   readonly snippet: string | null;
@@ -191,6 +191,7 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
     // Who the title and the main text name for certain, and what may be a name.
     let clientAt: { part: Part; span: Span } | null = null;
     const rivalsAt = new Map<string, { part: Part; span: Span }>();
+    const titled = new Map<string, readonly Span[]>();
     const others: NamedBrand[] = [];
     const rivalSpans: (readonly Span[])[] = [];
     const maybeClient: Passage[] = [];
@@ -211,6 +212,7 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
           // The text proves more than the title does.
           if (rivalsAt.get(brandId)?.part.where !== 'main text') rivalsAt.set(brandId, { part, span });
           if (part.where === 'main text') rivalSpans.push(spans);
+          else titled.set(brandId, spans);
         } else if (
           others.length < MAX_OTHERS &&
           !others.some((other) => other.name === otherNames.get(brandId))
@@ -225,10 +227,14 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
       }
     }
     // In the page's own order, those the text names before those only the title does.
-    const inOrder = [...rivalsAt].sort(
+    const everyRival = [...rivalsAt].sort(
       ([, a], [, b]) =>
         Number(a.part.where === 'title') - Number(b.part.where === 'title') || a.span.start - b.span.start,
     );
+    // "PipeLoop alternatives" stands beside whom it offers, which is not PipeLoop.
+    const replaced = replacedIn(title, titled);
+    const offered = everyRival.filter(([id]) => !replaced.has(id));
+    const inOrder = offered.length > 0 ? offered : everyRival;
     const rivals = inOrder.map(([id]) => ({ id, name: rivalNames.get(id) ?? '' }));
     const first = inOrder[0]?.[1];
     const proof = first
@@ -335,6 +341,21 @@ export function sourcePageChecker(brands: SourceBrands): (page: SourcePage) => P
       proof,
     };
   };
+}
+
+const INSTEAD = String.raw`(?:alternatives?|competitors?|विकल्प|vikalp)`;
+const INSTEAD_OF = new RegExp(String.raw`(?:^|[^\p{L}\p{M}])${INSTEAD}\s+(?:to|of|for)\s+(?:the\s+)?$`, 'iu');
+const ITS_ALTERNATIVES = new RegExp(
+  String.raw`^(?:['’]s)?(?:[\s-]+[\p{L}\p{M}\p{N}]+){0,2}[\s-]+${INSTEAD}(?![\p{L}\p{M}])`,
+  'iu',
+);
+
+/** The rivals a title offers alternatives to: "Alternatives to PipeLoop", "PipeLoop CRM alternatives". */
+function replacedIn(title: string, rivals: ReadonlyMap<string, readonly Span[]>): ReadonlySet<string> {
+  const those = (is: (span: Span) => boolean): Set<string> =>
+    new Set([...rivals].flatMap(([id, spans]) => (spans.some(is) ? [id] : [])));
+  const named = those(({ start }) => INSTEAD_OF.test(title.slice(0, start)));
+  return named.size > 0 ? named : those(({ end }) => ITS_ALTERNATIVES.test(title.slice(end)));
 }
 
 const siteOf = (url: string): string => {
