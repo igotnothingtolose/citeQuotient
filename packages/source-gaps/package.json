@@ -1,0 +1,27 @@
+{
+  "name": "@cq/source-gaps",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Source gaps and fixes (step 12): the check of a cited page, the monthly check of the client's own site, the fixes it proposes, and the briefs. Pure functions, no I/O.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./stored": "./src/stored.ts",
+    "./words": "./src/words.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cq/audit": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@cq/extraction": "workspace:*",
+    "@cq/onboarding": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

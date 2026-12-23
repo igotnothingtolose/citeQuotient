@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./branding": "./src/view/brand.tsx",
+    "./crawlers": "./src/crawlers.ts",
     "./questions": "./src/questions.ts",
     "./report.css": "./src/report.css",
     "./sample": "./src/sample.ts",
