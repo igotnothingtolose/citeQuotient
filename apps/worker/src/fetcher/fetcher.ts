@@ -46,6 +46,11 @@ const ACCEPT = 'text/html,application/xhtml+xml;q=0.9,text/plain;q=0.8,*/*;q=0.5
 const PASSING = new Set(['timeout', 'unreachable', 'server_error', 'rate_limited', 'robots_unreachable']);
 const VIDEO_EXTENSION = /\.(?:mp4|m4v|mov|webm|mkv|avi|wmv|flv|mpe?g|3gp|ogv)$/i;
 
+/** Whether a page that was not read may be readable soon: the fetcher kept the failure for an hour, not a day. */
+export const mayPass = (page: Pick<StoredPage, 'status' | 'fetched_at' | 'expires_at'>): boolean =>
+  page.status === 'not_checked' &&
+  new Date(page.expires_at).getTime() - new Date(page.fetched_at).getTime() <= RETRY_KEEP_MS;
+
 /** Where the fetcher keeps pages, robots.txt files, its log and usage: Postgres in the worker. */
 export interface PageStore {
   cachedPage(normalizedUrl: string, now: Date): Promise<StoredPage | null>;

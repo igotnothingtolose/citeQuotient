@@ -10,7 +10,7 @@ import {
   type SiteCheckKind,
 } from '@cq/onboarding';
 import { isPublicAddress, type AddressPolicy } from '../fetcher/address';
-import { fetchPage, type FetcherDeps } from '../fetcher/fetcher';
+import { fetchPage, mayPass, type FetcherDeps } from '../fetcher/fetcher';
 
 /**
  * The domain and rival checks (step 07 section 4.2; F8-02, F8-03): read the input, look the host
@@ -105,6 +105,11 @@ export const SETUP_PAGE_MAX_AGE_MS = 60_000;
 /** A page as read, with its structured data (JSON-LD), where an audit looks for FAQ markup. */
 export interface PageRead extends HomePageRead {
   readonly jsonLd?: readonly unknown[];
+  /** When it was read, and its own `Last-Modified`, by which a site check dates it (step 12). */
+  readonly fetchedAt?: Date;
+  readonly lastModified?: Date | null;
+  /** It could not be read, for a reason that may be gone within the hour. */
+  readonly passing?: boolean;
 }
 
 /**
@@ -151,6 +156,9 @@ export function fetcherPageReader(fetcher: FetcherDeps, maxAgeMs: number): Setup
       title: stored.title,
       text: stored.text,
       jsonLd: stored.json_ld,
+      fetchedAt: new Date(stored.fetched_at),
+      lastModified: stored.last_modified === null ? null : new Date(stored.last_modified),
+      passing: mayPass(stored),
     };
   };
 }

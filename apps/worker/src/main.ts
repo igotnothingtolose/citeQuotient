@@ -31,6 +31,8 @@ import {
   type SiteCheckDeps,
 } from './setup/site-check';
 import { checkNames, FACTS_PAGE_MAX_AGE_MS, suggestFacts, type SuggestDeps } from './setup/suggest';
+import type { SourceDeps } from './sources/deps';
+import { countSources, sourceWorkJob } from './sources/sources';
 import { startWorker } from './worker';
 
 // Validate the environment first: a misconfigured worker exits with status 1 (step 01 section 4.6).
@@ -166,6 +168,17 @@ const auditsDue = auditsJob({
   product: { name: PRODUCT.name, url: new URL('/sign-up', appUrl).href },
 });
 
+// Source gaps and the fix list (step 12): the pages the answers cite and the client's own site through
+// the page fetcher, doubtful passages and facts to the extraction model, briefs to Claude Sonnet.
+const sources: SourceDeps = {
+  db,
+  fetcher,
+  resolve: siteChecks.resolve,
+  models,
+  now: () => new Date(),
+  log: console,
+};
+
 const setupDue = setupJob({
   db,
   checkSite: (request) => checkSite(siteChecks, request),
@@ -183,6 +196,8 @@ try {
       fetchPage: (data) => fetchPageJob(fetcher, data),
       setupDue,
       screenshotsDue,
+      sourcesDue: () => countSources(sources),
+      sourceWorkDue: sourceWorkJob(sources),
       auditsDue,
       models,
       report: (error, where) => {

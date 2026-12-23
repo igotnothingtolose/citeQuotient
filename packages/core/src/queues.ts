@@ -26,8 +26,8 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   submit: 'Post tasks to DataForSEO, up to 100 a call',
   collect: 'Fetch finished tasks after a pingback or a sweep',
   extract: 'Match aliases and run the LLM pass on each answer',
-  metrics: 'Compute and store metrics for a finished check',
-  fetch: 'Fetch cited and client pages',
+  metrics: 'Compute and store metrics for a finished check, and count what its answers cite',
+  fetch: 'Fetch cited and client pages, and write the briefs of fixes',
   report: 'Run instant audits, freeze snapshots and render report PDFs',
   alert: 'Run the alert rules after a check',
   'billing-sync': 'Sync subscriptions and usage with the payment providers',
@@ -70,12 +70,19 @@ export const JOB_NAMES = {
   metricsDue: 'metrics-due',
   /** metrics, monthly: re-estimate the noise parameters from the tracked weekly checks (F7-10). */
   noiseEstimate: 'noise-estimate',
+  /**
+   * metrics, every minute: count what the answers cite for projects with new metrics, ask for the pages
+   * and the client sites due to be read, and measure the fixes being watched (step 12).
+   */
+  sourcesDue: 'sources-due',
   /** fetch: one page for the page fetcher. */
   fetchPage: 'fetch-page',
   /** fetch, every 2 seconds: guided setup's domain and rival checks, filed by the web app (step 07). */
   setupDue: 'setup-due',
   /** fetch, every 5 seconds: the screenshots members asked for on the evidence card (step 09). */
   screenshotsDue: 'screenshots-due',
+  /** fetch, every 3 seconds: the cited pages, client sites and briefs asked for (step 12). */
+  sourceWorkDue: 'source-work-due',
   /**
    * report, every 3 seconds: what each instant audit needs next, from drafting its questions to
    * publishing its report (step 10). Step 13 adds the monthly reports' job.
