@@ -115,6 +115,9 @@ interface Outcome {
   readonly finalUrl: string;
   readonly title: string | null;
   readonly text: string | null;
+  /** What reader mode leaves out, and the page's own `Last-Modified`: from our own fetch only (step 12). */
+  readonly otherText: string | null;
+  readonly lastModified: string | null;
   readonly jsonLd: readonly unknown[];
   readonly truncated: boolean;
   readonly bytes: number;
@@ -183,6 +186,8 @@ export async function fetchPage(deps: FetcherDeps, request: FetchPageRequest): P
       content_type: outcome.contentType,
       title: outcome.title,
       text: outcome.status === 'not_checked' ? null : outcome.text,
+      other_text: outcome.status === 'not_checked' ? null : outcome.otherText,
+      last_modified: outcome.status === 'not_checked' ? null : outcome.lastModified,
       json_ld: outcome.jsonLd,
       truncated: outcome.truncated,
       bytes: outcome.bytes,
@@ -364,6 +369,8 @@ function classify(result: GetResult, elapsedMs: number): Outcome {
     finalUrl: result.url.href,
     title: null,
     text: null,
+    otherText: null,
+    lastModified: null,
     jsonLd: [],
     truncated: false,
     bytes: 0,
@@ -385,6 +392,7 @@ function classify(result: GetResult, elapsedMs: number): Outcome {
     ...base,
     httpStatus: status,
     contentType,
+    lastModified: httpDate(headers['last-modified']),
     bytes: body.length,
     truncated: result.truncated,
   };
@@ -427,9 +435,16 @@ function classify(result: GetResult, elapsedMs: number): Outcome {
     status: 'ok',
     title: page.title,
     text: page.text,
+    otherText: page.otherText,
     jsonLd: page.jsonLd,
     keepMs: PAGE_KEEP_MS,
   };
+}
+
+/** A header's date as it is stored; what is no date says nothing. */
+function httpDate(value: string | undefined): string | null {
+  const at = Date.parse(value ?? '');
+  return Number.isNaN(at) ? null : new Date(at).toISOString();
 }
 
 // Content Parsing ----------------------------------------------------------------------------------
@@ -511,6 +526,8 @@ async function contentParsingAttempt(
     finalUrl: url,
     title: read?.title ?? null,
     text: read?.ok ? read.text : null,
+    otherText: null,
+    lastModified: null,
     jsonLd: [],
     truncated: false,
     bytes: read?.ok ? Buffer.byteLength(read.text) : 0,

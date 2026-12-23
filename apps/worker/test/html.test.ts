@@ -138,6 +138,83 @@ describe('reader mode (SP-25)', () => {
   });
 });
 
+describe('what reader mode leaves out (step 12: a page is not said to leave out a name it holds)', () => {
+  const lines = (body: string) => readHtml(`<html><body>${body}</body></html>`).otherText?.split('\n') ?? [];
+  const FILLER = `<p>${'A long guide to choosing a CRM. '.repeat(10)}</p>`;
+
+  it('keeps menus, sidebars, comments and footers apart from the main text, one piece to a line', () => {
+    const page = readHtml(ARTICLE);
+    const left = page.otherText?.split('\n') ?? [];
+    for (const piece of [
+      'Home Blog',
+      'Products',
+      'Pricing',
+      'We use cookies.',
+      'Accept',
+      'Related: Other post',
+      'Share Tweet Mail',
+      '© Example 2026 · Terms',
+    ])
+      expect(left).toContain(piece);
+    for (const kept of ['Fast setup', 'Our pick', 'Plan', 'track', 'color']) {
+      expect(page.otherText).not.toContain(kept);
+    }
+  });
+
+  it('keeps the replies of a thread whole', () => {
+    expect(
+      lines(
+        `<main><h1>Which CRM?</h1>${FILLER}</main>` +
+          '<div class="comments"><p>We moved to <a href="https://pipeloop.com/x">PipeLoop</a>, and it works.</p>' +
+          '<p>Briskly for us.</p></div>',
+      ),
+    ).toEqual(['We moved to PipeLoop, and it works.', 'Briskly for us.', 'link: pipeloop.com']);
+  });
+
+  it('says what images show: their label and their file’s name, those in tables first', () => {
+    expect(
+      lines(
+        `<main>${FILLER}<img src="/hero.jpg" alt="A team">` +
+          '<img src="data:image/gif;base64,R0lGOD" data-src="https://cdn.example.com/a/corvana_logo-2x.png?w=64">' +
+          '<img src="/_next/image?url=%2Flogos%2Fbriskly.svg&w=64" alt=""><img src="/8f1c.png">' +
+          '<table><tr><th>Feature</th><th><img alt="Logo" src="/img/pipeloop.svg"></th></tr></table>' +
+          '<svg aria-label="Salesmint"></svg><svg><title>Ledgerly</title><path d="M0 0"/></svg></main>',
+      ),
+    ).toEqual([
+      'image: Logo · pipeloop.svg',
+      'image: A team · hero.jpg',
+      'image: corvana_logo-2x.png',
+      'image: briskly.svg',
+      'image: Salesmint',
+      'image: Ledgerly',
+    ]);
+  });
+
+  it('says where links lead: the other site, and the path of a link without words', () => {
+    expect(
+      lines(
+        `<main>${FILLER}<p><a href="https://www.corvana.com/pricing?ref=1">See prices</a> and ` +
+          '<a href="/about">about us</a> or <a href="mailto:a@b.example">write</a>.</p>' +
+          '<a href="/go/corvana"><img src="/1.png"></a><a href="https://corvana.com/" aria-label="Corvana"></a></main>',
+      ),
+    ).toEqual(['image: Corvana', 'link: corvana.com', 'link: /go/corvana']);
+  });
+
+  it('keeps no more than it needs, and nothing when there is nothing', () => {
+    expect(readHtml(`<html><body><p>Only this.</p></body></html>`).otherText).toBeNull();
+    const long = readHtml(
+      `<main>${FILLER}</main><footer>${Array.from({ length: 5000 }, (_, i) => `<p>Line number ${i} of many</p>`).join('')}` +
+        `${Array.from({ length: 2000 }, (_, i) => `<img alt="Picture number ${i}">`).join('')}</footer>`,
+    ).otherText;
+    expect(long?.length).toBeLessThanOrEqual(36_000);
+    expect(long).toContain('image: Picture number 1');
+    // Said twice, kept once.
+    expect(
+      lines(`<main>${FILLER}</main><nav><a href="/a">Home</a></nav><footer><p>Home</p></footer>`),
+    ).toEqual(['Home']);
+  });
+});
+
 describe('character references and character sets', () => {
   it('decodes numeric and common named references, and leaves unknown names alone', () => {
     expect(decodeEntities('&lt;b&gt; &amp; &#169; &#xA9; &eacute; &rsquo; &#150; &notaname; &amp')).toBe(
