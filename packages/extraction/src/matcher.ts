@@ -179,13 +179,20 @@ export class AliasMatcher {
     });
     const accepted: Candidate[] = [];
     const review: ReviewItem[] = [];
+    const onSpan = new Map<string, Candidate[]>();
+    for (const candidate of candidates) {
+      const key = `${candidate.start}:${candidate.end}`;
+      const same = onSpan.get(key);
+      if (same) same.push(candidate);
+      else onSpan.set(key, [candidate]);
+    }
 
     for (const candidate of leftmostLongest(candidates)) {
       const { pattern, start, end } = candidate;
       const span = originalRange(text, start, end);
       // A name two tracked brands share could be either: each goes to review, for the LLM pass or
       // a person to settle.
-      const sharing = candidates.filter((other) => other.start === start && other.end === end);
+      const sharing = onSpan.get(`${start}:${end}`) ?? [candidate];
       const brandIds = [...new Set(sharing.map((other) => other.pattern.brandId))];
       if (brandIds.length > 1) {
         for (const brandId of brandIds) {

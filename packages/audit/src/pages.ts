@@ -76,14 +76,28 @@ export function pageChecker(brands: PageMatcher): (page: PageText) => PageCheck 
   };
 }
 
+/** A page can be one line of a million characters: this much of it is looked at on each side of a match. */
+const AROUND_CHARS = 2_000;
+
+/** The line some words stand on, as far as it is near them, and where that starts in the text. */
+export function lineAround(
+  text: string,
+  start: number,
+  end: number,
+): { readonly line: string; readonly from: number } {
+  const before = text.slice(Math.max(0, start - AROUND_CHARS), start);
+  const after = text.slice(end, end + AROUND_CHARS);
+  const from = start - before.length + before.lastIndexOf('\n') + 1;
+  const nextBreak = after.indexOf('\n');
+  return { line: text.slice(from, end + (nextBreak < 0 ? after.length : nextBreak)), from };
+}
+
 /**
  * The words around a match, word for word: its own line, or the part of the line nearest the match
  * when the line is long, cut at spaces with an ellipsis where something was left out.
  */
 export function snippetAround(text: string, start: number, end: number, limit = SNIPPET_CHARS): string {
-  const lineStart = text.lastIndexOf('\n', start - 1) + 1;
-  const nextBreak = text.indexOf('\n', end);
-  const line = text.slice(lineStart, nextBreak < 0 ? text.length : nextBreak);
+  const { line, from: lineStart } = lineAround(text, start, end);
   const clean = (value: string): string => value.replace(/\s+/g, ' ').trim();
   if (clean(line).length <= limit) return clean(line);
 

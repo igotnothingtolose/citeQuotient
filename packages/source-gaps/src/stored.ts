@@ -1,6 +1,14 @@
 import { AI_CRAWLERS, CRAWLER_STATUSES } from '@cq/audit/crawlers';
 import type { CrawlerAccess, CrawlerStatus, CrawlerToken, LlmsTxtState } from '@cq/audit/crawlers';
-import { FACT_FIELDS, VERDICTS, claimKey, type FactField, type FixEvidence, type Freshness } from '@cq/core';
+import {
+  FACT_FIELDS,
+  VERDICTS,
+  claimKey,
+  cutText,
+  type FactField,
+  type FixEvidence,
+  type Freshness,
+} from '@cq/core';
 
 /**
  * What the worker stores of a checked page, a site check, a fix's brief and its before and after, and
@@ -118,14 +126,25 @@ export function pathOf(url: string): string {
   }
 }
 
-/** The key of each finding a fix can answer: `fixes.finding`, by which the screen opens the fix. */
+/** Facts that are figures, which a page gives in digits however it words them. */
+export const FIGURE_FIELDS: ReadonlySet<FactField> = new Set(['price', 'founding_year']);
+/** Enough of a fact to tell it from the others. */
+const FACT_KEY_CHARS = 120;
+
+/**
+ * The key of each finding a fix can answer: `fixes.finding`, by which the screen opens the fix. A
+ * contradicted fact is known by the figure the page gives, or, without one, by the fact itself: a model
+ * words what a page says a little differently every month, and that is not another finding.
+ */
 export const FINDING = {
   comparison: 'comparison',
   faq: 'faq',
   crawlers: 'crawlers',
   schema: (type: SchemaType): string => `schema:${type}`,
-  fact: ({ field, says, url }: Pick<FactConflict, 'field' | 'says' | 'url'>): string =>
-    `fact:${field}:${claimKey(field, says)}:${pathOf(url)}`,
+  fact: ({ field, sheet, says, url }: Omit<FactConflict, 'quote'>): string => {
+    const about = claimKey(field, FIGURE_FIELDS.has(field) ? says : sheet);
+    return `fact:${field}:${cutText(about, FACT_KEY_CHARS)}:${pathOf(url)}`;
+  },
   refresh: (url: string): string => `refresh:${pathOf(url)}`,
 } as const;
 
