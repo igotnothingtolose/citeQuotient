@@ -5,7 +5,8 @@
   "description": "Node workers (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync.",
   "type": "module",
   "exports": {
-    "./extract": "./src/extract/extract.ts"
+    "./extract": "./src/extract/extract.ts",
+    "./sources": "./src/sources/index.ts"
   },
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",

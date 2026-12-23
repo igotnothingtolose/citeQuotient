@@ -1,6 +1,6 @@
 # Seed data, the fixture import, the metric commands and the RLS suite
 
-Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11), step 06's metric commands (`pnpm metrics:recompute` and `pnpm noise:estimate`, section 8), the acceptance fixtures of steps 08 and 11 (`pnpm seed:spec`, section 8 of each) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All of them run against the **local** Supabase only.
+Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11), step 06's metric commands (`pnpm metrics:recompute` and `pnpm noise:estimate`, section 8), the acceptance fixtures of steps 08, 11 and 12 (`pnpm seed:spec`, section 8 of each) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All of them run against the **local** Supabase only.
 
 ## Before the first run
 
@@ -65,13 +65,16 @@ With fewer than 4 weeks it says so and stores nothing: verdicts and alerts keep 
 
 ## `pnpm seed:spec`
 
-Needs `pnpm seed` first. Writes the acceptance fixtures of steps 08 and 11 (section 5 of each) so the tracking and Competitors screens can be checked number by number, signed in as `priya@northlight.example`:
+Needs `pnpm seed` first. Writes the acceptance fixtures of steps 08, 11 and 12 (section 5 of each) so the tracking, Competitors, Sources and Fix list screens can be checked number by number, signed in as `priya@northlight.example`:
 
 - **Northlight Digital's four clients**, two weeks each (23 and 30 November 2026): a check per prompt in the project's weekly slot, each with every engine × 3 runs stored as a collected task, an answer with its model label, its link to the check and the project's extraction, then both weeks computed with the metric layer as the metrics job computes them. The week of 30 November shows section 5's numbers: Corvana's overview (mention rate 38.1%, 35.7% to 39.8%, 294 of 300 valid, "+7.3 points, within normal swing"; citation rate 25.6%, "+12.7 points, real change"), its prompt table ("best CRM for small business in India": 2, 0, 3 and 1 of 3), its brand descriptions (PipeLoop 27.9%, 64/32/4%, "simple pipeline" 41) and its branded panel (34 of 35, 97.1%, 71% positive), and the all-clients screen with Halvora first ("down 11.9 points: real change"). `test/spec.test.ts` checks every value of section 5 this way.
 - **Corvana's Competitors page** for the week of 30 November, step 11's section 5: 100 non-branded cells (missing 42, weak 34, strong 13, open 11); PipeLoop 23 gap cells across 14 prompts, ahead in 17 of 24, behind its wins review sites 46%, own site 28% and YouTube 11%; Briskly 15 across 9, ahead in 12 of 21; Salesmint 9 across 6, Corvana ahead in 11 of 18; the winners of the four questions the requirements list; and a new-brand queue of Ledgerly (16 answers, 5.4%, 6 prompts), PipeLoop CRM (12, 4) and SaaSReviewHub (9, 7). The eight other brands its answers name are on the project's ignore list as real brands the agency does not track. Decision S11-13.
+- **Lanternfish Digital**, an agency with one client, for step 12's Sources and Fix list screens: Corvana CRM again, with the same brands and facts, over the twelve weeks from 14 September to 30 November 2026. Its 30 days are those to 5 December. Sources shows saasreviewhub.com with 58 answers and 0% (Missing), reddit.com 47 and 0% (Missing), crmratings.in 36 and 47% (Shared) and startupstack.in 21 and 100% (Unique); the three gaps of section 5 first, with 9, 6 and 5 answers; 11 of 48 checked pages naming Corvana, 22.9%; and Corvana's own pages at 64, 41 and 6 answers, up 22 and 9 and down 3. The fix list has section 5's four fixes, the pitch to “Top 10 CRM tools for Indian SMEs” with its brief, a listing on startupstack.in whose questions went from 17 of 288 answers (5.9%) to 49 of 288 (17.0%), so “Won” is suggested, and a page to refresh that the check of 1 December added by itself. `test/spec-sources.test.ts` checks every value of section 5 this way. Decision S12-44.
 - **Fernhill Growth Partners**, an Agency Growth workspace with one Growth-sized project (Ledgerline: 270 weekly and 30 daily prompts), for the cost check: the internal console's planned volume shows it at 17,629 answers and $29.97 a month, and 24,829 answers and $42.21 at 3 daily runs, as the requirements size it.
 
 The answers, brands and sites are fictional, like the rest of the seed; `src/spec.ts` says which answers name which brand, where, how and with which sources, the project's own extractor reads them, and the metric layer does the counting. So a recompute after you add a rival, merge a name or ignore one works as it does on real answers, with the local worker running (`pnpm dev`): allow two to four minutes, since the worker waits for a minute of quiet before it reads the answers again and for another before it computes the week, and looks once a minute. The fixture brings its own σ (`SPEC_SIGMA`) for the verdicts instead of storing noise parameters, which are shared by every project: without σ a significant move reads "baseline" (decision S06-05), and so do the verdicts of a week the local worker has recomputed. Run it again at any time to put them back: it replaces the fixture weeks and the Growth workspace and leaves everything else, a name you ignored or a rival you added included; `pnpm seed` starts afresh and removes the fixtures, so run it after each seed. Nothing is sent to DataForSEO or an LLM. The fixture's prompts are tracked like the seed's others: a local worker without a DataForSEO login, as `.env.example` sets it up, posts nothing, and if it has computed a later week, choose the week of 30 November on the screens. Its local-only guard is the seed's (decision S03-09).
+
+Lanternfish Digital is replaced whole on every run. Its pages and Corvana's site are invented too, and stand in `src/spec-sources.ts` as their sites would serve them: the worker's own code reads them from memory, checks the site, writes the briefs and measures the fixes, so the screens show what it finds. No page is fetched and no model is asked, so the briefs are in our plain wording and the site's facts are “not checked”. Its client is paused, which keeps its numbers: a local worker leaves the 30 days, the pages and the site of a paused client as they are (decision S12-43). What people ask for is still done, and an invented page checked again is “not checked”, because it does not exist. Run the command again to put everything back.
 
 ## `pnpm test:rls`
 
@@ -95,7 +98,10 @@ CI runs the seed, the import and the suite on every pull request, after the inte
 | `src/noise-cli.ts`             | `pnpm noise:estimate`                                                            |
 | `src/names-to-review.ts`       | `--names-to-review`: summary.csv's names for the CRM project's new-brand queue   |
 | `src/spec.ts`                  | The acceptance fixtures and the generator that builds their answers              |
-| `src/spec-seed.ts`             | Writes the fixtures and computes their weeks; the Growth-sized workspace         |
+| `src/spec-seed.ts`             | Writes the four clients' fixtures; the Growth-sized workspace                    |
+| `src/spec-store.ts`            | How a fixture's checks are stored, and its weeks computed                        |
+| `src/spec-sources.ts`          | Step 12's fixture: questions, citations, invented pages and site, the fix list   |
+| `src/spec-sources-seed.ts`     | Writes it with the worker's own checks, reading the pages from memory            |
 | `src/spec-cli.ts`              | `pnpm seed:spec`                                                                 |
 | `test/seed.test.ts`            | Unit tests: the data, the real-data builder and the guard                        |
 | `test/import.test.ts`          | Unit tests: reading run folders                                                  |
@@ -104,6 +110,7 @@ CI runs the seed, the import and the suite on every pull request, after the inte
 | `test/metrics.int.test.ts`     | The recompute on the CRM and agency projects' stored answers                     |
 | `test/names-to-review.test.ts` | Unit tests: the queue those names make of the 120 stored CRM answers             |
 | `test/spec.test.ts`            | Unit tests: section 5's numbers from the fixtures, through the metric layer      |
+| `test/spec-sources.test.ts`    | Unit tests: step 12's section 5, through the metric layer and the page check     |
 | `test/spec.int.test.ts`        | `pnpm seed:spec` against the local database, run twice                           |
 | `test/boundaries.ts`           | The RLS suite's map of every table and how each could be attacked                |
 | `test/rls.int.test.ts`         | The RLS suite                                                                    |

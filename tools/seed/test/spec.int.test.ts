@@ -4,13 +4,16 @@ import {
   clientLabelCounts,
   findMetric,
   formatMetric,
+  pageCoverage,
   rivalSummary,
   storedCellOf,
   storedNewBrandCounts,
   type MetricRow,
+  type PageVerdict,
 } from '@cq/core';
-import { metricProject, projectExtractions, projectForExtraction } from '@cq/db/pipeline';
+import { computeSources, metricProject, projectExtractions, projectForExtraction } from '@cq/db/pipeline';
 import { extractionRecord, readLlmRecord } from '@cq/extraction';
+import { readFixBrief, readFixEvidence, readNamed, readSiteFindings } from '@cq/source-gaps';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { NORTHLIGHT, PEOPLE, type PersonKey } from '../src/data';
@@ -19,17 +22,27 @@ import { storedWeek } from '../src/metrics';
 import { writeWorkspace, type SeedSummary } from '../src/seed';
 import { SPEC_CLIENTS, SPEC_WEEKS, specExtractor } from '../src/spec';
 import {
-  SPEC_EXTRACTOR,
   growthSizingWorkspace,
   specScheduledFor,
   writeGrowthSizing,
   writeSpecClient,
 } from '../src/spec-seed';
+import {
+  ALTERNATIVES,
+  DIRECTORY,
+  LISTICLE,
+  PRICING,
+  REAL_ESTATE,
+  THREAD,
+  WHATSAPP,
+} from '../src/spec-sources';
+import { writeSourcesDemo } from '../src/spec-sources-seed';
+import { SPEC_EXTRACTOR } from '../src/spec-store';
 
 /*
- * `pnpm seed:spec` against the local database (step 08 section 8, instruction 1; step 11 section 8,
- * instruction 1): section 5's fixtures written into a Northlight workspace made as `pnpm seed` makes
- * it, stored as collected answers and computed by the metrics job's own functions, twice. Everything
+ * `pnpm seed:spec` against the local database (section 8, instruction 1, of steps 08, 11 and 12):
+ * section 5's fixtures written into a Northlight workspace made as `pnpm seed` makes it, and into one of
+ * their own, stored as collected answers and computed by the workers' own functions, twice. Everything
  * runs in a transaction that is rolled back. Needs Postgres only.
  */
 
@@ -57,12 +70,17 @@ async function rolledBack(work: (tx: Tx) => Promise<void>): Promise<void> {
   }
 }
 
+async function account(tx: Tx): Promise<string> {
+  const id = randomUUID();
+  await tx`insert into auth.users (id, email, aud, role)
+           values (${id}, ${`spec-test.${id}@example.com`}, 'authenticated', 'authenticated')`;
+  return id;
+}
+
 /** A Northlight workspace like the seed's, under its own name and a fresh Owner. */
 async function northlight(tx: Tx): Promise<{ workspaceId: string; ownerId: string }> {
   const suffix = randomUUID().slice(0, 8);
-  const ownerId = randomUUID();
-  await tx`insert into auth.users (id, email, aud, role)
-           values (${ownerId}, ${`spec-test.${suffix}@example.com`}, 'authenticated', 'authenticated')`;
+  const ownerId = await account(tx);
   const people = Object.fromEntries(Object.keys(PEOPLE).map((key) => [key, ownerId])) as Record<
     PersonKey,
     string
@@ -223,5 +241,184 @@ describe('pnpm seed:spec (step 08 section 5)', () => {
         { plan_id: 'growth', schedule: 'weekly', prompts: 270 },
       ]);
     });
+  });
+
+  it('writes step 12’s source gaps and fix list, the same twice, without fetching a page', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    await rolledBack(async (tx) => {
+      const people = {} as Record<PersonKey, string>;
+      for (const key of Object.keys(PEOPLE)) people[key as PersonKey] = await account(tx);
+      const first = await writeSourcesDemo(tx, people);
+      expect(first).toMatchObject({ checks: 14 * 12, answers: 14 * 12 * 12, pages: 51, fixes: 7 });
+      const { workspaceId, projectId, ...counts } = await writeSourcesDemo(tx, people);
+      expect(first).toMatchObject(counts);
+      const [left] = await tx<{ workspaces: number; tasks: number }[]>`
+        select (select count(*)::int from public.workspaces where id = ${first.workspaceId}) as workspaces,
+               (select count(*)::int from public.tasks
+                where unique_key like ${`spec.${first.projectId}.%`}) as tasks`;
+      expect(left).toEqual({ workspaces: 0, tasks: 0 });
+
+      // The 30 days up to 5 December, which a worker leaves as they are when it counts again.
+      const days = () => tx`
+        select to_char(window_from, 'YYYY-MM-DD') as from, to_char(window_to, 'YYYY-MM-DD') as to, answers,
+               previous_answers as before, other_brands as others
+        from public.source_snapshots where project_id = ${projectId}`;
+      const counted = [
+        { from: '2026-11-06', to: '2026-12-06', answers: 576, before: 576, others: ['Ledgerly'] },
+      ];
+      expect([...(await days())]).toEqual(counted);
+      await computeSources(tx, projectId, new Date('2027-02-01T09:00:00Z'));
+      expect([...(await days())]).toEqual(counted);
+
+      const sites = await tx<{ site: string; answers: number; naming: number }[]>`
+        select site, answers, naming from public.cited_sites
+        where project_id = ${projectId}
+          and site in ('saasreviewhub.com', 'reddit.com', 'crmratings.in', 'startupstack.in')
+        order by answers desc`;
+      expect(sites.map(({ site, answers, naming }) => [site, answers, naming])).toEqual([
+        ['saasreviewhub.com', 58, 0],
+        ['reddit.com', 47, 0],
+        ['crmratings.in', 36, 17],
+        ['startupstack.in', 21, 21],
+      ]);
+
+      const pages = await tx<
+        {
+          url: string;
+          answers: number;
+          previous_answers: number | null;
+          prompts: number;
+          engines: number;
+          score: number;
+          verdict: PageVerdict | null;
+          reason: string | null;
+          named: unknown;
+          snippet: string | null;
+          gap: string | null;
+          resolved: string | null;
+          checked: string | null;
+        }[]
+      >`
+        select url, answers, previous_answers, cardinality(prompt_ids) as prompts,
+               cardinality(engines) as engines, score, verdict, reason, named, snippet,
+               to_char(gap_since at time zone 'UTC', 'YYYY-MM-DD') as gap,
+               to_char(resolved_at at time zone 'UTC', 'YYYY-MM-DD') as resolved,
+               to_char(checked_at at time zone 'UTC', 'YYYY-MM-DD') as checked
+        from public.source_pages where project_id = ${projectId}`;
+      const page = (at: string) => pages.find((each) => each.url === `https://${at}`)!;
+      const gap = (at: string) => {
+        const { answers, prompts, engines, score, verdict, named, checked } = page(at);
+        const names = readNamed(named).map((brand) => brand.name);
+        return [answers, prompts, engines, score, verdict, names.join(', '), checked];
+      };
+      expect([LISTICLE, ALTERNATIVES, THREAD].map(gap)).toEqual([
+        [9, 6, 3, 17, 'rivals_not_you', 'PipeLoop, Briskly, Salesmint, Ledgerly', '2026-12-01'],
+        [6, 4, 2, 10, 'rivals_not_you', 'Briskly, Salesmint', '2026-12-01'],
+        [5, 3, 2, 9, 'rivals_not_you', 'PipeLoop, Briskly', '2026-12-01'],
+      ]);
+      expect(pageCoverage(pages.map(({ verdict }) => verdict))).toMatchObject({
+        numerator: 11,
+        denominator: 48,
+      });
+      expect(
+        pages
+          .filter(({ verdict }) => verdict === 'not_checked')
+          .map(({ reason }) => reason)
+          .sort(),
+      ).toEqual(['blocked', 'paywall', 'robots']);
+      expect(page(DIRECTORY)).toMatchObject({
+        verdict: 'names_you',
+        gap: '2026-10-01',
+        resolved: '2026-10-14',
+        checked: '2026-10-14',
+      });
+      expect(
+        [WHATSAPP, PRICING, REAL_ESTATE]
+          .map(page)
+          .map(({ answers, engines, previous_answers }) => [answers, engines, answers - previous_answers!]),
+      ).toEqual([
+        [64, 4, 22],
+        [41, 3, 9],
+        [6, 1, -3],
+      ]);
+
+      const fixes = await tx<
+        {
+          title: string;
+          status: string;
+          priority: string;
+          due: string | null;
+          questions: number;
+          brief: unknown;
+          evidence: unknown;
+          won_supported: boolean;
+        }[]
+      >`
+        select title, status, priority, to_char(due_on, 'YYYY-MM-DD') as due, brief, evidence, won_supported,
+               (select count(*)::int from public.fix_targets t where t.fix_id = f.id) as questions
+        from public.fixes f where project_id = ${projectId} order by created_at, title`;
+      expect(
+        fixes.map(({ title, status, questions, due }) => [title, status, questions, due]).sort(),
+      ).toEqual(
+        [
+          ['Get listed on “PipeLoop alternatives”', 'in_progress', 4, '2026-12-20'],
+          ['Publish a Corvana vs PipeLoop comparison page', 'todo', 4, '2027-01-10'],
+          ['Add FAQ schema to the pricing page', 'done', 3, '2026-11-10'],
+          ['Correct the old ₹499 price on the About page', 'won', 2, null],
+          ['Get listed on “Startup Stack: CRM tools”', 'done', 6, '2026-10-15'],
+          ['Get listed on “Top 10 CRM tools for Indian SMEs”', 'todo', 6, '2026-12-18'],
+          // What the check of the client's site added by itself (F5-08).
+          ['Refresh “A CRM for real estate agents”', 'todo', 1, null],
+        ].sort(),
+      );
+      expect(fixes.filter(({ priority }) => priority === 'low').map(({ title }) => title)).toEqual([
+        'Refresh “A CRM for real estate agents”',
+      ]);
+      for (const { brief } of fixes) expect(readFixBrief(brief)?.source).toBe('template');
+      const supported = fixes.filter((fix) => fix.won_supported);
+      expect(supported.map(({ title }) => title)).toEqual(['Get listed on “Startup Stack: CRM tools”']);
+      const evidence = readFixEvidence(supported[0]!.evidence)!;
+      expect(evidence).toMatchObject({
+        before: { mentions: 17, runs: 288, weeks: 4 },
+        after: { mentions: 49, runs: 288, weeks: 4 },
+        verdict: 'real_change',
+      });
+      expect([evidence.z?.toFixed(2), evidence.z_eff?.toFixed(2)]).toEqual(['4.19', '2.82']);
+
+      const checks = await tx<{ findings: unknown; pages: number }[]>`
+        select findings, pages from public.site_checks where project_id = ${projectId}`;
+      expect(checks.map((check) => check.pages)).toEqual([7]);
+      const findings = readSiteFindings(checks[0]!.findings)!;
+      expect(findings).toMatchObject({
+        comparison: { state: 'missing' },
+        faq: { state: 'present', markup: 'present' },
+        facts: { state: 'not_checked' },
+      });
+      expect(findings.crawlers.map(({ token, status }) => `${token}: ${status}`)).toContain(
+        'GPTBot: blocked',
+      );
+      expect(findings.crawlers.filter(({ status }) => status === 'allowed')).toHaveLength(8);
+      expect(findings.freshness.map(({ state }) => state).sort()).toEqual([
+        'fresh',
+        'fresh',
+        'fresh',
+        'fresh',
+        'fresh',
+        'stale',
+        'unknown',
+      ]);
+
+      // Nothing waits for a worker, nothing was spent, and nobody checks the invented sites from here on.
+      const [after] = await tx`
+        select (select status from public.projects where id = ${projectId}) as status,
+               (select count(*)::int from public.source_requests
+                where project_id = ${projectId} and state <> 'done') as requests,
+               (select count(*)::int from public.usage_events where workspace_id = ${workspaceId}) as spent,
+               (select count(*)::int from public.metric_requests
+                where project_id = ${projectId} and started_at is null) as metrics`;
+      expect(after).toEqual({ status: 'paused', requests: 0, spent: 0, metrics: 0 });
+    });
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
   });
 });

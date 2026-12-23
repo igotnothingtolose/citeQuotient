@@ -164,9 +164,9 @@ jobs:
       - name: RLS suite (pnpm test:rls)
         run: pnpm test:rls
 
-      # Steps 08 and 11's acceptance fixtures into the Northlight workspace, twice: the second run must
-      # replace the first. After the RLS suite, whose Data API reads stay within one page of rows.
-      # Nothing is sent to DataForSEO or an LLM.
+      # The acceptance fixtures of steps 08 and 11 into the Northlight workspace, and step 12's into one of
+      # its own, twice: the second run must replace the first. After the RLS suite, whose Data API reads
+      # stay within one page of rows. Nothing is fetched, or sent to DataForSEO or an LLM.
       - name: Seed the acceptance fixtures (pnpm seed:spec)
         run: |
           pnpm seed:spec

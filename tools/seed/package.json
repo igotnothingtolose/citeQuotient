@@ -18,6 +18,7 @@
     "@cq/db": "workspace:*",
     "@cq/extraction": "workspace:*",
     "@cq/fixture-tools": "workspace:*",
+    "@cq/source-gaps": "workspace:*",
     "@cq/ui": "workspace:*",
     "@cq/worker": "workspace:*",
     "@types/node": "catalog:",
