@@ -339,9 +339,11 @@ describe('the Competitors page, on step 11 section 5’s fixture', () => {
     expect(text(await page())).toContain(
       'Zentrail No website yet, so its citations read as others’ Just added: its gaps and head-to-head follow in a few minutes, from the answers already stored.',
     );
-    expect(text(await rivalPage(added))).toContain(
+    const own = text(await rivalPage(added));
+    expect(own).toContain(
       'Zentrail was just added as a rival. Its numbers follow in a few minutes, from the answers already stored.',
     );
+    expect(own).not.toMatch(/\b0 (cells|prompts)|0%|share of voice/);
   });
 
   it('still shows who wins with no rival tracked', async () => {
@@ -371,6 +373,16 @@ describe('the Competitors page, on step 11 section 5’s fixture', () => {
     );
     expect(text(html)).not.toContain('Missing 0');
     expect(matrixOf(html)).toHaveLength(3);
+    const own = text(await rivalPage(PIPELOOP));
+    expect(own).toContain('Every prompt names the client');
+    expect(own).not.toMatch(/\b0 (cells|prompts)/);
+  });
+
+  it('says when the filters leave nothing to count', async () => {
+    for (const html of [await page({ intent: 'brand' }), await rivalPage(PIPELOOP, { intent: 'brand' })]) {
+      expect(text(html)).toContain('No non-branded prompt was checked here in this week');
+      expect(text(html)).not.toMatch(/\b0 (cells|prompts|non-branded)|Gap rate/);
+    }
   });
 });
 
@@ -455,6 +467,10 @@ describe('a rival’s own page (F4-05), on the same fixture', () => {
     expect(shown).toContain('They win, you’re absent 5 cells across 5 prompts · 20% of cells');
     expect(shown).toContain('25 non-branded prompts on ChatGPT = 25 cells');
     expect(shown).toContain('The same cells on ChatGPT, by what the buyer is asking.');
+    // Share of voice and the weekly rate are kept for all intents, and say so under an intent (S11-19).
+    const price = text(await rivalPage(PIPELOOP, { engine: 'chatgpt', intent: 'price' }));
+    expect(price).toMatch(/against Corvana’s [\d.]+% \(runs [^)]+\) on ChatGPT, all intents /);
+    expect(price).toContain('non-branded prompts on ChatGPT, all intents. Every week is recomputed');
   });
 
   it('is not found for the client, or for a brand that is not this project’s rival', async () => {

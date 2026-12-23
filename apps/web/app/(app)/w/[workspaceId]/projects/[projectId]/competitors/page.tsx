@@ -23,6 +23,7 @@ import {
   intentsIn,
   labelTiles,
   matrixRows,
+  nothingCounted,
   rivalLines,
   type LabelTile,
   type MatrixCell,
@@ -33,7 +34,6 @@ import {
   competitorsHref,
   parseCompetitorFilters,
 } from '../../../../../../../lib/tracking/filters';
-import { ALL_BRANDED_WORDS } from '../../../../../../../lib/tracking/prompts';
 import {
   fetchCells,
   fetchMetricWeeks,
@@ -226,7 +226,7 @@ export default async function CompetitorsPage(
   ]);
 
   const counted = countedCells(cellsInScope(cells, filters));
-  const allBranded = cells.length > 0 && countedCells(cells).length === 0;
+  const nothing = nothingCounted(cells, filters);
   const summary = clientSummary(counted, client.id);
   const basis = mergedBasis(counted.map((cell) => cell.basis));
   const computed = new Set(gapRows.map((row) => row.brand_id));
@@ -257,15 +257,15 @@ export default async function CompetitorsPage(
         sub={
           <>
             {week === latest ? 'Latest check' : `Week of ${formatDate(week)}`}
-            {allBranded ? '' : ` · ${cellsWords(counted, filters)}`}. Branded prompts appear in the matrix,
+            {nothing ? '' : ` · ${cellsWords(counted, filters)}`}. Branded prompts appear in the matrix,
             marked, but are not counted.
           </>
         }
       />
       <CompetitorFilterBar base={base} filters={filters} weeks={weeks} intents={intentsIn(cells)} />
-      {allBranded ? (
+      {nothing ? (
         <Notice tone="info" icon="info">
-          {ALL_BRANDED_WORDS}
+          {nothing}
         </Notice>
       ) : (
         <>

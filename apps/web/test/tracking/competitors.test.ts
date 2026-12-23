@@ -22,6 +22,7 @@ import {
   intentsIn,
   labelTiles,
   matrixRows,
+  nothingCounted,
   presenceWords,
   recordWords,
   rivalCellLines,
@@ -385,6 +386,18 @@ describe('the client’s labels (F4-04)', () => {
       '1 non-branded price prompt × 4 engines = 4 cells',
     );
     expect(cellsWords(all.slice(1), ANY)).toBe('2 non-branded prompts, 7 cells');
+  });
+
+  it('says why there is nothing to count, rather than showing zeros (SP-35)', () => {
+    const plain = cell('a', 'chatgpt', [], { intent: 'price' });
+    const named = cell('b', 'chatgpt', [[CORVANA, 3, 1]], { branded: true, intent: 'brand' });
+    expect(nothingCounted([plain, named], ANY)).toBeNull();
+    expect(nothingCounted([named], ANY)).toMatch(/^Every prompt names the client/);
+    for (const filters of [{ intent: 'brand' as const }, { engine: 'gemini' as const }])
+      expect(nothingCounted([plain, named], { ...ANY, ...filters })).toMatch(
+        /^No non-branded prompt was checked here in this week/,
+      );
+    expect(nothingCounted([], ANY)).toMatch(/^No non-branded prompt was checked here/);
   });
 
   it('gives each engine its model labels and answers (SP-36)', () => {

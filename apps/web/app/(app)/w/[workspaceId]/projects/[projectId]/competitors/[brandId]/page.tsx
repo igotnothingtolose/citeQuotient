@@ -24,6 +24,7 @@ import {
   enginesShown,
   gapPoints,
   intentsIn,
+  nothingCounted,
   recordWords,
   rivalCellLines,
   rivalLabelWords,
@@ -168,29 +169,56 @@ export default async function RivalPage(
   const points = gapPoints(gapRows, trendWeeks);
   const marks = changeMarks(changesOf(changes, rival.name), trendWeeks);
   const onEngine = filters.engine ? ` on ${ENGINE_LABELS[filters.engine]}` : '';
+  // Share of voice and the weekly gap rate are stored for all intents together (S11-19).
+  const scopeWords = `${onEngine}${filters.intent ? ', all intents' : ''}`;
   const voice = (id: string) => voiceWords(voices.find((row) => row.brand_id === id));
 
-  return (
-    <div className="wrap">
-      <PageHead
-        eyebrow="Rival"
-        title={rival.name}
-        sub={
+  const head = (
+    <PageHead
+      eyebrow="Rival"
+      title={rival.name}
+      sub={
+        pending ? (
+          (sites.get(rival.id) ?? ['No website yet']).join(', ')
+        ) : (
           <>
             {(sites.get(rival.id) ?? ['No website yet']).join(', ')} · share of voice {voice(rival.id)}{' '}
             against {client.name}’s {voice(client.id)}
-            {onEngine}
+            {scopeWords}
           </>
-        }
-        actions={back}
-      />
-      <CompetitorFilterBar base={base} rival={rival.id} filters={filters} weeks={weeks} intents={intents} />
-      {pending ? (
-        <Notice tone="info" icon="refresh">
-          <b>{rival.name} was just added as a rival.</b> Its numbers follow in a few minutes, from the answers
-          already stored.
-        </Notice>
-      ) : null}
+        )
+      }
+      actions={back}
+    />
+  );
+  const filterBar = (
+    <CompetitorFilterBar base={base} rival={rival.id} filters={filters} weeks={weeks} intents={intents} />
+  );
+  // No zeros where nothing was counted (SP-35): the week was computed before this rival was tracked,
+  // or no prompt here leaves the client's name out.
+  const nothing = nothingCounted(cells, filters);
+  if (pending || nothing)
+    return (
+      <div className="wrap">
+        {head}
+        {filterBar}
+        {pending ? (
+          <Notice tone="info" icon="refresh">
+            <b>{rival.name} was just added as a rival.</b> Its numbers follow in a few minutes, from the
+            answers already stored.
+          </Notice>
+        ) : (
+          <Notice tone="info" icon="info">
+            {nothing}
+          </Notice>
+        )}
+      </div>
+    );
+
+  return (
+    <div className="wrap">
+      {head}
+      {filterBar}
       <div className="statgrid mb12">
         <div className="stat">
           <div className="k">They win, you’re absent</div>
@@ -260,9 +288,9 @@ export default async function RivalPage(
             <div className="t">
               <h3>Gap rate by week</h3>
               <p>
-                Cells they win where you’re absent, of every cell of the week’s non-branded prompts{onEngine}
-                {filters.intent ? ', all intents' : ''}. Every week is recomputed from the stored answers when
-                the rival list or an alias changes.
+                Cells they win where you’re absent, of every cell of the week’s non-branded prompts
+                {scopeWords}. Every week is recomputed from the stored answers when the rival list or an alias
+                changes.
               </p>
             </div>
           </div>

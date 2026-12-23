@@ -38,6 +38,7 @@ import type { PromptIntent, RivalChangeRow } from '../supabase/database';
 import type { PromptHistory } from '../workspaces/projects';
 import { INTENTS, INTENT_LABELS, weekOf, type CompetitorFilters } from './filters';
 import { listed } from './overview';
+import { ALL_BRANDED_WORDS } from './prompts';
 
 /*
  * Competitor gaps in words (F4; step 11 section 4.2): pure functions over the metric layer's stored
@@ -106,6 +107,19 @@ export function labelTiles(summary: ClientSummary, clientName: string): LabelTil
         ? null
         : `${formatMetric('client_labels', summary.shares[label], 0)} of ${plural(summary.labelled, 'cell')}`,
   }));
+}
+
+/**
+ * Why there is nothing to count among a week's cells, or null when there is: every prompt names the
+ * client, or the filters leave none that does not (SP-35: words, not zeros).
+ */
+export function nothingCounted(
+  cells: readonly StoredCell[],
+  filters: Pick<CompetitorFilters, 'engine' | 'intent'>,
+): string | null {
+  if (countedCells(cellsInScope(cells, filters)).length > 0) return null;
+  if (cells.length > 0 && cells.every((cell) => cell.branded)) return ALL_BRANDED_WORDS;
+  return 'No non-branded prompt was checked here in this week, so there is nothing to count. Change the filters to see more.';
 }
 
 /** What the counts are out of: "25 non-branded prompts × 4 engines = 100 cells". */
