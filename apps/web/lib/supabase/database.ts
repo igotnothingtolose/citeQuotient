@@ -215,6 +215,25 @@ export type BrandAliasRow = {
   created_at: string;
 };
 
+export type RivalDomainRow = {
+  id: string;
+  workspace_id: string;
+  brand_id: string;
+  domain: string;
+  product_path: string | null;
+  created_at: string;
+};
+
+/** The day a rival was added or removed (step 11, F4-09): written by a trigger alone. */
+export type RivalChangeRow = {
+  id: number;
+  workspace_id: string;
+  project_id: string;
+  name: string;
+  change: 'added' | 'removed';
+  changed_at: string;
+};
+
 export type PromptRow = {
   id: string;
   workspace_id: string;
@@ -742,6 +761,8 @@ export type Database = {
         Update: Never;
         Relationships: [];
       };
+      rival_domains: ReadOnly<RivalDomainRow>;
+      rival_changes: ReadOnly<RivalChangeRow>;
       prompts: {
         Row: PromptRow;
         /** The prompt screen's Add prompt (step 08, F2-02): the columns members may write. */

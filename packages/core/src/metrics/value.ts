@@ -105,6 +105,27 @@ export const EMPTY_BASIS: MetricBasis = {
   pending: 0,
 };
 
+/** What a value is based on, without the value. */
+export const basisOfValue = ({
+  runs,
+  n_valid,
+  n_requested,
+  coverage,
+  model_labels,
+  llm_failed,
+  llm_unavailable,
+  pending,
+}: MetricBasis): MetricBasis => ({
+  runs,
+  n_valid,
+  n_requested,
+  coverage,
+  model_labels,
+  llm_failed,
+  llm_unavailable,
+  pending,
+});
+
 /** A metric with nothing honest to show. */
 export function stateValue(state: MetricState, basis: MetricBasis = EMPTY_BASIS): MetricValue {
   return {

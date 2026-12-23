@@ -124,6 +124,10 @@ const withMost = (brands: readonly CellBrand[], count: (brand: CellBrand) => num
   return brands.filter((brand) => count(brand) === most);
 };
 
+/** The winner rule in one sentence, as every screen that shows winners states it (F4-13). */
+export const WINNER_RULE =
+  'The winner is the brand named in at least 2 of the 3 runs with the best average position; a tie goes to the higher share of voice, first in the cell and then over the week, and stays shared if they are level on both.';
+
 /**
  * The winner rule (F1, F4-02): among brands with π ≥ 2/3, the best (lowest) average position. Ties go
  * to the higher share of voice, first in the cell (the brand named in more runs) and then over the
@@ -197,7 +201,7 @@ export const RIVAL_LABELS = [
 export type RivalLabel = (typeof RIVAL_LABELS)[number];
 
 export const RIVAL_LABEL_NAMES: Readonly<Record<RivalLabel, string>> = {
-  they_win_you_absent: "They win, you're absent",
+  they_win_you_absent: 'They win, you’re absent',
   they_rank_higher: 'Both present, they rank higher',
   even: 'Both present, level',
   you_rank_higher: 'Both present, you rank higher',

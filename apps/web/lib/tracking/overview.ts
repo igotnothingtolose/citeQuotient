@@ -213,7 +213,8 @@ export interface TrendMarker {
   readonly text: string;
 }
 
-const listed = (names: readonly string[]): string =>
+/** "PipeLoop, Briskly and Salesmint". */
+export const listed = (names: readonly string[]): string =>
   names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1) ?? ''}`;
 
 /**

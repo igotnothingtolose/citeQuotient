@@ -1,12 +1,11 @@
 import { ENGINES, type Engine } from '../scope';
 import { SENTIMENT_GATE, SENTIMENTS, type GateResult } from '../extraction';
-import { latestCells, rivalSummary, type StoredCell } from './cells';
+import { clientSummary, countedCells, rivalSummary, type StoredCell } from './cells';
 import { rateVerdict, meanVerdict, NOISE_BAND_SIGMAS } from './change';
 import {
   brandMentions,
   cellOf,
   clientLabel,
-  clientLabelCounts,
   isGap,
   openQuestions,
   rivalLabel,
@@ -419,37 +418,15 @@ export function materialiseWeek(input: ProjectWeekInput): MetricRow[] {
         },
       });
     }
-    const counts = clientLabelCounts(cells, client);
-    const labelled = counts.strong + counts.weak + counts.missing + counts.open;
-    row(
-      'client_labels',
-      client,
-      labelled === 0
-        ? stateValue('not_checked', cellBasis)
-        : numberValue(
-            { value: counts.strong / labelled, numerator: counts.strong, denominator: labelled },
-            cellBasis,
-          ),
-      { counts },
-    );
-    const open = openQuestions(cells);
-    row(
-      'open_questions',
-      null,
-      labelled === 0
-        ? stateValue('not_checked', cellBasis)
-        : numberValue(
-            { value: open.length / labelled, numerator: open.length, denominator: labelled },
-            cellBasis,
-          ),
-      {
-        cells: open.map((cell) => ({
-          prompt_id: cell.prompt_id,
-          engine: cell.engine,
-          ...(cell.state ? { state: cell.state } : {}),
-        })),
-      },
-    );
+    const labels = clientSummary(cells, client);
+    row('client_labels', client, withBasis(labels.shares.strong, cellBasis), { counts: labels.counts });
+    row('open_questions', null, withBasis(labels.shares.open, cellBasis), {
+      cells: openQuestions(cells).map((cell) => ({
+        prompt_id: cell.prompt_id,
+        engine: cell.engine,
+        ...(cell.state ? { state: cell.state } : {}),
+      })),
+    });
     // The new-brand queue's names (F4-07), counted over every engine together.
     if (scope.engine !== null) continue;
     const names = newBrandCounts(answers);
@@ -814,12 +791,12 @@ function cellsOf(
 ): { readonly cell: StoredCell; readonly answers: readonly MetricAnswer[] }[] {
   const checks = input.checks.flatMap((check) => {
     const prompt = promptOfCheck(input, check);
-    return prompt?.branded === false
-      ? [{ prompt_id: check.prompt_id, check_id: check.id, checked_on: check.checked_on, check, prompt }]
-      : [];
+    if (!prompt) return [];
+    const { id: check_id, prompt_id, checked_on } = check;
+    return [{ prompt_id, check_id, checked_on, branded: prompt.branded, check, prompt }];
   });
   const cells: { cell: StoredCell; answers: MetricAnswer[] }[] = [];
-  for (const { check, prompt } of latestCells(checks).sort((a, b) =>
+  for (const { check, prompt } of countedCells(checks).sort((a, b) =>
     a.prompt_id.localeCompare(b.prompt_id),
   )) {
     const own = answersOfCheck(input, check);
@@ -835,6 +812,7 @@ function cellsOf(
           language: prompt.language,
           branded: false,
           sources: sourceCounts(answers),
+          basis: basisOf(answers),
         },
         answers,
       });

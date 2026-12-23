@@ -55,6 +55,13 @@ import {
   readSetupAnswers,
   saveProjectSetup,
 } from '../lib/workspaces/setup';
+import {
+  fetchCells,
+  fetchMetricWeeks,
+  fetchProjectBrands,
+  fetchRivalChanges,
+  fetchRivalSites,
+} from '../lib/tracking/reads';
 import { auditRow } from './audits/rows';
 
 /*
@@ -684,6 +691,50 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
       { action: 'prompt.marked_branded', actor_id: admin.id, entity_id: promptId },
       { action: 'prompt.marked_not_branded', actor_id: admin.id, entity_id: promptId },
     ]);
+  });
+
+  it('reads what the Competitors page shows, as a member and never from outside (F4-05, F4-09, SP-05)', async () => {
+    const [project] = await fetchProjects(owner.supabase, workspace.id);
+    const projectId = project!.id;
+    const rival = await untyped(owner.supabase)
+      .from('brands')
+      .insert({ workspace_id: workspace.id, project_id: projectId, name: 'PipeLoop', role: 'rival' })
+      .select('id')
+      .single();
+    const rivalId = rival.data!.id;
+    const site = await untyped(owner.supabase)
+      .from('rival_domains')
+      .insert({ workspace_id: workspace.id, brand_id: rivalId, domain: 'pipeloop.example' })
+      .select('id')
+      .single();
+    expect(site.error).toBeNull();
+
+    const read = async (supabase: AppSupabase) => ({
+      brands: (await fetchProjectBrands(supabase, projectId)).map(({ name, role }) => [name, role]),
+      sites: await fetchRivalSites(supabase, [rivalId]),
+      changes: await fetchRivalChanges(supabase, projectId),
+      cells: await fetchCells(supabase, projectId, '2026-11-30'),
+      weeks: await fetchMetricWeeks(supabase, projectId, rivalId),
+    });
+    expect(await read(admin.supabase)).toEqual({
+      brands: [
+        ['Corvana', 'client'],
+        ['PipeLoop', 'rival'],
+      ],
+      sites: new Map([[rivalId, ['pipeloop.example']]]),
+      // Nothing is checked yet: there is no history a new rival could change (S11-12), and the numbers
+      // are the metrics job's alone to write.
+      changes: [],
+      cells: [],
+      weeks: [],
+    });
+    expect(await read(member.supabase)).toEqual({
+      brands: [],
+      sites: new Map(),
+      changes: [],
+      cells: [],
+      weeks: [],
+    });
   });
 });
 

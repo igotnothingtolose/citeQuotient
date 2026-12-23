@@ -61,6 +61,10 @@
 a.tile:hover {
   border-color: var(--r2);
 }
+a.tile[aria-current='true'] {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
 .tile .tl {
   display: flex;
   align-items: center;
@@ -124,13 +128,15 @@ a.tile:hover {
   color: inherit;
   text-decoration: none;
 }
-/* A whole row opens its client or its audit: the name's link covers the row */
+/* A whole row opens its client, its audit, its rival or its answers: the name's link covers the row */
 .clients-tbl tr.click,
-.audits-tbl tr.click {
+.audits-tbl tr.click,
+.rivals-tbl tr.click {
   position: relative;
 }
 .clients-tbl tr.click .rowlink::after,
-.audits-tbl tr.click .rowlink::after {
+.audits-tbl tr.click .rowlink::after,
+.rivals-tbl tr.click .rowlink::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -386,4 +392,138 @@ a.bar:hover .nm {
   align-items: center;
   justify-content: space-between;
   margin-top: 16px;
+}
+
+/* Who wins each question (step 11): the winner in each cell, coloured by the client's label */
+.mx td,
+.mx th {
+  text-align: center;
+}
+.mx td:first-child,
+.mx th:first-child {
+  text-align: left;
+}
+.mx td:first-child {
+  min-width: 200px;
+}
+.mx th {
+  vertical-align: top;
+}
+.mx th small {
+  display: block;
+  font-weight: 500;
+  font-size: 11.5px;
+}
+.mxc {
+  /* Also the box of the label a cell's colour stands for, hidden for screen readers */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  min-width: 112px;
+  width: 100%;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mxc small {
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--mute);
+}
+a.mxc:hover {
+  border-color: var(--r2);
+}
+.mxc.missing {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.mxc.weak {
+  background: color-mix(in srgb, var(--mist) 60%, var(--panel));
+  border-color: var(--acc-line);
+}
+.mxc.strong {
+  background: var(--acc);
+  color: #04170d;
+}
+.mxc.strong small {
+  color: #052c18;
+}
+.mxc.open {
+  border: 1px dashed var(--r2);
+  color: var(--mute);
+}
+/* The engine showed nothing to win, or nobody checked */
+.mxc.state {
+  border-color: transparent;
+  color: var(--faint);
+  font-style: italic;
+  font-weight: 500;
+}
+a.mxc.state:hover {
+  background: var(--hover);
+}
+.mxc.dim {
+  opacity: 0.5;
+}
+/* A branded prompt's cells: the same colours, lighter, since they are counted nowhere */
+.mxc.uncounted.missing {
+  background: color-mix(in srgb, var(--warn-bg) 45%, var(--panel));
+}
+.mxc.uncounted.weak {
+  background: color-mix(in srgb, var(--mist) 25%, var(--panel));
+}
+.mxc.uncounted.strong {
+  background: color-mix(in srgb, var(--acc) 22%, var(--panel));
+  color: var(--ink);
+}
+.mxc.uncounted.strong small {
+  color: var(--ink2);
+}
+.mxc.sw {
+  width: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+}
+.legend i.mxc {
+  display: inline-block;
+  width: 12px;
+  min-width: 12px;
+  min-height: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 4px;
+}
+
+/* A rival's cells: the question wraps, its engine and its runs stay on one line each */
+.cells-tbl td:first-child {
+  min-width: 200px;
+}
+.cells-tbl td:not(:first-child) {
+  white-space: nowrap;
+}
+.cells-tbl td .small {
+  display: inline-block;
+  min-width: 120px;
+  white-space: normal;
+}
+
+/* A rival's gaps (step 11): what to win back, in the warning colour */
+.gapbars .bar {
+  grid-template-columns: minmax(90px, 120px) minmax(0, 1fr) 40px;
+}
+.gapbars .fill {
+  background: var(--warn);
+}
+/* The day a rival joined or left the list, whole on one line */
+.events.dated {
+  grid-template-columns: 24px max-content minmax(0, 1fr);
 }

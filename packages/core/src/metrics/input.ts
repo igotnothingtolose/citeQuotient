@@ -206,6 +206,31 @@ export function basisOf(answers: readonly MetricAnswer[]): MetricBasis {
   };
 }
 
+/**
+ * The basis of sets of answers that share none, taken together, such as a matrix's cells (DR-02).
+ * `runs` is the most any of them has.
+ */
+export function mergedBasis(bases: readonly MetricBasis[]): MetricBasis {
+  const sum = (count: (basis: MetricBasis) => number) =>
+    bases.reduce((total, basis) => total + count(basis), 0);
+  const requested = sum((basis) => basis.n_requested);
+  const labels = new Map(
+    bases.flatMap((basis) =>
+      basis.model_labels.map((entry) => [`${entry.engine}\u0000${entry.label ?? ''}`, entry] as const),
+    ),
+  );
+  return {
+    runs: Math.max(0, ...bases.map((basis) => basis.runs)),
+    n_valid: sum((basis) => basis.n_valid),
+    n_requested: requested,
+    coverage: requested === 0 ? null : sum((basis) => (basis.coverage ?? 0) * basis.n_requested) / requested,
+    model_labels: [...labels.values()].sort(compareLabels),
+    llm_failed: sum((basis) => basis.llm_failed),
+    llm_unavailable: sum((basis) => basis.llm_unavailable),
+    pending: sum((basis) => basis.pending),
+  };
+}
+
 /** Fewer valid runs than this gives "not enough runs" instead of a number (F2-20). */
 export const MIN_VALID_RUNS = 2;
 

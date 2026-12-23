@@ -60,6 +60,7 @@ export interface ShellProps {
 const PROJECT_PAGES: ReadonlyArray<readonly [segment: string, label: string, icon: IconName]> = [
   ['', 'Overview', 'chart'],
   ['prompts', 'Prompts', 'list'],
+  ['competitors', 'Competitors', 'target'],
   ['fixes', 'Fix list', 'checksq'],
   ['reports', 'Reports', 'file'],
   ['setup', 'Project setup', 'sliders'],
@@ -241,15 +242,19 @@ export function Shell(props: ShellProps) {
             {project && projectBase ? (
               <>
                 <h6>{agency ? project.name : 'Your brand'}</h6>
-                {PROJECT_PAGES.map(([segment, label, icon]) => (
-                  <NavLink
-                    key={label}
-                    href={segment ? `${projectBase}/${segment}` : projectBase}
-                    label={label}
-                    icon={icon}
-                    current={pathname}
-                  />
-                ))}
+                {PROJECT_PAGES.map(([segment, label, icon]) => {
+                  const href = segment ? `${projectBase}/${segment}` : projectBase;
+                  return (
+                    <NavLink
+                      key={label}
+                      href={href}
+                      label={label}
+                      icon={icon}
+                      // A rival's own page is part of Competitors.
+                      current={section?.[0] === segment ? href : pathname}
+                    />
+                  );
+                })}
               </>
             ) : null}
             <h6>Workspace</h6>
