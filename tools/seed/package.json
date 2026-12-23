@@ -16,6 +16,7 @@
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/db": "workspace:*",
+    "@cq/extraction": "workspace:*",
     "@cq/fixture-tools": "workspace:*",
     "@cq/ui": "workspace:*",
     "@cq/worker": "workspace:*",

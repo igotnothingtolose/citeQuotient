@@ -53,6 +53,13 @@ describe('summary.csv of the stored answers', () => {
     expect(gemini?.brands.has('Pipeline CRM')).toBe(false);
   });
 
+  it('reads the names it left for review, brands and noise alike', () => {
+    const names = (promptId: string, engine: string) =>
+      summary.find((cell) => cell.promptId === promptId && cell.engine === engine)?.toReview;
+    expect(names('A01', 'ai_overview')).toEqual(['Google Ads', ', and', ',']);
+    expect(new Set(summary.flatMap((cell) => cell.toReview))).toContain('AiSensy');
+  });
+
   it('were captured in the week of 30 November 2026', () => {
     expect(storedAnswersWeek()).toBe('2026-11-30');
   });
@@ -66,7 +73,7 @@ describe('summary.csv of the stored answers', () => {
       /cannot read "Kylas three"/,
     );
     expect(readSummary(`${header}B01,${B01},ai_overview,0/3,\n`)).toEqual([
-      { promptId: 'B01', prompt: B01, engine: 'ai_overview', runs: 0, brands: new Map() },
+      { promptId: 'B01', prompt: B01, engine: 'ai_overview', runs: 0, brands: new Map(), toReview: [] },
     ]);
   });
 });

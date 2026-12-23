@@ -1,13 +1,23 @@
 import { randomUUID } from 'node:crypto';
-import { ENGINES, findMetric, formatMetric, type MetricRow } from '@cq/core';
-import { metricProject } from '@cq/db/pipeline';
+import {
+  ENGINES,
+  clientLabelCounts,
+  findMetric,
+  formatMetric,
+  rivalSummary,
+  storedCellOf,
+  storedNewBrandCounts,
+  type MetricRow,
+} from '@cq/core';
+import { metricProject, projectExtractions, projectForExtraction } from '@cq/db/pipeline';
+import { extractionRecord, readLlmRecord } from '@cq/extraction';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { NORTHLIGHT, PEOPLE, type PersonKey } from '../src/data';
 import { LOCAL_DATABASE_URL } from '../src/env';
 import { storedWeek } from '../src/metrics';
 import { writeWorkspace, type SeedSummary } from '../src/seed';
-import { SPEC_CLIENTS, SPEC_WEEKS } from '../src/spec';
+import { SPEC_CLIENTS, SPEC_WEEKS, specExtractor } from '../src/spec';
 import {
   SPEC_EXTRACTOR,
   growthSizingWorkspace,
@@ -17,10 +27,10 @@ import {
 } from '../src/spec-seed';
 
 /*
- * `pnpm seed:spec` against the local database (step 08 section 8, instruction 1): section 5's
- * fixtures written into a Northlight workspace made as `pnpm seed` makes it, stored as collected
- * answers and computed by the metrics job's own functions, twice. Everything runs in a transaction
- * that is rolled back. Needs Postgres only.
+ * `pnpm seed:spec` against the local database (step 08 section 8, instruction 1; step 11 section 8,
+ * instruction 1): section 5's fixtures written into a Northlight workspace made as `pnpm seed` makes
+ * it, stored as collected answers and computed by the metrics job's own functions, twice. Everything
+ * runs in a transaction that is rolled back. Needs Postgres only.
  */
 
 const sql = postgres(process.env.DATABASE_URL?.trim() || LOCAL_DATABASE_URL, {
@@ -140,10 +150,45 @@ describe('pnpm seed:spec (step 08 section 5)', () => {
       });
       expect(cells).toEqual(['2 of 3', '0 of 3', '3 of 3', '1 of 3']);
 
-      // Nothing is left for the metrics job to redo without the fixture's σ.
+      // Step 11's section 5, from the stored cells: labels, a rival's gaps and the new-brand queue.
+      const cellRows = rows.flatMap((row) => storedCellOf(row) ?? []).filter((cell) => !cell.branded);
+      expect(clientLabelCounts(cellRows, client)).toEqual({ missing: 42, weak: 34, strong: 13, open: 11 });
+      const [pipeloop] = await tx<{ id: string }[]>`
+        select id from public.brands where project_id = ${projectId} and name = 'PipeLoop'`;
+      const summary = rivalSummary(cellRows, pipeloop!.id, client);
+      expect([summary.gaps.length, summary.gap_prompts]).toEqual([23, 14]);
+      expect(summary.record).toMatchObject({ both: 24, rival_higher: 17 });
+      const queue = storedNewBrandCounts(
+        findMetric(rows, { week, metric: 'new_brands', brand_id: null, engine: null })!,
+      )!;
+      expect(queue.names.map(({ name, answers, prompts }) => [name, answers, prompts])).toEqual([
+        ['Ledgerly', 16, 6],
+        ['PipeLoop CRM', 12, 4],
+        ['SaaSReviewHub', 9, 7],
+      ]);
+
+      // Nothing is left for the extract or metrics jobs to redo without the fixture's σ, and a
+      // recompute, once a person changes a brand, starts from rows it would have written itself.
       const open = await tx`
-        select id from public.metric_requests where project_id = ${projectId} and started_at is null`;
+        select id from public.metric_requests where project_id = ${projectId} and started_at is null
+        union all
+        select id from public.extraction_recomputes where project_id = ${projectId} and started_at is null`;
       expect(open).toEqual([]);
+      const extractor = specExtractor((await projectForExtraction(tx, projectId))!);
+      const page = await projectExtractions(tx, projectId, { after: null, limit: 100 });
+      expect(page).toHaveLength(100);
+      for (const { extraction, answer } of page) {
+        const record = readLlmRecord(extraction.llm);
+        expect(extractor.needsNewCall(answer, record)).toBe(false);
+        const again = extractionRecord(extractor.remap(answer, record, 'complete'));
+        const [row] = await tx<{ brands: unknown; new_brands: unknown; citations: unknown }[]>`
+          select brands, new_brands, citations from public.extractions where id = ${extraction.id}`;
+        expect(row).toEqual({
+          brands: again.brands,
+          new_brands: again.new_brands,
+          citations: again.citations,
+        });
+      }
 
       // Halvora's real drop.
       const halvoraSpec = SPEC_CLIENTS.find((each) => each.project === 'Halvora Skincare')!;

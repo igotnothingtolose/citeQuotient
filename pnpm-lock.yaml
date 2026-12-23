@@ -832,6 +832,9 @@ importers:
       '@cq/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@cq/extraction':
+        specifier: workspace:*
+        version: link:../../packages/extraction
       '@cq/fixture-tools':
         specifier: workspace:*
         version: link:../fixtures

@@ -6,13 +6,16 @@ import { REPO_ROOT } from '@cq/fixture-tools';
 import postgres from 'postgres';
 import { loadLocalEnvFile, localSupabase } from './env';
 import { demoPrompts, extractImported, importAnswers, readRunFolder } from './import';
+import { findProject, readStoredSummary } from './metrics';
+import { keepNamesToReview } from './names-to-review';
 import { REAL_DATA_DIR } from './real-data';
 
 /*
- * `pnpm import:fixtures [--run <folder>]...` (step 04 section 4.11): the stored answers, or the
- * given run folders such as a week of the 4-week repeat, into the local Supabase, linked to the
- * real-data demo projects of `pnpm seed`. Raw files go where the local worker keeps them
- * (.data/raw), and the answers are extracted without the LLM (step 05). Nothing is sent to
+ * `pnpm import:fixtures [--run <folder>]... [--names-to-review]` (step 04 section 4.11): the stored
+ * answers, or the given run folders such as a week of the 4-week repeat, into the local Supabase,
+ * linked to the real-data demo projects of `pnpm seed`. Raw files go where the local worker keeps
+ * them (.data/raw), and the answers are extracted without the LLM (step 05); `--names-to-review`
+ * fills the CRM demo project's new-brand queue from summary.csv (step 11). Nothing is sent to
  * DataForSEO or to an LLM. Run it again at any time: it stores and extracts nothing twice.
  */
 
@@ -22,7 +25,9 @@ import { REAL_DATA_DIR } from './real-data';
  */
 const LOCAL_RAW_ROOT = path.join(REPO_ROOT, '.data');
 
-const { values } = parseArgs({ options: { run: { type: 'string', multiple: true } } });
+const { values } = parseArgs({
+  options: { run: { type: 'string', multiple: true }, 'names-to-review': { type: 'boolean' } },
+});
 const folders = (values.run ?? [REAL_DATA_DIR]).map((folder) => path.resolve(folder));
 
 loadLocalEnvFile();
@@ -70,6 +75,15 @@ try {
     `Extracted ${extraction.extracted} answers without the LLM${statuses ? ` (${statuses})` : ''}; ` +
       'answers extracted before were left as they are.',
   );
+  if (values['names-to-review']) {
+    const crm = await findProject(sql, 'demo-crm-india');
+    if (!crm) throw new Error('The CRM demo project is missing: run `pnpm seed` first.');
+    const answers = await keepNamesToReview(sql, crm.id, readStoredSummary());
+    console.log(
+      `${crm.brandName}: ${answers} answers now hold the names run_test.py left for review (summary.csv). ` +
+        'Run `pnpm metrics:recompute --project demo-crm-india` to put them in its new-brand queue.',
+    );
+  }
   console.log(
     `Raw files are in ${path.relative(REPO_ROOT, path.join(LOCAL_RAW_ROOT, 'raw'))}. ` +
       'Nothing was sent to DataForSEO or to an LLM.',

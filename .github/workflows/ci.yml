@@ -154,16 +154,17 @@ jobs:
           pnpm seed
 
       # The 360 stored answers into the seeded real-data projects, twice as well: the second import
-      # must store nothing again. Nothing is sent to DataForSEO (step 04 section 4.11).
+      # must store nothing again, and fills the CRM project's new-brand queue. Nothing is sent to
+      # DataForSEO (step 04 section 4.11).
       - name: Import the stored answers (pnpm import:fixtures)
         run: |
           pnpm import:fixtures
-          pnpm import:fixtures
+          pnpm import:fixtures --names-to-review
 
       - name: RLS suite (pnpm test:rls)
         run: pnpm test:rls
 
-      # Step 08's acceptance fixtures into the seeded Northlight workspace, twice: the second run must
+      # Steps 08 and 11's acceptance fixtures into the Northlight workspace, twice: the second run must
       # replace the first. After the RLS suite, whose Data API reads stay within one page of rows.
       # Nothing is sent to DataForSEO or an LLM.
       - name: Seed the acceptance fixtures (pnpm seed:spec)

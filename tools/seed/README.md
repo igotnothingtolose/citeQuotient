@@ -1,6 +1,6 @@
 # Seed data, the fixture import, the metric commands and the RLS suite
 
-Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11), step 06's metric commands (`pnpm metrics:recompute` and `pnpm noise:estimate`, section 8), step 08's acceptance fixtures (`pnpm seed:spec`, section 8) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All of them run against the **local** Supabase only.
+Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11), step 06's metric commands (`pnpm metrics:recompute` and `pnpm noise:estimate`, section 8), the acceptance fixtures of steps 08 and 11 (`pnpm seed:spec`, section 8 of each) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All of them run against the **local** Supabase only.
 
 ## Before the first run
 
@@ -35,6 +35,8 @@ fixtures/dataforseo-2026-12-04: 360 raw files; 360 answers stored, 0 already the
 
 **Nothing is sent to DataForSEO**: the command builds no DataForSEO client and every task it writes is already collected, so a local worker never posts one. Every raw file must be listed in the run folder's `tasks.json` with the same task id, or nothing is imported. Run it again at any time: answers already stored are linked, never stored twice, and their raw files are written again if `.data/` was cleared. After `pnpm seed` replaces the demo workspace, run it again to link the new projects. Its local-only guard is the seed's (decision S03-09).
 
+**`--names-to-review`** gives the CRM demo project (LeadSquared) something to decide in its new-brand queue (step 11 section 5). Only the model reports unknown brands, so without one the queue is empty. The flag takes the names run_test.py left for review in `summary.csv`, keeps them with each answer that holds them word for word, and leaves the answers labelled "LLM unavailable". They are brands the project does not track (AiSensy, Antoc, Kommo) and the noise a person clears ("Large sales team", "टीम में कितने लोग"). As a model's would, they count as named until someone ignores them, so positions and shares of voice in this project move; that is why the flag is off unless you ask. Then put them in the week with `pnpm metrics:recompute --project demo-crm-india`. To go back, run `pnpm seed` and import without the flag. Decision S11-14.
+
 **A week of the 4-week repeat** (`tools/week1`, section 4.2 of step 02) is imported the same way from its run folder. If the folder is only in R2, copy it down first with the read command of `tools/week1/README.md` ("Uploading a week to R2"), the other way round:
 
 ```bash
@@ -63,42 +65,45 @@ With fewer than 4 weeks it says so and stores nothing: verdicts and alerts keep 
 
 ## `pnpm seed:spec`
 
-Needs `pnpm seed` first. Writes step 08's acceptance fixtures (section 5) so the tracking screens can be checked number by number, signed in as `priya@northlight.example`:
+Needs `pnpm seed` first. Writes the acceptance fixtures of steps 08 and 11 (section 5 of each) so the tracking and Competitors screens can be checked number by number, signed in as `priya@northlight.example`:
 
 - **Northlight Digital's four clients**, two weeks each (23 and 30 November 2026): a check per prompt in the project's weekly slot, each with every engine × 3 runs stored as a collected task, an answer with its model label, its link to the check and the project's extraction, then both weeks computed with the metric layer as the metrics job computes them. The week of 30 November shows section 5's numbers: Corvana's overview (mention rate 38.1%, 35.7% to 39.8%, 294 of 300 valid, "+7.3 points, within normal swing"; citation rate 25.6%, "+12.7 points, real change"), its prompt table ("best CRM for small business in India": 2, 0, 3 and 1 of 3), its brand descriptions (PipeLoop 27.9%, 64/32/4%, "simple pipeline" 41) and its branded panel (34 of 35, 97.1%, 71% positive), and the all-clients screen with Halvora first ("down 11.9 points: real change"). `test/spec.test.ts` checks every value of section 5 this way.
+- **Corvana's Competitors page** for the week of 30 November, step 11's section 5: 100 non-branded cells (missing 42, weak 34, strong 13, open 11); PipeLoop 23 gap cells across 14 prompts, ahead in 17 of 24, behind its wins review sites 46%, own site 28% and YouTube 11%; Briskly 15 across 9, ahead in 12 of 21; Salesmint 9 across 6, Corvana ahead in 11 of 18; the winners of the four questions the requirements list; and a new-brand queue of Ledgerly (16 answers, 5.4%, 6 prompts), PipeLoop CRM (12, 4) and SaaSReviewHub (9, 7). The eight other brands its answers name are on the project's ignore list as real brands the agency does not track. Decision S11-13.
 - **Fernhill Growth Partners**, an Agency Growth workspace with one Growth-sized project (Ledgerline: 270 weekly and 30 daily prompts), for the cost check: the internal console's planned volume shows it at 17,629 answers and $29.97 a month, and 24,829 answers and $42.21 at 3 daily runs, as the requirements size it.
 
-The answers, brands and sites are fictional, like the rest of the seed; `src/spec.ts` says which answers name which brand, where, how and with which sources, and the metric layer does the counting. The fixture brings its own σ (`SPEC_SIGMA`) for the verdicts instead of storing noise parameters, which are shared by every project: without σ a significant move reads "baseline" (decision S06-05). So if the local worker recomputes these weeks, for example after an alias edit re-extracts their answers, the verdicts read "baseline" and the re-extraction drops the fixture's sentiments; run `pnpm seed:spec` again to put them back. Run it again at any time: it replaces the fixture weeks and the Growth workspace, and leaves everything else; `pnpm seed` removes both, so run it after each seed. Nothing is sent to DataForSEO or an LLM. The fixture's prompts are tracked like the seed's others: a local worker without a DataForSEO login, as `.env.example` sets it up, posts nothing, and if it has computed a later week, choose the week of 30 November on the screens. Its local-only guard is the seed's (decision S03-09).
+The answers, brands and sites are fictional, like the rest of the seed; `src/spec.ts` says which answers name which brand, where, how and with which sources, the project's own extractor reads them, and the metric layer does the counting. So a recompute after you add a rival, merge a name or ignore one works as it does on real answers, with the local worker running (`pnpm dev`): allow two to four minutes, since the worker waits for a minute of quiet before it reads the answers again and for another before it computes the week, and looks once a minute. The fixture brings its own σ (`SPEC_SIGMA`) for the verdicts instead of storing noise parameters, which are shared by every project: without σ a significant move reads "baseline" (decision S06-05), and so do the verdicts of a week the local worker has recomputed. Run it again at any time to put them back: it replaces the fixture weeks and the Growth workspace and leaves everything else, a name you ignored or a rival you added included; `pnpm seed` starts afresh and removes the fixtures, so run it after each seed. Nothing is sent to DataForSEO or an LLM. The fixture's prompts are tracked like the seed's others: a local worker without a DataForSEO login, as `.env.example` sets it up, posts nothing, and if it has computed a later week, choose the week of 30 November on the screens. Its local-only guard is the seed's (decision S03-09).
 
 ## `pnpm test:rls`
 
 Needs `pnpm seed` first. Signs in Priya and Tom and, in both directions, tries every read and write on every table across the workspace boundary: through the Data API with each one's real access token, and directly in SQL with that token's claims. It also tries the workspace functions and every table with no session, and finally checks that the other workspace's rows are exactly as they were (decision S03-11). The SQL attempts are rolled back; the Data API attempts must all fail, so they change nothing.
 
-CI runs the seed, the import and the suite on every pull request, after the integration tests: the seed and the import twice each, then the suite, with the imported answers in Priya's real-data workspace, then `pnpm seed:spec` twice. The import's own test (`test/import.int.test.ts`), the recompute's (`test/metrics.int.test.ts`) and the spec fixtures' (`test/spec.int.test.ts`) run with the integration tests, in transactions they roll back.
+CI runs the seed, the import and the suite on every pull request, after the integration tests: the seed and the import twice each, then the suite, with the imported answers in Priya's real-data workspace, then `pnpm seed:spec` twice. The second import adds the names to review. The import's own test (`test/import.int.test.ts`), the recompute's (`test/metrics.int.test.ts`) and the spec fixtures' (`test/spec.int.test.ts`) run with the integration tests, in transactions they roll back.
 
 ## Files
 
-| File                       | What it holds                                                                    |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| `src/data.ts`              | The fictional data, the real-data client choices and the stored prompts' intents |
-| `src/real-data.ts`         | Builds the three real-data projects from `brands.csv` and `prompts.csv`          |
-| `src/auth.ts`              | Creates or updates the seeded accounts through Auth's admin API                  |
-| `src/seed.ts`              | Writes the workspaces in one transaction                                         |
-| `src/env.ts`               | The local-only guard                                                             |
-| `src/import.ts`            | Reads a run folder and imports its answers through the adapters and the pipeline |
-| `src/import-cli.ts`        | `pnpm import:fixtures`                                                           |
-| `src/metrics.ts`           | Finds a project, recomputes its weeks, and reads summary.csv to compare          |
-| `src/metrics-cli.ts`       | `pnpm metrics:recompute`                                                         |
-| `src/noise-cli.ts`         | `pnpm noise:estimate`                                                            |
-| `src/spec.ts`              | Step 08's acceptance fixtures and the generator that builds their answers        |
-| `src/spec-seed.ts`         | Writes the fixtures and computes their weeks; the Growth-sized workspace         |
-| `src/spec-cli.ts`          | `pnpm seed:spec`                                                                 |
-| `test/seed.test.ts`        | Unit tests: the data, the real-data builder and the guard                        |
-| `test/import.test.ts`      | Unit tests: reading run folders                                                  |
-| `test/import.int.test.ts`  | The import against the local database: 360 answers, 90 per engine, run twice     |
-| `test/metrics.test.ts`     | Unit tests: summary.csv, the comparison and what the commands print              |
-| `test/metrics.int.test.ts` | The recompute on the CRM and agency projects' stored answers                     |
-| `test/spec.test.ts`        | Unit tests: section 5's numbers from the fixtures, through the metric layer      |
-| `test/spec.int.test.ts`    | `pnpm seed:spec` against the local database, run twice                           |
-| `test/boundaries.ts`       | The RLS suite's map of every table and how each could be attacked                |
-| `test/rls.int.test.ts`     | The RLS suite                                                                    |
+| File                           | What it holds                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `src/data.ts`                  | The fictional data, the real-data client choices and the stored prompts' intents |
+| `src/real-data.ts`             | Builds the three real-data projects from `brands.csv` and `prompts.csv`          |
+| `src/auth.ts`                  | Creates or updates the seeded accounts through Auth's admin API                  |
+| `src/seed.ts`                  | Writes the workspaces in one transaction                                         |
+| `src/env.ts`                   | The local-only guard                                                             |
+| `src/import.ts`                | Reads a run folder and imports its answers through the adapters and the pipeline |
+| `src/import-cli.ts`            | `pnpm import:fixtures`                                                           |
+| `src/metrics.ts`               | Finds a project, recomputes its weeks, and reads summary.csv to compare          |
+| `src/metrics-cli.ts`           | `pnpm metrics:recompute`                                                         |
+| `src/noise-cli.ts`             | `pnpm noise:estimate`                                                            |
+| `src/names-to-review.ts`       | `--names-to-review`: summary.csv's names for the CRM project's new-brand queue   |
+| `src/spec.ts`                  | The acceptance fixtures and the generator that builds their answers              |
+| `src/spec-seed.ts`             | Writes the fixtures and computes their weeks; the Growth-sized workspace         |
+| `src/spec-cli.ts`              | `pnpm seed:spec`                                                                 |
+| `test/seed.test.ts`            | Unit tests: the data, the real-data builder and the guard                        |
+| `test/import.test.ts`          | Unit tests: reading run folders                                                  |
+| `test/import.int.test.ts`      | The import against the local database: 360 answers, 90 per engine, run twice     |
+| `test/metrics.test.ts`         | Unit tests: summary.csv, the comparison and what the commands print              |
+| `test/metrics.int.test.ts`     | The recompute on the CRM and agency projects' stored answers                     |
+| `test/names-to-review.test.ts` | Unit tests: the queue those names make of the 120 stored CRM answers             |
+| `test/spec.test.ts`            | Unit tests: section 5's numbers from the fixtures, through the metric layer      |
+| `test/spec.int.test.ts`        | `pnpm seed:spec` against the local database, run twice                           |
+| `test/boundaries.ts`           | The RLS suite's map of every table and how each could be attacked                |
+| `test/rls.int.test.ts`         | The RLS suite                                                                    |

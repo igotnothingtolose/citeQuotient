@@ -42,11 +42,11 @@ Never edit or delete a migration once it is merged: add a new one. CI fails when
 
 `pnpm seed` fills the local database with step 03's demo data: Northlight Digital with its team and four fictional clients, a workspace with the three real-data projects from `fixtures/`, and the Brindle Pet Foods brand workspace. Sign in as `priya@northlight.example` (Owner) or `tom@brindle.example` (brand Owner) with the password `northlight-demo`. Running it again replaces what it wrote; it refuses to run against anything but the local Supabase. `tools/seed/README.md` lists every account.
 
-`pnpm import:fixtures` then loads the 360 stored DataForSEO answers into the three real-data projects, through the same adapters and pipeline steps as the worker (step 04): 30 complete checks, 90 answers per engine, raw files in `.data/raw/dataforseo/`. Nothing is sent to DataForSEO. Run it again after every `pnpm seed`, which replaces those projects.
+`pnpm import:fixtures` then loads the 360 stored DataForSEO answers into the three real-data projects, through the same adapters and pipeline steps as the worker (step 04): 30 complete checks, 90 answers per engine, raw files in `.data/raw/dataforseo/`. Nothing is sent to DataForSEO. Run it again after every `pnpm seed`, which replaces those projects. With `--names-to-review` it also gives the CRM demo project names to decide in its new-brand queue (step 11).
 
 `pnpm metrics:recompute --project demo-crm-india` computes and stores a demo project's metric values (step 06) and sets them beside the stored answers' `summary.csv`; `pnpm noise:estimate` measures ρ and σ from the weekly checks in the local database. With `pnpm dev` running, the worker computes a project's week on its own a minute after its checks close or their extractions change. `tools/seed/README.md` describes both commands.
 
-`pnpm seed:spec` writes step 08's acceptance fixtures into the seeded Northlight workspace: two weeks of checks for its four clients that show section 5's numbers on the tracking screens, and a Growth-sized project whose planned volume the internal console shows at `/admin#volume`. Run it again after every `pnpm seed`. Nothing is sent to DataForSEO or an LLM.
+`pnpm seed:spec` writes the acceptance fixtures of steps 08 and 11 into the seeded Northlight workspace: two weeks of checks for its four clients that show both steps' section 5 numbers on the tracking screens and on Corvana's Competitors page, and a Growth-sized project whose planned volume the internal console shows at `/admin#volume`. Run it again after every `pnpm seed`. Nothing is sent to DataForSEO or an LLM.
 
 ## Signing in locally
 
