@@ -5,9 +5,10 @@ import {
   type ContentParsingRequest,
   type DfsTask,
 } from '@cq/adapters';
-import { BOT_NAME } from '@cq/core';
+import { BOT_NAME, cutText } from '@cq/core';
 import {
   iso,
+  PAGE_TITLE_CHARS,
   type FetchLogEntry,
   type FetchMethod,
   type PageRecord,
@@ -189,7 +190,7 @@ export async function fetchPage(deps: FetcherDeps, request: FetchPageRequest): P
       reason: outcome.status === 'not_checked' ? (outcome.reason ?? 'not_checked') : null,
       http_status: outcome.httpStatus,
       content_type: outcome.contentType,
-      title: outcome.title,
+      title: outcome.title === null ? null : cutText(outcome.title, PAGE_TITLE_CHARS),
       text: outcome.status === 'not_checked' ? null : outcome.text,
       other_text: outcome.status === 'not_checked' ? null : outcome.otherText,
       last_modified: outcome.status === 'not_checked' ? null : outcome.lastModified,

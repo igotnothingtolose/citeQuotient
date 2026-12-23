@@ -1,3 +1,4 @@
+import { cutText } from '@cq/core';
 import { IMAGE_LINE, LINK_LINE } from '@cq/source-gaps';
 
 /**
@@ -492,37 +493,49 @@ function furniture(node: HtmlElement, insideContent: boolean, stats: Map<HtmlEle
   return false;
 }
 
-/** The text of an element in reader mode, one block per line. */
-function readerText(start: HtmlElement, stats: Map<HtmlElement, Stats>): string {
+/** The text of an element in reader mode, one block per line; `read` gathers the elements it holds. */
+function readerText(
+  start: HtmlElement,
+  stats: Map<HtmlElement, Stats>,
+  read = new Set<HtmlElement>(),
+): string {
   const lines: string[] = [];
   let line = '';
+  /** The line has words. Looking through it at every cell would take for ever on a row without end. */
+  let begun = false;
+  const say = (text: string): void => {
+    line += text;
+    begun ||= /\S/.test(text);
+  };
   const flush = (): void => {
     const cleaned = line.replace(/[\s\u00a0]+/g, ' ').trim();
     if (cleaned && !/^[-|\s]*$/.test(cleaned)) lines.push(cleaned);
     line = '';
+    begun = false;
   };
   const walk = (node: HtmlNode, pre: boolean, insideContent: boolean): void => {
     if (typeof node === 'string') {
       if (!pre) {
-        line += node;
+        say(node);
         return;
       }
       const parts = node.split(/\r?\n/);
       parts.forEach((part, index) => {
         if (index > 0) flush();
-        line += part;
+        say(part);
       });
       return;
     }
     if (node !== start && furniture(node, insideContent, stats)) return;
+    read.add(node);
     if (node.tag === 'br') {
       flush();
       return;
     }
     const block = BLOCK.has(node.tag);
     if (block) flush();
-    if (node.tag === 'li') line += '- ';
-    if ((node.tag === 'td' || node.tag === 'th') && line.trim() !== '') line += ' | ';
+    if (node.tag === 'li') say('- ');
+    if ((node.tag === 'td' || node.tag === 'th') && begun) line += ' | ';
     const content = insideContent || node.tag === 'article' || node.tag === 'main';
     for (const child of node.children) walk(child, pre || node.tag === 'pre', content);
     if (block) flush();
@@ -552,6 +565,10 @@ function textOf(node: HtmlElement): string {
   return out;
 }
 
+/** The same question as whether `textOf` gives anything, answered at the first word. */
+const hasWords = (node: HtmlElement): boolean =>
+  node.children.some((child) => (typeof child === 'string' ? /\S/.test(child) : hasWords(child)));
+
 function clean(value: string | undefined | null): string | null {
   const cleaned = (value ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
   return cleaned === '' ? null : cleaned;
@@ -567,19 +584,22 @@ interface MainText {
  * always without navigation, headers, footers, sidebars, banners, forms and link lists.
  */
 function mainText(body: HtmlElement, stats: Map<HtmlElement, Stats>): MainText {
-  const read = (node: HtmlElement): MainText => ({ node, text: readerText(node, stats) });
-  const longest = (nodes: HtmlElement[]): MainText | null =>
-    nodes
-      .map(read)
-      .reduce<MainText | null>(
-        (best, next) => (next.text.length > (best?.text.length ?? 0) ? next : best),
-        null,
-      );
+  const longest = (nodes: readonly HtmlElement[]): MainText | null => {
+    let best: MainText | null = null;
+    // One inside another was read with it, and says no more than it does.
+    const read = new Set<HtmlElement>();
+    for (const node of nodes) {
+      if (read.has(node)) continue;
+      const text = readerText(node, stats, read);
+      if (text.length > (best?.text.length ?? 0)) best = { node, text };
+    }
+    return best;
+  };
   const main = longest(
     findAll(body, (node) => node.tag === 'main' || (node.attrs.role ?? '').toLowerCase() === 'main'),
   );
   if (main) return main;
-  const whole = read(body);
+  const whole: MainText = { node: body, text: readerText(body, stats) };
   const article = longest(findAll(body, (node) => node.tag === 'article'));
   // Several short articles make a listing page, which reads best whole.
   return article && article.text.length >= whole.text.length * 0.5 ? article : whole;
@@ -621,10 +641,12 @@ function leftOut(body: HtmlElement, main: HtmlElement, stats: Map<HtmlElement, S
   const images = new Set<string>();
   const links = new Set<string>();
   let line = '';
+  let begun = false;
   const flush = (): void => {
     const cleaned = clean(line);
     if (cleaned && !/^[-|\s]*$/.test(cleaned)) lines.add(cleaned);
     line = '';
+    begun = false;
   };
   const walk = (node: HtmlElement, kept: boolean, insideContent: boolean, inTable: boolean): void => {
     const says = imageSays(node);
@@ -640,12 +662,15 @@ function leftOut(body: HtmlElement, main: HtmlElement, stats: Map<HtmlElement, S
     }
     const block = !kept && (BLOCK.has(node.tag) || PIECES.has(node.tag));
     if (block) flush();
-    if (!kept && CELLS.has(node.tag) && line.trim() !== '') line += ' | ';
+    if (!kept && CELLS.has(node.tag) && begun) line += ' | ';
     const content = insideContent || node.tag === 'article' || node.tag === 'main';
     let before: HtmlNode | undefined;
     for (const child of node.children) {
       if (typeof child === 'string') {
-        if (!kept) line += child;
+        if (!kept) {
+          line += child;
+          begun ||= /\S/.test(child);
+        }
       } else {
         // Menu links often have nothing between them.
         if (!kept && child.tag === 'a' && typeof before === 'object' && before.tag === 'a') line += ' ';
@@ -679,7 +704,7 @@ function within(lines: readonly string[], chars: number): string[] {
   let left = chars;
   for (const line of lines) {
     if (left <= 0) break;
-    kept.push(line.slice(0, left));
+    kept.push(cutText(line, left));
     left -= line.length + 1;
   }
   return kept;
@@ -689,18 +714,20 @@ function within(lines: readonly string[], chars: number): string[] {
 function imageSays(node: HtmlElement): string | null {
   if (node.tag === 'img') {
     const parts = [clean(node.attrs.alt) ?? clean(node.attrs.title), fileName(node)];
-    return clean(parts.filter((part) => part !== null).join(' · '))?.slice(0, 200) ?? null;
+    return short(clean(parts.filter((part) => part !== null).join(' · ')));
   }
-  const label = clean(node.attrs['aria-label']);
+  const label = short(clean(node.attrs['aria-label']));
   if (node.tag === 'svg') {
-    const title = /<title[^>]*>([^<]{1,200})<\/title/i.exec(node.raw ?? '')?.[1];
+    const title = /<title(?:\s[^<>]{0,200})?>([^<]{1,200})<\/title/i.exec(node.raw ?? '')?.[1];
     return label ?? clean(title ? decodeEntities(title) : null);
   }
   const wordless =
     (node.attrs.role ?? '').toLowerCase() === 'img' ||
-    ((node.tag === 'a' || node.tag === 'button') && clean(textOf(node)) === null);
-  return wordless ? (label?.slice(0, 200) ?? null) : null;
+    ((node.tag === 'a' || node.tag === 'button') && !hasWords(node));
+  return wordless ? label : null;
 }
+
+const short = (says: string | null): string | null => (says === null ? null : cutText(says, 200));
 
 function fileName(image: HtmlElement): string | null {
   for (const name of IMAGE_SOURCES) {
@@ -710,7 +737,7 @@ function fileName(image: HtmlElement): string | null {
     // An image service's own address carries the picture's in it.
     const inner = addressOf(url.searchParams.get('url') ?? url.searchParams.get('src') ?? '');
     const file = decoded((inner ?? url).pathname.split('/').at(-1) ?? '');
-    if (/\p{L}{3}/u.test(file.replace(/\.\w+$/, ''))) return file.slice(0, 120);
+    if (/\p{L}{3}/u.test(file.replace(/\.\w+$/, ''))) return cutText(file, 120);
   }
   return null;
 }
@@ -720,8 +747,7 @@ function leadsTo(link: HtmlElement): string | null {
   const url = addressOf(link.attrs.href ?? '');
   if (!url) return null;
   const host = url.hostname === OWN_HOST ? '' : url.hostname.replace(/^www\./, '');
-  const path =
-    clean(textOf(link)) === null && url.pathname !== '/' ? decoded(url.pathname).slice(0, 120) : '';
+  const path = !hasWords(link) && url.pathname !== '/' ? cutText(decoded(url.pathname), 120) : '';
   return clean(host + path);
 }
 
@@ -805,17 +831,35 @@ export function parseJsonLd(raw: string): unknown[] {
     .replace(/(?:\/\/\s*)?\]\]>$/, '')
     .trim();
   if (source === '') return [];
+  const read = (json: string): unknown[] => {
+    const block = JSON.parse(json) as unknown;
+    return isShallow(block) ? [block] : [];
+  };
   try {
-    return [JSON.parse(source) as unknown];
+    return read(source);
   } catch {
     // Fall through to the relaxed attempt.
   }
   const relaxed = source.replace(/\p{Cc}+/gu, ' ').replace(/,\s*([}\]])/g, '$1');
   try {
-    return [JSON.parse(relaxed) as unknown];
+    return read(relaxed);
   } catch {
     return [];
   }
+}
+
+/** Real structured data is a few levels deep. JSON nested without end could not be written back. */
+const JSON_LD_DEPTH = 100;
+
+function isShallow(block: unknown): boolean {
+  let level = [block];
+  for (let depth = 0; depth < JSON_LD_DEPTH; depth += 1) {
+    level = level.flatMap((value) =>
+      typeof value === 'object' && value !== null ? (Object.values(value) as unknown[]) : [],
+    );
+    if (level.length === 0) return true;
+  }
+  return false;
 }
 
 // Bot challenges ---------------------------------------------------------------------------------

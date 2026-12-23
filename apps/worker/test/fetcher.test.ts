@@ -178,6 +178,16 @@ describe('the page fetcher (step 04 section 4.10)', () => {
     });
   });
 
+  it('keeps as much of a title as anybody would write (step 12)', async () => {
+    const shop = await site({
+      '/long': html(`<title>${'a'.repeat(499)}🚀${' and more'.repeat(20_000)}</title><p>PipeLoop.</p>`),
+    });
+    const store = new MemoryPageStore();
+    await fetchPage(deps(store), { url: `${shop.origin}/long` });
+    // Never half of the rocket.
+    expect(store.page(`${shop.origin}/long`).title).toBe('a'.repeat(499));
+  });
+
   it('gives "not checked" for a page robots.txt disallows, without ever requesting it', async () => {
     const shop = await site({
       '/robots.txt': text('User-agent: *\nAllow: /\n\nUser-agent: CiteQuotientBot\nDisallow: /private/'),

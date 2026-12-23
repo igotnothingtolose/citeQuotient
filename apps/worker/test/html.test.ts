@@ -82,6 +82,30 @@ describe('reader mode (SP-25)', () => {
     expect(parseJsonLd('')).toEqual([]);
   });
 
+  it('leaves out a JSON-LD block nested without end, which could not be stored', () => {
+    const nested = (levels: number) => `{"x":${'['.repeat(levels)}${']'.repeat(levels)}}`;
+    expect(parseJsonLd(nested(20))).toHaveLength(1);
+    expect(parseJsonLd(nested(50_000))).toEqual([]);
+  });
+
+  it('reads one <main> or <article> inside another once, and an inner one that stands apart', () => {
+    expect(readHtml(`<main><p>One</p><main><p>Two</p></main></main>`).text).toBe('One\nTwo');
+    const apart = `<article><p>Post.</p><aside><article><p>${'A long aside. '.repeat(9)}</p></article></aside></article>`;
+    expect(readHtml(`<body>${apart}</body>`).text).toMatch(/^A long aside/);
+  });
+
+  it.each([
+    ['cells without a row', '', '<td>x'],
+    ['cells in an endless row', '<main><table><tr>', '\n<td>x</td>'],
+    ['one main text inside another', '<main>'.repeat(200), '<li>x'],
+    ['one article inside another', '<article>'.repeat(200), '<p>x'],
+    ['drawings without a title', '', '<svg><title'],
+    ['a drawing with titles never closed', '<svg>', '<title '],
+  ])('reads a page made to be slow: %s', (_what, start, piece) => {
+    const page = readHtml(start + piece.repeat(Math.ceil(400_000 / piece.length)));
+    expect(page.jsonLd).toEqual([]);
+  });
+
   it('counts scripts that run code, not data blocks', () => {
     expect(page.scripts).toBe(2);
   });

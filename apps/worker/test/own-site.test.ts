@@ -242,6 +242,21 @@ describe('a site’s map', () => {
     expect(map.paths).toEqual(['/compare', '/blog/1', '/blog/2']);
   });
 
+  it('is read in time whatever the files hold, and no further than its first 20,000 addresses', async () => {
+    const spaces = ' '.repeat(400_000);
+    const odd = await urls(() => ({
+      '/robots.txt': text(`User-agent: *\nAllow: /\n${'\r'.repeat(200_000)}${' '.repeat(200_000)}`),
+      '/sitemap.xml': xml(
+        `<urlset><url><loc>${spaces}</loc></url><url><loc>${spaces}<![CDATA[ /plain ]]></loc></url></urlset>`,
+      ),
+    }));
+    expect(odd.paths).toEqual(['/plain']);
+    const many = await urls(() => ({
+      '/sitemap.xml': xml(urlset(...Array.from({ length: 21_000 }, (_, page) => `/p/${page}`))),
+    }));
+    expect(many.paths).toHaveLength(20_000);
+  });
+
   it('is empty when there is none, or when robots.txt keeps us out of it', async () => {
     expect((await urls(() => ({}))).paths).toEqual([]);
     const shut = await urls(() => ({

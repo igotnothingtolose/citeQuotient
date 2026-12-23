@@ -4,7 +4,6 @@ import {
   AUDIT_LINK_DAYS,
   ENGINES,
   RUNS_PER_CHECK,
-  storableText,
   type AnswerStatus,
   type AuditPdfState,
   type AuditState,
@@ -15,7 +14,7 @@ import {
   type Market,
 } from '@cq/core';
 import { splitAnswerCosts } from './answers';
-import { HOUR_MS, MINUTE_MS, atomic, iso, type Db } from './db';
+import { HOUR_MS, MINUTE_MS, atomic, iso, json, type Db } from './db';
 import type { AnswerForExtraction, MeteredCall } from './extractions';
 import { questionOf } from './schedule';
 import { COLLECT_TARGET, type CollectTarget } from './tasks';
@@ -37,14 +36,6 @@ export const AUDIT_STAGE_ATTEMPTS = 3;
 /** Printing a PDF takes seconds; one left this long is tried again. */
 export const AUDIT_PDF_STALE_MS = 2 * MINUTE_MS;
 export const AUDIT_PDF_ATTEMPTS = 3;
-
-/** Page and answer text cut to a length can hold characters jsonb refuses, so they are dropped. */
-const json = (db: Db, value: unknown) =>
-  db.json(
-    JSON.parse(
-      JSON.stringify(value, (_key, each: unknown) => (typeof each === 'string' ? storableText(each) : each)),
-    ) as Parameters<Db['json']>[0],
-  );
 
 /** Whole seconds from an audit's start, for its timing log. */
 const secondsFrom = (start: Date, now: Date): number =>

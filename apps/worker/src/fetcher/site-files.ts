@@ -64,6 +64,7 @@ const SITEMAP_MAX_BYTES = 5 * 1024 * 1024;
 /** Files read under an index of sitemaps: a large site has hundreds. */
 const SITEMAPS_UNDER_INDEX = 3;
 const SITEMAP_URLS = 20_000;
+const LOC = /<loc>\s*(?:<!\[CDATA\[\s*)?([^<\]\s]+)/gi;
 
 /**
  * The addresses a site lists in its sitemap: the files its robots.txt names, else /sitemap.xml, and a
@@ -81,18 +82,20 @@ export async function sitemapUrls(deps: FetcherDeps, site: URL): Promise<string[
     }
   };
   const robots = await robotsFile(deps, site, deps.now());
-  const named = [...(robots.body ?? '').matchAll(/^[^\S\n]*sitemap[^\S\n]*:[^\S\n]*(\S+)/gim)].flatMap(
-    (line) => onSite(line[1]!, site),
+  const named = [...(robots.body ?? '').matchAll(/^[ \t]*sitemap[ \t]*:[ \t]*(\S+)/gim)].flatMap((line) =>
+    onSite(line[1]!, site),
   );
   const first = named.length > 0 ? named.slice(0, SITEMAPS_UNDER_INDEX) : [new URL('/sitemap.xml', site)];
   const read = async (file: URL): Promise<{ readonly index: boolean; readonly urls: readonly URL[] }> => {
     const xml = await sitemapFile(deps, file);
-    return {
-      index: /<sitemapindex\b/i.test(xml.slice(0, 2_000)),
-      urls: [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)/gi)].flatMap((loc) =>
-        onSite(loc[1]!.replaceAll('&amp;', '&'), file),
-      ),
-    };
+    const urls: URL[] = [];
+    let listed = 0;
+    for (const loc of xml.matchAll(LOC)) {
+      urls.push(...onSite(loc[1]!.replaceAll('&amp;', '&'), file));
+      listed += 1;
+      if (listed === SITEMAP_URLS) break;
+    }
+    return { index: /<sitemapindex\b/i.test(xml.slice(0, 2_000)), urls };
   };
   const files = await Promise.all(first.map(read));
   const holdsPages = (file: URL): number => (/page/i.test(file.pathname) ? 0 : 1);
