@@ -6,9 +6,13 @@ import {
   AUDIT_PDF_STATES,
   AUDIT_STATES,
   CITATION_CLASSES,
+  CITATION_KINDS,
   ENGINES,
   EXTRACTION_STATUSES,
   FACT_FIELDS,
+  FIX_PRIORITIES,
+  FIX_STATUSES,
+  FIX_TYPES,
   LANGUAGES,
   LLM_PROVIDERS,
   LLM_TIMINGS,
@@ -17,10 +21,13 @@ import {
   METRIC_NAMES,
   METRIC_STATES,
   NOISE_METRICS,
+  PAGE_DECIDERS,
+  PAGE_VERDICTS,
   PLAN_AUDIENCES,
   PLAN_KINDS,
   PROVIDER_QUEUES,
   PROVIDERS,
+  SOURCE_REQUEST_KINDS,
   SOURCE_SUBTYPES,
   VERDICTS,
 } from '@cq/core';
@@ -830,6 +837,14 @@ export const pages = pgTable(
     /** The main text in reader mode, at most what the 2 MB cap let through. */
     text: text(),
     json_ld: jsonb().notNull().default([]),
+    /** The server's `Last-Modified`, unless it only gives the time it was asked (step 12; F5-08). */
+    last_modified: at(),
+    /**
+     * What the page's images say of themselves, one to a line: their alt text, or the file's name.
+     * Reader mode leaves images out, and a brand may be on a page only as a logo (F5-14). Null when
+     * the page came through Content Parsing, which gives no images.
+     */
+    image_text: text(),
     truncated: boolean().notNull().default(false),
     bytes: integer().notNull().default(0),
     elapsed_ms: integer().notNull().default(0),
@@ -1871,6 +1886,390 @@ export const rivalChanges = pgTable(
   ],
 );
 
+// Source gaps and the fix list (step 12) ----------------------------------------------------------
+
+export const citationKind = pgEnum('citation_kind', CITATION_KINDS);
+export const pageVerdict = pgEnum('page_verdict', PAGE_VERDICTS);
+export const pageDecider = pgEnum('page_decider', PAGE_DECIDERS);
+export const fixType = pgEnum('fix_type', FIX_TYPES);
+export const fixStatus = pgEnum('fix_status', FIX_STATUSES);
+export const fixPriority = pgEnum('fix_priority', FIX_PRIORITIES);
+export const sourceRequestKind = pgEnum('source_request_kind', SOURCE_REQUEST_KINDS);
+export const sourceRequestState = pgEnum('source_request_state', ['pending', 'running', 'done', 'failed']);
+
+const uuids = () =>
+  uuid()
+    .array()
+    .notNull()
+    .default(sql`'{}'::uuid[]`);
+const engines = () =>
+  engine()
+    .array()
+    .notNull()
+    .default(sql`'{}'::public.engine[]`);
+
+/**
+ * What a project's sources were last counted from (F5-01): the 30 days, the valid non-branded answers
+ * in them and in the 30 before, and the answers' run counts, coverage and model labels. The worker
+ * writes it with `cited_sites` and `source_pages` whenever a check's numbers are in, and once a day.
+ */
+export const sourceSnapshots = pgTable(
+  'source_snapshots',
+  {
+    project_id: uuid().primaryKey(),
+    workspace_id: uuid().notNull(),
+    /** From this day up to, not including, that one (UTC); the 30 days before end where it starts. */
+    window_from: date({ mode: 'string' }).notNull(),
+    window_to: date({ mode: 'string' }).notNull(),
+    answers: integer().notNull(),
+    previous_answers: integer().notNull(),
+    /** `MetricBasis` in `@cq/core`. */
+    basis: jsonb().notNull(),
+    /** Brands the answers name and nobody tracks, most named first: a page's rivals beside ours (F5-05). */
+    other_brands: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    computed_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'source_snapshots_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    check('source_snapshots_window', sql`${t.window_from} < ${t.window_to}`),
+    check('source_snapshots_answers', sql`${t.answers} >= 0 and ${t.previous_answers} >= 0`),
+  ],
+);
+
+/**
+ * Every site and business profile the project's answers cite in the 30 days, with how many of them
+ * name the client (F5-02). The label is the metric layer's to give (`siteLabelOf`). Rewritten with
+ * each snapshot, so a site no longer cited is no longer here.
+ */
+export const citedSites = pgTable(
+  'cited_sites',
+  {
+    project_id: uuid().notNull(),
+    workspace_id: uuid().notNull(),
+    /** The site, or `profile:<name>` for a business profile. */
+    site: text().notNull(),
+    kind: citationKind().notNull(),
+    class: citationClass().notNull(),
+    subtype: sourceSubtype(),
+    /** Whose site or profile it is, when it is a tracked brand's. */
+    brand_id: uuid().references(() => brands.id, { onDelete: 'set null' }),
+    /** The tracked brands a profile in doubt may belong to (step 09). */
+    review_brand_ids: uuids(),
+    answers: integer().notNull(),
+    naming: integer().notNull(),
+    prompt_ids: uuids(),
+    engines: engines(),
+    /** The answers behind the count, which the screen opens. */
+    link_ids: uuids(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.project_id, t.site] }),
+    foreignKey({
+      name: 'cited_sites_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    index('cited_sites_brand_id_idx').on(t.brand_id),
+    check('cited_sites_counts', sql`${t.answers} >= 1 and ${t.naming} between 0 and ${t.answers}`),
+  ],
+);
+
+/**
+ * The pages a project's answers cite: others' (F5-01) with what reading them found (F5-05), and the
+ * client's own with the 30 days before (F5-03). A row outlives the 30 days while a fix, a person's
+ * mark or a resolved gap needs it; its count is then 0.
+ */
+export const sourcePages = pgTable(
+  'source_pages',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    /** The page fetcher's normalised address, which says when two links are one page. */
+    page_key: text().notNull(),
+    url: text().notNull(),
+    /** The title the engines cite it by, or the page's own once it was read. */
+    title: text(),
+    host: text(),
+    site: text().notNull(),
+    class: citationClass().notNull(),
+    subtype: sourceSubtype(),
+    answers: integer().notNull().default(0),
+    /** Answers that cited it in the 30 days before: counted for the client's own pages. */
+    previous_answers: integer(),
+    /** S(u), the page's priority (F5-06). */
+    score: integer().notNull().default(0),
+    prompt_ids: uuids(),
+    engines: engines(),
+    link_ids: uuids(),
+    /** What reading it found; null until it was read. */
+    verdict: pageVerdict(),
+    decided_by: pageDecider(),
+    /** Why it could not be read, or why nobody is sure. */
+    reason: text(),
+    /** What the address leads to: a page, or a video or PDF of which only the title was read. */
+    page_kind: text(),
+    /** The brands it names, rivals first: `{id, name}`, the id null for one nobody tracks. */
+    named: jsonb().notNull().default([]),
+    /** The passage that proves it, word for word. */
+    snippet: text(),
+    /** The page's own words when they suggest that a place on it is paid for (F5-10). */
+    payment_note: text(),
+    checked_at: at(),
+    /** When it is read again: after 30 days, or sooner when it could not be read. */
+    recheck_at: at(),
+    /** The names it was searched for, so a new rival or alias has the stored copy searched again. */
+    brands_key: text(),
+    /** Since when it lists rivals and not the client, and when it began to name the client. */
+    gap_since: at(),
+    resolved_at: at(),
+    /** A person's "names us": another spelling, or only a logo (F5-05). */
+    names_us_at: at(),
+    names_us_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'source_pages_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('source_pages_project_key').on(t.project_id, t.page_key),
+    index('source_pages_site_idx').on(t.project_id, t.site),
+    index('source_pages_names_us_by_idx').on(t.names_us_by),
+    check('source_pages_counts', sql`${t.answers} >= 0 and ${t.previous_answers} >= 0 and ${t.score} >= 0`),
+    check('source_pages_named', sql`jsonb_typeof(${t.named}) = 'array'`),
+    check(
+      'source_pages_page_kind',
+      sql`${t.page_kind} is null or ${t.page_kind} in ('page', 'video', 'pdf')`,
+    ),
+    check(
+      'source_pages_checked',
+      sql`(${t.verdict} is null) = (${t.checked_at} is null) and (${t.verdict} is null or ${t.verdict} = 'not_checked') = (${t.decided_by} is null)`,
+    ),
+    // "Does not name you" always comes with its proof (F5-05).
+    check('source_pages_proof', sql`${t.verdict} <> 'rivals_not_you' or ${t.snippet} is not null`),
+  ],
+);
+
+/**
+ * Each check of the client's own site (F5-07, F5-08), as it was found: `SiteCheck` in `@cq/sources`.
+ * Monthly, and whenever a person asks.
+ */
+export const siteChecks = pgTable(
+  'site_checks',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    checked_at: at().notNull().defaultNow(),
+    /** The pages that could be read. */
+    pages: smallint().notNull(),
+    findings: jsonb().notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'site_checks_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    index('site_checks_project_idx').on(t.project_id, t.checked_at.desc()),
+    check('site_checks_pages', sql`${t.pages} >= 0`),
+    check('site_checks_findings', sql`jsonb_typeof(${t.findings}) = 'object'`),
+  ],
+);
+
+/**
+ * The fix list (F5-09). A person adds a fix, or a site check does (`finding` says from what). Its
+ * brief, its evidence and whether the evidence supports "Won" are the worker's to write; its status
+ * changes through `set_fix_status`, which keeps the rules of "Done" and "Won" (F5-11).
+ */
+export const fixes = pgTable(
+  'fixes',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    type: fixType().notNull(),
+    title: text().notNull(),
+    /** The page it is about: one that lists rivals, or one of the client's own. */
+    page_url: text(),
+    /** The cited page it came from, whose proof and answers it opens. */
+    source_page_id: uuid().references(() => sourcePages.id, { onDelete: 'set null' }),
+    /** What a site check found, one key per finding. A finding, like a cited page, has one fix at a time. */
+    finding: text(),
+    /** The finding in words, which the brief starts from. */
+    finding_note: text(),
+    priority: fixPriority().notNull().default('normal'),
+    status: fixStatus().notNull().default('todo'),
+    owner_role: text(),
+    /** The member linked as owner, if any (F5-09). */
+    owner_id: uuid(),
+    due_on: date({ mode: 'string' }),
+    notes: text().notNull().default(''),
+    /** Null for a fix a site check added. */
+    created_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    created_at: createdAt(),
+    /** `FixBrief` in `@cq/sources`; null until it is written. */
+    brief: jsonb(),
+    brief_at: at(),
+    /** From when its questions are watched (F5-11). */
+    done_at: at(),
+    won_at: at(),
+    won_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    /** Why it counts as won without the evidence, in the person's words. */
+    won_note: text(),
+    /** `FixEvidence` in `@cq/core`, while it is watched and after. */
+    evidence: jsonb(),
+    evidence_at: at(),
+    /** The evidence shows a rise beyond normal swing (`suggestsWon`). */
+    won_supported: boolean().notNull().default(false),
+    /** "Not yet": the weeks of "after" data there were when a person put the suggestion off. */
+    dismissed_weeks: smallint(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'fixes_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    unique('fixes_id_project_id_key').on(t.id, t.project_id),
+    uniqueIndex('fixes_finding_key')
+      .on(t.project_id, t.finding)
+      .where(sql`${t.finding} is not null and ${t.status} <> 'won'`),
+    uniqueIndex('fixes_source_page_key')
+      .on(t.source_page_id)
+      .where(sql`${t.source_page_id} is not null and ${t.status} <> 'won'`),
+    index('fixes_project_idx').on(t.project_id, t.status),
+    index('fixes_workspace_idx').on(t.workspace_id, t.created_at),
+    index('fixes_source_page_id_idx').on(t.source_page_id),
+    index('fixes_owner_idx').on(t.workspace_id, t.owner_id),
+    index('fixes_created_by_idx').on(t.created_by),
+    index('fixes_won_by_idx').on(t.won_by),
+    check('fixes_title_length', sql`char_length(btrim(${t.title})) between 1 and 200`),
+    check(
+      'fixes_page_url',
+      sql`${t.page_url} is null or (char_length(${t.page_url}) <= 2000 and ${t.page_url} ~ '^https?://')`,
+    ),
+    check(
+      'fixes_owner_role_length',
+      sql`${t.owner_role} is null or char_length(btrim(${t.owner_role})) between 1 and 60`,
+    ),
+    check('fixes_notes_length', sql`char_length(${t.notes}) <= 4000`),
+    check('fixes_won_note_length', sql`char_length(${t.won_note}) <= 1000`),
+    check('fixes_done', sql`(${t.status} in ('done', 'won')) = (${t.done_at} is not null)`),
+    check('fixes_won', sql`(${t.status} = 'won') = (${t.won_at} is not null)`),
+    // "Won" needs the evidence or a person's note (F5-11).
+    check(
+      'fixes_won_why',
+      sql`${t.status} <> 'won' or ${t.won_supported} or char_length(btrim(coalesce(${t.won_note}, ''))) > 0`,
+    ),
+    check('fixes_evidence', sql`${t.evidence} is null or ${t.done_at} is not null`),
+    check('fixes_brief', sql`(${t.brief} is null) = (${t.brief_at} is null)`),
+  ],
+);
+
+/**
+ * The questions a fix should move, on some engines or all of them (F5-09). An edited question's new
+ * version takes the old one's place, so a target is always a question as it is asked now.
+ */
+export const fixTargets = pgTable(
+  'fix_targets',
+  {
+    fix_id: uuid().notNull(),
+    prompt_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    workspace_id: uuid().notNull(),
+    /** Null for every engine. */
+    engines: engine().array(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.fix_id, t.prompt_id] }),
+    foreignKey({
+      name: 'fix_targets_fix_fk',
+      columns: [t.fix_id, t.project_id],
+      foreignColumns: [fixes.id, fixes.project_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'fix_targets_prompt_fk',
+      columns: [t.prompt_id, t.project_id],
+      foreignColumns: [prompts.id, prompts.project_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'fix_targets_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    index('fix_targets_prompt_idx').on(t.prompt_id, t.project_id),
+    index('fix_targets_project_idx').on(t.project_id),
+    check('fix_targets_engines', sql`${t.engines} is null or cardinality(${t.engines}) >= 1`),
+  ],
+);
+
+/**
+ * What the worker is asked to do for a project's sources: read a cited page, check the client's own
+ * site, write a fix's brief. The schedule files most of them (`requested_by` null); a person files the
+ * rest from the screens through the functions of this step. One open request for each page, site and
+ * brief. Rows are kept 35 days, because a project's page checks are counted over 30.
+ */
+export const sourceRequests = pgTable(
+  'source_requests',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    kind: sourceRequestKind().notNull(),
+    page_id: uuid().references(() => sourcePages.id, { onDelete: 'cascade' }),
+    fix_id: uuid().references(() => fixes.id, { onDelete: 'cascade' }),
+    /** Read the page again now, not our stored copy of up to 30 days (F5-04). */
+    fresh: boolean().notNull().default(false),
+    state: sourceRequestState().notNull().default('pending'),
+    requested_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    attempts: smallint().notNull().default(0),
+    created_at: createdAt(),
+    started_at: at(),
+    finished_at: at(),
+    /** Why it could not be done, in words the screen shows. */
+    failure: text(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'source_requests_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('source_requests_open_page_key')
+      .on(t.page_id)
+      .where(sql`${t.kind} = 'page_check' and ${t.state} in ('pending', 'running')`),
+    uniqueIndex('source_requests_open_site_key')
+      .on(t.project_id)
+      .where(sql`${t.kind} = 'site_check' and ${t.state} in ('pending', 'running')`),
+    uniqueIndex('source_requests_open_brief_key')
+      .on(t.fix_id)
+      .where(sql`${t.kind} = 'brief' and ${t.state} in ('pending', 'running')`),
+    index('source_requests_waiting_idx')
+      .on(t.created_at)
+      .where(sql`${t.state} in ('pending', 'running')`),
+    index('source_requests_project_idx').on(t.project_id, t.kind, t.created_at),
+    index('source_requests_workspace_idx').on(t.workspace_id, t.created_at),
+    index('source_requests_page_id_idx').on(t.page_id),
+    index('source_requests_fix_id_idx').on(t.fix_id),
+    index('source_requests_requested_by_idx').on(t.requested_by),
+    check(
+      'source_requests_target',
+      sql`(${t.kind} = 'page_check') = (${t.page_id} is not null) and (${t.kind} = 'brief') = (${t.fix_id} is not null)`,
+    ),
+    check('source_requests_failure', sql`(${t.state} = 'failed') = (${t.failure} is not null)`),
+    check('source_requests_attempts', sql`${t.attempts} >= 0`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -1924,3 +2323,11 @@ export type Screenshot = typeof screenshots.$inferSelect;
 export type ScreenshotState = (typeof screenshotState.enumValues)[number];
 export type Audit = typeof audits.$inferSelect;
 export type WorkspaceBrandingRow = typeof workspaceBranding.$inferSelect;
+export type SourceSnapshot = typeof sourceSnapshots.$inferSelect;
+export type CitedSiteRow = typeof citedSites.$inferSelect;
+export type SourcePage = typeof sourcePages.$inferSelect;
+export type SiteCheckRow = typeof siteChecks.$inferSelect;
+export type Fix = typeof fixes.$inferSelect;
+export type FixTargetRow = typeof fixTargets.$inferSelect;
+export type SourceRequest = typeof sourceRequests.$inferSelect;
+export type SourceRequestState = (typeof sourceRequestState.enumValues)[number];

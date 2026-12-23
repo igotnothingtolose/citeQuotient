@@ -438,3 +438,50 @@ export async function fillAudit(
       where id = ${audit!.id}`;
   return { auditId: audit!.id, projectId: project.id, token };
 }
+
+export interface SourceRows {
+  /** A page that lists PipeLoop and not the client. */
+  readonly pageId: string;
+  /** A fix of the project's own, with one target question. */
+  readonly fixId: string;
+}
+
+/**
+ * Step 12's rows for one project, as the worker leaves them: the counts of the last 30 days, a cited
+ * site and one of its pages that lists a rival, a check of the client's site, and a fix with its target
+ * question and the request that wrote its brief.
+ */
+export async function fillSources(
+  tx: Tx,
+  workspaceId: string,
+  rows: { readonly projectId: string; readonly promptId: string; readonly rivalBrandId: string },
+): Promise<SourceRows> {
+  await tx`
+    insert into public.source_snapshots (project_id, workspace_id, window_from, window_to, answers, previous_answers, basis)
+    values (${rows.projectId}, ${workspaceId}, '2026-11-06', '2026-12-06', 12, 0, '{}')`;
+  await tx`
+    insert into public.cited_sites (project_id, workspace_id, site, kind, class, answers, naming, prompt_ids, engines)
+    values (${rows.projectId}, ${workspaceId}, 'bestcrmguide.in', 'website', 'third_party', 9, 0,
+            ${tx.array([rows.promptId])}::uuid[], '{chatgpt,gemini}')`;
+  const [page] = await tx<{ id: string }[]>`
+    insert into public.source_pages (workspace_id, project_id, page_key, url, title, host, site, class, answers, score,
+                                     prompt_ids, engines, verdict, decided_by, page_kind, named, snippet, checked_at,
+                                     recheck_at, gap_since)
+    values (${workspaceId}, ${rows.projectId}, 'https://bestcrmguide.in/top-10', 'https://bestcrmguide.in/top-10',
+            'Top 10 CRM tools for Indian SMEs', 'bestcrmguide.in', 'bestcrmguide.in', 'third_party', 9, 17,
+            ${tx.array([rows.promptId])}::uuid[], '{chatgpt,gemini}', 'rivals_not_you', 'search', 'page',
+            ${tx.json([{ id: rows.rivalBrandId, name: 'PipeLoop' }])}, '#1 PipeLoop: from ₹999 a user', now(),
+            now() + interval '30 days', now())
+    returning id`;
+  await tx`insert into public.site_checks (workspace_id, project_id, pages, findings)
+           values (${workspaceId}, ${rows.projectId}, 8, ${tx.json({ version: 1 })})`;
+  const [fix] = await tx<{ id: string }[]>`
+    insert into public.fixes (workspace_id, project_id, type, title)
+    values (${workspaceId}, ${rows.projectId}, 'comparison_page', 'Publish a Corvana vs PipeLoop comparison page')
+    returning id`;
+  await tx`insert into public.fix_targets (fix_id, prompt_id, project_id, workspace_id)
+           values (${fix!.id}, ${rows.promptId}, ${rows.projectId}, ${workspaceId})`;
+  await tx`insert into public.source_requests (workspace_id, project_id, kind, fix_id, state, attempts, started_at, finished_at)
+           values (${workspaceId}, ${rows.projectId}, 'brief', ${fix!.id}, 'done', 1, now(), now())`;
+  return { pageId: page!.id, fixId: fix!.id };
+}

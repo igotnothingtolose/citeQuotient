@@ -792,6 +792,62 @@ describe('step 07: guided setup’s site checks', () => {
   });
 });
 
+describe('step 12: the fix list, the cited pages and what the worker is asked for (F5-05, F5-09, F5-11)', () => {
+  /** Every function of step 12 on one workspace's own project, page and fix. */
+  const calls = (target: Target): (readonly [string, Row])[] => [
+    [
+      'create_fix',
+      { p_project_id: target.projectId, p_type: 'community', p_title: 'Intruder', p_targets: [] },
+    ],
+    [
+      'update_fix',
+      {
+        p_fix_id: target.rows.fixes.id,
+        p_title: 'Taken',
+        p_page_url: null,
+        p_due_on: null,
+        p_notes: 'Taken',
+      },
+    ],
+    ['set_fix_status', { p_fix_id: target.rows.fixes.id, p_status: 'won', p_note: 'Taken' }],
+    ['dismiss_fix_suggestion', { p_fix_id: target.rows.fixes.id }],
+    ['request_fix_brief', { p_fix_id: target.rows.fixes.id }],
+    ['mark_page_names_us', { p_page_id: target.rows.source_pages.id, p_names: true }],
+    ['request_page_check', { p_page_id: target.rows.source_pages.id }],
+    ['request_site_check', { p_project_id: target.projectId }],
+  ];
+
+  it.each(DIRECTIONS)('refuses every function on the other workspace: $label', async ({ who, other }) => {
+    const before = await fingerprints(sql, workspaces[other]);
+    for (const [name, body] of calls(workspaces[other]))
+      expect(await api(sessions[who], 'POST', `rpc/${name}`, body), name).toEqual({
+        status: 403,
+        body: apiError({ code: '42501', hint: 'not_member' }),
+      });
+    expect(await fingerprints(sql, workspaces[other])).toEqual(before);
+  });
+
+  it('refuses them all without a session', async () => {
+    for (const [name, body] of calls(workspaces.northlight))
+      expect(await api(null, 'POST', `rpc/${name}`, body), name).toEqual(refused(401, '42501'));
+  });
+
+  it('links a fix only to a member of its own workspace', async () => {
+    const fix = String(workspaces.northlight.rows.fixes.id);
+    const assign = (owner: unknown) =>
+      api(sessions.priya, 'PATCH', `fixes?id=eq.${fix}&select=owner_id`, { owner_id: owner });
+    try {
+      expect(await assign(sessions.priya.claims.sub)).toEqual({
+        status: 200,
+        body: [{ owner_id: sessions.priya.claims.sub }],
+      });
+      expect(await assign(sessions.tom.claims.sub)).toEqual(refused(409, '23503'));
+    } finally {
+      await sql`update public.fixes set owner_id = null where id = ${fix}`;
+    }
+  });
+});
+
 describe('with no session (the anon key alone)', () => {
   it.each([...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES])(
     '%s: refused',
