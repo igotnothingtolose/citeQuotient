@@ -7,6 +7,7 @@ import type * as ProjectsModule from '../../lib/workspaces/projects';
 import { rate, row } from '../tracking/rows';
 import { table } from '../tracking/table';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
+import { usageRow } from '../workspaces/plan-rows';
 import {
   ALTERNATIVES,
   BASE,
@@ -78,6 +79,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.useFakeTimers({ now: NOW });
   db = fakeDb();
+  db.onRpc('plan_usage', { data: [usageRow('growth', '2026-12-01T00:00:00Z')], error: null });
   server.createClient.mockResolvedValue(db.client);
   access.requireWorkspace.mockResolvedValue({
     user: { id: 'u1', email: 'priya@northlight.example', name: 'Priya Shah' },
@@ -439,10 +441,26 @@ describe('your cited pages (F5-03)', () => {
     expect(own).toContain('Pages cited, 30 days to 5 Dec 2026 3 on corvana.com');
     expect(own).not.toContain('last 30 days');
     expect(text(await render({ tab: 'check' }))).toContain(
-      'Last run 1 Dec 2026; no next one while the client is paused.',
+      'Last run 1 Dec 2026; no next one while the client is not tracked.',
     );
     db.on('site_checks', 'select', table([]));
-    expect(text(await render({ tab: 'check' }))).toContain('It does not run while the client is paused.');
+    expect(text(await render({ tab: 'check' }))).toContain(
+      'It does not run while the client is not tracked.',
+    );
+  });
+
+  it('promises no check to a client whose trial has ended (S07-04)', async () => {
+    db.onRpc('plan_usage', {
+      data: [usageRow('trial', '2026-11-20T00:00:00Z', { ended: true })],
+      error: null,
+    });
+    expect(text(await render({ tab: 'check' }))).toContain(
+      'Last run 1 Dec 2026; no next one while the client is not tracked.',
+    );
+    db.on('source_snapshots', 'select', table([]));
+    expect(text(await render())).toContain(
+      'No data yet The pages answers cite appear after the first check, once the client is tracked.',
+    );
   });
 
   it('colours a change only when it is a real one (DR-02)', async () => {
