@@ -4,7 +4,6 @@ import { fold } from '@cq/extraction/text';
 import { pageUpdated, schemaTypes } from './markup';
 import type { FactConflict, Presence, SchemaFinding, SchemaType, SiteFindings, SitePageRole } from './stored';
 import { SCHEMA_TYPES } from './stored';
-import { isSoftware } from './words';
 
 /**
  * The monthly check of the client's own site (step 12 section 4.4; F5-07, F5-08): whether it has a
@@ -31,8 +30,8 @@ export interface OwnPage {
 
 export interface SiteCheckInput {
   readonly domain: string;
-  /** What the client sells, as the project says it: "CRM software". */
-  readonly category: string | null;
+  /** Whether the client sells software (`sellsSoftware`), which decides the schema type it needs. */
+  readonly software: boolean;
   readonly pages: readonly OwnPage[];
   readonly facts: {
     /** Whether the facts sheet has anything in it. */
@@ -108,11 +107,10 @@ export function siteFindings(input: SiteCheckInput): SiteFindings {
  * prices or software may have no use for either. `LocalBusiness` is for places customers visit.
  */
 function schemaFindings(
-  { category, pages }: SiteCheckInput,
+  { software, pages }: SiteCheckInput,
   pageWith: (type: SchemaType) => string | null,
   absent: Presence,
 ): SchemaFinding[] {
-  const software = isSoftware(category);
   const priced = pages.some((page) => page.role === 'pricing' && page.state === 'read');
   const [product, application] = [pageWith('Product'), pageWith('SoftwareApplication')];
   const without = (type: SchemaType): SchemaFinding['state'] => {

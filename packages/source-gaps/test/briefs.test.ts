@@ -21,7 +21,7 @@ const context = (extra: Partial<BriefContext> = {}): BriefContext => ({
     name: 'Corvana CRM',
     short: 'Corvana',
     domain: 'corvana.com',
-    category: 'CRM software',
+    software: true,
     market: 'IN',
   },
   agency: 'Northlight Digital',
@@ -200,11 +200,11 @@ describe('our own wording, without a model (F5-10)', () => {
     expect(note).toContain('I’m writing from Northlight Digital on behalf of Corvana CRM.');
     expect(note).toContain('“Top 10 CRM tools for Indian SMEs”');
     expect(note).toContain(
-      'Corvana is CRM software for buyers in India. It offers WhatsApp inbox. Prices: Starter ₹799 a month.',
+      'Corvana is software for buyers in India. It offers WhatsApp inbox. Prices: Starter ₹799 a month.',
     );
     expect(note).toContain('a demo account');
     const own = plainBrief(
-      context({ agency: null, facts: [], client: { ...context().client, category: 'Sunscreen' } }),
+      context({ agency: null, facts: [], client: { ...context().client, software: false } }),
     );
     expect(own.outreach).toContain('I’m writing from Corvana CRM.');
     expect(own.outreach).toContain('a sample or a trial');
