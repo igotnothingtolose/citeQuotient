@@ -103,6 +103,9 @@ export const WORKSPACE_MESSAGES = {
   fixPage: 'Enter the page’s full address, such as https://brand.com/pricing.',
   fixOwner: 'Choose an owner: a role in a few words, or someone on the team.',
   fixNotes: 'Notes take up to 4,000 characters.',
+  fixDue: 'Enter the due date as a day, or leave it empty.',
+  fixEngines: 'Choose at least one engine for the target questions.',
+  fixGone: 'That fix is no longer in this project’s list. Reload to see the latest.',
   fixExists: 'The fix list already has a fix for that page.',
   fixTargets: 'A target question changed since you opened this. Reload, then choose the questions again.',
   fixTargetsSettled:

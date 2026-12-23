@@ -120,9 +120,9 @@
 .nav a[aria-current='page'] svg {
   color: var(--acc-ink);
 }
-.nav .later {
+.nav .count {
   margin-left: auto;
-  color: var(--faint);
+  color: var(--mute);
   font-size: 12px;
 }
 .side-foot {

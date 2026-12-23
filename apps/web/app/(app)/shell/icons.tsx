@@ -113,6 +113,7 @@ const PATHS = {
     </>
   ),
   menu: <path d="M3 12h18M3 6h18M3 18h18" />,
+  msg: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />,
   mail: (
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />

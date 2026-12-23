@@ -25,12 +25,27 @@ import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit 
 import { fetchProgress } from '../lib/audits/progress';
 import { fetchAuditStart } from '../lib/audits/start';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
+import { personValue } from '../lib/sources/fix-choices';
+import {
+  addFix,
+  askForBrief,
+  editFix,
+  putOffSuggestion,
+  setFixOwner,
+  setFixStatus,
+} from '../lib/sources/fix-flows';
 import { askForPageCheck, askForSiteCheck, createFixForPage, markNamesUs } from '../lib/sources/flows';
 import {
+  fetchBrief,
   fetchCiting,
+  fetchFixTargets,
+  fetchFixes,
   fetchFixesOfSources,
+  fetchOpenFixes,
   fetchOwnPages,
+  fetchPageOfFix,
   fetchPagesOfSite,
+  fetchPeople,
   fetchReadPages,
   fetchRequests,
   fetchSiteCheck,
@@ -1256,7 +1271,7 @@ describe('the audit screens against the local Supabase (step 10)', () => {
   });
 });
 
-describe('the Sources screen against the local Supabase (step 12)', () => {
+describe('the Sources screen and the fix list against the local Supabase (step 12)', () => {
   /** An id that is nobody's. */
   const NOTHING = '00000000-0000-4000-8000-000000000000';
   const notYours = { ok: false, error: WORKSPACE_MESSAGES.notYours };
@@ -1264,6 +1279,7 @@ describe('the Sources screen against the local Supabase (step 12)', () => {
   let outsider: Person;
   let workspaceId: string;
   let projectId: string;
+  let promptId: string;
 
   beforeAll(async () => {
     [priya, outsider] = await Promise.all([
@@ -1298,6 +1314,15 @@ describe('the Sources screen against the local Supabase (step 12)', () => {
       status: 'active',
     });
     await add('brands', { project_id: projectId, name: 'Corvana', role: 'client' });
+    // Words of its own: clients who ask the same question are checked in one hour, and the scheduler's
+    // tests, which run beside this, ask "best crm for small business in india".
+    promptId = await add('prompts', {
+      project_id: projectId,
+      text: `which crm would a small sales team pick ${randomUUID().slice(0, 8)}`,
+      intent: 'discovery',
+      language: 'en',
+      country: 'IN',
+    });
   }, 60_000);
 
   it('runs every query and function of the Sources screen on the real schema (F5-01 to F5-08, SP-05)', async () => {
@@ -1343,5 +1368,133 @@ describe('the Sources screen against the local Supabase (step 12)', () => {
     ]);
     expect(await askForSiteCheck(outsider.supabase, projectId)).toEqual(notYours);
     expect(await fetchRequests(outsider.supabase, projectId, 'site_check')).toEqual([]);
+  });
+
+  it('takes a fix from its first day to “Won”, for a member and never from outside (F5-09 to F5-11, SP-05)', async () => {
+    const { supabase } = priya;
+    const now = new Date();
+    const form = {
+      title: 'Get listed on “Top 10 CRM tools”',
+      page: 'bestcrmguide.in/top-10',
+      dueOn: '2027-01-10',
+      notes: 'Priya knows the editor',
+      ownerRole: 'Agency content lead',
+      ownerId: '',
+      promptIds: [promptId],
+      engines: ['chatgpt', 'gemini'],
+    };
+    const type = 'get_listed';
+    expect(await addFix(outsider.supabase, { projectId, type, ...form })).toEqual(notYours);
+    const added = await addFix(supabase, { projectId, type, ...form });
+    if (!added.ok) throw new Error(added.error);
+    const { id } = added;
+
+    const listed = async () => (await fetchFixes(supabase, projectId))[0];
+    expect(await listed()).toMatchObject({
+      id,
+      type,
+      title: form.title,
+      page_url: 'https://bestcrmguide.in/top-10',
+      source_page_id: null,
+      priority: 'normal',
+      status: 'todo',
+      owner_role: 'Agency content lead',
+      owner_id: null,
+      due_on: '2027-01-10',
+      notes: 'Priya knows the editor',
+      done_at: null,
+      evidence: null,
+      won_supported: false,
+    });
+    expect(await fetchFixTargets(supabase, projectId)).toEqual([
+      { fix_id: id, prompt_id: promptId, engines: ['chatgpt', 'gemini'] },
+    ]);
+    expect(await fetchOpenFixes(supabase, workspaceId)).toEqual(new Map([[projectId, 1]]));
+    expect(
+      await fetchPageOfFix(supabase, projectId, {
+        source_page_id: null,
+        page_url: 'https://bestcrmguide.in/top-10',
+      }),
+    ).toBeNull();
+    // Its brief is asked for with it, and asking again joins that request.
+    expect(await askForBrief(supabase, id)).toEqual({ ok: true });
+    expect(await fetchRequests(supabase, projectId, 'brief', id)).toMatchObject([
+      { state: 'pending', requested_by: priya.id, failure: null },
+    ]);
+    expect(await fetchBrief(supabase, projectId, id)).toEqual({ brief: null, brief_at: null });
+
+    // Given to somebody on the team, and to nobody else.
+    expect(await fetchPeople(supabase, workspaceId)).toEqual([{ user_id: priya.id, name: 'Priya Shah' }]);
+    expect(await setFixOwner(supabase, workspaceId, { fixId: id, owner: personValue(outsider.id) })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.fixOwner,
+    });
+    expect(await setFixOwner(supabase, workspaceId, { fixId: id, owner: personValue(priya.id) })).toEqual({
+      ok: true,
+      notice: 'Owner set: Priya Shah.',
+    });
+    const edit = {
+      ...form,
+      fixId: id,
+      title: 'Ask to be listed',
+      dueOn: '',
+      ownerRole: '',
+      ownerId: priya.id,
+      ownerBefore: { role: null, id: priya.id },
+      engines: ['chatgpt', 'gemini', 'ai_overview', 'ai_mode'],
+      targetsChanged: true,
+    };
+    expect(await editFix(supabase, workspaceId, edit)).toEqual({ ok: true });
+    expect(await listed()).toMatchObject({
+      title: 'Ask to be listed',
+      due_on: null,
+      owner_role: null,
+      owner_id: priya.id,
+    });
+    expect(await fetchFixTargets(supabase, projectId)).toMatchObject([
+      { prompt_id: promptId, engines: null },
+    ]);
+
+    // Done, it is watched; "Won" is a person's word, with the evidence or with a note.
+    const move = (status: string, note = '', who: Person = priya) =>
+      setFixStatus(who.supabase, { fixId: id, status, note }, now);
+    expect(await move('done', '', outsider)).toEqual(notYours);
+    expect(await move('done')).toEqual({
+      ok: true,
+      notice: expect.stringMatching(/^Marked done\. Measuring its target questions until \d/) as string,
+    });
+    expect(await editFix(supabase, workspaceId, edit)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.fixTargetsSettled,
+    });
+    expect(await putOffSuggestion(supabase, id)).toEqual({ ok: true });
+    expect(await listed()).toMatchObject({ status: 'done', dismissed_weeks: 0 });
+    expect(await move('won')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.fixNoteNeeded });
+    expect(await move('won', 'The guide lists Corvana now.')).toEqual({
+      ok: true,
+      notice: 'Marked as Won with your note.',
+    });
+    expect(await listed()).toMatchObject({ status: 'won', won_note: 'The guide lists Corvana now.' });
+    expect(await fetchOpenFixes(supabase, workspaceId)).toEqual(new Map());
+
+    // Outside, there is no fix to see or to change.
+    expect(await fetchFixes(outsider.supabase, projectId)).toEqual([]);
+    expect(
+      await setFixOwner(outsider.supabase, workspaceId, { fixId: id, owner: personValue(outsider.id) }),
+    ).toEqual({ ok: false, error: WORKSPACE_MESSAGES.fixGone });
+    await expect(fetchPeople(outsider.supabase, workspaceId)).rejects.toThrow(/Only its members/);
+
+    // The audit log says who did what (SP-32).
+    const { data: log } = await supabase
+      .from('audit_log')
+      .select('id, actor_id, action, entity_id, details, created_at')
+      .eq('workspace_id', workspaceId)
+      .eq('entity_id', id)
+      .order('id');
+    expect((log ?? []).map((entry) => describeAuditEntry(entry, new Map([[priya.id, priya.name]])))).toEqual([
+      'Priya Shah added a fix: Get listed on “Top 10 CRM tools”',
+      'Priya Shah moved a fix from To do to Done: Ask to be listed',
+      'Priya Shah moved a fix from Done to Won without before-and-after evidence: Ask to be listed. Note: “The guide lists Corvana now.”',
+    ]);
   });
 });
