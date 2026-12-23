@@ -1,3 +1,4 @@
+import { storableJson } from '@cq/core';
 import type postgres from 'postgres';
 
 /**
@@ -22,6 +23,12 @@ export async function atomic<T>(db: Db, work: (tx: postgres.TransactionSql) => P
   if (typeof target.begin === 'function') return (await target.begin(work)) as T;
   throw new TypeError('atomic needs a connection or a transaction');
 }
+
+/**
+ * A value for a jsonb column or `jsonb_to_recordset`. The words of pages and answers can hold
+ * characters jsonb refuses, and so can text cut to a length, so those are dropped.
+ */
+export const json = (db: Db, value: unknown) => db.json(storableJson(value) as Parameters<Db['json']>[0]);
 
 /** Times go to the database as ISO strings in UTC. */
 export const iso = (at: Date): string => at.toISOString();

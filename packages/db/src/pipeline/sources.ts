@@ -8,6 +8,7 @@ import {
   citationsByPrompt,
   citedPages,
   citedSites,
+  cutText,
   fixEvidence,
   isThirdParty,
   isValid,
@@ -38,8 +39,9 @@ import {
   type StoredMetricValue,
   type StoredRun,
 } from '@cq/core';
-import { atomic, HOUR_MS, iso, type Db } from './db';
+import { atomic, HOUR_MS, iso, json, type Db } from './db';
 import { metricProject, type MetricProject } from './metrics';
+import { PAGE_TITLE_CHARS } from './pages';
 
 /*
  * What a project's answers cite, counted for step 12's screens (F5-01 to F5-03, F5-06), and the
@@ -47,7 +49,6 @@ import { metricProject, type MetricProject } from './metrics';
  * the rows the screens show. Workers and tools only, on the service connection (S03-01).
  */
 
-const json = (db: Db, value: unknown) => db.json(value as Parameters<Db['json']>[0]);
 /** The midnight (UTC) that starts a `YYYY-MM-DD` day. */
 const startOf = (day: string): string => `${day}T00:00:00Z`;
 
@@ -382,7 +383,7 @@ export async function computeSources(
   const rowOf = (page: CitedPage & Citing<SourceRun>) => ({
     page_key: page.key,
     url: page.url,
-    title: page.title,
+    title: page.title === null ? null : cutText(page.title, PAGE_TITLE_CHARS),
     host: page.host,
     site: page.site,
     class: page.class,

@@ -15,7 +15,7 @@ import {
   type SourceRequestKind,
   type SourceSubtype,
 } from '@cq/core';
-import { atomic, HOUR_MS, iso, MINUTE_MS, type Db } from './db';
+import { atomic, HOUR_MS, iso, json, MINUTE_MS, type Db } from './db';
 import type { MeteredCall } from './extractions';
 
 /*
@@ -28,7 +28,6 @@ import type { MeteredCall } from './extractions';
 
 const DAY_MS = 24 * HOUR_MS;
 
-const json = (db: Db, value: unknown) => db.json(value as Parameters<Db['json']>[0]);
 const daysBefore = (now: Date, days: number): string => iso(new Date(now.getTime() - days * DAY_MS));
 const tomorrow = (now: Date): string => iso(new Date(now.getTime() + DAY_MS));
 
