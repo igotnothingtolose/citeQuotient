@@ -3,6 +3,8 @@ import { LEGAL_DOCUMENTS } from '@cq/config/legal';
 import {
   ANSWER_STATUSES,
   CITATION_CLASSES,
+  CLIENT_LINK_KINDS,
+  DELIVERY_STATES,
   ENGINES,
   EXTRACTION_STATUSES,
   FACT_FIELDS,
@@ -18,8 +20,14 @@ import {
   PLAN_KINDS,
   PROVIDER_QUEUES,
   PROVIDERS,
+  RECIPIENT_PAUSES,
+  REPORT_KINDS,
+  REPORT_SEND_DAYS,
+  REPORT_STATES,
+  REPORT_TRIGGERS,
   SOURCE_SUBTYPES,
   VERDICTS,
+  VIEW_SECTIONS,
 } from '@cq/core';
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
@@ -112,6 +120,9 @@ const STEP_12_WORKSPACE = [
   'source_snapshots',
 ];
 
+/** Step 13's client reports: when they go out, to whom, the reports themselves and each email (F6). */
+const STEP_13_WORKSPACE = ['client_reports', 'report_deliveries', 'report_recipients', 'report_schedules'];
+
 const SHARED = [
   ...STEP_04_SHARED,
   ...STEP_05_SHARED,
@@ -124,7 +135,7 @@ const SHARED = [
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 12)', () => {
+describe('the schema (steps 03 to 13)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [
@@ -137,6 +148,7 @@ describe('the schema (steps 03 to 12)', () => {
         ...STEP_10_WORKSPACE,
         ...STEP_11_WORKSPACE,
         ...STEP_12_WORKSPACE,
+        ...STEP_13_WORKSPACE,
         ...SHARED,
       ].sort(),
     );
@@ -263,6 +275,17 @@ describe('the schema (steps 03 to 12)', () => {
   it('takes markets and languages from the Phase 1 scope in @cq/core (SC-03)', () => {
     expect(schema.market.enumValues).toEqual([...MARKETS]);
     expect(schema.language.enumValues).toEqual([...LANGUAGES]);
+  });
+
+  it('takes the kinds, days and states of client reports from @cq/core (F6-03 to F6-06, F6-12, F6-14)', () => {
+    expect(schema.reportKind.enumValues).toEqual([...REPORT_KINDS]);
+    expect(schema.reportSendDay.enumValues).toEqual([...REPORT_SEND_DAYS]);
+    expect(schema.reportState.enumValues).toEqual([...REPORT_STATES]);
+    expect(schema.reportTrigger.enumValues).toEqual([...REPORT_TRIGGERS]);
+    expect(schema.deliveryState.enumValues).toEqual([...DELIVERY_STATES]);
+    expect(schema.recipientPause.enumValues).toEqual([...RECIPIENT_PAUSES]);
+    expect(schema.clientLinkKind.enumValues).toEqual([...CLIENT_LINK_KINDS]);
+    expect(schema.viewSection.enumValues).toEqual([...VIEW_SECTIONS]);
   });
 
   it('holds plans as data: prices in minor units per currency, limits, and the kinds from @cq/core (F8-20)', () => {

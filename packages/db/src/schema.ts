@@ -7,6 +7,8 @@ import {
   AUDIT_STATES,
   CITATION_CLASSES,
   CITATION_KINDS,
+  CLIENT_LINK_KINDS,
+  DELIVERY_STATES,
   ENGINES,
   EXTRACTION_STATUSES,
   FACT_FIELDS,
@@ -27,9 +29,15 @@ import {
   PLAN_KINDS,
   PROVIDER_QUEUES,
   PROVIDERS,
+  RECIPIENT_PAUSES,
+  REPORT_KINDS,
+  REPORT_SEND_DAYS,
+  REPORT_STATES,
+  REPORT_TRIGGERS,
   SOURCE_REQUEST_KINDS,
   SOURCE_SUBTYPES,
   VERDICTS,
+  VIEW_SECTIONS,
 } from '@cq/core';
 import { sql } from 'drizzle-orm';
 import {
@@ -1522,25 +1530,55 @@ export const scheduleSlots = pgTable(
   ],
 );
 
-// Evidence (step 09) ------------------------------------------------------------------------------
-// The read-only evidence route (section 4.4; F3-10): someone without an account opens one answer
-// of a project under a client link's unguessable token, in the agency's branding. Reports and the
-// live client view (step 13) each get a link; only a SHA-256 hash of its token is stored (S03-04).
+// Client links (steps 09 and 13) -------------------------------------------------------------------
+// What a client opens without an account, under an unguessable token: one frozen report with the answers
+// it cites (step 09 section 4.4; F3-10, F6-10), or the live view of its project (F6-12).
 
-/** A link a client opens without signing in: the project's answers, one at a time, read-only. */
+export const clientLinkKind = pgEnum('client_link_kind', CLIENT_LINK_KINDS);
+export const viewSection = pgEnum('view_section', VIEW_SECTIONS);
+
+/**
+ * A link a client opens without signing in, read-only. It opens one project and nothing else, and stops
+ * when it is revoked, the project archived or the agency gone; then it shows the agency's contact details.
+ */
 export const clientLinks = pgTable(
   'client_links',
   {
     id: uuid().primaryKey().defaultRandom(),
     workspace_id: uuid().notNull(),
     project_id: uuid().notNull(),
+    kind: clientLinkKind().notNull(),
+    /** The report it opens; a live view opens none. */
+    report_id: uuid(),
+    /**
+     * 32 random bytes in base64url. Kept as it is beside what it opens, as an audit's is: a member may
+     * copy the link for as long as it works.
+     */
+    token: text().notNull(),
+    /** Its SHA-256: the public pages look the link up by this (S03-04). */
     token_hash: text().notNull(),
+    /** The agency's name in the link's path (F6-02), as it was when the link was made. */
+    agency_path: text().notNull(),
     created_by: uuid()
       .default(sql`auth.uid()`)
       .references(() => authUsers.id, { onDelete: 'set null' }),
     created_at: createdAt(),
-    /** A revoked link opens nothing again; it shows the agency's name instead. */
+    /** A revoked link opens nothing again. */
     revoked_at: at(),
+    /** What a live view shows, in the agency's choice (F6-12). */
+    sections: viewSection().array(),
+    /** The passcode as bcrypt hashes it; nobody reads it back. */
+    passcode_hash: text(),
+    /** What a member sees of it. */
+    has_passcode: boolean()
+      .notNull()
+      .generatedAlwaysAs(sql`passcode_hash is not null`),
+    /** Wrong passcodes in a row, and until when no other is taken. */
+    passcode_tries: smallint().notNull().default(0),
+    passcode_locked_until: at(),
+    /** People who opened it, the workspace's own left out. */
+    views: integer().notNull().default(0),
+    last_viewed_at: at(),
   },
   (t) => [
     foreignKey({
@@ -1548,9 +1586,35 @@ export const clientLinks = pgTable(
       columns: [t.project_id, t.workspace_id],
       foreignColumns: [projects.id, projects.workspace_id],
     }).onDelete('cascade'),
+    foreignKey({
+      name: 'client_links_report_fk',
+      columns: [t.report_id, t.project_id],
+      foreignColumns: [clientReports.id, clientReports.project_id],
+    }).onDelete('cascade'),
     uniqueIndex('client_links_token_hash_key').on(t.token_hash),
+    uniqueIndex('client_links_report_id_key')
+      .on(t.report_id)
+      .where(sql`${t.report_id} is not null`),
+    uniqueIndex('client_links_one_view_key')
+      .on(t.project_id)
+      .where(sql`${t.kind} = 'view' and ${t.revoked_at} is null`),
     index('client_links_project_id_idx').on(t.project_id),
-    check('client_links_token_hash_format', sql`${t.token_hash} ~ '^[0-9a-f]{64}$'`),
+    index('client_links_created_by_idx').on(t.created_by),
+    check(
+      'client_links_token_format',
+      sql`${t.token} ~ '^[A-Za-z0-9_-]{43}$' and ${t.token_hash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'client_links_agency_path',
+      sql`char_length(${t.agency_path}) <= 40 and ${t.agency_path} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`,
+    ),
+    check(
+      'client_links_opens',
+      sql`(${t.kind} = 'report') = (${t.report_id} is not null) and (${t.kind} = 'view') = (${t.sections} is not null)`,
+    ),
+    check('client_links_sections', sql`${t.sections} is null or cardinality(${t.sections}) >= 1`),
+    check('client_links_passcode', sql`${t.passcode_hash} is null or ${t.kind} = 'view'`),
+    check('client_links_counts', sql`${t.views} >= 0 and ${t.passcode_tries} >= 0`),
   ],
 );
 
@@ -1770,9 +1834,9 @@ export const audits = pgTable(
 export const LOGO_MAX_CHARS = 300_000;
 
 /**
- * An agency's own branding, set once for its workspace (F1-13): what an audit's report and PDF carry
- * in place of ours. The logo is a small image kept as a data URL, so a published report freezes
- * the logo it was sent with. Owners and Admins change it; step 13 adds what client reports need.
+ * An agency's own branding, set once for its workspace (F1-13, F6-01): what its audits, client reports,
+ * their emails and its live views carry in place of ours. The logo is a small image kept as a data
+ * URL, so a published report freezes the logo it was sent with. Owners and Admins change it.
  */
 export const workspaceBranding = pgTable(
   'workspace_branding',
@@ -1787,6 +1851,10 @@ export const workspaceBranding = pgTable(
     footer: text(),
     cta_label: text(),
     cta_url: text(),
+    /** Who a report's email is from; the display name while it is empty. */
+    sender_name: text(),
+    /** Where a client's answer goes, and the contact a stopped link gives; the Owner while it is empty. */
+    reply_to: text(),
     updated_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
     updated_at: at().notNull().defaultNow(),
   },
@@ -1804,6 +1872,15 @@ export const workspaceBranding = pgTable(
     check(
       'workspace_branding_cta_url',
       sql`${t.cta_url} is null or (char_length(${t.cta_url}) <= 500 and ${t.cta_url} ~ '^https?://[^[:space:]]+$')`,
+    ),
+    // It stands in an email's From header, so nothing that could end the name early.
+    check(
+      'workspace_branding_sender_name',
+      sql`${t.sender_name} is null or (char_length(${t.sender_name}) between 1 and 80 and ${t.sender_name} !~ '[<>"@[:cntrl:]]')`,
+    ),
+    check(
+      'workspace_branding_reply_to',
+      sql`${t.reply_to} is null or (char_length(${t.reply_to}) <= 254 and ${t.reply_to} ~ ${sql.raw(`'${EMAIL}'`)})`,
     ),
   ],
 );
@@ -2275,6 +2352,256 @@ export const sourceRequests = pgTable(
   ],
 );
 
+// Client reports (step 13) ------------------------------------------------------------------------
+
+export const reportKind = pgEnum('report_kind', REPORT_KINDS);
+export const reportSendDay = pgEnum('report_send_day', REPORT_SEND_DAYS);
+export const reportState = pgEnum('report_state', REPORT_STATES);
+export const reportTrigger = pgEnum('report_trigger', REPORT_TRIGGERS);
+export const deliveryState = pgEnum('delivery_state', DELIVERY_STATES);
+export const recipientPause = pgEnum('recipient_pause', RECIPIENT_PAUSES);
+
+/** When a project's monthly report and weekly summary go out (F6-06). No row: that one is off. */
+export const reportSchedules = pgTable(
+  'report_schedules',
+  {
+    project_id: uuid().notNull(),
+    workspace_id: uuid().notNull(),
+    kind: reportKind().notNull(),
+    enabled: boolean().notNull().default(false),
+    send_on: reportSendDay().notNull(),
+    /** Each report waits until someone at the agency approves it. */
+    hold: boolean().notNull().default(true),
+    /** When it was turned on or its day changed: it sends nothing that was due before. */
+    since: at().notNull().defaultNow(),
+    updated_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    updated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.project_id, t.kind] }),
+    foreignKey({
+      name: 'report_schedules_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    index('report_schedules_workspace_idx').on(t.workspace_id),
+    index('report_schedules_updated_by_idx').on(t.updated_by),
+    check(
+      'report_schedules_day',
+      sql`(${t.kind} = 'monthly') = (${t.send_on} in ('first_of_month', 'second_working_day'))`,
+    ),
+  ],
+);
+
+/**
+ * Who a project's reports are emailed to, each at 9:00 on their own clock (F6-06). Nothing is sent to an
+ * address that bounced, called a report spam or unsubscribed; the agency sees which, and why (F6-14).
+ */
+export const reportRecipients = pgTable(
+  'report_recipients',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    email: text().notNull(),
+    name: text(),
+    /** What the agency noted about them, such as "Head of marketing". */
+    note: text(),
+    /** An IANA name, such as `Asia/Kolkata`. */
+    time_zone: text().notNull(),
+    paused: recipientPause(),
+    paused_at: at(),
+    /** What the mail service said when an email came back. */
+    paused_note: text(),
+    /** When the agency was emailed about a bounce or a complaint. */
+    told_at: at(),
+    /**
+     * Taken off the list by the agency. A paused address keeps its row, so that adding it again cannot
+     * undo the pause.
+     */
+    removed_at: at(),
+    /** In every email's unsubscribe link. The worker alone reads it. */
+    unsubscribe_token: text().notNull(),
+    created_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'report_recipients_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    uniqueIndex('report_recipients_email_key').on(t.project_id, t.email),
+    uniqueIndex('report_recipients_unsubscribe_key').on(t.unsubscribe_token),
+    index('report_recipients_address_idx').on(t.workspace_id, t.email),
+    index('report_recipients_created_by_idx').on(t.created_by),
+    check(
+      'report_recipients_email_format',
+      sql`${t.email} = lower(btrim(${t.email})) and char_length(${t.email}) <= 254 and ${t.email} ~ ${sql.raw(`'${EMAIL}'`)}`,
+    ),
+    check(
+      'report_recipients_lengths',
+      sql`coalesce(char_length(btrim(${t.name})), 1) between 1 and 80 and coalesce(char_length(btrim(${t.note})), 1) between 1 and 120`,
+    ),
+    check(
+      'report_recipients_time_zone',
+      sql`${t.time_zone} ~ '^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$' and char_length(${t.time_zone}) <= 64`,
+    ),
+    check('report_recipients_paused', sql`(${t.paused} is null) = (${t.paused_at} is null)`),
+    check('report_recipients_removed', sql`${t.removed_at} is null or ${t.paused} is not null`),
+    check('report_recipients_unsubscribe', sql`${t.unsubscribe_token} ~ '^[A-Za-z0-9_-]{43}$'`),
+  ],
+);
+
+/**
+ * One client report (F6): what was asked for, how far it is, and once it is made its numbers, words and
+ * branding, frozen (SP-27). Its page is drawn from `report` alone, so checks that come in later change
+ * nothing in it. The agency's comments stand beside the numbers, apart from them (F6-14).
+ */
+export const clientReports = pgTable(
+  'client_reports',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    kind: reportKind().notNull(),
+    period_from: date({ mode: 'string' }).notNull(),
+    /** The day after its last. */
+    period_to: date({ mode: 'string' }).notNull(),
+    trigger: reportTrigger().notNull(),
+    requested_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    created_at: createdAt(),
+    /** The day its schedule sends it on; null for one a person asked for, which goes out when approved. */
+    send_on: date({ mode: 'string' }),
+    hold: boolean().notNull(),
+
+    state: reportState().notNull().default('preparing'),
+    attempts: smallint().notNull().default(0),
+    claimed_at: at(),
+    made_at: at(),
+    /** Why it could not be made: a key of REPORT_FAILURES in `@cq/reports`. */
+    failure: text(),
+    released_at: at(),
+    /** Null when it went out by itself. */
+    released_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+
+    /** `ClientReport` in `@cq/reports`. */
+    report: jsonb(),
+    /** The agency's branding, sender and reply-to as they were when it was made. */
+    branding: jsonb(),
+    /** Its first: there was nothing before to compare with (F6-14). */
+    baseline: boolean().notNull().default(false),
+    /** The agency's words, by the place they stand beside (REPORT_COMMENT_PLACES). */
+    comments: jsonb().notNull().default({}),
+
+    pdf_state: auditPdfState().notNull().default('none'),
+    pdf_attempts: smallint().notNull().default(0),
+    pdf_claimed_at: at(),
+    /** The PDF's object key in R2: kept while a newer one is printed, so its file can always be deleted. */
+    pdf_key: text(),
+    pdf_bytes: integer(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'client_reports_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    unique('client_reports_id_project_id_key').on(t.id, t.project_id),
+    // One draft of a period at a time: asking again makes it afresh.
+    uniqueIndex('client_reports_draft_key')
+      .on(t.project_id, t.kind, t.period_from)
+      .where(sql`${t.state} in ('preparing', 'held', 'failed')`),
+    // And a schedule reports a period once.
+    uniqueIndex('client_reports_scheduled_key')
+      .on(t.project_id, t.kind, t.period_from)
+      .where(sql`${t.trigger} = 'schedule'`),
+    index('client_reports_project_idx').on(t.project_id, t.created_at.desc()),
+    index('client_reports_workspace_idx').on(t.workspace_id, t.created_at),
+    index('client_reports_waiting_idx')
+      .on(t.created_at)
+      .where(sql`${t.state} = 'preparing' or ${t.pdf_state} = 'pending'`),
+    index('client_reports_requested_by_idx').on(t.requested_by),
+    index('client_reports_released_by_idx').on(t.released_by),
+    check('client_reports_period', sql`${t.period_to} > ${t.period_from}`),
+    check('client_reports_send_on', sql`(${t.trigger} = 'schedule') = (${t.send_on} is not null)`),
+    check(
+      'client_reports_made',
+      sql`${t.state} not in ('held', 'released') or (${t.report} is not null and ${t.branding} is not null and ${t.made_at} is not null)`,
+    ),
+    check('client_reports_released', sql`(${t.state} = 'released') = (${t.released_at} is not null)`),
+    check('client_reports_failed', sql`(${t.state} = 'failed') = (${t.failure} is not null)`),
+    check('client_reports_comments', sql`jsonb_typeof(${t.comments}) = 'object'`),
+    check(
+      'client_reports_pdf',
+      sql`(${t.pdf_state} <> 'ready' or ${t.pdf_key} is not null) and (${t.pdf_state} = 'none' or (${t.state} = 'released' and ${t.kind} = 'monthly'))`,
+    ),
+    check('client_reports_attempts', sql`${t.attempts} >= 0 and ${t.pdf_attempts} >= 0`),
+  ],
+);
+
+/**
+ * One email of one report to one address (F6-10, F6-11): when it is due, what became of it, and how often
+ * it was opened. Sending a report again adds a round. The address is kept as it was sent to, so the
+ * archive says who got a report after they leave the list.
+ */
+export const reportDeliveries = pgTable(
+  'report_deliveries',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    project_id: uuid().notNull(),
+    report_id: uuid().notNull(),
+    recipient_id: uuid().references(() => reportRecipients.id, { onDelete: 'set null' }),
+    email: text().notNull(),
+    name: text(),
+    /** 1 for the first sending. */
+    round: smallint().notNull().default(1),
+    due_at: at().notNull(),
+    state: deliveryState().notNull().default('due'),
+    attempts: smallint().notNull().default(0),
+    claimed_at: at(),
+    sent_at: at(),
+    /** The email's id at Resend, which its events carry. */
+    provider_id: text(),
+    /** Whether the PDF went with it: a monthly report's does, unless it could not be printed. */
+    with_pdf: boolean().notNull().default(false),
+    /** Why it was given up on, in the mail service's words. */
+    failure: text(),
+    delivered_at: at(),
+    bounced_at: at(),
+    complained_at: at(),
+    opens: integer().notNull().default(0),
+    last_opened_at: at(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'report_deliveries_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'report_deliveries_report_fk',
+      columns: [t.report_id, t.project_id],
+      foreignColumns: [clientReports.id, clientReports.project_id],
+    }).onDelete('cascade'),
+    uniqueIndex('report_deliveries_address_key').on(t.report_id, t.email, t.round),
+    uniqueIndex('report_deliveries_provider_id_key')
+      .on(t.provider_id)
+      .where(sql`${t.provider_id} is not null`),
+    index('report_deliveries_due_idx')
+      .on(t.due_at)
+      .where(sql`${t.state} = 'due'`),
+    index('report_deliveries_project_idx').on(t.project_id),
+    index('report_deliveries_workspace_idx').on(t.workspace_id, t.created_at),
+    index('report_deliveries_recipient_id_idx').on(t.recipient_id),
+    check('report_deliveries_sent', sql`(${t.state} = 'sent') = (${t.sent_at} is not null)`),
+    check('report_deliveries_failed', sql`(${t.state} = 'failed') = (${t.failure} is not null)`),
+    check('report_deliveries_counts', sql`${t.round} >= 1 and ${t.attempts} >= 0 and ${t.opens} >= 0`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -2336,3 +2663,7 @@ export type Fix = typeof fixes.$inferSelect;
 export type FixTargetRow = typeof fixTargets.$inferSelect;
 export type SourceRequest = typeof sourceRequests.$inferSelect;
 export type SourceRequestState = (typeof sourceRequestState.enumValues)[number];
+export type ReportSchedule = typeof reportSchedules.$inferSelect;
+export type ReportRecipient = typeof reportRecipients.$inferSelect;
+export type ClientReportRow = typeof clientReports.$inferSelect;
+export type ReportDelivery = typeof reportDeliveries.$inferSelect;

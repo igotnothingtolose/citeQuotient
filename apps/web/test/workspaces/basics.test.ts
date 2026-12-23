@@ -118,6 +118,8 @@ describe('messages for database refusals', () => {
     'check_mark_kept',
     // Step 10: the founders' list of audits, worded by /admin.
     'not_founder',
+    // Step 13: the app makes a link's path from the agency's name; nobody types one.
+    'agency_path',
   ]);
 
   it('give every hint the screens can meet its own words', () => {

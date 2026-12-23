@@ -116,6 +116,32 @@ export const WORKSPACE_MESSAGES = {
   pageNotChecked:
     'That page is not checked: it is the client’s own, or somebody has marked that it names them.',
   pageGone: 'That page is no longer among this project’s sources. Reload to see the latest list.',
+  // Step 13: client reports and the client's live view.
+  reportSchedule: 'Choose one of the days this report can go out on.',
+  reportPeriod: 'Choose a month or a week that has begun, up to a year back.',
+  reportRate: 'You’ve asked for 30 reports in the last hour, as many as we allow. Try again in a while.',
+  reportNotReady: 'That report is not ready for this yet. Reload to see where it is.',
+  reportSent: 'That report has gone out, so it can no longer be discarded.',
+  reportPlace: 'Choose the report or one of its numbers to comment on.',
+  reportComment: 'A comment takes up to 400 characters.',
+  reportResendRate:
+    'This report has been sent again 5 times today, as often as we allow. Try again tomorrow.',
+  noReports: 'Client reports come with a paid plan or a trial.',
+  projectPaused:
+    'This project is paused, so it gets no new reports. Reports already made stay in the archive.',
+  noRecipients: 'Nobody on this project’s list gets reports right now. Add a recipient first.',
+  recipientEmail: 'Enter an email address, such as name@brand.com.',
+  recipientName: 'Enter the recipient’s name, up to 80 characters.',
+  recipientNote: 'The note takes up to 120 characters.',
+  recipientExists: 'That address already gets this project’s reports.',
+  recipientsFull: 'A project’s reports go to up to 20 people. Remove one to add another.',
+  recipientGone: 'That recipient is no longer on the list. Reload to see who is.',
+  recipientPaused:
+    'Only an address that bounced can be tried again. Someone who unsubscribed can start again themselves, with the link in any report’s email.',
+  timeZone: 'Choose a time zone from the list.',
+  viewSections: 'Choose at least one section for the client to see.',
+  viewPasscode: 'Enter a passcode of 4 to 64 characters.',
+  viewRevoked: 'That link was replaced meanwhile. Reload to see the new one.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -249,6 +275,50 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.fixNoteNeeded;
     case 'page_class':
       return WORKSPACE_MESSAGES.pageNotChecked;
+    case 'report_schedule':
+      return WORKSPACE_MESSAGES.reportSchedule;
+    case 'report_period':
+      return WORKSPACE_MESSAGES.reportPeriod;
+    case 'report_rate':
+      return WORKSPACE_MESSAGES.reportRate;
+    case 'report_not_ready':
+      return WORKSPACE_MESSAGES.reportNotReady;
+    case 'report_sent':
+      return WORKSPACE_MESSAGES.reportSent;
+    case 'report_place':
+      return WORKSPACE_MESSAGES.reportPlace;
+    case 'report_comment':
+      return WORKSPACE_MESSAGES.reportComment;
+    case 'report_resend_rate':
+      return WORKSPACE_MESSAGES.reportResendRate;
+    case 'no_reports':
+      return WORKSPACE_MESSAGES.noReports;
+    case 'project_paused':
+      return WORKSPACE_MESSAGES.projectPaused;
+    case 'no_recipients':
+      return WORKSPACE_MESSAGES.noRecipients;
+    case 'recipient_email':
+      return WORKSPACE_MESSAGES.recipientEmail;
+    case 'recipient_name':
+      return WORKSPACE_MESSAGES.recipientName;
+    case 'recipient_note':
+      return WORKSPACE_MESSAGES.recipientNote;
+    case 'recipient_exists':
+      return WORKSPACE_MESSAGES.recipientExists;
+    case 'recipients_full':
+      return WORKSPACE_MESSAGES.recipientsFull;
+    case 'recipient_gone':
+      return WORKSPACE_MESSAGES.recipientGone;
+    case 'recipient_paused':
+      return WORKSPACE_MESSAGES.recipientPaused;
+    case 'time_zone':
+      return WORKSPACE_MESSAGES.timeZone;
+    case 'view_sections':
+      return WORKSPACE_MESSAGES.viewSections;
+    case 'view_passcode':
+      return WORKSPACE_MESSAGES.viewPasscode;
+    case 'view_revoked':
+      return WORKSPACE_MESSAGES.viewRevoked;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }

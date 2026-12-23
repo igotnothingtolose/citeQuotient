@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  REPORT_COMMENT_PLACES,
   REPORT_KINDS,
   REPORT_SEND_DAYS,
   SEND_DAYS_OF,
+  TILE_METRICS,
   addDays,
   agencyPath,
   dueAt,
@@ -45,6 +47,10 @@ describe('what a report covers', () => {
   it('is compared with the one before, across a year too', () => {
     expect(previousPeriod(periodHolding('monthly', '2027-01-15'))).toEqual(month('2026-12-01', '2027-01-01'));
     expect(previousPeriod(periodHolding('weekly', '2027-01-04'))).toEqual(week('2026-12-28', '2027-01-04'));
+  });
+
+  it('takes the agency’s comment beside the whole or one of the four metrics, and nowhere else (F6-14)', () => {
+    expect([...REPORT_COMMENT_PLACES].sort()).toEqual(['report', ...TILE_METRICS].sort());
   });
 
   it('names the weeks a month touches', () => {
