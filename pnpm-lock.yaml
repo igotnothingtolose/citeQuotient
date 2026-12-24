@@ -388,6 +388,9 @@ importers:
       '@cq/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@cq/reports':
+        specifier: workspace:*
+        version: link:../../packages/reports
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5
@@ -427,6 +430,9 @@ importers:
       '@cq/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding
+      '@cq/reports':
+        specifier: workspace:*
+        version: link:../../packages/reports
       '@cq/source-gaps':
         specifier: workspace:*
         version: link:../../packages/source-gaps

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { buildMonthlyReport, clientReportBranding, type ClientReport, type MonthlyReport } from '../src';
 import { SAMPLE_BRANDING, SAMPLE_MONTHLY, SAMPLE_SENDER, SAMPLE_WEEKLY } from '../src/sample';
-import { ClientReportView, type ReportViewProps } from '../src/view';
+import { ClientReportView, type ReportComments, type ReportViewProps } from '../src/view';
 import { monthOf, PIPELOOP, questions, thursdays, world } from './world';
 
 /*
@@ -253,9 +253,37 @@ describe('a report with less, or more, to show', () => {
     expect(text).toContain('Won · 9');
     expect(text).toContain('And 3 more questions, on the web report.');
     // Every question is there for the web, read aloud in its own language.
-    expect(markup.match(/<span lang="hi">Question \d<\/span>/g)).toHaveLength(9);
+    expect(markup.match(/<span class="pcut" lang="hi">Question \d<\/span>/g)).toHaveLength(9);
     const [printed] = markup.split('<details class="pweb"><summary>3 more questions');
-    expect(printed!.match(/<span lang="hi">/g)).toHaveLength(6);
+    expect(printed!.match(/lang="hi"/g)).toHaveLength(6);
+  });
+
+  it('gives comments the place of some printed questions, and keeps the web’s list as it is', () => {
+    const wins = Array.from({ length: 8 }, (_, i) => ({
+      text: `Question ${i + 1}`,
+      language: 'en' as const,
+      engines: [{ engine: 'chatgpt' as const, answer: null }],
+    }));
+    const report: MonthlyReport = {
+      ...SAMPLE_MONTHLY,
+      moves: { ...SAMPLE_MONTHLY.moves!, won: 8, wins },
+    };
+    const long = 'c'.repeat(400);
+    const list = (comments: ReportComments) => {
+      const markup = markupOf(report, { comments });
+      const [shown] = markup.split('<details class="pweb"><summary>2 more questions');
+      return {
+        shown: shown!.match(/Question \d/g)?.length,
+        onlyOnScreen: shown!.match(/<li class="pweb">/g)?.length ?? 0,
+        paper: /And (\d) more questions, on the web report/.exec(markup)?.[1],
+      };
+    };
+    expect(list({})).toEqual({ shown: 6, onlyOnScreen: 0, paper: '2' });
+    // 1,600 characters beside the four numbers: three questions fewer on paper.
+    const all = { share_of_voice: long, mention_rate: long, average_position: long, citation_rate: long };
+    expect(list(all)).toEqual({ shown: 6, onlyOnScreen: 3, paper: '5' });
+    // The one under the title is on another page.
+    expect(list({ report: long })).toEqual({ shown: 6, onlyOnScreen: 0, paper: '2' });
   });
 
   it('says that wrong facts were not checked, never “none” (SP-35)', () => {

@@ -29,8 +29,11 @@ async function freePort(): Promise<number> {
   return port;
 }
 
-/** Starts it with what `shared_audit` answers for each token; any other token is unknown. */
-export async function startWebApp(shared: Readonly<Record<string, unknown>>): Promise<WebApp> {
+/** What each database function answers for each token; any other token is unknown. */
+export type SharedLinks = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
+
+/** Starts it with these links behind it. */
+export async function startWebApp(shared: SharedLinks): Promise<WebApp> {
   const called: string[] = [];
   const supabase = createServer((request, response) => {
     const chunks: Buffer[] = [];
@@ -40,7 +43,7 @@ export async function startWebApp(shared: Readonly<Record<string, unknown>>): Pr
       called.push(name);
       const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') as { p_token?: string };
       response.writeHead(200, { 'content-type': 'application/json' });
-      response.end(JSON.stringify(name === 'shared_audit' ? (shared[body.p_token ?? ''] ?? null) : null));
+      response.end(JSON.stringify(shared[name]?.[body.p_token ?? ''] ?? null));
     });
   });
   const database = await listen(supabase);

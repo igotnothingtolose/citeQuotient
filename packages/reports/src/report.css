@@ -398,6 +398,19 @@
     padding: 6px 10px;
     font-size: 12px;
   }
+  /* A question or a title of hundreds of characters is whole on the web; on paper four pages stay four. */
+  .paper .pcut {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .paper .windows .pcut {
+    -webkit-line-clamp: 3;
+  }
+  .paper .pframe .pcut {
+    -webkit-line-clamp: 5;
+  }
   .paper .pevents li,
   .paper .pengines > div,
   .paper .pmoves li,

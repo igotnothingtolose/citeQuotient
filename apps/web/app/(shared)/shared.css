@@ -14,9 +14,6 @@
   background: var(--bg);
   flex-wrap: wrap;
 }
-.shared .pubbar .agency {
-  font: 600 16px/1.1 var(--fd);
-}
 .shared .pubbar .grow {
   flex: 1;
 }
@@ -33,7 +30,16 @@
   font-size: 18px;
 }
 
-/* The audit report's bar and desk (step 10 section 4.5): the agency's mark, name and accent. */
+/* A page in the app's own style, in the agency's colour: ours shows in no link, mark or focus ring
+   (F6-15). The colour is dark enough for white paper, so the dark theme writes in a lighter one. */
+.shared .branded {
+  --acc: var(--p-acc);
+  --acc-ink: light-dark(var(--p-acc), color-mix(in srgb, var(--p-acc) 45%, #fff));
+  --acc-line: color-mix(in srgb, var(--p-acc) 40%, var(--panel));
+  --mist: color-mix(in srgb, var(--p-acc) 14%, var(--panel));
+}
+
+/* A report's bar and desk (step 10 section 4.5, step 13 section 4.5): the agency's mark, name and accent. */
 .shared .report-bar .mark {
   display: flex;
   align-items: center;

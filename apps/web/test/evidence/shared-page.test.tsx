@@ -1,9 +1,10 @@
 import { SAMPLE_IDS, SAMPLE_RECORD } from '@cq/evidence/sample';
+import { SAMPLE_BRANDING } from '@cq/reports/sample';
 import { PRODUCT } from '@cq/ui';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isClientLinkToken, sharedEvidencePath } from '../../lib/evidence/shared';
-import type { SharedEvidence } from '../../lib/supabase/database';
+import type { AgencyCard, SharedEvidence } from '../../lib/supabase/database';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 
 /*
@@ -31,7 +32,19 @@ const Shared = route.default;
 // A token's shape (43 base64url characters), not a real one.
 const TOKEN = 'test-client-link-token'.padEnd(43, '0');
 const RUN_2 = SAMPLE_IDS.runs[1];
-const AGENCY = { name: 'Northlight Digital' };
+const AGENCY: AgencyCard = {
+  name: 'Northlight',
+  white_label: true,
+  branding: {
+    display_name: 'Northlight Digital',
+    accent: '#3a49b8',
+    logo: null,
+    footer: null,
+    cta_label: null,
+    cta_url: null,
+  },
+  contact: 'hello@northlight.example',
+};
 
 const params = (token: string, linkId: string) => ({
   params: Promise.resolve({ token, linkId }),
@@ -56,7 +69,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   db = fakeDb();
   server.createClient.mockResolvedValue(db.client);
-  answers({ state: 'answer', agency: AGENCY, card: SAMPLE_RECORD });
+  answers({ state: 'answer', agency: AGENCY, branding: SAMPLE_BRANDING, card: SAMPLE_RECORD });
   vi.stubGlobal(
     'fetch',
     vi.fn(() => {
@@ -97,7 +110,9 @@ describe('the read-only evidence route (section 4.4)', () => {
     expect(html).toContain('<span class="bm c" title="Corvana · client">Corvana</span>');
     expect(page).toContain('Sources (5)');
     expect(page).toContain('Searches ChatGPT ran behind this answer');
-    expect(page).toContain('Questions? Contact Northlight Digital.');
+    expect(page).toContain('Questions? Contact Northlight Digital at hello@northlight.example');
+    // In the colour frozen with the report that cites it, in the bar and in the page's own links and marks.
+    expect(html.match(/style="--p-acc:#3a49b8"/g)).toHaveLength(2);
     // Nothing else of the workspace: no other run, no relabelling, no way into the app.
     for (const absent of ['Relabel', 'Copy permalink', 'Compare runs', 'Run 1', '/w/', '/setup'])
       expect(html).not.toContain(absent);
@@ -124,13 +139,17 @@ describe('the read-only evidence route (section 4.4)', () => {
     answers({ state: 'stopped', agency: AGENCY });
     const stopped = text(renderToStaticMarkup(await Shared(params(TOKEN, RUN_2))));
     expect(stopped).toContain('Northlight Digital This link no longer works');
-    expect(stopped).toContain('Northlight Digital has stopped sharing it. Ask them for a new link.');
+    expect(stopped).toContain(
+      'This answer is no longer shared here. Ask Northlight Digital at hello@northlight.example for a new link.',
+    );
     expect(stopped).not.toContain('best CRM');
 
     answers({ state: 'missing', agency: AGENCY });
     const missing = text(renderToStaticMarkup(await Shared(params(TOKEN, RUN_2))));
     expect(missing).toContain('This answer is not on this link');
-    expect(missing).toContain('ask Northlight Digital for the link to this answer');
+    expect(missing).toContain(
+      'ask Northlight Digital at hello@northlight.example for the link to this answer',
+    );
   });
 
   it('is “not found” for a link nobody issued, and never asks about a malformed address', async () => {
@@ -151,6 +170,7 @@ describe('the read-only evidence route (section 4.4)', () => {
     answers({
       state: 'answer',
       agency: AGENCY,
+      branding: SAMPLE_BRANDING,
       card: {
         ...SAMPLE_RECORD,
         // Branded as the check ran (the prompt may have changed since).

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { countWhenSeen } from '../../../../lib/audits/shared';
+import { countWhenSeen } from '../../lib/audits/shared';
 
 /** Counts the opening (F1-13); it shows nothing, and the report reads the same without it. */
 export function CountView({ path }: { path: string }) {

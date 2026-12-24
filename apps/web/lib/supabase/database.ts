@@ -1,4 +1,4 @@
-import type { AuditReport, AuditTimes, ReportBranding } from '@cq/audit';
+import type { AuditReport, AuditTimes, ReportBranding, WorkspaceBranding } from '@cq/audit';
 import type { LegalDocument } from '@cq/config/legal';
 import type {
   AnswerStatus,
@@ -28,6 +28,8 @@ import type {
   Verdict,
 } from '@cq/core';
 import type { EvidenceRecord } from '@cq/evidence';
+import type { ClientReport, ClientReportBranding } from '@cq/reports';
+import type { ReportComments } from '@cq/reports/view';
 
 /**
  * The part of the database the web app reaches through the Data API, written by hand in the shape
@@ -547,13 +549,52 @@ export type ClientLinkRow = {
   revoked_at: string | null;
 };
 
+/** What a page without an account may know of the workspace behind it (step 13; F6-12, F6-15). */
+export type AgencyCard = {
+  name: string;
+  /** Its plan shows the agency's branding and none of ours. */
+  white_label: boolean;
+  branding: WorkspaceBranding | null;
+  /** The reply-to address, or the Owner's until one is set. */
+  contact: string | null;
+};
+
 /**
- * One answer under a client link (shared_evidence): the card, or why there is none, with the
- * agency's name for the page's branding. Null when no such link was ever issued.
+ * One answer under a client link (shared_evidence): the card and the branding of the report that cites
+ * it, or why there is none. Null when no such link was ever issued.
  */
 export type SharedEvidence =
-  | { state: 'answer'; agency: { name: string }; card: EvidenceRecord }
-  | { state: 'missing' | 'stopped'; agency: { name: string } };
+  | { state: 'answer'; agency: AgencyCard; branding: ClientReportBranding; card: EvidenceRecord }
+  | { state: 'missing'; agency: AgencyCard }
+  | { state: 'stopped'; agency: AgencyCard };
+
+/**
+ * A client report behind its link (shared_report), as it was frozen, with the agency's comments. A draft
+ * is there for the workspace's own people alone. Null when there is no such report to open.
+ */
+export type SharedReport =
+  | {
+      state: 'live';
+      /** The agency's part of the link's address. */
+      path: string;
+      draft: boolean;
+      send_on: string | null;
+      released_at: string | null;
+      report: ClientReport;
+      branding: ClientReportBranding;
+      comments: ReportComments;
+      pdf: AuditPdfState;
+    }
+  | { state: 'stopped'; path: string; agency: AgencyCard };
+
+/** What the page behind an email's unsubscribe link says (report_emails; F6-14). */
+export type ReportEmails = {
+  on: boolean;
+  /** The reader stopped them, so the reader may start them again. */
+  can_resume: boolean;
+  project: string;
+  agency: AgencyCard;
+};
 
 /** One question of an audit as its row keeps it; `prompt_id` once it has been run. */
 export type AuditQuestionRow = {
@@ -1180,6 +1221,13 @@ export type Database = {
       cited_domains: { Args: { p_project_id: string }; Returns: CitedDomainRow[] };
       /** Step 09 (section 4.4): one answer under a client link, without a session. */
       shared_evidence: { Args: { p_token: string; p_link_id: string }; Returns: SharedEvidence | null };
+      /** Step 13 (F6-10): a client report behind its link, without a session. */
+      shared_report: { Args: { p_token: string }; Returns: SharedReport | null };
+      /** Step 13 (F6-11): one opening of a report or a live view, the workspace's own people left out. */
+      count_link_view: { Args: { p_token: string }; Returns: undefined };
+      /** Step 13 (F6-14): whether a reader gets a project's reports by email, and the reader's own say in it. */
+      report_emails: { Args: { p_token: string }; Returns: ReportEmails | null };
+      set_report_emails: { Args: { p_token: string; p_on: boolean }; Returns: undefined };
       answer_screenshot: { Args: { p_link_id: string }; Returns: ScreenshotOffer | null };
       /** Step 10 (F1-13): the report behind its public link, without a session. */
       shared_audit: { Args: { p_token: string }; Returns: SharedAudit | null };

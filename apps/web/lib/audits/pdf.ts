@@ -1,5 +1,6 @@
 import { auditPdfObjectKey } from '@cq/adapters/storage';
 import { auditLinkPath } from '@cq/core';
+import { attachment, storedPdf, toPage } from '../pdf';
 import type { ReadableFiles } from '../storage';
 import type { AppSupabase } from '../supabase/server';
 import { json, workspaceFor, type Caller } from '../workspaces/api';
@@ -18,48 +19,11 @@ export function pdfDisposition(brand: string): string {
     .replace(/[\p{Cc}"*/:<>?\\|]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  const encoded = encodeURIComponent(`AI visibility audit - ${name}.pdf`).replace(
-    /['()*]/g,
-    (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
-  );
-  return `attachment; filename="AI visibility audit.pdf"; filename*=UTF-8''${encoded}`;
+  return attachment(`AI visibility audit - ${name}.pdf`, 'AI visibility audit.pdf');
 }
 
-const UNAVAILABLE = 'The PDF can’t be opened right now. Please try again in a few minutes.';
-
-/** The stored PDF as a download, or words for a reader who followed a link to it. */
-export async function pdfResponse(
-  store: ReadableFiles | null,
-  key: string,
-  brand: string,
-): Promise<Response> {
-  const unavailable = (why: string) => {
-    console.error('Could not read an audit PDF:', why);
-    return new Response(UNAVAILABLE, {
-      status: 503,
-      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'private, no-store' },
-    });
-  };
-  if (!store) return unavailable('storage is not configured');
-  let file;
-  try {
-    file = await store.getFile(key);
-  } catch (cause) {
-    return unavailable(cause instanceof Error ? cause.message : 'error');
-  }
-  if (!file) return unavailable('not in storage');
-  return new Response(new Blob([new Uint8Array(file.body)], { type: 'application/pdf' }), {
-    headers: {
-      'content-type': 'application/pdf',
-      'content-length': String(file.body.byteLength),
-      'content-disposition': pdfDisposition(brand),
-      // The link runs out, so nothing on the way keeps a copy.
-      'cache-control': 'private, no-store',
-      'x-content-type-options': 'nosniff',
-      'x-robots-tag': 'noindex, nofollow',
-    },
-  });
-}
+const pdfResponse = (store: ReadableFiles | null, token: string, brand: string): Promise<Response> =>
+  storedPdf(store, auditPdfObjectKey(token), pdfDisposition(brand));
 
 /**
  * The PDF behind a report's public link. Anything but a live report with a PDF leads back to the
@@ -70,16 +34,12 @@ export async function sharedPdfResponse(
   token: string,
   store: ReadableFiles | null,
 ): Promise<Response> {
-  const toReport = () =>
-    new Response(null, {
-      status: 303,
-      headers: { location: auditLinkPath(token), 'cache-control': 'private, no-store' },
-    });
+  const toReport = () => toPage(auditLinkPath(token));
   if (!isReportToken(token)) return toReport();
   const { data: shared, error } = await supabase.rpc('shared_audit', { p_token: token });
   if (error) throw new Error(`Could not read the shared report: ${error.message}`);
   if (shared?.state !== 'live' || shared.pdf !== 'ready') return toReport();
-  return pdfResponse(store, auditPdfObjectKey(token), shared.report.brand);
+  return pdfResponse(store, token, shared.report.brand);
 }
 
 /**
@@ -106,5 +66,5 @@ export async function memberPdfResponse(
     return json(500, { error: 'unavailable' });
   }
   if (!audit?.link_token || audit.pdf_state !== 'ready') return json(404, { error: 'not_found' });
-  return pdfResponse(store, auditPdfObjectKey(audit.link_token), audit.brand_name);
+  return pdfResponse(store, audit.link_token, audit.brand_name);
 }
