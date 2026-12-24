@@ -301,7 +301,7 @@ describe('/admin: names that are no brand in any project (step 11 section 4.4; F
     expect(html).toContain('Add to the list');
     // Nothing is asked, and nothing searched, until somebody types or clicks.
     expect(html).not.toContain('On the list already');
-    expect(html).not.toContain('<dialog');
+    expect(html.slice(html.indexOf('id="ignored-names"'))).not.toContain('<dialog');
   });
 });
 
@@ -428,5 +428,42 @@ describe('/admin: instant audits, timed and costed (step 10; Gate 1)', () => {
     expect(html).toContain('None is published yet');
     expect(html).toContain('Collecting answers');
     expect(html).toContain('Not added up yet');
+  });
+});
+
+describe('/admin: the switch for client alerts (step 14 section 7; S14-20)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    db = fakeDb();
+    server.createClient.mockResolvedValue(db.client);
+    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
+    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
+    db.on('plans', 'select', { data: PLANS, error: null });
+    for (const rpc of ['admin_workspaces', 'admin_tracking_volume', 'admin_audits'])
+      db.onRpc(rpc, { data: [], error: null });
+  });
+  const card = async () => {
+    const html = await render();
+    const from = html.indexOf('id="client-alerts"');
+    return html.slice(from, html.indexOf('</section>', from));
+  };
+
+  it('is off to begin with, and asks for the replay to be read before it is turned on', async () => {
+    const html = await card();
+    expect(html).toContain('<b>Off.</b> Nobody is told anything, and the Alerts page says so.');
+    expect(html).toContain('Turn client alerts on?');
+    expect(html).toContain('Do this once you have both read the false-alarm replay (pnpm alerts:replay).');
+    expect(html).toContain('<input type="hidden" name="on" value="on"/>');
+  });
+
+  it('says since when they are on, and turns them off again', async () => {
+    db.on('ops_flags', 'select', {
+      data: [{ value: { since: '2026-12-28T09:30:00Z' }, updated_at: '2026-12-28T09:30:01Z' }],
+      error: null,
+    });
+    const html = await card();
+    expect(html).toContain('<b>On</b> since 28 Dec 2026, 09:30 UTC.');
+    expect(html).toContain('Turn client alerts off?');
+    expect(html).toContain('<input type="hidden" name="on" value=""/>');
   });
 });

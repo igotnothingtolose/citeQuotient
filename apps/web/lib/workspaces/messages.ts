@@ -149,6 +149,11 @@ export const WORKSPACE_MESSAGES = {
   alertRecipientsFull: 'A project’s alerts go to up to 50 people. Take one off to add another.',
   slackChannel: 'Choose one of the channels in the list.',
   slackNotConnected: 'Slack is not connected to this workspace. Connect it, then choose a channel.',
+  factField: 'Choose what kind of fact this is.',
+  factText: 'Enter the fact, in up to 500 characters.',
+  factTaken: 'The facts sheet already says that.',
+  factsFull: 'A facts sheet holds up to 50 facts. Remove one to add another.',
+  factGone: 'That fact is no longer in this project’s facts sheet. Reload to see the latest.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */

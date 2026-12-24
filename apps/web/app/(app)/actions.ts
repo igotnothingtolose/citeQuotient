@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { setMuted, setMyTimeZone, setQuietHours, setRecipient, setRule } from '../../lib/alerts/flows';
 import { text } from '../../lib/auth/input';
 import { MESSAGES } from '../../lib/auth/messages';
 import { createAudit, deleteAudit, extendLink, printAgain, runAudit } from '../../lib/audits/flows';
@@ -32,6 +33,14 @@ import { addProduct, aliasNotice, removeName, saveName } from '../../lib/workspa
 import { saveBranding } from '../../lib/workspaces/branding';
 import { readBranding, type BrandingField } from '../../lib/workspaces/branding-rules';
 import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
+import {
+  FACT_CHANGED_NOTICE,
+  FACT_REMOVED_NOTICE,
+  addFact,
+  factAddedNotice,
+  removeFact,
+  saveFact,
+} from '../../lib/workspaces/facts';
 import { requestScreenshot } from '../../lib/evidence/screenshots';
 import {
   addRecipient,
@@ -689,6 +698,66 @@ export async function screenshotAction(_previous: FormState, formData: FormData)
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: 'Screenshot requested' };
+}
+
+// Alerts (step 14; F7-05, F7-07) and the facts sheet they rest on (F7-04) -----------------------------------
+
+/** How a project is watched. Each setting is saved as it is changed; `intent` says which one it is. */
+export async function alertSettingsAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const projectId = formData.get('projectId');
+  const on = formData.get('on') === 'on';
+  const result = await (async () => {
+    switch (formData.get('intent')) {
+      case 'rule':
+        return setRule(supabase, projectId, { rule: formData.get('rule'), on });
+      case 'recipient':
+        return setRecipient(supabase, projectId, { userId: formData.get('userId'), on });
+      case 'quiet-hours':
+        return setQuietHours(supabase, projectId, formData.get('from'));
+      case 'mute':
+        return setMuted(supabase, projectId, on);
+      case 'time-zone':
+        return setMyTimeZone(supabase, workspace.id, formData.get('timeZone'));
+      default:
+        return { ok: false, error: WORKSPACE_MESSAGES.unavailable } as const;
+    }
+  })();
+  if (!result.ok) return { error: result.error };
+  refresh(workspace.id);
+  return { notice: result.notice };
+}
+
+/** The facts sheet: each form says in `intent` what it does. */
+export async function factAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const factId = formData.get('factId');
+  const value = formData.get('value');
+  const [result, notice] = await (async () => {
+    switch (formData.get('intent')) {
+      case 'add': {
+        const added = await addFact(supabase, workspace.id, {
+          projectId: formData.get('projectId'),
+          field: formData.get('field'),
+          value,
+        });
+        return [added, added.ok ? factAddedNotice(added) : ''] as const;
+      }
+      case 'save':
+        return [await saveFact(supabase, workspace.id, { factId, value }), FACT_CHANGED_NOTICE] as const;
+      case 'remove':
+        return [await removeFact(supabase, workspace.id, factId), FACT_REMOVED_NOTICE] as const;
+      default:
+        return [{ ok: false, error: WORKSPACE_MESSAGES.unavailable }, ''] as const;
+    }
+  })();
+  if (!result.ok) return { error: result.error };
+  refresh(workspace.id);
+  return { notice };
 }
 
 // Client reports (step 13 sections 4.3 and 4.5; F6-06, F6-11, F6-14) ------------------------------------

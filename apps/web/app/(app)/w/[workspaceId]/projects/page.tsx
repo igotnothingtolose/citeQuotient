@@ -9,6 +9,7 @@ import {
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { fetchAlertsOn, fetchOpenAlerts, openCounts, openIn } from '../../../../../lib/alerts/reads';
 import { avatarColour, formatDate, initials } from '../../../../../lib/format';
 import { createClient } from '../../../../../lib/supabase/server';
 import { clientRow, clientsCsv, mdcTable, sortClients } from '../../../../../lib/tracking/clients';
@@ -21,8 +22,12 @@ import { Icon } from '../../../shell/icons';
 import { LocalTime } from '../../../shell/local-time';
 import { Empty, PageHead } from '../../../shell/parts';
 import { Pill } from '../../../shell/tracking-parts';
+import { NeedsAttention } from '../alerts/needs-attention';
 
 export const metadata: Metadata = { title: 'All clients' };
+
+/** Open alerts beside the table; the others are in the inbox. */
+const ALERTS_SHOWN = 5;
 
 /** "10.4 points" as the prototype's rows shorten it. */
 const pts = (mdc: string | null) => (mdc ? mdc.replace(/ points$/, ' pts') : null);
@@ -66,9 +71,17 @@ export default async function ProjectsPage(props: PageProps<'/w/[workspaceId]/pr
     );
 
   const supabase = await createClient();
-  const [clients, usage] = await Promise.all([
+  const [clients, usage, openAlerts, openByProject, alertsOn] = await Promise.all([
     fetchClientBrands(supabase, workspace.id),
     getPlanUsage(workspace.id),
+    fetchOpenAlerts(
+      supabase,
+      workspace.id,
+      projects.map(({ id }) => id),
+      ALERTS_SHOWN,
+    ),
+    openCounts(workspace.id),
+    fetchAlertsOn(supabase),
   ]);
   const rows = sortClients(
     await Promise.all(
@@ -242,6 +255,13 @@ export default async function ProjectsPage(props: PageProps<'/w/[workspaceId]/pr
         moves read as normal swing.
       </p>
       <div className="grid g2 mt16">
+        <NeedsAttention
+          workspaceId={workspace.id}
+          projects={projects}
+          alerts={openAlerts}
+          open={openIn(openByProject, projects)}
+          on={alertsOn}
+        />
         <section className="card">
           <div className="card-h">
             <div className="t">

@@ -2,6 +2,7 @@
 
 import { MONITOR_EVERY_SECONDS } from '@cq/core';
 import { revalidatePath } from 'next/cache';
+import { setClientAlerts } from '../../lib/admin/alerts';
 import { addGlobalName, removeGlobalName, type GlobalNameResult } from '../../lib/admin/ignored';
 import {
   ADMIN_MESSAGES,
@@ -66,6 +67,17 @@ export async function resolveAlertAction(_previous: FormState, formData: FormDat
   const id = formData.get('id');
   if (!isUuid(id)) return { error: ADMIN_MESSAGES.invalid };
   return asFounder((supabase) => resolveAlert(supabase, id.toLowerCase()), 'Alert resolved.');
+}
+
+/** Client alerts for every workspace, on or off (step 14; S14-20). */
+export async function clientAlertsAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const on = formData.get('on') === 'on';
+  return asFounder(
+    (supabase) => setClientAlerts(supabase, on),
+    on
+      ? 'Client alerts are on, from each project’s next check.'
+      : 'Client alerts are off. What waited to go out does not.',
+  );
 }
 
 // The global ignore list (step 11, F4-08) -----------------------------------------------------------

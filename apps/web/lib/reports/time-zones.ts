@@ -27,7 +27,8 @@ const RENAMED: Readonly<Record<string, string>> = {
 };
 
 /** "Kolkata", "Argentina, Buenos Aires". */
-const placeOf = (zone: string): string => zone.split('/').slice(1).join(', ').replaceAll('_', ' ') || zone;
+export const placeOf = (zone: string): string =>
+  zone.split('/').slice(1).join(', ').replaceAll('_', ' ') || zone;
 
 /** Each region with its places, both in the order of the alphabet, for a list to choose from. */
 export function timeZones(): readonly {

@@ -1,5 +1,6 @@
 import { plural } from '@cq/audit';
 import {
+  ALERT_RULE_LABELS,
   FIX_STATUS_LABELS,
   METRIC_LABELS,
   REPORT_COMMENT_PLACES,
@@ -7,6 +8,7 @@ import {
   REPORT_KIND_LABELS,
   SEND_DAYS_OF,
   SEND_DAY_LABELS,
+  SWITCHED_RULES,
   VIEW_SECTION_LABELS,
   type FixStatus,
   type ReportKind,
@@ -76,6 +78,12 @@ const commentPlace = (value: unknown): string => {
   return !place || place === 'report' ? 'the whole report' : METRIC_LABELS[place].toLowerCase();
 };
 
+/** "“Wrong fact”": one of the alert rules. */
+const alertRule = (value: unknown): string => {
+  const rule = SWITCHED_RULES.find((each) => each === value);
+  return rule ? `“${ALERT_RULE_LABELS[rule]}”` : 'some';
+};
+
 /** Who the founders' changes from /admin read as (step 07 section 4.6). */
 export const OUR_TEAM = `The ${PRODUCT.name} team`;
 
@@ -123,6 +131,10 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
   const details = entry.details;
   const email = textOf(details.email, 'an address');
   const client = (entry.entity_id && names.get(entry.entity_id)) || 'an archived client';
+  /** Somebody an entry about a project is about: the entry's own id is the project's. */
+  const member = typeof details.user_id === 'string' ? details.user_id : null;
+  const themself = member !== null && member === entry.actor_id;
+  const who = (member && names.get(member)) ?? 'someone no longer here';
   switch (entry.action) {
     case 'workspace.created':
       return `${actor} created the workspace`;
@@ -219,6 +231,33 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return `${actor} set a passcode on the client view of ${client}`;
     case 'view.passcode_removed':
       return `${actor} took the passcode off the client view of ${client}`;
+    // Step 14: how a project's alerts are watched for and told.
+    case 'alerts.rule_changed':
+      return `${actor} turned ${details.on === false ? 'off' : 'on'} ${alertRule(details.rule)} alerts for ${client}`;
+    case 'alerts.quiet_hours_changed':
+      return typeof details.from === 'number'
+        ? `${actor} set quiet hours for the alerts of ${client}, from ${String(details.from).padStart(2, '0')}:00`
+        : `${actor} turned off quiet hours for the alerts of ${client}`;
+    case 'alerts.recipient_added':
+      return themself
+        ? `${actor} joined the list for the alerts of ${client}`
+        : `${actor} put ${who} on the list for the alerts of ${client}`;
+    case 'alerts.recipient_removed':
+      return themself
+        ? `${actor} left the list for the alerts of ${client}`
+        : `${actor} took ${who} off the list for the alerts of ${client}`;
+    case 'alerts.channel_changed':
+      return typeof details.channel === 'string'
+        ? `${actor} chose Slack #${details.channel} for the alerts of ${client}`
+        : `${actor} turned off Slack for the alerts of ${client}`;
+    case 'alerts.muted':
+      return `${actor} muted the alerts of ${client}${typeof details.until === 'string' ? ` until ${formatDate(details.until)}` : ''}`;
+    case 'alerts.unmuted':
+      return `${actor} ended the mute on the alerts of ${client}`;
+    case 'slack.connected':
+      return `${actor} connected Slack: ${textOf(details.team, 'a workspace without a name')}`;
+    case 'slack.disconnected':
+      return `${actor} disconnected Slack: ${textOf(details.team, 'a workspace without a name')}`;
     default:
       return `${actor}: ${entry.action}`;
   }

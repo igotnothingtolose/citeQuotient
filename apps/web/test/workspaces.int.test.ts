@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { SWITCHED_RULES } from '@cq/core';
 import { reportTitle } from '@cq/reports';
 import { PRODUCT } from '@cq/ui';
 import { createServerClient } from '@supabase/ssr';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { fetchAlertSwitch, setClientAlerts } from '../lib/admin/alerts';
 import { fetchAuditLog } from '../lib/admin/audits';
 import { addGlobalName, fetchGlobalNames, removeGlobalName } from '../lib/admin/ignored';
 import {
@@ -21,6 +23,20 @@ import {
   fetchAdminWorkspaces,
   setWorkspacePlan,
 } from '../lib/admin/workspaces';
+import { setMuted, setMyTimeZone, setQuietHours, setRecipient, setRule } from '../lib/alerts/flows';
+import {
+  fetchAlertRecipients,
+  fetchAlertSettings,
+  fetchAlertsOn,
+  fetchInbox,
+  fetchLastJudged,
+  fetchLastSent,
+  fetchLatestAlert,
+  fetchMyTimeZone,
+  fetchNotices,
+  fetchOpenAlerts,
+  fetchOpenCounts,
+} from '../lib/alerts/reads';
 import { fetchAudit, fetchAudits, hasAudits } from '../lib/audits/audits';
 import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit } from '../lib/audits/flows';
 import { fetchProgress } from '../lib/audits/progress';
@@ -87,6 +103,7 @@ import { billingResponse, membersResponse } from '../lib/workspaces/api';
 import { describeAuditEntry } from '../lib/workspaces/audit';
 import { fetchBranding, saveBranding } from '../lib/workspaces/branding';
 import { brandingValues, readBranding } from '../lib/workspaces/branding-rules';
+import { addFact, fetchFacts, removeFact, saveFact } from '../lib/workspaces/facts';
 import {
   acceptInvite,
   cancelDeletion,
@@ -1131,6 +1148,10 @@ describe('the founders’ console against the local Supabase (step 04 section 4.
     expect((await fetchGlobalNames(customer.supabase)).flatMap((group) => group.names)).toEqual([]);
     expect(await addGlobalName(customer.supabase, { name: 'Intruder', kind: 'generic' })).toEqual(refused);
     expect((await removeGlobalName(customer.supabase, nothing)).ok).toBe(false);
+    // Step 14's switch for everybody's alerts (S14-20): not a customer's to see or turn.
+    expect(await fetchAlertSwitch(customer.supabase)).toBeNull();
+    expect(await setClientAlerts(customer.supabase, true)).toEqual(refused);
+    expect(await setClientAlerts(customer.supabase, false)).toEqual(refused);
   });
 });
 
@@ -1815,5 +1836,165 @@ describe('the Reports page against the local Supabase (step 13; F6-06, F6-11, F6
       'Priya Shah took meera@corvana.example off the reports of Corvana CRM',
       `Priya Shah asked for “${reportTitle({ kind: 'monthly', from: month })}” of Corvana CRM`,
     ]);
+  });
+});
+
+describe('the Alerts page and the facts sheet against the local Supabase (step 14; F7-04 to F7-07)', () => {
+  let priya: Person;
+  let outsider: Person;
+  let workspace: { readonly id: string; readonly name: string };
+  let projectId: string;
+
+  beforeAll(async () => {
+    [priya, outsider] = await Promise.all([
+      person('alerts', 'Priya Shah'),
+      person('alerts-outsider', 'Sam Outside'),
+    ]);
+    const created = await createWorkspace(priya.supabase, {
+      type: 'agency',
+      name: 'Alerts Agency',
+      country: 'IN',
+    });
+    if (!created.ok) throw new Error(created.error);
+    workspace = created.workspace;
+    const chosen = await priya.supabase.rpc('choose_plan', {
+      p_workspace_id: workspace.id,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
+    const { data, error } = await untyped(priya.supabase)
+      .from('projects')
+      .insert({
+        workspace_id: workspace.id,
+        brand_name: 'Corvana CRM',
+        market: 'IN',
+        language: 'en',
+        status: 'active',
+      })
+      .select('id')
+      .single();
+    expect(error).toBeNull();
+    projectId = data!.id;
+  }, 60_000);
+
+  it('runs every query of its three tabs and of the menu’s count on the real schema (SP-05)', async () => {
+    // Only the worker writes alerts, so there are none; a wrong column or filter fails here all the same.
+    for (const { supabase } of [priya, outsider]) {
+      expect(await fetchInbox(supabase, workspace.id, [projectId], 1)).toEqual({ alerts: [], more: false });
+      expect(await fetchInbox(supabase, workspace.id, [], 2)).toEqual({ alerts: [], more: false });
+      expect(await fetchOpenAlerts(supabase, workspace.id, [projectId], 5)).toEqual([]);
+      expect(await fetchLatestAlert(supabase, workspace.id, [projectId])).toBeNull();
+      expect((await fetchOpenCounts(supabase, workspace.id)).size).toBe(0);
+      expect((await fetchNotices(supabase, [randomUUID()])).size).toBe(0);
+      expect(await fetchLastJudged(supabase, projectId)).toEqual([]);
+      for (const rule of SWITCHED_RULES) expect(await fetchLastSent(supabase, projectId, rule)).toBeNull();
+      expect(typeof (await fetchAlertsOn(supabase))).toBe('boolean');
+    }
+  });
+
+  it('watches a project from its first day, and keeps what is set about it (F7-05, F7-07)', async () => {
+    const { supabase } = priya;
+    const settings = async (asker = priya) =>
+      (await fetchAlertSettings(asker.supabase, workspace.id)).get(projectId);
+    const rules = { sov_drop: true, new_rival: true, wrong_fact: true };
+    expect(await settings()).toEqual({
+      project_id: projectId,
+      ...rules,
+      quiet_from: 21,
+      slack_channel_id: null,
+      slack_channel_name: null,
+      slack_failure: null,
+      slack_failed_at: null,
+      muted_until: null,
+    });
+    const list = async (asker = priya) =>
+      (await fetchAlertRecipients(asker.supabase, workspace.id)).get(projectId);
+    expect(await list()).toEqual([priya.id]);
+
+    expect((await setRule(supabase, projectId, { rule: 'wrong_fact', on: false })).ok).toBe(true);
+    expect((await setQuietHours(supabase, projectId, '')).ok).toBe(true);
+    expect((await setMuted(supabase, projectId, true)).ok).toBe(true);
+    const muted = await settings();
+    expect(muted).toMatchObject({ ...rules, wrong_fact: false, quiet_from: null });
+    expect(Date.parse(muted!.muted_until!) - Date.now()).toBeGreaterThan(6.9 * 86_400_000);
+    expect((await setMuted(supabase, projectId, false)).ok).toBe(true);
+    expect(await settings()).toMatchObject({ muted_until: null });
+    expect((await setRecipient(supabase, projectId, { userId: priya.id, on: false })).ok).toBe(true);
+    expect(await list()).toBeUndefined();
+    expect(await setRecipient(supabase, projectId, { userId: outsider.id, on: true })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.alertRecipient,
+    });
+    expect(await fetchMyTimeZone(supabase, workspace.id, priya.id)).toBeNull();
+    expect((await setMyTimeZone(supabase, workspace.id, 'Europe/London')).ok).toBe(true);
+    expect(await fetchMyTimeZone(supabase, workspace.id, priya.id)).toBe('Europe/London');
+
+    // Somebody outside sees none of it and changes none of it.
+    const notYours = { ok: false, error: WORKSPACE_MESSAGES.notYours };
+    expect(await settings(outsider)).toBeUndefined();
+    expect(await list(outsider)).toBeUndefined();
+    const { supabase: theirs } = outsider;
+    expect(await setRule(theirs, projectId, { rule: 'wrong_fact', on: true })).toEqual(notYours);
+    expect(await setQuietHours(theirs, projectId, '22')).toEqual(notYours);
+    expect(await setMuted(theirs, projectId, true)).toEqual(notYours);
+    expect(await setRecipient(theirs, projectId, { userId: outsider.id, on: true })).toEqual(notYours);
+    expect(await setMyTimeZone(theirs, workspace.id, 'Asia/Kolkata')).toEqual(notYours);
+    expect(await settings()).toMatchObject({ wrong_fact: false, quiet_from: null, muted_until: null });
+
+    const { data: log, error } = await supabase
+      .from('audit_log')
+      .select('id, actor_id, action, entity_id, details, created_at')
+      .eq('workspace_id', workspace.id)
+      .like('action', 'alerts.%')
+      .order('id');
+    expect(error).toBeNull();
+    const names = new Map([
+      [priya.id, 'Priya Shah'],
+      [projectId, 'Corvana CRM'],
+    ]);
+    const words = log!.map((entry) => describeAuditEntry(entry, names));
+    expect(words[2]).toMatch(/^Priya Shah muted the alerts of Corvana CRM until \d+ \w+ \d{4}$/);
+    expect(words.toSpliced(2, 1)).toEqual([
+      'Priya Shah turned off “Wrong fact” alerts for Corvana CRM',
+      'Priya Shah turned off quiet hours for the alerts of Corvana CRM',
+      'Priya Shah ended the mute on the alerts of Corvana CRM',
+      'Priya Shah left the list for the alerts of Corvana CRM',
+    ]);
+  });
+
+  it('keeps the facts sheet for the workspace’s own people alone (F7-04)', async () => {
+    const { supabase } = priya;
+    const starter = { projectId, field: 'plan', value: ' Starter plan:  ₹799 a month' };
+    expect(await addFact(supabase, workspace.id, starter)).toEqual({
+      ok: true,
+      field: 'plan',
+      value: 'Starter plan: ₹799 a month',
+    });
+    expect(await addFact(supabase, workspace.id, starter)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.factTaken,
+    });
+    const [line] = await fetchFacts(supabase, workspace.id, projectId);
+    expect(line).toMatchObject({ field: 'plan', source: 'user', source_url: null });
+    expect(line!.confirmed_at).not.toBeNull();
+    expect(
+      await saveFact(supabase, workspace.id, { factId: line!.id, value: 'Starter plan: ₹899 a month' }),
+    ).toMatchObject({ ok: true, value: 'Starter plan: ₹899 a month' });
+
+    const gone = { ok: false, error: WORKSPACE_MESSAGES.factGone };
+    const { supabase: theirs } = outsider;
+    expect(await fetchFacts(theirs, workspace.id, projectId)).toEqual([]);
+    expect(await addFact(theirs, workspace.id, starter)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.projectNotFound,
+    });
+    expect(await saveFact(theirs, workspace.id, { factId: line!.id, value: 'Free for all' })).toEqual(gone);
+    expect(await removeFact(theirs, workspace.id, line!.id)).toEqual(gone);
+    expect(await fetchFacts(supabase, workspace.id, projectId)).toMatchObject([
+      { value: 'Starter plan: ₹899 a month' },
+    ]);
+    expect((await removeFact(supabase, workspace.id, line!.id)).ok).toBe(true);
+    expect(await fetchFacts(supabase, workspace.id, projectId)).toEqual([]);
+    expect(await removeFact(supabase, workspace.id, line!.id)).toEqual(gone);
   });
 });

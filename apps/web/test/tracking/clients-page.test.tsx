@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
 import type { ProjectSummary } from '../../lib/workspaces/projects';
-import { fakeDb, type FakeDb } from '../workspaces/fake-db';
+import { DROP, LEDGERLY } from '../alerts/rows';
+import { fakeDb, filterValue, type FakeDb } from '../workspaces/fake-db';
 import { usageRow } from '../workspaces/plan-rows';
 import { CORVANA, LAST_WEEK, corvanaTiles, rate, row } from './rows';
 import { table } from './table';
@@ -179,6 +180,36 @@ describe('all clients (F2-16, section 5)', () => {
       expect(query.filters).toContainEqual(['eq', 'grain', 'week']);
   });
 
+  it('puts the newest open alerts beside the table, each leading to the inbox (S08-09)', async () => {
+    const attention = async () => {
+      const html = renderToStaticMarkup(await AllClients(params));
+      const from = html.indexOf('Needs attention');
+      return html.slice(from, html.indexOf('</section>', from));
+    };
+    // Off for everybody: nobody can say that all is clear (S14-20).
+    expect(text(await attention())).toContain('Alerts are not on yet The rules already look at every check.');
+    db.onRpc('client_alerts_on', { data: true, error: null });
+    expect(text(await attention())).toContain('Open alerts across clients All clear No open alerts.');
+
+    const open = [
+      { ...DROP, project_id: P.corvana },
+      { ...LEDGERLY, project_id: P.halvora },
+    ];
+    db.on('alerts', 'select', (query) => ({
+      // The counts ask for the projects alone, the card for the alerts themselves.
+      data: query.columns === 'project_id' ? open.map(({ project_id }) => ({ project_id })) : open,
+      error: null,
+    }));
+    const html = await attention();
+    expect(text(html)).toContain(
+      'Share-of-voice drop · Corvana CRM Corvana CRM · Google AI Mode: share of voice fell from 18% to 9% this week.',
+    );
+    expect(text(html)).toContain('New rival · Halvora Skincare Halvora Skincare: a new brand, Ledgerly,');
+    expect(html.match(new RegExp(`<a class="kcard" href="/w/${W}/alerts">`, 'g'))).toHaveLength(2);
+    expect(text(html)).not.toContain('See all');
+    for (const query of db.queriesOn('alerts')) expect(filterValue(query, 'eq', 'workspace_id')).toBe(W);
+  });
+
   it('sends a brand workspace to its one project', async () => {
     const brand = { ...agency, type: 'brand' as const };
     access.requireWorkspace.mockResolvedValue({ user: { id: 'u1' }, workspace: brand, workspaces: [brand] });
@@ -231,7 +262,7 @@ describe('the client switcher (F2-15)', () => {
 });
 
 describe('the shell’s client switcher (F2-15, section 4.7)', () => {
-  const shell = (type: 'agency' | 'brand', openFixes = 0, admin = false) => {
+  const shell = (type: 'agency' | 'brand', openFixes = 0, admin = false, openAlerts?: number) => {
     navigation.search = new URLSearchParams('week=2026-11-30&engine=gemini');
     navigation.segments = ['projects', P.corvana];
     navigation.pathname = `/w/${W}/projects/${P.corvana}`;
@@ -265,6 +296,7 @@ describe('the shell’s client switcher (F2-15, section 4.7)', () => {
           },
         ]}
         canManageTeam={admin}
+        openAlerts={openAlerts}
         canManageBilling={false}
         showAudits
         me={{ name: 'Priya', email: 'priya@example.com', colour: '#000', initials: 'P' }}
@@ -287,6 +319,27 @@ describe('the shell’s client switcher (F2-15, section 4.7)', () => {
       '<span>Fix list</span><span class="count num">2<span class="sr"> open</span></span>',
     );
     expect(fixes(shell('agency'))).not.toContain('count');
+  });
+
+  it('counts the open alerts in the menu and on the bell, for an agency and a brand (F7-11)', () => {
+    const [menu, bell] = [
+      new RegExp(`<a [^>]*href="/w/${W}/alerts"[^>]*>(?:(?!</a>).)*<span>Alerts</span>.*?</a>`),
+      new RegExp(`<a [^>]*href="/w/${W}/alerts"[^>]*class="iconbtn".*?</a>|<a class="iconbtn"[^>]*>.*?</a>`),
+    ].map((pattern) => (html: string) => pattern.exec(html)![0]) as [
+      (html: string) => string,
+      (html: string) => string,
+    ];
+    for (const type of ['agency', 'brand'] as const) {
+      const some = shell(type, 0, false, 3);
+      expect(menu(some)).toContain('<span class="count num">3<span class="sr"> open</span></span>');
+      expect(bell(some)).toContain('aria-label="Alerts, 3 open"');
+      expect(bell(some)).toContain('<span class="badge num">3</span>');
+    }
+    expect(bell(shell('agency', 0, false, 140))).toContain('<span class="badge num">99+</span>');
+    const none = shell('agency');
+    expect(menu(none)).not.toContain('count');
+    expect(bell(none)).toContain('aria-label="Alerts"');
+    expect(bell(none)).not.toContain('badge');
   });
 
   it('offers Branding to an agency’s Owner and Admins only (F6-01)', () => {

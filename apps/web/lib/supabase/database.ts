@@ -1,6 +1,12 @@
 import type { AuditReport, AuditTimes, ReportBranding, WorkspaceBranding } from '@cq/audit';
 import type { LegalDocument } from '@cq/config/legal';
 import type {
+  AlertCadence,
+  AlertChannel,
+  AlertClosing,
+  AlertNoticeState,
+  AlertRule,
+  AlertTelling,
   AnswerStatus,
   AuditPdfState,
   AuditState,
@@ -10,6 +16,7 @@ import type {
   DeliveryState,
   Engine,
   ExtractionStatus,
+  FactField,
   FixPriority,
   FixStatus,
   FixTarget,
@@ -179,6 +186,8 @@ export type MemberRow = {
   status: MemberStatus;
   invited_by: string | null;
   created_at: string;
+  /** The clock their quiet hours go by; null for the workspace's (step 14, F7-05). */
+  time_zone: string | null;
 };
 
 export type InviteRow = {
@@ -698,6 +707,97 @@ export type ReportDeliveryRow = {
   complained_at: string | null;
   opens: number;
   last_opened_at: string | null;
+  created_at: string;
+};
+
+/** How one project is watched (step 14; F7-07). */
+export type AlertSettingsRow = {
+  project_id: string;
+  workspace_id: string;
+  sov_drop: boolean;
+  new_rival: boolean;
+  wrong_fact: boolean;
+  /** The hour quiet hours start; null for none. */
+  quiet_from: number | null;
+  slack_channel_id: string | null;
+  slack_channel_name: string | null;
+  /** Slack's own word for why the channel took no message; until another is picked, email it is. */
+  slack_failure: string | null;
+  slack_failed_at: string | null;
+  muted_until: string | null;
+  muted_by: string | null;
+  updated_at: string;
+};
+
+export type AlertRecipientRow = {
+  project_id: string;
+  user_id: string;
+  workspace_id: string;
+  created_at: string;
+};
+
+/** What a rule found, for as long as it is the same alert (F7-05); `readFinding` reads its facts. */
+export type AlertRow = {
+  id: string;
+  workspace_id: string;
+  /** Null for an engine's note, which is the workspace's. */
+  project_id: string | null;
+  rule: AlertRule;
+  key: string;
+  facts: Record<string, unknown>;
+  opened_at: string;
+  /** The day of the last check that found it. */
+  seen_on: string;
+  /** The day of the last check a message about it went out for, and its numbers then. */
+  told_on: string | null;
+  told_facts: Record<string, unknown> | null;
+  quiet_checks: number;
+  closed_at: string | null;
+  closing: AlertClosing | null;
+  closed_by: string | null;
+};
+
+/** A check the rules ran over (F7-01); `readCheckOutcome` reads what they made of it. */
+export type AlertCheckRow = {
+  project_id: string;
+  workspace_id: string;
+  cadence: AlertCadence;
+  checked_on: string;
+  judged_at: string;
+  outcome: Record<string, unknown>;
+};
+
+/** One alert on its way to one person or channel (F7-06), without the worker's bookkeeping. */
+export type AlertNoticeRow = {
+  id: string;
+  workspace_id: string;
+  alert_id: string;
+  told_on: string;
+  told: AlertTelling;
+  channel: AlertChannel;
+  user_id: string | null;
+  slack_channel_id: string | null;
+  slack_channel_name: string | null;
+  /** On an email that stands in for a Slack message: Slack's own word for why. */
+  slack_failure: string | null;
+  due_at: string;
+  state: AlertNoticeState;
+  sent_at: string | null;
+  /** Why it was given up on, in words. */
+  failure: string | null;
+  created_at: string;
+};
+
+/** A line of a project's facts sheet, which wrong-fact alerts hold answers against (F7-04). */
+export type FactRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  field: FactField;
+  value: string;
+  source: 'website' | 'user';
+  source_url: string | null;
+  confirmed_at: string | null;
   created_at: string;
 };
 
@@ -1255,6 +1355,19 @@ export type Database = {
       report_recipients: ReadOnly<ReportRecipientRow>;
       client_reports: ReadOnly<ClientReportRow>;
       report_deliveries: ReadOnly<ReportDeliveryRow>;
+      /** Step 14: changed only through the functions below; the worker finds and tells. */
+      alert_settings: ReadOnly<AlertSettingsRow>;
+      alert_recipients: ReadOnly<AlertRecipientRow>;
+      alerts: ReadOnly<AlertRow>;
+      alert_checks: ReadOnly<AlertCheckRow>;
+      alert_notices: ReadOnly<AlertNoticeRow>;
+      facts: {
+        Row: FactRow;
+        /** Project setup's Facts sheet card (step 14, F7-04): what a person writes, they have confirmed. */
+        Insert: Pick<FactRow, 'workspace_id' | 'project_id' | 'field' | 'value' | 'source' | 'confirmed_at'>;
+        Update: Partial<Pick<FactRow, 'field' | 'value' | 'source' | 'source_url' | 'confirmed_at'>>;
+        Relationships: [];
+      };
       workspace_branding: {
         Row: WorkspaceBrandingRow;
         /** Owners and Admins; a trigger tidies the fields and notes who changed them. */
@@ -1498,6 +1611,27 @@ export type Database = {
       mark_page_names_us: { Args: { p_page_id: string; p_names: boolean }; Returns: undefined };
       request_page_check: { Args: { p_page_id: string }; Returns: undefined };
       request_site_check: { Args: { p_project_id: string }; Returns: undefined };
+      /**
+       * Step 14 (F7-05 to F7-07): how a project is watched. The Owner and the Admins say; anybody may put
+       * themself on a list or take themself off it.
+       */
+      set_alert_rule: { Args: { p_project_id: string; p_rule: string; p_on: boolean }; Returns: undefined };
+      set_alert_quiet_hours: { Args: { p_project_id: string; p_from: number | null }; Returns: undefined };
+      set_alert_recipient: {
+        Args: { p_project_id: string; p_user_id: string; p_on: boolean };
+        Returns: undefined;
+      };
+      set_alert_channel: {
+        Args: { p_project_id: string; p_channel_id: string | null; p_channel_name: string | null };
+        Returns: undefined;
+      };
+      /** Mutes a project for 7 days, or ends that; returns until when. */
+      mute_alerts: { Args: { p_project_id: string; p_on: boolean }; Returns: string | null };
+      /** The clock of the person who asks, in every project of the workspace. */
+      set_alert_time_zone: { Args: { p_workspace_id: string; p_time_zone: string }; Returns: undefined };
+      /** Whether alerts are on for everybody (S14-20), and the founders' switch. */
+      client_alerts_on: { Args: Record<PropertyKey, never>; Returns: boolean };
+      set_client_alerts: { Args: { p_on: boolean }; Returns: undefined };
       /** Founders only. */
       admin_audits: { Args: Record<PropertyKey, never>; Returns: AdminAuditRow[] };
       /** Founders only: a trial or pilot runs some days longer. */
@@ -1534,6 +1668,13 @@ export type Database = {
       report_trigger: ReportTrigger;
       recipient_pause: RecipientPause;
       delivery_state: DeliveryState;
+      alert_rule: AlertRule;
+      alert_cadence: AlertCadence;
+      alert_closing: AlertClosing;
+      alert_telling: AlertTelling;
+      alert_channel: AlertChannel;
+      alert_notice_state: AlertNoticeState;
+      fact_field: FactField;
       fix_type: FixType;
       fix_status: FixStatus;
       fix_priority: FixPriority;

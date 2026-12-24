@@ -319,7 +319,8 @@ export const ADMIN_MESSAGES = {
 
 export type OpsResult = { readonly ok: true } | { readonly ok: false; readonly error: string };
 
-function refused(error: { readonly code?: string }): OpsResult {
+/** A refusal of one of the founders' functions, in words. */
+export function refusedOps(error: { readonly code?: string }): OpsResult {
   switch (error.code) {
     case '42501':
       return { ok: false, error: ADMIN_MESSAGES.notFounder };
@@ -339,17 +340,17 @@ export async function requestDeadLetterAction(
   action: 'retry' | 'discard',
 ): Promise<OpsResult> {
   const { error } = await supabase.rpc('request_dead_letter_action', { p_id: id, p_action: action });
-  return error ? refused(error) : { ok: true };
+  return error ? refusedOps(error) : { ok: true };
 }
 
 /** Lifts the pause after 40200, 40210 or 40207, once the balance or the allow-list is fixed. */
 export async function resumeSubmissions(supabase: AppSupabase): Promise<OpsResult> {
   const { error } = await supabase.rpc('resume_submissions');
-  return error ? refused(error) : { ok: true };
+  return error ? refusedOps(error) : { ok: true };
 }
 
 /** Marks an alert resolved; the monitor raises it again if the problem is still there. */
 export async function resolveAlert(supabase: AppSupabase, id: string): Promise<OpsResult> {
   const { error } = await supabase.rpc('resolve_ops_alert', { p_id: id });
-  return error ? refused(error) : { ok: true };
+  return error ? refusedOps(error) : { ok: true };
 }

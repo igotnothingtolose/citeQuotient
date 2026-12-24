@@ -1,5 +1,6 @@
 import { MARKET_LABELS } from '@cq/core';
 import Link from 'next/link';
+import { openCounts, openIn } from '../../../../lib/alerts/reads';
 import { auditsOnly, hasAudits, runsAudits } from '../../../../lib/audits/audits';
 import { avatarColour, formatDate, initials } from '../../../../lib/format';
 import { fetchOpenFixes } from '../../../../lib/sources/reads';
@@ -29,10 +30,11 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
   const { workspaceId } = await props.params;
   const { user, workspace, workspaces } = await requireWorkspace(workspaceId, `/w/${workspaceId}`);
   const supabase = await createClient();
-  const [projects, usage, openFixes] = await Promise.all([
+  const [projects, usage, openFixes, openAlerts] = await Promise.all([
     listProjects(workspace.id),
     getPlanUsage(workspace.id),
     fetchOpenFixes(supabase, workspace.id),
+    openCounts(workspace.id),
   ]);
   const showAudits = runsAudits(workspace, usage) || (await hasAudits(supabase, workspace.id));
   const now = new Date();
@@ -106,6 +108,7 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
       showAudits={showAudits}
       brandToSetUp={workspace.type === 'brand' && projects.length === 0 && !auditsOnly(usage)}
       projectsUsed={projectsUsed(usage)}
+      openAlerts={openIn(openAlerts, projects)}
       me={{
         name: user.name ?? user.email,
         email: user.email,

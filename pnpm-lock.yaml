@@ -436,6 +436,9 @@ importers:
       '@cq/reports':
         specifier: workspace:*
         version: link:../../packages/reports
+      '@cq/slack':
+        specifier: workspace:*
+        version: link:../../packages/slack
       '@cq/source-gaps':
         specifier: workspace:*
         version: link:../../packages/source-gaps
