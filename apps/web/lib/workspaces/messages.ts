@@ -142,6 +142,13 @@ export const WORKSPACE_MESSAGES = {
   viewSections: 'Choose at least one section for the client to see.',
   viewPasscode: 'Enter a passcode of 4 to 64 characters.',
   viewRevoked: 'The link has changed meanwhile. Reload to see the one that works now.',
+  // Step 14: alerts, and the Slack they can go to.
+  alertRule: 'Choose one of the three alert rules.',
+  quietHours: 'Quiet hours start between 18:00 and 23:00, or are off.',
+  alertRecipient: 'Alerts go to people in this workspace. Reload to see who is in it.',
+  alertRecipientsFull: 'A project’s alerts go to up to 50 people. Take one off to add another.',
+  slackChannel: 'Choose one of the channels in the list.',
+  slackNotConnected: 'Slack is not connected to this workspace. Connect it, then choose a channel.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -319,6 +326,18 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.viewPasscode;
     case 'view_revoked':
       return WORKSPACE_MESSAGES.viewRevoked;
+    case 'alert_rule':
+      return WORKSPACE_MESSAGES.alertRule;
+    case 'quiet_hours':
+      return WORKSPACE_MESSAGES.quietHours;
+    case 'alert_recipient':
+      return WORKSPACE_MESSAGES.alertRecipient;
+    case 'alert_recipients_full':
+      return WORKSPACE_MESSAGES.alertRecipientsFull;
+    case 'slack_channel':
+      return WORKSPACE_MESSAGES.slackChannel;
+    case 'slack_not_connected':
+      return WORKSPACE_MESSAGES.slackNotConnected;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }
