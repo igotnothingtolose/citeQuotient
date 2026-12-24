@@ -33,6 +33,12 @@ import { saveBranding } from '../../lib/workspaces/branding';
 import { readBranding, type BrandingField } from '../../lib/workspaces/branding-rules';
 import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
 import { requestScreenshot } from '../../lib/evidence/screenshots';
+import {
+  issueViewLink,
+  setViewPasscode,
+  setViewSections,
+  suggestPasscode,
+} from '../../lib/reports/view-link';
 import { addPrompt, savePromptSettings, setPromptStatus } from '../../lib/workspaces/prompt-flows';
 import { isUuid } from '../../lib/workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
@@ -74,6 +80,7 @@ import type {
   SetupAnswersState,
   SetupFiledState,
   SetupSavedState,
+  ViewPasscodeState,
   WorkspaceFormState,
 } from './states';
 
@@ -669,6 +676,49 @@ export async function screenshotAction(_previous: FormState, formData: FormData)
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: 'Screenshot requested' };
+}
+
+// The live client view (step 13 section 4.7; F6-12) ---------------------------------------------------
+
+/** "Create the link", and "Revoke and issue a new link", which names the one it replaces. */
+export async function viewLinkAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const replaces = text(formData.get('replaces'));
+  const result = await issueViewLink(caller.supabase, caller.workspace, formData.get('projectId'), replaces);
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: replaces ? 'Old link revoked. New link ready to copy.' : 'Link created.' };
+}
+
+/** "Sections shown": every tick, at once. */
+export async function viewSectionsAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await setViewSections(caller.supabase, formData.get('linkId'), formData.getAll('section'));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Client view updated.' };
+}
+
+/** The passcode's switch and "Choose your own"; the answer is the one place that shows it. */
+export async function viewPasscodeAction(
+  _previous: ViewPasscodeState,
+  formData: FormData,
+): Promise<ViewPasscodeState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const use = formData.get('use');
+  const result = await setViewPasscode(
+    caller.supabase,
+    formData.get('linkId'),
+    use === 'none' ? null : use === 'ours' ? suggestPasscode() : text(formData.get('passcode')),
+  );
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return result.passcode === null
+    ? { notice: 'Passcode off.' }
+    : { notice: 'Passcode on.', passcode: result.passcode };
 }
 
 // Guided project setup (step 07) -------------------------------------------------------------------

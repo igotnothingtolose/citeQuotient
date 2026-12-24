@@ -66,8 +66,13 @@ const PROJECT_PAGES: ReadonlyArray<readonly [segment: string, label: string, ico
   ['sources', 'Sources', 'layers'],
   ['fixes', 'Fix list', 'checksq'],
   ['reports', 'Reports', 'file'],
+  ['share', 'Client view link', 'link'],
   ['setup', 'Project setup', 'sliders'],
 ];
+
+/** A brand workspace shares its numbers with colleagues, not with clients. */
+const pageLabel = (segment: string, label: string, agency: boolean): string =>
+  segment === 'share' && !agency ? 'Share link' : label;
 
 function NavLink({
   href,
@@ -258,9 +263,9 @@ export function Shell(props: ShellProps) {
                   const href = segment ? `${projectBase}/${segment}` : projectBase;
                   return (
                     <NavLink
-                      key={label}
+                      key={segment}
                       href={href}
-                      label={label}
+                      label={pageLabel(segment, label, agency)}
                       icon={icon}
                       // A rival's own page is part of Competitors.
                       current={section?.[0] === segment ? href : pathname}
@@ -320,7 +325,7 @@ export function Shell(props: ShellProps) {
                 <span>{project ? project.name : workspace.name}</span>
               </span>
             )}
-            <span className="crumb hide-sm">{section ? section[1] : ''}</span>
+            <span className="crumb hide-sm">{section ? pageLabel(section[0], section[1], agency) : ''}</span>
             <span className="grow" />
             <Link href={`${base}/alerts`} className="iconbtn" aria-label="Alerts">
               <Icon name="bell" size={19} />

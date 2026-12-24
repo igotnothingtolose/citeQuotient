@@ -25,6 +25,8 @@ import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit 
 import { fetchProgress } from '../lib/audits/progress';
 import { fetchAuditStart } from '../lib/audits/start';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
+import { liveView, readSharedView } from '../lib/reports/live-view';
+import { fetchViewLink, issueViewLink, setViewPasscode, setViewSections } from '../lib/reports/view-link';
 import { personValue } from '../lib/sources/fix-choices';
 import {
   addFix,
@@ -1498,5 +1500,120 @@ describe('the Sources screen and the fix list against the local Supabase (step 1
       'Priya Shah moved a fix from To do to Done: Ask to be listed',
       'Priya Shah moved a fix from Done to Won without before-and-after evidence: Ask to be listed. Note: “The guide lists Corvana now.”',
     ]);
+  });
+});
+
+describe('a client’s live view against the local Supabase (step 13; F6-12)', () => {
+  let priya: Person;
+  let outsider: Person;
+  let workspace: { readonly id: string; readonly name: string };
+  let projectId: string;
+
+  beforeAll(async () => {
+    [priya, outsider] = await Promise.all([
+      person('live-view', 'Priya Shah'),
+      person('live-view-outsider', 'Sam Outside'),
+    ]);
+    const created = await createWorkspace(priya.supabase, {
+      type: 'agency',
+      name: 'Live View Agency',
+      country: 'IN',
+    });
+    if (!created.ok) throw new Error(created.error);
+    workspace = created.workspace;
+    const chosen = await priya.supabase.rpc('choose_plan', {
+      p_workspace_id: workspace.id,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
+    const add = async (table: string, row: Record<string, unknown>): Promise<string> => {
+      const { data, error } = await untyped(priya.supabase)
+        .from(table)
+        .insert({ workspace_id: workspace.id, ...row })
+        .select('id')
+        .single();
+      expect(error, table).toBeNull();
+      return data!.id;
+    };
+    projectId = await add('projects', {
+      brand_name: 'Corvana CRM',
+      market: 'IN',
+      language: 'en',
+      status: 'active',
+    });
+    await add('brands', { project_id: projectId, name: 'Corvana', role: 'client' });
+  }, 60_000);
+
+  it('goes from its first link to a new one, for a member, a visitor and never for an outsider', async () => {
+    const { supabase } = priya;
+    // Whoever has the link, with no account and no session.
+    const visitor = browser();
+    const opened = (token: string, pass: string | null = null) => readSharedView(visitor, token, pass);
+
+    expect(await fetchViewLink(supabase, projectId)).toBeNull();
+    expect(await issueViewLink(supabase, workspace, projectId, '')).toEqual({ ok: true });
+    const link = (await fetchViewLink(supabase, projectId))!;
+    expect(link).toMatchObject({
+      agency_path: 'live-view-agency',
+      sections: ['tiles', 'trend', 'prompts'],
+      has_passcode: false,
+      views: 0,
+      last_viewed_at: null,
+    });
+
+    const shared = await opened(link.token);
+    if (shared?.state !== 'open') throw new Error(`The view is ${shared?.state ?? 'not there'}`);
+    expect(shared).toMatchObject({
+      path: 'live-view-agency',
+      agency: { name: 'Live View Agency', white_label: false, contact: priya.email },
+      name: 'Corvana CRM',
+      client: { name: 'Corvana' },
+      week: null,
+    });
+    expect(liveView(shared)).toMatchObject({ sub: 'India', waiting: true, tiles: null, fixes: null });
+    // A visitor's opening counts, and a member's own does not.
+    for (const reader of [visitor, supabase])
+      expect((await reader.rpc('count_link_view', { p_token: link.token })).error).toBeNull();
+    expect(await fetchViewLink(supabase, projectId)).toMatchObject({ views: 1 });
+
+    expect(await setViewSections(supabase, link.id, ['fixes', 'tiles'])).toEqual({ ok: true });
+    expect(await opened(link.token)).toMatchObject({ sections: ['tiles', 'fixes'] });
+    expect(await setViewSections(supabase, link.id, [])).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.viewSections,
+    });
+
+    expect(await setViewPasscode(supabase, link.id, ' corvana 2026 ')).toEqual({
+      ok: true,
+      passcode: 'corvana 2026',
+    });
+    expect(await opened(link.token)).toMatchObject({ state: 'locked' });
+    const unlock = async (passcode: string) =>
+      (await visitor.rpc('unlock_view', { p_token: link.token, p_passcode: passcode })).data;
+    expect(await unlock('corvana 2025')).toEqual({ state: 'wrong' });
+    const unlocked = await unlock('corvana 2026');
+    if (unlocked?.state !== 'open') throw new Error(`The passcode gave ${unlocked?.state ?? 'nothing'}`);
+    expect(await opened(link.token, unlocked.pass)).toMatchObject({ state: 'open' });
+
+    // Not theirs to see, to change or to replace.
+    const notYours = { ok: false, error: WORKSPACE_MESSAGES.notYours };
+    expect(await fetchViewLink(outsider.supabase, projectId)).toBeNull();
+    expect(await setViewSections(outsider.supabase, link.id, ['tiles'])).toEqual(notYours);
+    expect(await setViewPasscode(outsider.supabase, link.id, null)).toEqual(notYours);
+    const forged = await outsider.supabase.rpc('issue_view_link', {
+      p_project_id: projectId,
+      p_agency_path: 'live-view-agency',
+    });
+    expect(forged.error?.hint).toBe('not_member');
+
+    // The new link keeps the sections and the passcode; the old one says whom to ask.
+    expect(await issueViewLink(supabase, workspace, projectId, link.id)).toEqual({ ok: true });
+    const next = (await fetchViewLink(supabase, projectId))!;
+    expect(next).toMatchObject({ sections: ['tiles', 'fixes'], has_passcode: true, views: 0 });
+    expect(next.token).not.toBe(link.token);
+    expect(await opened(link.token, unlocked.pass)).toMatchObject({ state: 'stopped' });
+    expect(await opened(next.token, unlocked.pass)).toMatchObject({ state: 'locked' });
+    expect(await setViewPasscode(supabase, next.id, null)).toEqual({ ok: true, passcode: null });
+    expect(await opened(next.token)).toMatchObject({ state: 'open' });
   });
 });

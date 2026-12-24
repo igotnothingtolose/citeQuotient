@@ -20,6 +20,11 @@ export interface AdminFormState extends FormState {
   readonly values?: Readonly<Record<string, string>>;
 }
 
+/** A live view's passcode, given back once, as it is set: only its hash is kept (step 13; F6-12). */
+export interface ViewPasscodeState extends FormState {
+  readonly passcode?: string;
+}
+
 export interface WorkspaceFormState extends FormState {
   readonly fields?: Partial<Record<WorkspaceField, string>>;
   readonly values?: { readonly type: string; readonly name: string; readonly country: string };

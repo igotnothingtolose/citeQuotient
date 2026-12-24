@@ -6,12 +6,13 @@ import {
   ENGINES,
   ENGINE_LABELS,
   formatCount,
-  labelsByEngine,
   LANGUAGE_LABELS,
   LANGUAGES,
   RUNS_PER_CHECK,
+  type Engine,
   type Language,
   type MetricAnswer,
+  type ModelLabel,
   type RhoByEngine,
   designEffectFor,
 } from '@cq/core';
@@ -49,15 +50,18 @@ export function languageWords(questions: readonly Pick<ReportQuestion, 'language
   );
 }
 
-/** The models behind the answers, as each engine names them (SP-36). */
-function modelWords(answers: readonly MetricAnswer[]): string {
-  const labels = labelsByEngine(answers);
-  const answering = ENGINES.filter((engine) => answers.some((answer) => answer.engine === engine));
+/** The models behind the answers, as each engine names them (SP-36); empty while there are no answers. */
+export function modelWords(labels: readonly ModelLabel[]): string {
+  const answering = ENGINES.filter((engine) => labels.some((entry) => entry.engine === engine));
+  const own = (engine: Engine): string[] =>
+    labels.flatMap((entry) => (entry.engine === engine && entry.label !== null ? [entry.label] : []));
   const named = answering.flatMap((engine) => {
-    const own = labels.get(engine);
-    return own ? [`${ENGINE_LABELS[engine]} ${listWords(own)}`] : [];
+    const names = own(engine);
+    return names.length > 0 ? [`${ENGINE_LABELS[engine]} ${listWords(names)}`] : [];
   });
-  const silent = answering.filter((engine) => !labels.has(engine)).map((engine) => ENGINE_LABELS[engine]);
+  const silent = answering
+    .filter((engine) => own(engine).length === 0)
+    .map((engine) => ENGINE_LABELS[engine]);
   return [
     ...(named.length === 0 ? [] : [`Models as the engines name them: ${named.join('; ')}.`]),
     ...(silent.length === 0
@@ -101,7 +105,7 @@ export function reportMethod(
         : [
             `${plural(branded.size, 'question that names', 'questions that name')} ${client.short} ${branded.size === 1 ? 'is' : 'are'} tracked too and reported on page 3, outside the headline numbers.`,
           ]),
-      modelWords(answers),
+      modelWords(all.model_labels),
     ]
       .filter(Boolean)
       .join(' '),

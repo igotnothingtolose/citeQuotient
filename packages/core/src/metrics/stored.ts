@@ -102,7 +102,7 @@ const pair = (a: number | null, b: number | null): Interval | null =>
   a === null || b === null ? null : [a, b];
 
 /** A stored row as the metric layer's own row, for screens, report snapshots and alert rules. */
-export function metricRowOf(stored: StoredMetricValue): MetricRow {
+export function metricRowOf(stored: Omit<StoredMetricValue, keyof MetricScope>): MetricRow {
   const result: MetricValue = {
     value: stored.value,
     state: stored.state,

@@ -175,6 +175,22 @@ describe('the weekly trend (F2-12, F2-19)', () => {
     ]);
   });
 
+  it('counts the re-marked prompts it has no text for, and calls the client by its name', () => {
+    const texts = (left: string[], joined: string[] = []) =>
+      trendMarkers(
+        [row('branded_remarked', numberValue({ value: 1 }), { brand_id: null, detail: { left, joined } })],
+        [WEEK],
+        (id) => (id === 'known' ? 'crm with whatsapp' : undefined),
+        null,
+        'Corvana',
+      ).map((marker) => marker.text);
+    const restart = 'The headline numbers restart here.';
+    expect(texts(['a'])).toEqual([`1 question now names Corvana and left the headline. ${restart}`]);
+    expect(texts(['known', 'a', 'b'], ['c', 'd'])).toEqual([
+      `“crm with whatsapp” and 2 other questions now name Corvana and left the headline; 2 questions no longer name Corvana and joined it. ${restart}`,
+    ]);
+  });
+
   it('marks a week when every tracked brand moved at once, on its engine’s chart and on all engines’ (F2-20)', () => {
     const brands = (count: number) =>
       Array.from({ length: count }, (_, index) => ({ brand_id: `b${index}`, previous: 0.4, value: 0.1 }));

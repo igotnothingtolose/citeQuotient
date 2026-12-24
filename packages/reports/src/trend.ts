@@ -32,7 +32,9 @@ function usualDay(checkedOn: ReadonlyMap<string, string>): number {
   return [...counts].sort(([a, x], [b, y]) => y - x || a - b)[0]?.[0] ?? 0;
 }
 
-const bandWords = (kinds: ReadonlySet<TrendPoint['band']>): string => {
+/** What the chart draws: "Line: the week’s value over 3 runs. Band: lowest to highest run." */
+export const bandWords = (points: readonly Pick<TrendPoint, 'band'>[]): string => {
+  const kinds = new Set(points.flatMap((point) => point.band ?? []));
   const runs = 'lowest to highest run';
   const bootstrap = 'the 95% interval over the questions';
   if (kinds.size === 0) return 'Line: the week’s value.';
@@ -63,7 +65,6 @@ export function reportTrend(
   const first = all.findIndex((point) => point.value !== null);
   const points = first === -1 ? [] : all.slice(first);
 
-  const bands = new Set(points.flatMap((point) => (point.band ? [point.band] : [])));
   const drawn = points.map((point): TrendWeek => ({
     on: dayOf(point.week),
     value: point.value,
@@ -78,14 +79,14 @@ export function reportTrend(
       from: period.from,
       to: drawn.at(-1)?.on ?? period.from,
       period: words.now,
-      band: bandWords(bands),
+      band: bandWords(points),
       label: trendLabel(drawn, client.short),
     },
     days: new Map(points.map((point) => [point.week, dayOf(point.week)])),
     gaps: points
       .filter((point) => point.value === null)
       .map((point) => ({ week: point.week, reason: point.text })),
-    resampled: bands.has('bootstrap'),
+    resampled: points.some((point) => point.band === 'bootstrap'),
   };
 }
 

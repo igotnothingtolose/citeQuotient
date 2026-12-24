@@ -4,6 +4,7 @@ import { OUR_TEAM, auditNames, describeAuditEntry, type AuditEntry } from '../..
 const names = new Map([
   ['u1', 'Priya Shah'],
   ['u2', 'Arjun Mehta'],
+  ['c1', 'Corvana CRM'],
 ]);
 
 function entry(
@@ -76,6 +77,20 @@ describe('the audit log in words (SP-32)', () => {
     [
       entry('page.mark_removed', 'u2', 's1', { url: 'https://crmblog.example/top-10' }),
       'Arjun Mehta took back the mark that https://crmblog.example/top-10 names the client',
+    ],
+    [entry('view.link_issued', 'u2', 'c1'), 'Arjun Mehta created the client view link of Corvana CRM'],
+    [
+      entry('view.link_reissued', 'u2', 'c1'),
+      'Arjun Mehta revoked the client view link of Corvana CRM and issued a new one',
+    ],
+    [
+      entry('view.sections_changed', 'u2', 'c1', { sections: ['trend', 'prompts'] }),
+      'Arjun Mehta chose what the client view of Corvana CRM shows: Weekly trend, Prompt table',
+    ],
+    [entry('view.passcode_set', 'u2', 'c1'), 'Arjun Mehta set a passcode on the client view of Corvana CRM'],
+    [
+      entry('view.passcode_removed', 'u2', 'c2'),
+      'Arjun Mehta took the passcode off the client view of an archived client',
     ],
     [
       entry('invite.accepted', 'u9', 'i1', { email: 'kabir@x.io' }),

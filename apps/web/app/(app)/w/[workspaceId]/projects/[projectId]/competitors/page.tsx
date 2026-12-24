@@ -27,7 +27,6 @@ import {
   nothingCounted,
   rivalLines,
   type LabelTile,
-  type MatrixCell,
   type RivalLine,
 } from '../../../../../../../lib/tracking/competitors';
 import {
@@ -64,6 +63,7 @@ import { Icon } from '../../../../../shell/icons';
 import { LocalTime } from '../../../../../shell/local-time';
 import { Empty, Notice, PageHead } from '../../../../../shell/parts';
 import { RefreshEvery } from '../../../../../shell/refresh-every';
+import { WinnerCell } from '../../../../../shell/tracking-parts';
 import { CompetitorFilterBar } from './competitor-filters';
 import { NewBrandsCard } from './new-brands-card';
 
@@ -91,33 +91,6 @@ function Tile({ tile, href, selected }: { tile: LabelTile; href: string; selecte
         </span>
       ) : null}
     </Link>
-  );
-}
-
-function Cell({ cell, branded, href }: { cell: MatrixCell; branded: boolean; href: string | null }) {
-  const className = [
-    'mxc',
-    cell.state ? 'state' : cell.label,
-    branded ? 'uncounted' : null,
-    cell.dim ? 'dim' : null,
-  ]
-    .filter(Boolean)
-    .join(' ');
-  const inner = (
-    <>
-      {cell.label && !branded ? <span className="sr">{cell.label}: </span> : null}
-      {cell.text}
-      {cell.detail ? <small>{cell.detail}</small> : null}
-    </>
-  );
-  return href ? (
-    <Link href={href} className={className} title={cell.title}>
-      {inner}
-    </Link>
-  ) : (
-    <span className={className} title={cell.title}>
-      {inner}
-    </span>
   );
 }
 
@@ -437,7 +410,7 @@ export default async function CompetitorsPage(
                     </td>
                     {row.cells.map((cell) => (
                       <td key={cell.engine}>
-                        <Cell
+                        <WinnerCell
                           cell={cell}
                           branded={row.branded}
                           href={

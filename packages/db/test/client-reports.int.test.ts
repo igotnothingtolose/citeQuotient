@@ -18,8 +18,12 @@ import {
   asUser,
   createUser,
   createWorkspace,
+  everyRun,
+  fillCheck,
+  fillPrompt,
   fillReport,
   fillReports,
+  fillSources,
   fillWorkspace,
   inRolledBackTransaction,
   refusal,
@@ -872,6 +876,270 @@ describe('the live view’s link (F6-12)', () => {
       const [row] = await tx`
         select passcode_tries, passcode_locked_until from public.client_links where id = ${id}`;
       expect(row).toEqual({ passcode_tries: 0, passcode_locked_until: null });
+    });
+  });
+});
+
+describe('what the live view shows (F6-12, F6-15)', () => {
+  interface Shared {
+    readonly state: string;
+    readonly path: string;
+    readonly agency: Record<string, unknown>;
+    readonly sections: string[];
+    readonly client: { readonly id: string; readonly name: string } | null;
+    readonly week: string | null;
+    readonly checked_on: string | null;
+    readonly questions: { readonly id: string; readonly text: string }[];
+    readonly brands: { readonly name: string }[];
+    readonly fixes: { readonly title: string }[];
+    readonly rows: { readonly metric: string; readonly week: string; readonly detail: unknown }[];
+  }
+  const shared = (tx: Tx, t: string, pass: string | null = null) =>
+    asAnon(tx, (as) => as<{ view: Shared | null }[]>`select public.shared_view(${t}, ${pass}) as view`).then(
+      (rows) => rows[0]!.view,
+    );
+
+  /** A client with a live view, its week of 23 November computed and checked on Thursday the 26th. */
+  async function checked(tx: Tx) {
+    const user = await createUser(tx, 'priya', { confirmed: true });
+    const ws = await createWorkspace(tx, user, 'agency', 'Northlight Digital', 'growth');
+    const { projectId, clientBrandId, rivalBrandId, promptId } = await fillWorkspace(tx, user, ws.id, {
+      invite: false,
+    });
+    const a: Agency = { user, workspaceId: ws.id, projectId };
+    const { checkId } = await fillCheck(tx, a, {
+      promptId,
+      at: '2026-11-26T06:00:00Z',
+      runs: everyRun(() => ({})),
+    });
+    const [link] = await asUser(
+      tx,
+      user,
+      (as) => as<{ id: string }[]>`select public.issue_view_link(${projectId}, 'northlight-digital') as id`,
+    );
+    const [{ token: t }] = (await tx`
+      select token from public.client_links where id = ${link!.id}`) as unknown as [{ token: string }];
+    /** A computed number, of the week as a whole unless it says more. */
+    const metric = (name: string, over: Record<string, unknown> = {}) =>
+      tx`insert into public.metric_values
+           ${tx({
+             workspace_id: a.workspaceId,
+             project_id: projectId,
+             week: '2026-11-23',
+             grain: 'week',
+             metric: name,
+             brand_id: clientBrandId,
+             value: 0.4,
+             runs: 3,
+             n_valid: 11,
+             n_requested: 12,
+             ...over,
+           })}`;
+    const cell = {
+      grain: 'prompt',
+      check_id: checkId,
+      checked_on: '2026-11-26',
+      prompt_version_id: promptId,
+    };
+    return { a, linkId: link!.id, token: t, metric, cell, promptId, rivalBrandId };
+  }
+  const show = (tx: Tx, a: Agency, linkId: string, sections: readonly string[]) =>
+    asUser(tx, a.user, (as) => as`select public.set_view_sections(${linkId}, ${[...sections]})`);
+
+  it('gives each section its own numbers, and none of a section the agency left out', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { a, linkId, token: t, metric, cell, promptId, rivalBrandId } = await checked(tx);
+      const [sub] = await tx<{ id: string }[]>`
+        insert into public.brands (workspace_id, project_id, name, role, parent_brand_id)
+        select workspace_id, project_id, 'PipeLoop Lite', 'rival', id from public.brands where id = ${rivalBrandId}
+        returning id`;
+      for (const name of ['mention_rate', 'share_of_voice', 'average_position', 'citation_rate'])
+        for (const week of ['2026-11-23', '2026-11-16', '2026-09-07', '2026-08-31'])
+          await metric(name, { week, detail: tx.json({ sum_sq: 9 }) });
+      for (const name of ['share_of_voice', 'sentiment_positive', 'phrases'])
+        for (const brand of [rivalBrandId, sub!.id])
+          await metric(name, { brand_id: brand, detail: tx.json({ phrases: [{ text: 'easy', count: 2 }] }) });
+      const label = { labels: ['b'], previous: ['a'] };
+      await metric('model_label_changed', { brand_id: null, engine: 'gemini', detail: tx.json(label) });
+      await metric('mention_rate', { ...cell, engine: 'chatgpt' });
+      await metric('mention_rate', { ...cell, engine: 'chatgpt', brand_id: rivalBrandId });
+      const winners = {
+        runs: 3,
+        brands: [{ key: 'pipeloop', name: 'PipeLoop', k: 3 }],
+        sources: [{ kind: 'own' }],
+      };
+      await metric('cell', { ...cell, engine: 'chatgpt', brand_id: null, detail: tx.json(winners) });
+      // Numbers for the agency's own screens alone.
+      await metric('mention_rate', { branded: true });
+      await metric('mention_rate', { engine: 'gemini' });
+      await metric('mention_rate', { engine: 'gemini', model_label: 'gemini-3-pro' });
+      await metric('share_of_voice', { intent: 'discovery' });
+      await metric('gap_rate', { brand_id: rivalBrandId });
+      await metric('new_brands', { brand_id: null });
+      await fillSources(tx, a.workspaceId, { projectId: a.projectId, promptId, rivalBrandId });
+
+      const seen = async (...sections: string[]) => {
+        await show(tx, a, linkId, sections);
+        const view = (await shared(tx, t))!;
+        expect(view).toMatchObject({
+          state: 'open',
+          path: 'northlight-digital',
+          sections,
+          name: 'Corvana CRM',
+          market: 'IN',
+          client: { name: 'Corvana' },
+          week: '2026-11-23',
+          checked_on: '2026-11-26',
+        });
+        const { questions, brands, fixes } = view;
+        const rows = view.rows.map(({ metric: name, week }) => `${name} ${week.slice(5)}`).sort();
+        return {
+          rows,
+          questions: questions.map((question) => question.text),
+          brands: brands.map((brand) => brand.name),
+          fixes: fixes.map((fix) => fix.title),
+        };
+      };
+      const nothing = { rows: [], questions: [], brands: [], fixes: [] };
+      expect(await seen('tiles')).toEqual({
+        ...nothing,
+        rows: ['average_position', 'citation_rate', 'mention_rate', 'share_of_voice'].flatMap((name) => [
+          `${name} 11-16`,
+          `${name} 11-23`,
+        ]),
+      });
+      // Twelve weeks of it: the week of 7 September is the first, the one before is out.
+      expect(await seen('trend')).toEqual({
+        ...nothing,
+        rows: [
+          'model_label_changed 11-23',
+          'share_of_voice 09-07',
+          'share_of_voice 11-16',
+          'share_of_voice 11-23',
+        ],
+      });
+      const question = 'best crm for small business in india';
+      expect(await seen('prompts')).toEqual({
+        ...nothing,
+        rows: ['mention_rate 11-23'],
+        questions: [question],
+      });
+      expect(await seen('perception')).toEqual({
+        ...nothing,
+        rows: ['phrases 11-23', 'sentiment_positive 11-23', 'share_of_voice 11-23', 'share_of_voice 11-23'],
+        brands: ['Corvana', 'PipeLoop'],
+      });
+      expect(await seen('matrix')).toEqual({ ...nothing, rows: ['cell 11-23'], questions: [question] });
+      expect(await seen('fixes')).toEqual({
+        ...nothing,
+        fixes: ['Publish a Corvana vs PipeLoop comparison page'],
+      });
+
+      // What a number was computed from stays inside, except what its section draws.
+      await show(tx, a, linkId, ['tiles', 'matrix']);
+      const view = (await shared(tx, t))!;
+      const detail = (name: string) =>
+        view.rows.filter((row) => row.metric === name).map((row) => row.detail);
+      expect(detail('average_position')).toEqual([null, null]);
+      expect(detail('cell')).toEqual([{ runs: 3, brands: winners.brands }]);
+      expect(Object.keys(view.rows[0]!)).not.toEqual(
+        expect.arrayContaining([expect.stringMatching(/^(id|workspace_id|project_id|computed_at)$/)]),
+      );
+      expect(JSON.stringify(view)).not.toContain(a.workspaceId);
+    });
+  });
+
+  it('lists the questions as they are asked now, an edited one in its old place, no branded or paused one', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { a, linkId, token: t } = await checked(tx);
+      await fillPrompt(tx, a, 'crm with whatsapp');
+      await fillPrompt(tx, a, 'is corvana any good', { branded: true });
+      const paused = await fillPrompt(tx, a, 'cheapest crm');
+      await show(tx, a, linkId, ['prompts']);
+      await asUser(tx, a.user, async (as) => {
+        await as`update public.prompts set status = 'paused' where id = ${paused}`;
+        await as`select public.edit_prompt_text(id, 'best crm in india', false) from public.prompts
+                 where project_id = ${a.projectId} and text = 'best crm for small business in india'`;
+      });
+      expect((await shared(tx, t))!.questions.map((question) => question.text)).toEqual([
+        'best crm in india',
+        'crm with whatsapp',
+      ]);
+    });
+  });
+
+  it('lists the work under way first, then what is to do, then what was done, the latest first', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { a, linkId, token: t } = await checked(tx);
+      const day = (at: string) => `2026-11-${at}T09:00:00Z`;
+      for (const [title, status, created, done, won] of [
+        ['Won early', 'won', '01', '03', '10'],
+        ['Done', 'done', '02', '12', null],
+        ['Won late', 'won', '01', '02', '20'],
+        ['To do, older', 'todo', '04', null, null],
+        ['Under way', 'in_progress', '05', null, null],
+        ['To do, newer', 'todo', '06', null, null],
+      ] as const)
+        await tx`
+          insert into public.fixes
+            (workspace_id, project_id, type, title, status, created_at, done_at, won_at, won_note)
+          values (
+            ${a.workspaceId}, ${a.projectId}, 'community', ${title}, ${status}, ${day(created)},
+            ${done && day(done)}, ${won && day(won)}, ${won && 'Seen in the answers.'}
+          )`;
+      await show(tx, a, linkId, ['fixes']);
+      expect((await shared(tx, t))!.fixes).toEqual([
+        { title: 'Under way', status: 'in_progress' },
+        { title: 'To do, newer', status: 'todo' },
+        { title: 'To do, older', status: 'todo' },
+        { title: 'Done', status: 'done' },
+        { title: 'Won late', status: 'won' },
+        { title: 'Won early', status: 'won' },
+      ]);
+    });
+  });
+
+  it('says nothing but whom to ask until the passcode is given, or once the link has stopped', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { a, linkId, token: t, metric } = await checked(tx);
+      await metric('mention_rate');
+      await asUser(tx, a.user, (as) => as`select public.set_view_passcode(${linkId}, '4821')`);
+      const bare = (state: string) => ({
+        state,
+        path: 'northlight-digital',
+        agency: { name: 'Northlight Digital', white_label: true, branding: null, contact: a.user.email },
+      });
+      expect(await shared(tx, t)).toEqual(bare('locked'));
+      expect(await shared(tx, t, 'open')).toEqual(bare('locked'));
+      // The agency's own people see what their client sees.
+      const [own] = await asUser(tx, a.user, (as) => as`select public.shared_view(${t}) as view`);
+      expect(own!.view).toEqual(bare('locked'));
+      const [{ opened }] = (await asAnon(
+        tx,
+        (as) => as`select public.unlock_view(${t}, '4821') as opened`,
+      )) as unknown as [{ opened: { pass: string } }];
+      expect(await shared(tx, t, opened.pass)).toMatchObject({ state: 'open', week: '2026-11-23' });
+
+      await archive(tx, a);
+      expect(await shared(tx, t, opened.pass)).toEqual(bare('stopped'));
+      await tx`update public.projects set status = 'active' where id = ${a.projectId}`;
+      expect(await shared(tx, t, opened.pass)).toMatchObject({ state: 'open' });
+      await asUser(
+        tx,
+        a.user,
+        (as) => as`select public.issue_view_link(${a.projectId}, 'northlight-digital')`,
+      );
+      expect(await shared(tx, t, opened.pass)).toEqual(bare('stopped'));
+    });
+  });
+
+  it('opens before the first check, with nothing in it yet, and never by another kind of link', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { a, token: t } = await checked(tx);
+      expect(await shared(tx, t)).toMatchObject({ state: 'open', week: null, checked_on: null, rows: [] });
+      const filled = await fillReport(tx, a);
+      await asUser(tx, a.user, (as) => as`select public.approve_report(${filled.reportId})`);
+      for (const other of [filled.token, token(), '', 'x']) expect(await shared(tx, other), other).toBeNull();
     });
   });
 });

@@ -5,6 +5,7 @@ import { requireWorkspace } from '../../../../../lib/workspaces/access';
 import { auditNames, describeAuditEntry } from '../../../../../lib/workspaces/audit';
 import { countryName } from '../../../../../lib/workspaces/countries';
 import { fetchTeam } from '../../../../../lib/workspaces/flows';
+import { listProjects } from '../../../../../lib/workspaces/projects';
 import { ROLE_LABELS, canDeleteWorkspace, canManageTeam } from '../../../../../lib/workspaces/roles';
 import { DeleteWorkspace } from '../../../settings-forms';
 import { PageHead } from '../../../shell/parts';
@@ -23,7 +24,7 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/settings`);
   const supabase = await createClient();
   const showLog = canManageTeam(workspace.role);
-  const [log, team] = showLog
+  const [log, team, projects] = showLog
     ? await Promise.all([
         supabase
           .from('audit_log')
@@ -32,16 +33,18 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
           .order('id', { ascending: false })
           .limit(AUDIT_ENTRIES),
         fetchTeam(supabase, workspace.id),
+        listProjects(workspace.id),
       ])
-    : [null, null];
+    : [null, null, []];
   if (log?.error) throw new Error(`The audit log could not be read: ${log.error.message}`);
   const names = auditNames(
     log?.data ?? [],
-    new Map(
-      team?.ok
+    new Map([
+      ...projects.map((project) => [project.id, project.name] as const),
+      ...(team?.ok
         ? team.team.members.map((member) => [member.user_id, member.full_name ?? member.email] as const)
-        : [],
-    ),
+        : []),
+    ]),
   );
   const scheduled = workspace.status === 'deletion_scheduled' && workspace.deletionScheduledFor;
 
@@ -95,7 +98,8 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
             <div className="t">
               <h3>Audit log</h3>
               <p>
-                Who joined, changed roles, was invited or removed, and deletion requests. Entries cannot be
+                Who joined, changed roles, was invited or removed; what changed in the plan, the branded
+                prompts, the fix list and the client view links; and deletion requests. Entries cannot be
                 changed or removed. The latest {AUDIT_ENTRIES} are shown.
               </p>
             </div>
