@@ -166,7 +166,7 @@ describe('validateEnv: the rules', () => {
   });
 });
 
-describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)', () => {
+describe('VARIABLES: what each service uses today (least privilege, SP-32)', () => {
   const DSN = 'https://public@o0.ingest.sentry.io/1';
   const SUPABASE = { SUPABASE_URL: 'https://abcd.supabase.co', SUPABASE_ANON_KEY: 'anon-key' };
   const REDIS = 'rediss://default:pw@redis.internal:6380';
@@ -218,12 +218,16 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
       { name: 'EXTRACTION_MODEL', need: 'optional' },
       { name: 'ANTHROPIC_API_KEY', need: 'optional' },
       { name: 'GEMINI_API_KEY', need: 'optional' },
+      // Step 13: client reports are emailed.
+      { name: 'RESEND_API_KEY', need: 'optional' },
+      { name: 'EMAIL_FROM', need: 'optional' },
       { name: 'APP_URL', need: 'deployed' },
       { name: 'SENTRY_DSN', need: 'deployed' },
     ]);
     expect(variablesFor('pingback')).toEqual([
       { name: 'REDIS_URL', need: 'deployed' },
       { name: 'PINGBACK_SECRET', need: 'deployed' },
+      { name: 'RESEND_WEBHOOK_SECRET', need: 'optional' },
       { name: 'SENTRY_DSN', need: 'deployed' },
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
       { name: 'PORT', need: 'optional' },
@@ -393,6 +397,7 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
         // The LLM keys spend money on every call: the worker's alone (step 05).
         ANTHROPIC_API_KEY: 'x',
         GEMINI_API_KEY: 'x',
+        RESEND_WEBHOOK_SECRET: 'x',
       }),
     );
     expect(namesIn(web)).toEqual([
@@ -403,6 +408,7 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
       'PINGBACK_SECRET',
       'ANTHROPIC_API_KEY',
       'GEMINI_API_KEY',
+      'RESEND_WEBHOOK_SECRET',
     ]);
     const pingback = problemsOf(() =>
       loadEnv('pingback', {
@@ -443,6 +449,9 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
     { name: 'EXTRACTION_MODEL', value: 'haiku-5.5', expected: true },
     { name: 'EXTRACTION_MODEL', value: 'gemini-2.5-flash-lite', expected: true },
     { name: 'EXTRACTION_MODEL', value: 'gpt-4o', expected: /haiku-5\.5/ },
+    { name: 'RESEND_WEBHOOK_SECRET', value: 'whsec_plJ3nmyCDGBKInavdOK15jsl', expected: true },
+    { name: 'RESEND_WEBHOOK_SECRET', value: 'plJ3nmyCDGBKInavdOK15jsl', expected: /whsec_/ },
+    { name: 'RESEND_WEBHOOK_SECRET', value: 'whsec_short', expected: /whsec_/ },
     { name: 'PORT', value: '8080', expected: true },
     { name: 'PORT', value: '70000', expected: /between 1 and 65535/ },
     { name: 'PORT', value: 'eighty', expected: /port number/ },
@@ -469,7 +478,7 @@ describe('VARIABLES: what each service uses in step 05 (least privilege, SP-32)'
     });
     const line = describeEnv('pingback', env);
     expect(line).toBe(
-      'pingback APP_ENV=staging; set: REDIS_URL, PINGBACK_SECRET, SENTRY_DSN, TEST_ROUTES_TOKEN; not set: PORT',
+      'pingback APP_ENV=staging; set: REDIS_URL, PINGBACK_SECRET, SENTRY_DSN, TEST_ROUTES_TOKEN; not set: RESEND_WEBHOOK_SECRET, PORT',
     );
     for (const secret of [token, PINGBACK_SECRET, 'pw@redis']) expect(line).not.toContain(secret);
   });

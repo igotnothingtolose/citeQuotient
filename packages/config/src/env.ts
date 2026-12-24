@@ -83,6 +83,16 @@ const mailbox = z
     /^(?:[^<>\p{Cc}]*<[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)$/u,
     'must be an email address, or a name and an address: Name <name@example.com>',
   );
+/** A webhook's signing secret, as Resend shows it: `whsec_` and base64. */
+const webhookSecret = z
+  .string()
+  .trim()
+  .refine(
+    (value) =>
+      /^whsec_[A-Za-z0-9+/]+={0,2}$/.test(value) &&
+      Buffer.from(value.slice('whsec_'.length), 'base64').length >= 16,
+    "must be the webhook's signing secret from Resend: whsec_ and base64",
+  );
 /** An amount in US dollars, such as 5 or 2.50. */
 const dollars = z
   .string()
@@ -136,33 +146,33 @@ export const VARIABLES = {
   },
   R2_ACCOUNT_ID: {
     description: 'Cloudflare account ID that owns the R2 bucket',
-    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
+    // The web app reads screenshots (step 09) and the PDFs of audits and client reports (steps 10 and
+    // 13), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for client reports and logos (step 13)',
     secret: false,
     schema: nonEmpty,
   },
   R2_ACCESS_KEY_ID: {
     description: 'R2 access key ID',
-    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
+    // The web app reads screenshots (step 09) and the PDFs of audits and client reports (steps 10 and
+    // 13), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for client reports and logos (step 13)',
     secret: true,
     schema: nonEmpty,
   },
   R2_SECRET_ACCESS_KEY: {
     description: 'R2 secret access key',
-    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
+    // The web app reads screenshots (step 09) and the PDFs of audits and client reports (steps 10 and
+    // 13), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for client reports and logos (step 13)',
     secret: true,
     schema: nonEmpty,
   },
   R2_BUCKET: {
-    description: 'R2 bucket for raw answers, screenshots, PDFs and logos (<name>-staging or <name>-prod)',
-    // The web app reads screenshots (step 09) and audit PDFs (step 10), with a key that may only read.
+    description: 'R2 bucket for raw answers, screenshots and PDFs (<name>-staging or <name>-prod)',
+    // The web app reads screenshots (step 09) and the PDFs of audits and client reports (steps 10 and
+    // 13), with a key that may only read.
     needs: { web: 'optional', worker: 'deployed' },
-    plannedUse: 'web for client reports and logos (step 13)',
     secret: false,
     schema: r2Bucket,
   },
@@ -196,7 +206,7 @@ export const VARIABLES = {
   },
   RENDERER_URL: {
     description:
-      "Address of the PDF service on Railway's private network, such as http://renderer.railway.internal:8090; without it, audit reports are published without a PDF",
+      "Address of the PDF service on Railway's private network, such as http://renderer.railway.internal:8090; without it, audit reports are published and client reports sent without a PDF",
     needs: { worker: 'optional' },
     secret: false,
     schema: httpUrl,
@@ -239,7 +249,7 @@ export const VARIABLES = {
   },
   ANTHROPIC_API_KEY: {
     description:
-      'Anthropic API key: the extraction model when EXTRACTION_MODEL is haiku-5.5 (later drafting and narratives); workers only',
+      'Anthropic API key: the extraction model when EXTRACTION_MODEL is haiku-5.5, and the words of audits, briefs and client reports; workers only',
     needs: { worker: 'optional' },
     forbiddenIn: ['web', 'pingback', 'renderer'],
     secret: true,
@@ -255,19 +265,25 @@ export const VARIABLES = {
   },
   RESEND_API_KEY: {
     description:
-      'Resend API key for the emails the app sends itself (invites); without it and EMAIL_FROM, deployments send none',
-    needs: { web: 'optional' },
-    plannedUse: 'worker once it sends reports and alerts',
+      'Resend API key for the emails the app sends itself (invites from web, client reports from the worker); without it and EMAIL_FROM, deployments send none',
+    needs: { web: 'optional', worker: 'optional' },
     secret: true,
     schema: nonEmpty,
   },
   EMAIL_FROM: {
     description:
-      'Sender of those emails, at the domain verified in Resend, e.g. "Name <invites@mail.example.com>"',
-    needs: { web: 'optional' },
-    plannedUse: 'worker once it sends reports and alerts',
+      'Sender of those emails, at the domain verified in Resend, e.g. "Name <invites@mail.example.com>"; client reports go out from reports@ at the same domain, under the agency\'s name',
+    needs: { web: 'optional', worker: 'optional' },
     secret: false,
     schema: mailbox,
+  },
+  RESEND_WEBHOOK_SECRET: {
+    description:
+      'Signing secret of the Resend webhook that tells the pingback service what became of the report emails; without it that route answers 404',
+    needs: { pingback: 'optional' },
+    forbiddenIn: ['web', 'renderer'],
+    secret: true,
+    schema: webhookSecret,
   },
   APP_URL: {
     description:

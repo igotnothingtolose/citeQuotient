@@ -30,6 +30,7 @@
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/db": "workspace:*",
+    "@cq/emails": "workspace:*",
     "@cq/extraction": "workspace:*",
     "@cq/onboarding": "workspace:*",
     "@cq/source-gaps": "workspace:*",

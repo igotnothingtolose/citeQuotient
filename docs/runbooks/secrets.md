@@ -10,30 +10,31 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 10)
+### Today (step 13)
 
-| Variable                                                                 | web (Vercel)           | worker (Railway)          | pingback (Railway)          | renderer (Railway)          |
-| ------------------------------------------------------------------------ | ---------------------- | ------------------------- | --------------------------- | --------------------------- |
-| `APP_ENV`                                                                | always in deployments  | always in deployments     | always in deployments       | always in deployments       |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                      | deployed               | —                         | —                           | —                           |
-| `DATABASE_URL`                                                           | **never**              | always                    | —                           | **never**                   |
-| `REDIS_URL`                                                              | —                      | always                    | deployed                    | —                           |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | optional (read-only)   | deployed                  | —                           | —                           |
-| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | **never**              | deployed                  | **never**                   | **never**                   |
-| `PINGBACK_SECRET`                                                        | **never**              | deployed                  | deployed                    | —                           |
-| `PINGBACK_URL`                                                           | —                      | deployed                  | —                           | —                           |
-| `RENDERER_URL`                                                           | —                      | optional (step 10)        | —                           | —                           |
-| `RENDERER_TOKEN`                                                         | **never**              | optional (step 10)        | **never**                   | deployed                    |
-| `VERCEL_AUTOMATION_BYPASS_SECRET`                                        | set by Vercel itself   | —                         | —                           | optional (staging)          |
-| `DAILY_SPEND_BUDGET_USD`, `BALANCE_ALERT_USD`                            | —                      | optional (5 and 10)       | —                           | —                           |
-| `EXTRACTION_MODEL`                                                       | —                      | optional (`haiku-5.5`)    | —                           | —                           |
-| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | **never**              | optional (step 05)        | **never**                   | **never**                   |
-| `SENTRY_DSN`                                                             | deployed (web project) | deployed (worker project) | deployed (pingback project) | deployed (renderer project) |
-| `APP_URL`                                                                | optional (invites)     | deployed (bot page)       | —                           | deployed                    |
-| `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | —                         | —                           | —                           |
-| `TEST_ROUTES_TOKEN`                                                      | optional               | —                         | optional                    | optional                    |
-| `PORT`                                                                   | —                      | —                         | optional (Railway sets it)  | 8090                        |
-| `SUPABASE_SERVICE_ROLE_KEY`                                              | **never**              | —                         | —                           | **never**                   |
+| Variable                                                                 | web (Vercel)           | worker (Railway)                  | pingback (Railway)          | renderer (Railway)          |
+| ------------------------------------------------------------------------ | ---------------------- | --------------------------------- | --------------------------- | --------------------------- |
+| `APP_ENV`                                                                | always in deployments  | always in deployments             | always in deployments       | always in deployments       |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                      | deployed               | —                                 | —                           | —                           |
+| `DATABASE_URL`                                                           | **never**              | always                            | —                           | **never**                   |
+| `REDIS_URL`                                                              | —                      | always                            | deployed                    | —                           |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | optional (read-only)   | deployed                          | —                           | —                           |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`                                | **never**              | deployed                          | **never**                   | **never**                   |
+| `PINGBACK_SECRET`                                                        | **never**              | deployed                          | deployed                    | —                           |
+| `PINGBACK_URL`                                                           | —                      | deployed                          | —                           | —                           |
+| `RENDERER_URL`                                                           | —                      | optional (step 10)                | —                           | —                           |
+| `RENDERER_TOKEN`                                                         | **never**              | optional (step 10)                | **never**                   | deployed                    |
+| `VERCEL_AUTOMATION_BYPASS_SECRET`                                        | set by Vercel itself   | —                                 | —                           | optional (staging)          |
+| `DAILY_SPEND_BUDGET_USD`, `BALANCE_ALERT_USD`                            | —                      | optional (5 and 10)               | —                           | —                           |
+| `EXTRACTION_MODEL`                                                       | —                      | optional (`haiku-5.5`)            | —                           | —                           |
+| `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | **never**              | optional (step 05)                | **never**                   | **never**                   |
+| `SENTRY_DSN`                                                             | deployed (web project) | deployed (worker project)         | deployed (pingback project) | deployed (renderer project) |
+| `APP_URL`                                                                | optional (invites)     | deployed (bot page, report links) | —                           | deployed                    |
+| `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | optional (step 13)                | —                           | —                           |
+| `RESEND_WEBHOOK_SECRET`                                                  | **never**              | —                                 | optional (step 13)          | **never**                   |
+| `TEST_ROUTES_TOKEN`                                                      | optional               | —                                 | optional                    | optional                    |
+| `PORT`                                                                   | —                      | —                                 | optional (Railway sets it)  | 8090                        |
+| `SUPABASE_SERVICE_ROLE_KEY`                                              | **never**              | —                                 | —                           | **never**                   |
 
 So a step 04 deployment holds: web `APP_ENV`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SENTRY_DSN`, and `RESEND_API_KEY` with `EMAIL_FROM` and `APP_URL` once the sending domain is verified (decision S03-19; until then the Team page says invite emails are not set up); worker `APP_ENV`, `DATABASE_URL`, `REDIS_URL`, the four `R2_*` variables, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PINGBACK_SECRET` (the same value as pingback's), `PINGBACK_URL`, `APP_URL` and `SENTRY_DSN`, with `DAILY_SPEND_BUDGET_USD` and `BALANCE_ALERT_USD` when the defaults do not suit; pingback `APP_ENV`, `REDIS_URL`, `PINGBACK_SECRET`, `SENTRY_DSN`; plus `TEST_ROUTES_TOKEN` on web and pingback while proving Sentry works or running the step 02 timing test (remove it afterwards to turn the test routes off).
 
@@ -51,15 +52,15 @@ From step 10 an instant audit also drafts its questions and words its fixes with
 
 From step 10 the PDF service (`apps/renderer`) prints audit reports. It opens pages in a browser, so it holds no secret but its own: `RENDERER_TOKEN`, which the worker sends with every request and both hold, and, on staging, `VERCEL_AUTOMATION_BYPASS_SECRET`, the secret Vercel makes for "Protection Bypass for Automation", with which it passes the protection of preview deployments. It sends that secret to `APP_URL` only, and opens nothing else. It has no public address: the worker reaches it at `RENDERER_URL` on Railway's private network. Without `RENDERER_URL` and `RENDERER_TOKEN` the worker still runs, and publishes audit reports without a PDF. The web app serves the PDFs with the read-only R2 key it already has for screenshots.
 
+From step 13 the worker emails client reports through Resend. It reads `RESEND_API_KEY`, an API key of its own with sending access to the sending domain only, so that it can be rotated apart from the web app's and Supabase's (`docs/runbooks/auth.md`), and `EMAIL_FROM`, the same sender as the web app's: reports go out from `reports@` at that domain, under the agency's name and with its reply-to. The links in them start with `APP_URL`. Without the two, a deployment still makes reports and opens their links, but sends none, and the Reports page says so. The pingback service reads `RESEND_WEBHOOK_SECRET`, the signing secret of the Resend webhook that calls `https://<pingback address>/resend/events` when an email is delivered, opened, sent back or marked as spam; without it that route answers 404, and nothing is known of an email once it was sent. `docs/runbooks/deployment.md` sets both up ("Client report emails"). The PDF service prints the monthly report as it prints audits, with the variables it has.
+
 ### Planned
 
-| Variable                                                                 | Planned use                                                                                                   |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`                              | worker when a later step needs the Supabase API; the service-role key never web (step 04 uses `DATABASE_URL`) |
-| `REDIS_URL`                                                              | web once it enqueues jobs                                                                                     |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | web for client reports and logos (step 13)                                                                    |
-| `RESEND_API_KEY`, `EMAIL_FROM`                                           | worker once it sends reports and alerts                                                                       |
-| `TOKEN_ENCRYPTION_KEY`                                                   | web and worker from step 14                                                                                   |
+| Variable                                    | Planned use                                                                                                   |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | worker when a later step needs the Supabase API; the service-role key never web (step 04 uses `DATABASE_URL`) |
+| `REDIS_URL`                                 | web once it enqueues jobs                                                                                     |
+| `TOKEN_ENCRYPTION_KEY`                      | web and worker from step 14                                                                                   |
 
 `APP_ENV` is `staging` for Vercel previews, the staging branch and Railway's staging environment, and `production` for production. A build running with `NODE_ENV=production` and no `APP_ENV` refuses to start rather than fall back to development's lenient rules.
 
@@ -71,6 +72,7 @@ Locally every service reads the one `.env.local` at the repository root, so it m
 
 - `PINGBACK_SECRET`, `RENDERER_TOKEN`, `TEST_ROUTES_TOKEN`: `openssl rand -hex 32` (64 characters; at least 32 are required).
 - `VERCEL_AUTOMATION_BYPASS_SECRET`: Vercel makes it (Project → Settings → Deployment Protection → Protection Bypass for Automation).
+- `RESEND_WEBHOOK_SECRET`: Resend makes it (Webhooks → the webhook → Signing Secret).
 - `TOKEN_ENCRYPTION_KEY`: `openssl rand -base64 32` (exactly 32 bytes). Changing it makes stored encrypted tokens unreadable, so rotate it only with a re-encryption step.
 - Each environment gets its own values. Staging and production never share a secret.
 

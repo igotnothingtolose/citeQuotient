@@ -51,7 +51,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/web`               | Next.js on Vercel: screens, report pages, API routes, sign-in callbacks                                                                                             |
 | `apps/worker`            | Node workers on Railway (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync                                                    |
-| `apps/pingback`          | Small always-on HTTP service on Railway that receives DataForSEO pingbacks                                                                                          |
+| `apps/pingback`          | Small always-on HTTP service on Railway: DataForSEO's pingbacks, and what Resend says became of report emails (step 13)                                             |
 | `apps/renderer`          | PDF service on Railway's private network: prints a report page of the web app with headless Chromium (step 10; step 13 reuses it)                                   |
 | `packages/core`          | Metric layer and shared types: pure functions, no I/O                                                                                                               |
 | `packages/adapters`      | DataForSEO client and adapters, one per engine, writing the common answer record; cache keys, unique keys and tags                                                  |
@@ -63,7 +63,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `packages/reports`       | Client reports (step 13): the frozen monthly report and weekly summary, the checks of their AI-written summary, their branding and their pages; no I/O              |
 | `packages/db`            | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                                                             |
 | `packages/ui`            | Components and design tokens shared by the app and report pages                                                                                                     |
-| `packages/emails`        | Email templates                                                                                                                                                     |
+| `packages/emails`        | Email templates, and sending through Resend (locally into the test mailbox)                                                                                         |
 | `packages/config`        | Environment loading and validation; plan definitions later                                                                                                          |
 | `fixtures/`              | Real DataForSEO answers from 4–5 Dec 2026 and Sandbox dummies, guarded by a checksum manifest                                                                       |
 | `tools/run_test/`        | The original `run_test.py`, kept unchanged as the reference `tools/week1` reproduces (S02-03)                                                                       |

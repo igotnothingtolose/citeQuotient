@@ -58,6 +58,24 @@ export type DeliveryState = (typeof DELIVERY_STATES)[number];
 export const RECIPIENT_PAUSES = ['bounced', 'complained', 'unsubscribed'] as const;
 export type RecipientPause = (typeof RECIPIENT_PAUSES)[number];
 
+/** What the mail service tells us became of a report's email after it took it (F6-11, F6-14). */
+export const EMAIL_EVENT_KINDS = ['delivered', 'opened', 'bounced', 'complained', 'failed'] as const;
+export type EmailEventKind = (typeof EMAIL_EVENT_KINDS)[number];
+
+/** One of those, as the pingback service hands it to the worker. */
+export interface EmailEvent {
+  readonly kind: EmailEventKind;
+  /** The delivery it is about, from the tag its email was sent with. */
+  readonly delivery: string;
+  /** When it happened: ISO 8601 in UTC. */
+  readonly at: string;
+  /** What the receiving server said, cut short and without the address. */
+  readonly detail: string | null;
+}
+
+/** The tag every report email carries, so that its events come back with the delivery's id. */
+export const DELIVERY_TAG = 'delivery';
+
 /** The addresses one project's reports go to at most. */
 export const REPORT_MAX_RECIPIENTS = 20;
 

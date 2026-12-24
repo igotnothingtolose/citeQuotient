@@ -1,6 +1,6 @@
 import { JOB_NAMES, JOB_RETENTION, JOB_RETRIES, QUEUE_PREFIX, type QueueName } from '@cq/core';
 import { Queue, type JobType } from 'bullmq';
-import { Redis } from 'ioredis';
+import { connectRedis, type StoreOptions } from './redis';
 
 /** One DataForSEO pingback: the task that finished, its tag, and when we received the call (UTC). */
 export interface Pingback {
@@ -36,41 +36,10 @@ export function collectJobId(taskId: string): string {
   return `dataforseo-${taskId}`;
 }
 
-export interface StoreOptions {
-  readonly redisUrl: string;
-  /** Queue key prefix; tests pass their own so they never touch real queues. */
-  readonly prefix?: string;
-  readonly connectTimeoutMs?: number;
-  readonly log?: Pick<Console, 'error'>;
-}
-
-/**
- * Connects to Redis and opens the `collect` queue. Throws when Redis cannot be reached, so the
- * platform restarts the service instead of answering pingbacks it cannot queue.
- */
+/** Connects to Redis and opens the `collect` queue. */
 export async function openPingbackStore(options: StoreOptions): Promise<PingbackStore> {
-  const { redisUrl, prefix = QUEUE_PREFIX, connectTimeoutMs = 10_000, log = console } = options;
-
-  // Fail fast while Redis is away, so a pingback is answered 503 inside DataForSEO's 10 seconds and
-  // DataForSEO records the failure, instead of the request waiting on a reconnect.
-  const connection = new Redis(redisUrl, {
-    lazyConnect: true,
-    connectTimeout: connectTimeoutMs,
-    maxRetriesPerRequest: 1,
-    enableOfflineQueue: false,
-  });
-  // Without a listener ioredis prints every reconnect error twice; the message never holds the URL.
-  connection.on('error', (error: Error) => log.error(`redis: ${error.message}`));
-
-  try {
-    await connection.connect();
-    await connection.ping();
-  } catch (error) {
-    connection.disconnect();
-    throw new Error('pingback cannot reach Redis at start-up', { cause: error });
-  }
-
-  const queue = new Queue<Pingback>(PINGBACK_QUEUE, { connection, prefix });
+  const connection = await connectRedis(options);
+  const queue = new Queue<Pingback>(PINGBACK_QUEUE, { connection, prefix: options.prefix ?? QUEUE_PREFIX });
 
   return {
     async record(pingback) {
