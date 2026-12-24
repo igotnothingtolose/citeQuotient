@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { SWITCHED_RULES } from '@cq/core';
@@ -23,7 +23,14 @@ import {
   fetchAdminWorkspaces,
   setWorkspacePlan,
 } from '../lib/admin/workspaces';
-import { setMuted, setMyTimeZone, setQuietHours, setRecipient, setRule } from '../lib/alerts/flows';
+import {
+  setChannel,
+  setMuted,
+  setMyTimeZone,
+  setQuietHours,
+  setRecipient,
+  setRule,
+} from '../lib/alerts/flows';
 import {
   fetchAlertRecipients,
   fetchAlertSettings,
@@ -36,7 +43,9 @@ import {
   fetchNotices,
   fetchOpenAlerts,
   fetchOpenCounts,
+  fetchSlackConnection,
 } from '../lib/alerts/reads';
+import { channelsResponse, disconnect, finishConnection } from '../lib/alerts/slack';
 import { fetchAudit, fetchAudits, hasAudits } from '../lib/audits/audits';
 import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit } from '../lib/audits/flows';
 import { fetchProgress } from '../lib/audits/progress';
@@ -1959,6 +1968,118 @@ describe('the Alerts page and the facts sheet against the local Supabase (step 1
       'Priya Shah turned off quiet hours for the alerts of Corvana CRM',
       'Priya Shah ended the mute on the alerts of Corvana CRM',
       'Priya Shah left the list for the alerts of Corvana CRM',
+    ]);
+  });
+
+  it('connects the workspace’s Slack, and shows its token to nobody (F7-06, SP-30)', async () => {
+    const { supabase } = priya;
+    const app = {
+      clientId: '1234.5678',
+      clientSecret: 'client-secret',
+      key: randomBytes(32).toString('base64'),
+    };
+    // Slack, played by a function: each code belongs to a workspace of its own there.
+    const teamOf = (name: string) =>
+      `T${name.toUpperCase()}${randomUUID().replaceAll('-', '').slice(0, 8).toUpperCase()}`;
+    const teams = { north: teamOf('north'), south: teamOf('south') };
+    const asked: string[] = [];
+    const slack = (url: string, init: RequestInit) => {
+      const method = new URL(url).pathname.replace('/api/', '');
+      asked.push(`${method} ${new Headers(init.headers).get('authorization')?.replace(/^Basic .*/, 'us')}`);
+      if (method === 'oauth.v2.access') {
+        const code = new URLSearchParams(init.body as string).get('code') as keyof typeof teams;
+        return Promise.resolve(
+          Response.json({
+            ok: true,
+            scope: 'chat:write,chat:write.public,channels:read,groups:read',
+            token_type: 'bot',
+            access_token: `token-of-${code}`,
+            bot_user_id: 'U0BOT',
+            team: { id: teams[code], name: `Slack ${code}` },
+          }),
+        );
+      }
+      const channels = [{ id: 'C0CORV', name: 'client-corvana', is_private: false }];
+      return Promise.resolve(Response.json({ ok: true, channels }));
+    };
+    const options = { fetch: slack as typeof fetch };
+    const connect = (asker: Person, code: string) =>
+      finishConnection(
+        { supabase: asker.supabase, userId: asker.id },
+        app,
+        { workspaceId: workspace.id, begun: true, error: null, code, origin: 'https://app.example.com' },
+        options,
+      );
+    const connection = (asker = priya) => fetchSlackConnection(asker.supabase, workspace.id);
+    const channels = (asker = priya) =>
+      channelsResponse({ supabase: asker.supabase, userId: asker.id }, workspace.id, app, options);
+    const corvana = { id: 'C0CORV', name: 'client-corvana' };
+    const channelNow = async () =>
+      (await fetchAlertSettings(supabase, workspace.id)).get(projectId)?.slack_channel_name;
+
+    expect(await connection()).toBeNull();
+    expect((await channels()).status).toBe(409);
+    expect(await setChannel(supabase, projectId, corvana)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.slackNotConnected,
+    });
+
+    expect(await connect(priya, 'north')).toBe('connected');
+    expect(await connection()).toMatchObject({
+      team_name: 'Slack north',
+      connected_by: priya.id,
+      lost_at: null,
+      lost_reason: null,
+    });
+    const listed = await channels();
+    expect(listed.status).toBe(200);
+    expect(await listed.json()).toEqual({ channels: [{ ...corvana, isPrivate: false }], complete: true });
+    expect(asked).toEqual(['oauth.v2.access us', 'conversations.list Bearer token-of-north']);
+    // The Data API gives the token to nobody, encrypted as it is.
+    const everything = await supabase.from('slack_connections').select();
+    expect(everything.data).toBeNull();
+    expect(everything.error?.code).toBe('42501');
+
+    expect((await setChannel(supabase, projectId, corvana)).ok).toBe(true);
+    expect(await channelNow()).toBe('client-corvana');
+    expect(await setChannel(supabase, projectId, { ...corvana, id: '#alerts' })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.slackChannel,
+    });
+
+    // Somebody outside sees no connection, and can neither use, replace nor end it.
+    expect(await connection(outsider)).toBeNull();
+    expect((await channels(outsider)).status).toBe(404);
+    expect(await connect(outsider, 'south')).toBe('refused');
+    expect(await disconnect(outsider.supabase, app, workspace.id, options)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notAdmin,
+    });
+    expect((await setChannel(outsider.supabase, projectId, { id: '', name: '' })).ok).toBe(false);
+    expect(await channelNow()).toBe('client-corvana');
+    expect(asked).toHaveLength(2);
+
+    // Another Slack takes its place: the first one's token is given up, and its channels are gone.
+    expect(await connect(priya, 'south')).toBe('connected');
+    expect(asked.slice(2)).toEqual(['oauth.v2.access us', 'auth.revoke Bearer token-of-north']);
+    expect(await channelNow()).toBeNull();
+    expect(await disconnect(supabase, app, workspace.id, options)).toEqual({
+      ok: true,
+      outcome: 'disconnected',
+    });
+    expect(asked.at(-1)).toBe('auth.revoke Bearer token-of-south');
+    expect(await connection()).toBeNull();
+
+    const { data: log } = await supabase
+      .from('audit_log')
+      .select('id, actor_id, action, entity_id, details, created_at')
+      .eq('workspace_id', workspace.id)
+      .like('action', 'slack.%')
+      .order('id');
+    expect(log!.map((entry) => describeAuditEntry(entry, new Map([[priya.id, 'Priya Shah']])))).toEqual([
+      'Priya Shah connected Slack: Slack north',
+      'Priya Shah connected Slack: Slack south',
+      'Priya Shah disconnected Slack: Slack south',
     ]);
   });
 

@@ -25,7 +25,7 @@ export interface Ids {
  * A setting that is saved as soon as it is changed: it shows the change at once, and goes back to what it
  * was when that is refused.
  */
-function useSetting<T>(saved: T, fields: (wanted: T) => Readonly<Record<string, string>>) {
+export function useSetting<T>(saved: T, fields: (wanted: T) => Readonly<Record<string, string>>) {
   const [state, submit] = useActionState<FormState, FormData>(alertSettingsAction, {});
   const [shown, show] = useOptimistic(saved);
   const change = (wanted: T) => {
@@ -40,7 +40,7 @@ function useSetting<T>(saved: T, fields: (wanted: T) => Readonly<Record<string, 
 }
 
 /** How the last change went. Always there, so that a screen reader hears it change. */
-const Said = ({ state }: { state: FormState }) => (
+export const Said = ({ state }: { state: FormState }) => (
   <p className={state.error ? 'err' : 'small muted'} role={state.error ? 'alert' : 'status'}>
     {state.error ?? state.notice ?? ''}
   </p>

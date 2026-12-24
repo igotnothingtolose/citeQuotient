@@ -149,6 +149,7 @@ export const WORKSPACE_MESSAGES = {
   alertRecipientsFull: 'A project’s alerts go to up to 50 people. Take one off to add another.',
   slackChannel: 'Choose one of the channels in the list.',
   slackNotConnected: 'Slack is not connected to this workspace. Connect it, then choose a channel.',
+  slackNotSetUp: 'Slack is not set up here yet, so alerts go by email.',
   factField: 'Choose what kind of fact this is.',
   factText: 'Enter the fact, in up to 500 characters.',
   factTaken: 'The facts sheet already says that.',

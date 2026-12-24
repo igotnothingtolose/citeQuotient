@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { setMuted, setMyTimeZone, setQuietHours, setRecipient, setRule } from '../../lib/alerts/flows';
+import {
+  setChannel,
+  setMuted,
+  setMyTimeZone,
+  setQuietHours,
+  setRecipient,
+  setRule,
+} from '../../lib/alerts/flows';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { fakeDb } from '../workspaces/fake-db';
 import { CORVANA, SANA, W } from './rows';
@@ -25,6 +32,14 @@ describe('the settings of a project’s alerts', () => {
     expect(await setQuietHours(db.client, CORVANA, '22')).toMatchObject({ ok: true });
     expect(await setQuietHours(db.client, CORVANA, '')).toEqual({ ok: true, notice: 'Quiet hours off.' });
     expect(await setRecipient(db.client, CORVANA, { userId: SANA, on: true })).toMatchObject({ ok: true });
+    expect(await setChannel(db.client, CORVANA, { id: 'C0CORV', name: 'client-corvana' })).toEqual({
+      ok: true,
+      notice: 'Alerts go to #client-corvana from now on.',
+    });
+    expect(await setChannel(db.client, CORVANA, { id: '', name: '' })).toEqual({
+      ok: true,
+      notice: 'Slack off. Alerts go by email only.',
+    });
     expect(await setMuted(db.client, CORVANA, true)).toEqual({
       ok: true,
       notice: 'Project muted for 7 days. Its alerts wait in the inbox.',
@@ -37,6 +52,14 @@ describe('the settings of a project’s alerts', () => {
       { name: 'set_alert_quiet_hours', args: { p_project_id: CORVANA, p_from: 22 } },
       { name: 'set_alert_quiet_hours', args: { p_project_id: CORVANA, p_from: null } },
       { name: 'set_alert_recipient', args: { p_project_id: CORVANA, p_user_id: SANA, p_on: true } },
+      {
+        name: 'set_alert_channel',
+        args: { p_project_id: CORVANA, p_channel_id: 'C0CORV', p_channel_name: 'client-corvana' },
+      },
+      {
+        name: 'set_alert_channel',
+        args: { p_project_id: CORVANA, p_channel_id: null, p_channel_name: null },
+      },
       { name: 'mute_alerts', args: { p_project_id: CORVANA, p_on: true } },
       { name: 'mute_alerts', args: { p_project_id: CORVANA, p_on: false } },
       { name: 'set_alert_time_zone', args: { p_workspace_id: W, p_time_zone: 'Asia/Kolkata' } },

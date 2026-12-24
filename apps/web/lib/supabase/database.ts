@@ -788,6 +788,18 @@ export type AlertNoticeRow = {
   created_at: string;
 };
 
+/** The Slack a workspace is connected to (SP-30). Its token is in no answer to a signed-in person. */
+export type SlackConnectionRow = {
+  workspace_id: string;
+  team_id: string;
+  team_name: string;
+  connected_by: string | null;
+  connected_at: string;
+  /** When Slack took our access back, and why in its own word; both null while it works. */
+  lost_at: string | null;
+  lost_reason: string | null;
+};
+
 /** A line of a project's facts sheet, which wrong-fact alerts hold answers against (F7-04). */
 export type FactRow = {
   id: string;
@@ -1361,6 +1373,7 @@ export type Database = {
       alerts: ReadOnly<AlertRow>;
       alert_checks: ReadOnly<AlertCheckRow>;
       alert_notices: ReadOnly<AlertNoticeRow>;
+      slack_connections: ReadOnly<SlackConnectionRow>;
       facts: {
         Row: FactRow;
         /** Project setup's Facts sheet card (step 14, F7-04): what a person writes, they have confirmed. */
@@ -1625,6 +1638,23 @@ export type Database = {
         Args: { p_project_id: string; p_channel_id: string | null; p_channel_name: string | null };
         Returns: undefined;
       };
+      /**
+       * The workspace's Slack, for the Owner and the Admins (SP-30). A box is an encrypted token
+       * (`sealToken` in `@cq/slack`). Saving and removing return the one that is not needed any more, to be
+       * given up in Slack too; null when there is none, or another workspace still uses that Slack.
+       */
+      save_slack_connection: {
+        Args: {
+          p_workspace_id: string;
+          p_team_id: string;
+          p_team_name: string;
+          p_bot_user_id: string;
+          p_token_box: string;
+        };
+        Returns: string | null;
+      };
+      slack_token_box: { Args: { p_workspace_id: string }; Returns: string | null };
+      remove_slack_connection: { Args: { p_workspace_id: string }; Returns: string | null };
       /** Mutes a project for 7 days, or ends that; returns until when. */
       mute_alerts: { Args: { p_project_id: string; p_on: boolean }; Returns: string | null };
       /** The clock of the person who asks, in every project of the workspace. */

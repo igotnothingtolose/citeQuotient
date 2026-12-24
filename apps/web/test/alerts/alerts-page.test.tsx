@@ -30,6 +30,8 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('../../app/(app)/actions', () => ({
   addRivalAction: vi.fn(),
   alertSettingsAction: vi.fn(),
+  connectSlackAction: vi.fn(),
+  disconnectSlackAction: vi.fn(),
   fileNameCheckAction: vi.fn(),
   fileSiteCheckAction: vi.fn(),
   mergeNameAction: vi.fn(),
@@ -121,7 +123,10 @@ beforeEach(() => {
   rows('project_domains', [{ domain: 'corvana.com', final_domain: null, is_primary: true }]);
   alertsAre();
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllEnvs();
+});
 
 const agency: WorkspaceSummary = {
   id: W,
@@ -355,6 +360,155 @@ describe('rules and channels (F7-07, F7-08)', () => {
   it('has nothing to set without a project', async () => {
     projects.listProjects.mockResolvedValue([]);
     expect(text(await page({ tab: 'rules' }))).toContain('No projects yet');
+  });
+});
+
+describe('Slack on the rules tab (section 4.4; F7-06, SP-30)', () => {
+  const CONNECTED = {
+    team_name: 'Northlight',
+    connected_by: PRIYA,
+    connected_at: '2026-09-21T09:30:00Z',
+    lost_at: null,
+    lost_reason: null,
+  };
+  const LOST = { ...CONNECTED, lost_at: '2026-12-02T07:00:00Z', lost_reason: 'app_uninstalled' };
+  const TO_CHANNEL = { slack_channel_id: 'C0CORV', slack_channel_name: 'client-corvana' };
+  const setUp = () => {
+    vi.stubEnv('SLACK_CLIENT_ID', '1234.5678');
+    vi.stubEnv('SLACK_CLIENT_SECRET', 'client-secret');
+    vi.stubEnv('TOKEN_ENCRYPTION_KEY', Buffer.alloc(32, 7).toString('base64'));
+  };
+  const tab = (search: Record<string, string> = {}, over: Partial<WorkspaceSummary> = {}) =>
+    page({ tab: 'rules', ...search }, over);
+  /** The channel's select: its options, and whether it can be changed. */
+  const channels = (html: string) => {
+    const [, attributes, options] = /<select aria-label="Slack channel"([^>]*)>([\s\S]*?)<\/select>/.exec(
+      html,
+    )!;
+    return { open: !attributes!.includes('disabled'), options: options! };
+  };
+
+  it('offers to connect it to the Owner and the Admins, once our app is set up', async () => {
+    const before = await tab();
+    expect(text(before)).toContain('Slack Not connected');
+    expect(text(before)).toContain('Slack is not set up here yet, so alerts go by email.');
+    expect(text(before)).not.toContain('Connect Slack');
+    setUp();
+    const html = await tab();
+    expect(text(html)).toContain(
+      'The app asks only to post and to list your channels: it cannot read messages.',
+    );
+    expect(html).toMatch(/<button type="submit" class="btn pri">Connect Slack<\/button>/);
+    expect(html).not.toContain('aria-label="Slack channel"');
+    const member = text(await tab({}, { role: 'member' }));
+    expect(member).toContain('The Owner and the Admins connect it.');
+    expect(member).not.toContain('Connect Slack');
+  });
+
+  it('shows the connection, the channels in use and the project’s own', async () => {
+    setUp();
+    rows('slack_connections', [CONNECTED]);
+    rows('alert_settings', [settings(CORVANA, TO_CHANNEL), settings(HALVORA)]);
+    const html = await tab();
+    const words = text(html);
+    expect(words).toContain('Connected to the Northlight Slack workspace through our Slack app');
+    expect(words).toContain('Channels in use #client-corvana');
+    expect(words).toContain('Connected 21 Sept 2026 by Priya Nair');
+    expect(words).toContain('Token Stored encrypted; revocable from Slack too');
+    expect(words).toContain('What any rule finds goes to Slack #client-corvana and by email to 2 people.');
+    expect(words).toContain(
+      'Through our Slack app, connected to Northlight Slack. If access is revoked, alerts fall back to email.',
+    );
+    expect(words).toContain('Slack and people who have not set theirs go by IST.');
+    expect(channels(html)).toEqual({
+      open: true,
+      options:
+        '<option value="">Off (email only)</option><option value="C0CORV" selected="">#client-corvana</option>',
+    });
+    // The browser asks for the rest of the list, so the page does not wait for Slack.
+    expect(db.rpcCalls.map(({ name }) => name)).not.toContain('slack_token_box');
+    // The project without one says so.
+    const other = await tab({ project: HALVORA });
+    expect(channels(other).options).toContain('<option value="" selected="">Off (email only)</option>');
+    expect(text(other)).toContain('Nobody is told about Halvora Skincare’s alerts.');
+  });
+
+  it('lets a Member see the channel, not change it or the connection', async () => {
+    setUp();
+    rows('slack_connections', [{ ...CONNECTED, connected_by: 'somebody-who-left' }]);
+    rows('alert_settings', [settings(CORVANA, TO_CHANNEL)]);
+    const html = await tab({}, { role: 'member' });
+    expect(channels(html).open).toBe(false);
+    expect(text(html)).not.toContain('Look again');
+    expect(html).not.toContain('Disconnect');
+    expect(text(html)).toContain('Connected 21 Sept 2026 Token');
+    expect(text(html)).toContain(
+      'If access is revoked, alerts fall back to email and the Owner and the Admins are told.',
+    );
+  });
+
+  it('needs nobody on the list while a channel is told', async () => {
+    rows('slack_connections', [CONNECTED]);
+    rows('alert_settings', [settings(CORVANA), settings(HALVORA, TO_CHANNEL)]);
+    const html = await tab({ project: HALVORA });
+    expect(text(html)).toContain('What any rule finds goes to Slack #client-corvana.');
+    expect(text(html)).not.toContain('Nobody is told');
+    // Disconnecting would leave that project with its inbox alone.
+    expect(html).toContain('Nobody is on the list of Halvora Skincare: alerts there will wait in the inbox.');
+  });
+
+  it('says that Slack took our access back, and what happens meanwhile', async () => {
+    setUp();
+    rows('slack_connections', [LOST]);
+    rows('alert_settings', [settings(CORVANA, TO_CHANNEL), settings(HALVORA, TO_CHANNEL)]);
+    const html = await tab();
+    const words = text(html);
+    expect(words).toContain(
+      'Slack takes no alerts: our app was removed from your Slack. They come by email until Slack is connected again.',
+    );
+    expect(words).toContain('No longer connected to the Northlight Slack workspace');
+    expect(words).toContain('Lost 2 Dec 2026: our app was removed from your Slack');
+    expect(words).toContain(
+      'What any rule finds goes by email to 2 people until Slack takes it in #client-corvana again.',
+    );
+    expect(html.match(/Connect Slack again/g)).toHaveLength(2);
+    expect(channels(html)).toMatchObject({ open: true });
+    expect(words).not.toContain('Asking your Slack');
+    // With nobody on the list, the Owner and the Admins are emailed.
+    expect(text(await tab({ project: HALVORA }))).toContain(
+      'What any rule finds goes by email to the Owner and the Admins until Slack takes it in #client-corvana again.',
+    );
+    const member = text(await tab({}, { role: 'member' }));
+    expect(member).toContain('Slack takes no alerts');
+    expect(member).not.toContain('Connect Slack again');
+  });
+
+  it('says why one channel takes no alerts, and tries it again', async () => {
+    rows('slack_connections', [CONNECTED]);
+    rows('alert_settings', [settings(CORVANA, { ...TO_CHANNEL, slack_failure: 'is_archived' })]);
+    const html = await tab();
+    expect(text(html)).toContain(
+      'Slack took no alert in #client-corvana: the channel is archived. Corvana CRM’s alerts come by email until another channel is chosen.',
+    );
+    expect(text(html)).toContain('Try #client-corvana again');
+    expect(html).toContain('<input type="hidden" name="intent" value="channel"/>');
+    expect(html).toContain('<input type="hidden" name="channel" value="C0CORV"/>');
+    expect(text(await tab({}, { role: 'member' }))).not.toContain('Try #client-corvana again');
+  });
+
+  it('says how connecting went, while that is still so', async () => {
+    const connected = 'Slack is connected. Choose the channel of each project.';
+    expect(text(await tab({ slack: 'declined' }))).toContain(
+      'Slack was not connected: our app was not approved',
+    );
+    expect(text(await tab({ slack: 'disconnected' }))).toContain(
+      'Slack is disconnected. Alerts now go by email.',
+    );
+    expect(text(await tab({ slack: 'connected' }))).not.toContain(connected);
+    expect(text(await tab({ slack: '<b>hello</b>' }))).not.toContain('hello');
+    rows('slack_connections', [CONNECTED]);
+    expect(text(await tab({ slack: 'connected' }))).toContain(connected);
+    expect(text(await tab({ slack: 'left' }))).not.toContain('Slack is disconnected here');
   });
 });
 

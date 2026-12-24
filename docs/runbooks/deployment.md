@@ -252,6 +252,7 @@ Agencies connect their own Slack to our app and pick a channel for each project;
 
 4. Once the pingback service is deployed with its secret: **Event Subscriptions** → Enable Events → Request URL `https://<pingback-domain>/slack/events`. Slack asks the address for a word back and shows "Verified". Under **Subscribe to bot events** add `app_uninstalled` and `tokens_revoked`, then save.
 5. Agencies outside the test workspace can connect once **Manage Distribution** → Activate Public Distribution is done. A listing in Slack's directory is not needed.
+6. In the web app the Owner or an Admin opens **Alerts** → Rules and channels → Connect Slack, approves the app, and picks each project's channel. A private channel is listed once somebody has invited the app to it (`/invite @CiteQuotient`). "Slack is not set up here yet" means that a variable of step 3 is missing on the web app; "something went wrong" is explained in its log by Slack's own word, such as `bad_client_secret`.
 
 Alerts by email use the Resend variables above and go out from `alerts@` at the same domain.
 

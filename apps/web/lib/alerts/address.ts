@@ -1,6 +1,7 @@
 import { INBOX_PATH, alertSettingsPath } from '@cq/alerts';
 import { param, type Params } from '../tracking/filters';
 import { isUuid } from '../workspaces/ids';
+import { slackOutcome, type SlackOutcome } from './slack-words';
 
 /*
  * The addresses of the Alerts page (step 14; F7-07, F7-11). The messages link to its rules
@@ -21,6 +22,8 @@ export interface AlertsQuery {
   readonly tab: AlertTab;
   /** The project whose rules are shown; null for the first one. */
   readonly project: string | null;
+  /** What came of connecting Slack or giving it up, when that is where the person comes from. */
+  readonly slack: SlackOutcome | null;
   /** The inbox's page, from 1. */
   readonly page: number;
 }
@@ -33,13 +36,17 @@ export function parseAlertsQuery(params: Params): AlertsQuery {
   return {
     tab,
     project: isUuid(project) ? project.toLowerCase() : null,
+    slack: tab === 'rules' ? slackOutcome(param(params, 'slack')) : null,
     page: Number.isInteger(page) && page > 0 && page < 1000 ? page : 1,
   };
 }
 
 /** `workspaceBase`: "/w/<id>". */
 export function alertsHref(workspaceBase: string, query: Partial<AlertsQuery> = {}): string {
-  if (query.tab === 'rules') return alertSettingsPath(workspaceBase, query.project ?? null);
+  if (query.tab === 'rules') {
+    const path = alertSettingsPath(workspaceBase, query.project ?? null);
+    return query.slack ? `${path}&slack=${query.slack}` : path;
+  }
   const search = new URLSearchParams();
   if (query.tab && query.tab !== 'inbox') search.set('tab', query.tab);
   if (query.page && query.page > 1) search.set('page', String(query.page));
