@@ -571,7 +571,8 @@ export async function fillReports(
 export interface FilledRun {
   readonly engine: Engine;
   readonly run: number;
-  readonly names?: readonly Pick<StoredBrand, 'brand_id' | 'name' | 'role'>[];
+  readonly names?: readonly (Pick<StoredBrand, 'brand_id' | 'name' | 'role'> &
+    Partial<Pick<StoredBrand, 'sentiment' | 'phrases'>>)[];
   readonly cites?: readonly StoredCitation[];
   /** `StoredClaim[]`: what it says against the facts sheet. */
   readonly claims?: readonly unknown[];
@@ -651,7 +652,6 @@ export async function fillCheck(
       answer_id: randomUUID(),
       link_id: randomUUID(),
       brands: names.map((brand, index) => ({
-        ...brand,
         position: index + 1,
         first_offset: index * 20,
         mention_count: 1,
@@ -659,6 +659,7 @@ export async function fillCheck(
         sentiment: null,
         phrases: [],
         found_by: 'alias',
+        ...brand,
       })),
       citations: cites.map((citation, index) => ({ ...citation, position: index + 1 })),
       claims,

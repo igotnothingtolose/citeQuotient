@@ -20,4 +20,6 @@ export * from './screenshots';
 export * from './audits';
 export * from './sources';
 export * from './source-work';
+export * from './report-input';
+export * from './reports';
 export * from './report-emails';

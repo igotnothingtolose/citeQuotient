@@ -26,7 +26,7 @@ export interface StoredFile {
 
 /**
  * Files the product keeps in the same bucket as raw answers: screenshots taken on request (step
- * 09), audit reports as PDFs (step 10), and later client reports and logos (step 13).
+ * 09), and audit reports and client reports as PDFs (steps 10 and 13).
  */
 export interface FileStore {
   /** Writes `body` at `key` with its media type; writing the same key again replaces it. */
@@ -67,9 +67,14 @@ export function screenshotObjectKey(workspaceId: string, screenshotId: string, c
  * `reports/audits/{hash}.pdf`, where the hash is the SHA-256 of the report's link token: whoever may
  * open the link can find the file, and the file's name does not give the link away.
  */
-export function auditPdfObjectKey(token: string): string {
+export const auditPdfObjectKey = (token: string): string => pdfObjectKey('audits', token);
+
+/** `reports/clients/{hash}.pdf`: a client report's, by its own link's token. */
+export const clientReportPdfObjectKey = (token: string): string => pdfObjectKey('clients', token);
+
+function pdfObjectKey(folder: 'audits' | 'clients', token: string): string {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) throw new RangeError('not a report link’s token');
-  return `reports/audits/${sha256Hex(token)}.pdf`;
+  return `reports/${folder}/${sha256Hex(token)}.pdf`;
 }
 
 /**

@@ -88,8 +88,8 @@ type RunTuple = [
   ExtractionStatus | null,
 ];
 /** Something the answers have in common, with the runs that have it, numbered from 1. */
-type Shared<T> = [T, number[]];
-type CitedItem = Partial<StoredCitation> & Pick<StoredCitation, 'kind' | 'class'>;
+export type Shared<T> = [T, number[]];
+export type CitedItem = Partial<StoredCitation> & Pick<StoredCitation, 'kind' | 'class'>;
 interface NamedItem {
   readonly brand_id: string | null;
   readonly name: string;
@@ -177,7 +177,7 @@ export async function sourceRuns(
 }
 
 /** Gives each run what it shares with others. */
-function shareOut<T, R>(count: number, shared: readonly Shared<T>[], read: (item: T) => R): R[][] {
+export function shareOut<T, R>(count: number, shared: readonly Shared<T>[], read: (item: T) => R): R[][] {
   const out: R[][] = Array.from({ length: count }, () => []);
   for (const [item, runs] of shared) {
     const value = read(item);
@@ -186,7 +186,7 @@ function shareOut<T, R>(count: number, shared: readonly Shared<T>[], read: (item
   return out;
 }
 
-const citationFrom = (item: CitedItem): StoredCitation => ({
+export const citationFrom = (item: CitedItem): StoredCitation => ({
   title: null,
   url: null,
   host: null,

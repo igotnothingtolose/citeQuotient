@@ -1,3 +1,4 @@
+import { MemoryRawStore } from '@cq/adapters';
 import type { EmailEvent } from '@cq/core';
 import {
   DATABASE_URL,
@@ -11,13 +12,14 @@ import {
 import type { EmailMessage, SendOutcome } from '@cq/emails/transport';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
+import { NO_MODELS } from '../src/extract/project';
 import type { ReportDeps } from '../src/reports/deps';
 import { mailer } from '../src/reports/mailer';
 import { noteEmailEvent } from '../src/reports/pauses';
 import { reportsJob } from '../src/reports/reports';
 
-// Client reports through the worker (step 13), with a stand-in for the mail service, the local Supabase
-// database, and every test in a transaction that is rolled back.
+// What comes back about a report's emails, through the worker (step 13), with a stand-in for the mail
+// service, the local Supabase database, and every test in a transaction that is rolled back.
 
 const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
 afterAll(() => sql.end());
@@ -52,6 +54,9 @@ async function start(tx: Tx, options: { readonly answers?: SendOutcome[]; readon
   const answers = [...(options.answers ?? [])];
   const deps: ReportDeps = {
     db: tx,
+    models: NO_MODELS,
+    files: new MemoryRawStore(),
+    print: null,
     mail:
       options.mail === false
         ? null

@@ -269,6 +269,8 @@ export type ClientReport = MonthlyReport | WeeklyReport;
 export const REPORT_FAILURES = {
   no_client: 'This project has no client brand yet, so there is nobody to report on.',
   no_answers: 'No answers came back in this period, so there is nothing to report.',
+  not_tracked:
+    'This project was not tracked any more when its report was to be made. Generate it once the project goes on.',
   went_wrong: 'Something went wrong while this report was made. Generate it again in a few minutes.',
 } as const;
 export type ReportFailure = keyof typeof REPORT_FAILURES;
