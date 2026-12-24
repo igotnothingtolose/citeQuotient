@@ -558,7 +558,8 @@ describe('Slack (F7-06, SP-30)', () => {
       const a = await agency(tx);
       const box = (as: Tx) =>
         as<{ box: string | null }[]>`select public.slack_token_box(${a.workspaceId}) as box`;
-      const remove = (as: Tx) => as`select public.remove_slack_connection(${a.workspaceId})`;
+      const remove = (as: Tx) =>
+        as<{ box: string | null }[]>`select public.remove_slack_connection(${a.workspaceId}) as box`;
       expect((await asUser(tx, a.owner, box))[0]?.box).toBeNull();
       const attempts: ((as: Tx) => Promise<unknown>)[] = [
         (as) => connectSlack(as, a.workspaceId),
@@ -583,8 +584,9 @@ describe('Slack (F7-06, SP-30)', () => {
         ).rejects.toThrow(DENIED);
 
       await asUser(tx, a.owner, (as) => channel(as, a, 'C0CORVANA', 'client-corvana'));
-      await asUser(tx, a.owner, remove);
-      await asUser(tx, a.owner, remove);
+      // The token comes back to be given up in Slack, once.
+      expect((await asUser(tx, a.owner, remove))[0]?.box).toBe('v1.a-box-for-a-token');
+      expect((await asUser(tx, a.owner, remove))[0]?.box).toBeNull();
       expect((await settings(tx, a.projectId))?.channel).toBeNull();
       expect(
         await tx`select 1 from public.slack_connections where workspace_id = ${a.workspaceId}`,
@@ -634,6 +636,28 @@ describe('Slack (F7-06, SP-30)', () => {
       );
       expect(before).toBe('v1.a-second-box-for-it');
       expect((await settings(tx, a.projectId))?.channel).toBeNull();
+    });
+  });
+
+  it('keeps a token that another workspace of ours still posts with', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const a = await agency(tx);
+      const b = await agency(tx);
+      const remove = (as: Tx, from: Agency) =>
+        as<{ box: string | null }[]>`select public.remove_slack_connection(${from.workspaceId}) as box`.then(
+          (rows) => rows[0]!.box,
+        );
+      for (const each of [a, b])
+        await asUser(tx, each.owner, (as) => connectSlack(as, each.workspaceId, 'T0SHARED'));
+      // Neither leaving for another Slack nor disconnecting may switch the other's alerts off.
+      expect(
+        await asUser(tx, a.owner, (as) =>
+          connectSlack(as, a.workspaceId, 'T0ELSEWHERE', 'v1.a-box-from-elsewhere'),
+        ),
+      ).toBeNull();
+      await asUser(tx, a.owner, (as) => connectSlack(as, a.workspaceId, 'T0SHARED'));
+      expect(await asUser(tx, a.owner, (as) => remove(as, a))).toBeNull();
+      expect(await asUser(tx, b.owner, (as) => remove(as, b))).toBe('v1.a-box-for-a-token');
     });
   });
 

@@ -253,8 +253,23 @@ as $$
   where s.workspace_id = p_workspace_id and s.slack_channel_id is not null;
 $$;
 
+-- Whether no workspace of ours is connected to a Slack any more. One bot serves all that are, and giving its
+-- token up would silence every one of them.
+create function private.slack_unused(p_team_id text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select not exists (
+    select 1 from public.slack_connections c where c.team_id = p_team_id and c.token_box is not null
+  );
+$$;
+
 -- Keeps the connection somebody has just made in Slack, its token encrypted by the web app. When it
--- replaces one to another Slack workspace, that one's box comes back, for the web app to give the token up.
+-- replaces one to another Slack that nobody else is connected to, that one's box comes back, for the web
+-- app to give the token up.
 create function public.save_slack_connection(
   p_workspace_id uuid,
   p_team_id text,
@@ -273,7 +288,8 @@ begin
   if not private.is_admin(p_workspace_id) then
     raise exception 'Only the Owner and Admins can connect Slack' using errcode = '42501', hint = 'not_admin';
   end if;
-  perform pg_advisory_xact_lock(hashtextextended('slack_connection:' || p_workspace_id::text, 0));
+  -- One change at a time, whoever makes it: two that leave the same Slack must not both think it in use.
+  perform pg_advisory_xact_lock(hashtextextended('slack_connections', 0));
   select c.* into v_before from public.slack_connections c where c.workspace_id = p_workspace_id;
   insert into public.slack_connections (
     workspace_id, team_id, team_name, bot_user_id, token_box, connected_by, connected_at
@@ -301,12 +317,13 @@ begin
   end if;
   perform private.audit(p_workspace_id, 'slack.connected', 'workspace', p_workspace_id::text,
     jsonb_build_object('team', btrim(p_team_name)));
-  return case when v_before.team_id <> p_team_id then v_before.token_box end;
+  return case
+    when v_before.team_id <> p_team_id and private.slack_unused(v_before.team_id) then v_before.token_box end;
 end;
 $$;
 
--- The encrypted token, for the web app to list the channels with or give up; it opens with a key that
--- only our servers have. Null when Slack is not connected.
+-- The encrypted token, for the web app to list the channels with; it opens with a key that only our servers
+-- have. Null when Slack is not connected.
 create function public.slack_token_box(p_workspace_id uuid)
 returns text
 language plpgsql
@@ -323,27 +340,29 @@ begin
 end;
 $$;
 
--- Forgets the connection and its token. What waited to be posted goes by email.
+-- Forgets the connection, and what waited to be posted goes by email. The box of its token comes back for
+-- the web app to give up, unless another workspace of ours is connected to the same Slack.
 create function public.remove_slack_connection(p_workspace_id uuid)
-returns void
+returns text
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  v_team text;
+  v_before public.slack_connections;
 begin
   if not private.is_admin(p_workspace_id) then
     raise exception 'Only the Owner and Admins can disconnect Slack' using errcode = '42501', hint = 'not_admin';
   end if;
-  delete from public.slack_connections c
-  where c.workspace_id = p_workspace_id
-  returning c.team_name into v_team;
-  if v_team is not null then
-    perform private.leave_slack_channels(p_workspace_id);
-    perform private.audit(p_workspace_id, 'slack.disconnected', 'workspace', p_workspace_id::text,
-      jsonb_build_object('team', v_team));
+  perform pg_advisory_xact_lock(hashtextextended('slack_connections', 0));
+  delete from public.slack_connections c where c.workspace_id = p_workspace_id returning c.* into v_before;
+  if v_before.workspace_id is null then
+    return null;
   end if;
+  perform private.leave_slack_channels(p_workspace_id);
+  perform private.audit(p_workspace_id, 'slack.disconnected', 'workspace', p_workspace_id::text,
+    jsonb_build_object('team', v_before.team_name));
+  return case when private.slack_unused(v_before.team_id) then v_before.token_box end;
 end;
 $$;
 
@@ -553,6 +572,7 @@ revoke all on function
   private.alerts_to_change(uuid),
   private.close_alerts(uuid[], public.alert_closing),
   private.leave_slack_channels(uuid),
+  private.slack_unused(text),
   private.name_decided(uuid, text, public.alert_closing),
   private.brand_closes_alerts(),
   private.alias_closes_alerts(),
