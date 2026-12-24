@@ -4,6 +4,7 @@ import { createApp } from './app';
 import { openEmailEventStore, type EmailEventStore } from './email-events';
 import { openPingbackStore, type PingbackStore } from './pingbacks';
 import { DEFAULT_PORT, startServer } from './server';
+import { openSlackEventStore, type SlackEventStore } from './slack-events';
 
 // Validate the environment first: a misconfigured service exits with status 1 (step 01 section 4.6).
 const env = loadEnvOrExit('pingback');
@@ -17,14 +18,16 @@ const reportError = (error: unknown): void => {
 
 let pingbacks: PingbackStore | undefined;
 let emailEvents: EmailEventStore | undefined;
+let slackEvents: SlackEventStore | undefined;
 try {
   // Config requires REDIS_URL in staging and production; locally the service also runs without it.
   if (env.REDIS_URL === undefined) {
     console.info('REDIS_URL is not set: pingbacks will be answered 503 (fine for local development only)');
   } else {
     pingbacks = await openPingbackStore({ redisUrl: env.REDIS_URL });
-    // Only where Resend calls (step 13): without its secret the route does not exist.
+    // Only where Resend (step 13) and Slack (step 14) call: without its secret a route does not exist.
     if (env.RESEND_WEBHOOK_SECRET) emailEvents = await openEmailEventStore({ redisUrl: env.REDIS_URL });
+    if (env.SLACK_SIGNING_SECRET) slackEvents = await openSlackEventStore({ redisUrl: env.REDIS_URL });
   }
 
   const app = createApp({
@@ -33,6 +36,7 @@ try {
     reportError,
     pingbacks,
     emailEvents,
+    slackEvents,
   });
 
   const server = await startServer(app, env.PORT === undefined ? DEFAULT_PORT : Number(env.PORT));
@@ -47,6 +51,7 @@ try {
       await server.close();
       await pingbacks?.close();
       await emailEvents?.close();
+      await slackEvents?.close();
     } finally {
       await Sentry.close(2000);
       process.exit(0);
@@ -59,6 +64,7 @@ try {
   console.error(error instanceof Error ? error.message : 'pingback failed to start');
   await pingbacks?.close().catch(() => undefined);
   await emailEvents?.close().catch(() => undefined);
+  await slackEvents?.close().catch(() => undefined);
   await Sentry.close(2000);
   process.exit(1);
 }

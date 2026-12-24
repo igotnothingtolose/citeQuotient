@@ -198,6 +198,10 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
       { name: 'EMAIL_FROM', need: 'optional' },
       { name: 'APP_URL', need: 'optional' },
       { name: 'SENTRY_DSN', need: 'deployed' },
+      // Step 14: agencies connect their Slack, and its token is encrypted.
+      { name: 'SLACK_CLIENT_ID', need: 'optional' },
+      { name: 'SLACK_CLIENT_SECRET', need: 'optional' },
+      { name: 'TOKEN_ENCRYPTION_KEY', need: 'optional' },
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
     ]);
     expect(variablesFor('worker')).toEqual([
@@ -223,12 +227,15 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
       { name: 'EMAIL_FROM', need: 'optional' },
       { name: 'APP_URL', need: 'deployed' },
       { name: 'SENTRY_DSN', need: 'deployed' },
+      // Step 14: alerts are posted in Slack.
+      { name: 'TOKEN_ENCRYPTION_KEY', need: 'optional' },
     ]);
     expect(variablesFor('pingback')).toEqual([
       { name: 'REDIS_URL', need: 'deployed' },
       { name: 'PINGBACK_SECRET', need: 'deployed' },
       { name: 'RESEND_WEBHOOK_SECRET', need: 'optional' },
       { name: 'SENTRY_DSN', need: 'deployed' },
+      { name: 'SLACK_SIGNING_SECRET', need: 'optional' },
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
       { name: 'PORT', need: 'optional' },
     ]);
@@ -398,6 +405,7 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
         ANTHROPIC_API_KEY: 'x',
         GEMINI_API_KEY: 'x',
         RESEND_WEBHOOK_SECRET: 'x',
+        SLACK_SIGNING_SECRET: 'x',
       }),
     );
     expect(namesIn(web)).toEqual([
@@ -409,6 +417,7 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
       'ANTHROPIC_API_KEY',
       'GEMINI_API_KEY',
       'RESEND_WEBHOOK_SECRET',
+      'SLACK_SIGNING_SECRET',
     ]);
     const pingback = problemsOf(() =>
       loadEnv('pingback', {
@@ -418,9 +427,18 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
         DATAFORSEO_LOGIN: 'x',
         DATAFORSEO_PASSWORD: 'x',
         ANTHROPIC_API_KEY: 'x',
+        // Slack's tokens are the web app's and the worker's to open (step 14).
+        SLACK_CLIENT_SECRET: 'x',
+        TOKEN_ENCRYPTION_KEY: 'x',
       }),
     );
-    expect(namesIn(pingback)).toEqual(['DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD', 'ANTHROPIC_API_KEY']);
+    expect(namesIn(pingback)).toEqual([
+      'DATAFORSEO_LOGIN',
+      'DATAFORSEO_PASSWORD',
+      'ANTHROPIC_API_KEY',
+      'SLACK_CLIENT_SECRET',
+      'TOKEN_ENCRYPTION_KEY',
+    ]);
   });
 
   const formats: ReadonlyArray<{ name: VariableName; value: string; expected: true | RegExp }> = [
@@ -452,6 +470,10 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
     { name: 'RESEND_WEBHOOK_SECRET', value: 'whsec_plJ3nmyCDGBKInavdOK15jsl', expected: true },
     { name: 'RESEND_WEBHOOK_SECRET', value: 'plJ3nmyCDGBKInavdOK15jsl', expected: /whsec_/ },
     { name: 'RESEND_WEBHOOK_SECRET', value: 'whsec_short', expected: /whsec_/ },
+    { name: 'SLACK_CLIENT_ID', value: '2210535565.0000000000001', expected: true },
+    { name: 'SLACK_CLIENT_ID', value: 'A0APP', expected: /client ID/ },
+    { name: 'SLACK_SIGNING_SECRET', value: '0123456789abcdef'.repeat(2), expected: true },
+    { name: 'SLACK_CLIENT_SECRET', value: 'xoxb-not-this-one', expected: /32 characters/ },
     { name: 'PORT', value: '8080', expected: true },
     { name: 'PORT', value: '70000', expected: /between 1 and 65535/ },
     { name: 'PORT', value: 'eighty', expected: /port number/ },
@@ -478,7 +500,7 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
     });
     const line = describeEnv('pingback', env);
     expect(line).toBe(
-      'pingback APP_ENV=staging; set: REDIS_URL, PINGBACK_SECRET, SENTRY_DSN, TEST_ROUTES_TOKEN; not set: RESEND_WEBHOOK_SECRET, PORT',
+      'pingback APP_ENV=staging; set: REDIS_URL, PINGBACK_SECRET, SENTRY_DSN, TEST_ROUTES_TOKEN; not set: RESEND_WEBHOOK_SECRET, SLACK_SIGNING_SECRET, PORT',
     );
     for (const secret of [token, PINGBACK_SECRET, 'pw@redis']) expect(line).not.toContain(secret);
   });

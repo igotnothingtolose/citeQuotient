@@ -210,6 +210,55 @@ A webhook hears of every email the Resend account sends. Each service acts only 
 
 **A new domain has to earn its name.** Mail providers trust a domain that starts small: for the first two or three weeks send to a few of the team's own addresses and the first pilots, and look at Resend's bounce and complaint rates before adding many recipients. An address that bounces or complains is paused by itself (F6-14).
 
+### Slack for alerts (from step 14)
+
+Agencies connect their own Slack to our app and pick a channel for each project; the worker posts their alerts there. Before step 14's deploy a founder makes the app at <https://api.slack.com/apps>: one for staging, in a test workspace of ours, and later one for production, each with secrets of its own.
+
+1. **Create New App** → From a manifest → the test workspace, with this manifest and the web app's address filled in:
+
+   ```yaml
+   display_information:
+     name: CiteQuotient
+     description: Alerts when what AI answers say about your clients changes
+   features:
+     bot_user:
+       display_name: CiteQuotient
+       always_online: false
+   oauth_config:
+     redirect_urls:
+       - https://<app address>/slack/callback
+     scopes:
+       bot:
+         - chat:write
+         - chat:write.public
+         - channels:read
+         - groups:read
+   settings:
+     org_deploy_enabled: false
+     socket_mode_enabled: false
+     token_rotation_enabled: false
+   ```
+
+   The app can post, also in public channels nobody has invited it to, and list the channels there are to pick from. It cannot read a message.
+
+2. **Basic Information** → App Credentials shows the client ID, the client secret and the signing secret. The app's own tokens are not needed: each workspace gets one when it connects.
+3. Variables:
+
+   | Service            | Variable                                 | Value                                              |
+   | ------------------ | ---------------------------------------- | -------------------------------------------------- |
+   | web                | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET` | From step 2                                        |
+   | web **and** worker | `TOKEN_ENCRYPTION_KEY`                   | `openssl rand -base64 32`; the same value for both |
+   | pingback           | `SLACK_SIGNING_SECRET`                   | From step 2                                        |
+
+4. Once the pingback service is deployed with its secret: **Event Subscriptions** → Enable Events → Request URL `https://<pingback-domain>/slack/events`. Slack asks the address for a word back and shows "Verified". Under **Subscribe to bot events** add `app_uninstalled` and `tokens_revoked`, then save.
+5. Agencies outside the test workspace can connect once **Manage Distribution** → Activate Public Distribution is done. A listing in Slack's directory is not needed.
+
+Alerts by email use the Resend variables above and go out from `alerts@` at the same domain.
+
+To try the fallback on staging, remove the app from the test workspace in Slack: the Owner and the Admins get one email about it, and the next alert comes by email (section 4.7).
+
+Alerts to agencies stay off until a founder turns them on for everybody in `/admin`, after reading the false-alarm replay (decision S14-20).
+
 ### Deploying staging (after the founders approve the step)
 
 Once per machine: install the CLI (`brew install railway`); a founder signs in with `railway login`; then run `railway link` and choose the `citequotient` project and its `staging` environment.

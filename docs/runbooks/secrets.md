@@ -10,7 +10,7 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 13)
+### Today (step 14)
 
 | Variable                                                                 | web (Vercel)           | worker (Railway)                  | pingback (Railway)          | renderer (Railway)          |
 | ------------------------------------------------------------------------ | ---------------------- | --------------------------------- | --------------------------- | --------------------------- |
@@ -30,8 +30,12 @@ Least privilege: a service is given a variable only from the step that builds wh
 | `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`                                    | **never**              | optional (step 05)                | **never**                   | **never**                   |
 | `SENTRY_DSN`                                                             | deployed (web project) | deployed (worker project)         | deployed (pingback project) | deployed (renderer project) |
 | `APP_URL`                                                                | optional (invites)     | deployed (bot page, report links) | —                           | deployed                    |
-| `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | optional (step 13)                | —                           | —                           |
+| `RESEND_API_KEY`, `EMAIL_FROM`                                           | optional (invites)     | optional (steps 13 and 14)        | —                           | —                           |
 | `RESEND_WEBHOOK_SECRET`                                                  | **never**              | —                                 | optional (step 13)          | **never**                   |
+| `SLACK_CLIENT_ID`                                                        | optional (step 14)     | —                                 | —                           | —                           |
+| `SLACK_CLIENT_SECRET`                                                    | optional (step 14)     | **never**                         | **never**                   | **never**                   |
+| `SLACK_SIGNING_SECRET`                                                   | **never**              | **never**                         | optional (step 14)          | **never**                   |
+| `TOKEN_ENCRYPTION_KEY`                                                   | optional (step 14)     | optional (step 14)                | **never**                   | **never**                   |
 | `TEST_ROUTES_TOKEN`                                                      | optional               | —                                 | optional                    | optional                    |
 | `PORT`                                                                   | —                      | —                                 | optional (Railway sets it)  | 8090                        |
 | `SUPABASE_SERVICE_ROLE_KEY`                                              | **never**              | —                                 | —                           | **never**                   |
@@ -54,13 +58,14 @@ From step 10 the PDF service (`apps/renderer`) prints audit reports, and from st
 
 From step 13 the worker emails client reports through Resend. It reads `RESEND_API_KEY`, an API key of its own with sending access to the sending domain only, so that it can be rotated apart from the web app's and Supabase's (`docs/runbooks/auth.md`), and `EMAIL_FROM`, the same sender as the web app's: reports go out from `reports@` at that domain, under the agency's name and with its reply-to. The links in them start with `APP_URL`. Without the two, a deployment still makes reports and opens their links, but sends none, and the Reports page says so. The pingback service reads `RESEND_WEBHOOK_SECRET`, the signing secret of the Resend webhook that calls `https://<pingback address>/resend/events` when an email is delivered, opened, sent back or marked as spam; without it that route answers 404, and nothing is known of an email once it was sent. `docs/runbooks/deployment.md` sets both up ("Client report emails"). The PDF service prints the monthly report as it prints audits, with the variables it has.
 
+From step 14 an agency can have its alerts posted in its Slack, through a Slack app of ours. The web app reads `SLACK_CLIENT_ID` and `SLACK_CLIENT_SECRET` to connect a workspace, and encrypts the token Slack gives it with `TOKEN_ENCRYPTION_KEY` before it stores it; the worker holds the same key, opens the token when an alert is due, and posts. No other service may hold the two secrets, and no signed-in person can read a token, encrypted as it is. The pingback service reads `SLACK_SIGNING_SECRET`, with which Slack signs what it tells `https://<pingback address>/slack/events`: that a workspace removed the app or took its token back. Without the web app's three, the Alerts page says that Slack is not set up and alerts go by email; without the key on the worker they go by email too; without the signing secret the route answers 404, and the worker finds out when it next posts. `docs/runbooks/deployment.md` sets the app up ("Slack for alerts"). Alerts by email go out through Resend with the two variables above, from `alerts@` at the same domain.
+
 ### Planned
 
 | Variable                                    | Planned use                                                                                                   |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | worker when a later step needs the Supabase API; the service-role key never web (step 04 uses `DATABASE_URL`) |
 | `REDIS_URL`                                 | web once it enqueues jobs                                                                                     |
-| `TOKEN_ENCRYPTION_KEY`                      | web and worker from step 14                                                                                   |
 
 `APP_ENV` is `staging` for Vercel previews, the staging branch and Railway's staging environment, and `production` for production. A build running with `NODE_ENV=production` and no `APP_ENV` refuses to start rather than fall back to development's lenient rules.
 
@@ -73,7 +78,8 @@ Locally every service reads the one `.env.local` at the repository root, so it m
 - `PINGBACK_SECRET`, `RENDERER_TOKEN`, `TEST_ROUTES_TOKEN`: `openssl rand -hex 32` (64 characters; at least 32 are required).
 - `VERCEL_AUTOMATION_BYPASS_SECRET`: Vercel makes it (Project → Settings → Deployment Protection → Protection Bypass for Automation).
 - `RESEND_WEBHOOK_SECRET`: Resend makes it (Webhooks → the webhook → Signing Secret).
-- `TOKEN_ENCRYPTION_KEY`: `openssl rand -base64 32` (exactly 32 bytes). Changing it makes stored encrypted tokens unreadable, so rotate it only with a re-encryption step.
+- `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `SLACK_SIGNING_SECRET`: Slack makes them (api.slack.com/apps → the app → Basic Information → App Credentials).
+- `TOKEN_ENCRYPTION_KEY`: `openssl rand -base64 32` (exactly 32 bytes), the same value on the web app and the worker. Changing it makes the stored Slack tokens unreadable: every workspace falls back to email, is told so, and connects its Slack again.
 - Each environment gets its own values. Staging and production never share a secret.
 
 ## Where each secret is entered

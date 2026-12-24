@@ -93,6 +93,19 @@ const webhookSecret = z
       Buffer.from(value.slice('whsec_'.length), 'base64').length >= 16,
     "must be the webhook's signing secret from Resend: whsec_ and base64",
   );
+/** The id Slack gives an app, as its Basic Information page shows it. */
+const slackClientId = z
+  .string()
+  .trim()
+  .regex(/^\d{5,20}\.\d{5,20}$/, "must be the Slack app's client ID: two numbers with a dot between them");
+/** What Slack signs with, or knows an app by: 32 hexadecimal characters. */
+const slackSecret = z
+  .string()
+  .trim()
+  .regex(
+    /^[0-9a-f]{32}$/,
+    'must be the 32 characters that Slack shows on the Basic Information page of the app',
+  );
 /** An amount in US dollars, such as 5 or 2.50. */
 const dollars = z
   .string()
@@ -265,14 +278,14 @@ export const VARIABLES = {
   },
   RESEND_API_KEY: {
     description:
-      'Resend API key for the emails the app sends itself (invites from web, client reports from the worker); without it and EMAIL_FROM, deployments send none',
+      'Resend API key for the emails the app sends itself (invites from web, client reports and alerts from the worker); without it and EMAIL_FROM, deployments send none',
     needs: { web: 'optional', worker: 'optional' },
     secret: true,
     schema: nonEmpty,
   },
   EMAIL_FROM: {
     description:
-      'Sender of those emails, at the domain verified in Resend, e.g. "Name <invites@mail.example.com>"; client reports go out from reports@ at the same domain, under the agency\'s name',
+      'Sender of those emails, at the domain verified in Resend, e.g. "Name <invites@mail.example.com>"; client reports go out from reports@ at the same domain, under the agency\'s name, and alerts from alerts@',
     needs: { web: 'optional', worker: 'optional' },
     secret: false,
     schema: mailbox,
@@ -298,10 +311,33 @@ export const VARIABLES = {
     secret: false,
     schema: httpUrl,
   },
+  SLACK_CLIENT_ID: {
+    description:
+      'Client ID of our Slack app, for agencies that connect their Slack; without it, its secret and TOKEN_ENCRYPTION_KEY, the Alerts page says that Slack is not set up',
+    needs: { web: 'optional' },
+    secret: false,
+    schema: slackClientId,
+  },
+  SLACK_CLIENT_SECRET: {
+    description: 'Client secret of our Slack app: the web app trades the code of an installation with it',
+    needs: { web: 'optional' },
+    forbiddenIn: ['worker', 'pingback', 'renderer'],
+    secret: true,
+    schema: slackSecret,
+  },
+  SLACK_SIGNING_SECRET: {
+    description:
+      'Signing secret of our Slack app: Slack signs what it tells the pingback service with it, such as that the app was removed; without it that route answers 404',
+    needs: { pingback: 'optional' },
+    forbiddenIn: ['web', 'worker', 'renderer'],
+    secret: true,
+    schema: slackSecret,
+  },
   TOKEN_ENCRYPTION_KEY: {
-    description: 'Key that encrypts stored tokens such as Slack tokens',
-    needs: {},
-    plannedUse: 'web and worker from step 14',
+    description:
+      'Key that encrypts the Slack tokens of workspaces in the database; the web app and the worker hold the same value',
+    needs: { web: 'optional', worker: 'optional' },
+    forbiddenIn: ['pingback', 'renderer'],
     secret: true,
     schema: base64Key32,
   },
