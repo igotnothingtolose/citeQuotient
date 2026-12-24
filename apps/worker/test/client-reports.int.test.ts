@@ -1,6 +1,6 @@
 import { clientReportPdfObjectKey, MemoryRawStore } from '@cq/adapters';
 import { reportLinkPath, weekKey, type Engine, type StoredBrand } from '@cq/core';
-import { cancelStoppedDeliveries, computeMetricWeek } from '@cq/db/pipeline';
+import { computeMetricWeek } from '@cq/db/pipeline';
 import {
   DATABASE_URL,
   asUser,
@@ -11,6 +11,7 @@ import {
   fillPrompt,
   fillWorkspace,
   inRolledBackTransaction,
+  setReportsAside,
   webCitation,
   type FilledRun,
   type Tx,
@@ -106,9 +107,7 @@ interface World {
  * November; PipeLoop comes first in most answers, and the client gains in November.
  */
 async function start(tx: Tx, world: World = {}) {
-  await tx`set transaction isolation level repeatable read`;
-  await tx`update public.projects set status = 'archived' where status <> 'archived'`;
-  await cancelStoppedDeliveries(tx);
+  await setReportsAside(tx);
   const priya = await createUser(tx, 'priya', { confirmed: true });
   const ws = await createWorkspace(tx, priya, 'agency', 'Northlight Digital', 'growth');
   const rows = await fillWorkspace(tx, priya, ws.id, { invite: false });
@@ -173,7 +172,7 @@ async function start(tx: Tx, world: World = {}) {
     });
     await computeMetricWeek(tx, project.projectId, weekKey(at(`${day}T06:00:00`)), SEVEN);
   }
-  await tx`delete from public.metric_requests`;
+  await tx`delete from public.metric_requests where project_id = ${project.projectId}`;
   await tx`
     insert into public.report_schedules (workspace_id, project_id, kind, enabled, send_on, hold, since)
     values (${ws.id}, ${project.projectId}, 'monthly', true, 'first_of_month', ${world.hold ?? false},

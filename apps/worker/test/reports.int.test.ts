@@ -7,6 +7,7 @@ import {
   fillReports,
   fillWorkspace,
   inRolledBackTransaction,
+  setReportsAside,
   type Tx,
 } from '@cq/db/testing';
 import type { EmailMessage, SendOutcome } from '@cq/emails/transport';
@@ -38,10 +39,7 @@ const REFUSED: SendOutcome = {
 
 /** An agency whose client's November report went to its marketing head. */
 async function start(tx: Tx, options: { readonly answers?: SendOutcome[]; readonly mail?: boolean } = {}) {
-  // What other suites commit from here on stays out of this transaction's sight.
-  await tx`set transaction isolation level repeatable read`;
-  await tx`update public.report_recipients set told_at = now() where paused is not null and told_at is null`;
-  await tx`update public.projects set status = 'archived' where status <> 'archived'`;
+  await setReportsAside(tx);
   const priya = await createUser(tx, 'priya', { confirmed: true });
   const ws = await createWorkspace(tx, priya, 'agency', 'Northlight Digital', 'growth');
   const { projectId } = await fillWorkspace(tx, priya, ws.id, { invite: false });

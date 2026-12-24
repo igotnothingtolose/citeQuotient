@@ -533,6 +533,22 @@ export async function fillReport(
 }
 
 /**
+ * Sets aside the reports a database already holds, so that a look at what is due finds a test's own and
+ * nothing else; what other suites commit from here on stays out of this transaction's sight. Only rows
+ * of reports are touched: two suites that each changed every project would wait for one another.
+ */
+export async function setReportsAside(tx: Tx): Promise<void> {
+  await tx`set transaction isolation level repeatable read`;
+  await tx`update public.report_schedules set enabled = false where enabled`;
+  await tx`update public.report_recipients set told_at = now() where paused is not null and told_at is null`;
+  await tx`
+    update public.client_reports set state = 'failed', failure = 'went_wrong', claimed_at = null
+    where state = 'preparing'`;
+  await tx`update public.client_reports set pdf_state = 'failed', pdf_claimed_at = null where pdf_state = 'pending'`;
+  await tx`update public.report_deliveries set state = 'cancelled' where state = 'due'`;
+}
+
+/**
  * Step 13's rows for one project, as its members and the worker leave them: a monthly schedule, one
  * recipient, a report that went out to them, and the live view's link.
  */

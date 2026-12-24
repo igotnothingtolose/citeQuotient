@@ -30,6 +30,7 @@ import {
   fillReport,
   fillWorkspace,
   inRolledBackTransaction,
+  setReportsAside,
   type Tx,
 } from './support';
 
@@ -48,10 +49,7 @@ const DAY_MS = 24 * HOUR_MS;
 const FIRST = at('12-01T01:30:00');
 
 async function start(tx: Tx) {
-  // What other suites commit from here on stays out of this transaction's sight.
-  await tx`set transaction isolation level repeatable read`;
-  await tx`update public.projects set status = 'archived' where status <> 'archived'`;
-  await cancelStoppedDeliveries(tx);
+  await setReportsAside(tx);
   const priya = await createUser(tx, 'priya', { confirmed: true });
   const ws = await createWorkspace(tx, priya, 'agency', 'Northlight Digital', 'growth');
   const { projectId, promptId } = await fillWorkspace(tx, priya, ws.id, { invite: false });
@@ -365,15 +363,15 @@ describe('a report is made by one worker at a time (F6-07)', () => {
 
   it('after the period’s last answers are in and read, for a day at most', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
-      const { schedule, check, file } = await start(tx);
+      const { project, schedule, check, file } = await start(tx);
       await schedule('monthly', 'first_of_month');
       const { checkId } = await check('11-30T23:00:00', { open: true });
       await file(FIRST);
       expect(await claimReport(tx, FIRST)).toBeNull();
       await tx`update public.checks set status = 'complete', closed_at = now() where id = ${checkId}`;
-      await tx`update public.extractions set status = 'pending_llm'`;
+      await tx`update public.extractions set status = 'pending_llm' where project_id = ${project.projectId}`;
       // Asked for by the database, whose clock is not this test's.
-      await tx`delete from public.metric_requests`;
+      await tx`delete from public.metric_requests where project_id = ${project.projectId}`;
       expect(await claimReport(tx, FIRST)).toBeNull();
       expect(await claimReport(tx, plus(FIRST, DAY_MS))).toMatchObject({ attempt: 1 });
     });
@@ -411,7 +409,9 @@ describe('a report is made by one worker at a time (F6-07)', () => {
       expect(await endLostReports(tx, now, failures)).toBe(1);
       expect(await reports()).toMatchObject([{ state: 'failed', failure: 'went_wrong', claimed_at: null }]);
 
-      await tx`update public.client_reports set state = 'preparing', failure = null, attempts = 0`;
+      await tx`
+        update public.client_reports set state = 'preparing', failure = null, attempts = 0
+        where project_id = ${project.projectId}`;
       await tx`update public.projects set status = 'paused' where id = ${project.projectId}`;
       expect(await claimReport(tx, now)).toBeNull();
       expect(await endLostReports(tx, now, failures)).toBe(1);
@@ -478,7 +478,7 @@ describe('what is stored of a made report (F6-03, F6-08)', () => {
       expect(await publishReport(tx, job, MADE, FIRST)).toBe('held');
       expect(await reports()).toMatchObject([{ state: 'held', hold: false }]);
 
-      await tx`update public.client_reports set state = 'preparing', claimed_at = ${FIRST}`;
+      await tx`update public.client_reports set state = 'preparing', claimed_at = ${FIRST} where id = ${job.id}`;
       await reader('meera');
       expect(await publishReport(tx, job, MADE, FIRST)).toBe('released');
       expect(await reports()).toMatchObject([{ state: 'released', released_by: null, pdf_state: 'pending' }]);
