@@ -210,6 +210,17 @@ describe('who gets them (F6-06, F6-14)', () => {
     });
   });
 
+  it('knows every region’s time zone', async () => {
+    const [zones] = await sql<{ all: number; known: number }[]>`
+      select count(*)::int as all, count(private.region_time_zone(z.name))::int as known
+      from pg_catalog.pg_timezone_names z
+      where z.name = 'UTC'
+        or split_part(z.name, '/', 1) in ('Africa', 'America', 'Antarctica', 'Arctic', 'Asia', 'Atlantic',
+                                          'Australia', 'Europe', 'Indian', 'Pacific')`;
+    expect(zones!.all).toBeGreaterThan(300);
+    expect(zones!.known).toBe(zones!.all);
+  });
+
   it('refuses what it could not send to, and says why', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const a = await agency(tx);
@@ -862,7 +873,7 @@ describe('the live view’s link (F6-12)', () => {
         select passcode_tries, passcode_locked_until from public.client_links where id = ${id}`;
       expect(row).toEqual({ passcode_tries: 0, passcode_locked_until: null });
     });
-  }, 20_000);
+  });
 });
 
 describe('branding and files (F6-01, SP-33)', () => {

@@ -38,8 +38,6 @@ afterAll(() => sql.end());
 
 const at = (time: string) => new Date(`2026-${time}Z`);
 const MINUTE_MS = 60_000;
-/** For the tests that fill nine weeks, or several projects: CI's runner takes its time. */
-const LONG_MS = 60_000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
 /** 7:00 and 9:00 in India on 1 December. */
 const SEVEN = at('12-01T01:30:00');
@@ -264,119 +262,111 @@ const fromFacts = (facts: string[]) => ({
 });
 
 describe('a monthly report, from its schedule to its reader', () => {
-  it(
-    'is made at 7:00 of the stored numbers, printed, and emailed at 9:00 in the agency’s name',
-    async () => {
-      await inRolledBackTransaction(sql, async (tx) => {
-        const { look, row, report, deliveries, clock, sent, printed, store } = await start(tx, {
-          days: EVERY,
-        });
-        await clock(new Date(SEVEN.getTime() - MINUTE_MS));
-        expect(await look()).toEqual(NOTHING);
-        await clock(SEVEN);
-        expect(await look()).toMatchObject({ filed: 1, made: 1, sent: 0 });
+  it('is made at 7:00 of the stored numbers, printed, and emailed at 9:00 in the agency’s name', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { look, row, report, deliveries, clock, sent, printed, store } = await start(tx, {
+        days: EVERY,
+      });
+      await clock(new Date(SEVEN.getTime() - MINUTE_MS));
+      expect(await look()).toEqual(NOTHING);
+      await clock(SEVEN);
+      expect(await look()).toMatchObject({ filed: 1, made: 1, sent: 0 });
 
-        const made = await report();
-        expect(made).toMatchObject({
-          kind: 'monthly',
-          title: 'November 2026 report',
-          client: 'Corvana CRM',
-          from: '2026-11-01',
-          to: '2026-12-01',
-          soFar: false,
-          baseline: false,
-          madeAt: SEVEN.toISOString(),
-        });
-        const stored = await row();
-        expect(stored).toMatchObject({
-          state: 'released',
-          trigger: 'schedule',
-          released_by: null,
-          baseline: false,
-          agency_path: 'northlight',
-        });
-        expect(readReportBranding(stored.branding)).toMatchObject({
-          owner: 'agency',
-          name: 'Northlight',
-          sender: 'Northlight Reports',
-          replyTo: 'hello@northlight.example',
-          accent: '#1f4d8f',
-        });
+      const made = await report();
+      expect(made).toMatchObject({
+        kind: 'monthly',
+        title: 'November 2026 report',
+        client: 'Corvana CRM',
+        from: '2026-11-01',
+        to: '2026-12-01',
+        soFar: false,
+        baseline: false,
+        madeAt: SEVEN.toISOString(),
+      });
+      const stored = await row();
+      expect(stored).toMatchObject({
+        state: 'released',
+        trigger: 'schedule',
+        released_by: null,
+        baseline: false,
+        agency_path: 'northlight',
+      });
+      expect(readReportBranding(stored.branding)).toMatchObject({
+        owner: 'agency',
+        name: 'Northlight',
+        sender: 'Northlight Reports',
+        replyTo: 'hello@northlight.example',
+        accent: '#1f4d8f',
+      });
 
-        // Printed from the page its client opens, and kept under a name nobody can guess.
-        await clock(new Date(SEVEN.getTime() + MINUTE_MS));
-        if (printed.length === 0) expect(await look()).toMatchObject({ printed: 1 });
-        const path = reportLinkPath('northlight', stored.token as string);
-        expect(printed).toEqual([path]);
-        const key = clientReportPdfObjectKey(stored.token as string);
-        expect(await row()).toMatchObject({ pdf_state: 'ready', pdf_key: key, pdf_bytes: PDF.byteLength });
-        expect((await store.getFile(key))?.contentType).toBe('application/pdf');
-        expect(sent).toEqual([]);
+      // Printed from the page its client opens, and kept under a name nobody can guess.
+      await clock(new Date(SEVEN.getTime() + MINUTE_MS));
+      if (printed.length === 0) expect(await look()).toMatchObject({ printed: 1 });
+      const path = reportLinkPath('northlight', stored.token as string);
+      expect(printed).toEqual([path]);
+      const key = clientReportPdfObjectKey(stored.token as string);
+      expect(await row()).toMatchObject({ pdf_state: 'ready', pdf_key: key, pdf_bytes: PDF.byteLength });
+      expect((await store.getFile(key))?.contentType).toBe('application/pdf');
+      expect(sent).toEqual([]);
 
-        await clock(new Date(NINE.getTime() - 1_000));
-        expect(await look()).toMatchObject({ sent: 0 });
-        await clock(NINE);
-        expect(await look()).toMatchObject({ sent: 1 });
-        expect(await look()).toMatchObject({ sent: 0 });
+      await clock(new Date(NINE.getTime() - 1_000));
+      expect(await look()).toMatchObject({ sent: 0 });
+      await clock(NINE);
+      expect(await look()).toMatchObject({ sent: 1 });
+      expect(await look()).toMatchObject({ sent: 0 });
 
-        const [reader] = await tx<{ unsubscribe_token: string }[]>`
+      const [reader] = await tx<{ unsubscribe_token: string }[]>`
         select unsubscribe_token from public.report_recipients where email = 'meera@corvana.example'`;
-        const [delivery] = await deliveries();
-        expect(sent).toHaveLength(1);
-        const { message, key: once } = sent[0]!;
-        expect(message).toMatchObject({
-          to: 'meera@corvana.example',
-          subject: 'Your November AI visibility report for Corvana CRM',
-          fromName: 'Northlight Reports',
-          mailbox: 'reports',
-          replyTo: 'hello@northlight.example',
-          headers: {
-            'List-Unsubscribe': `<https://app.example.com/u/${reader!.unsubscribe_token}/one-click>`,
-            'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-          },
-          attachments: [{ filename: 'Corvana CRM - November 2026 report.pdf', content: PDF }],
-          tags: { delivery: delivery!.id },
-        });
-        expect(once).toBe(`report-delivery/${delivery!.id as string}`);
-        expect(message.text).toContain('Hi Meera Rao, your November report is ready.');
-        expect(message.text).toContain(`https://app.example.com${path}`);
-        expect(message.text).toContain(`https://app.example.com/u/${reader!.unsubscribe_token}`);
-        expect(message.text).toContain('The same report is attached as a PDF.');
-        // Nothing of ours, in the email or in what is stored for the pages (F6-15).
-        expect(JSON.stringify([message.subject, message.html, message.text, message.fromName])).not.toMatch(
-          /citequotient/i,
-        );
-        expect(JSON.stringify([stored.report, stored.branding])).not.toMatch(/citequotient/i);
-        expect(await deliveries()).toMatchObject([
-          { state: 'sent', sent_at: NINE, provider_id: 'email-1', with_pdf: true, failure: null },
-        ]);
+      const [delivery] = await deliveries();
+      expect(sent).toHaveLength(1);
+      const { message, key: once } = sent[0]!;
+      expect(message).toMatchObject({
+        to: 'meera@corvana.example',
+        subject: 'Your November AI visibility report for Corvana CRM',
+        fromName: 'Northlight Reports',
+        mailbox: 'reports',
+        replyTo: 'hello@northlight.example',
+        headers: {
+          'List-Unsubscribe': `<https://app.example.com/u/${reader!.unsubscribe_token}/one-click>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
+        attachments: [{ filename: 'Corvana CRM - November 2026 report.pdf', content: PDF }],
+        tags: { delivery: delivery!.id },
       });
-    },
-    LONG_MS,
-  );
+      expect(once).toBe(`report-delivery/${delivery!.id as string}`);
+      expect(message.text).toContain('Hi Meera Rao, your November report is ready.');
+      expect(message.text).toContain(`https://app.example.com${path}`);
+      expect(message.text).toContain(`https://app.example.com/u/${reader!.unsubscribe_token}`);
+      expect(message.text).toContain('The same report is attached as a PDF.');
+      // Nothing of ours, in the email or in what is stored for the pages (F6-15).
+      expect(JSON.stringify([message.subject, message.html, message.text, message.fromName])).not.toMatch(
+        /citequotient/i,
+      );
+      expect(JSON.stringify([stored.report, stored.branding])).not.toMatch(/citequotient/i);
+      expect(await deliveries()).toMatchObject([
+        { state: 'sent', sent_at: NINE, provider_id: 'email-1', with_pdf: true, failure: null },
+      ]);
+    });
+  });
 
-  it(
-    'counts what the answers say, the same as the metric layer does (SP-34)',
-    async () => {
-      await inRolledBackTransaction(sql, async (tx) => {
-        const { look, report } = await start(tx, { days: EVERY });
-        await look();
-        const made = (await report()) as Extract<ClientReport, { kind: 'monthly' }>;
-        // 3 questions, 4 engines, 3 runs, 4 Thursdays; the question that names the client is apart (F2-04).
-        const mentions = made.metrics.find((metric) => metric.metric === 'mention_rate')!;
-        // The first question on all 12 runs, and ChatGPT's 3 on each of the other two: 18 of 36 answers.
-        expect(mentions.now.text).toBe('50.0%');
-        // In October Gemini alone, on the first question: 3 of 36.
-        expect(mentions.before?.text).toBe('8.3%');
-        expect(JSON.stringify(made)).toContain('144');
-        // Won: the first question on three more engines, and the other two on ChatGPT.
-        expect(made.moves).toMatchObject({ won: 5, lost: 0 });
-        expect(JSON.stringify(made)).toContain('₹499');
-        expect(made.evidence.length).toBeGreaterThan(0);
-      });
-    },
-    LONG_MS,
-  );
+  it('counts what the answers say, the same as the metric layer does (SP-34)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { look, report } = await start(tx, { days: EVERY });
+      await look();
+      const made = (await report()) as Extract<ClientReport, { kind: 'monthly' }>;
+      // 3 questions, 4 engines, 3 runs, 4 Thursdays; the question that names the client is apart (F2-04).
+      const mentions = made.metrics.find((metric) => metric.metric === 'mention_rate')!;
+      // The first question on all 12 runs, and ChatGPT's 3 on each of the other two: 18 of 36 answers.
+      expect(mentions.now.text).toBe('50.0%');
+      // In October Gemini alone, on the first question: 3 of 36.
+      expect(mentions.before?.text).toBe('8.3%');
+      expect(JSON.stringify(made)).toContain('144');
+      // Won: the first question on three more engines, and the other two on ChatGPT.
+      expect(made.moves).toMatchObject({ won: 5, lost: 0 });
+      expect(JSON.stringify(made)).toContain('₹499');
+      expect(made.evidence.length).toBeGreaterThan(0);
+    });
+  });
 
   it('goes at 9:00 on each reader’s own clock', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
@@ -487,25 +477,21 @@ describe('the summary a model writes (F6-08, F6-09)', () => {
     });
   });
 
-  it(
-    'gives way when it is no list of sentences, or when there is no model to ask',
-    async () => {
-      for (const [replies, instead, calls] of [
-        [[() => ({ text: 'Well.' }), () => 'Well.'], 'form', 2],
-        [[new Error('overloaded')], 'no_model', 0],
-        [[], 'no_model', 0],
-      ] as const)
-        await inRolledBackTransaction(sql, async (tx) => {
-          const writer = replies.length > 0 ? new Writer([...replies]) : undefined;
-          const { look, report, project } = await start(tx, { writer });
-          await look();
-          expect((await report()).summary).toMatchObject({ by: 'template', instead });
-          const metered = await tx`select 1 from public.usage_events where project_id = ${project.projectId}`;
-          expect(metered).toHaveLength(calls);
-        });
-    },
-    LONG_MS,
-  );
+  it('gives way when it is no list of sentences, or when there is no model to ask', async () => {
+    for (const [replies, instead, calls] of [
+      [[() => ({ text: 'Well.' }), () => 'Well.'], 'form', 2],
+      [[new Error('overloaded')], 'no_model', 0],
+      [[], 'no_model', 0],
+    ] as const)
+      await inRolledBackTransaction(sql, async (tx) => {
+        const writer = replies.length > 0 ? new Writer([...replies]) : undefined;
+        const { look, report, project } = await start(tx, { writer });
+        await look();
+        expect((await report()).summary).toMatchObject({ by: 'template', instead });
+        const metered = await tx`select 1 from public.usage_events where project_id = ${project.projectId}`;
+        expect(metered).toHaveLength(calls);
+      });
+  });
 });
 
 describe('a report that cannot be made', () => {
@@ -559,27 +545,23 @@ describe('the PDF', () => {
     });
   });
 
-  it(
-    'is done without when it cannot be printed: the link goes alone',
-    async () => {
-      for (const print of [null, () => Promise.reject(new Error('the PDF service answered HTTP 502'))])
-        await inRolledBackTransaction(sql, async (tx) => {
-          const { look, row, clock, sent, deliveries } = await start(tx, { print });
-          const quietly = () => look().catch(() => null);
-          for (let minutes = 0; minutes <= 6; minutes += 2) {
-            await clock(new Date(SEVEN.getTime() + minutes * MINUTE_MS));
-            await quietly();
-          }
-          expect(await row()).toMatchObject({ pdf_state: 'failed' });
-          await clock(NINE);
-          expect(await look()).toMatchObject({ sent: 1 });
-          expect(sent[0]!.message.attachments).toBeUndefined();
-          expect(sent[0]!.message.text).not.toContain('attached');
-          expect(await deliveries()).toMatchObject([{ state: 'sent', with_pdf: false }]);
-        });
-    },
-    LONG_MS,
-  );
+  it('is done without when it cannot be printed: the link goes alone', async () => {
+    for (const print of [null, () => Promise.reject(new Error('the PDF service answered HTTP 502'))])
+      await inRolledBackTransaction(sql, async (tx) => {
+        const { look, row, clock, sent, deliveries } = await start(tx, { print });
+        const quietly = () => look().catch(() => null);
+        for (let minutes = 0; minutes <= 6; minutes += 2) {
+          await clock(new Date(SEVEN.getTime() + minutes * MINUTE_MS));
+          await quietly();
+        }
+        expect(await row()).toMatchObject({ pdf_state: 'failed' });
+        await clock(NINE);
+        expect(await look()).toMatchObject({ sent: 1 });
+        expect(sent[0]!.message.attachments).toBeUndefined();
+        expect(sent[0]!.message.text).not.toContain('attached');
+        expect(await deliveries()).toMatchObject([{ state: 'sent', with_pdf: false }]);
+      });
+  });
 
   it('is waited for when storage does not hand it over, but not for ever', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
