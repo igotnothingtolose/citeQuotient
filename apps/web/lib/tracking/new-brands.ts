@@ -1,3 +1,4 @@
+import { readsLike } from '@cq/alerts/names';
 import {
   NEW_BRAND_PROMPTS,
   NEW_RIVAL_PREVIOUS_SHARE,
@@ -68,23 +69,6 @@ const PUBLISHERS: Readonly<Partial<Record<SourceKind, string>>> = {
   community: 'community site',
 } satisfies Record<PublisherKind, string>;
 
-const squeezed = (name: string): string => fold(name).replace(/[^\p{L}\p{M}\p{N}]/gu, '');
-const wordsOf = (name: string): string[] => fold(name).split(/\s+/).filter(Boolean);
-
-/**
- * Whether a name is one of the brand's written together or apart ("Pipe-Loop"), or its own name cut
- * short ("Kestrel" of Kestrel Sales).
- */
-function readsLike(name: string, brand: TrackedBrand): boolean {
-  const joined = squeezed(name);
-  if (joined.length < 3) return false;
-  if ([brand.name, ...brand.aliases.map((alias) => alias.alias)].some((known) => squeezed(known) === joined))
-    return true;
-  const words = wordsOf(name);
-  const own = wordsOf(brand.name);
-  return words.length < own.length && words.every((word, index) => own[index] === word);
-}
-
 /** The tracked brand a name probably belongs to, and what says so. */
 function likelyBrand(
   count: Pick<NewBrandCount, 'name' | 'counts_for' | 'site'>,
@@ -96,7 +80,9 @@ function likelyBrand(
     return { brand: counted, why: `Contains ${counted.name}’s name, so its answers count for it today` };
   const owner = byId(count.site?.brand_id ?? null);
   if (owner && count.site) return { brand: owner, why: `${count.site.site} is ${owner.name}’s website` };
-  const alike = brands.find((brand) => readsLike(count.name, brand));
+  const alike = brands.find((brand) =>
+    readsLike(count.name, { name: brand.name, aliases: brand.aliases.map((alias) => alias.alias) }),
+  );
   return alike ? { brand: alike, why: `Reads like ${alike.name}` } : null;
 }
 

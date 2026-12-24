@@ -6,10 +6,13 @@ import {
   engineDesignEffect,
   judgeDailySov,
   judgeSov,
+  modelShift,
+  storedLabelCounts,
   weekKey,
   type AlertCadence,
   type Engine,
   type MetricRow,
+  type ModelShift,
   type NoiseParams,
   type SovCheck,
   type SovJudgement,
@@ -104,39 +107,38 @@ export function sovSeries(
 /** What an engine did this week that no brand did (SP-36, F7-09). */
 export interface EngineMove {
   readonly engine: Engine;
-  /** Its model labels now and the week before, when they differ or when it shows two. */
-  readonly labels: readonly string[];
-  readonly previous: readonly string[];
+  /** The model it answers with now, when that is another one than the week before. */
+  readonly model: ModelShift | null;
   /** Which way every tracked brand moved on it at once, if they did. */
   readonly moved: 'up' | 'down' | null;
 }
 
-const texts = (value: unknown): string[] =>
-  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
-
 /** The engines whose model or whose every brand moved, and whether every brand moved over all of them. */
-export function engineMoves(rows: readonly MetricRow[]): {
-  readonly engines: readonly EngineMove[];
-  readonly overall: boolean;
-} {
-  const own = rows.filter((row) => row.grain === 'week');
+export function engineMoves(
+  rows: readonly MetricRow[],
+  week: string,
+  noise: NoiseParams,
+): { readonly engines: readonly EngineMove[]; readonly overall: boolean } {
+  const weekly = rows.filter((row) => row.grain === 'week');
+  const before = [...new Set(weekly.map((row) => row.week))]
+    .filter((each) => each < week)
+    .sort()
+    .at(-1);
+  const moved = weekly.filter((row) => row.week === week && row.metric === 'brands_moved');
   const engines = ENGINES.flatMap((engine): EngineMove[] => {
-    const at = own.filter((row) => row.engine === engine);
-    const labels = at.find(
-      (row) => row.metric === 'model_label_changed' || row.metric === 'model_two_labels',
-    );
-    const moved = at.find((row) => row.metric === 'brands_moved');
-    if (!labels && !moved) return [];
-    return [
-      {
-        engine,
-        labels: texts(labels?.detail?.labels),
-        previous: texts(labels?.detail?.previous),
-        moved: moved ? (moved.detail?.direction === 'up' ? 'up' : 'down') : null,
-      },
-    ];
+    const model =
+      before === undefined
+        ? null
+        : modelShift(
+            storedLabelCounts(weekly, week, engine),
+            storedLabelCounts(weekly, before, engine),
+            engineDesignEffect(noise, engine),
+          );
+    const own = moved.find((row) => row.engine === engine);
+    if (!model && !own) return [];
+    return [{ engine, model, moved: own ? (own.detail?.direction === 'up' ? 'up' : 'down') : null }];
   });
-  return { engines, overall: own.some((row) => row.metric === 'brands_moved' && row.engine === null) };
+  return { engines, overall: moved.some((row) => row.engine === null) };
 }
 
 /** `held`: judged, but the engine changed under it, so nothing is said of it (F7-09). */

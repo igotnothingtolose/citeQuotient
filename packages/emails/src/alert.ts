@@ -33,7 +33,7 @@ export function alertEmail(input: AlertEmailInput): EmailContent {
   const subject = oneLine(input.subject);
   const product = oneLine(input.productName);
   const more = input.more > 0 ? `${input.more} more in your inbox` : null;
-  const why = `You get this because alerts for ${input.items.length === 1 ? 'this client' : 'these clients'} go to you.`;
+  const why = 'You get this because you are on the list for these alerts.';
   const manage = 'Manage alerts';
 
   const text = [

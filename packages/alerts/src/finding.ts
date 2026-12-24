@@ -74,9 +74,10 @@ export type WrongFactFacts = z.infer<typeof wrongFactFacts>;
 const engineChangedFacts = z.object({
   ...found,
   engine,
-  /** The model labels the engine showed in this check and in the week before; none when it shows none. */
-  labels: z.array(z.string()),
-  previous: z.array(z.string()),
+  /** The label that grew, its part of the answers now and the week before, and the label it took over from. */
+  model: z
+    .object({ label: z.string(), now: z.number(), before: z.number(), previous: z.string() })
+    .nullable(),
   /** Which way every tracked brand moved on it at once, if they did: up in one project and down in another is mixed. */
   moved: z.enum(['up', 'down', 'mixed']).nullable(),
   /** The projects whose share-of-voice alerts were held for it. */

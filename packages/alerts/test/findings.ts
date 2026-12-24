@@ -81,8 +81,7 @@ export const engineChanged = (
   facts: {
     ...found(over),
     engine: 'gemini',
-    labels: ['4 Hydrogen'],
-    previous: ['3.5 Flash-Lite'],
+    model: { label: '4 Hydrogen', now: 1, before: 0, previous: '3.5 Flash-Lite' },
     moved: null,
     projects: [{ id: 'p1', name: 'Corvana CRM' }],
     ...over,

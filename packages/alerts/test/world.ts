@@ -177,6 +177,8 @@ export function checkToJudge(
     project: PROJECT,
     client: CLIENT,
     rivals: RIVALS,
+    brands: BRANDS.map((brand) => ({ ...brand, aliases: [] })),
+    ignored: [],
     cadence,
     check: cadence === 'weekly' ? weekKey(dayStart(last)) : last,
     on: last,

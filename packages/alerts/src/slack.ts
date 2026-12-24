@@ -42,12 +42,12 @@ export function slackContent(
 ): SlackContent {
   const at = (path: string): string => `${to.appUrl}${path}`;
   const inbox = at(`/w/${to.workspace}${INBOX_PATH}`);
-  const itemText = (item: MessageItem): string =>
-    [
-      `*${plain(item.head)}*`,
-      `${plain(item.text)}${item.ask ? ` *${plain(item.ask)}*` : ''}`,
-      item.links.map(({ label, path }) => link(at(path), label)).join('  ·  '),
-    ].join('\n');
+  const itemText = (item: MessageItem): string => {
+    const said = `*${plain(item.head)}*\n${plain(item.text)}${item.ask ? ` *${plain(item.ask)}*` : ''}`;
+    const links = item.links.map(({ label, path }) => link(at(path), label)).join('  ·  ');
+    // What is too long loses its end, and never a link.
+    return `${cutText(said, SECTION_CHARS - links.length - 1)}\n${links}`;
+  };
   return {
     text: cutText(
       slackEscape(

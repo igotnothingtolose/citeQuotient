@@ -9,6 +9,7 @@ export * from './wrong-facts';
 export * from './judge';
 export * from './settle';
 export * from './words';
+export * from './names';
 export * from './order';
 export * from './message';
 export * from './slack';

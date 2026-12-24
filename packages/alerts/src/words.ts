@@ -237,11 +237,18 @@ const WRONG: Readonly<Record<FactField, string>> = {
   other: 'fact',
 };
 
+/** The lines a claim goes against, three at most: which one is meant shows on the facts sheet. */
+const sheetWords = (lines: readonly string[]): string =>
+  listWords([
+    ...lines.slice(0, 3).map((line) => quoted(line)),
+    ...(lines.length > 3 ? [plural(lines.length - 3, 'more line')] : []),
+  ]);
+
 function factWords(facts: WrongFactFacts, place: AlertPlace, told: Telling): AlertWords {
   const engine = ENGINE_NAMES[facts.engine];
   const plain = facts.field === 'price' || facts.field === 'plan' ? priceWords(facts) : foundedWords(facts);
   const says = plain?.says ?? quoted(facts.quote || facts.claim);
-  const sheet = plain?.sheet ?? listWords(facts.sheet.map((line) => quoted(line.value)));
+  const sheet = plain?.sheet ?? sheetWords(facts.sheet.map((line) => line.value));
   // "Google AI Overviews say", "ChatGPT says".
   const verb = facts.engine === 'ai_overview' ? 'say' : 'says';
   const also = told === 'worse' ? ', on more prompts than before' : '';
@@ -266,22 +273,21 @@ function factWords(facts: WrongFactFacts, place: AlertPlace, told: Telling): Ale
 
 const MOVED = { up: 'rose', down: 'fell', mixed: 'moved' } as const;
 
+/** One model in place of another, or a growing part of the answers from one of several. */
+function modelWords(model: NonNullable<EngineChangedFacts['model']>): string {
+  const label = quoted(model.label, 80);
+  return model.now >= 0.9 && model.before <= 0.1
+    ? `its model label changed from ${quoted(model.previous, 80)} to ${label}.`
+    : `its answers labelled ${label} went from ${percent(model.before)} to ${percent(model.now)} in a week.`;
+}
+
 function engineChangedWords(facts: EngineChangedFacts, place: AlertPlace): AlertWords {
   const engine = ENGINE_NAMES[facts.engine];
-  const list = (labels: readonly string[]) => listWords(labels.map((label) => quoted(label, 80)));
-  const changed =
-    facts.labels.length > 0 && facts.previous.length > 0 && facts.labels.join() !== facts.previous.join();
-  const what = changed
-    ? `its model label changed from ${list(facts.previous)} to ${list(facts.labels)}.`
-    : facts.labels.length > 1
-      ? `it answered with ${facts.labels.length} model labels, ${list(facts.labels)}.`
-      : 'every tracked brand moved the same way at once, so the engine most likely changed.';
+  const what = facts.model
+    ? modelWords(facts.model)
+    : 'every tracked brand moved the same way at once, so the engine most likely changed.';
   const moved =
-    facts.moved === null
-      ? ''
-      : changed || facts.labels.length > 1
-        ? ` Every tracked brand ${MOVED[facts.moved]} on it in the same check.`
-        : '';
+    facts.model && facts.moved ? ` Every tracked brand ${MOVED[facts.moved]} on it in the same check.` : '';
   const projects = facts.projects.map((project) => project.name);
   const held = projects.length > 3 ? plural(projects.length, 'project') : listWords(projects);
   const [only] = facts.projects;

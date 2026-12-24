@@ -169,10 +169,12 @@ describe('an engine’s note (F7-09)', () => {
     });
   });
 
-  it('says so when the engine answered with two models', () => {
-    const note = engineChanged({ labels: ['a', 'b'], previous: ['a', 'b'] });
-    expect(alertWords(note, { workspace: WORKSPACE, project: null }).text).toMatch(
-      /^it answered with 2 model labels, “a” and “b”\./,
+  it('says how much of the answers moved, when another model took over a part of them', () => {
+    const note = engineChanged({
+      model: { label: '4 Hydrogen', now: 0.4, before: 0.05, previous: '3.5 Flash-Lite' },
+    });
+    expect(alertWords(note, { workspace: WORKSPACE, project: null }).text).toBe(
+      'its answers labelled “4 Hydrogen” went from 5% to 40% in a week. Share-of-voice alerts were held for Corvana CRM in this check.',
     );
   });
 });
@@ -206,8 +208,13 @@ describe('in Slack (F7-06, SP-30)', () => {
   });
 
   it('keeps a storm within Slack’s limits and points to the rest', () => {
+    const sheet = Array.from({ length: 50 }, (_, index) => ({
+      id: `f${index}`,
+      field: 'other' as const,
+      value: `${index} ${'z&'.repeat(240)}`,
+    }));
     const storm = Array.from({ length: 60 }, (_, index) =>
-      tell(wrongFact({ quote: 'x'.repeat(5000) }), {
+      tell(wrongFact({ field: 'other', quote: 'x&'.repeat(2500), sheet }), {
         id: `p${index}`,
         name: `Client ${index} ${'y'.repeat(500)}`,
       }),
@@ -215,8 +222,11 @@ describe('in Slack (F7-06, SP-30)', () => {
     const { text, blocks } = slackContent(compose(storm), to);
     expect(blocks.length).toBeLessThanOrEqual(50);
     expect(text.length).toBeLessThanOrEqual(3000);
-    for (const block of blocks as { text?: { text: string } }[])
+    for (const block of blocks as { text?: { text: string } }[]) {
       expect(block.text?.text.length ?? 0).toBeLessThanOrEqual(3000);
+      // Whatever is cut, no link is.
+      if (block.text?.text.includes('<https://')) expect(block.text.text.endsWith('>')).toBe(true);
+    }
     expect(JSON.stringify(blocks)).toContain('40 more alerts in your inbox');
   });
 });

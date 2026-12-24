@@ -132,12 +132,46 @@ describe('an engine that changed (F7-09)', () => {
     });
   });
 
-  it('says nothing of a new model that moved nobody', () => {
+  it('sends the note when no brand moved, too: nothing was judged on that engine', () => {
     const verdict = judgeCheck(
       checkToJudge(weeks({ answers: labelled(shareAnswers('gemini', HIGH), '4 Hydrogen') }, before)),
     );
     expect(outcomeOf(verdict, 'gemini')).toBe('held');
-    expect(verdict.findings).toEqual([]);
+    expect(verdict.findings.map((finding) => finding.key)).toEqual(['engine_changed:gemini']);
+  });
+
+  /** Gemini's answers from two models side by side, `share` of them from the newer one. */
+  const mixed = (answers: readonly MetricAnswer[], share: number): MetricAnswer[] =>
+    answers.map((answer, index) => ({
+      ...answer,
+      model_label: (index * 37) % 100 < share * 100 ? '4 Hydrogen' : '3.5 Flash-Lite',
+    }));
+
+  it('judges an engine that answers from two models side by side, as Gemini did on 4 December', () => {
+    const verdict = judgeCheck(
+      checkToJudge(
+        weeks(
+          { answers: mixed(shareAnswers('gemini', LOW), 0.6) },
+          mixed(shareAnswers('gemini', HIGH), 0.63),
+        ),
+      ),
+    );
+    expect(outcomeOf(verdict, 'gemini')).toBe('fires');
+    expect(drops(verdict)).toEqual(['sov_drop:all', 'sov_drop:gemini']);
+  });
+
+  it('holds when the newer model takes over a good part of the answers', () => {
+    const verdict = judgeCheck(
+      checkToJudge(
+        weeks({ answers: mixed(shareAnswers('gemini', LOW), 0.6) }, mixed(shareAnswers('gemini', HIGH), 0.1)),
+      ),
+    );
+    expect(outcomeOf(verdict, 'gemini')).toBe('held');
+    const [note] = verdict.findings;
+    expect(note?.rule === 'engine_changed' && note.facts.model).toMatchObject({
+      label: '4 Hydrogen',
+      previous: '3.5 Flash-Lite',
+    });
   });
 
   it('holds when every tracked brand moves the same way at once, with no label to show for it', () => {

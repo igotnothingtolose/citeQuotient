@@ -16,6 +16,7 @@ import {
   type SwitchedRule,
 } from '@cq/core';
 import type { Finding } from './finding';
+import { isDecided, readsLike, type NamedBrand } from './names';
 import { byImportance } from './order';
 import { engineMoves, judgeSeries, type EngineMove, type SeriesVerdict, type SovReading } from './series';
 import { enginesHeard, wrongFactFindings, type ClaimsRead, type SheetLine } from './wrong-facts';
@@ -25,8 +26,10 @@ export interface CheckToJudge {
   readonly project: { readonly id: string; readonly name: string };
   readonly client: { readonly id: string; readonly name: string };
   readonly rivals: readonly { readonly id: string; readonly name: string }[];
-  /** Other tracked names, the client's products among them, by id. */
-  readonly products?: readonly { readonly id: string; readonly name: string }[];
+  /** Every tracked brand with the names it goes by: the client, its rivals and their products. */
+  readonly brands: readonly (NamedBrand & { readonly id: string })[];
+  /** Names that somebody ignored: this project's, and the ones ignored everywhere. */
+  readonly ignored: readonly string[];
   readonly cadence: AlertCadence;
   /** The check's day; a weekly check's is the Monday of its week. */
   readonly check: string;
@@ -70,8 +73,7 @@ export const engineKey = (engine: Engine): string => `engine_changed:${engine}`;
 /** Runs the three rules over one check, whichever are on; what is said of it is decided by `settle`. */
 export function judgeCheck(input: CheckToJudge): Verdict {
   const week = weekKey(dayStart(input.check));
-  const inWeek = input.week_rows.filter((row) => row.week === week);
-  const moves = engineMoves(inWeek);
+  const moves = engineMoves(input.week_rows, week, input.noise);
   // Judged whether or not the rule is on: how much there is to learn, and an engine that stopped
   // answering, are worth knowing either way.
   const series = judgeSeries({
@@ -166,12 +168,15 @@ function queuedNames(
     .filter((row) => row.week === week)
     .flatMap((row) => storedNewBrandCounts(row) ?? []);
   if (!counts || counts.valid === 0) return null;
-  const tracked = [input.client, ...input.rivals, ...(input.products ?? [])];
+  // The answers are read again after a decision; until then the week still counts the name.
   return counts.names
-    .filter((name) => name.queued && !isPublisher(name))
+    .filter((name) => name.queued && !isPublisher(name) && !isDecided(name.name, input))
     .map((name) => {
       const shares = earlierShares(input.week_rows, week, name.key);
-      const owner = tracked.find(({ id }) => id === (name.counts_for ?? name.site?.brand_id));
+      const owner =
+        input.brands.find(({ id }) => id === name.counts_for) ??
+        input.brands.find(({ id }) => id === name.site?.brand_id) ??
+        input.brands.find((brand) => readsLike(name.name, brand));
       return {
         key: `new_rival:${name.key}`,
         fresh: newRivalAlert(name, shares),
@@ -190,8 +195,8 @@ function queuedNames(
 }
 
 /**
- * The note that stands in for the share-of-voice alerts an engine's change held (F7-09): only when there
- * was something to hold. A new model label that moved nobody is on the charts, and is no message.
+ * The note that goes out instead of the share-of-voice alerts an engine's change held (F7-09): only for a
+ * project whose alerts were held, so not while it is learning.
  */
 function engineNote(
   input: CheckToJudge,
@@ -199,11 +204,8 @@ function engineNote(
   series: readonly SeriesVerdict[],
   found: Found,
 ): Finding<'engine_changed'>[] {
-  const own = series.filter(
-    ({ engine, outcome }) => outcome === 'held' && (engine === null || engine === move.engine),
-  );
-  const dropped = own.some(({ judgement }) => judgement.outcome === 'fires');
-  if (own.length === 0 || (move.moved === null && !dropped)) return [];
+  const held = series.some(({ engine, outcome }) => outcome === 'held' && engine === move.engine);
+  if (!held) return [];
   return [
     {
       rule: 'engine_changed',
@@ -211,8 +213,7 @@ function engineNote(
       facts: {
         ...found,
         engine: move.engine,
-        labels: [...move.labels],
-        previous: [...move.previous],
+        model: move.model,
         moved: move.moved,
         projects: [input.project],
       },

@@ -155,8 +155,7 @@ function mergedNote(first: EngineChangedFacts, next: EngineChangedFacts): Engine
   const [one, other] = [first.moved ?? next.moved, next.moved ?? first.moved];
   return {
     ...first,
-    labels: first.labels.length > 0 ? first.labels : next.labels,
-    previous: first.previous.length > 0 ? first.previous : next.previous,
+    model: first.model ?? next.model,
     moved: one === other ? one : 'mixed',
     projects: [...projects.values()].sort((a, b) => a.name.localeCompare(b.name)),
   };

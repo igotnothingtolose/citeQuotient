@@ -87,6 +87,28 @@ describe('what is no rival', () => {
     expect(verdict.queued).toEqual([]);
   });
 
+  it('a name somebody has decided on, while the answers wait to be read again', () => {
+    const rounds = weeks([0, 0, 0, 0, 16]);
+    const brands = [
+      { ...CLIENT, aliases: [] },
+      { ...PIPELOOP, aliases: ['LEDGERLY '] },
+    ];
+    for (const over of [{ ignored: ['ledgerly'] }, { brands }]) {
+      const verdict = judgeCheck(checkToJudge(rounds, over));
+      expect(verdict.findings).toEqual([]);
+      expect(verdict.queued).toEqual([]);
+    }
+  });
+
+  it('is asked about when it reads like a tracked brand (Pipe-Loop)', () => {
+    const apart: MetricNewBrand = { ...LEDGERLY, key: 'pipe-loop', name: 'Pipe-Loop' };
+    const [finding] = alerts(weeks([0, 0, 0, 0, 16], apart));
+    expect(finding?.rule === 'new_rival' && finding.facts.part_of).toEqual({
+      brand_id: PIPELOOP.id,
+      name: PIPELOOP.name,
+    });
+  });
+
   it('is asked about when it carries the client’s own name (Corvana Desk)', () => {
     const desk: MetricNewBrand = {
       ...LEDGERLY,

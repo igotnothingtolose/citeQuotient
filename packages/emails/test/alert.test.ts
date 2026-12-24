@@ -63,7 +63,7 @@ describe('alertEmail (F7-06, step 14 section 4.4)', () => {
       email.text.indexOf('Corvana CRM · Google'),
     );
     expect(email.text).toContain('10 more in your inbox: https://app.example.com/w/1/alerts');
-    expect(email.text).toContain('alerts for these clients go to you');
+    expect(email.text).toContain('you are on the list for these alerts');
   });
 
   it('escapes names and quotes people and engines wrote', () => {

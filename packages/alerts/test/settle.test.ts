@@ -226,7 +226,7 @@ describe('one note for an engine’s change (F7-09)', () => {
     expect(settleNote(engineChanged(), known(second.finding)).finding.facts.projects).toHaveLength(2);
   });
 
-  it('is not told again when next week’s labels still differ from this week’s', () => {
+  it('is not told again within 7 days, and is a new note after that', () => {
     expect(settleNote(engineChanged({ on: later(7) }), known(engineChanged())).told).toBeNull();
     const month = settleNote(engineChanged({ on: later(28), projects: [brindle] }), known(engineChanged()));
     expect(month).toMatchObject({ told: 'new', finding: { facts: { projects: [brindle] } } });
