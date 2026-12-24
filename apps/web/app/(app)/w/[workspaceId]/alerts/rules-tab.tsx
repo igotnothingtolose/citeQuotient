@@ -1,4 +1,3 @@
-import { plural } from '@cq/audit';
 import { ALERT_RULE_LABELS, SWITCHED_RULES, workspaceTimeZone, type SwitchedRule } from '@cq/core';
 import { alertsHref } from '../../../../../lib/alerts/address';
 import {
@@ -7,8 +6,17 @@ import {
   fetchLastJudged,
   fetchLastSent,
   fetchMyTimeZone,
+  fetchSlackConnection,
 } from '../../../../../lib/alerts/reads';
-import { QUIET_CHOICES, RULE_TEXTS, lastSentWords, sovReadiness } from '../../../../../lib/alerts/rules';
+import {
+  QUIET_CHOICES,
+  RULE_TEXTS,
+  channelWords,
+  lastSentWords,
+  sovReadiness,
+} from '../../../../../lib/alerts/rules';
+import { slackApp } from '../../../../../lib/alerts/slack';
+import { outcomeWords, type SlackOutcome } from '../../../../../lib/alerts/slack-words';
 import type { SessionUser } from '../../../../../lib/auth/session';
 import { zoneWords } from '../../../../../lib/reports/time-zones';
 import { fetchPeople } from '../../../../../lib/sources/reads';
@@ -22,6 +30,8 @@ import { Icon } from '../../../shell/icons';
 import { LocalTime } from '../../../shell/local-time';
 import { Empty, Notice } from '../../../shell/parts';
 import { ClockSelect, EmailSwitch, ProjectSelect, QuietHoursSelect, RuleSwitch, type Ids } from './settings';
+import { SlackCard, SlackTrouble } from './slack-card';
+import { SlackSelect } from './slack-select';
 
 /** Everybody in the workspace whom a person may put on a list: all of them, or themself alone (S14-15). */
 async function listable(
@@ -52,6 +62,7 @@ export async function rulesTab({
   workspace,
   projects,
   asked,
+  slack: outcome,
   now,
 }: {
   supabase: AppSupabase;
@@ -60,6 +71,8 @@ export async function rulesTab({
   projects: readonly ProjectSummary[];
   /** The project the address names; the first one without. */
   asked: string | null;
+  /** What came of connecting Slack or giving it up, for somebody who comes from there. */
+  slack: SlackOutcome | null;
   now: Date;
 }) {
   const project = projects.find(({ id }) => id === asked) ?? projects[0];
@@ -70,11 +83,13 @@ export async function rulesTab({
       </div>
     );
   const canManage = canManageTeam(workspace.role);
-  const [allSettings, lists, people, members, judged, myZone, ...sent] = await Promise.all([
+  const app = slackApp();
+  const [allSettings, lists, people, members, slack, judged, myZone, ...sent] = await Promise.all([
     fetchAlertSettings(supabase, workspace.id),
     fetchAlertRecipients(supabase, workspace.id),
     fetchPeople(supabase, workspace.id),
     listable(supabase, workspace.id, user, canManage),
+    fetchSlackConnection(supabase, workspace.id),
     fetchLastJudged(supabase, project.id),
     fetchMyTimeZone(supabase, workspace.id, user.id),
     ...SWITCHED_RULES.map((rule) => fetchLastSent(supabase, project.id, rule)),
@@ -92,6 +107,12 @@ export async function rulesTab({
     settings.muted_until !== null && Date.parse(settings.muted_until) > now.getTime()
       ? settings.muted_until
       : null;
+  const connected = slack !== null && slack.lost_at === null;
+  const channel =
+    settings.slack_channel_id === null
+      ? null
+      : { id: settings.slack_channel_id, name: settings.slack_channel_name ?? settings.slack_channel_id };
+  const went = outcomeWords(outcome, connected);
   const ids: Ids = { workspaceId: workspace.id, projectId: project.id };
   const mute = { ...ids, intent: 'mute' };
   const address = (id: string) => alertsHref(`/w/${workspace.id}`, { tab: 'rules', project: id });
@@ -132,6 +153,20 @@ export async function rulesTab({
           />
         ) : null}
       </div>
+      {went ? (
+        <Notice tone={went.tone} icon={went.tone === 'acc' ? 'check' : went.tone}>
+          {went.words}
+        </Notice>
+      ) : null}
+      <SlackTrouble
+        ids={ids}
+        connection={slack}
+        channel={channel}
+        failure={settings.slack_failure}
+        project={project.name}
+        canConnect={canManage && app !== null}
+        canManage={canManage}
+      />
       {muted ? (
         <Notice
           tone="info"
@@ -158,7 +193,7 @@ export async function rulesTab({
           <b>{project.name} is paused.</b> No check runs, so there is nothing for its rules to look at.
         </Notice>
       ) : null}
-      {listed.length === 0 ? (
+      {listed.length === 0 && channel === null ? (
         <Notice tone="warn" icon="warn">
           <b>Nobody is told about {project.name}’s alerts.</b> They wait in the inbox. Choose who gets them
           below.
@@ -196,9 +231,12 @@ export async function rulesTab({
           </table>
         </div>
         <p className="small muted mt12">
-          {listed.length === 0
-            ? 'What any rule finds stays in the inbox.'
-            : `What any rule finds goes by email to ${plural(listed.length, 'person', 'people')}.`}
+          What any rule finds{' '}
+          {channelWords(
+            channel && { channel: channel.name, works: connected && settings.slack_failure === null },
+            listed.length,
+          )}
+          .
           {learning
             ? ' Share-of-voice alerts are off for a project’s first 4 weeks, and until the checks have measured each engine’s normal swing. New-rival and wrong-fact alerts work from day one; a name can only be called new once 4 weeks went without it.'
             : null}
@@ -228,6 +266,30 @@ export async function rulesTab({
               The Owner and the Admins choose who else gets them.
             </p>
           )}
+          <div className="lbl mt16 mb8 row" style={{ gap: 6 }}>
+            <Icon name="hash" size={15} /> Slack
+          </div>
+          {slack ? (
+            <>
+              <SlackSelect
+                ids={ids}
+                current={channel}
+                canChange={canManage}
+                channelsHref={
+                  canManage && connected ? `/api/workspaces/${workspace.id}/slack/channels` : null
+                }
+              />
+              <p className="small muted mt8">
+                {connected
+                  ? `Through our Slack app, connected to ${slack.team_name} Slack. If access is revoked, alerts fall back to email.`
+                  : 'Slack no longer lets our app in, so alerts go by email.'}
+              </p>
+            </>
+          ) : (
+            <p className="small muted">
+              Off. A project’s alerts can go to a Slack channel too, once Slack is connected below.
+            </p>
+          )}
         </section>
         <section className="card">
           <div className="card-h">
@@ -247,8 +309,8 @@ export async function rulesTab({
             <ClockSelect workspaceId={workspace.id} zone={myZone ?? clock} />
           </div>
           <p className="small muted mt12">
-            Your time zone holds for every project here. People who have not set theirs go by{' '}
-            {zoneWords(clock, now)}.
+            Your time zone holds for every project here. {channel ? 'Slack and people' : 'People'} who have
+            not set theirs go by {zoneWords(clock, now)}.
           </p>
           <p className="small muted mt8">
             The same alert doesn’t repeat within 7 days unless it gets worse.
@@ -258,6 +320,17 @@ export async function rulesTab({
           </p>
         </section>
       </div>
+      <SlackCard
+        ids={ids}
+        connection={slack}
+        by={people.find((person) => person.user_id === slack?.connected_by)?.name ?? null}
+        channels={[...new Set(projects.flatMap(({ id }) => allSettings.get(id)?.slack_channel_name ?? []))]}
+        alone={projects.flatMap(({ id, name }) =>
+          allSettings.get(id)?.slack_channel_id && !lists.has(id) ? [name] : [],
+        )}
+        ready={app !== null}
+        canManage={canManage}
+      />
     </>
   );
 }

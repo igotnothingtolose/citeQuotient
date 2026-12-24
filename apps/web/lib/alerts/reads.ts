@@ -1,7 +1,13 @@
 import type { SwitchedRule } from '@cq/core';
 import { cache } from 'react';
 import { all } from '../sources/reads';
-import type { AlertCheckRow, AlertNoticeRow, AlertRow, AlertSettingsRow } from '../supabase/database';
+import type {
+  AlertCheckRow,
+  AlertNoticeRow,
+  AlertRow,
+  AlertSettingsRow,
+  SlackConnectionRow,
+} from '../supabase/database';
 import { createClient, type AppSupabase } from '../supabase/server';
 
 /*
@@ -185,6 +191,22 @@ export async function fetchAlertSettings(
     .eq('workspace_id', workspaceId);
   if (error) throw new Error(`Could not read alert settings: ${error.message}`);
   return new Map(data.map((settings) => [settings.project_id, settings]));
+}
+
+export type SlackConnection = Omit<SlackConnectionRow, 'workspace_id' | 'team_id'>;
+
+/** The Slack the workspace is connected to, or was until Slack took our access back; null for none. */
+export async function fetchSlackConnection(
+  supabase: AppSupabase,
+  workspaceId: string,
+): Promise<SlackConnection | null> {
+  const { data, error } = await supabase
+    .from('slack_connections')
+    .select('team_name, connected_by, connected_at, lost_at, lost_reason')
+    .eq('workspace_id', workspaceId)
+    .maybeSingle();
+  if (error) throw new Error(`Could not read the Slack connection: ${error.message}`);
+  return data;
 }
 
 /** The members on each project's list, by project. */

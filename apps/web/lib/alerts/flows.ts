@@ -7,9 +7,10 @@ import { WORKSPACE_MESSAGES } from '../workspaces/messages';
 
 /*
  * What a person can change about a project's alerts (step 14; F7-05, F7-07): its rules, its quiet hours,
- * who is on its list, whether it is muted, and the clock their own quiet hours go by. The database checks
- * each with the person's own session (SP-05): the Owner and the Admins for a project, anybody for
- * themself (S14-15). An alert itself is closed by doing what it asks for, never from here (S14-16).
+ * who is on its list, its Slack channel, whether it is muted, and the clock their own quiet hours go by.
+ * The database checks each with the person's own session (SP-05): the Owner and the Admins for a project,
+ * anybody for themself (S14-15). An alert itself is closed by doing what it asks for, never from here
+ * (S14-16).
  */
 
 /** What was done, in words for the page. */
@@ -65,6 +66,29 @@ export async function setRecipient(
   });
   if (error) return refused(error, 'Changing who gets alerts');
   return { ok: true, notice: on ? 'Added to the list.' : 'Taken off the list.' };
+}
+
+/**
+ * The Slack channel a project's alerts go to, as the list of channels has it, or none for an empty value.
+ * One that took no message is tried again when it is chosen again.
+ */
+export async function setChannel(
+  supabase: AppSupabase,
+  projectId: unknown,
+  { id, name }: { readonly id: unknown; readonly name: unknown },
+): Promise<Told | Failure> {
+  if (!isUuid(projectId)) return fail(WORKSPACE_MESSAGES.projectNotFound);
+  const channel = text(id) === '' ? null : { id: text(id), name: text(name) };
+  const { error } = await supabase.rpc('set_alert_channel', {
+    p_project_id: projectId,
+    p_channel_id: channel?.id ?? null,
+    p_channel_name: channel?.name ?? null,
+  });
+  if (error) return refused(error, 'Choosing a Slack channel');
+  return {
+    ok: true,
+    notice: channel ? `Alerts go to #${channel.name} from now on.` : 'Slack off. Alerts go by email only.',
+  };
 }
 
 /** Mutes a project for 7 days, or ends that. */

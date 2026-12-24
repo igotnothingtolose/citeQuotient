@@ -129,6 +129,23 @@ export function lastSentWords(sent: SentAlert | null, now: Date): string {
   ].join('');
 }
 
+// Channels --------------------------------------------------------------------------------------------
+
+/**
+ * Where a project's alerts go, for the line under its rules (F7-07): to its Slack channel and to the people
+ * on its list. While the channel takes no message they come by email, and to the Owner and the Admins when
+ * nobody is on the list (S14-26).
+ */
+export function channelWords(
+  slack: { readonly channel: string; readonly works: boolean } | null,
+  people: number,
+): string {
+  const inboxes = people === 0 ? null : `by email to ${plural(people, 'person', 'people')}`;
+  if (slack === null) return inboxes ? `goes ${inboxes}` : 'stays in the inbox';
+  if (slack.works) return `goes to Slack #${slack.channel}${inboxes ? ` and ${inboxes}` : ''}`;
+  return `goes ${inboxes ?? 'by email to the Owner and the Admins'} until Slack takes it in #${slack.channel} again`;
+}
+
 // Quiet hours -----------------------------------------------------------------------------------------
 
 const hour = (at: number): string => `${String(at).padStart(2, '0')}:00`;

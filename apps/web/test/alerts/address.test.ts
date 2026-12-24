@@ -21,17 +21,19 @@ function opened(href: string): { path: string; params: Params; hash: string } {
 
 describe('the Alerts page’s addresses (F7-07)', () => {
   it('opens the inbox’s first page unless the address says otherwise', () => {
-    expect(parseAlertsQuery({})).toEqual({ tab: 'inbox', project: null, page: 1 });
+    expect(parseAlertsQuery({})).toEqual({ tab: 'inbox', project: null, slack: null, page: 1 });
     expect(alertsHref(BASE)).toBe(`${BASE}/alerts`);
     expect(alertsHref(BASE, { page: 3 })).toBe(`${BASE}/alerts?page=3`);
     expect(alertsHref(BASE, { tab: 'preview' })).toBe(`${BASE}/alerts?tab=preview`);
   });
 
   it.each([
-    [{ tab: 'inbox', project: null, page: 4 }],
-    [{ tab: 'rules', project: CORVANA, page: 1 }],
-    [{ tab: 'rules', project: null, page: 1 }],
-    [{ tab: 'preview', project: null, page: 1 }],
+    [{ tab: 'inbox', project: null, slack: null, page: 4 }],
+    [{ tab: 'rules', project: CORVANA, slack: null, page: 1 }],
+    [{ tab: 'rules', project: null, slack: null, page: 1 }],
+    [{ tab: 'rules', project: CORVANA, slack: 'connected', page: 1 }],
+    [{ tab: 'rules', project: null, slack: 'declined', page: 1 }],
+    [{ tab: 'preview', project: null, slack: null, page: 1 }],
   ] as const)('reads back what it wrote: %o', (query) => {
     expect(parseAlertsQuery(opened(alertsHref(BASE, query)).params)).toEqual(query);
   });
@@ -49,8 +51,13 @@ describe('the Alerts page’s addresses (F7-07)', () => {
     expect(parseAlertsQuery({ page: '99999' }).page).toBe(1);
     expect(parseAlertsQuery({ tab: 'preview', page: '3' }).page).toBe(1);
     expect(parseAlertsQuery({ tab: 'rules', project: "x' or 1=1" }).project).toBeNull();
-    // A project belongs to the rules alone.
-    expect(parseAlertsQuery({ project: CORVANA }).project).toBeNull();
+    for (const slack of ['toString', 'Connected', ''])
+      expect(parseAlertsQuery({ tab: 'rules', slack }).slack).toBeNull();
+    // A project and what came of connecting Slack belong to the rules alone.
+    expect(parseAlertsQuery({ project: CORVANA, slack: 'connected' })).toMatchObject({
+      project: null,
+      slack: null,
+    });
   });
 });
 
@@ -100,7 +107,12 @@ describe('where a message leads (F7-06): each of its links opens what it names',
   it('“Manage alerts”: the rules of the project, or the inbox’s page', () => {
     const settings = opened(alertSettingsPath(BASE, CORVANA));
     expect(settings.path).toBe(`${BASE}${INBOX_PATH}`);
-    expect(parseAlertsQuery(settings.params)).toEqual({ tab: 'rules', project: CORVANA, page: 1 });
+    expect(parseAlertsQuery(settings.params)).toEqual({
+      tab: 'rules',
+      project: CORVANA,
+      slack: null,
+      page: 1,
+    });
     expect(alertsHref(BASE)).toBe(`${BASE}${INBOX_PATH}`);
   });
 });

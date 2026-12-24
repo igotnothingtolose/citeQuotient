@@ -162,6 +162,7 @@ const PATHS = {
     </>
   ),
   play: <path d="M6 4l14 8-14 8z" />,
+  hash: <path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" />,
   layers: (
     <>
       <path d="m12 2 10 5-10 5L2 7z" />

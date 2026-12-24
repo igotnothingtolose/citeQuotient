@@ -33,7 +33,7 @@ export default async function AlertsPage(props: PageProps<'/w/[workspaceId]/aler
 
   const content = {
     inbox: () => inboxTab({ ...shared, page: query.page, on }),
-    rules: () => rulesTab({ ...shared, user, asked: query.project }),
+    rules: () => rulesTab({ ...shared, user, asked: query.project, slack: query.slack }),
     preview: () => previewTab(shared),
   }[query.tab];
 

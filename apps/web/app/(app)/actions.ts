@@ -3,7 +3,17 @@
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { setMuted, setMyTimeZone, setQuietHours, setRecipient, setRule } from '../../lib/alerts/flows';
+import { alertsHref } from '../../lib/alerts/address';
+import {
+  setChannel,
+  setMuted,
+  setMyTimeZone,
+  setQuietHours,
+  setRecipient,
+  setRule,
+} from '../../lib/alerts/flows';
+import { connectUrl, disconnect, slackApp } from '../../lib/alerts/slack';
+import { beginAttempt } from '../../lib/alerts/slack-state';
 import { text } from '../../lib/auth/input';
 import { MESSAGES } from '../../lib/auth/messages';
 import { createAudit, deleteAudit, extendLink, printAgain, runAudit } from '../../lib/audits/flows';
@@ -715,6 +725,8 @@ export async function alertSettingsAction(_previous: FormState, formData: FormDa
         return setRule(supabase, projectId, { rule: formData.get('rule'), on });
       case 'recipient':
         return setRecipient(supabase, projectId, { userId: formData.get('userId'), on });
+      case 'channel':
+        return setChannel(supabase, projectId, { id: formData.get('channel'), name: formData.get('name') });
       case 'quiet-hours':
         return setQuietHours(supabase, projectId, formData.get('from'));
       case 'mute':
@@ -728,6 +740,34 @@ export async function alertSettingsAction(_previous: FormState, formData: FormDa
   if (!result.ok) return { error: result.error };
   refresh(workspace.id);
   return { notice: result.notice };
+}
+
+/** The project whose settings somebody was on, to bring them back there. */
+const projectOf = (formData: FormData): string | null => {
+  const id = formData.get('projectId');
+  return isUuid(id) ? id.toLowerCase() : null;
+};
+
+/** Sends an Owner or an Admin to Slack, to approve our app (F7-06); `/slack/callback` is the way back. */
+export async function connectSlackAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  if (!canManageTeam(caller.workspace.role)) return { error: WORKSPACE_MESSAGES.notAdmin };
+  const app = slackApp();
+  if (!app) return { error: WORKSPACE_MESSAGES.slackNotSetUp };
+  const state = await beginAttempt({ workspaceId: caller.workspace.id, projectId: projectOf(formData) });
+  redirect(connectUrl(app, originFrom(await headers()), state));
+}
+
+/** Gives the workspace's Slack up, here and in Slack (SP-30). */
+export async function disconnectSlackAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { id } = caller.workspace;
+  const result = await disconnect(caller.supabase, slackApp(), id);
+  if (!result.ok) return { error: result.error };
+  refresh(id);
+  redirect(alertsHref(`/w/${id}`, { tab: 'rules', project: projectOf(formData), slack: result.outcome }));
 }
 
 /** The facts sheet: each form says in `intent` what it does. */
