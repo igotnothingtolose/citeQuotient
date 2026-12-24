@@ -5,8 +5,9 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['test/**/*.int.test.ts'],
-    // For a test that hangs: CI's runner takes ten to twenty times as long as a laptop.
-    testTimeout: 60_000,
+    // For a test that hangs: CI's runner takes ten to twenty times as long as a laptop, and a slow one
+    // twice that again, with four packages' tests on one database.
+    testTimeout: 120_000,
     hookTimeout: 60_000,
   },
 });

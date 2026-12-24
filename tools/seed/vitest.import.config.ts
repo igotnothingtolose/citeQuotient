@@ -6,6 +6,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['test/import.int.test.ts', 'test/metrics.int.test.ts', 'test/spec.int.test.ts'],
-    testTimeout: 180_000,
+    // The import of 360 answers takes 90 to 170 seconds on CI's runners, beside three other packages' tests.
+    testTimeout: 360_000,
   },
 });

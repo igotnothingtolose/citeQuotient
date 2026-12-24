@@ -356,14 +356,19 @@ export function newBrandSignalOf(answers: readonly MetricAnswer[], key: string):
 }
 
 /**
- * F7's new-rival condition: queued now, and under 1% in each of the previous weeks (up to 4) that
- * have a value. Needs at least one previous week to call the brand new (rule logic in step 14).
+ * F7's new-rival rule (F7-03): queued now, after staying under 1% in each of the previous 4 weeks. All
+ * four must have been counted: a name nobody could have seen before is not known to be new (S14-09).
  */
-export function newRivalAlert(current: NewBrandSignal, previousShares: readonly (number | null)[]): boolean {
-  const previous = previousShares
-    .slice(-NEW_RIVAL_PREVIOUS_WEEKS)
-    .filter((share): share is number => share !== null);
-  return current.queued && previous.length > 0 && previous.every((share) => share < NEW_RIVAL_PREVIOUS_SHARE);
+export function newRivalAlert(
+  current: Pick<NewBrandSignal, 'queued'>,
+  previousShares: readonly (number | null)[],
+): boolean {
+  const previous = previousShares.slice(-NEW_RIVAL_PREVIOUS_WEEKS);
+  return (
+    current.queued &&
+    previous.length === NEW_RIVAL_PREVIOUS_WEEKS &&
+    previous.every((share) => share !== null && share < NEW_RIVAL_PREVIOUS_SHARE)
+  );
 }
 
 /** One brand the answers name, and how often. */

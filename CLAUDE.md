@@ -61,6 +61,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `packages/evidence`      | Evidence (step 09): stored answers parsed into a safe tree and rendered with step 05's highlights; the sanitiser, its tests and the answer styles                   |
 | `packages/source-gaps`   | Source gaps and fixes (step 12): the check of a cited page, the monthly check of the client's own site, the fixes it proposes and their briefs; no I/O              |
 | `packages/reports`       | Client reports (step 13): the frozen monthly report and weekly summary, the checks of their AI-written summary, their branding and their pages; no I/O              |
+| `packages/alerts`        | Alerts (step 14): the three fixed rules over one check of a project, what repeats and what closes, and the words of the messages; no I/O                            |
 | `packages/db`            | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                                                             |
 | `packages/ui`            | Components and design tokens shared by the app and report pages                                                                                                     |
 | `packages/emails`        | Email templates, and sending through Resend (locally into the test mailbox)                                                                                         |

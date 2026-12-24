@@ -1,0 +1,27 @@
+{
+  "name": "@cq/alerts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Alerts (step 14): the three fixed rules over one check of a project, what repeats and what closes, and the words of the messages. Pure functions, no I/O.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./names": "./src/names.ts",
+    "./sample": "./src/sample.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cq/audit": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@cq/extraction": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

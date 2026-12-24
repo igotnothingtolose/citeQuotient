@@ -24,6 +24,22 @@ export const SOURCE_KINDS = [
 ] as const;
 export type SourceKind = (typeof SOURCE_KINDS)[number];
 
+/**
+ * The kinds whose sites go by a name that is no brand's that competes: a publisher's, a shop's or a
+ * community's. The new-brand queue suggests ignoring such a name, and no alert calls it a rival.
+ */
+export const PUBLISHER_KINDS = [
+  'review_site',
+  'news',
+  'directory',
+  'marketplace',
+  'youtube',
+  'reddit',
+  'quora',
+  'community',
+] as const satisfies readonly SourceKind[];
+export type PublisherKind = (typeof PUBLISHER_KINDS)[number];
+
 /** How many answers cite a kind of source, each site once per answer. */
 export interface SourceCount {
   readonly kind: SourceKind;

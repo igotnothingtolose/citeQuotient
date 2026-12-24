@@ -867,7 +867,8 @@ describe('the new-brand queue’s counts (F4-07, F4-11)', () => {
         }),
       );
     };
-    const history = [...naming('2026-11-23', 0), ...naming('2026-11-30', 0)];
+    const lately = [...naming('2026-11-23', 0), ...naming('2026-11-30', 0)];
+    const history = [...naming('2026-11-09', 0), ...naming('2026-11-16', 0), ...lately];
     const now = naming('2026-12-07', 6);
     const row = findMetric(now, { week: '2026-12-07', metric: 'new_brands' });
     expect(row?.result.value).toBe(1);
@@ -879,15 +880,26 @@ describe('the new-brand queue’s counts (F4-07, F4-11)', () => {
     expect(stored?.valid).toBeLessThan(base.checks.length * 12);
 
     const shares = earlierShares([...history, ...now], '2026-12-07', 'name:ledgerly');
-    // Nobody counted the two weeks before those, which is not the same as naming it in none.
-    expect(shares).toEqual([null, null, 0, 0]);
+    expect(shares).toEqual([0, 0, 0, 0]);
     if (!ledgerly || !stored) throw new Error('no counts');
     const signal = { f: ledgerly.answers / stored.valid, ...ledgerly };
     expect(newRivalAlert(signal, shares)).toBe(true);
+    // Nobody counted the two weeks before these, which is not the same as naming it in none: only after
+    // 4 weeks under 1% is a name known to be new (F7-03).
+    const young = earlierShares([...lately, ...now], '2026-12-07', 'name:ledgerly');
+    expect(young).toEqual([null, null, 0, 0]);
+    expect(newRivalAlert(signal, young)).toBe(false);
     // Named the week before too: not new.
-    const before = earlierShares([...naming('2026-11-30', 6), ...now], '2026-12-07', 'name:ledgerly');
+    const before = earlierShares(
+      [...history.filter((row) => row.week < '2026-11-30'), ...naming('2026-11-30', 6), ...now],
+      '2026-12-07',
+      'name:ledgerly',
+    );
+    expect(before.slice(0, 3)).toEqual([0, 0, 0]);
     expect(before.at(-1)).toBeGreaterThan(0.01);
     expect(newRivalAlert(signal, before)).toBe(false);
+    // Nor is one that is still below the queue's bar this week.
+    expect(newRivalAlert({ ...signal, queued: false }, shares)).toBe(false);
     // Weeks further back than the four are not looked at, and a paused week leaves its place empty.
     expect(
       earlierShares(
