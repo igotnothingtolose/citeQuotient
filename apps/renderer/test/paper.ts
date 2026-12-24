@@ -94,6 +94,11 @@ export async function printShop(shared: SharedLinks) {
         }),
       ),
     onPaper: (path: string) => onPaper(browser, `${app.url}${path}`),
+    /** The page at this path as the web app sends it to a browser. */
+    open: async (path: string) => {
+      const response = await fetch(`${app.url}${path}`, { redirect: 'manual' });
+      return { status: response.status, html: await response.text() };
+    },
     close: async () => {
       await printer.close();
       await browser.close();

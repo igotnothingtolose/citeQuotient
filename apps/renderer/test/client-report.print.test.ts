@@ -1,4 +1,4 @@
-import { reportLinkPath } from '@cq/core';
+import { liveViewPath, reportLinkPath, unsubscribePath, VIEW_SECTIONS } from '@cq/core';
 import type { ClientReport, ClientReportBranding } from '@cq/reports';
 import { SAMPLE_WEEKLY } from '@cq/reports/sample';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -7,8 +7,8 @@ import { printShop, readPdf, SHEET, type PrintShop } from './paper';
 
 /*
  * A client's monthly report as a PDF against the page it comes from (step 13 section 7; F6-04, F6-10,
- * F6-15): the demo report's four A4 pages, however much a month has to say, and nothing of ours in an
- * agency's. CI runs this after the build.
+ * F6-15): the demo report's four A4 pages, however much a month has to say. And nothing of ours in an
+ * agency's, nor in any page its client is sent. CI runs this after the build.
  */
 
 const AGENCY_PATH = 'northlight-digital';
@@ -26,6 +26,29 @@ const live = (report: ClientReport, branding: ClientReportBranding, comments = {
   pdf: 'pending',
 });
 
+/** An agency whose plan shows its own branding, on the pages that hold no report. */
+const CARD = {
+  name: 'Northlight',
+  white_label: true,
+  branding: null,
+  contact: 'priya@northlight.example',
+};
+const VIEW = {
+  state: 'open',
+  path: AGENCY_PATH,
+  agency: CARD,
+  sections: VIEW_SECTIONS,
+  name: 'Corvana CRM',
+  market: 'IN',
+  client: { id: '0c0c0c0c-0000-4000-8000-000000000001', name: 'Corvana' },
+  week: null,
+  checked_on: null,
+  questions: [],
+  brands: [],
+  fixes: [],
+  rows: [],
+};
+
 let shop: PrintShop;
 beforeAll(async () => {
   shop = await printShop({
@@ -35,16 +58,15 @@ beforeAll(async () => {
       [token('fullest')]: live(FULLEST, AGENCY, COMMENTS),
       [token('wordiest')]: live(WORDIEST, AGENCY, COMMENTS),
       [token('weekly')]: live(SAMPLE_WEEKLY, AGENCY),
-      [token('stopped')]: {
-        state: 'stopped',
-        path: AGENCY_PATH,
-        agency: {
-          name: 'Northlight',
-          white_label: true,
-          branding: null,
-          contact: 'priya@northlight.example',
-        },
-      },
+      [token('stopped')]: { state: 'stopped', path: AGENCY_PATH, agency: CARD },
+    },
+    shared_view: {
+      [token('view')]: VIEW,
+      [token('locked')]: { state: 'locked', path: AGENCY_PATH, agency: CARD },
+    },
+    shared_evidence: { [token('agency')]: { state: 'missing', agency: CARD } },
+    report_emails: {
+      [token('reader')]: { on: true, can_resume: false, project: 'Corvana CRM', agency: CARD },
     },
   });
 });
@@ -120,6 +142,28 @@ describe('a client’s monthly report, printed', () => {
     expect(links).toContain(`/e/${token('agency')}/${CORVANA.evidence[0]}`);
     expect(links).toContain('https://northlight.example/call');
     expect(pdf.plain).not.toMatch(/citequotient/i);
+  });
+
+  it('is one of the pages that name us nowhere, from the first letter to the last (F6-12, F6-15)', async () => {
+    const view = (name: string) => liveViewPath(AGENCY_PATH, token(name));
+    const pages: readonly (readonly [address: string, status: number, says: string])[] = [
+      [path('agency'), 200, 'Share of voice rose from 11% to 14% in November'],
+      [path('weekly'), 200, 'Weekly summary'],
+      [path('stopped'), 200, 'This link no longer works'],
+      [path('unknown'), 404, 'Page not found'],
+      [view('view'), 200, 'Corvana CRM · AI visibility'],
+      [view('locked'), 200, 'Enter the passcode'],
+      [view('unknown'), 404, 'Page not found'],
+      [`/e/${token('agency')}/${CORVANA.evidence[0]}`, 200, 'Northlight'],
+      [unsubscribePath(token('reader')), 200, 'Stop these emails?'],
+      [unsubscribePath(token('unknown')), 404, 'Page not found'],
+    ];
+    for (const [address, status, says] of pages) {
+      const page = await shop.open(address);
+      expect(page.status, address).toBe(status);
+      expect(page.html, address).toContain(says);
+      expect(page.html.match(/.{0,80}citequotient.{0,80}/gi), address).toBeNull();
+    }
   });
 
   it('is never printed of a weekly summary, a link that has stopped or one nobody issued', async () => {
