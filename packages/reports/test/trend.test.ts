@@ -19,20 +19,20 @@ const made = (input: MonthlyInput): MonthlyReport => {
 
 describe('the weeks drawn', () => {
   it('go back 12 weeks at most, each on the day it was asked', () => {
-    const { trend, days } = drawn(monthOf(world(ASKED, thursdays('2026-07-02', '2026-11-26'), half)));
+    const { trend, days } = drawn(monthOf(world(FEW, thursdays('2026-07-02', '2026-11-26'), half)));
     expect(trend.weeks).toHaveLength(TREND_WEEKS);
     expect(trend.weeks.map((week) => week.on)).toEqual(thursdays('2026-09-10', '2026-11-26'));
     expect(days.get('2026-11-23')).toBe('2026-11-26');
   });
 
   it('begin with the first week that has a number, not with empty ones before it', () => {
-    const { trend } = drawn(monthOf(world(ASKED, thursdays('2026-11-05', '2026-11-26'), half)));
+    const { trend } = drawn(monthOf(world(FEW, thursdays('2026-11-05', '2026-11-26'), half)));
     expect(trend.weeks[0]).toMatchObject({ on: '2026-11-05', text: '50.0%' });
   });
 
   it('put a missed week on its usual weekday, without a value', () => {
     const days = thursdays('2026-10-01', '2026-11-26').filter((day) => day !== '2026-10-22');
-    const { trend, gaps } = drawn(monthOf(world(ASKED, days, half)));
+    const { trend, gaps } = drawn(monthOf(world(FEW, days, half)));
     expect(trend.weeks.find((week) => week.on === '2026-10-22')).toMatchObject({
       value: null,
       text: 'Not checked',
