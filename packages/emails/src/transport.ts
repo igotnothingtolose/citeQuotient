@@ -79,6 +79,9 @@ export interface Mailbox {
   readonly address: string;
 }
 
+/** The mailbox client reports come from, at our sending domain (S13-21). */
+export const REPORTS_MAILBOX = 'reports';
+
 /** "Name <address>" or a bare address, as EMAIL_FROM holds it. */
 export function parseMailbox(value: string): Mailbox {
   const match = /^\s*(.*?)\s*<([^<>\s]+)>\s*$/.exec(value);

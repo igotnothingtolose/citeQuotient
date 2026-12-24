@@ -201,6 +201,8 @@ export async function saveBrandingAction(_previous: FormState, formData: FormDat
     displayName: typed('displayName'),
     accent: typed('accent'),
     logo: typed('logo'),
+    senderName: typed('senderName'),
+    replyTo: typed('replyTo'),
     footer: typed('footer'),
     ctaLabel: typed('ctaLabel'),
     ctaUrl: typed('ctaUrl'),

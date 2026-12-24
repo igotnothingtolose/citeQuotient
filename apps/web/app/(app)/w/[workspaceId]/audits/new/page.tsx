@@ -126,7 +126,7 @@ export default async function NewAuditPage(props: PageProps<'/w/[workspaceId]/au
         // A report keeps the branding it is published with, so it is worth setting before the first one.
         brandingHref={
           usage.whiteLabel && look === null && canManageTeam(workspace.role)
-            ? `/w/${workspace.id}/settings#branding`
+            ? `/w/${workspace.id}/branding`
             : null
         }
         start={start}

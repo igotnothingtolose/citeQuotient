@@ -1,9 +1,15 @@
-import { reportBranding, safeLink, type ReportBranding, type WorkspaceBranding } from '@cq/audit';
+import {
+  reportBranding,
+  safeLink,
+  type ReportBranding,
+  type WorkspaceBranding,
+} from '@cq/audit/branding-rules';
 
 /*
  * Whose report it is (F6-01, F6-15): on an agency plan everything carries the agency's name, mark,
  * colour and words, and nothing carries ours: not the pages, the PDF, the emails or the live view. It is
  * frozen with the report, so a report that has gone out keeps the look it went out with (S13-14).
+ * The branding page previews it in the browser, so nothing here brings the rest of a report along.
  */
 export interface ClientReportBranding extends ReportBranding {
   /** The name its emails come from. */

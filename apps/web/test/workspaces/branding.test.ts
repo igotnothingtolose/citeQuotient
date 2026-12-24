@@ -27,6 +27,8 @@ const NOTHING = {
   footer: null,
   cta_label: null,
   cta_url: null,
+  sender_name: null,
+  reply_to: null,
 };
 const typed = (values: Partial<BrandingValues>) => readBranding({ ...brandingValues(null), ...values });
 
@@ -41,6 +43,8 @@ describe('what may be typed', () => {
         footer: 'Northlight Digital · Bengaluru',
         ctaLabel: 'Book a call',
         ctaUrl: 'northlight.example/call',
+        senderName: ' Northlight  reports ',
+        replyTo: ' Hello@Northlight.example ',
       }),
     ).toEqual({
       branding: {
@@ -50,6 +54,8 @@ describe('what may be typed', () => {
         footer: 'Northlight Digital · Bengaluru',
         cta_label: 'Book a call',
         cta_url: 'https://northlight.example/call',
+        sender_name: 'Northlight reports',
+        reply_to: 'hello@northlight.example',
       },
       problems: {},
     });
@@ -71,6 +77,28 @@ describe('what may be typed', () => {
       },
     });
     expect(Object.keys(typed({ footer: 'one\u0007two' }).problems)).toEqual(['footer']);
+  });
+
+  it('takes a sender’s name that mail programs show as a name, and a reply-to that can be written to', () => {
+    for (const senderName of ['reports@northlight.example', 'Northlight <reports>', '"Northlight"'])
+      expect(typed({ senderName }), senderName).toEqual({
+        branding: NOTHING,
+        problems: { senderName: 'Leave out @, quotes and < >: this is the name, not the address.' },
+      });
+    expect(typed({ senderName: 'Priya, Northlight & Co.' }).problems).toEqual({});
+    expect(typed({ senderName: 'x'.repeat(81) }).problems).toEqual({
+      senderName: 'Keep this to 80 characters on one line.',
+    });
+    for (const replyTo of [
+      'hello',
+      'hello@northlight',
+      'a b@northlight.example',
+      `${'x'.repeat(250)}@a.example`,
+    ])
+      expect(typed({ replyTo }), replyTo).toEqual({
+        branding: NOTHING,
+        problems: { replyTo: 'Enter a valid email address.' },
+      });
   });
 
   it('takes a colour only as six hex digits', () => {

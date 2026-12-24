@@ -265,10 +265,10 @@ describe('a new audit (F1-01, F8-08)', () => {
   });
 
   it('names the branding the report will carry, and asks for it while it can still be on the first one', async () => {
-    const settings = `href="/w/${WORKSPACE}/settings#branding"`;
-    expect((await start()).html).toContain(settings);
+    const page = `href="/w/${WORKSPACE}/branding"`;
+    expect((await start()).html).toContain(page);
     signedIn({ role: 'member' });
-    expect((await start()).html).not.toContain(settings);
+    expect((await start()).html).not.toContain(page);
     signedIn();
     db.on('workspace_branding', 'select', {
       data: [
@@ -285,7 +285,7 @@ describe('a new audit (F1-01, F8-08)', () => {
     });
     const { html, said } = await start();
     expect(said).toContain('in Northlight Digital’s branding.');
-    expect(html).not.toContain(settings);
+    expect(html).not.toContain(page);
   });
 
   it('speaks to a brand of its own report, in our branding where the plan has none', async () => {

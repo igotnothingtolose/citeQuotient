@@ -733,13 +733,13 @@ export type WorkspaceBrandingRow = {
   footer: string | null;
   cta_label: string | null;
   cta_url: string | null;
+  /** The name report emails come from, and where answers to them go (step 13). */
+  sender_name: string | null;
+  reply_to: string | null;
   updated_by: string | null;
   updated_at: string;
 };
-type BrandingFields = Pick<
-  WorkspaceBrandingRow,
-  'display_name' | 'accent' | 'logo' | 'footer' | 'cta_label' | 'cta_url'
->;
+type BrandingFields = Omit<WorkspaceBrandingRow, 'workspace_id' | 'updated_by' | 'updated_at'>;
 
 /**
  * An audit's report behind its public link (shared_audit): the report and the branding frozen with
