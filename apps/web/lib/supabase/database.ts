@@ -26,6 +26,7 @@ import type {
   StoredCitation,
   StoredMetricValue,
   Verdict,
+  ViewSection,
 } from '@cq/core';
 import type { EvidenceRecord } from '@cq/evidence';
 import type { ClientReport, ClientReportBranding } from '@cq/reports';
@@ -547,6 +548,18 @@ export type ClientLinkRow = {
   created_by: string | null;
   created_at: string;
   revoked_at: string | null;
+  /** A report's own link, or a project's live view (step 13). */
+  kind: 'report' | 'view';
+  report_id: string | null;
+  /** For the members who share it; anon reads nothing here. */
+  token: string;
+  /** The agency's part of the address, frozen with the link (F6-02). */
+  agency_path: string;
+  /** What a live view shows, in the page's order; null for a report's link. */
+  sections: ViewSection[] | null;
+  has_passcode: boolean;
+  views: number;
+  last_viewed_at: string | null;
 };
 
 /** What a page without an account may know of the workspace behind it (step 13; F6-12, F6-15). */
@@ -586,6 +599,45 @@ export type SharedReport =
       pdf: AuditPdfState;
     }
   | { state: 'stopped'; path: string; agency: AgencyCard };
+
+/** One stored number as the live view gets it: the metric layer's own row, without whose it is. */
+export type SharedMetricRow = Plain<Omit<StoredMetricValue, 'workspace_id' | 'project_id'>>;
+
+/**
+ * A client's live view behind its link (shared_view; F6-12): the numbers of the sections the agency
+ * chose and of no others. `locked` until the passcode is given. Null when there is no such view.
+ */
+export type SharedView =
+  | {
+      state: 'open';
+      /** The agency's part of the link's address. */
+      path: string;
+      agency: AgencyCard;
+      sections: ViewSection[];
+      name: string;
+      market: Market;
+      client: { id: string; name: string } | null;
+      /** The Monday of the latest week with numbers; null before the first check. */
+      week: string | null;
+      /** The UTC day of that week's latest check. */
+      checked_on: string | null;
+      /** Empty unless a section lists them. */
+      questions: Pick<PromptRow, 'id' | 'text' | 'language' | 'intent'>[];
+      brands: { id: string; name: string; role: 'client' | 'rival' }[];
+      fixes: Pick<FixRow, 'title' | 'status'>[];
+      rows: SharedMetricRow[];
+    }
+  | { state: 'locked'; path: string; agency: AgencyCard }
+  | { state: 'stopped'; path: string; agency: AgencyCard };
+
+/** What a try at a live view's passcode gives (unlock_view): a pass to keep, or why there is none. */
+export type ViewUnlocked =
+  | { state: 'open'; pass: string; until: string }
+  | { state: 'wrong' }
+  /** Too many wrong ones: nobody can try before then. */
+  | { state: 'wait'; until: string }
+  /** The link has stopped, or asks for no passcode any more. */
+  | { state: 'closed' };
 
 /** What the page behind an email's unsubscribe link says (report_emails; F6-14). */
 export type ReportEmails = {
@@ -1223,6 +1275,13 @@ export type Database = {
       shared_evidence: { Args: { p_token: string; p_link_id: string }; Returns: SharedEvidence | null };
       /** Step 13 (F6-10): a client report behind its link, without a session. */
       shared_report: { Args: { p_token: string }; Returns: SharedReport | null };
+      /** Step 13 (F6-12): a client's live view behind its link, and its passcode. */
+      shared_view: { Args: { p_token: string; p_pass: string | null }; Returns: SharedView | null };
+      unlock_view: { Args: { p_token: string; p_passcode: string }; Returns: ViewUnlocked };
+      /** Step 13 (F6-12): the members' side: a new link in place of the old, its sections, its passcode. */
+      issue_view_link: { Args: { p_project_id: string; p_agency_path: string }; Returns: string };
+      set_view_sections: { Args: { p_link_id: string; p_sections: string[] }; Returns: undefined };
+      set_view_passcode: { Args: { p_link_id: string; p_passcode: string | null }; Returns: undefined };
       /** Step 13 (F6-11): one opening of a report or a live view, the workspace's own people left out. */
       count_link_view: { Args: { p_token: string }; Returns: undefined };
       /** Step 13 (F6-14): whether a reader gets a project's reports by email, and the reader's own say in it. */

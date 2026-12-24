@@ -28,6 +28,9 @@ describe('isPublicPath', () => {
     // A client opens a report, and the way out of its emails, without an account (step 13; F6-10, F6-14).
     expect(isPublicPath('/r/northlight-digital/token')).toBe(true);
     expect(isPublicPath('/r/northlight-digital/token/pdf')).toBe(true);
+    // Its live view asks for a passcode of its own, if any (F6-12).
+    expect(isPublicPath('/live/northlight-digital/token')).toBe(true);
+    expect(isPublicPath('/live/northlight-digital/token/view')).toBe(true);
     expect(isPublicPath('/u/token')).toBe(true);
     expect(isPublicPath('/u/token/one-click')).toBe(true);
   });
@@ -50,6 +53,7 @@ describe('isPublicPath', () => {
       '/audits',
       '/r',
       '/reports',
+      '/live',
       '/u',
       '/workspaces/new',
       '/workspaces/6f1c2a3b-0000-4000-8000-000000000001/plan',

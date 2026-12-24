@@ -141,7 +141,7 @@ export const WORKSPACE_MESSAGES = {
   timeZone: 'Choose a time zone from the list.',
   viewSections: 'Choose at least one section for the client to see.',
   viewPasscode: 'Enter a passcode of 4 to 64 characters.',
-  viewRevoked: 'That link was replaced meanwhile. Reload to see the new one.',
+  viewRevoked: 'The link has changed meanwhile. Reload to see the one that works now.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */

@@ -54,6 +54,28 @@ describe('Settings', () => {
     expect(html).not.toContain('branding');
   });
 
+  it('names the client a change was made for', async () => {
+    const project = '6f1c2a3b-0000-4000-8000-0000000000c1';
+    db.on('projects', 'select', {
+      data: [{ id: project, brand_name: 'Corvana CRM', market: 'IN', language: 'en', status: 'active' }],
+      error: null,
+    });
+    db.on('audit_log', 'select', {
+      data: [
+        {
+          id: 1,
+          actor_id: null,
+          action: 'view.link_issued',
+          entity_id: project,
+          details: {},
+          created_at: '2026-12-24T09:00:00Z',
+        },
+      ],
+      error: null,
+    });
+    expect(await settings('owner')).toContain('created the client view link of Corvana CRM');
+  });
+
   it('keeps the log and the deletion from a Member', async () => {
     const html = await settings('member');
     expect(html).toContain('Only the workspace’s Owner can delete it.');

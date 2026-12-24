@@ -15,5 +15,6 @@ export {
   readNarrative,
   withNarrative,
 } from './narrative';
-export { TREND_WEEKS } from './trend';
+export { modelWords } from './method';
+export { TREND_WEEKS, bandWords } from './trend';
 export { EVENTS_SHOWN } from './events';

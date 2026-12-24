@@ -18,16 +18,19 @@ export function ReportBar({ branding, children }: { branding: ReportBranding; ch
 export function SharedNotice({
   branding,
   title,
+  narrow = false,
   children,
 }: {
   branding: ReportBranding;
   title: string;
+  /** For a form of one field. */
+  narrow?: boolean;
   children: ReactNode;
 }) {
   return (
     <>
       <ReportBar branding={branding} />
-      <main className="wrap branded" style={accentStyle(branding)}>
+      <main className={narrow ? 'wrap branded narrow' : 'wrap branded'} style={accentStyle(branding)}>
         <div className="card mt24">
           <div className="card-h">
             <div className="t">

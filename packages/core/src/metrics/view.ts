@@ -209,7 +209,8 @@ export const listed = (names: readonly string[]): string =>
  * (that engine's numbers split by label), prompts re-marked branded or not (the headline restarts
  * there), and every tracked brand moving the same way at once (most likely the engine, not the
  * brands). Lettered in time order. A chart of one engine shows that engine's markers and the
- * re-marked prompts; one of all engines shows them all. A report calls the client by its name.
+ * re-marked prompts; one of all engines shows them all. A report calls the client by its name. A prompt
+ * whose text is not known is counted rather than quoted.
  */
 export function trendMarkers(
   annotations: readonly MetricRow[],
@@ -244,7 +245,12 @@ export function trendMarkers(
     if (row.metric === 'branded_remarked') {
       const left = Array.isArray(detail.left) ? detail.left.map(String) : [];
       const joined = Array.isArray(detail.joined) ? detail.joined.map(String) : [];
-      const quote = (ids: string[]) => listed(ids.map((id) => `“${promptText(id) ?? 'a prompt'}”`));
+      const quote = (ids: string[]) => {
+        const texts = ids.flatMap((id) => promptText(id) ?? []);
+        const rest = ids.length - texts.length;
+        const others = `${rest}${texts.length > 0 ? ' other' : ''} ${rest === 1 ? 'question' : 'questions'}`;
+        return listed([...texts.map((text) => `“${text}”`), ...(rest > 0 ? [others] : [])]);
+      };
       const parts = [
         left.length > 0
           ? `${quote(left)} now ${left.length === 1 ? 'names' : 'name'} ${client} and left the headline`

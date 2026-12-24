@@ -1,4 +1,4 @@
-import { FIX_STATUS_LABELS, type FixStatus } from '@cq/core';
+import { FIX_STATUS_LABELS, VIEW_SECTION_LABELS, type FixStatus, type ViewSection } from '@cq/core';
 import { PRODUCT } from '@cq/ui';
 import { formatDate } from '../format';
 import type { AuditLogRow, MemberRole } from '../supabase/database';
@@ -22,6 +22,15 @@ const textOf = (value: unknown, fallback: string): string =>
 
 const fixStatus = (value: unknown): string =>
   typeof value === 'string' && value in FIX_STATUS_LABELS ? FIX_STATUS_LABELS[value as FixStatus] : '?';
+
+/** "Weekly trend, Prompt table": what a client view link was set to show. */
+const viewSections = (value: unknown): string =>
+  Array.isArray(value)
+    ? value
+        .filter((each): each is ViewSection => typeof each === 'string' && each in VIEW_SECTION_LABELS)
+        .map((each) => VIEW_SECTION_LABELS[each])
+        .join(', ')
+    : '?';
 
 /** Who the founders' changes from /admin read as (step 07 section 4.6). */
 export const OUR_TEAM = `The ${PRODUCT.name} team`;
@@ -59,13 +68,17 @@ const planWords = (details: AuditEntry['details']): string =>
 const endingOf = (details: AuditEntry['details']): string =>
   typeof details.ends_at === 'string' ? `, ending ${formatDate(details.ends_at)}` : '';
 
-/** "Asha Rao invited ravi@example.com as Member", given each current member's name by id. */
+/**
+ * "Asha Rao invited ravi@example.com as Member", given each current member's name by id, and each
+ * client project's.
+ */
 export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string, string>): string {
   const actor = entry.actor_id ? (names.get(entry.actor_id) ?? 'Someone no longer here') : 'The system';
   const target = entry.entity_id ? (names.get(entry.entity_id) ?? 'someone no longer here') : 'someone';
   const self = entry.actor_id !== null && entry.actor_id === entry.entity_id;
   const details = entry.details;
   const email = textOf(details.email, 'an address');
+  const client = (entry.entity_id && names.get(entry.entity_id)) || 'an archived client';
   switch (entry.action) {
     case 'workspace.created':
       return `${actor} created the workspace`;
@@ -128,6 +141,17 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return `${actor} marked that ${textOf(details.url, 'a cited page')} names the client`;
     case 'page.mark_removed':
       return `${actor} took back the mark that ${textOf(details.url, 'a cited page')} names the client`;
+    // Step 13: the live client view.
+    case 'view.link_issued':
+      return `${actor} created the client view link of ${client}`;
+    case 'view.link_reissued':
+      return `${actor} revoked the client view link of ${client} and issued a new one`;
+    case 'view.sections_changed':
+      return `${actor} chose what the client view of ${client} shows: ${viewSections(details.sections)}`;
+    case 'view.passcode_set':
+      return `${actor} set a passcode on the client view of ${client}`;
+    case 'view.passcode_removed':
+      return `${actor} took the passcode off the client view of ${client}`;
     default:
       return `${actor}: ${entry.action}`;
   }

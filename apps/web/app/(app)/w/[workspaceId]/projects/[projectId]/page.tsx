@@ -38,7 +38,6 @@ import {
   tileViews,
   trendMarkers,
   trendPoints,
-  type BrandLine,
   type TileView,
   type ViewScope,
 } from '../../../../../../lib/tracking/overview';
@@ -55,7 +54,7 @@ import { fetchPromptVersions, requireProject } from '../../../../../../lib/works
 import { Icon } from '../../../../shell/icons';
 import { LocalTime } from '../../../../shell/local-time';
 import { Empty, Notice, PageHead } from '../../../../shell/parts';
-import { Pill } from '../../../../shell/tracking-parts';
+import { Pill, SentimentBar } from '../../../../shell/tracking-parts';
 import { FilterBar } from './filter-bar';
 import { TrendChart } from './trend-chart';
 
@@ -67,7 +66,6 @@ const ANNOTATIONS: readonly MetricName[] = [
   'branded_remarked',
   'brands_moved',
 ];
-const SENTIMENT_COLOURS = { positive: 'var(--acc)', neutral: 'var(--r3)', negative: 'var(--warn)' } as const;
 const SOURCE_COLOURS = ['var(--acc)', 'var(--r1)', 'var(--r2)', 'var(--r3)', 'var(--r4)'];
 
 function Tile({ tile, href }: { tile: TileView; href: string }) {
@@ -125,25 +123,6 @@ function Bar({
   );
 }
 
-function SentimentBar({ line }: { line: BrandLine }) {
-  if (!line.sentimentValues) return <span className="small muted">{line.sentimentNote}</span>;
-  const values = line.sentimentValues;
-  return (
-    <div
-      className="stackbar"
-      style={{ minWidth: 120 }}
-      role="img"
-      aria-label={`Positive ${line.sentiment?.positive}, neutral ${line.sentiment?.neutral}, negative ${line.sentiment?.negative}`}
-    >
-      {(['positive', 'neutral', 'negative'] as const).map((kind) =>
-        values[kind] > 0 ? (
-          <i key={kind} style={{ width: `${values[kind] * 100}%`, background: SENTIMENT_COLOURS[kind] }} />
-        ) : null,
-      )}
-    </div>
-  );
-}
-
 /**
  * A project's overview (step 08 section 4.4): the four tiles with their ranges, bases and changes,
  * the weekly trend with its band and markers, the client by engine and by intent, how AI describes
@@ -180,16 +159,22 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
         .filter(Boolean)
         .join(' · ')}
       actions={
-        week ? (
-          <a
-            href={`/api/workspaces/${workspace.id}/projects/${project.id}/metrics?week=${week}`}
-            className="btn"
-            download
-          >
-            <Icon name="download" size={16} />
-            Download CSV
-          </a>
-        ) : undefined
+        <>
+          <Link href={`${base}/share`} className="btn">
+            <Icon name="link" size={16} />
+            {workspace.type === 'agency' ? 'Client view link' : 'Share link'}
+          </Link>
+          {week ? (
+            <a
+              href={`/api/workspaces/${workspace.id}/projects/${project.id}/metrics?week=${week}`}
+              className="btn"
+              download
+            >
+              <Icon name="download" size={16} />
+              Download CSV
+            </a>
+          ) : null}
+        </>
       }
     />
   );

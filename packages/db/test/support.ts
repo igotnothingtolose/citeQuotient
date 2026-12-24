@@ -723,8 +723,14 @@ export async function fillPrompt(
   { branded = false, intent = 'discovery' } = {},
 ): Promise<string> {
   const [row] = await tx<{ id: string }[]>`
-    insert into public.prompts (workspace_id, project_id, text, intent, language, country, is_branded)
-    values (${project.workspaceId}, ${project.projectId}, ${text}, ${intent}, 'en', 'IN', ${branded})
+    insert into public.prompts (
+      workspace_id, project_id, text, intent, language, country, is_branded, created_at
+    )
+    values (
+      ${project.workspaceId}, ${project.projectId}, ${text}, ${intent}, 'en', 'IN', ${branded},
+      -- Not now(), which is one moment for a whole transaction: a list keeps the order they came in.
+      clock_timestamp()
+    )
     returning id`;
   return row!.id;
 }

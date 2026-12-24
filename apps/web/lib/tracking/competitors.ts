@@ -34,8 +34,7 @@ import {
   type StoredCell,
   type WinSources,
 } from '@cq/core';
-import type { PromptIntent, RivalChangeRow } from '../supabase/database';
-import type { PromptHistory } from '../workspaces/projects';
+import type { PromptIntent, PromptRow, RivalChangeRow } from '../supabase/database';
 import { INTENTS, INTENT_LABELS, weekOf, type CompetitorFilters } from './filters';
 import { listed } from './overview';
 import { ALL_BRANDED_WORDS } from './prompts';
@@ -330,6 +329,18 @@ const MISSING_CELL = {
   title: 'This engine was not asked in this check.',
 };
 
+/** What the matrix reads of a prompt's version. */
+type MatrixVersion = Pick<
+  PromptRow,
+  'id' | 'text' | 'intent' | 'language' | 'status' | 'is_branded' | 'superseded_at'
+>;
+
+/** A prompt with its versions, as `promptHistories` groups them. */
+export interface MatrixPrompt {
+  readonly current: MatrixVersion;
+  readonly versions: readonly MatrixVersion[];
+}
+
 /**
  * Who wins each question (F4-06): prompts down the side in the project's order, engines across. It
  * takes every cell of the week and filters itself, so a question this engine was not asked reads "Not
@@ -346,7 +357,7 @@ export function matrixRows({
 }: {
   /** The week's cells, whatever the filters. */
   readonly cells: readonly StoredCell[];
-  readonly prompts: readonly PromptHistory[];
+  readonly prompts: readonly MatrixPrompt[];
   readonly client: ClientRef;
   readonly filters: CompetitorFilters;
   readonly latest: boolean;
