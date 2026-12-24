@@ -35,7 +35,8 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
 
 /**
  * The jobs on each queue (step 04 section 4.7). Repeatable jobs are registered by the worker; the
- * pingback service adds `pingback` jobs to `collect` and `emailEvent` jobs to `report`.
+ * pingback service adds `pingback` jobs to `collect`, `emailEvent` jobs to `report` and `slackEvent` jobs
+ * to `alert`.
  */
 export const JOB_NAMES = {
   /** submit, every 30 seconds: post every due task, up to 100 a call. */
@@ -94,6 +95,8 @@ export const JOB_NAMES = {
   emailEvent: 'email-event',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */
   monitor: 'monitor',
+  /** alert: a workspace's Slack took our token back, from Slack (added by the pingback service, step 14). */
+  slackEvent: 'slack-event',
 } as const;
 
 /**

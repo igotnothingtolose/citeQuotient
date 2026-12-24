@@ -80,6 +80,19 @@ export const ALERT_MAX_RECIPIENTS = 50;
  */
 export const ALERTS_ON_FLAG = 'client_alerts_on';
 
+/** What Slack tells us when a workspace takes our access back: the app was removed, or its token revoked. */
+export const SLACK_LOST_REASONS = ['app_uninstalled', 'tokens_revoked'] as const;
+export type SlackLostReason = (typeof SLACK_LOST_REASONS)[number];
+
+/** One such message, as the pingback service hands it to the worker (section 4.7). */
+export interface SlackLost {
+  /** Slack's id of the workspace. */
+  readonly team: string;
+  readonly reason: SlackLostReason;
+  /** ISO 8601 in UTC, as Slack has it. */
+  readonly at: string;
+}
+
 // Quiet hours --------------------------------------------------------------------------------------
 
 /** Quiet hours end at 9:00 on the recipient's clock, when reports go out too (F7-05, section 4.7). */

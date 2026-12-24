@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { isSigned, readEmailEvent, type EmailEventStore } from './email-events';
 import type { PingbackStore } from './pingbacks';
+import { isFromSlack, readSlackEvent, type SlackEventStore } from './slack-events';
 
 export interface AppDeps {
   readonly env: EnvFor<'pingback'>;
@@ -14,6 +15,8 @@ export interface AppDeps {
   readonly pingbacks?: PingbackStore;
   /** The `report` queue, for what became of the report emails (step 13). Absent like the other. */
   readonly emailEvents?: EmailEventStore;
+  /** The `alert` queue, for the workspaces that took our Slack app out (step 14). Absent like the others. */
+  readonly slackEvents?: SlackEventStore;
   /** Writes one log line; defaults to console.info. */
   readonly log?: (line: string) => void;
   /** The clock; tests fix it. */
@@ -36,7 +39,10 @@ export const QUEUE_TIMEOUT_MS = 5_000;
 /** The most pingbacks one /debug/pingbacks call returns: a timing run has 300, plus repeats. */
 export const PINGBACK_LIST_LIMIT = 2_000;
 
-/** Far more than a message about one email holds: Resend sends no copy of the email itself. */
+/** Slack wants an answer within 3 seconds, and sends the message again without one. */
+export const SLACK_TIMEOUT_MS = 2_500;
+
+/** Far more than a message about one email holds, or one of Slack's: neither sends us any content. */
 export const MAX_EVENT_BYTES = 64 * 1024;
 
 /** The ids of Resend's messages, such as `msg_2ZQ…`; nothing else gets into a queue key. */
@@ -53,10 +59,11 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 /**
  * The pingback service's routes: the health check, the Sentry test route, the route DataForSEO
  * calls when a task finishes (step 02, hardened in step 04), a read-only list of received pingbacks for
- * the step 02 timing test, and the route Resend calls about the report emails (step 13).
+ * the step 02 timing test, and the routes that Resend calls about the report emails (step 13) and Slack
+ * about our app (step 14).
  */
 export function createApp(deps: AppDeps): Hono {
-  const { env, sendTestError, reportError, pingbacks, emailEvents } = deps;
+  const { env, sendTestError, reportError, pingbacks, emailEvents, slackEvents } = deps;
   const log = deps.log ?? ((line: string) => console.info(line));
   const now = deps.now ?? (() => new Date());
   const queueTimeoutMs = deps.queueTimeoutMs ?? QUEUE_TIMEOUT_MS;
@@ -191,6 +198,57 @@ export function createApp(deps: AppDeps): Hono {
       } catch (error) {
         reportError(error);
         log(JSON.stringify({ event: 'resend_event_failed', ...about }));
+        return c.text('Service Unavailable', 503, NO_STORE);
+      }
+    },
+  );
+
+  /**
+   * Slack calls this when a workspace removes our app or revokes its token (step 14, section 4.7), and
+   * once when a founder enters the address in the app's settings, to see that it is ours. It answers 404
+   * until the app's signing secret is set. Only the workspace's id is kept, never a message or a name.
+   */
+  app.post(
+    '/slack/events',
+    bodyLimit({ maxSize: MAX_EVENT_BYTES, onError: (c) => c.text('Payload Too Large', 413, NO_STORE) }),
+    async (c) => {
+      const secret = env.SLACK_SIGNING_SECRET;
+      if (!secret) return c.text('Not Found', 404);
+      const received = now();
+      const receivedAt = received.toISOString();
+      const refused = (reason: string) =>
+        log(JSON.stringify({ event: 'slack_event_rejected', reason, received_at: receivedAt }));
+
+      const body = await c.req.text();
+      const headers = {
+        timestamp: c.req.header('x-slack-request-timestamp'),
+        signature: c.req.header('x-slack-signature'),
+      };
+      if (!isFromSlack(secret, headers, body, received)) {
+        refused('signature');
+        return c.text('Unauthorized', 401, NO_STORE);
+      }
+      const message = readSlackEvent(body, received);
+      if (message === null) {
+        refused('message');
+        return c.text('Bad Request', 400, NO_STORE);
+      }
+      if (message === 'ignored') return c.text('OK', 200, NO_STORE);
+      if ('challenge' in message) return c.text(message.challenge, 200, NO_STORE);
+
+      const about = { reason: message.lost.reason, team: message.lost.team, received_at: receivedAt };
+      try {
+        if (!slackEvents) throw new Error('a Slack event came in, but REDIS_URL is not set to queue it');
+        const { duplicate } = await withTimeout(
+          slackEvents.record(message.id, message.lost),
+          Math.min(queueTimeoutMs, SLACK_TIMEOUT_MS),
+        );
+        log(JSON.stringify({ event: 'slack_event', ...about, duplicate }));
+        return c.text('OK', 200, NO_STORE);
+      } catch (error) {
+        // Slack sends it three more times, the last after 5 minutes.
+        reportError(error);
+        log(JSON.stringify({ event: 'slack_event_failed', ...about }));
         return c.text('Service Unavailable', 503, NO_STORE);
       }
     },
