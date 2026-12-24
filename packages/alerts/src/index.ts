@@ -8,6 +8,7 @@ export * from './series';
 export * from './wrong-facts';
 export * from './judge';
 export * from './settle';
+export * from './outcome';
 export * from './words';
 export * from './names';
 export * from './order';

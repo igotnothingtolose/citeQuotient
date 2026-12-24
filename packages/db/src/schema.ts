@@ -735,6 +735,8 @@ export const checks = pgTable(
     unique('checks_id_project_id_key').on(t.id, t.project_id),
     uniqueIndex('checks_prompt_scheduled_key').on(t.prompt_version_id, t.scheduled_for),
     index('checks_project_id_idx').on(t.project_id),
+    // The alerts' worker looks for a project's latest checks every few seconds (step 14).
+    index('checks_project_scheduled_idx').on(t.project_id, t.scheduled_for),
     index('checks_open_idx')
       .on(t.posted_at)
       .where(sql`${t.status} = 'open'`),
@@ -1435,6 +1437,8 @@ export const metricRequests = pgTable(
     index('metric_requests_waiting_idx')
       .on(t.requested_at)
       .where(sql`${t.finished_at} is null`),
+    // Whether a week's numbers are in, and came in well (step 14).
+    index('metric_requests_project_week_idx').on(t.project_id, t.week),
     check('metric_requests_week_monday', sql`extract(isodow from ${t.week}) = 1`),
     check('metric_requests_finished', sql`${t.finished_at} is null or ${t.started_at} is not null`),
   ],

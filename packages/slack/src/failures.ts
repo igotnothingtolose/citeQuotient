@@ -70,6 +70,9 @@ export const SLACK_FAILURE_WORDS: Readonly<Record<string, string>> = {
   is_archived: 'the channel is archived',
   restricted_action: 'your Slack lets only some people post in the channel',
   restricted_action_read_only_channel: 'the channel is read-only',
+  // Two of ours, for what stops a message before Slack is asked.
+  not_connected: 'Slack was disconnected',
+  token_unreadable: 'we could not use our access to your Slack',
 };
 
 export const failureWords = (error: string): string =>

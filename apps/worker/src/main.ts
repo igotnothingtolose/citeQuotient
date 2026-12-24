@@ -12,9 +12,13 @@ import { botUserAgent } from '@cq/core';
 import { submissionsPaused } from '@cq/db/pipeline';
 import { sendThrough, transportOf } from '@cq/emails/transport';
 import { createExtractionModel } from '@cq/extraction';
+import { checkToken, openToken, postMessage } from '@cq/slack';
 import { PRODUCT } from '@cq/ui/brand';
 import * as Sentry from '@sentry/node';
 import postgres from 'postgres';
+import { alertsJob } from './alerts/alerts';
+import type { AlertDeps } from './alerts/deps';
+import { noteSlackLost } from './alerts/slack-lost';
 import { auditsJob } from './audit/audit';
 import { pdfService } from './audit/pdf';
 import type { FetcherDeps } from './fetcher/fetcher';
@@ -189,18 +193,42 @@ const sources: SourceDeps = {
 const now = () => new Date();
 const transport = transportOf(env, `${PRODUCT.name} <reports@localhost>`);
 if (!transport) {
-  console.info('worker: RESEND_API_KEY or EMAIL_FROM is not set, so client reports are not emailed');
+  console.info(
+    'worker: RESEND_API_KEY or EMAIL_FROM is not set, so client reports and alerts are not emailed',
+  );
 }
+// One mail service for both, so what it cannot take now is left alone by both.
+const mail =
+  transport && mailer((message, idempotencyKey) => sendThrough(transport, message, { idempotencyKey }), now);
 const reports: ReportDeps = {
   db,
   models,
   files: raw,
   print,
-  mail:
-    transport &&
-    mailer((message, idempotencyKey) => sendThrough(transport, message, { idempotencyKey }), now),
+  mail,
   appUrl,
   product: { name: PRODUCT.name },
+  now,
+  log: console,
+};
+
+// Alerts (step 14): the rules over every check that is whole, by email and through our Slack app. The
+// tokens of the agencies' Slacks open with a key that only the web app and this worker have (SP-30).
+const tokenKey = env.TOKEN_ENCRYPTION_KEY;
+if (!tokenKey) {
+  console.info('worker: TOKEN_ENCRYPTION_KEY is not set, so alerts for a Slack channel go by email');
+}
+const alerts: AlertDeps = {
+  db,
+  mail,
+  slack: {
+    post: (token, message) => postMessage(token, message),
+    check: (token) => checkToken(token),
+    open: tokenKey ? (tokenBox, workspaceId) => openToken(tokenBox, workspaceId, tokenKey) : null,
+  },
+  appUrl,
+  product: { name: PRODUCT.name },
+  notify: context.notify,
   now,
   log: console,
 };
@@ -227,6 +255,8 @@ try {
       auditsDue,
       reportsDue: reportsJob(reports),
       emailEvent: (event) => noteEmailEvent(reports, event),
+      alertsDue: alertsJob(alerts),
+      slackEvent: (event) => noteSlackLost(alerts, event),
       models,
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });

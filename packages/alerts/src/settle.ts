@@ -103,7 +103,9 @@ export function settle(input: {
       if (verdict.queued === null) continue;
       const still = verdict.queued.find((name) => name.key === key);
       if (still) {
-        found.push({ finding: { rule: 'new_rival', key, facts: still.facts }, told: null });
+        // An answer that names it was looked up when it was new, and is its evidence still.
+        const facts = { ...still.facts, link_id: still.facts.link_id ?? finding.facts.link_id };
+        found.push({ finding: { rule: 'new_rival', key, facts }, told: null });
         continue;
       }
     } else if (finding.facts.cadence !== verdict.cadence || !verdict.heard.has(finding.facts.engine)) {
