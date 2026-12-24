@@ -1,7 +1,7 @@
 import { ENGINE_NAMES, listWords, plural } from '@cq/audit';
+import type { AlertTelling } from '@cq/core';
 import { engineOf, type Finding } from './finding';
 import { byImportance } from './order';
-import type { Telling } from './settle';
 import { alertWords, capital, type AlertLink } from './words';
 
 /**
@@ -14,7 +14,7 @@ export interface AlertToTell {
   /** Null for an engine's note, which is the agency's. */
   readonly project: { readonly id: string; readonly name: string } | null;
   readonly finding: Finding;
-  readonly told: Telling;
+  readonly told: AlertTelling;
 }
 
 export interface MessageItem {

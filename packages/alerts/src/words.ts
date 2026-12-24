@@ -1,8 +1,14 @@
 import { ENGINE_NAMES, engineWords, listWords, plural } from '@cq/audit';
-import { ENGINES, cutText, formatPercent, type AlertCadence, type FactField } from '@cq/core';
+import {
+  ENGINES,
+  cutText,
+  formatPercent,
+  type AlertCadence,
+  type AlertTelling,
+  type FactField,
+} from '@cq/core';
 import type { EngineChangedFacts, Finding, NewRivalFacts, SovDropFacts, WrongFactFacts } from './finding';
 import { amountIn, amountWords, type Amount } from './money';
-import type { Telling } from './settle';
 
 /**
  * An alert in words (F7-06): what happened with its numbers, the swing it was judged against, and what
@@ -67,7 +73,7 @@ export const factsSheetPath = (project: string): string => `${project}/setup#fac
 export const alertSettingsPath = (workspace: string, project: string | null): string =>
   `${workspace}${INBOX_PATH}?${queryOf({ tab: 'rules', project })}`;
 
-export function alertWords(finding: Finding, place: AlertPlace, told: Telling = 'new'): AlertWords {
+export function alertWords(finding: Finding, place: AlertPlace, told: AlertTelling = 'new'): AlertWords {
   switch (finding.rule) {
     case 'sov_drop':
       return sovWords(finding.facts, place, told);
@@ -89,7 +95,7 @@ const DURING: Readonly<Record<AlertCadence, string>> = {
   daily: 'over its last 3 daily checks, the second drop in a row',
 };
 
-function sovWords(facts: SovDropFacts, place: AlertPlace, told: Telling): AlertWords {
+function sovWords(facts: SovDropFacts, place: AlertPlace, told: AlertTelling): AlertWords {
   const where = facts.engine === null ? engineWords(ENGINES) : ENGINE_NAMES[facts.engine];
   const what = `share of voice${facts.prompts === null ? '' : ` on ${facts.prompts} prompts`}`;
   const [before, now] = [percent(facts.before), percent(facts.now)];
@@ -244,7 +250,7 @@ const sheetWords = (lines: readonly string[]): string =>
     ...(lines.length > 3 ? [plural(lines.length - 3, 'more line')] : []),
   ]);
 
-function factWords(facts: WrongFactFacts, place: AlertPlace, told: Telling): AlertWords {
+function factWords(facts: WrongFactFacts, place: AlertPlace, told: AlertTelling): AlertWords {
   const engine = ENGINE_NAMES[facts.engine];
   const plain = facts.field === 'price' || facts.field === 'plan' ? priceWords(facts) : foundedWords(facts);
   const says = plain?.says ?? quoted(facts.quote || facts.claim);

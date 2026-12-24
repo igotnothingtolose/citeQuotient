@@ -7,7 +7,13 @@ export const PAUSE_FLAG = SUBMISSIONS_PAUSED_FLAG;
 export const ERROR_LOG_FLAG = 'error_log_read_until';
 
 export type AlertKind =
-  'balance_low' | 'payment_required' | 'ip_not_allowed' | 'failure_rate' | 'queue_delay' | 'daily_spend';
+  | 'balance_low'
+  | 'payment_required'
+  | 'ip_not_allowed'
+  | 'failure_rate'
+  | 'queue_delay'
+  | 'daily_spend'
+  | 'low_coverage';
 
 export async function readFlag<T>(db: Db, key: string): Promise<T | null> {
   const [row] = await db<{ value: T }[]>`select value from public.ops_flags where key = ${key}`;

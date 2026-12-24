@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 13 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 14 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -695,6 +695,108 @@ export const TABLES = {
     update: { set: { email: 'taken@example.com' }, outcome: 'denied' },
     remove: 'denied',
   },
+  // Step 14: how a project is watched changes through the functions; the worker writes the alerts, the
+  // checks they are from and what became of each message. Nobody reads the Slack token, encrypted as it
+  // is, or the worker's bookkeeping.
+  alert_settings: {
+    scope: 'workspace_id',
+    key: ['project_id'],
+    insert: (b) => ({ workspace_id: b.workspaceId, project_id: b.projectId }),
+    update: { set: { sov_drop: false }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  alert_recipients: {
+    scope: 'workspace_id',
+    key: ['project_id', 'user_id'],
+    insert: (b, attacker) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      user_id: attacker.ownerId,
+    }),
+    update: { set: { created_at: '2026-01-01T00:00:00Z' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  alerts: {
+    scope: 'workspace_id',
+    key: ['id'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      rule: 'new_rival',
+      key: 'new_rival:name:intruder',
+      facts: {},
+      seen_on: '2026-12-02',
+    }),
+    update: { set: { facts: {} }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  alert_checks: {
+    scope: 'workspace_id',
+    key: ['project_id', 'cadence'],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      project_id: b.projectId,
+      cadence: 'weekly',
+      checked_on: '2026-12-07',
+      outcome: {},
+    }),
+    update: { set: { outcome: {} }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  alert_notices: {
+    scope: 'workspace_id',
+    key: ['id'],
+    columns: [
+      'id',
+      'workspace_id',
+      'alert_id',
+      'told_on',
+      'told',
+      'channel',
+      'user_id',
+      'slack_channel_id',
+      'slack_channel_name',
+      'slack_failure',
+      'due_at',
+      'state',
+      'sent_at',
+      'failure',
+      'created_at',
+    ],
+    insert: (b, attacker): Row => ({
+      workspace_id: b.workspaceId,
+      alert_id: b.rows.alerts.id,
+      told_on: '2026-12-02',
+      told: 'new',
+      channel: 'email',
+      user_id: attacker.ownerId,
+      due_at: '2026-12-02T09:00:00Z',
+    }),
+    update: { set: { due_at: '2026-12-02T09:00:00Z' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  slack_connections: {
+    scope: 'workspace_id',
+    key: ['workspace_id'],
+    columns: [
+      'workspace_id',
+      'team_id',
+      'team_name',
+      'connected_by',
+      'connected_at',
+      'lost_at',
+      'lost_reason',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      team_id: 'T0INTRUDER',
+      team_name: 'Intruder',
+      bot_user_id: 'U0BOT',
+      token_box: HASH,
+    }),
+    update: { set: { team_name: 'Taken' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -901,10 +1003,10 @@ export interface PipelineRows {
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
  * files a recompute request, a stored metric value, a guided-setup check, a client report that went out,
- * a published audit, a branding, an ignored name and a rival change) and one row in every workers' and founders'
- * table, so each table the suite covers holds something to protect; `removePipelineRows` deletes them
- * again. The task is marked failed so no worker ever
- * posts it. The founder is a throwaway account that is neither Priya nor Tom.
+ * a published audit, a branding, an ignored name, a rival change, and an alert that went to nobody) and one
+ * row in every workers' and founders' table, so each table the suite covers holds something to protect;
+ * `removePipelineRows` deletes them again. The task is marked failed so no worker ever posts it. The
+ * founder is a throwaway account that is neither Priya nor Tom.
  */
 export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[]): Promise<PipelineRows> {
   const [floor] = await sql<{ id: number }[]>`
@@ -1114,6 +1216,30 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         { table: 'site_checks', id: siteCheck!.id },
         { table: 'fixes', id: fix!.id },
       );
+      // Step 14: an alert that was closed before its email went, the check it is from, and the workspace's
+      // Slack unless it has one. Removing the alert removes its email; every project has its settings.
+      const [found] = await tx<{ id: string }[]>`
+        insert into public.alerts (workspace_id, project_id, rule, key, facts, seen_on, closed_at, closing)
+        values (${workspaceId}, ${prompt.project_id}, 'new_rival', 'new_rival:name:rls suite',
+                ${tx.json({ name: 'RLS suite' })}, '2000-01-03', now(), 'name_ignored')
+        returning id`;
+      await tx`
+        insert into public.alert_notices (workspace_id, alert_id, told_on, told, channel, user_id, due_at, state)
+        select ${workspaceId}::uuid, ${found!.id}::uuid, '2000-01-03', 'new', 'email', m.user_id, now(), 'cancelled'
+        from public.members m where m.workspace_id = ${workspaceId} and m.role = 'owner'`;
+      await tx`
+        insert into public.alert_checks (project_id, workspace_id, cadence, checked_on, outcome)
+        values (${prompt.project_id}, ${workspaceId}, 'weekly', '2000-01-03', '{}')`;
+      const [slack] = await tx<{ id: string }[]>`
+        insert into public.slack_connections (workspace_id, team_id, team_name, bot_user_id, token_box)
+        values (${workspaceId}, 'T0RLSSUITE', 'RLS suite', 'U0BOT', 'a box that opens nowhere')
+        on conflict (workspace_id) do nothing
+        returning workspace_id as id`;
+      rows.other.push(
+        { table: 'alerts', id: found!.id },
+        { table: 'alert_checks:checked_on', id: '2000-01-03' },
+      );
+      if (slack) rows.other.push({ table: 'slack_connections:workspace_id', id: slack.id });
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);

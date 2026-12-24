@@ -3,6 +3,8 @@ import {
   ENGINES,
   RUNS_PER_CHECK,
   periodHolding,
+  type AlertClosing,
+  type AlertRule,
   type Engine,
   type ReportKind,
   type StoredBrand,
@@ -579,6 +581,93 @@ export async function fillReports(
       select public.issue_view_link(${project.projectId}, 'northlight-digital') as id`,
   );
   return { ...report, recipientId: recipient!.id, viewId: view!.id };
+}
+
+// Alerts (step 14) -----------------------------------------------------------------------------------
+
+export interface FilledAlert {
+  readonly rule?: AlertRule;
+  readonly key?: string;
+  readonly facts?: Readonly<Record<string, unknown>>;
+  /** The day of the check a message about it has gone out for; none has unless this is given. */
+  readonly told?: string;
+  readonly closed?: AlertClosing;
+}
+
+/** An alert as the worker leaves one: about a new brand, Ledgerly, unless the test says otherwise. */
+export async function fillAlert(
+  tx: Tx,
+  project: { readonly workspaceId: string; readonly projectId: string | null },
+  over: FilledAlert = {},
+): Promise<string> {
+  const { rule = 'new_rival', told = null, closed = null } = over;
+  const facts = tx.json({
+    on: '2026-12-02',
+    week: '2026-11-30',
+    cadence: 'weekly',
+    ...(over.facts ?? {
+      name: 'Ledgerly',
+      answers: 4,
+      valid: 120,
+      prompts: 3,
+      quiet_weeks: 4,
+      part_of: null,
+      link_id: null,
+    }),
+  });
+  const [alert] = await tx<{ id: string }[]>`
+    insert into public.alerts (workspace_id, project_id, rule, key, facts, seen_on, told_on, told_facts, closing,
+                               closed_at)
+    values (${project.workspaceId}, ${project.projectId}, ${rule}, ${over.key ?? `${rule}:name:ledgerly`}, ${facts},
+            '2026-12-02', ${told}, ${told && facts}, ${closed}, ${closed && new Date()})
+    returning id`;
+  return alert!.id;
+}
+
+/** One alert on its way to a member's inbox or to a Slack channel, or one that has arrived. */
+export async function fillNotice(
+  tx: Tx,
+  alertId: string,
+  to: { readonly user: TestUser } | { readonly channel: string },
+  state: 'due' | 'sent' = 'due',
+): Promise<string> {
+  const user = 'user' in to ? to.user.id : null;
+  const channel = 'channel' in to ? to.channel : null;
+  const [notice] = await tx<{ id: string }[]>`
+    insert into public.alert_notices (workspace_id, alert_id, told_on, told, channel, user_id, slack_channel_id,
+                                      slack_channel_name, due_at, state, sent_at)
+    select workspace_id, id, coalesce(told_on, seen_on), 'new', ${user ? 'email' : 'slack'}, ${user}, ${channel},
+           ${channel && 'client-corvana'}, now(), ${state}, ${state === 'sent' ? new Date() : null}
+    from public.alerts where id = ${alertId}
+    returning id`;
+  return notice!.id;
+}
+
+/** Slack as an Owner connects it: a box that opens nowhere stands for the encrypted token. */
+export const connectSlack = (
+  as: Tx,
+  workspaceId: string,
+  team = 'T0NORTHLIGHT',
+  box = 'v1.a-box-for-a-token',
+) =>
+  as<{ before: string | null }[]>`
+    select public.save_slack_connection(${workspaceId}, ${team}, 'Northlight', 'U0BOT', ${box}) as before`.then(
+    (rows) => rows[0]!.before,
+  );
+
+/** Step 14's rows for one project: an alert on its way to its Owner, the check it is from, and Slack. */
+export async function fillAlerts(
+  tx: Tx,
+  owner: TestUser,
+  project: { readonly workspaceId: string; readonly projectId: string },
+): Promise<{ readonly alertId: string }> {
+  const alertId = await fillAlert(tx, project, { key: 'new_rival:name:quillmark' });
+  await fillNotice(tx, alertId, { user: owner });
+  await tx`
+    insert into public.alert_checks (project_id, workspace_id, cadence, checked_on, outcome)
+    values (${project.projectId}, ${project.workspaceId}, 'weekly', '2026-11-30', '{}')`;
+  await asUser(tx, owner, (as) => connectSlack(as, project.workspaceId));
+  return { alertId };
 }
 
 // Whole checks ---------------------------------------------------------------------------------------

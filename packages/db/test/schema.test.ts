@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { LEGAL_DOCUMENTS } from '@cq/config/legal';
 import {
+  ALERT_CADENCES,
+  ALERT_CHANNELS,
+  ALERT_CLOSINGS,
+  ALERT_NOTICE_STATES,
+  ALERT_RULES,
+  ALERT_TELLINGS,
   ANSWER_STATUSES,
   CITATION_CLASSES,
   CLIENT_LINK_KINDS,
@@ -123,6 +129,16 @@ const STEP_12_WORKSPACE = [
 /** Step 13's client reports: when they go out, to whom, the reports themselves and each email (F6). */
 const STEP_13_WORKSPACE = ['client_reports', 'report_deliveries', 'report_recipients', 'report_schedules'];
 
+/** Step 14's alerts: how each project is watched, what the rules found, who was told, and Slack (F7). */
+const STEP_14_WORKSPACE = [
+  'alert_checks',
+  'alert_notices',
+  'alert_recipients',
+  'alert_settings',
+  'alerts',
+  'slack_connections',
+];
+
 const SHARED = [
   ...STEP_04_SHARED,
   ...STEP_05_SHARED,
@@ -135,7 +151,7 @@ const SHARED = [
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 13)', () => {
+describe('the schema (steps 03 to 14)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [
@@ -149,6 +165,7 @@ describe('the schema (steps 03 to 13)', () => {
         ...STEP_11_WORKSPACE,
         ...STEP_12_WORKSPACE,
         ...STEP_13_WORKSPACE,
+        ...STEP_14_WORKSPACE,
         ...SHARED,
       ].sort(),
     );
@@ -286,6 +303,15 @@ describe('the schema (steps 03 to 13)', () => {
     expect(schema.recipientPause.enumValues).toEqual([...RECIPIENT_PAUSES]);
     expect(schema.clientLinkKind.enumValues).toEqual([...CLIENT_LINK_KINDS]);
     expect(schema.viewSection.enumValues).toEqual([...VIEW_SECTIONS]);
+  });
+
+  it('takes the rules, closings and messages of alerts from @cq/core (F7-02 to F7-05, F7-11)', () => {
+    expect(schema.alertRule.enumValues).toEqual([...ALERT_RULES]);
+    expect(schema.alertCadence.enumValues).toEqual([...ALERT_CADENCES]);
+    expect(schema.alertClosing.enumValues).toEqual([...ALERT_CLOSINGS]);
+    expect(schema.alertTelling.enumValues).toEqual([...ALERT_TELLINGS]);
+    expect(schema.alertChannel.enumValues).toEqual([...ALERT_CHANNELS]);
+    expect(schema.alertNoticeState.enumValues).toEqual([...ALERT_NOTICE_STATES]);
   });
 
   it('holds plans as data: prices in minor units per currency, limits, and the kinds from @cq/core (F8-20)', () => {

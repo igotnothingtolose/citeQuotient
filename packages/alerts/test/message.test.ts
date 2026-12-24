@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { AlertTelling } from '@cq/core';
 import {
   MAX_MESSAGE_ITEMS,
   alertWords,
@@ -6,7 +7,6 @@ import {
   slackContent,
   type AlertToTell,
   type Finding,
-  type Telling,
 } from '../src';
 import { engineChanged, newRival, sovDrop, wrongFact } from './findings';
 import { PLACE, PROJECT, WORKSPACE } from './world';
@@ -18,7 +18,7 @@ const BRINDLE = { id: '0a000000-0000-4000-8000-000000000002', name: 'Brindle Pet
 const tell = (
   finding: Finding,
   project: AlertToTell['project'] = CORVANA,
-  told: Telling = 'new',
+  told: AlertTelling = 'new',
 ): AlertToTell => ({
   project,
   finding,
@@ -126,7 +126,7 @@ describe('one digest for an agency (F7-05)', () => {
 });
 
 describe('told again (F7-05)', () => {
-  const words = (finding: Finding, told: Telling) => alertWords(finding, PLACE, told);
+  const words = (finding: Finding, told: AlertTelling) => alertWords(finding, PLACE, told);
 
   it('says what got worse, and what still stands', () => {
     expect(words(sovDrop({ now: 0.05 }), 'worse').text).toBe(

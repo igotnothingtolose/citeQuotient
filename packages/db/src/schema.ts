@@ -1,4 +1,10 @@
 import {
+  ALERT_CADENCES,
+  ALERT_CHANNELS,
+  ALERT_CLOSINGS,
+  ALERT_NOTICE_STATES,
+  ALERT_RULES,
+  ALERT_TELLINGS,
   ANSWER_STATUSES,
   AUDIT_MAX_QUESTIONS,
   AUDIT_MAX_RIVALS,
@@ -8,6 +14,7 @@ import {
   CITATION_CLASSES,
   CITATION_KINDS,
   CLIENT_LINK_KINDS,
+  DEFAULT_QUIET_FROM,
   DELIVERY_STATES,
   ENGINES,
   EXTRACTION_STATUSES,
@@ -84,6 +91,8 @@ const createdAt = () => at().notNull().defaultNow();
 const HOST_NAME = String.raw`^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$`;
 /** A plausible email address: something, one @, a host name with a dot. Delivery proves the rest. */
 const EMAIL = String.raw`^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$`;
+/** An IANA time zone's name, such as `Asia/Kolkata`. */
+const TIME_ZONE = '^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$';
 
 // Enums -------------------------------------------------------------------------------------------
 
@@ -235,6 +244,8 @@ export const members = pgTable(
     role: memberRole().notNull(),
     status: memberStatus().notNull().default('active'),
     invited_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    /** The clock their alerts' quiet hours go by (step 14); null until they set one: the workspace's. */
+    time_zone: text(),
     created_at: createdAt(),
   },
   (t) => [
@@ -243,6 +254,10 @@ export const members = pgTable(
       .on(t.workspace_id)
       .where(sql`${t.role} = 'owner'`),
     index('members_user_id_idx').on(t.user_id),
+    check(
+      'members_time_zone',
+      sql`${t.time_zone} ~ ${sql.raw(`'${TIME_ZONE}'`)} and char_length(${t.time_zone}) <= 64`,
+    ),
   ],
 );
 
@@ -548,6 +563,8 @@ export const alertKind = pgEnum('alert_kind', [
   'failure_rate',
   'queue_delay',
   'daily_spend',
+  // An engine gave a project too few answers to judge its share of voice by (step 14; F7-09).
+  'low_coverage',
 ]);
 export const deadLetterState = pgEnum('dead_letter_state', [
   'dead',
@@ -2445,7 +2462,7 @@ export const reportRecipients = pgTable(
     ),
     check(
       'report_recipients_time_zone',
-      sql`${t.time_zone} ~ '^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$' and char_length(${t.time_zone}) <= 64`,
+      sql`${t.time_zone} ~ ${sql.raw(`'${TIME_ZONE}'`)} and char_length(${t.time_zone}) <= 64`,
     ),
     check('report_recipients_paused', sql`(${t.paused} is null) = (${t.paused_at} is null)`),
     check('report_recipients_removed', sql`${t.removed_at} is null or ${t.paused} is not null`),
@@ -2602,6 +2619,276 @@ export const reportDeliveries = pgTable(
   ],
 );
 
+// Alerts to an agency (step 14) ---------------------------------------------------------------------
+
+export const alertRule = pgEnum('alert_rule', ALERT_RULES);
+export const alertCadence = pgEnum('alert_cadence', ALERT_CADENCES);
+export const alertClosing = pgEnum('alert_closing', ALERT_CLOSINGS);
+export const alertTelling = pgEnum('alert_telling', ALERT_TELLINGS);
+export const alertChannel = pgEnum('alert_channel', ALERT_CHANNELS);
+export const alertNoticeState = pgEnum('alert_notice_state', ALERT_NOTICE_STATES);
+
+/**
+ * How one project is watched (F7-07): which rules are on, when it is quiet, and the Slack channel its
+ * alerts go to. Every tracked project has a row from its first day. The thresholds are in no table,
+ * because nobody can set them.
+ */
+export const alertSettings = pgTable(
+  'alert_settings',
+  {
+    project_id: uuid().primaryKey(),
+    workspace_id: uuid().notNull(),
+    sov_drop: boolean().notNull().default(true),
+    new_rival: boolean().notNull().default(true),
+    wrong_fact: boolean().notNull().default(true),
+    /** The hour its quiet hours start; null for none. They end at 9:00 on each reader's clock (F7-05). */
+    quiet_from: smallint().default(DEFAULT_QUIET_FROM),
+    /** Null for email only. */
+    slack_channel_id: text(),
+    slack_channel_name: text(),
+    /** What Slack said when it took no message for the channel: until another is picked, email it is. */
+    slack_failure: text(),
+    slack_failed_at: at(),
+    /** Until then its alerts wait in the inbox (F7-05). */
+    muted_until: at(),
+    muted_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    updated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'alert_settings_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    index('alert_settings_workspace_idx').on(t.workspace_id),
+    index('alert_settings_muted_by_idx').on(t.muted_by),
+    check('alert_settings_quiet_from', sql`${t.quiet_from} between 18 and 23`),
+    check(
+      'alert_settings_slack_channel',
+      sql`(${t.slack_channel_id} is null) = (${t.slack_channel_name} is null) and ${t.slack_channel_id} ~ '^[A-Z0-9]{2,32}$' and char_length(${t.slack_channel_name}) between 1 and 80`,
+    ),
+    check(
+      'alert_settings_slack_failure',
+      sql`(${t.slack_failure} is null) = (${t.slack_failed_at} is null) and (${t.slack_failure} is null or ${t.slack_channel_id} is not null)`,
+    ),
+  ],
+);
+
+/** Who gets a project's alerts by email (F7-06). Somebody who leaves the workspace leaves its lists too. */
+export const alertRecipients = pgTable(
+  'alert_recipients',
+  {
+    project_id: uuid().notNull(),
+    user_id: uuid().notNull(),
+    workspace_id: uuid().notNull(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.project_id, t.user_id] }),
+    foreignKey({
+      name: 'alert_recipients_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'alert_recipients_member_fk',
+      columns: [t.workspace_id, t.user_id],
+      foreignColumns: [members.workspace_id, members.user_id],
+    }).onDelete('cascade'),
+    index('alert_recipients_member_idx').on(t.workspace_id, t.user_id),
+  ],
+);
+
+/**
+ * What the rules found, one row for as long as it is the same alert (F7-05): the rule and its `key` say
+ * which series, name or claim it is about, and `facts` holds the numbers of the last check that found it.
+ * An engine's note (F7-09) is the workspace's, belongs to no one project, and is closed from the start.
+ */
+export const alerts = pgTable(
+  'alerts',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid()
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    project_id: uuid(),
+    rule: alertRule().notNull(),
+    key: text().notNull(),
+    /** One rule's facts in `@cq/alerts`, whose messages and screens read them back. */
+    facts: jsonb().notNull(),
+    opened_at: at().notNull().defaultNow(),
+    /** The day of the last check that found it. */
+    seen_on: date({ mode: 'string' }).notNull(),
+    /** The check of the last message about it that went out, and its numbers; null when none has. */
+    told_on: date({ mode: 'string' }),
+    told_facts: jsonb(),
+    /** Checks in a row that could have found it again and did not (F7-11). */
+    quiet_checks: smallint().notNull().default(0),
+    closed_at: at(),
+    closing: alertClosing(),
+    /** Who did what closed it; null when it closed by itself. */
+    closed_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'alerts_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    unique('alerts_id_workspace_id_key').on(t.id, t.workspace_id),
+    // The same alert is open once.
+    uniqueIndex('alerts_open_key')
+      .on(t.project_id, t.key)
+      .where(sql`${t.closed_at} is null`),
+    index('alerts_key_idx').on(t.workspace_id, t.key, t.seen_on),
+    index('alerts_project_idx').on(t.project_id, t.opened_at),
+    index('alerts_workspace_idx').on(t.workspace_id, t.opened_at),
+    index('alerts_closed_by_idx').on(t.closed_by),
+    check('alerts_key_length', sql`char_length(${t.key}) between 1 and 200`),
+    check(
+      'alerts_facts',
+      sql`jsonb_typeof(${t.facts}) = 'object' and coalesce(jsonb_typeof(${t.told_facts}), 'object') = 'object'`,
+    ),
+    check('alerts_told', sql`(${t.told_on} is null) = (${t.told_facts} is null)`),
+    check('alerts_closed', sql`(${t.closed_at} is null) = (${t.closing} is null)`),
+    check(
+      'alerts_engine_note',
+      sql`(${t.rule} = 'engine_changed') = (${t.project_id} is null) and (${t.project_id} is not null or ${t.closed_at} is not null)`,
+    ),
+    check('alerts_quiet_checks', sql`${t.quiet_checks} >= 0`),
+  ],
+);
+
+/**
+ * The checks the rules have run over (F7-01): each once, so that numbers worked out again later tell
+ * nobody twice. `outcome` says how each share-of-voice series stood, which the settings page shows while
+ * a rule is still learning (F7-10).
+ */
+export const alertChecks = pgTable(
+  'alert_checks',
+  {
+    project_id: uuid().notNull(),
+    workspace_id: uuid().notNull(),
+    cadence: alertCadence().notNull(),
+    /** The Monday of a week's check, or the day of a daily one. */
+    checked_on: date({ mode: 'string' }).notNull(),
+    judged_at: at().notNull().defaultNow(),
+    /** `CheckOutcome` in `@cq/alerts`. */
+    outcome: jsonb().notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.project_id, t.cadence, t.checked_on] }),
+    foreignKey({
+      name: 'alert_checks_project_fk',
+      columns: [t.project_id, t.workspace_id],
+      foreignColumns: [projects.id, projects.workspace_id],
+    }).onDelete('cascade'),
+    index('alert_checks_workspace_idx').on(t.workspace_id),
+    check('alert_checks_outcome', sql`jsonb_typeof(${t.outcome}) = 'object'`),
+  ],
+);
+
+/**
+ * One alert on its way to one person or one Slack channel (F7-05, F7-06): when it may go, and what became
+ * of it. All that is due for the same place goes in one message, whose id its rows share.
+ */
+export const alertNotices = pgTable(
+  'alert_notices',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    alert_id: uuid().notNull(),
+    /** The day of the check it is told for, and how. */
+    told_on: date({ mode: 'string' }).notNull(),
+    told: alertTelling().notNull(),
+    channel: alertChannel().notNull(),
+    /** Who is emailed. */
+    user_id: uuid().references(() => authUsers.id, { onDelete: 'cascade' }),
+    /** Where Slack posts it, with the channel's name on that day. */
+    slack_channel_id: text(),
+    slack_channel_name: text(),
+    /** Set on an email that stands in for a Slack message, with what Slack said (section 4.4). */
+    slack_failure: text(),
+    due_at: at().notNull(),
+    state: alertNoticeState().notNull().default('due'),
+    message_id: uuid(),
+    attempts: smallint().notNull().default(0),
+    claimed_at: at(),
+    sent_at: at(),
+    /** The email's id at Resend, or the Slack message's time stamp. */
+    provider_id: text(),
+    /** Why it was given up on. */
+    failure: text(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'alert_notices_alert_fk',
+      columns: [t.alert_id, t.workspace_id],
+      foreignColumns: [alerts.id, alerts.workspace_id],
+    }).onDelete('cascade'),
+    // An alert waits once for each place: what a later check adds changes the row that waits.
+    uniqueIndex('alert_notices_email_due_key')
+      .on(t.alert_id, t.user_id)
+      .where(sql`${t.state} = 'due' and ${t.channel} = 'email'`),
+    uniqueIndex('alert_notices_slack_due_key')
+      .on(t.alert_id, t.slack_channel_id)
+      .where(sql`${t.state} = 'due' and ${t.channel} = 'slack'`),
+    index('alert_notices_due_idx')
+      .on(t.due_at)
+      .where(sql`${t.state} = 'due'`),
+    index('alert_notices_alert_idx').on(t.alert_id, t.told_on),
+    index('alert_notices_message_idx').on(t.message_id),
+    index('alert_notices_workspace_idx').on(t.workspace_id, t.created_at),
+    index('alert_notices_user_id_idx').on(t.user_id),
+    check(
+      'alert_notices_place',
+      sql`(${t.channel} = 'email') = (${t.user_id} is not null) and (${t.channel} = 'slack') = (${t.slack_channel_id} is not null) and (${t.slack_channel_id} is null) = (${t.slack_channel_name} is null)`,
+    ),
+    check('alert_notices_sent', sql`(${t.state} = 'sent') = (${t.sent_at} is not null)`),
+    check('alert_notices_failed', sql`(${t.state} = 'failed') = (${t.failure} is not null)`),
+    check('alert_notices_attempts', sql`${t.attempts} >= 0`),
+  ],
+);
+
+/**
+ * The Slack workspace our app is installed in, one for each of ours (F7-06, SP-30). The bot token is
+ * encrypted by the web app and opened by the worker; the key is in their settings and never here.
+ */
+export const slackConnections = pgTable(
+  'slack_connections',
+  {
+    workspace_id: uuid()
+      .primaryKey()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    team_id: text().notNull(),
+    team_name: text().notNull(),
+    bot_user_id: text().notNull(),
+    /** `sealToken` in `@cq/slack`; null once Slack has taken the token back. */
+    token_box: text(),
+    connected_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    connected_at: at().notNull().defaultNow(),
+    /** When the token stopped working, and why: the app was removed from Slack, say (section 4.7). */
+    lost_at: at(),
+    lost_reason: text(),
+    /** When the Owner and the Admins were told so. */
+    told_at: at(),
+  },
+  (t) => [
+    index('slack_connections_team_idx').on(t.team_id),
+    index('slack_connections_connected_by_idx').on(t.connected_by),
+    check(
+      'slack_connections_names',
+      sql`${t.team_id} ~ '^[A-Z0-9]{2,32}$' and ${t.bot_user_id} ~ '^[A-Z0-9]{2,32}$' and char_length(btrim(${t.team_name})) between 1 and 255`,
+    ),
+    check('slack_connections_token_box', sql`char_length(${t.token_box}) between 20 and 2000`),
+    check(
+      'slack_connections_lost',
+      sql`(${t.lost_at} is null) = (${t.token_box} is not null) and (${t.lost_at} is null) = (${t.lost_reason} is null) and (${t.told_at} is null or ${t.lost_at} is not null)`,
+    ),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -2667,3 +2954,9 @@ export type ReportSchedule = typeof reportSchedules.$inferSelect;
 export type ReportRecipient = typeof reportRecipients.$inferSelect;
 export type ClientReportRow = typeof clientReports.$inferSelect;
 export type ReportDelivery = typeof reportDeliveries.$inferSelect;
+export type AlertSettings = typeof alertSettings.$inferSelect;
+export type AlertRecipient = typeof alertRecipients.$inferSelect;
+export type AlertRow = typeof alerts.$inferSelect;
+export type AlertCheck = typeof alertChecks.$inferSelect;
+export type AlertNotice = typeof alertNotices.$inferSelect;
+export type SlackConnection = typeof slackConnections.$inferSelect;

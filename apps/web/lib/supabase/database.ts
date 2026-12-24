@@ -58,7 +58,13 @@ export type PromptSchedule = 'weekly' | 'daily';
 export type PromptStatus = 'active' | 'paused';
 export type BrandRole = 'client' | 'rival';
 export type AlertKind =
-  'balance_low' | 'payment_required' | 'ip_not_allowed' | 'failure_rate' | 'queue_delay' | 'daily_spend';
+  | 'balance_low'
+  | 'payment_required'
+  | 'ip_not_allowed'
+  | 'failure_rate'
+  | 'queue_delay'
+  | 'daily_spend'
+  | 'low_coverage';
 export type DeadLetterState = 'dead' | 'retry_requested' | 'discard_requested' | 'retried' | 'discarded';
 
 type Never = { [_ in never]: never };

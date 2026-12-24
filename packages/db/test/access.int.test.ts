@@ -6,6 +6,7 @@ import {
   asUser,
   createUser,
   createWorkspace,
+  fillAlerts,
   fillAudit,
   fillExtraction,
   fillMetrics,
@@ -59,6 +60,7 @@ interface Target {
   readonly reportId: string;
   readonly recipientId: string;
   readonly viewId: string;
+  readonly alertId: string;
   readonly owner: TestUser;
 }
 
@@ -514,6 +516,62 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.report_deliveries set email = 'intruder@example.com' where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.report_deliveries where workspace_id = ${b.workspaceId}`,
   },
+  // Step 14: the Owner and the Admins change how a project is watched through the functions; the worker
+  // writes the alerts and what became of their messages, and nobody reads the Slack token.
+  alert_settings: {
+    select: (tx, b) => tx`select * from public.alert_settings where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.alert_settings (project_id, workspace_id) values (${b.projectId}, ${b.workspaceId})`,
+    update: (tx, b) =>
+      tx`update public.alert_settings set sov_drop = false where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.alert_settings where workspace_id = ${b.workspaceId}`,
+  },
+  alert_recipients: {
+    select: (tx, b) => tx`select * from public.alert_recipients where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.alert_recipients (project_id, user_id, workspace_id)
+         values (${b.projectId}, auth.uid(), ${b.workspaceId})`,
+    update: (tx, b) =>
+      tx`update public.alert_recipients set user_id = auth.uid() where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.alert_recipients where workspace_id = ${b.workspaceId}`,
+  },
+  alerts: {
+    select: (tx, b) => tx`select * from public.alerts where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.alerts (workspace_id, project_id, rule, key, facts, seen_on)
+         values (${b.workspaceId}, ${b.projectId}, 'new_rival', 'new_rival:name:intruder', '{}', '2026-12-02')`,
+    update: (tx, b) => tx`update public.alerts set facts = '{}' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.alerts where workspace_id = ${b.workspaceId}`,
+  },
+  alert_checks: {
+    select: (tx, b) => tx`select * from public.alert_checks where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.alert_checks (project_id, workspace_id, cadence, checked_on, outcome)
+         values (${b.projectId}, ${b.workspaceId}, 'weekly', '2026-12-07', '{}')`,
+    update: (tx, b) =>
+      tx`update public.alert_checks set outcome = '{}' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.alert_checks where workspace_id = ${b.workspaceId}`,
+  },
+  alert_notices: {
+    select: (tx, b) =>
+      tx`select id, state, user_id from public.alert_notices where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.alert_notices (workspace_id, alert_id, told_on, told, channel, user_id, due_at)
+         values (${b.workspaceId}, ${b.alertId}, '2026-12-02', 'new', 'email', auth.uid(), now())`,
+    update: (tx, b) =>
+      tx`update public.alert_notices set user_id = auth.uid() where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.alert_notices where workspace_id = ${b.workspaceId}`,
+  },
+  slack_connections: {
+    select: (tx, b) =>
+      tx`select team_id, team_name from public.slack_connections where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.slack_connections (workspace_id, team_id, team_name, bot_user_id, token_box)
+         values (${b.workspaceId}, 'T0INTRUDER', 'Intruder', 'U0BOT', 'forged')`,
+    update: (tx, b) =>
+      tx`update public.slack_connections set team_name = 'Taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.slack_connections where workspace_id = ${b.workspaceId}`,
+  },
   // Only the founders see or change it: anybody else finds it empty (F4-08).
   global_ignored_names: {
     select: (tx) => tx`select id, name from public.global_ignored_names`,
@@ -591,7 +649,17 @@ async function twoWorkspaces(tx: Tx) {
     projectId: bRows.projectId,
   });
   const bReports = { reportId, recipientId, viewId };
-  const target: Target = { workspaceId: b.id, owner: bob, ...bRows, ...bPipeline, ...bSources, ...bReports };
+  // An alert on its way to Bob, the check it is from, and B's Slack (step 14).
+  const bAlerts = await fillAlerts(tx, bob, { workspaceId: b.id, projectId: bRows.projectId });
+  const target: Target = {
+    workspaceId: b.id,
+    owner: bob,
+    ...bRows,
+    ...bPipeline,
+    ...bSources,
+    ...bReports,
+    ...bAlerts,
+  };
   return { alice, bob, a, b, aRows, bRows, target };
 }
 
@@ -663,7 +731,7 @@ describe('row-level security across workspaces (SP-05)', () => {
       await expect(
         asUser(tx, alice, (as) => as`select public.add_rival_site(${bRows.rivalBrandId}, 'x')`),
       ).rejects.toThrow(/Not a member/);
-      // Steps 12 and 13's functions, on rows of B's; one that does not exist reads the same.
+      // Steps 12, 13 and 14's functions, on rows of B's; one that does not exist reads the same.
       type Ids = Record<'project' | 'page' | 'fix' | 'report' | 'recipient' | 'view', string>;
       const calls: ((as: Tx, ids: Ids) => Promise<unknown>)[] = [
         (as, { project }) => as`select public.create_fix(${project}, 'community', 'Intruder')`,
@@ -690,6 +758,11 @@ describe('row-level security across workspaces (SP-05)', () => {
         (as, { project }) => as`select public.issue_view_link(${project}, 'intruder')`,
         (as, { view }) => as`select public.set_view_sections(${view}, '{fixes}')`,
         (as, { view }) => as`select public.set_view_passcode(${view}, null)`,
+        (as, { project }) => as`select public.set_alert_rule(${project}, 'sov_drop', false)`,
+        (as, { project }) => as`select public.set_alert_quiet_hours(${project}, null)`,
+        (as, { project }) => as`select public.set_alert_recipient(${project}, auth.uid(), true)`,
+        (as, { project }) => as`select public.set_alert_channel(${project}, null, null)`,
+        (as, { project }) => as`select public.mute_alerts(${project}, true)`,
       ];
       const nobody = '00000000-0000-4000-8000-000000000000';
       const none: Ids = {
@@ -719,6 +792,27 @@ describe('row-level security across workspaces (SP-05)', () => {
           call.toString(),
         ).rejects.toThrow(DENIED);
       }
+      // The Slack of a workspace is its Owner's and its Admins' (step 14).
+      const slack: ((as: Tx, workspaceId: string) => Promise<unknown>)[] = [
+        (as, ws) =>
+          as`select public.save_slack_connection(${ws}, 'T0INTRUDER', 'Intruder', 'U0BOT', 'forged')`,
+        (as, ws) => as`select public.slack_token_box(${ws})`,
+        (as, ws) => as`select public.remove_slack_connection(${ws})`,
+      ];
+      for (const call of slack) {
+        for (const ws of [b.id, nobody])
+          await expect(
+            asUser(tx, alice, (as) => call(as, ws)),
+            call.toString(),
+          ).rejects.toThrow(/Only the Owner and Admins/);
+        await expect(
+          asAnon(tx, (as) => call(as, b.id)),
+          call.toString(),
+        ).rejects.toThrow(DENIED);
+      }
+      await expect(
+        asUser(tx, alice, (as) => as`select public.set_alert_time_zone(${b.id}, 'UTC')`),
+      ).rejects.toThrow(/Not a member of this workspace/);
     });
   });
 
