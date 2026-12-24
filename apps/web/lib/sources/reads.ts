@@ -28,7 +28,7 @@ interface Answered<T> {
 }
 
 /** Every row of a query, a page at a time. */
-async function all<T>(
+export async function all<T>(
   what: string,
   ask: (from: number, to: number) => PromiseLike<Answered<T>>,
 ): Promise<T[]> {

@@ -133,17 +133,18 @@
   flex-direction: column;
   gap: 10px;
 }
-.me {
+/* In its foot alone: a report shown in the app marks the client's own row the same way */
+.side-foot .me {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 4px 6px;
 }
-.me b {
+.side-foot .me b {
   display: block;
   font-size: 13.5px;
 }
-.me small {
+.side-foot .me small {
   color: var(--mute);
   font-size: 12.5px;
 }

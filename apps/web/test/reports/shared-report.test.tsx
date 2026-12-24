@@ -174,16 +174,16 @@ describe('the report a client opens', () => {
 
 describe('the day it says it was sent', () => {
   it('is its schedule’s, or the day it was let out when that came later, as its market counts days', () => {
-    expect(sentOn(live())).toBe('1 December 2026');
+    expect(sentOn(live(), 'IN')).toBe('1 December 2026');
     // Already the 1st in India when it was let out.
-    expect(sentOn(live({ released_at: '2026-11-30T20:05:00Z' }))).toBe('1 December 2026');
-    expect(sentOn(live({ released_at: '2026-12-03T06:00:00Z' }))).toBe('3 December 2026');
+    expect(sentOn(live({ released_at: '2026-11-30T20:05:00Z' }), 'IN')).toBe('1 December 2026');
+    expect(sentOn(live({ released_at: '2026-12-03T06:00:00Z' }), 'IN')).toBe('3 December 2026');
     // A report somebody asked for has no day of its own.
     const asked = { send_on: null, released_at: '2026-12-01T01:30:00Z' };
-    expect(sentOn(live(asked))).toBe('1 December 2026');
-    expect(sentOn(live({ ...asked, report: { ...SAMPLE_MONTHLY, market: 'US' } }))).toBe('30 November 2026');
-    expect(sentOn(live({ draft: true }))).toBeNull();
-    expect(sentOn(live({ released_at: null }))).toBeNull();
+    expect(sentOn(asked, 'IN')).toBe('1 December 2026');
+    expect(sentOn(asked, 'US')).toBe('30 November 2026');
+    // A draft has not been let out.
+    expect(sentOn(live({ released_at: null }), 'IN')).toBeNull();
   });
 });
 

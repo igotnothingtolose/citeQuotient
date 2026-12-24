@@ -23,7 +23,7 @@ export function Suggestions({
   return (
     <>
       {suggestions.map(({ id, title, text }) => (
-        <form key={id} action={action} className="banner acc asks">
+        <form key={id} action={action} className="banner acc">
           <input type="hidden" name="workspaceId" value={workspaceId} />
           <input type="hidden" name="fixId" value={id} />
           <Icon name="spark" />

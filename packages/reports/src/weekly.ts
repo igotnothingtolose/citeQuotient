@@ -17,7 +17,7 @@ import { countedQuestions, reportMoves } from './moves';
 import type { ReportFailure, WeeklyReport } from './report';
 import { weeklyTemplate } from './template';
 import { reportTrend } from './trend';
-import { askedWords, longDay, openQuestions, periodWords, shortDay, weekdayName } from './words';
+import { askedWords, longDay, openQuestions, periodWords, reportTitle, weekdayName } from './words';
 
 /** Events older than this many days before the week are the last summaries' news. */
 const NEWS_DAYS = 7;
@@ -65,7 +65,7 @@ export function buildWeeklyReport(
     soFar,
     baseline,
     madeAt: input.madeAt.toISOString(),
-    title: `Weekly summary · week of ${shortDay(period.from)}`,
+    title: reportTitle(period, { soFar }),
     client: project.name,
     short: client.short,
     market: project.market,

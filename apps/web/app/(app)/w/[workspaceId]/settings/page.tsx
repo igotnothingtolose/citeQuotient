@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { formatDate, formatDateTime } from '../../../../../lib/format';
+import { fetchProjectsOfReports } from '../../../../../lib/reports/reads';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
 import { auditNames, describeAuditEntry } from '../../../../../lib/workspaces/audit';
@@ -37,10 +38,24 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
       ])
     : [null, null, []];
   if (log?.error) throw new Error(`The audit log could not be read: ${log.error.message}`);
+  const clients = new Map(projects.map((project) => [project.id, project.name]));
+  // An entry about a report keeps its id: the client's name comes by way of its project.
+  const reports = await fetchProjectsOfReports(
+    supabase,
+    (log?.data ?? []).flatMap((entry) =>
+      entry.action.startsWith('report.') && entry.entity_id && !clients.has(entry.entity_id)
+        ? [entry.entity_id]
+        : [],
+    ),
+  );
   const names = auditNames(
     log?.data ?? [],
     new Map([
-      ...projects.map((project) => [project.id, project.name] as const),
+      ...clients,
+      ...[...reports].flatMap(([id, projectId]) => {
+        const name = clients.get(projectId);
+        return name === undefined ? [] : [[id, name] as const];
+      }),
       ...(team?.ok
         ? team.team.members.map((member) => [member.user_id, member.full_name ?? member.email] as const)
         : []),
@@ -99,8 +114,8 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
               <h3>Audit log</h3>
               <p>
                 Who joined, changed roles, was invited or removed; what changed in the plan, the branded
-                prompts, the fix list and the client view links; and deletion requests. Entries cannot be
-                changed or removed. The latest {AUDIT_ENTRIES} are shown.
+                prompts, the fix list, client reports and the client view links; and deletion requests.
+                Entries cannot be changed or removed. The latest {AUDIT_ENTRIES} are shown.
               </p>
             </div>
           </div>

@@ -34,6 +34,19 @@ import { readBranding, type BrandingField } from '../../lib/workspaces/branding-
 import { labelNotice, removeDomainLabel, setDomainLabel } from '../../lib/workspaces/domain-labels';
 import { requestScreenshot } from '../../lib/evidence/screenshots';
 import {
+  addRecipient,
+  approveReport,
+  commentReport,
+  discardReport,
+  printReportAgain,
+  removeRecipient,
+  requestReport,
+  resendReport,
+  resumeRecipient,
+  setSchedule,
+  updateRecipient,
+} from '../../lib/reports/flows';
+import {
   issueViewLink,
   setViewPasscode,
   setViewSections,
@@ -676,6 +689,117 @@ export async function screenshotAction(_previous: FormState, formData: FormData)
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: 'Screenshot requested' };
+}
+
+// Client reports (step 13 sections 4.3 and 4.5; F6-06, F6-11, F6-14) ------------------------------------
+
+/** A schedule's switch, day and approval, each saved as it is changed. */
+export async function reportScheduleAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const enabled = formData.get('enabled') === 'on';
+  const result = await setSchedule(caller.supabase, formData.get('projectId'), {
+    kind: formData.get('kind'),
+    enabled,
+    sendOn: formData.get('sendOn'),
+    hold: formData.get('hold') === 'on',
+  });
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: enabled ? 'Schedule saved.' : 'Saved. No reports go out by themselves.' };
+}
+
+/** The recipients' list: each form says in `intent` what it does. */
+export async function recipientAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const recipientId = formData.get('recipientId');
+  const [result, notice] = await (async () => {
+    switch (formData.get('intent')) {
+      case 'add': {
+        const added = await addRecipient(supabase, formData.get('projectId'), {
+          email: formData.get('email'),
+          timeZone: text(formData.get('timeZone')),
+        });
+        return [added, added.ok ? added.notice : ''] as const;
+      }
+      case 'save':
+        return [
+          await updateRecipient(supabase, recipientId, {
+            name: formData.get('name'),
+            note: formData.get('note'),
+            timeZone: formData.get('timeZone'),
+          }),
+          'Recipient saved.',
+        ] as const;
+      case 'remove':
+        return [await removeRecipient(supabase, recipientId), 'Recipient removed.'] as const;
+      case 'resume':
+        return [
+          await resumeRecipient(supabase, recipientId),
+          'Reports go to this address again, in every project it is in.',
+        ] as const;
+      default:
+        return [{ ok: false, error: WORKSPACE_MESSAGES.unavailable }, ''] as const;
+    }
+  })();
+  if (!result.ok) return { error: result.error };
+  refresh(workspace.id);
+  return { notice };
+}
+
+/** "Generate now", and "Try again" on a report that could not be made. */
+export async function generateReportAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await requestReport(caller.supabase, formData.get('projectId'), formData.get('period'));
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: 'Asked for. It waits here for your approval once it is made.' };
+}
+
+/** What can be done with one report: each button says in `intent` which. */
+export async function reportAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const reportId = formData.get('reportId');
+  const result = await (async () => {
+    switch (formData.get('intent')) {
+      case 'approve':
+        return approveReport(supabase, reportId, new Date());
+      case 'resend':
+        return resendReport(supabase, reportId);
+      case 'discard':
+        return { notice: 'Draft discarded.', ...(await discardReport(supabase, reportId)) };
+      case 'print':
+        return {
+          notice: 'Asked for. The PDF is made again now.',
+          ...(await printReportAgain(supabase, reportId)),
+        };
+      default:
+        return { ok: false, error: WORKSPACE_MESSAGES.unavailable } as const;
+    }
+  })();
+  if (!result.ok) return { error: result.error };
+  refresh(workspace.id);
+  return { notice: result.notice };
+}
+
+/** The agency's words beside a report's numbers; an empty comment takes the old one away. */
+export async function reportCommentAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const result = await commentReport(
+    caller.supabase,
+    formData.get('reportId'),
+    formData.get('place'),
+    formData.get('comment'),
+  );
+  if (!result.ok) return { error: result.error };
+  refresh(caller.workspace.id);
+  return { notice: result.notice };
 }
 
 // The live client view (step 13 section 4.7; F6-12) ---------------------------------------------------

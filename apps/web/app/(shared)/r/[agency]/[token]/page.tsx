@@ -74,7 +74,7 @@ export default async function ClientReportPage(props: PageProps<'/r/[agency]/[to
           report={report}
           branding={branding}
           comments={comments}
-          sentOn={sentOn(shared)}
+          sentOn={sentOn(shared, report.market)}
           answerHref={(link) => sharedEvidencePath(token, link)}
         />
       </main>

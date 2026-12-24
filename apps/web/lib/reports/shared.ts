@@ -1,5 +1,5 @@
 import { clientReportPdfObjectKey } from '@cq/adapters/storage';
-import { MARKET_TIME_ZONES, reportLinkPath } from '@cq/core';
+import { MARKET_TIME_ZONES, reportLinkPath, type Market } from '@cq/core';
 import {
   clientReportBranding,
   longDay,
@@ -13,6 +13,8 @@ import { attachment, storedPdf, toPage } from '../pdf';
 import type { ReadableFiles } from '../storage';
 import type { AgencyCard, SharedReport } from '../supabase/database';
 import type { AppSupabase } from '../supabase/server';
+import { PLAIN_FILE_NAME } from './pdf';
+import { dayIn } from './schedule';
 
 /*
  * What a client reaches without an account (step 13; F6-10, F6-12, F6-14): a report behind its link,
@@ -40,20 +42,17 @@ export function agencyBranding(agency: AgencyCard): ClientReportBranding {
 export const agencyName = (agency: AgencyCard): string =>
   agency.white_label ? agencyBranding(agency).name : agency.name;
 
-/** Today in a time zone, as `YYYY-MM-DD`. */
-const dayIn = (timeZone: string, at: Date): string =>
-  new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(
-    at,
-  );
-
 /**
  * "1 December 2026", the day a report went out, as its market counts days: its schedule's day, or the day
  * somebody let it out when that came later. Null while it is a draft.
  */
-export function sentOn(shared: SharedReport & { state: 'live' }): string | null {
-  if (shared.draft || shared.released_at === null) return null;
-  const released = dayIn(MARKET_TIME_ZONES[shared.report.market], new Date(shared.released_at));
-  return longDay(shared.send_on !== null && shared.send_on > released ? shared.send_on : released);
+export function sentOn(
+  report: { readonly released_at: string | null; readonly send_on: string | null },
+  market: Market,
+): string | null {
+  if (report.released_at === null) return null;
+  const released = dayIn(MARKET_TIME_ZONES[market], new Date(report.released_at));
+  return longDay(report.send_on !== null && report.send_on > released ? report.send_on : released);
 }
 
 /** The report behind a link; null when there is none to open, without asking about a malformed address. */
@@ -76,6 +75,6 @@ export async function sharedReportPdf(
   return storedPdf(
     store,
     clientReportPdfObjectKey(token),
-    attachment(reportFileName(shared.report), 'AI visibility report.pdf'),
+    attachment(reportFileName(shared.report), PLAIN_FILE_NAME),
   );
 }

@@ -5,6 +5,8 @@ const names = new Map([
   ['u1', 'Priya Shah'],
   ['u2', 'Arjun Mehta'],
   ['c1', 'Corvana CRM'],
+  // The page finds whose a report is, and names it by its client.
+  ['r1', 'Corvana CRM'],
 ]);
 
 function entry(
@@ -91,6 +93,74 @@ describe('the audit log in words (SP-32)', () => {
     [
       entry('view.passcode_removed', 'u2', 'c2'),
       'Arjun Mehta took the passcode off the client view of an archived client',
+    ],
+    [
+      entry('report.schedule_changed', 'u2', 'c1', {
+        kind: 'monthly',
+        enabled: true,
+        send_on: 'first_of_month',
+        hold: true,
+      }),
+      'Arjun Mehta set the monthly report of Corvana CRM: 1st of each month, held for approval',
+    ],
+    [
+      entry('report.schedule_changed', 'u2', 'c1', {
+        kind: 'weekly',
+        enabled: true,
+        send_on: 'friday',
+        hold: false,
+      }),
+      'Arjun Mehta set the weekly summary of Corvana CRM: Fridays, without approval',
+    ],
+    [
+      entry('report.schedule_changed', 'u2', 'c1', {
+        kind: 'weekly',
+        enabled: false,
+        send_on: 'friday',
+        hold: false,
+      }),
+      'Arjun Mehta turned off the weekly summary of Corvana CRM',
+    ],
+    [
+      entry('report.recipient_added', 'u2', 'c1', { email: 'meera@corvana.example' }),
+      'Arjun Mehta added meera@corvana.example to the reports of Corvana CRM',
+    ],
+    [
+      entry('report.recipient_removed', 'u2', 'c1', { email: 'meera@corvana.example' }),
+      'Arjun Mehta took meera@corvana.example off the reports of Corvana CRM',
+    ],
+    [
+      entry('report.recipient_resumed', 'u2', 'c1', { email: 'meera@corvana.example' }),
+      'Arjun Mehta started sending the reports of Corvana CRM to meera@corvana.example again',
+    ],
+    [
+      entry('report.requested', 'u2', 'r1', { kind: 'monthly', from: '2026-11-01' }),
+      'Arjun Mehta asked for “November 2026 report” of Corvana CRM',
+    ],
+    [
+      entry('report.approved', 'u2', 'r1', { kind: 'weekly', from: '2026-11-30' }),
+      'Arjun Mehta approved “Weekly summary · week of 30 Nov” of Corvana CRM',
+    ],
+    [
+      entry('report.discarded', 'u2', 'r9', { kind: 'monthly', from: '2026-11-01' }),
+      'Arjun Mehta discarded the draft of “November 2026 report” of an archived client',
+    ],
+    [
+      entry('report.commented', 'u2', 'r1', {
+        kind: 'monthly',
+        from: '2026-11-01',
+        place: 'mention_rate',
+        comment: 'Two checks ran late.',
+      }),
+      'Arjun Mehta commented on mention rate in “November 2026 report” of Corvana CRM: “Two checks ran late.”',
+    ],
+    [
+      entry('report.commented', 'u2', 'r1', { kind: 'monthly', from: '2026-11-01', place: 'report' }),
+      'Arjun Mehta took back the comment on the whole report in “November 2026 report” of Corvana CRM',
+    ],
+    [
+      entry('report.sent_again', 'u2', 'r1', { kind: 'monthly', from: '2026-11-01', recipients: 1 }),
+      'Arjun Mehta sent “November 2026 report” of Corvana CRM again, to 1 recipient',
     ],
     [
       entry('invite.accepted', 'u9', 'i1', { email: 'kabir@x.io' }),
