@@ -2,7 +2,7 @@ import { plural } from '@cq/audit';
 import { REPORT_COMMENT_PLACES, REPORT_COMMENT_MAX } from '@cq/core';
 import { parseEmail, text } from '../auth/input';
 import type { AppSupabase } from '../supabase/server';
-import { refused, type Done, type Failure } from '../workspaces/flows';
+import { refused, type DbError, type Done, type Failure } from '../workspaces/flows';
 import { isUuid } from '../workspaces/ids';
 import { WORKSPACE_MESSAGES } from '../workspaces/messages';
 import { PAUSE_WORDS } from './archive';
@@ -47,6 +47,13 @@ export async function setSchedule(
 
 // Recipients --------------------------------------------------------------------------------------
 
+/**
+ * An address that was taken off leaves no row, and the database says the same of it as of somebody
+ * else's. To whoever asks, neither is on the list.
+ */
+const refusedRecipient = (error: DbError, context: string): Failure =>
+  error.hint === 'not_member' ? fail(WORKSPACE_MESSAGES.recipientGone) : refused(error, context);
+
 /** Adds an address. One that bounced or unsubscribed before comes back as it was: paused (F6-14). */
 export async function addRecipient(
   supabase: AppSupabase,
@@ -85,21 +92,21 @@ export async function updateRecipient(
     p_note: words(recipient.note),
     p_time_zone: text(recipient.timeZone),
   });
-  return error ? refused(error, 'Changing a report recipient') : { ok: true };
+  return error ? refusedRecipient(error, 'Changing a report recipient') : { ok: true };
 }
 
 /** Takes an address off the list; what was still to go to it does not go. */
 export async function removeRecipient(supabase: AppSupabase, recipientId: unknown): Promise<Done | Failure> {
   if (!isUuid(recipientId)) return fail(WORKSPACE_MESSAGES.recipientGone);
   const { error } = await supabase.rpc('remove_report_recipient', { p_recipient_id: recipientId });
-  return error ? refused(error, 'Removing a report recipient') : { ok: true };
+  return error ? refusedRecipient(error, 'Removing a report recipient') : { ok: true };
 }
 
 /** Tries an address again that bounced, in every project it is in. */
 export async function resumeRecipient(supabase: AppSupabase, recipientId: unknown): Promise<Done | Failure> {
   if (!isUuid(recipientId)) return fail(WORKSPACE_MESSAGES.recipientGone);
   const { error } = await supabase.rpc('resume_report_recipient', { p_recipient_id: recipientId });
-  return error ? refused(error, 'Trying a report recipient again') : { ok: true };
+  return error ? refusedRecipient(error, 'Trying a report recipient again') : { ok: true };
 }
 
 // Reports -----------------------------------------------------------------------------------------

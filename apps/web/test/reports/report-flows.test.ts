@@ -128,6 +128,16 @@ describe('the recipients', () => {
     expect(await updateRecipient(db.client, 'x', typed)).toEqual(gone);
     expect(await removeRecipient(db.client, undefined)).toEqual(gone);
     expect(await resumeRecipient(db.client, '')).toEqual(gone);
+    // A colleague was first: the row has gone, and the database says "not yours" of what is not there.
+    for (const name of [
+      'update_report_recipient',
+      'remove_report_recipient',
+      'resume_report_recipient',
+    ] as const)
+      refuse(name, 'not_member');
+    expect(await updateRecipient(db.client, RECIPIENT, typed)).toEqual(gone);
+    expect(await removeRecipient(db.client, RECIPIENT)).toEqual(gone);
+    expect(await resumeRecipient(db.client, RECIPIENT)).toEqual(gone);
   });
 });
 

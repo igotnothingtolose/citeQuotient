@@ -1743,17 +1743,15 @@ describe('the Reports page against the local Supabase (step 13; F6-06, F6-11, F6
       error: WORKSPACE_MESSAGES.recipientPaused,
     });
 
+    // To somebody outside it is not there, as it is not once it was taken off.
+    const gone = { ok: false, error: WORKSPACE_MESSAGES.recipientGone };
     expect(await fetchRecipients(outsider.supabase, projectId)).toEqual([]);
-    expect(await removeRecipient(outsider.supabase, meera!.id)).toEqual({
-      ok: false,
-      error: WORKSPACE_MESSAGES.notYours,
-    });
+    expect(await removeRecipient(outsider.supabase, meera!.id)).toEqual(gone);
+    expect(await fetchRecipients(supabase, projectId)).toHaveLength(1);
     expect(await removeRecipient(supabase, meera!.id)).toEqual({ ok: true });
     expect(await fetchRecipients(supabase, projectId)).toEqual([]);
-    expect(await removeRecipient(supabase, meera!.id)).toEqual({
-      ok: false,
-      error: WORKSPACE_MESSAGES.recipientGone,
-    });
+    expect(await removeRecipient(supabase, meera!.id)).toEqual(gone);
+    expect(await change('Asia/Kolkata')).toEqual(gone);
   });
 
   it('asks for a report, which nobody else can see or touch, and logs it all', async () => {
