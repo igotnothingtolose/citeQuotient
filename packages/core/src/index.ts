@@ -5,6 +5,7 @@ export * from './branded';
 export * from './answers';
 export * from './audits';
 export * from './reports';
+export * from './alerts';
 export * from './fixes';
 export * from './ops';
 export * from './bot';

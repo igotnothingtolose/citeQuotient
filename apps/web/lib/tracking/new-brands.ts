@@ -8,6 +8,7 @@ import {
   type MetricRow,
   type NewBrandCount,
   type NewBrandCounts,
+  type PublisherKind,
   type SourceKind,
 } from '@cq/core';
 import { fold } from '@cq/extraction/text';
@@ -65,7 +66,7 @@ const PUBLISHERS: Readonly<Partial<Record<SourceKind, string>>> = {
   reddit: 'community site',
   quora: 'community site',
   community: 'community site',
-};
+} satisfies Record<PublisherKind, string>;
 
 const squeezed = (name: string): string => fold(name).replace(/[^\p{L}\p{M}\p{N}]/gu, '');
 const wordsOf = (name: string): string[] => fold(name).split(/\s+/).filter(Boolean);

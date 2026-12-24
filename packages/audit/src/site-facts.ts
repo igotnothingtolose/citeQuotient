@@ -89,8 +89,14 @@ const wordsOf = (text: string): Set<string> =>
       .filter((word) => word.length >= 3),
   );
 
-/** The facts of the claim's field that answer it best: the one sharing most words with the sentence. */
-function answering(claim: RepeatedClaim, facts: readonly SiteFact[]): SiteFact[] {
+/**
+ * The facts that answer a claim best: the one sharing most words with its sentence, or up to three when
+ * nothing tells them apart. The audit gives the facts of the claim's field, an alert (step 14) its own.
+ */
+export function answering<Fact extends { readonly value: string }>(
+  claim: Pick<RepeatedClaim, 'quote' | 'claimed_value'>,
+  facts: readonly Fact[],
+): Fact[] {
   const said = wordsOf(`${claim.quote} ${claim.claimed_value}`);
   const scored = facts.map((fact) => ({
     fact,

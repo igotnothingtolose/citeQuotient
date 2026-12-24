@@ -15,6 +15,7 @@ Real test data that every step tests against, copied from the founders' test-dat
 | `dataforseo-2026-12-04/comparison.csv`                                     | `run_test.py compare`: DataForSEO against the live checks, and the failed Bright Data trial (Bright Data was dropped, decision R-02)                                           |
 | `dataforseo-sandbox/raw/*.json`                                            | DataForSEO Sandbox answers under the same 360 names. **Dummy data**: for contract tests of the response shape only, never for numbers                                          |
 | `spec-examples/worked-examples.json`                                       | The requirements' worked examples (step 06 section 5) as test vectors for the metric layer in `packages/core`, with their inputs and expected values                           |
+| `spec-examples/f7-alerts.json`                                             | F7's three sample alerts (step 14 section 5): what the answers say and the message word for word, for `packages/alerts`                                                        |
 | `MANIFEST.sha256`                                                          | SHA-256 of every file above and of `tools/run_test/run_test.py` and its `README.md`                                                                                            |
 
 ## Labels (step 05)

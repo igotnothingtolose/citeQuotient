@@ -1,0 +1,57 @@
+{
+  "about": "F7's three sample alerts (step 14 section 5; Phase 1 Implementation Report, rev 130), as test vectors for packages/alerts: what the week's answers say, and the message word for word. The numbers of the share-of-voice drop are worked-examples.json's f7-share-of-voice-drop.",
+  "examples": [
+    {
+      "id": "f7-share-of-voice",
+      "input": {
+        "project": "Corvana CRM",
+        "engine": "ai_mode",
+        "prompts": 25,
+        "previous": [
+          { "mentions": 36, "of": 200 },
+          { "mentions": 36, "of": 200 },
+          { "mentions": 36, "of": 200 },
+          { "mentions": 36, "of": 200 }
+        ],
+        "now": { "mentions": 18, "of": 200 },
+        "sigma_points": 2,
+        "gained": { "rival": "PipeLoop", "prompts": 6 }
+      },
+      "expected": "Corvana CRM · Google AI Mode: share of voice fell from 18% to 9% this week. Normal weekly swing is about 4 points. PipeLoop gained 6 prompts. See the answers."
+    },
+    {
+      "id": "f7-new-rival",
+      "input": {
+        "project": "Corvana CRM",
+        "name": "Ledgerly",
+        "previous_weeks": [0, 0, 0, 0],
+        "answers": 16,
+        "valid": 294,
+        "requested": 300,
+        "prompts": 6
+      },
+      "expected": "Corvana CRM: a new brand, Ledgerly, appeared in 16 of 294 answers (5.4%) across 6 prompts, after staying under 1% for 4 weeks. Add it as a rival?"
+    },
+    {
+      "id": "f7-wrong-fact",
+      "input": {
+        "project": "Corvana CRM",
+        "engine": "chatgpt",
+        "prompts": 2,
+        "runs": 3,
+        "claim": {
+          "fact_field": "plan",
+          "claimed_value": "₹499 a month",
+          "quote": "Corvana’s Starter plan costs ₹499 a month."
+        },
+        "facts_sheet": [
+          { "field": "plan", "value": "Starter plan: ₹799 a month" },
+          { "field": "plan", "value": "Growth plan: ₹1,499 a month" },
+          { "field": "founding_year", "value": "2019" },
+          { "field": "location", "value": "Offices in Pune and Bengaluru" }
+        ]
+      },
+      "expected": "Corvana CRM: ChatGPT says the starter plan costs ₹499 a month (3 of 3 runs, 2 prompts). Your facts sheet says ₹799. See the answers."
+    }
+  ]
+}

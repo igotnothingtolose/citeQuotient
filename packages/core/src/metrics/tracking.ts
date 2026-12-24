@@ -33,13 +33,24 @@ export interface MetricOptions {
 /** The design effect for answers from several engines: each engine's DEFF, weighted by its valid answers. */
 export function designEffectFor(answers: readonly MetricAnswer[], rho: RhoByEngine = {}): number {
   const valid = answers.filter(isValid);
-  if (valid.length === 0) return designEffect(DEFAULT_RHO);
-  let total = 0;
-  for (const engine of ENGINES) {
-    const count = valid.filter((answer) => answer.engine === engine).length;
-    total += count * designEffect(rho[engine] ?? DEFAULT_RHO);
-  }
-  return total / valid.length;
+  return designEffectOf(
+    Object.fromEntries(
+      ENGINES.map((engine) => [engine, valid.filter((answer) => answer.engine === engine).length]),
+    ),
+    rho,
+  );
+}
+
+/** The same from each engine's count of valid answers, which is what the stored rows hold (step 14). */
+export function designEffectOf(valid: Partial<Record<Engine, number>>, rho: RhoByEngine = {}): number {
+  const all = ENGINES.reduce((total, engine) => total + (valid[engine] ?? 0), 0);
+  if (all === 0) return designEffect(DEFAULT_RHO);
+  return (
+    ENGINES.reduce(
+      (total, engine) => total + (valid[engine] ?? 0) * designEffect(rho[engine] ?? DEFAULT_RHO),
+      0,
+    ) / all
+  );
 }
 
 /** One answer's part of a ratio; null when the answer is not in the ratio's base. */
