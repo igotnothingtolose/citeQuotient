@@ -144,8 +144,47 @@ jobs:
             echo "SUPABASE_SERVICE_ROLE_KEY=$service_role_key"
           } >> "$GITHUB_ENV"
 
+      # TEMPORARY (step 13): what each session of the tests runs and waits for, once a second.
+      - name: Sample the database
+        run: |
+          cat > "$RUNNER_TEMP/sample.sql" <<'SQL'
+          select to_char(clock_timestamp(), 'HH24:MI:SS'), a.pid, a.state,
+                 coalesce(a.wait_event_type || ':' || a.wait_event, 'cpu'),
+                 round(extract(epoch from clock_timestamp() - a.query_start)::numeric, 1),
+                 round(extract(epoch from clock_timestamp() - a.xact_start)::numeric, 1),
+                 array_to_string(pg_blocking_pids(a.pid), ','),
+                 left(regexp_replace(a.query, '\s+', ' ', 'g'), 130)
+          from pg_stat_activity a
+          where a.backend_type = 'client backend' and a.pid <> pg_backend_pid() and a.xact_start is not null
+          order by a.xact_start
+          SQL
+          nohup bash -c 'while true; do
+            echo "load $(date +%T) $(cat /proc/loadavg)" >> "$RUNNER_TEMP/load.txt"
+            docker exec -i supabase_db_citequotient psql -h 127.0.0.1 -U postgres -At -F "~" < "$RUNNER_TEMP/sample.sql" >> "$RUNNER_TEMP/samples.txt" 2>&1
+            sleep 1
+          done' > /dev/null 2>&1 &
+
       - name: Integration tests
         run: pnpm test:integration
+
+      - name: What the database did
+        if: always()
+        run: |
+          nproc; wc -l "$RUNNER_TEMP/samples.txt"
+          awk 'NR % 10 == 1' "$RUNNER_TEMP/load.txt"
+          node -e '
+            const rows = require("fs").readFileSync(process.env.RUNNER_TEMP + "/samples.txt", "utf8").split("\n").filter(Boolean).map((l) => l.split("~"));
+            const count = (name, of, top = 40) => { const n = new Map(); for (const r of rows) for (const k of of(r)) n.set(k, (n.get(k) ?? 0) + 1); console.log("\n== " + name); for (const [k, v] of [...n].sort((a, b) => b[1] - a[1]).slice(0, top)) console.log(String(v).padStart(5), k); };
+            const at = new Map(); for (const r of rows) at.set(r[0] + r[1], r);
+            const seconds = new Map(); for (const r of rows) { const s = seconds.get(r[0]) ?? { cpu: 0, lock: 0, idle: 0, other: 0 }; if (r[2] !== "active") s.idle++; else if (r[3] === "cpu") s.cpu++; else if ((r[3] ?? "").startsWith("Lock")) s.lock++; else s.other++; seconds.set(r[0], s); }
+            console.log("time cpu lock idle-in-transaction other"); let i = 0; for (const [t, s] of seconds) if (i++ % 4 === 0) console.log(t, s.cpu, s.lock, s.idle, s.other);
+            count("running", (r) => (r[2] === "active" ? [r[3] + " | " + r[7]] : []), 60);
+            count("waiting <- blocker", (r) => (r[6] ? r[6].split(",").map((p) => { const b = at.get(r[0] + p); return r[7]?.slice(0, 90) + "  <-  " + (b ? b[2] + " " + b[3] + " | " + b[7]?.slice(0, 90) : "?"); }) : []), 60);
+            const long = new Map(); for (const r of rows) { const k = r[1] + " " + r[7]; if (Number(r[4]) >= 2 && r[2] === "active" && Number(r[4]) > (long.get(k)?.[4] ?? 0)) long.set(k, r); }
+            console.log("\n== longest statements"); for (const r of [...long.values()].sort((a, b) => b[4] - a[4]).slice(0, 40)) console.log(r[4] + "s", r[3], r[0], r[7]);
+          '
+          docker exec supabase_db_citequotient psql -h 127.0.0.1 -U postgres -c "show jit" -c "show shared_buffers" -c "show pg_stat_statements.track" -c "select relname, n_live_tup, n_dead_tup, pg_relation_size(relid) / 8192 as pages, seq_scan, seq_tup_read, idx_scan, autovacuum_count, autoanalyze_count from pg_stat_user_tables order by seq_tup_read desc limit 25" || true
+          docker exec supabase_db_citequotient psql -h 127.0.0.1 -U postgres -c "select calls, round(total_exec_time) as total_ms, round(mean_exec_time::numeric, 1) as mean_ms, round(max_exec_time) as max_ms, jit_functions as jit, round((jit_generation_time + jit_inlining_time + jit_optimization_time + jit_emission_time)::numeric) as jit_ms, left(regexp_replace(query, '\s+', ' ', 'g'), 150) as query from extensions.pg_stat_statements order by total_exec_time desc limit 60" || true
 
       # Twice: the second run must replace the first without errors.
       - name: Seed the demo data (pnpm seed)
