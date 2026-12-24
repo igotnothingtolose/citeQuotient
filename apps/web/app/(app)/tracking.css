@@ -568,6 +568,72 @@ a.mxc.state:hover {
   margin-bottom: 6px;
   font-size: 13.5px;
 }
+/* The Alerts page (step 14): a closed alert stands back, with its small print still readable */
+.card.closed {
+  opacity: 0.75;
+}
+.card.closed .muted {
+  color: var(--ink2);
+}
+.alert-acts {
+  padding-left: 40px;
+}
+@media (max-width: 600px) {
+  .alert-acts {
+    padding-left: 0;
+  }
+}
+.told svg {
+  vertical-align: -2px;
+}
+/* On a phone the rules slide sideways, as every table does */
+.alert-rules td:first-child {
+  min-width: 220px;
+}
+.alert-rules td:nth-child(2) {
+  min-width: 190px;
+}
+.alert-rules .toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+/* How a message reads in Slack, and as an email */
+.slack {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.slack .ap {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--ink);
+  border-radius: 8px;
+}
+.slack b {
+  font-size: 14px;
+}
+.slack small {
+  color: var(--mute);
+}
+.slack .go {
+  color: var(--acc-ink);
+  font-weight: 600;
+}
+.mail {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.mail .still {
+  pointer-events: none;
+}
 /* A fix's brief: its parts are headed in the text's own font, and an icon sits on its line */
 .brief h3 {
   margin-top: 12px;

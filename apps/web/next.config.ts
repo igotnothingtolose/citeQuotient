@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     '@cq/extraction',
     '@cq/onboarding',
     '@cq/reports',
+    '@cq/slack',
     '@cq/source-gaps',
     '@cq/ui',
   ],

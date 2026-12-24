@@ -4,6 +4,7 @@ import {
   MAX_MESSAGE_ITEMS,
   alertWords,
   composeMessage,
+  shortWords,
   slackContent,
   type AlertToTell,
   type Finding,
@@ -228,5 +229,23 @@ describe('in Slack (F7-06, SP-30)', () => {
       if (block.text?.text.includes('<https://')) expect(block.text.text.endsWith('>')).toBe(true);
     }
     expect(JSON.stringify(blocks)).toContain('40 more alerts in your inbox');
+  });
+});
+
+describe('an alert in a few words, for a list of them (F7-07)', () => {
+  it.each([
+    [sovDrop(), 'Google AI Mode 18% → 9%'],
+    [sovDrop({}, null), 'All engines 18% → 9%'],
+    [newRival(), 'Ledgerly'],
+    [wrongFact(), 'ChatGPT: “₹499 a month”'],
+    [engineChanged(), 'Gemini'],
+  ])('%#: %s', (finding, words) => {
+    expect(shortWords(finding)).toBe(words);
+  });
+
+  it('cuts a long claim', () => {
+    const words = shortWords(wrongFact({ claim: 'a very long claim '.repeat(8).trim() }));
+    expect(words.length).toBeLessThan(75);
+    expect(words).toMatch(/…”$/);
   });
 });

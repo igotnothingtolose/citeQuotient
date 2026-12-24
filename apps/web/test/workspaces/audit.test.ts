@@ -193,6 +193,63 @@ describe('the audit log in words (SP-32)', () => {
   });
 });
 
+describe('alerts and their Slack app in the log (step 14; SP-30, F7-07)', () => {
+  it.each([
+    [
+      entry('alerts.rule_changed', 'u1', 'c1', { rule: 'wrong_fact', on: false }),
+      'Priya Shah turned off “Wrong fact” alerts for Corvana CRM',
+    ],
+    [
+      entry('alerts.rule_changed', 'u1', 'c1', { rule: 'sov_drop', on: true }),
+      'Priya Shah turned on “Share-of-voice drop” alerts for Corvana CRM',
+    ],
+    [
+      entry('alerts.quiet_hours_changed', 'u1', 'c1', { from: 21 }),
+      'Priya Shah set quiet hours for the alerts of Corvana CRM, from 21:00',
+    ],
+    [
+      entry('alerts.quiet_hours_changed', 'u1', 'c1', { from: null }),
+      'Priya Shah turned off quiet hours for the alerts of Corvana CRM',
+    ],
+    [
+      entry('alerts.recipient_added', 'u1', 'c1', { user_id: 'u2' }),
+      'Priya Shah put Arjun Mehta on the list for the alerts of Corvana CRM',
+    ],
+    [
+      entry('alerts.recipient_added', 'u2', 'c1', { user_id: 'u2' }),
+      'Arjun Mehta joined the list for the alerts of Corvana CRM',
+    ],
+    [
+      entry('alerts.recipient_removed', 'u1', 'c1', { user_id: 'gone' }),
+      'Priya Shah took someone no longer here off the list for the alerts of Corvana CRM',
+    ],
+    [
+      entry('alerts.recipient_removed', 'u2', 'c1', { user_id: 'u2' }),
+      'Arjun Mehta left the list for the alerts of Corvana CRM',
+    ],
+    [
+      entry('alerts.channel_changed', 'u1', 'c1', { channel: 'client-corvana' }),
+      'Priya Shah chose Slack #client-corvana for the alerts of Corvana CRM',
+    ],
+    [
+      entry('alerts.channel_changed', 'u1', 'c1', { channel: null }),
+      'Priya Shah turned off Slack for the alerts of Corvana CRM',
+    ],
+    [
+      entry('alerts.muted', 'u1', 'c1', { until: '2027-01-01T09:00:00Z' }),
+      'Priya Shah muted the alerts of Corvana CRM until 1 Jan 2027',
+    ],
+    [entry('alerts.unmuted', 'u1', 'c1'), 'Priya Shah ended the mute on the alerts of Corvana CRM'],
+    [entry('slack.connected', 'u1', 'w1', { team: 'Northlight' }), 'Priya Shah connected Slack: Northlight'],
+    [
+      entry('slack.disconnected', 'u1', 'w1', { team: null }),
+      'Priya Shah disconnected Slack: a workspace without a name',
+    ],
+  ])('%#: %s', (row, words) => {
+    expect(describeAuditEntry(row, names)).toBe(words);
+  });
+});
+
 describe('the founders’ changes from /admin in the log (step 07 section 4.6)', () => {
   const founder = 'f1';
   const pilot = [

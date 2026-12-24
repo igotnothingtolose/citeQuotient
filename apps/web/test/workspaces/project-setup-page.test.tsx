@@ -29,6 +29,7 @@ vi.mock('../../app/(app)/actions', () => ({
   addRivalSiteAction: vi.fn(),
   aliasAction: vi.fn(),
   domainLabelAction: vi.fn(),
+  factAction: vi.fn(),
   fileNameCheckAction: vi.fn(),
   fileSiteCheckAction: vi.fn(),
   readSetupAction: vi.fn(),
@@ -401,5 +402,62 @@ describe('the Domain labels card (section 4.6)', () => {
     const html = renderToStaticMarkup(await ProjectSetup(props()));
     expect(html).toContain('Show 4 more cited domains');
     expect(html.match(/>Relabel</g)).toHaveLength(34);
+  });
+});
+
+describe('the Facts sheet (step 14; F7-04, section 4.7)', () => {
+  const fact = (id: string, over: object = {}) => ({
+    id,
+    field: 'plan',
+    value: 'Starter plan: ₹799 a month',
+    source: 'website',
+    source_url: 'https://corvana.com/pricing',
+    confirmed_at: '2026-11-18T09:00:00Z',
+    ...over,
+  });
+  const facts = async () => card(renderToStaticMarkup(await ProjectSetup(props())), 'facts');
+
+  it('lists what the client says about itself, each line to change or remove, and takes new ones', async () => {
+    db.on('facts', 'select', {
+      data: [
+        fact('f1'),
+        fact('f2', {
+          field: 'location',
+          value: 'Pune',
+          source: 'user',
+          source_url: null,
+          confirmed_at: null,
+        }),
+      ],
+      error: null,
+    });
+    const html = await facts();
+    const text = textOf(html);
+    expect(text).toContain(
+      'Wrong-fact alerts compare answers with these. Pre-filled from the site, confirmed by you.',
+    );
+    expect(html).toContain('aria-label="Plan: Starter plan: ₹799 a month"');
+    expect(html).toContain('value="Starter plan: ₹799 a month"');
+    expect(html).toContain('aria-label="Remove “Starter plan: ₹799 a month”"');
+    expect(text).toContain('From corvana.com/pricing, confirmed 18 Nov');
+    expect(text).toContain('Written by your team');
+    expect(text).toContain('Out-of-date facts trigger false alerts, so update them when prices change.');
+    // Nothing to save until something is typed.
+    expect(html).not.toContain('>Save<');
+    expect(html).not.toContain('>Confirm<');
+    expect(html).toContain('<option value="price">Price</option>');
+  });
+
+  it('asks to confirm a line read from the site that nobody has looked at: it is not used yet', async () => {
+    db.on('facts', 'select', { data: [fact('f1', { confirmed_at: null })], error: null });
+    const html = await facts();
+    expect(textOf(html)).toContain('Not confirmed, so no answer is held against it yet');
+    expect(html).toContain('>Confirm<');
+  });
+
+  it('says what an empty sheet means', async () => {
+    expect(textOf(await facts())).toContain(
+      'Nothing is written down yet, so no answer can be called wrong. Prices and plan names matter most.',
+    );
   });
 });

@@ -65,7 +65,7 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
 
   return (
     <div className="wrap">
-      <PageHead title="Settings" sub="This workspace’s details. Alert channels come later." />
+      <PageHead title="Settings" sub="This workspace’s details." />
       <div className="grid g2">
         <section className="card">
           <div className="card-h">

@@ -23,7 +23,7 @@ import { MAX_RIVALS } from '../../../../../../../lib/workspaces/wizard';
 import { ignoreNameAction, mergeNameAction, restoreNameAction } from '../../../../../actions';
 import { ActionButton } from '../../../../../shell/action-button';
 import { Modal } from '../../../../../shell/dialog';
-import { NewRivalFields, RivalSiteForm, useNewRival } from '../../../../../shell/new-rival';
+import { RivalDialog, useNewRival } from '../../../../../shell/new-rival';
 import { Empty, Notice, Outcome } from '../../../../../shell/parts';
 import type { FormState } from '../../../../../states';
 
@@ -426,51 +426,15 @@ export function NewBrandsCard({
         />
       ) : null}
       {dialog && doing?.what === 'rival' ? (
-        <Modal
+        <RivalDialog
           dialogRef={dialogRef}
-          title={`Add “${doing.line.name}” as a rival`}
+          workspaceId={workspaceId}
+          name={doing.line.name}
+          site={doing.line.site}
+          taken={taken}
+          rival={rival}
           onClose={closed}
-          footer={
-            <>
-              <button type="button" className="btn" onClick={() => dialogRef.current?.close()}>
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="btn pri"
-                disabled={!rival.ready}
-                onClick={() => void rival.save()}
-              >
-                Add as rival
-              </button>
-            </>
-          }
-        >
-          <NewRivalFields rival={rival}>
-            <div className="small strong mt16">Website, if you know it</div>
-            {rival.site ? (
-              <p className="small">
-                {rival.site.host} <span className="muted">passed its check</span>
-              </p>
-            ) : (
-              <>
-                <RivalSiteForm
-                  workspaceId={workspaceId}
-                  label={`Website of ${doing.line.name}`}
-                  button="Check"
-                  initial={doing.line.site ?? ''}
-                  taken={taken}
-                  onAccepted={rival.addSite}
-                />
-                <p className="small muted mt8">
-                  {doing.line.site ? 'The answers cite this site. ' : null}
-                  It is saved once it is checked. Without one, pages on the rival’s own site read as other
-                  sites’; you can add it later on Project setup.
-                </p>
-              </>
-            )}
-          </NewRivalFields>
-        </Modal>
+        />
       ) : null}
     </div>
   );

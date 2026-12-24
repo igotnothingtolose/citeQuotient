@@ -20,6 +20,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { fetchAlertSwitch } from '../../lib/admin/alerts';
 import { AUDITS_LISTED, fetchAuditLog, type AuditLine, type AuditLog } from '../../lib/admin/audits';
 import { fetchGlobalNames, type GlobalNameGroup } from '../../lib/admin/ignored';
 import {
@@ -50,7 +51,7 @@ import { ConfirmButton } from '../(app)/shell/dialog';
 import { Icon } from '../(app)/shell/icons';
 import { Empty, Notice, PageHead } from '../(app)/shell/parts';
 import '../(app)/shell.css';
-import { deadLetterAction, resolveAlertAction, resumeSubmissionsAction } from './actions';
+import { clientAlertsAction, deadLetterAction, resolveAlertAction, resumeSubmissionsAction } from './actions';
 import './admin.css';
 import { GlobalNames } from './ignored-names';
 import { ExtendDialog, PilotForm, PlanDialog, type PlanChoice } from './workspace-forms';
@@ -517,6 +518,49 @@ function ResolveButton({ alert }: { alert: OpsAlert }) {
   );
 }
 
+/**
+ * Whether agencies are told about their clients (step 14; S14-20). It starts off: the founders read the
+ * false-alarm replay first (section 7, the last acceptance criterion).
+ */
+function ClientAlerts({ since }: { since: string | null }) {
+  const on = since !== null;
+  return (
+    <Card
+      title="Client alerts"
+      sub="Share-of-voice drops, new rivals and wrong facts, to every workspace by email and Slack. The rules look at every check either way, and what they made of it is kept."
+      id="client-alerts"
+    >
+      <div className="row between">
+        <p>
+          {on ? (
+            <>
+              <b>On</b> since {formatDateTime(since)}.
+            </>
+          ) : (
+            <>
+              <b>Off.</b> Nobody is told anything, and the Alerts page says so.
+            </>
+          )}
+        </p>
+        <ConfirmButton
+          action={clientAlertsAction}
+          fields={{ on: on ? '' : 'on' }}
+          label={on ? 'Turn off' : 'Turn on'}
+          className="btn sm"
+          title={on ? 'Turn client alerts off?' : 'Turn client alerts on?'}
+          text={
+            on
+              ? 'What waits to go out does not go, and the next checks tell nobody. Alerts already in an inbox stay there.'
+              : 'Do this once you have both read the false-alarm replay (pnpm alerts:replay). Every workspace is told from its projects’ next checks on, and never about the past.'
+          }
+          confirm={on ? 'Turn off' : 'Turn on'}
+          danger={on}
+        />
+      </div>
+    </Card>
+  );
+}
+
 // Workspaces, pilots and plans (step 07 section 4.6) --------------------------------------------------
 
 /** "Ends 30 Dec 2026", "Ended 2 Dec 2026", "Since 1 Dec 2026". */
@@ -932,13 +976,14 @@ export default async function AdminPage() {
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
   const now = new Date();
-  const [view, workspaces, plans, volume, audits, ignored] = await Promise.all([
+  const [view, workspaces, plans, volume, audits, ignored, clientAlerts] = await Promise.all([
     fetchOpsView(supabase, now),
     fetchAdminWorkspaces(supabase),
     fetchPlans(supabase),
     fetchTrackingVolume(supabase),
     fetchAuditLog(supabase),
     fetchGlobalNames(supabase),
+    fetchAlertSwitch(supabase),
   ]);
   const { snapshot } = view;
 
@@ -1001,6 +1046,7 @@ export default async function AdminPage() {
           )}
           <Alerts view={view} />
           <DeadLetters view={view} />
+          <ClientAlerts since={clientAlerts?.since ?? null} />
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
           <Volume volume={volume} />
           <Audits log={audits} />

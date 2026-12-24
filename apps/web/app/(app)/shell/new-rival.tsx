@@ -1,7 +1,7 @@
 'use client';
 
 import { namesToCheck, type AliasInput } from '@cq/onboarding/aliases';
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { WORKSPACE_MESSAGES } from '../../../lib/workspaces/messages';
 import type { RivalDraft } from '../../../lib/workspaces/rivals';
 import type { SiteCheckView } from '../../../lib/workspaces/setup';
@@ -22,6 +22,7 @@ import {
 import { addRivalAction, fileNameCheckAction, fileSiteCheckAction, readSetupAction } from '../actions';
 import type { FormState, SetupFiledState } from '../states';
 import { AliasList, NameCheckState } from './alias-list';
+import { Modal } from './dialog';
 import { CheckResult } from './site-check';
 
 /*
@@ -329,5 +330,73 @@ export function NewRivalPanel({
         </button>
       </div>
     </div>
+  );
+}
+
+/**
+ * "Add “Ledgerly” as a rival": a name the answers use becomes a rival, from the new-brand queue (step 11
+ * section 4.4) and from its alert (step 14; F7-03). Its website can wait, so it is asked for last.
+ */
+export function RivalDialog({
+  dialogRef,
+  workspaceId,
+  name,
+  site = null,
+  taken,
+  rival,
+  onClose,
+}: {
+  dialogRef: RefObject<HTMLDialogElement | null>;
+  workspaceId: string;
+  /** The name as the answers use it. */
+  name: string;
+  /** The website the answers cite by that name. */
+  site?: string | null;
+  /** Websites it cannot be given, with why. */
+  taken: Readonly<Record<string, string>>;
+  rival: ReturnType<typeof useNewRival>;
+  onClose: () => void;
+}) {
+  return (
+    <Modal
+      dialogRef={dialogRef}
+      title={`Add “${name}” as a rival`}
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" className="btn" onClick={() => dialogRef.current?.close()}>
+            Cancel
+          </button>
+          <button type="button" className="btn pri" disabled={!rival.ready} onClick={() => void rival.save()}>
+            Add as rival
+          </button>
+        </>
+      }
+    >
+      <NewRivalFields rival={rival}>
+        <div className="small strong mt16">Website, if you know it</div>
+        {rival.site ? (
+          <p className="small">
+            {rival.site.host} <span className="muted">passed its check</span>
+          </p>
+        ) : (
+          <>
+            <RivalSiteForm
+              workspaceId={workspaceId}
+              label={`Website of ${name}`}
+              button="Check"
+              initial={site ?? ''}
+              taken={taken}
+              onAccepted={rival.addSite}
+            />
+            <p className="small muted mt8">
+              {site ? 'The answers cite this site. ' : null}
+              It is saved once it is checked. Without one, pages on the rival’s own site read as other sites’;
+              you can add it later on Project setup.
+            </p>
+          </>
+        )}
+      </NewRivalFields>
+    </Modal>
   );
 }

@@ -13,6 +13,7 @@ import { createClient } from '../../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
 import { clientOf, fetchTrackedBrands, nameItems } from '../../../../../../../lib/workspaces/aliases';
 import { domainLabelsView, fetchDomainLabels } from '../../../../../../../lib/workspaces/domain-labels';
+import { factItem, fetchFacts } from '../../../../../../../lib/workspaces/facts';
 import { requireProject } from '../../../../../../../lib/workspaces/projects';
 import {
   fetchOwnDomains,
@@ -27,6 +28,7 @@ import { LocalTime } from '../../../../../shell/local-time';
 import { Empty, PageHead } from '../../../../../shell/parts';
 import { AliasesCard } from './aliases-card';
 import { DomainLabelsCard } from './domain-labels-card';
+import { FactsCard } from './facts-card';
 import { RivalsCard } from './rivals-card';
 
 export const metadata: Metadata = { title: 'Project setup' };
@@ -38,8 +40,8 @@ const WEEKDAYS = ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', '
 /**
  * Project setup (prototype "Project setup"): the brand, its domains and schedule, the Aliases card,
  * where the client's names change after guided setup (step 08, F2-03), the Rivals card (step 11,
- * F4-07 and F4-09), and the Domain labels card, where the agency relabels cited domains (step 09,
- * F3-14). The facts sheet joins this page with the step that uses it (decision S08-03).
+ * F4-07 and F4-09), the Facts sheet, which wrong-fact alerts hold answers against (step 14, F7-04), and
+ * the Domain labels card, where the agency relabels cited domains (step 09, F3-14).
  */
 export default async function ProjectSetupPage(
   props: PageProps<'/w/[workspaceId]/projects/[projectId]/setup'>,
@@ -49,7 +51,7 @@ export default async function ProjectSetupPage(
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/${projectId}/setup`);
   const project = await requireProject(workspace.id, projectId);
   const supabase = await createClient();
-  const [brands, domains, daily, labels] = await Promise.all([
+  const [brands, domains, daily, labels, facts] = await Promise.all([
     fetchTrackedBrands(supabase, workspace.id, project.id),
     fetchOwnDomains(supabase, project.id),
     supabase
@@ -60,6 +62,7 @@ export default async function ProjectSetupPage(
       .eq('status', 'active')
       .is('superseded_at', null),
     fetchDomainLabels(supabase, project.id),
+    fetchFacts(supabase, workspace.id, project.id),
   ]);
   const client = clientOf(brands);
   const websites = await fetchRivalWebsites(supabase, topRivals(brands));
@@ -69,7 +72,8 @@ export default async function ProjectSetupPage(
   );
   const view = labels ? domainLabelsView(labels, relabel) : null;
   const slot = weeklySlotOf(project.id);
-  const next = nextCheckAt('weekly', slot, new Date());
+  const now = new Date();
+  const next = nextCheckAt('weekly', slot, now);
 
   return (
     <div className="wrap">
@@ -141,6 +145,11 @@ export default async function ProjectSetupPage(
             </Empty>
           </div>
         )}
+        <FactsCard
+          workspaceId={workspace.id}
+          projectId={project.id}
+          facts={facts.map((fact) => factItem(fact, now))}
+        />
       </div>
       {view ? (
         <div className="mt16">

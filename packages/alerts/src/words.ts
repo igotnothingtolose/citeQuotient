@@ -86,6 +86,22 @@ export function alertWords(finding: Finding, place: AlertPlace, told: AlertTelli
   }
 }
 
+/** An alert in a few words, for a list of them: "Google AI Mode 18% → 9%", "Ledgerly". */
+export function shortWords(finding: Finding): string {
+  switch (finding.rule) {
+    case 'sov_drop': {
+      const { engine, before, now } = finding.facts;
+      return `${engine === null ? 'All engines' : ENGINE_NAMES[engine]} ${percent(before)} → ${percent(now)}`;
+    }
+    case 'new_rival':
+      return finding.facts.name;
+    case 'wrong_fact':
+      return `${ENGINE_NAMES[finding.facts.engine]}: ${quoted(finding.facts.claim, 60)}`;
+    case 'engine_changed':
+      return ENGINE_NAMES[finding.facts.engine];
+  }
+}
+
 const nameOf = (place: AlertPlace): string => place.project?.name ?? '';
 
 // Share of voice ------------------------------------------------------------------------------------

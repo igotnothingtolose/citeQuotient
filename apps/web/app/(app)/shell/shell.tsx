@@ -49,6 +49,8 @@ export interface ShellProps {
   readonly brandToSetUp?: boolean;
   /** "3 of 5 projects used on Agency Starter", under the client menu's "New client project". */
   readonly projectsUsed?: string | null;
+  /** Alerts still open, in the menu and on the bell (step 14, F7-11). */
+  readonly openAlerts?: number;
   readonly me: {
     readonly name: string;
     readonly email: string;
@@ -125,7 +127,7 @@ function Avatar({
 }
 
 export function Shell(props: ShellProps) {
-  const { workspace, projects } = props;
+  const { workspace, projects, openAlerts = 0 } = props;
   const pathname = usePathname();
   const segments = useSelectedLayoutSegments();
   const [navOpen, setNavOpen] = useState(false);
@@ -255,7 +257,13 @@ export function Shell(props: ShellProps) {
             {props.showAudits ? (
               <NavLink href={`${base}/audits`} label="Audits" icon="zap" current={pathname} />
             ) : null}
-            <NavLink href={`${base}/alerts`} label="Alerts" icon="bell" current={pathname} />
+            <NavLink
+              href={`${base}/alerts`}
+              label="Alerts"
+              icon="bell"
+              current={pathname}
+              count={openAlerts}
+            />
             {project && projectBase ? (
               <>
                 <h6>{agency ? project.name : 'Your brand'}</h6>
@@ -327,8 +335,15 @@ export function Shell(props: ShellProps) {
             )}
             <span className="crumb hide-sm">{section ? pageLabel(section[0], section[1], agency) : ''}</span>
             <span className="grow" />
-            <Link href={`${base}/alerts`} className="iconbtn" aria-label="Alerts">
+            <Link
+              href={`${base}/alerts`}
+              className="iconbtn"
+              aria-label={openAlerts > 0 ? `Alerts, ${openAlerts} open` : 'Alerts'}
+            >
               <Icon name="bell" size={19} />
+              {openAlerts > 0 ? (
+                <span className="badge num">{openAlerts > 99 ? '99+' : openAlerts}</span>
+              ) : null}
             </Link>
             <button type="button" className="iconbtn" popoverTarget="user-menu" aria-label="Account menu">
               <Avatar colour={props.me.colour} text={props.me.initials} size={30} />
