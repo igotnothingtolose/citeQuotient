@@ -16,7 +16,7 @@ const MESSAGE = { to: 'meera@corvana.example', subject: 's', html: 'h', text: 't
 const MINUTE = 60_000;
 
 describe('leaving the mail service alone', () => {
-  it.each([
+  it.each<[string, SendOutcome, number]>([
     ['nothing after an email that went', { ok: true, id: '1' }, 0],
     ['nothing after one that it will never take', refusal({ reason: 'refused', status: 422 }), 0],
     ['nothing after one that is still on its way', refusal({ status: 409 }), 0],
