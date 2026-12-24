@@ -231,7 +231,7 @@ describe('the client switcher (F2-15)', () => {
 });
 
 describe('the shell’s client switcher (F2-15, section 4.7)', () => {
-  const shell = (type: 'agency' | 'brand', openFixes = 0) => {
+  const shell = (type: 'agency' | 'brand', openFixes = 0, admin = false) => {
     navigation.search = new URLSearchParams('week=2026-11-30&engine=gemini');
     navigation.segments = ['projects', P.corvana];
     navigation.pathname = `/w/${W}/projects/${P.corvana}`;
@@ -264,7 +264,7 @@ describe('the shell’s client switcher (F2-15, section 4.7)', () => {
             initials: 'HS',
           },
         ]}
-        canManageTeam={false}
+        canManageTeam={admin}
         canManageBilling={false}
         showAudits
         me={{ name: 'Priya', email: 'priya@example.com', colour: '#000', initials: 'P' }}
@@ -287,6 +287,13 @@ describe('the shell’s client switcher (F2-15, section 4.7)', () => {
       '<span>Fix list</span><span class="count num">2<span class="sr"> open</span></span>',
     );
     expect(fixes(shell('agency'))).not.toContain('count');
+  });
+
+  it('offers Branding to an agency’s Owner and Admins only (F6-01)', () => {
+    const link = `href="/w/${W}/branding"`;
+    expect(shell('agency', 0, true)).toContain(link);
+    expect(shell('agency')).not.toContain(link);
+    expect(shell('brand', 0, true)).not.toContain(link);
   });
 
   it('gives a brand workspace none: its one project is always its own brand', () => {

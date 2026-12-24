@@ -271,6 +271,9 @@ export function Shell(props: ShellProps) {
               </>
             ) : null}
             <h6>Workspace</h6>
+            {agency && props.canManageTeam ? (
+              <NavLink href={`${base}/branding`} label="Branding" icon="drop" current={pathname} />
+            ) : null}
             {props.canManageTeam ? (
               <NavLink href={`${base}/team`} label="Team" icon="users" current={pathname} />
             ) : null}

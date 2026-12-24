@@ -1244,7 +1244,7 @@ describe('the audit screens against the local Supabase (step 10)', () => {
     expect(await fetchAudits(owner.supabase, workspaceId)).toEqual([]);
   });
 
-  it('saves what the branding form reads, for the Owner and nobody outside (F1-13, SP-05)', async () => {
+  it('saves what the branding form reads, for the Owner and nobody outside (F6-01, SP-05)', async () => {
     const typed = {
       displayName: 'Northlight Studio',
       accent: 'F2B705',
@@ -1252,6 +1252,8 @@ describe('the audit screens against the local Supabase (step 10)', () => {
       footer: 'Northlight Studio · Bengaluru',
       ctaLabel: 'Book a call',
       ctaUrl: 'northlight.example/call',
+      senderName: 'Priya, Northlight & Co.',
+      replyTo: 'Hello@Northlight.example',
     };
     const { branding, problems } = readBranding(typed);
     expect(problems).toEqual({});

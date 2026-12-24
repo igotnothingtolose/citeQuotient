@@ -1,7 +1,9 @@
-import { contrastOnWhite, safeLink, type WorkspaceBranding } from '@cq/audit/branding';
+import { contrastOnWhite, safeLink } from '@cq/audit/branding';
+import type { ReportSender } from '@cq/reports/branding';
+import { parseEmail } from '../auth/input';
 
 /*
- * The report branding an agency sets once (F1-13): what may be typed, and what a logo must be. The
+ * The report branding an agency sets once (F1-13, F6-01): what may be typed, and what a logo must be. The
  * form and its Server Action share these rules, and the database checks the same limits again.
  */
 
@@ -11,6 +13,9 @@ export interface BrandingValues {
   readonly accent: string;
   /** The image as a data URL. */
   readonly logo: string;
+  /** The name report emails come from. */
+  readonly senderName: string;
+  readonly replyTo: string;
   readonly footer: string;
   readonly ctaLabel: string;
   readonly ctaUrl: string;
@@ -18,12 +23,20 @@ export interface BrandingValues {
 
 export type BrandingField = keyof BrandingValues;
 
-export const BRANDING_LIMITS = { displayName: 120, footer: 200, ctaLabel: 80, ctaUrl: 500 } as const;
+export const BRANDING_LIMITS = {
+  displayName: 120,
+  senderName: 80,
+  footer: 200,
+  ctaLabel: 80,
+  ctaUrl: 500,
+} as const;
 
-export const brandingValues = (branding: WorkspaceBranding | null): BrandingValues => ({
+export const brandingValues = (branding: ReportSender | null): BrandingValues => ({
   displayName: branding?.display_name ?? '',
   accent: branding?.accent ?? '',
   logo: branding?.logo ?? '',
+  senderName: branding?.sender_name ?? '',
+  replyTo: branding?.reply_to ?? '',
   footer: branding?.footer ?? '',
   ctaLabel: branding?.cta_label ?? '',
   ctaUrl: branding?.cta_url ?? '',
@@ -43,11 +56,11 @@ function webAddress(typed: string): string | null {
 
 /** What the values say, and what is wrong with them; a field with a problem counts as not set. */
 export function readBranding(values: BrandingValues): {
-  readonly branding: WorkspaceBranding;
+  readonly branding: ReportSender;
   readonly problems: Partial<Record<BrandingField, string>>;
 } {
   const problems: Partial<Record<BrandingField, string>> = {};
-  const line = (field: 'displayName' | 'footer' | 'ctaLabel'): string | null => {
+  const line = (field: 'displayName' | 'senderName' | 'footer' | 'ctaLabel'): string | null => {
     const value = values[field].trim().replace(/\s+/g, ' ');
     if (value === '') return null;
     if (value.length <= BRANDING_LIMITS[field] && !/\p{Cc}/u.test(value)) return value;
@@ -57,6 +70,15 @@ export function readBranding(values: BrandingValues): {
   const display_name = line('displayName');
   const footer = line('footer');
   const cta_label = line('ctaLabel');
+
+  let sender_name = line('senderName');
+  // Mail programs take such a name for a disguise, or for an address of its own.
+  if (sender_name !== null && /[<>"@]/.test(sender_name)) {
+    sender_name = null;
+    problems.senderName = 'Leave out @, quotes and < >: this is the name, not the address.';
+  }
+  const reply_to = values.replyTo.trim() === '' ? null : parseEmail(values.replyTo);
+  if (reply_to === null && values.replyTo.trim() !== '') problems.replyTo = 'Enter a valid email address.';
 
   const colour = values.accent.trim().toLowerCase().replace(/^#?/, '#');
   let accent: string | null = null;
@@ -76,7 +98,10 @@ export function readBranding(values: BrandingValues): {
   else if (cta_url !== null && cta_label === null)
     problems.ctaLabel ??= 'Say what the link is for, such as “Book a call”.';
 
-  return { branding: { display_name, accent, logo, footer, cta_label, cta_url }, problems };
+  return {
+    branding: { display_name, accent, logo, footer, cta_label, cta_url, sender_name, reply_to },
+    problems,
+  };
 }
 
 /** How a colour reads on a report's white paper, in the words next to it. */

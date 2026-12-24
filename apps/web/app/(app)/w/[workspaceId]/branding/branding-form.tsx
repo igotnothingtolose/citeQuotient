@@ -1,13 +1,9 @@
 'use client';
 
 import '@cq/audit/report.css';
-import {
-  CallToAction,
-  DEFAULT_AGENCY_ACCENT,
-  ReportMark,
-  accentStyle,
-  reportBranding,
-} from '@cq/audit/branding';
+import { CallToAction, DEFAULT_AGENCY_ACCENT, ReportMark, accentStyle } from '@cq/audit/branding';
+import { agencyPath } from '@cq/core';
+import { clientReportBranding, type ClientReportBranding } from '@cq/reports/branding';
 import { startTransition, useActionState, useId, useRef, useState, type FormEvent } from 'react';
 import {
   LOGO_CHARS,
@@ -82,18 +78,36 @@ async function readLogo(file: File): Promise<{ logo: string | null; note: LogoNo
   return refused(LOGO_WORDS.detailed);
 }
 
+/** The words of a report that is not anybody's, to show the look on. */
+export interface BrandingSample {
+  readonly client: string;
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly email: { readonly subject: string; readonly text: string };
+}
+
 /**
- * The prototype's Branding form, with what audit reports use today (F1-13): name, logo, accent,
- * footer and call to action. Step 13 adds what its emails need. The preview is drawn by the report's
- * own parts, so it shows what a report will.
+ * The prototype's Branding form (F6-01): what every report, audit, PDF, email and client view link of the
+ * workspace carries. The previews are drawn by the report's own parts, so they show what a client will.
  */
 export function BrandingForm({
   workspaceId,
   workspaceName,
+  ownerEmail,
+  address,
+  host,
+  sample,
   start,
 }: {
   workspaceId: string;
   workspaceName: string;
+  /** Where answers go until a reply-to is set. */
+  ownerEmail: string | null;
+  /** The address report emails come from; null on a server that sends none. */
+  address: string | null;
+  /** Where reports live: `app.example.com`. */
+  host: string;
+  sample: BrandingSample;
   start: BrandingValues;
 }) {
   const ids = useId();
@@ -108,10 +122,11 @@ export function BrandingForm({
   const shown = tried ? problems : {};
   const accent = branding.accent ?? DEFAULT_AGENCY_ACCENT;
   const reads = accentWords(accent);
-  const look = reportBranding({
+  const look = clientReportBranding({
     whiteLabel: true,
     workspaceName,
     branding,
+    ownerEmail,
     product: { name: workspaceName, url: '' },
   });
   const set = (field: BrandingField, value: string) =>
@@ -137,7 +152,7 @@ export function BrandingForm({
   };
 
   const line = (
-    field: 'displayName' | 'footer' | 'ctaLabel' | 'ctaUrl',
+    field: 'displayName' | 'senderName' | 'replyTo' | 'footer' | 'ctaLabel' | 'ctaUrl',
     label: string,
     placeholder: string,
   ) => (
@@ -146,7 +161,7 @@ export function BrandingForm({
       <input
         id={`${ids}-${field}`}
         name={field}
-        type="text"
+        type={field === 'replyTo' ? 'email' : 'text'}
         value={values[field]}
         onChange={(event) => set(field, event.target.value)}
         placeholder={placeholder}
@@ -164,7 +179,7 @@ export function BrandingForm({
 
   return (
     <div className="grid g2">
-      <form onSubmit={save} noValidate>
+      <form className="card" onSubmit={save} noValidate>
         <input type="hidden" name="workspaceId" value={workspaceId} />
         <input type="hidden" name="logo" value={values.logo} />
         {line('displayName', 'Display name', workspaceName)}
@@ -248,12 +263,20 @@ export function BrandingForm({
             {shown.accent ?? reads.words}
           </span>
         </div>
+        <div className="grid g2">
+          {line('senderName', 'Email sender name', look.name)}
+          {line('replyTo', 'Reply-to', ownerEmail ?? 'hello@example.com')}
+        </div>
         {line('footer', 'Footer', `${workspaceName} · Bengaluru`)}
         <div className="grid g2">
           {line('ctaLabel', 'Call to action', 'Book a call')}
           {line('ctaUrl', 'Link', 'https://example.com/call')}
         </div>
-        <div className="row">
+        <p className="small muted">
+          Reports live at {host}/r/{agencyPath(look.name)}. Custom report domains come later, with the Scale
+          plan.
+        </p>
+        <div className="row mt16">
           <button type="submit" className="btn pri" disabled={pending}>
             {pending ? 'Saving…' : 'Save branding'}
           </button>
@@ -272,31 +295,66 @@ export function BrandingForm({
         ) : null}
       </form>
       <div>
-        <p className="lbl mb8">On a report</p>
-        <div className="paperwrap" style={{ ...accentStyle(look), padding: 14 }}>
-          <div className="paper" style={{ padding: '26px 28px' }}>
-            <div className="phd">
-              <div className="pmark">
-                <ReportMark branding={look} />
-              </div>
-              <span className="pmeta">AI visibility audit · Corvana CRM</span>
-            </div>
-            <div className="peb">AI visibility audit</div>
-            <p style={{ font: '600 24px/1.15 var(--fd)' }}>
-              AI recommends PipeLoop in 14 of 19 buyer questions.
-            </p>
-            <CallToAction branding={look} />
-            <div className="pfoot">
-              <span>{look.footer ?? look.name}</span>
-              <span>Page 1 of 6</span>
-            </div>
-          </div>
-        </div>
+        <p className="lbl mb8">Report header and call to action</p>
+        <ReportPreview look={look} sample={sample} />
+        <p className="lbl mt16 mb8">Email</p>
+        <EmailPreview look={look} address={address} sample={sample} />
         <p className="small muted mt8">
-          An invented brand, to show the look. A report that is already out keeps the branding it was
-          published with.
+          An invented client, to show the look. A report that is already out keeps the branding it went out
+          with.
         </p>
       </div>
     </div>
   );
 }
+
+const ReportPreview = ({ look, sample }: { look: ClientReportBranding; sample: BrandingSample }) => (
+  <div className="paperwrap" style={{ ...accentStyle(look), padding: 14 }}>
+    <div className="paper" style={{ padding: '26px 28px' }}>
+      <div className="phd">
+        <div className="pmark">
+          <ReportMark branding={look} />
+        </div>
+        <span className="pmeta">Monthly AI visibility report · {sample.client}</span>
+      </div>
+      <div className="peb">{sample.eyebrow}</div>
+      <p style={{ font: '600 24px/1.15 var(--fd)' }}>{sample.headline}</p>
+      <CallToAction branding={look} />
+      <div className="pfoot">
+        <span>{look.footer ?? look.name}</span>
+        <span>Page 1 of 4</span>
+      </div>
+    </div>
+  </div>
+);
+
+/** What arrives in a client's mailbox: from the agency's name, at an address of ours (S13-21). */
+const EmailPreview = ({
+  look,
+  address,
+  sample: { email },
+}: {
+  look: ClientReportBranding;
+  address: string | null;
+  sample: BrandingSample;
+}) => (
+  <div className="card small">
+    <p className="muted">
+      From: <b style={{ color: 'var(--ink)' }}>{look.sender}</b>
+      {address ? ` <${address}>` : ''}
+      {look.replyTo ? ` · Reply-to: ${look.replyTo}` : ''}
+    </p>
+    <p className="strong mt8">{email.subject}</p>
+    <hr />
+    <p>{email.text}</p>
+    <p className="mt12">
+      <span
+        className="btn sm"
+        style={{ background: look.accent, borderColor: look.accent, color: '#fff', pointerEvents: 'none' }}
+      >
+        Open the report
+      </span>
+    </p>
+    <p className="muted mt12">{look.footer ?? look.name}</p>
+  </div>
+);

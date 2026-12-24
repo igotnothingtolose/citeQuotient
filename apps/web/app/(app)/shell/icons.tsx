@@ -9,6 +9,7 @@ const PATHS = {
     </>
   ),
   zap: <path d="M13 2 4 14h7l-1 8 9-12h-7z" />,
+  drop: <path d="M12 2.7 17.7 8.3a8 8 0 1 1-11.3 0z" />,
   camera: (
     <>
       <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />

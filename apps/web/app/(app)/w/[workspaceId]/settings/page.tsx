@@ -1,17 +1,13 @@
 import type { Metadata } from 'next';
 import { formatDate, formatDateTime } from '../../../../../lib/format';
 import { createClient } from '../../../../../lib/supabase/server';
-import { requireWorkspace, type WorkspaceSummary } from '../../../../../lib/workspaces/access';
+import { requireWorkspace } from '../../../../../lib/workspaces/access';
 import { auditNames, describeAuditEntry } from '../../../../../lib/workspaces/audit';
-import { fetchBranding } from '../../../../../lib/workspaces/branding';
-import { brandingValues } from '../../../../../lib/workspaces/branding-rules';
 import { countryName } from '../../../../../lib/workspaces/countries';
 import { fetchTeam } from '../../../../../lib/workspaces/flows';
-import { getPlanUsage } from '../../../../../lib/workspaces/plans';
 import { ROLE_LABELS, canDeleteWorkspace, canManageTeam } from '../../../../../lib/workspaces/roles';
 import { DeleteWorkspace } from '../../../settings-forms';
 import { PageHead } from '../../../shell/parts';
-import { BrandingForm } from './branding-form';
 
 export const metadata: Metadata = { title: 'Settings' };
 
@@ -20,14 +16,12 @@ const AUDIT_ENTRIES = 50;
 
 /**
  * The workspace's details, "Delete this workspace" for the Owner (SP-33, section 4.6), and the
- * audit log for Owners and Admins (SP-32). An agency also sets what its reports carry (F1-13). Alert
- * channels and report schedules join this page with their features.
+ * audit log for Owners and Admins (SP-32). Alert channels join this page with their feature.
  */
 export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/settings'>) {
   const { workspaceId } = await props.params;
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/settings`);
   const supabase = await createClient();
-  const agency = workspace.type === 'agency';
   const showLog = canManageTeam(workspace.role);
   const [log, team] = showLog
     ? await Promise.all([
@@ -53,10 +47,7 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
 
   return (
     <div className="wrap">
-      <PageHead
-        title="Settings"
-        sub={`This workspace’s details${agency ? ' and the branding on its reports' : ''}. Alert channels and report schedules come later.`}
-      />
+      <PageHead title="Settings" sub="This workspace’s details. Alert channels come later." />
       <div className="grid g2">
         <section className="card">
           <div className="card-h">
@@ -98,7 +89,6 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
           )}
         </section>
       </div>
-      {agency ? <ReportBranding workspace={workspace} /> : null}
       {showLog && log ? (
         <section className="card mt16">
           <div className="card-h">
@@ -137,38 +127,5 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
         </section>
       ) : null}
     </div>
-  );
-}
-
-/** What an agency's reports carry: set by an Owner or an Admin, once for the workspace (F1-13). */
-async function ReportBranding({ workspace }: { workspace: WorkspaceSummary }) {
-  const may = canManageTeam(workspace.role);
-  const [branding, usage] = await Promise.all([
-    createClient().then((supabase) => fetchBranding(supabase, workspace.id)),
-    getPlanUsage(workspace.id),
-  ]);
-  const name = branding?.display_name ?? workspace.name;
-  return (
-    <section className="card mt16" id="branding">
-      <div className="card-h">
-        <div className="t">
-          <h3>Report branding</h3>
-          <p>
-            {usage.whiteLabel
-              ? `Set once for the workspace. Every report from now on, its link and its PDF carry ${name}’s name, mark, colour and call to action, and ours appears nowhere.`
-              : `Reports carry our branding on your current plan${usage.planName ? ` (${usage.planName})` : ''}. What is set here takes its place on a paid Agency plan.`}
-          </p>
-        </div>
-      </div>
-      {may ? (
-        <BrandingForm
-          workspaceId={workspace.id}
-          workspaceName={workspace.name}
-          start={brandingValues(branding)}
-        />
-      ) : (
-        <p className="small muted">The workspace’s Owner and Admins set it.</p>
-      )}
-    </section>
   );
 }

@@ -8,7 +8,7 @@ import {
   type DeliveryToSend,
 } from '@cq/db/pipeline';
 import { reportEmail } from '@cq/emails';
-import type { EmailMessage } from '@cq/emails/transport';
+import { REPORTS_MAILBOX, type EmailMessage } from '@cq/emails/transport';
 import { readClientReport, readReportBranding, reportEmailWords, reportFileName } from '@cq/reports';
 import type { ReportDeps } from './deps';
 import { refusalWords } from './mailer';
@@ -119,7 +119,7 @@ function messageFor(
     to: delivery.email,
     ...content,
     fromName: branding.sender,
-    mailbox: 'reports',
+    mailbox: REPORTS_MAILBOX,
     replyTo: branding.replyTo,
     headers: {
       // A mail app's own button for it (RFC 8058): one click, no page, no sign-in.

@@ -5,6 +5,7 @@ import {
   emailTransport,
   linkEmailsReady,
   parseMailbox,
+  reportsAddress,
   sendEmail,
 } from '../../lib/email/send';
 
@@ -38,6 +39,14 @@ describe('emailTransport (S03-19)', () => {
     expect(emailTransport({ APP_ENV: 'staging' })).toBeNull();
     expect(emailTransport({ APP_ENV: 'production', RESEND_API_KEY: 'k' })).toBeNull();
     expect(emailTransport({ NODE_ENV: 'production', EMAIL_FROM: 'a@b.co' })).toBeNull();
+  });
+});
+
+describe('reportsAddress (step 13; S13-21)', () => {
+  it('is the reports mailbox at our sending domain, and nothing where no email can go', () => {
+    expect(reportsAddress(RESEND)).toBe('reports@mail.example.com');
+    expect(reportsAddress({ APP_ENV: 'development' })).toBe('reports@localhost');
+    expect(reportsAddress({ APP_ENV: 'production' })).toBeNull();
   });
 });
 

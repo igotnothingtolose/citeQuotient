@@ -1,5 +1,7 @@
 import {
   isLocalEnv,
+  REPORTS_MAILBOX,
+  senderOf,
   sendThrough,
   transportOf,
   type EmailEnv,
@@ -34,6 +36,12 @@ export type SendResult =
 /** How this server sends email, or null when it cannot (no Resend settings outside local work). */
 export const emailTransport = (env: EmailEnv = process.env): EmailTransport | null =>
   transportOf(env, `${PRODUCT.name} <invites@localhost>`);
+
+/** The address client reports come from, which the worker sends (step 13); null where no email can go. */
+export function reportsAddress(env: EmailEnv = process.env): string | null {
+  const transport = emailTransport(env);
+  return transport && senderOf(transport.from, { mailbox: REPORTS_MAILBOX }).address;
+}
 
 /**
  * Where the links in the app's emails point. Deployed, only APP_URL: an address taken from the
