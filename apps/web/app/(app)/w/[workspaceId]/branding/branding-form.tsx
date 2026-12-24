@@ -16,8 +16,10 @@ import {
   logoFileProblem,
   logoSizes,
   readBranding,
+  showsOnPaper,
   type BrandingField,
   type BrandingValues,
+  type LogoSize,
 } from '../../../../../lib/workspaces/branding-rules';
 import { saveBrandingAction } from '../../../actions';
 import { Icon } from '../../../shell/icons';
@@ -47,6 +49,29 @@ const opened = (dataUrl: string): Promise<HTMLImageElement> =>
     image.src = dataUrl;
   });
 
+function drawn(image: HTMLImageElement, { width, height }: LogoSize): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext('2d')?.drawImage(image, 0, 0, width, height);
+  return canvas;
+}
+
+/**
+ * Whether white paper shows the image, looked at in the size a report gets it. Null when that cannot be
+ * told: a drawing may not say how large it is, and a browser may keep an image's pixels to itself.
+ */
+function seenOnPaper(image: HTMLImageElement, size: LogoSize): boolean | null {
+  const [largest] = logoSizes(size);
+  if (!largest || size.width === 0 || size.height === 0) return null;
+  try {
+    const pixels = drawn(image, largest).getContext('2d')?.getImageData(0, 0, largest.width, largest.height);
+    return pixels ? showsOnPaper(pixels.data, largest) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** The chosen file as the workspace keeps it: as it is when it is small, otherwise made smaller. */
 async function readLogo(file: File): Promise<{ logo: string | null; note: LogoNote }> {
   const refused = (words: string) => ({ logo: null, note: { good: false, words } });
@@ -61,14 +86,11 @@ async function readLogo(file: File): Promise<{ logo: string | null; note: LogoNo
     return refused(LOGO_WORDS.unreadable);
   }
   const size = { width: image.naturalWidth, height: image.naturalHeight };
-  const note = logoAdvice(file.type, size);
+  const note = logoAdvice(file.type, size, seenOnPaper(image, size));
   if (keepsFile(file.type, size, original)) return { logo: original, note };
   if (canShrink(file.type)) {
-    const canvas = document.createElement('canvas');
-    for (const { width, height } of logoSizes(size)) {
-      canvas.width = width;
-      canvas.height = height;
-      canvas.getContext('2d')?.drawImage(image, 0, 0, width, height);
+    for (const smallerSize of logoSizes(size)) {
+      const canvas = drawn(image, smallerSize);
       for (const type of ['image/png', 'image/webp']) {
         const smaller = canvas.toDataURL(type, 0.92);
         if (smaller.length <= LOGO_CHARS) return { logo: smaller, note };

@@ -11,6 +11,7 @@ import {
   logoFileProblem,
   logoSizes,
   readBranding,
+  showsOnPaper,
   type BrandingValues,
 } from '../../lib/workspaces/branding-rules';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
@@ -179,18 +180,66 @@ describe('a logo file', () => {
   });
 
   it('comes with the prototype’s advice', () => {
-    expect(logoAdvice('image/png', { width: 120, height: 40 }).words).toBe(
+    expect(logoAdvice('image/png', { width: 120, height: 40 }, true).words).toBe(
       'Only 120 px wide. It may look blurry in PDFs; 200 px or more is best.',
     );
-    expect(logoAdvice('image/png', { width: 400, height: 400 }).words).toMatch(/^A square logo works/);
-    expect(logoAdvice('image/png', { width: 480, height: 96 })).toEqual({
+    expect(logoAdvice('image/png', { width: 400, height: 400 }, true).words).toMatch(/^A square logo works/);
+    expect(logoAdvice('image/png', { width: 480, height: 96 }, true)).toEqual({
       good: true,
       words: 'Looks good: 480 × 96 px.',
     });
-    // A drawing may not say how large it is.
-    expect(logoAdvice('image/svg+xml', { width: 0, height: 0 })).toEqual({
+    expect(logoAdvice('image/svg+xml', { width: 120, height: 40 }, true)).toEqual({
       good: true,
       words: 'Looks good.',
+    });
+  });
+
+  it('is called too light before anything else, and never good when nobody could look (F6-14, SP-35)', () => {
+    expect(logoAdvice('image/png', { width: 120, height: 120 }, false)).toEqual({
+      good: false,
+      words: 'Much of it is too light to show on white paper. Use the version made for light backgrounds.',
+    });
+    // A drawing may not say how large it is.
+    expect(logoAdvice('image/svg+xml', { width: 0, height: 0 }, null).words).toBe(
+      'Its colours could not be checked: look at it in the report header.',
+    );
+    expect(logoAdvice('image/png', { width: 120, height: 40 }, null).words).toMatch(/^Only 120 px wide/);
+  });
+
+  describe('on white paper (F6-14)', () => {
+    /** Pixels as a canvas gives them, from a drawing: each letter is a colour, and "." is nothing. */
+    const shows = (...rows: string[]) => {
+      const colours: Record<string, readonly number[]> = {
+        k: [20, 20, 30, 255], // near black
+        b: [58, 73, 184, 255], // the report's blue
+        o: [255, 152, 0, 255], // orange, 2.2:1
+        y: [255, 235, 59, 255], // pale yellow, 1.2:1
+        w: [255, 255, 255, 255],
+        s: [20, 20, 30, 90], // the soft edge of a dark letter
+      };
+      return showsOnPaper(
+        rows.flatMap((row) => [...row].flatMap((dot) => colours[dot] ?? [0, 0, 0, 0])),
+        { width: rows[0]?.length ?? 0, height: rows.length },
+      );
+    };
+
+    it('can be seen when it is dark or in a strong colour, on nothing or on a white card', () => {
+      expect(shows('........', '.k.kk.k.', '.k.k..k.', '........')).toBe(true);
+      expect(shows('........', '.sksoo..', '.skso.o.', '........')).toBe(true);
+      expect(shows('wwwwwwww', 'wkwkkwkw', 'wkwkwwkw', 'wwwwwwww')).toBe(true);
+    });
+
+    it('can be seen as white letters in a dark badge', () => {
+      expect(shows('.bbbbbb.', 'bwbwwbwb', 'bwbwbbwb', '.bbbbbb.')).toBe(true);
+    });
+
+    it('is lost when it is white or pale, also with a coloured symbol beside a white name', () => {
+      expect(shows('........', '.w.ww.w.', '.w.w..w.', '........')).toBe(false);
+      expect(shows('..........', '.oo.w.ww.w', '.oo.w.w..w', '..........')).toBe(false);
+      expect(shows('........', '.y.yy.y.', '.y.y..y.', '........')).toBe(false);
+      // The same without a transparent ground, as a JPEG has it.
+      expect(shows('wwwwwwww', 'wywyywyw', 'wywywwyw', 'wwwwwwww')).toBe(false);
+      expect(shows('....', '....')).toBe(false);
     });
   });
 });

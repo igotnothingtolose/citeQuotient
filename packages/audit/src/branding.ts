@@ -38,18 +38,20 @@ export const OUR_ACCENT = '#00733f';
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
-const channels = (hex: string): [number, number, number] => [
+type Channels = [red: number, green: number, blue: number];
+
+const channels = (hex: string): Channels => [
   parseInt(hex.slice(1, 3), 16),
   parseInt(hex.slice(3, 5), 16),
   parseInt(hex.slice(5, 7), 16),
 ];
 
-/** WCAG contrast of a colour against white. */
-export function contrastOnWhite(hex: string): number {
-  const [r, g, b] = channels(hex).map((value) => {
+/** WCAG contrast against white of a colour: `#rrggbb`, or its channels from 0 to 255. */
+export function contrastOnWhite(colour: string | Readonly<Channels>): number {
+  const [r, g, b] = (typeof colour === 'string' ? channels(colour) : colour).map((value) => {
     const part = value / 255;
     return part <= 0.03928 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
-  }) as [number, number, number];
+  }) as Channels;
   return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
 }
 
