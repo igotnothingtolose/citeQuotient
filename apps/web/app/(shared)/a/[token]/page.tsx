@@ -1,17 +1,18 @@
-import { reportDate, type ReportBranding } from '@cq/audit';
+import { reportDate } from '@cq/audit';
 import '@cq/audit/report.css';
-import { AuditReportView, ReportMark, accentStyle } from '@cq/audit/view';
+import { AuditReportView } from '@cq/audit/view';
 import { auditLinkPath } from '@cq/core';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { cache, type ReactNode } from 'react';
+import { cache } from 'react';
 import { isReportToken } from '../../../../lib/audits/shared';
 import { formatDate } from '../../../../lib/format';
 import { canReadFiles } from '../../../../lib/storage';
 import type { SharedAudit } from '../../../../lib/supabase/database';
 import { createClient } from '../../../../lib/supabase/server';
 import { Icon } from '../../../(app)/shell/icons';
-import { CountView } from './count-view';
+import { ReportBar, SharedNotice } from '../../bar';
+import { CountView } from '../../count-view';
 
 /** The report behind a link; null for a link nobody issued. */
 const readShared = cache(async (token: string): Promise<SharedAudit | null> => {
@@ -38,39 +39,21 @@ export async function generateMetadata(props: PageProps<'/a/[token]'>): Promise<
   };
 }
 
-function ReportBar({ branding, children }: { branding: ReportBranding; children?: ReactNode }) {
-  return (
-    <header className="pubbar report-bar" style={accentStyle(branding)}>
-      <b className="mark">
-        <ReportMark branding={branding} />
-      </b>
-      {children}
-    </header>
-  );
-}
-
 /** Why a link that did exist shows no report, in its owner's name. */
 function Closed({ shared }: { shared: Exclude<SharedAudit, { state: 'live' }> }) {
   const { branding } = shared;
   const whom = branding.owner === 'agency' ? branding.name : 'the person who sent it to you';
   return (
-    <>
-      <ReportBar branding={branding} />
-      <main className="wrap">
-        <div className="card mt24">
-          <div className="card-h">
-            <div className="t">
-              <h1>{shared.state === 'expired' ? 'This link has expired' : 'This link no longer works'}</h1>
-              <p>
-                {shared.state === 'expired'
-                  ? `The report was open until ${formatDate(shared.expired_at)}. Ask ${whom} for a new link.`
-                  : `The report is no longer shared. Ask ${whom} about it.`}
-              </p>
-            </div>
-          </div>
-        </div>
-      </main>
-    </>
+    <SharedNotice
+      branding={branding}
+      title={shared.state === 'expired' ? 'This link has expired' : 'This link no longer works'}
+    >
+      <p>
+        {shared.state === 'expired'
+          ? `The report was open until ${formatDate(shared.expired_at)}. Ask ${whom} for a new link.`
+          : `The report is no longer shared. Ask ${whom} about it.`}
+      </p>
+    </SharedNotice>
   );
 }
 

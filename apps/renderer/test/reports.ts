@@ -9,7 +9,7 @@ import { corvanaReport } from '@cq/audit/sample';
 const product = { name: 'CiteQuotient', url: 'https://app.citequotient.com/sign-up' };
 
 /** A red square, 2 by 2: the smallest thing that is a picture. */
-const LOGO =
+export const LOGO =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP4z8AARAwQCgAf7gP9i18U1AAAAABJRU5ErkJggg==';
 
 export const AGENCY = reportBranding({
@@ -35,7 +35,7 @@ const QUESTIONS = [
   'लीड फ़ॉलो-अप अपने आप करने वाला सॉफ़्टवेयर',
   'रियल एस्टेट एजेंट के लिए कौन सा CRM सही रहेगा और क्यों',
 ] as const;
-const question = (index: number): string => QUESTIONS[index % QUESTIONS.length]!;
+export const question = (index: number): string => QUESTIONS[index % QUESTIONS.length]!;
 
 const ANSWER = Array.from(
   { length: 30 },
@@ -43,7 +43,7 @@ const ANSWER = Array.from(
     `## ${index + 1}. PipeLoop\n\nछोटी टीमों के लिए **PipeLoop** सबसे आसान विकल्प है: इसकी कीमत ₹999 प्रति यूज़र प्रति माह से शुरू होती है और यह व्हाट्सऐप से जुड़ता है।\n\n- 14 दिन का मुफ़्त ट्रायल\n- हिंदी में सहायता`,
 ).join('\n\n');
 
-const times = <T>(length: number, make: (index: number) => T): T[] =>
+export const times = <T>(length: number, make: (index: number) => T): T[] =>
   Array.from({ length }, (_, index) => make(index));
 
 function fullest(report: AuditReport): AuditReport {

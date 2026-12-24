@@ -21,7 +21,9 @@ import { TrendView } from './trend';
 
 type PageProps = ReportViewProps<MonthlyReport>;
 
-const MOVED_PRINTED = 6;
+const MOVED_SHOWN = 6;
+/** So many characters of comments beside the numbers take the place of one printed question below them. */
+const COMMENT_PER_MOVED = 500;
 const QUESTIONS_NAMED = 6;
 
 const PAGES = [SummaryPage, NumbersPage, WordsPage, ActionsPage];
@@ -77,6 +79,8 @@ function SummaryPage(props: PageProps) {
 
 function NumbersPage({ report, branding, comments, answerHref }: PageProps) {
   const { metrics, periods, baseline, moves } = report;
+  const commented = metrics.reduce((sum, { metric }) => sum + (comments?.[metric]?.length ?? 0), 0);
+  const movedProps = { printed: MOVED_SHOWN - Math.floor(commented / COMMENT_PER_MOVED), answerHref };
   return (
     <>
       <h2 className="ptitle">The four metrics</h2>
@@ -163,8 +167,8 @@ function NumbersPage({ report, branding, comments, answerHref }: PageProps) {
             {during(report)} against the latest one before it.
           </p>
           <div className="pmoves">
-            <MovedList name="Won" count={moves.won} questions={moves.wins} answerHref={answerHref} />
-            <MovedList name="Lost" count={moves.lost} questions={moves.losses} answerHref={answerHref} />
+            <MovedList name="Won" count={moves.won} questions={moves.wins} {...movedProps} />
+            <MovedList name="Lost" count={moves.lost} questions={moves.losses} {...movedProps} />
           </div>
         </>
       )}
@@ -235,19 +239,22 @@ function MovedList({
   name,
   count,
   questions,
+  printed,
   answerHref,
 }: {
   name: 'Won' | 'Lost';
   count: number;
   questions: readonly MovedQuestion[];
+  printed: number;
   answerHref: PageProps['answerHref'];
 }) {
-  const more = questions.length - MOVED_PRINTED;
+  const folded = questions.length - MOVED_SHOWN;
+  const unprinted = questions.length - printed;
   const list = (shown: readonly MovedQuestion[]) => (
     <ul>
       {shown.map((question) => (
-        <li key={question.text}>
-          <Question question={question} />
+        <li key={question.text} className={questions.indexOf(question) < printed ? undefined : 'pweb'}>
+          <Question question={question} cut />
           <small>
             {question.engines.map(({ engine, answer }, index) => (
               <Fragment key={engine}>
@@ -271,15 +278,15 @@ function MovedList({
         <p className="psoft">None.</p>
       ) : (
         <>
-          {list(questions.slice(0, MOVED_PRINTED))}
-          {more > 0 ? (
-            <>
-              <details className="pweb">
-                <summary>{plural(more, 'more question')}</summary>
-                {list(questions.slice(MOVED_PRINTED))}
-              </details>
-              <p className="pnote pprint">And {plural(more, 'more question')}, on the web report.</p>
-            </>
+          {list(questions.slice(0, MOVED_SHOWN))}
+          {folded > 0 ? (
+            <details className="pweb">
+              <summary>{plural(folded, 'more question')}</summary>
+              {list(questions.slice(MOVED_SHOWN))}
+            </details>
+          ) : null}
+          {unprinted > 0 ? (
+            <p className="pnote pprint">And {plural(unprinted, 'more question')}, on the web report.</p>
           ) : null}
         </>
       )}
@@ -287,10 +294,15 @@ function MovedList({
   );
 }
 
-/** A tracked question, read aloud in its own language. */
-const Question = ({ question }: { question: AskedQuestion }) => (
-  <span lang={LANG_ATTRIBUTES[question.language]}>{question.text}</span>
+/** A tracked question, read aloud in its own language; `cut` to two lines on paper. */
+const Question = ({ question, cut = false }: { question: AskedQuestion; cut?: boolean }) => (
+  <span className={cut ? 'pcut' : undefined} lang={LANG_ATTRIBUTES[question.language]}>
+    {question.text}
+  </span>
 );
+
+/** An action by its title, cut like a question. */
+const Title = ({ children }: { children: ReactNode }) => <span className="pcut">{children}</span>;
 
 // Page 3 --------------------------------------------------------------------------------------------
 
@@ -427,7 +439,7 @@ function Branded({
         Tracked apart from the headline numbers: naming a brand all but guarantees a mention.
       </p>
       <div className="pframe">
-        <p className="pnote">
+        <p className="pnote pcut">
           {questions.slice(0, QUESTIONS_NAMED).map((question, index) => (
             <Fragment key={question.text}>
               {index > 0 ? ' · ' : ''}
@@ -530,7 +542,9 @@ function ActionsPage({ report, branding }: PageProps) {
           <tbody>
             {actions.lines.map((line) => (
               <tr key={`${line.title} ${line.done}`}>
-                <th scope="row">{line.title}</th>
+                <th scope="row">
+                  <Title>{line.title}</Title>
+                </th>
                 <td>{line.owner ?? 'Nobody named'}</td>
                 <td>Done {line.done}</td>
                 <td>
@@ -573,7 +587,9 @@ function ActionsPage({ report, branding }: PageProps) {
               {beforeAfter.map((row) => (
                 <tr key={`${row.title} ${row.done}`}>
                   <th scope="row">
-                    {row.title}, {row.done}
+                    <Title>
+                      {row.title}, {row.done}
+                    </Title>
                   </th>
                   <td className="r">{row.questions}</td>
                   <td className="r">{row.before}</td>

@@ -25,6 +25,11 @@ describe('isPublicPath', () => {
     // A prospect opens an audit report without an account (step 10 section 4.5).
     expect(isPublicPath('/a/token')).toBe(true);
     expect(isPublicPath('/a/token/view')).toBe(true);
+    // A client opens a report, and the way out of its emails, without an account (step 13; F6-10, F6-14).
+    expect(isPublicPath('/r/northlight-digital/token')).toBe(true);
+    expect(isPublicPath('/r/northlight-digital/token/pdf')).toBe(true);
+    expect(isPublicPath('/u/token')).toBe(true);
+    expect(isPublicPath('/u/token/one-click')).toBe(true);
   });
 
   it('keeps everything else behind a session', () => {
@@ -43,6 +48,9 @@ describe('isPublicPath', () => {
       '/evidence',
       '/a',
       '/audits',
+      '/r',
+      '/reports',
+      '/u',
       '/workspaces/new',
       '/workspaces/6f1c2a3b-0000-4000-8000-000000000001/plan',
       '/w/6f1c2a3b-0000-4000-8000-000000000001/team',

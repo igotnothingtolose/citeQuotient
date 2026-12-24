@@ -76,12 +76,13 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: bundle-check-${{ github.run_id }}-${{ github.run_attempt }}
         run: pnpm --filter @cq/web check:bundle
 
-      # The report page of the web app just built, printed by the PDF service's own code with the
-      # Chromium that belongs to its Playwright: six A4 pages with every block (step 10 section 7).
+      # The report pages of the web app just built, printed by the PDF service's own code with the
+      # Chromium that belongs to its Playwright: the audit report's six A4 pages with every block (step 10
+      # section 7), and the monthly client report's four (step 13 section 7).
       - name: Install Chromium for the PDF service
         run: pnpm --filter @cq/renderer exec playwright-core install --with-deps --only-shell chromium
 
-      - name: Print the audit report (pnpm --filter @cq/renderer test:print)
+      - name: Print the reports (pnpm --filter @cq/renderer test:print)
         run: pnpm --filter @cq/renderer test:print
 
   integration:

@@ -23,6 +23,7 @@
     "@cq/build-tools": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
+    "@cq/reports": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
