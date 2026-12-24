@@ -5,3 +5,5 @@
  */
 export { escapeHtml, oneLine, type EmailContent } from './html';
 export { inviteEmail, type InviteEmailInput } from './invite';
+export { pausedEmail, type PausedEmailInput } from './paused';
+export { reportEmail, type ReportEmailInput } from './report';

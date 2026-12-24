@@ -501,6 +501,9 @@ importers:
       '@cq/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@cq/emails':
+        specifier: workspace:*
+        version: link:../../packages/emails
       '@cq/extraction':
         specifier: workspace:*
         version: link:../../packages/extraction
@@ -646,6 +649,9 @@ importers:
 
   packages/emails:
     devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.5
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

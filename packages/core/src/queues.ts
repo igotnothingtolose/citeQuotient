@@ -28,14 +28,14 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   extract: 'Match aliases and run the LLM pass on each answer',
   metrics: 'Compute and store metrics for a finished check, and count what its answers cite',
   fetch: 'Fetch cited and client pages, and write the briefs of fixes',
-  report: 'Run instant audits, freeze snapshots and render report PDFs',
+  report: 'Run instant audits, make client reports, print their PDFs and email them',
   alert: 'Run the alert rules after a check',
   'billing-sync': 'Sync subscriptions and usage with the payment providers',
 };
 
 /**
  * The jobs on each queue (step 04 section 4.7). Repeatable jobs are registered by the worker; the
- * pingback service adds `pingback` jobs to `collect`; step 13 adds the report schedule.
+ * pingback service adds `pingback` jobs to `collect` and `emailEvent` jobs to `report`.
  */
 export const JOB_NAMES = {
   /** submit, every 30 seconds: post every due task, up to 100 a call. */
@@ -85,9 +85,13 @@ export const JOB_NAMES = {
   sourceWorkDue: 'source-work-due',
   /**
    * report, every 3 seconds: what each instant audit needs next, from drafting its questions to
-   * publishing its report (step 10). Step 13 adds the monthly reports' job.
+   * publishing its report (step 10).
    */
   auditsDue: 'audits-due',
+  /** report, every 15 seconds: what client reports and their emails need next (step 13). */
+  reportsDue: 'reports-due',
+  /** report: what became of one report's email, from Resend (added by the pingback service, step 13). */
+  emailEvent: 'email-event',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */
   monitor: 'monitor',
 } as const;

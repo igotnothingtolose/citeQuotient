@@ -10,6 +10,7 @@ import {
 import { describeEnv, loadEnvOrExit, sentryOptions, type EnvFor } from '@cq/config';
 import { botUserAgent } from '@cq/core';
 import { submissionsPaused } from '@cq/db/pipeline';
+import { sendThrough, transportOf } from '@cq/emails/transport';
 import { createExtractionModel } from '@cq/extraction';
 import { PRODUCT } from '@cq/ui/brand';
 import * as Sentry from '@sentry/node';
@@ -21,6 +22,10 @@ import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
 import { databasePageStore } from './fetcher/store';
 import { pingbackUrlFor, type PipelineContext } from './pipeline/context';
+import type { ReportDeps } from './reports/deps';
+import { mailer } from './reports/mailer';
+import { noteEmailEvent } from './reports/pauses';
+import { reportsJob } from './reports/reports';
 import { screenshotsJob } from './screenshots/screenshots';
 import { setupJob } from './setup/setup';
 import {
@@ -179,6 +184,23 @@ const sources: SourceDeps = {
   log: console,
 };
 
+// Client reports (step 13). Locally their emails go to the Supabase stack's own mailbox.
+const now = () => new Date();
+const transport = transportOf(env, `${PRODUCT.name} <reports@localhost>`);
+if (!transport) {
+  console.info('worker: RESEND_API_KEY or EMAIL_FROM is not set, so client reports are not emailed');
+}
+const reports: ReportDeps = {
+  db,
+  mail:
+    transport &&
+    mailer((message, idempotencyKey) => sendThrough(transport, message, { idempotencyKey }), now),
+  appUrl,
+  product: { name: PRODUCT.name },
+  now,
+  log: console,
+};
+
 const setupDue = setupJob({
   db,
   checkSite: (request) => checkSite(siteChecks, request),
@@ -199,6 +221,8 @@ try {
       sourcesDue: () => countSources(sources),
       sourceWorkDue: sourceWorkJob(sources),
       auditsDue,
+      reportsDue: reportsJob(reports),
+      emailEvent: (event) => noteEmailEvent(reports, event),
       models,
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });

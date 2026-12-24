@@ -5,6 +5,7 @@ import {
   MONITOR_EVERY_SECONDS,
   QUEUE_PREFIX,
   QUEUES,
+  type EmailEvent,
   type QueueName,
 } from '@cq/core';
 import { recordDeadLetter, type QueueSnapshot } from '@cq/db/pipeline';
@@ -41,8 +42,9 @@ export const CONCURRENCY = {
    */
   fetch: 8,
   /**
-   * Looks for audits with something due. A look that finds an audit to prepare or score holds its
-   * slot until that is done, while the next looks go on (step 10).
+   * Looks for audits and client reports with something due, and what became of the reports' emails. A
+   * look that finds an audit to prepare or score, or a report to make, holds its slot until that is
+   * done, while the next looks go on (steps 10 and 13).
    */
   report: 20,
   alert: 1,
@@ -62,8 +64,10 @@ export const SCREENSHOTS_EVERY_MS = 5_000;
 export const SOURCE_WORK_EVERY_MS = 3_000;
 /** How often the audit job looks for audits with something due (step 10): the clock of the 10 minutes. */
 export const AUDITS_EVERY_MS = 3_000;
+/** How often the worker looks for client reports with something due: 9:00 is 9:00 (step 13; F6-06). */
+export const REPORTS_EVERY_MS = 15_000;
 
-/** Repeatable jobs (SP-08): step 13 adds the report schedule. */
+/** Repeatable jobs (SP-08). */
 export const SCHEDULES = [
   { queue: 'submit', name: JOB_NAMES.submitDue, every: 30_000 },
   /** Tracking checks are opened from the database every minute (step 08, decision S08-01). */
@@ -86,6 +90,8 @@ export const SCHEDULES = [
   { queue: 'fetch', name: JOB_NAMES.sourceWorkDue, every: SOURCE_WORK_EVERY_MS },
   /** Every running audit's next step: prepare, submit, Live, close, score, publish (step 10). */
   { queue: 'report', name: JOB_NAMES.auditsDue, every: AUDITS_EVERY_MS },
+  /** Client reports and their emails (step 13). */
+  { queue: 'report', name: JOB_NAMES.reportsDue, every: REPORTS_EVERY_MS },
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
@@ -110,6 +116,10 @@ export interface PipelineSetup {
   readonly sourceWorkDue?: () => Promise<unknown>;
   /** The instant audits with something due (step 10 section 4.1). */
   readonly auditsDue?: (ctx: PipelineContext) => Promise<unknown>;
+  /** The client reports, and their emails, with something due (step 13). */
+  readonly reportsDue?: () => Promise<unknown>;
+  /** What became of one report's email (step 13; F6-11, F6-14). */
+  readonly emailEvent?: (event: EmailEvent) => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
   readonly models?: ExtractionModels;
   /** Sends a job's error to Sentry (errors only, S01-12). */
@@ -137,7 +147,7 @@ export interface StartedWorker {
 
 /**
  * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the processors of
- * steps 04 to 12 and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * steps 04 to 13 and their schedules. Throws when Redis cannot be reached, so the platform restarts
  * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
@@ -192,9 +202,15 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
         return unknownJob(job);
       };
     }
-    const { auditsDue } = setup;
-    if (auditsDue)
-      processors.report = (job) => (job.name === JOB_NAMES.auditsDue ? auditsDue(ctx) : unknownJob(job));
+    if (setup.auditsDue || setup.reportsDue || setup.emailEvent) {
+      const { auditsDue, reportsDue, emailEvent } = setup;
+      processors.report = (job) => {
+        if (job.name === JOB_NAMES.auditsDue && auditsDue) return auditsDue(ctx);
+        if (job.name === JOB_NAMES.reportsDue && reportsDue) return reportsDue();
+        if (job.name === JOB_NAMES.emailEvent && emailEvent) return emailEvent(job.data as EmailEvent);
+        return unknownJob(job);
+      };
+    }
     const reporter = throttledReporter(setup.report);
     for (const [name, processor] of Object.entries(processors) as [
       QueueName,

@@ -76,6 +76,7 @@ The Team page's invites are sent by the web app through Resend's API, not by Sup
 
 1. In Resend, create a second API key with sending access to that domain only, for the web app. Keeping it apart from Supabase's SMTP key means either can be rotated alone.
 2. In Vercel, for Preview (staging) and Production: `RESEND_API_KEY` that key, `EMAIL_FROM` the sender, such as `<product name> <invites@<domain>>`, and `APP_URL` the deployment's own address (staging's branch address, or production's domain). Invite links point at `APP_URL`, never at the address a request claims.
+   From step 13 the worker sends client reports from the same domain, with a third key of its own (`docs/runbooks/deployment.md`, "Client report emails").
 3. Redeploy, then invite yourself from the Team page: the email should come from the sending domain, pass SPF, DKIM and DMARC, and its link should open `APP_URL`/invite/….
 
 Each inviter can send 50 invite emails an hour, and each IP address 100 (the app's own limits), inside Resend's plan (section 5). Invite links work once and expire after 7 days; sending an invite again replaces the link.

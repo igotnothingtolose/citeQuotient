@@ -117,7 +117,7 @@ Vercel's free Hobby plan is for non-commercial personal use, and Vercel may use 
 
 ## Worker, pingback and the PDF service on Railway
 
-The services are Docker images built from `apps/worker/Dockerfile`, `apps/pingback/Dockerfile` and `apps/renderer/Dockerfile` (decision S01-16), with the settings in each service's `railway.json`, entered by hand in Railway (decision S01-25). The worker runs the BullMQ queues on Railway's Redis; the pingback service is the public HTTPS endpoint DataForSEO will call from step 02; the PDF service prints audit reports from step 10 (its own section below).
+The services are Docker images built from `apps/worker/Dockerfile`, `apps/pingback/Dockerfile` and `apps/renderer/Dockerfile` (decision S01-16), with the settings in each service's `railway.json`, entered by hand in Railway (decision S01-25). The worker runs the BullMQ queues on Railway's Redis; the pingback service is the public HTTPS endpoint DataForSEO calls from step 02 and Resend from step 13; the PDF service prints audit reports from step 10 and clients' monthly reports from step 13 (its own section below).
 
 ### One-time setup
 
@@ -187,7 +187,26 @@ A founder does this, or Claude with a Railway project token the founders create 
    | worker   | `RENDERER_URL`                    | `http://renderer.railway.internal:8090`                                                  |
    | worker   | `RENDERER_TOKEN`                  | The same value as the PDF service's                                                      |
 
-The worker runs without the last two, and then publishes audit reports without a PDF. The browser is closed after 5 minutes without a print, so between audits the service holds little memory, which Railway bills.
+The worker runs without the last two, and then publishes audit reports, and sends client reports, without a PDF. The browser is closed after 5 minutes without a print, so between audits the service holds little memory, which Railway bills.
+
+### Client report emails (from step 13)
+
+The worker emails reports through Resend, and Resend tells the pingback service what became of each. Before step 13's deploy, a founder does this in the Resend account that already holds the sending domain (`docs/runbooks/auth.md` section 4, step 1: SPF, DKIM and DMARC are verified there):
+
+1. **API Keys** → create a key for the worker, with sending access to that domain only.
+2. **Webhooks** → add `https://<pingback-domain>/resend/events` for the events `email.delivered`, `email.opened`, `email.bounced`, `email.suppressed`, `email.complained` and `email.failed`. Any other event is ignored. Its page then shows the signing secret.
+3. **Domains** → the domain → turn on open tracking, which counts opens in the archive (F6-11). It asks for one more DNS record, a subdomain of its own. Leave click tracking off: it would send readers through another address.
+4. Variables:
+
+   | Service  | Variable                | Value                                                              |
+   | -------- | ----------------------- | ------------------------------------------------------------------ |
+   | worker   | `RESEND_API_KEY`        | The key from step 1                                                |
+   | worker   | `EMAIL_FROM`            | The web app's sender; reports go out from `reports@` at its domain |
+   | pingback | `RESEND_WEBHOOK_SECRET` | The signing secret from step 2                                     |
+
+A webhook hears of every email the Resend account sends. Each service acts only on reports it knows, so staging and production can each have one. Without these variables reports are still made and their links open, but nothing is emailed, and the Reports page says so.
+
+**A new domain has to earn its name.** Mail providers trust a domain that starts small: for the first two or three weeks send to a few of the team's own addresses and the first pilots, and look at Resend's bounce and complaint rates before adding many recipients. An address that bounces or complains is paused by itself (F6-14).
 
 ### Deploying staging (after the founders approve the step)
 
@@ -310,7 +329,7 @@ Each audit of 20 questions spends about $0.76 of DataForSEO and Anthropic credit
 
 ## Storage on Cloudflare R2
 
-R2 holds raw answers, PDFs and logos (decision R-05). Nothing in step 01 reads it. Step 02 keeps the weekly repeat's raw files in the staging bucket under `repeat/week-N/` (about 100 MB for the whole step), and the worker uses the bucket from step 04.
+R2 holds raw answers, screenshots and PDFs (decision R-05; an agency's logo stays in the database, S10-15). Nothing in step 01 reads it. Step 02 keeps the weekly repeat's raw files in the staging bucket under `repeat/week-N/` (about 100 MB for the whole step), and the worker uses the bucket from step 04.
 
 ### One-time setup (staging)
 

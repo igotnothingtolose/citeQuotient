@@ -56,7 +56,7 @@ The web app signs people in through the local Supabase, so it needs `SUPABASE_UR
 - Seeded people sign in with their password (`pnpm seed`, above). A new account can use a password, which must be confirmed first, or a magic link.
 - Confirmation, magic-link and password-reset emails never leave the machine: they land in the test mailbox at http://127.0.0.1:24324. Their links last 15 minutes and work once, and Auth sends each address at most one such email a minute.
 - Google sign-in is off locally (there is no OAuth client), so its button is hidden. `docs/runbooks/auth.md` sets it up on hosted projects.
-- Invites from the Team page go to the same test mailbox, through Mailpit's send API, and link to the address the app was opened at. Leave `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL` unset locally, or invites would go out through Resend. Open the invite link in a private window to accept it as the invited person.
+- Invites from the Team page go to the same test mailbox, through Mailpit's send API, and link to the address the app was opened at. Leave `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL` unset locally, or invites and client reports would go out through Resend. Open the invite link in a private window to accept it as the invited person.
 
 ## Running the apps
 

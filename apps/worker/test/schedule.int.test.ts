@@ -66,5 +66,6 @@ describe('checks-due and submit (F2-06)', () => {
       for (const post of posts)
         for (const body of post.body as { priority: number }[]) expect(body.priority).toBe(1);
     });
-  });
+    // 300 runs, posted in four rounds: up to 13 s on CI's runner beside the other test files.
+  }, 60_000);
 });
