@@ -151,6 +151,9 @@ export const liveViewPath = (agency: string, token: string): string => linkPath(
 /** Where a recipient stops the emails of one project's reports. */
 export const unsubscribePath = (token: string): string => `/u/${encodeURIComponent(token)}`;
 
+/** What a mail app's own unsubscribe button calls (RFC 8058). */
+export const oneClickUnsubscribePath = (token: string): string => `${unsubscribePath(token)}/one-click`;
+
 // Periods -----------------------------------------------------------------------------------------
 
 const HOUR_MS = 3_600_000;

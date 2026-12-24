@@ -1,4 +1,5 @@
 import { EventEmitter } from 'node:events';
+import { agencyPath, reportLinkPath } from '@cq/core';
 import type { Browser } from 'playwright-core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BYPASS_HEADER, createPrinter, isPrintable, type PrinterOptions } from '../src/printer';
@@ -109,6 +110,22 @@ describe('what may be printed', () => {
   it('is an audit report at its public link, and nothing else', () => {
     expect(isPrintable(PATH)).toBe(true);
     for (const path of ['/', '/a/', `${PATH}0`, `${PATH}/pdf`, `${PATH}?print`, `/w${PATH}`, ` ${PATH}`])
+      expect(isPrintable(path), path).toBe(false);
+  });
+
+  it('is a client report at its own link, under its agency’s name (step 13)', () => {
+    const token = 'test-client-report-token'.padEnd(43, '0');
+    expect(isPrintable(reportLinkPath(agencyPath('Northlight Digital'), token))).toBe(true);
+    for (const path of [
+      `/r/${token}`,
+      `/r//${token}`,
+      `/r/northlight/${token}/pdf`,
+      `/r/north/light/${token}`,
+      `/r/..%2f/${token}`,
+      `/r/${'n'.repeat(41)}/${token}`,
+      // The live view is a page to look at, not to print.
+      `/live/northlight/${token}`,
+    ])
       expect(isPrintable(path), path).toBe(false);
   });
 });

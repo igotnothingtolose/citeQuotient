@@ -664,7 +664,10 @@ export async function auditRuns(db: Db, auditId: string): Promise<AuditRunRow[]>
   });
 }
 
-/** Meters an audit's own model calls: drafting its questions, reading its facts, wording its fixes. */
+/**
+ * Meters the model calls of an audit (drafting its questions, reading its facts, wording its fixes) or of
+ * a client report (writing its summary, step 13).
+ */
 export async function meterAuditCalls(
   db: Db,
   scope: { readonly workspaceId: string; readonly projectId: string },

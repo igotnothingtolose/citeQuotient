@@ -1,3 +1,4 @@
+import { MemoryRawStore } from '@cq/adapters';
 import type { EmailEvent } from '@cq/core';
 import {
   DATABASE_URL,
@@ -6,18 +7,20 @@ import {
   fillReports,
   fillWorkspace,
   inRolledBackTransaction,
+  setReportsAside,
   type Tx,
 } from '@cq/db/testing';
 import type { EmailMessage, SendOutcome } from '@cq/emails/transport';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
+import { NO_MODELS } from '../src/extract/project';
 import type { ReportDeps } from '../src/reports/deps';
 import { mailer } from '../src/reports/mailer';
 import { noteEmailEvent } from '../src/reports/pauses';
 import { reportsJob } from '../src/reports/reports';
 
-// Client reports through the worker (step 13), with a stand-in for the mail service, the local Supabase
-// database, and every test in a transaction that is rolled back.
+// What comes back about a report's emails, through the worker (step 13), with a stand-in for the mail
+// service, the local Supabase database, and every test in a transaction that is rolled back.
 
 const sql = postgres(DATABASE_URL, { max: 1, onnotice: () => undefined });
 afterAll(() => sql.end());
@@ -36,10 +39,7 @@ const REFUSED: SendOutcome = {
 
 /** An agency whose client's November report went to its marketing head. */
 async function start(tx: Tx, options: { readonly answers?: SendOutcome[]; readonly mail?: boolean } = {}) {
-  // What other suites commit from here on stays out of this transaction's sight.
-  await tx`set transaction isolation level repeatable read`;
-  await tx`update public.report_recipients set told_at = now() where paused is not null and told_at is null`;
-  await tx`update public.projects set status = 'archived' where status <> 'archived'`;
+  await setReportsAside(tx);
   const priya = await createUser(tx, 'priya', { confirmed: true });
   const ws = await createWorkspace(tx, priya, 'agency', 'Northlight Digital', 'growth');
   const { projectId } = await fillWorkspace(tx, priya, ws.id, { invite: false });
@@ -52,6 +52,9 @@ async function start(tx: Tx, options: { readonly answers?: SendOutcome[]; readon
   const answers = [...(options.answers ?? [])];
   const deps: ReportDeps = {
     db: tx,
+    models: NO_MODELS,
+    files: new MemoryRawStore(),
+    print: null,
     mail:
       options.mail === false
         ? null

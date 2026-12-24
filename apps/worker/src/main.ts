@@ -161,7 +161,7 @@ const print =
     ? pdfService({ url: env.RENDERER_URL, token: env.RENDERER_TOKEN, fetch })
     : null;
 if (!print) {
-  console.info('worker: RENDERER_URL or RENDERER_TOKEN is not set, so audit reports have no PDF');
+  console.info('worker: RENDERER_URL or RENDERER_TOKEN is not set, so audits and client reports have no PDF');
 }
 const auditsDue = auditsJob({
   fetcher,
@@ -184,7 +184,8 @@ const sources: SourceDeps = {
   log: console,
 };
 
-// Client reports (step 13). Locally their emails go to the Supabase stack's own mailbox.
+// Client reports (step 13): made from the stored numbers, summed up by Claude Sonnet, printed by the same
+// service as audits, and emailed; locally the emails go to the Supabase stack's own mailbox.
 const now = () => new Date();
 const transport = transportOf(env, `${PRODUCT.name} <reports@localhost>`);
 if (!transport) {
@@ -192,6 +193,9 @@ if (!transport) {
 }
 const reports: ReportDeps = {
   db,
+  models,
+  files: raw,
+  print,
   mail:
     transport &&
     mailer((message, idempotencyKey) => sendThrough(transport, message, { idempotencyKey }), now),

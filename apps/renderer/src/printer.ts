@@ -1,15 +1,18 @@
 import type { Browser, Route } from 'playwright-core';
 
 /**
- * Prints a report page of the web app to PDF (step 10 section 4.5; SP-28): the address a prospect
- * opens, in headless Chromium, with the page's own print styles and fonts.
+ * Prints a report page of the web app to PDF (step 10 section 4.5, step 13 section 4.5; SP-28): the
+ * address a prospect or a client opens, in headless Chromium, with the page's own print styles and fonts.
  *
  * The browser runs no script, so a print is never counted as a view, and it loads nothing from
  * anywhere but the web app. A report's address is a secret: no message here repeats it.
  */
 
-/** The pages that may be printed: an audit report at its public link (`auditLinkPath`). */
-const PRINTABLE = [/^\/a\/[A-Za-z0-9_-]{43}$/];
+/**
+ * The pages that may be printed: an audit report at its public link (`auditLinkPath`), and a client
+ * report at its own, under its agency's name (`reportLinkPath`).
+ */
+const PRINTABLE = [/^\/a\/[A-Za-z0-9_-]{43}$/, /^\/r\/[a-z0-9-]{1,40}\/[A-Za-z0-9_-]{43}$/];
 
 export const isPrintable = (path: string): boolean => PRINTABLE.some((pattern) => pattern.test(path));
 

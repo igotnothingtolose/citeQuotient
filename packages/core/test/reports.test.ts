@@ -12,6 +12,7 @@ import {
   isTimeZone,
   lastDay,
   liveViewPath,
+  oneClickUnsubscribePath,
   nextSendDay,
   periodHolding,
   periodSentOn,
@@ -170,6 +171,7 @@ describe('the paths of a client’s links (F6-02)', () => {
     expect(reportLinkPath('northlight-digital', 'abc_-1')).toBe('/r/northlight-digital/abc_-1');
     expect(liveViewPath('northlight-digital', 'abc')).toBe('/live/northlight-digital/abc');
     expect(unsubscribePath('abc')).toBe('/u/abc');
+    expect(oneClickUnsubscribePath('abc')).toBe('/u/abc/one-click');
   });
 });
 
