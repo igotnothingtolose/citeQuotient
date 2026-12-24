@@ -185,6 +185,12 @@ describe('the sentence', () => {
     expect(
       says(claim('plan', '$25 a month', 'Pro is $25 a month.'), [line('p', 'plan', 'Pro: $20 a month')]),
     ).toContain('says the pro plan costs $25 a month');
+    // A plan listed among the prices.
+    expect(
+      says(claim('price', '₹999/month', 'Starter costs ₹999/month.'), [
+        line('s', 'price', 'Starter plan ₹799/month'),
+      ]),
+    ).toContain('says the starter plan costs ₹999 a month');
   });
 
   it('gives the period when the two differ', () => {

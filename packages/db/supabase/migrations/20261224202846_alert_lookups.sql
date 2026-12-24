@@ -1,0 +1,2 @@
+CREATE INDEX "checks_project_scheduled_idx" ON "checks" USING btree ("project_id","scheduled_for");--> statement-breakpoint
+CREATE INDEX "metric_requests_project_week_idx" ON "metric_requests" USING btree ("project_id","week");

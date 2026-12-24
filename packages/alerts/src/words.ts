@@ -190,8 +190,9 @@ function subjectOf(amount: Amount, field: FactField, about: string): string {
   const thing = pricedThing(amount);
   if (thing === '') return about;
   const name = inSentence(thing, about);
-  if (field !== 'plan') return name;
-  return `the ${PLAN_WORD.test(name) ? name : `${name} plan`}`;
+  // A plan may be listed among the prices too: "Starter plan ₹799/month".
+  if (PLAN_WORD.test(name)) return `the ${name}`;
+  return field === 'plan' ? `the ${name} plan` : name;
 }
 
 /** "from ₹499 a month" keeps the "from" it was said with. */

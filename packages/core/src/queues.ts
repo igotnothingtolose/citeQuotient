@@ -29,7 +29,7 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   metrics: 'Compute and store metrics for a finished check, and count what its answers cite',
   fetch: 'Fetch cited and client pages, and write the briefs of fixes',
   report: 'Run instant audits, make client reports, print their PDFs and email them',
-  alert: 'Run the alert rules after a check',
+  alert: 'Run the alert rules after a check and send what they find; the founders’ figures',
   'billing-sync': 'Sync subscriptions and usage with the payment providers',
 };
 
@@ -95,6 +95,8 @@ export const JOB_NAMES = {
   emailEvent: 'email-event',
   /** alert, every 5 minutes: queue, balance, spend and failure figures, and the founders' alerts. */
   monitor: 'monitor',
+  /** alert, every 30 seconds: run the rules over the checks that are whole, and send what is due (step 14). */
+  alertsDue: 'alerts-due',
   /** alert: a workspace's Slack took our token back, from Slack (added by the pingback service, step 14). */
   slackEvent: 'slack-event',
 } as const;

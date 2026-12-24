@@ -20,8 +20,7 @@ import {
   type StoredMetricValue,
   type StoredRun,
 } from '@cq/core';
-import type postgres from 'postgres';
-import type { Db } from './db';
+import { atOneMoment, startOf, type Db } from './db';
 import { citationFrom, shareOut, type CitedItem, type Shared } from './sources';
 
 /*
@@ -144,16 +143,6 @@ export async function reportSource(
     };
   });
 }
-
-/** Reads in one transaction that sees one moment; inside a caller's own, as that one was begun. */
-async function atOneMoment<T>(db: Db, work: (tx: Db) => Promise<T>): Promise<T> {
-  const pool = db as Partial<postgres.Sql> & Partial<postgres.TransactionSql>;
-  if (typeof pool.savepoint === 'function' || typeof pool.begin !== 'function') return work(db);
-  return (await pool.begin('isolation level repeatable read read only', work)) as T;
-}
-
-/** The midnight (UTC) that starts a `YYYY-MM-DD` day. */
-const startOf = (day: string): string => `${day}T00:00:00Z`;
 
 /** Every version of a project's questions, with the one that is asked now as its `head`. */
 const currentVersions = (db: Db, projectId: string) => db`

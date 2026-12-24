@@ -68,6 +68,34 @@ describe('startWorker (needs Redis)', () => {
     expect(schedulers.sort()).toEqual(SCHEDULES.map((s) => `${s.queue}:${s.name}`).sort());
   });
 
+  it('hands the looks for alerts, and Slack’s word that our app was removed, to step 14', async () => {
+    await inRolledBackTransaction(sql, async (tx: Tx) => {
+      const seen: unknown[] = [];
+      const see = (what: unknown) => Promise.resolve(seen.push(what));
+      worker = await startWorker({
+        redisUrl: REDIS_URL,
+        prefix: `cq-test-${randomUUID()}`,
+        log: quiet,
+        pipeline: {
+          context: harness(tx).ctx,
+          report: () => undefined,
+          schedules: false,
+          alertsDue: () => see('a look'),
+          slackEvent: see,
+        },
+      });
+      const alert = worker.queues.get('alert') as Queue;
+      expect(await settled(await alert.add(JOB_NAMES.alertsDue, {}))).toBe('completed');
+      // As the pingback service adds it (apps/pingback/src/slack-events.ts).
+      const event = { team: 'T0NORTHLIGHT', reason: 'app_uninstalled', at: '2026-12-02T09:00:00.000Z' };
+      expect(await settled(await alert.add(JOB_NAMES.slackEvent, event, JOB_RETRIES))).toBe('completed');
+      expect(seen).toEqual(['a look', event]);
+      await Promise.all([...worker.queues.values()].map((queue) => queue.obliterate({ force: true })));
+      await worker.stop();
+      worker = undefined;
+    });
+  });
+
   it('collects a pingback job end to end, and lists a job that failed for good as a dead letter', async () => {
     await inRolledBackTransaction(sql, async (tx: Tx) => {
       const h = harness(tx);

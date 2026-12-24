@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@cq/adapters": "workspace:*",
+    "@cq/alerts": "workspace:*",
     "@cq/audit": "workspace:*",
     "@cq/build-tools": "workspace:*",
     "@cq/config": "workspace:*",
@@ -35,6 +36,7 @@
     "@cq/extraction": "workspace:*",
     "@cq/onboarding": "workspace:*",
     "@cq/reports": "workspace:*",
+    "@cq/slack": "workspace:*",
     "@cq/source-gaps": "workspace:*",
     "@cq/ui": "workspace:*",
     "@types/node": "catalog:",

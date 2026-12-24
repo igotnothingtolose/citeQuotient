@@ -1,3 +1,4 @@
+import { oneAtATime, throwAny } from '../parts';
 import type { ReportDeps } from './deps';
 import { fileReports, makeReports } from './make';
 import { tellOfPauses } from './pauses';
@@ -46,32 +47,7 @@ export function reportsJob(deps: ReportDeps): () => Promise<ReportsSummary> {
       send(errors),
       tell(errors),
     ]);
-    // The job fails so Sentry hears of it; what can be tried again is due at a later look.
-    if (errors.length === 1 && errors[0] instanceof Error) throw errors[0];
-    if (errors.length > 0) throw new AggregateError(errors, 'several steps of the client reports failed');
+    throwAny(errors, 'several steps of the client reports failed');
     return { filed, made, printed, sent, told };
-  };
-}
-
-type Part = (errors: unknown[]) => Promise<number>;
-
-/**
- * One part of the work, by itself: a report that takes minutes to make holds up no email. A part that is
- * still busy from the look before is left to it, so one worker holds one report's answers in memory at a
- * time.
- */
-function oneAtATime(part: Part): Part {
-  let busy = false;
-  return async (errors) => {
-    if (busy) return 0;
-    busy = true;
-    try {
-      return await part(errors);
-    } catch (error) {
-      errors.push(error);
-      return 0;
-    } finally {
-      busy = false;
-    }
   };
 }

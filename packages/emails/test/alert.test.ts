@@ -21,6 +21,8 @@ const base: AlertEmailInput = {
   ],
   more: 0,
   basis: 'A share-of-voice drop is judged against the previous 4 checks.',
+  insteadOfSlack: null,
+  listed: true,
   inboxUrl: 'https://app.example.com/w/1/alerts',
   settingsUrl: 'https://app.example.com/w/1/alerts?tab=rules',
 };
@@ -64,6 +66,15 @@ describe('alertEmail (F7-06, step 14 section 4.4)', () => {
     );
     expect(email.text).toContain('10 more in your inbox: https://app.example.com/w/1/alerts');
     expect(email.text).toContain('you are on the list for these alerts');
+  });
+
+  it('says why it is no Slack message, and why its reader gets it', () => {
+    const email = alertEmail({ ...base, insteadOfSlack: 'the channel is archived', listed: false });
+    for (const part of [email.text, email.html]) {
+      expect(part).toContain('Sent by email because the channel is archived.');
+      expect(part).toContain('you run this workspace and nobody is on the list for these alerts');
+    }
+    expect(alertEmail(base).text).not.toContain('Sent by email because');
   });
 
   it('escapes names and quotes people and engines wrote', () => {

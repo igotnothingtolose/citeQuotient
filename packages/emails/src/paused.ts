@@ -1,4 +1,4 @@
-import { escapeHtml, oneLine, type EmailContent } from './html';
+import { escapeHtml, listWords, oneLine, type EmailContent } from './html';
 
 /** Tells an agency that a client's address no longer gets its reports (F6-14; step 13 section 4.9). */
 export interface PausedEmailInput {
@@ -15,14 +15,11 @@ export interface PausedEmailInput {
   readonly url: string;
 }
 
-const listed = (names: readonly string[]): string =>
-  names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-
 export function pausedEmail(input: PausedEmailInput): EmailContent {
   const address = oneLine(input.address);
   const workspace = oneLine(input.workspaceName);
   const product = oneLine(input.product);
-  const projects = listed(input.projects.map(oneLine));
+  const projects = listWords(input.projects.map(oneLine));
   const bounced = input.reason === 'bounced';
 
   const subject = bounced

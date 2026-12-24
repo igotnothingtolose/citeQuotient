@@ -22,6 +22,10 @@ export interface AlertEmailInput {
   readonly more: number;
   /** How a drop is judged, when there is one. */
   readonly basis: string | null;
+  /** Why it is an email and not a Slack message, "the channel is archived"; null when it always was one. */
+  readonly insteadOfSlack: string | null;
+  /** Whether the reader is on the list; else they run the workspace, and nobody is on it (section 4.4). */
+  readonly listed: boolean;
   readonly inboxUrl: string;
   /** Where to choose who gets which alerts. */
   readonly settingsUrl: string;
@@ -33,7 +37,11 @@ export function alertEmail(input: AlertEmailInput): EmailContent {
   const subject = oneLine(input.subject);
   const product = oneLine(input.productName);
   const more = input.more > 0 ? `${input.more} more in your inbox` : null;
-  const why = 'You get this because you are on the list for these alerts.';
+  const slack =
+    input.insteadOfSlack === null ? null : `Sent by email because ${oneLine(input.insteadOfSlack)}.`;
+  const why = input.listed
+    ? 'You get this because you are on the list for these alerts.'
+    : 'You get this because you run this workspace and nobody is on the list for these alerts.';
   const manage = 'Manage alerts';
 
   const text = [
@@ -47,6 +55,7 @@ export function alertEmail(input: AlertEmailInput): EmailContent {
     ),
     more ? `${more}: ${input.inboxUrl}` : '',
     input.basis ? oneLine(input.basis) : '',
+    slack ?? '',
     `${why} ${manage}: ${input.settingsUrl}`,
     `— ${product}`,
   ]
@@ -82,6 +91,7 @@ export function alertEmail(input: AlertEmailInput): EmailContent {
     ...(more ? [paragraph(anchor(input.inboxUrl, more, 'color:#373c47'))] : []),
     `<div style="border-top:1px solid #e2e5e9;padding:16px 0 0">`,
     ...(input.basis ? [paragraph(escapeHtml(oneLine(input.basis)), small)] : []),
+    ...(slack ? [paragraph(escapeHtml(slack), small)] : []),
     paragraph(
       `${escapeHtml(why)} ${anchor(input.settingsUrl, manage, 'color:#5a616e')}.`,
       `;margin:0${small}`,

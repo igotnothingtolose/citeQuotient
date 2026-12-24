@@ -81,6 +81,8 @@ export interface Mailbox {
 
 /** The mailbox client reports come from, at our sending domain (S13-21). */
 export const REPORTS_MAILBOX = 'reports';
+/** The mailbox alerts come from, there too (step 14). */
+export const ALERTS_MAILBOX = 'alerts';
 
 /** "Name <address>" or a bare address, as EMAIL_FROM holds it. */
 export function parseMailbox(value: string): Mailbox {

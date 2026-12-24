@@ -41,7 +41,10 @@ export interface CheckToJudge {
   readonly noise: NoiseParams;
   /** This cadence's prompts, from as far back as the rule looks. */
   readonly readings: readonly SovReading[];
-  /** The cells of this check, and of each prompt's last complete check that shares no answer with it. */
+  /**
+   * The cells of this check, and those from before the drop: of each prompt's last complete check, or for
+   * daily prompts of the one before the first of the two drops in a row.
+   */
   readonly cells: readonly StoredCell[];
   readonly cells_before: readonly StoredCell[];
   /** The week's own rows and those of the 4 weeks before. */

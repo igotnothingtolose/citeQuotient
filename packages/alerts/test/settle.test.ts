@@ -172,9 +172,16 @@ describe('when an alert is over (F7-11)', () => {
 
   it('a new brand stays open while it is in the queue, with this week’s numbers, and is not told again', () => {
     const { facts, key } = newRival({ answers: 40, on: later(7) });
-    const result = settled(verdict([], { queued: [{ key, facts }] }), [known(newRival())]);
+    const seen = newRival({ link_id: 'the-answer-that-named-it' });
+    const result = settled(verdict([], { queued: [{ key, facts }] }), [known(seen)]);
     expect(result).toEqual({
-      found: [{ finding: { rule: 'new_rival', key, facts }, told: null }],
+      found: [
+        {
+          // Its evidence stays the answer it was found with.
+          finding: { rule: 'new_rival', key, facts: { ...facts, link_id: 'the-answer-that-named-it' } },
+          told: null,
+        },
+      ],
       quiet: [],
       closed: [],
     });

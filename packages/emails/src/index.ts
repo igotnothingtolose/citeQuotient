@@ -8,3 +8,4 @@ export { alertEmail, type AlertEmailInput, type AlertEmailItem } from './alert';
 export { inviteEmail, type InviteEmailInput } from './invite';
 export { pausedEmail, type PausedEmailInput } from './paused';
 export { reportEmail, type ReportEmailInput } from './report';
+export { slackLostEmail, type SlackLostEmailInput } from './slack-lost';

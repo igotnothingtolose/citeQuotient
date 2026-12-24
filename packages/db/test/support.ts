@@ -11,6 +11,7 @@ import {
   type StoredCitation,
 } from '@cq/core';
 import type postgres from 'postgres';
+import { computeMetricWeek, finishMetricRequest } from '../src/pipeline/metrics';
 
 export const DATABASE_URL =
   process.env.DATABASE_URL ?? 'postgresql://postgres:postgres@127.0.0.1:24322/postgres';
@@ -681,6 +682,8 @@ export interface FilledRun {
   readonly cites?: readonly StoredCitation[];
   /** `StoredClaim[]`: what it says against the facts sheet. */
   readonly claims?: readonly unknown[];
+  /** The brands it names that nobody tracks. */
+  readonly strangers?: readonly string[];
 }
 
 /** The runs of a weekly check, 3 on each engine, as `answer` writes them. */
@@ -745,7 +748,7 @@ export async function fillCheck(
     returning id`;
   const checkId = created!.id;
   const cacheKeys = new Map<Engine, string>();
-  const runs = check.runs.map(({ engine, run, names = [], cites = [], claims = [] }) => {
+  const runs = check.runs.map(({ engine, run, names = [], cites = [], claims = [], strangers = [] }) => {
     const cacheKey = cacheKeys.get(engine) ?? sha256Hex(randomUUID());
     cacheKeys.set(engine, cacheKey);
     return {
@@ -756,7 +759,10 @@ export async function fillCheck(
       task_id: randomUUID(),
       answer_id: randomUUID(),
       link_id: randomUUID(),
-      brands: names.map((brand, index) => ({
+      brands: [
+        ...names,
+        ...strangers.map((name) => ({ brand_id: null, name, role: 'unknown' as const })),
+      ].map((brand, index) => ({
         position: index + 1,
         first_offset: index * 20,
         mention_count: 1,
@@ -768,11 +774,12 @@ export async function fillCheck(
       })),
       citations: cites.map((citation, index) => ({ ...citation, position: index + 1 })),
       claims,
+      new_brands: strangers.map((name) => ({ name, first_offset: 0, seen_by: ['llm'], counts_for: null })),
     };
   });
   const rows = tx.json(runs as unknown as postgres.JSONValue);
   const shape = tx`x(engine public.engine, run smallint, cache_key text, model text, task_id uuid, answer_id uuid,
-                     link_id uuid, brands jsonb, citations jsonb, claims jsonb)`;
+                     link_id uuid, brands jsonb, citations jsonb, claims jsonb, new_brands jsonb)`;
   await tx`
     insert into public.tasks (id, unique_key, provider_task_id, engine, queue, run_index, cache_key, prompt_text,
                               location_code, language_code, device, state, posted_at, fetched_at, status_code)
@@ -794,9 +801,10 @@ export async function fillCheck(
     from jsonb_to_recordset(${rows}) as ${shape}`;
   await tx`
     insert into public.extractions (workspace_id, project_id, answer_id, extractor_version, status, brands, claims,
-                                    citations, no_sources, cited_not_named, named_not_cited, llm, facts_hash)
+                                    citations, new_brands, no_sources, cited_not_named, named_not_cited, llm,
+                                    facts_hash)
     select ${workspaceId}, ${projectId}, x.answer_id, '05.1', 'complete', x.brands, x.claims, x.citations,
-           x.citations = '[]', false, false, '{}', 'none'
+           x.new_brands, x.citations = '[]', false, false, '{}', 'none'
     from jsonb_to_recordset(${rows}) as ${shape}`;
   if (!check.open)
     await tx`update public.checks set status = 'complete', runs_returned = runs_expected, closed_at = now()
@@ -809,17 +817,50 @@ export async function fillPrompt(
   tx: Tx,
   project: { readonly workspaceId: string; readonly projectId: string },
   text: string,
-  { branded = false, intent = 'discovery' } = {},
+  {
+    branded = false,
+    intent = 'discovery',
+    schedule = 'weekly',
+    since,
+  }: {
+    readonly branded?: boolean;
+    readonly intent?: string;
+    readonly schedule?: 'weekly' | 'daily';
+    /** When it was added: now unless given. */
+    readonly since?: string;
+  } = {},
 ): Promise<string> {
   const [row] = await tx<{ id: string }[]>`
     insert into public.prompts (
-      workspace_id, project_id, text, intent, language, country, is_branded, created_at
+      workspace_id, project_id, text, intent, language, country, is_branded, schedule, created_at
     )
     values (
-      ${project.workspaceId}, ${project.projectId}, ${text}, ${intent}, 'en', 'IN', ${branded},
+      ${project.workspaceId}, ${project.projectId}, ${text}, ${intent}, 'en', 'IN', ${branded}, ${schedule},
       -- Not now(), which is one moment for a whole transaction: a list keeps the order they came in.
-      clock_timestamp()
+      coalesce(${since ?? null}::timestamptz, clock_timestamp())
     )
     returning id`;
   return row!.id;
+}
+
+/** Works out the numbers a project's checks asked for, as the metrics job does. */
+export async function workOutNumbers(tx: Tx, projectId: string, now: Date): Promise<void> {
+  const open = await tx<{ id: number; week: string }[]>`
+    select r.id::int, r.week::text from public.metric_requests r
+    where r.project_id = ${projectId} and r.finished_at is null order by r.week`;
+  for (const { id, week } of open) {
+    await tx`update public.metric_requests set started_at = ${now} where id = ${id}`;
+    const { rows } = await computeMetricWeek(tx, projectId, week, now);
+    await finishMetricRequest(tx, id, { rows, error: null }, now);
+  }
+}
+
+/**
+ * Sets aside the alerts a database already holds, so that a look at what is on its way finds a test's own
+ * and nothing else; what other suites commit from here on stays out of this transaction's sight.
+ */
+export async function setAlertsAside(tx: Tx): Promise<void> {
+  await tx`set transaction isolation level repeatable read`;
+  await tx`update public.alert_notices set state = 'cancelled' where state = 'due'`;
+  await tx`update public.slack_connections set told_at = now() where lost_at is not null and told_at is null`;
 }

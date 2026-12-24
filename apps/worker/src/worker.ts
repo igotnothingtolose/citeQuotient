@@ -7,6 +7,7 @@ import {
   QUEUES,
   type EmailEvent,
   type QueueName,
+  type SlackLost,
 } from '@cq/core';
 import { recordDeadLetter, type QueueSnapshot } from '@cq/db/pipeline';
 import { DelayedError, Queue, UnrecoverableError, Worker, type Job } from 'bullmq';
@@ -47,7 +48,11 @@ export const CONCURRENCY = {
    * done, while the next looks go on (steps 10 and 13).
    */
   report: 20,
-  alert: 1,
+  /**
+   * The founders' figures, the looks for checks to judge and alerts to send, and Slack's word that our app
+   * was removed: a look that sends a hundred emails holds up none of the others (step 14).
+   */
+  alert: 5,
 } as const satisfies Partial<Record<QueueName, number>>;
 
 /** The queues a processor works; billing-sync comes with step 15. */
@@ -66,6 +71,8 @@ export const SOURCE_WORK_EVERY_MS = 3_000;
 export const AUDITS_EVERY_MS = 3_000;
 /** How often the worker looks for client reports with something due: 9:00 is 9:00 (step 13; F6-06). */
 export const REPORTS_EVERY_MS = 15_000;
+/** How often the worker looks for checks to judge and alerts to send (step 14 section 4.1). */
+export const ALERTS_EVERY_MS = 30_000;
 
 /** Repeatable jobs (SP-08). */
 export const SCHEDULES = [
@@ -93,6 +100,8 @@ export const SCHEDULES = [
   /** Client reports and their emails (step 13). */
   { queue: 'report', name: JOB_NAMES.reportsDue, every: REPORTS_EVERY_MS },
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
+  /** The alert rules over each check that is whole, and their messages (step 14). */
+  { queue: 'alert', name: JOB_NAMES.alertsDue, every: ALERTS_EVERY_MS },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
 const SCHEDULED: ReadonlySet<string> = new Set(SCHEDULES.map((schedule) => schedule.name));
@@ -120,6 +129,10 @@ export interface PipelineSetup {
   readonly reportsDue?: () => Promise<unknown>;
   /** What became of one report's email (step 13; F6-11, F6-14). */
   readonly emailEvent?: (event: EmailEvent) => Promise<unknown>;
+  /** The checks to judge, and the alerts to send (step 14). */
+  readonly alertsDue?: () => Promise<unknown>;
+  /** A Slack that took our access back (step 14; F7-06). */
+  readonly slackEvent?: (event: SlackLost) => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
   readonly models?: ExtractionModels;
   /** Sends a job's error to Sentry (errors only, S01-12). */
@@ -147,7 +160,7 @@ export interface StartedWorker {
 
 /**
  * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the processors of
- * steps 04 to 13 and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * steps 04 to 14 and their schedules. Throws when Redis cannot be reached, so the platform restarts
  * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
@@ -190,7 +203,13 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
         if (job.name === JOB_NAMES.sourcesDue && setup.sourcesDue) return setup.sourcesDue();
         return metricsProcessor({ db: ctx.db, now: ctx.now, log: ctx.log }, job);
       },
-      alert: (job) => (job.name === JOB_NAMES.monitor ? monitor(ctx, ops) : unknownJob(job)),
+      alert: (job) => {
+        if (job.name === JOB_NAMES.monitor) return monitor(ctx, ops);
+        if (job.name === JOB_NAMES.alertsDue && setup.alertsDue) return setup.alertsDue();
+        if (job.name === JOB_NAMES.slackEvent && setup.slackEvent)
+          return setup.slackEvent(job.data as SlackLost);
+        return unknownJob(job);
+      },
     };
     if (setup.fetchPage || setup.setupDue || setup.screenshotsDue || setup.sourceWorkDue) {
       const { fetchPage, setupDue, screenshotsDue, sourceWorkDue } = setup;
