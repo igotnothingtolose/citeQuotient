@@ -101,7 +101,7 @@ describe('a week’s summary', () => {
     });
   });
 
-  it('holds only this month’s news: older events are in the summaries before it', () => {
+  it('holds only the news since last week: older events are in the summaries before it', () => {
     const report = made(
       weekOf(MADE, {
         fixes: [
@@ -110,7 +110,7 @@ describe('a week’s summary', () => {
         ],
       }),
     );
-    expect(report.events.map((event) => event.day)).toEqual(['16 Nov']);
+    expect(report.events.map(({ letter, day }) => [letter, day])).toEqual([['A', '16 Nov']]);
   });
 });
 

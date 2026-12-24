@@ -81,7 +81,7 @@ export function buildWeeklyReport(
     periods: { now: words.now, before: words.before },
     metrics: values.map((each) => metricLine(each.metric, each.now, each.before, client.short)),
     trend: drawn.trend,
-    events: reportEvents(input, drawn).filter((event) => event.on >= addDays(period.from, -NEWS_DAYS)),
+    events: reportEvents(input, drawn, [], addDays(period.from, -NEWS_DAYS)),
     evidence: [],
     counts: {
       won: moves && moves.compared > 0 ? moves.won : null,

@@ -56,26 +56,27 @@ describe('the monthly report (section 5, DR-01)', () => {
     expect(one).toContain('Corvana’s share of voice rose from 11.0% in October to 14.0% in November');
     expect(one).toContain('Every number was checked against the data before sending.');
     expect(one).toContain('Weekly share of voice Line: the week’s value over 3 runs.');
-    expect(one).toContain('17 Sep 9.6% 8.5% to 10.6%');
-    expect(one).toContain('26 Nov 13.6% 12.4% to 14.8%');
-    expect(one).toContain('Gemini’s model label changed from gemini-3-pro to gemini-3.5-pro.');
+    expect(one).toContain('17 Sep 9.6% 7.3% to 10.8%');
+    expect(one).toContain('26 Nov 13.6% 12.2% to 15.1%');
+    expect(one).toContain('Gemini’s model label changed from 3.5 Flash-Lite to 4 Hydrogen.');
     expect(one).toContain('The last day ChatGPT gave a wrong price, “₹499 a month”.');
   });
 
   it('page 2: four metrics with ranges and verdicts, engines, wins and losses', () => {
     for (const row of [
-      'Share of voice 2,921 brand mentions 14.0% 13.2% to 14.9% 11.0% +3.0 points Real change',
-      'Mention rate 1,176 valid answers of 1,200 34.8% 33.0% to 36.5% 28.0% +6.8 points Real change',
-      'Average position 409 answers naming Corvana 3.2 3.0 to 3.4 3.4 0.2 places higher Within normal swing',
-      'Citation rate 1,102 answers that show sources 13.4% 12.1% to 14.8% 12.5% +0.9 points Within normal swing',
+      'Share of voice 2,921 brand mentions 14.0% 13.2% to 14.8% 11.0% +3.0 points Real change',
+      'Mention rate 1,176 valid answers of 1,200 34.8% 33.2% to 37.0% 28.0% +6.8 points Real change',
+      'Average position 409 answers naming Corvana 3.2 3.0 to 3.5 3.4 0.2 places higher Within normal swing',
+      'Citation rate 940 answers that show sources 13.4% 11.3% to 14.8% 12.5% +0.9 points Within normal swing',
     ])
       expect(two).toContain(row);
     expect(two).toContain(
       'Based on 1,176 of 1,200 answers in November and 1,471 of 1,500 answers in October',
     );
-    expect(two).toContain('ChatGPT October 8.5% →, November 14.8% 13.6% to 15.9% · real change');
-    expect(two).toContain('Gemini October 9.1% →, November 9.3% 8.2% to 10.5% · within normal swing');
-    expect(two).toContain('Won · 5 CRM under ₹1,000 a month AI Overviews');
+    expect(two).toContain('ChatGPT October 8.5% →, November 14.8% 12.9% to 16.6% · real change');
+    expect(two).toContain('Gemini October 9.1% →, November 9.3% 6.4% to 10.6% · within normal swing');
+    expect(two).toContain('Won · 5 best CRM for small business in India ChatGPT · AI Overviews');
+    expect(two).toContain('CRM under ₹1,000 a month AI Overviews');
     expect(two).toContain('Lost · 2');
   });
 
@@ -134,8 +135,8 @@ describe('the weekly summary (section 4.2)', () => {
   it('is one sheet: summary, four tiles with verdicts, trend, counts and the live view', () => {
     expect(pagesOf(SAMPLE_WEEKLY)).toHaveLength(1);
     expect(page).toContain('No real changes this week; every metric is within normal swing');
-    expect(page).toContain('Mention rate 33.7% −2.7 points Within normal swing Runs: 31.6% to 35.7%');
-    expect(page).toContain('Average position 3.2 0.1 places lower Within normal swing Runs: 3.0 to 3.4');
+    expect(page).toContain('Mention rate 33.8% −3.7 points Within normal swing Runs: 29.9% to 39.4%');
+    expect(page).toContain('Average position 3.2 no change Within normal swing Runs: 3.1 to 3.5');
     expect(page).toContain('Share of voice, last 11 weeks');
     expect(page).toContain('Questions won 1 Questions lost 1 Actions completed 0');
     expect(markupOf(SAMPLE_WEEKLY)).toContain('href="/live/northlight-digital/sample"');

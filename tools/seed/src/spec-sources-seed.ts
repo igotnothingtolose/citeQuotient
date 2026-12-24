@@ -1,9 +1,6 @@
-import { suggestsWon } from '@cq/core';
 import {
   computeSources,
-  evidenceFor,
   filePageChecks,
-  metricProject,
   projectForExtraction,
   saveLearnedSites,
   type ClaimedSourceRequest,
@@ -21,7 +18,6 @@ import {
   type SourceDeps,
 } from '@cq/worker/sources';
 import { type PersonKey } from './data';
-import { emptySummary, writeWorkspace } from './seed';
 import { SPEC_NOISE, specExtractor } from './spec';
 import {
   DIRECTORY,
@@ -32,7 +28,6 @@ import {
   QUESTIONS,
   SOURCES_LEARNED,
   SOURCES_NOW,
-  SOURCES_PROJECT,
   SOURCES_WEEKS,
   SOURCES_WORKSPACE,
   pageCopy,
@@ -41,9 +36,10 @@ import {
 } from './spec-sources';
 import {
   SPEC_EXTRACTOR,
-  clearSpecWeeks,
   computeSpecWeeks,
-  fixtureProject,
+  freshFixture,
+  measureFixes,
+  storeFix,
   storeSpecChecks,
   type FixtureProject,
   type Tx,
@@ -78,7 +74,7 @@ export async function writeSourcesDemo(
   people: Readonly<Record<PersonKey, string>>,
 ): Promise<SourcesDemoSummary> {
   const owner = people[SOURCES_WORKSPACE.owner];
-  const project = await freshProject(tx, people, owner);
+  const project = await freshFixture(tx, people, SOURCES_WORKSPACE, SOURCES_WEEKS);
   await saveLearnedSites(tx, SOURCES_LEARNED, SPEC_EXTRACTOR, SOURCES_NOW);
   const known = await projectForExtraction(tx, project.id);
   if (!known) throw new Error(`${project.name}: the project cannot be read`);
@@ -114,7 +110,7 @@ export async function writeSourcesDemo(
     insert into public.source_requests (workspace_id, project_id, kind, created_at)
     values (${project.workspaceId}, ${project.id}, 'site_check', ${PAGES_CHECKED})`;
   await doWork(tx, project, PAGES_CHECKED);
-  await measure(tx, project.id);
+  await measureFixes(tx, project.id, SOURCES_NOW);
 
   // From here on nobody checks it: a local worker leaves its days, its pages and its site as they are.
   await tx`update public.projects set status = 'paused' where id = ${project.id}`;
@@ -131,29 +127,6 @@ export async function writeSourcesDemo(
     pages: counts?.pages ?? 0,
     fixes: counts?.fixes ?? 0,
   };
-}
-
-/** The demo's workspace written anew, the last run's deleted with everything in it. */
-async function freshProject(
-  tx: Tx,
-  people: Readonly<Record<PersonKey, string>>,
-  owner: string,
-): Promise<FixtureProject> {
-  const { name } = SOURCES_WORKSPACE;
-  const mine = () => tx`
-    select w.id from public.workspaces w
-    join public.members m on m.workspace_id = w.id and m.role = 'owner' and m.user_id = ${owner}
-    where w.name = ${name}`;
-  // Answers belong to no workspace, so they go first.
-  const old = await tx<{ id: string }[]>`select id from public.projects where workspace_id in (${mine()})`;
-  for (const { id } of old) await clearSpecWeeks(tx, id, SOURCES_WEEKS);
-  await tx`delete from public.workspaces where id in (${mine()})`;
-  await writeWorkspace(tx, people, SOURCES_WORKSPACE, emptySummary());
-  const [workspace] = await tx<{ id: string }[]>`select id from public.workspaces where id in (${mine()})`;
-  const project = await fixtureProject(tx, workspace!.id, SOURCES_PROJECT);
-  const since = new Date(Date.parse(`${SOURCES_WEEKS[0]}T00:00:00Z`) - 3 * DAY_MS);
-  await tx`update public.projects set created_at = ${since} where id = ${project.id}`;
-  return project;
 }
 
 // What was asked of the worker, done on its day --------------------------------------------------------
@@ -265,50 +238,21 @@ function storedCopy(url: string, now: Date): StoredPage {
 
 // The fix list ----------------------------------------------------------------------------------------
 
-/** A fix as people and the site check leave it in the list, with its questions and its brief. */
+/** A fix of the demo with its brief. */
 async function writeFix(tx: Tx, project: FixtureProject, fix: FixPlan, owner: string): Promise<void> {
   const cited = fix.finding === null && fix.type === 'get_listed' ? fix.page : null;
-  const [row] = await tx<{ id: string }[]>`
-    insert into public.fixes (workspace_id, project_id, type, title, page_url, source_page_id, finding,
-                              finding_note, status, owner_role, due_on, created_by, created_at, done_at,
-                              won_at, won_by, won_note)
-    values (${project.workspaceId}, ${project.id}, ${fix.type}, ${fix.title},
-            ${fix.page === null ? null : `https://${fix.page}`},
-            ${cited === null ? null : await pageId(tx, project.id, cited)},
-            ${fix.finding?.[0] ?? null}, ${fix.finding?.[1] ?? null}, ${fix.status}, ${fix.ownerRole},
-            ${fix.dueOn}, ${fix.finding === null ? owner : null}, ${fix.createdAt}, ${fix.doneAt},
-            ${fix.won?.at ?? null}, ${fix.won ? owner : null}, ${fix.won?.note ?? null})
-    returning id`;
-  const targets = fix.questions.map((question) => project.prompts.get(QUESTIONS[question]!.text)!.id);
-  await tx`
-    insert into public.fix_targets (fix_id, prompt_id, project_id, workspace_id)
-    select ${row!.id}, x.id, ${project.id}, ${project.workspaceId}
-    from unnest(${tx.array(targets)}::uuid[]) as x(id)`;
+  const fixId = await storeFix(
+    tx,
+    project,
+    {
+      ...fix,
+      questions: fix.questions.map((question) => QUESTIONS[question]!.text),
+      citedPage: cited === null ? null : await pageId(tx, project.id, cited),
+    },
+    owner,
+  );
   await tx`
     insert into public.source_requests (workspace_id, project_id, kind, fix_id, created_at)
-    values (${project.workspaceId}, ${project.id}, 'brief', ${row!.id}, ${fix.createdAt})`;
+    values (${project.workspaceId}, ${project.id}, 'brief', ${fixId}, ${fix.createdAt})`;
   await doWork(tx, project, new Date(fix.createdAt));
-}
-
-/** The before and after of the fixes that were done, as the minute's job stores it for every project. */
-async function measure(tx: Tx, projectId: string): Promise<void> {
-  const client = (await metricProject(tx, projectId))!.clientBrandId!;
-  const done = await tx<{ id: string; done_at: Date; targets: { prompt_id: string; engines: null }[] }[]>`
-    select f.id, f.done_at,
-           (select jsonb_agg(jsonb_build_object('prompt_id', t.prompt_id, 'engines', t.engines))
-            from public.fix_targets t where t.fix_id = f.id) as targets
-    from public.fixes f where f.project_id = ${projectId} and f.done_at is not null`;
-  for (const fix of done) {
-    const evidence = await evidenceFor(tx, {
-      projectId,
-      clientBrandId: client,
-      done: fix.done_at,
-      targets: fix.targets,
-      rho: SPEC_NOISE.rho,
-    });
-    await tx`
-      update public.fixes set evidence = ${tx.json(evidence as unknown as Parameters<Tx['json']>[0])},
-                              evidence_at = ${SOURCES_NOW}, won_supported = ${suggestsWon(evidence)}
-      where id = ${fix.id}`;
-  }
 }

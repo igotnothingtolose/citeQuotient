@@ -3,8 +3,9 @@ import { clientReportBranding, type ClientReportBranding, type ReportSender } fr
 
 /*
  * F6's own example (step 13 section 5; the demo report's monthly pages): the November 2026 report for
- * Corvana CRM that Northlight Digital sends on 1 December. The pages' tests and the PDF's print test
- * draw it. `pnpm seed:spec` makes the same report from answers, through the metric layer.
+ * Corvana CRM that Northlight Digital sends on 1 December, and the summary of its last week. The pages'
+ * tests and the PDF's print test draw them. `pnpm seed:spec` has the worker make the same report from
+ * answers, and the seed's tests hold the two equal: values here have three decimals.
  */
 
 const better = { text: 'Real change', tone: 'better' } as const;
@@ -32,20 +33,20 @@ const METRICS: readonly MetricLine[] = [
   {
     metric: 'share_of_voice',
     label: 'Share of voice',
-    ...share(14, 11, true, '13.2% to 14.9%', '10.3% to 11.8%'),
+    ...share(14, 11, true, '13.2% to 14.8%', '10.5% to 11.5%'),
     basis: '2,921 brand mentions',
   },
   {
     metric: 'mention_rate',
     label: 'Mention rate',
-    ...share(34.8, 28, true, '33.0% to 36.5%', '26.1% to 29.6%'),
+    ...share(34.8, 28, true, '33.2% to 37.0%', '26.1% to 30.6%'),
     basis: '1,176 valid answers of 1,200',
   },
   {
     metric: 'average_position',
     label: 'Average position',
-    now: figure('3.2', 3.2, '3.0 to 3.4'),
-    before: figure('3.4', 3.4, '3.2 to 3.6'),
+    now: figure('3.2', 3.2, '3.0 to 3.5'),
+    before: figure('3.4', 3.4, '3.3 to 3.5'),
     change: '0.2 places higher',
     verdict: 'within_normal_swing',
     pill: swing,
@@ -54,23 +55,29 @@ const METRICS: readonly MetricLine[] = [
   {
     metric: 'citation_rate',
     label: 'Citation rate',
-    ...share(13.4, 12.5, false, '12.1% to 14.8%', '11.2% to 13.7%'),
-    basis: '1,102 answers that show sources',
+    ...share(13.4, 12.5, false, '11.3% to 14.8%', '10.1% to 16.2%'),
+    basis: '940 answers that show sources',
   },
 ];
 
-const WEEKS: readonly (readonly [on: string, value: number, low: number, high: number])[] = [
-  ['2026-09-17', 9.6, 8.5, 10.6],
-  ['2026-09-24', 9.9, 8.7, 11.0],
-  ['2026-10-01', 10.4, 9.2, 11.5],
-  ['2026-10-08', 10.7, 9.6, 11.8],
-  ['2026-10-15', 10.9, 9.8, 12.1],
-  ['2026-10-22', 11.3, 10.2, 12.4],
-  ['2026-10-29', 11.9, 10.8, 13.1],
-  ['2026-11-05', 13.1, 12.0, 14.3],
-  ['2026-11-12', 14.2, 13.0, 15.4],
-  ['2026-11-19', 15.0, 13.8, 16.2],
-  ['2026-11-26', 13.6, 12.4, 14.8],
+/** The band drawn is the interval over the questions; the range told is the lowest and highest run. */
+const WEEKS: readonly (readonly [
+  on: string,
+  value: number,
+  band: readonly [number, number],
+  runs: string,
+])[] = [
+  ['2026-09-17', 9.6, [7.9, 11.1], '7.3% to 10.8%'],
+  ['2026-09-24', 9.9, [8.2, 11.2], '8.6% to 10.6%'],
+  ['2026-10-01', 10.4, [8.7, 11.8], '8.2% to 12.1%'],
+  ['2026-10-08', 10.7, [9.1, 12.0], '10.1% to 11.7%'],
+  ['2026-10-15', 10.9, [9.3, 12.4], '9.8% to 12.1%'],
+  ['2026-10-22', 11.3, [9.8, 12.5], '10.7% to 11.7%'],
+  ['2026-10-29', 11.9, [10.3, 13.3], '11.1% to 12.7%'],
+  ['2026-11-05', 13.1, [11.8, 14.5], '11.6% to 14.8%'],
+  ['2026-11-12', 14.2, [12.8, 15.6], '13.6% to 14.5%'],
+  ['2026-11-19', 15.0, [13.4, 16.6], '14.1% to 16.1%'],
+  ['2026-11-26', 13.6, [12.1, 14.9], '12.2% to 15.1%'],
 ];
 
 const link = (index: number): string => `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`;
@@ -107,13 +114,13 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
   basis:
     'Based on 1,176 of 1,200 answers in November and 1,471 of 1,500 answers in October, from 3 runs per question on each engine every week.',
   trend: {
-    weeks: WEEKS.map(([on, value, low, high]) => ({
+    weeks: WEEKS.map(([on, value, [low, high], range]) => ({
       on,
       value: value / 100,
       low: low / 100,
       high: high / 100,
       text: `${value.toFixed(1)}%`,
-      range: `${low.toFixed(1)}% to ${high.toFixed(1)}%`,
+      range,
     })),
     from: '2026-11-01',
     to: '2026-11-26',
@@ -151,7 +158,7 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
       letter: 'E',
       on: '2026-11-19',
       day: '19 Nov',
-      text: 'Gemini’s model label changed from gemini-3-pro to gemini-3.5-pro.',
+      text: 'Gemini’s model label changed from 3.5 Flash-Lite to 4 Hydrogen.',
     },
     {
       letter: 'F',
@@ -161,45 +168,45 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
     },
   ],
   engines: [
-    { engine: 'chatgpt', ...share(14.8, 8.5, true, '13.6% to 15.9%', '7.7% to 9.4%') },
-    { engine: 'gemini', ...share(9.3, 9.1, false, '8.2% to 10.5%', '8.0% to 10.1%') },
-    { engine: 'ai_overview', ...share(14.6, 12.4, false, '13.4% to 15.7%', '11.3% to 13.6%') },
-    { engine: 'ai_mode', ...share(16.9, 13.8, false, '15.6% to 18.1%', '12.9% to 14.9%') },
+    { engine: 'chatgpt', ...share(14.8, 8.5, true, '12.9% to 16.6%', '7.1% to 9.4%') },
+    { engine: 'gemini', ...share(9.3, 9.1, false, '6.4% to 10.6%', '8.7% to 9.8%') },
+    { engine: 'ai_overview', ...share(14.6, 12.4, false, '14.0% to 15.3%', '11.7% to 13.3%') },
+    { engine: 'ai_mode', ...share(16.9, 13.8, false, '15.8% to 17.4%', '12.6% to 14.3%') },
   ],
   engineNote: 'A real change on ChatGPT. The others stayed within normal swing.',
   moves: {
     compared: 98,
     won: 5,
     lost: 2,
-    unsettled: 11,
+    unsettled: 25,
     wins: [
       {
-        text: 'CRM under ₹1,000 a month',
-        language: 'en',
-        engines: [{ engine: 'ai_overview', answer: link(1) }],
-      },
-      {
-        text: 'Best CRM for small business in India',
+        text: 'best CRM for small business in India',
         language: 'en',
         engines: [
-          { engine: 'chatgpt', answer: link(2) },
-          { engine: 'ai_overview', answer: link(3) },
+          { engine: 'chatgpt', answer: link(1) },
+          { engine: 'ai_overview', answer: link(2) },
         ],
       },
       {
-        text: 'Top CRM tools for sales teams in India',
+        text: 'top CRM tools for sales teams in India',
         language: 'en',
-        engines: [{ engine: 'chatgpt', answer: link(4) }],
+        engines: [{ engine: 'chatgpt', answer: link(3) }],
       },
       {
-        text: 'Best CRM software for startups in India',
+        text: 'best CRM software for startups in India',
         language: 'en',
-        engines: [{ engine: 'ai_mode', answer: link(5) }],
+        engines: [{ engine: 'ai_mode', answer: link(4) }],
+      },
+      {
+        text: 'CRM under ₹1,000 a month',
+        language: 'en',
+        engines: [{ engine: 'ai_overview', answer: link(5) }],
       },
     ],
     losses: [
       {
-        text: 'Best free CRM for small business',
+        text: 'best free CRM for small business',
         language: 'en',
         engines: [{ engine: 'gemini', answer: link(6) }],
       },
@@ -214,8 +221,8 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
     {
       name: 'PipeLoop',
       client: false,
-      share: figure('28.1%', 0.281, '27.0% to 29.3%'),
-      positive: figure('64%', 0.64, '62.0% to 66.1%'),
+      share: figure('28.1%', 0.281, '27.8% to 28.4%'),
+      positive: figure('64%', 0.639, '61.7% to 65.8%'),
       phrases: [
         { text: 'simple pipeline', count: 162 },
         { text: 'WhatsApp integration', count: 147 },
@@ -224,8 +231,8 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
     {
       name: 'Briskly',
       client: false,
-      share: figure('20.6%', 0.206, '19.5% to 21.6%'),
-      positive: figure('58%', 0.58, '55.7% to 60.2%'),
+      share: figure('20.6%', 0.206, '20.3% to 21.0%'),
+      positive: figure('58%', 0.58, '54.8% to 60.5%'),
       phrases: [
         { text: 'generous free plan', count: 205 },
         { text: 'easy to set up', count: 90 },
@@ -234,8 +241,8 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
     {
       name: 'Salesmint',
       client: false,
-      share: figure('16.4%', 0.164, '15.3% to 17.4%'),
-      positive: figure('47%', 0.47, '44.1% to 49.8%'),
+      share: figure('16.4%', 0.164, '14.3% to 17.6%'),
+      positive: figure('47%', 0.47, '39.9% to 54.7%'),
       phrases: [
         { text: 'GST-ready invoicing', count: 151 },
         { text: 'built for Indian SMEs', count: 74 },
@@ -244,8 +251,8 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
     {
       name: 'Corvana',
       client: true,
-      share: figure('14.0%', 0.14, '13.2% to 14.9%'),
-      positive: figure('41%', 0.41, '38.2% to 43.9%'),
+      share: figure('14.0%', 0.14, '13.2% to 14.8%'),
+      positive: figure('41%', 0.411, '34.1% to 45.0%'),
       phrases: [
         { text: 'affordable', count: 83 },
         { text: 'basic reporting', count: 35 },
@@ -262,7 +269,7 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
     ],
     named: figure('136 of 140', 136 / 140, '95.7% to 97.9%'),
     namedShare: '97%',
-    positive: figure('71%', 0.71, '68.9% to 73.3%'),
+    positive: figure('71%', 0.713, '66.0% to 75.0%'),
     phrases: [
       { text: 'WhatsApp integration', count: 55 },
       { text: 'good value', count: 36 },
@@ -279,7 +286,7 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
     ],
   },
   cited: {
-    share: share(3.5, 3.3, false, '3.1% to 3.9%', '2.9% to 3.7%'),
+    share: share(3.5, 3.3, false, '3.0% to 3.8%', '2.6% to 4.3%'),
     pages: [
       {
         url: 'https://corvana.com/features/whatsapp',
@@ -368,9 +375,19 @@ export const SAMPLE_MONTHLY: MonthlyReport = {
       pill: { text: 'Too early to tell', tone: 'none' },
       shares: null,
     },
+    {
+      title: 'Let OAI-SearchBot in through robots.txt',
+      done: '16 Nov',
+      questions: 4,
+      before: '86 of 192 runs (44.8%)',
+      after: 'Measuring until 27 Dec',
+      verdict: 'too_early_to_tell',
+      pill: { text: 'Too early to tell', tone: 'none' },
+      shares: null,
+    },
   ],
   method: [
-    '25 questions that don’t name Corvana × 4 engines × 3 runs, checked every Thursday: 5, 12, 19 and 26 November 2026. 1,176 of 1,200 answers returned: ChatGPT 300, Gemini 284, AI Overviews 294 and AI Mode 298. Asked from India, desktop, in English. 3 questions that name Corvana are tracked too and reported on page 3, outside the headline numbers. Models as the engines name them: ChatGPT gpt-6; Gemini gemini-3-pro and gemini-3.5-pro. AI Overviews and AI Mode do not say which model answers.',
+    '25 questions that don’t name Corvana × 4 engines × 3 runs, checked every Thursday: 5, 12, 19 and 26 November 2026. 1,176 of 1,200 answers returned: ChatGPT 300, Gemini 284, AI Overviews 294 and AI Mode 298. Asked from India, desktop, in English. 3 questions that name Corvana are tracked too and reported on page 3, outside the headline numbers. Models as the engines name them: ChatGPT gpt-6; Gemini 3.5 Flash-Lite and 4 Hydrogen. AI Overviews and AI Mode do not say which model answers.',
     'Ranges show the lowest and highest of the 3 runs. The band on the chart is a 95% bootstrap interval, from drawing the questions again at random 1,000 times. A change is called real only when a statistical test of November against October, adjusted for repeat runs (design effect 2.2), clears 95% confidence; anything less is within normal swing. Before and after shows what moved on an action’s target questions; it does not prove the action alone caused it.',
   ],
   evidence: [1, 2, 3, 4, 5, 6, 7, 8].map(link),
@@ -398,7 +415,7 @@ export const SAMPLE_WEEKLY: WeeklyReport = {
     by: 'template',
     sentences: [
       'Corvana’s share of voice was 13.6% this week against 15.0% last week, within normal swing.',
-      'Its mention rate was 33.7% this week against 36.4% last week, within normal swing.',
+      'Its mention rate was 33.8% this week against 37.5% last week, within normal swing.',
       'Corvana won 1 question-engine pair and lost 1.',
     ],
     instead: 'no_model',
@@ -408,21 +425,21 @@ export const SAMPLE_WEEKLY: WeeklyReport = {
     {
       metric: 'mention_rate',
       label: 'Mention rate',
-      ...share(33.7, 36.4, false, '31.6% to 35.7%', '34.0% to 38.8%'),
-      basis: '294 valid answers of 300',
+      ...share(33.8, 37.5, false, '29.9% to 39.4%', '31.3% to 46.9%'),
+      basis: '293 valid answers of 300',
     },
     {
       metric: 'share_of_voice',
       label: 'Share of voice',
-      ...share(13.6, 15, false, '12.9% to 14.4%', '14.1% to 15.9%'),
+      ...share(13.6, 15, false, '12.2% to 15.1%', '14.1% to 16.1%'),
       basis: '728 brand mentions',
     },
     {
       metric: 'average_position',
       label: 'Average position',
-      now: figure('3.2', 3.2, '3.0 to 3.4'),
-      before: figure('3.1', 3.1, '2.9 to 3.4'),
-      change: '0.1 places lower',
+      now: figure('3.2', 3.192, '3.1 to 3.5'),
+      before: figure('3.2', 3.209, '3.0 to 3.4'),
+      change: 'no change',
       verdict: 'within_normal_swing',
       pill: swing,
       basis: '99 answers naming Corvana',
@@ -430,8 +447,8 @@ export const SAMPLE_WEEKLY: WeeklyReport = {
     {
       metric: 'citation_rate',
       label: 'Citation rate',
-      ...share(13.1, 13.8, false, '11.8% to 14.6%', '12.0% to 15.7%'),
-      basis: '275 answers that show sources',
+      ...share(13.6, 13.2, false, '13.0% to 14.1%', '11.8% to 13.9%'),
+      basis: '235 answers that show sources',
     },
   ],
   trend: { ...SAMPLE_MONTHLY.trend, from: '2026-11-23', to: '2026-11-26', period: 'This week' },
@@ -446,7 +463,7 @@ export const SAMPLE_WEEKLY: WeeklyReport = {
       letter: 'B',
       on: '2026-11-19',
       day: '19 Nov',
-      text: 'Gemini’s model label changed from gemini-3-pro to gemini-3.5-pro.',
+      text: 'Gemini’s model label changed from 3.5 Flash-Lite to 4 Hydrogen.',
     },
   ],
   evidence: [],

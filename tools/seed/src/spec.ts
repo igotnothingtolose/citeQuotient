@@ -3,6 +3,7 @@ import {
   isBrandedPrompt,
   seededRandom,
   type AnswerStatus,
+  type CitationKind,
   type Engine,
   type NoiseParams,
   type Sentiment,
@@ -12,6 +13,7 @@ import type { LearnedSite } from '@cq/db/pipeline';
 import {
   ProjectExtractor,
   extractionRecord,
+  type Claim,
   type ExtractionProject,
   type ExtractionRecord,
 } from '@cq/extraction';
@@ -162,7 +164,7 @@ const LEGAL_SOURCES: readonly SpecSource[] = [
 ];
 
 /** Real brands to Corvana's agency, which chose not to track them. */
-const CORVANA_OTHERS = [
+export const CORVANA_OTHERS = [
   'Zentrail',
   'Kestrel Sales',
   'Orbitly',
@@ -177,7 +179,7 @@ const CORVANA_OTHERS = [
  * Corvana's written-out answers. The two last brands and Q reach the new-brand queue: Ledgerly, a
  * new rival; SaaSReviewHub, a review site that answers name; and PipeLoop by its product name.
  */
-const CORVANA_KEY: SpecKey = {
+export const CORVANA_KEY: SpecKey = {
   brands: {
     C: 'Corvana',
     P: 'PipeLoop',
@@ -694,7 +696,7 @@ export interface SpecAnswerCitation {
   readonly url: string;
   readonly domain: string;
   readonly title: string;
-  readonly kind: 'website';
+  readonly kind: CitationKind;
   readonly position: number;
 }
 
@@ -727,17 +729,13 @@ export interface SpecBrandRef {
   readonly domains: readonly string[];
 }
 
-interface Slot {
+interface Slot extends BrandsNamed {
   readonly prompt: string;
   readonly promptIndex: number;
   readonly engine: Engine;
   readonly run: number;
   readonly status: AnswerStatus;
   named: boolean;
-  position: number;
-  /** How many brands other than the client the answer names. */
-  others: number;
-  readonly brands: string[];
   /** How the answer writes a brand, when not by the brand's own name. */
   readonly writtenAs: Map<string, string>;
   sources: boolean;
@@ -746,11 +744,9 @@ interface Slot {
   sites: readonly string[] | null;
 }
 
-interface Mention {
+interface Mention extends Described {
   readonly slot: Slot;
   readonly brand: string;
-  sentiment: Sentiment;
-  readonly phrases: string[];
 }
 
 class PlanError extends Error {}
@@ -760,7 +756,7 @@ function fail(message: string): never {
 }
 
 /** A stable seed from text, so every project, week and scope draws its own repeatable numbers. */
-function seedOf(text: string): number {
+export function seedOf(text: string): number {
   let hash = 2_166_136_261;
   for (let index = 0; index < text.length; index += 1) {
     hash ^= text.charCodeAt(index);
@@ -769,7 +765,7 @@ function seedOf(text: string): number {
   return hash >>> 0;
 }
 
-function shuffled<T>(items: readonly T[], random: () => number): T[] {
+export function shuffled<T>(items: readonly T[], random: () => number): T[] {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index -= 1) {
     const other = Math.floor(random() * (index + 1));
@@ -817,7 +813,7 @@ function interleaved(counts: Sentiments): Sentiment[] {
   return out;
 }
 
-/** The client's places in a run's answers naming it, adding up to `sum`. */
+/** The client's places in the answers naming it, adding up to `sum`. */
 function positionsFor(count: number, sum: number, random: () => number): number[] {
   if (count === 0) return sum === 0 ? [] : fail('positions without answers naming the client');
   if (sum < count || sum > count * MAX_POSITION)
@@ -835,6 +831,109 @@ function positionsFor(count: number, sum: number, random: () => number): number[
     }
   }
   return places;
+}
+
+/** An answer whose brands `nameBrands` fills in. */
+export interface BrandsNamed {
+  /** It names the client. */
+  readonly named: boolean;
+  /** The client's place in it. */
+  position: number;
+  /** How many brands other than the client it names. */
+  others: number;
+  /** All of them, in the answer's order. */
+  readonly brands: string[];
+}
+
+/**
+ * Names the brands of some answers: the client in those that name it, at places that add up; each rival
+ * in as many as its quota says, where there is most room; and untracked brands for the other mentions.
+ */
+export function nameBrands(
+  answers: readonly BrandsNamed[],
+  plan: {
+    readonly where: string;
+    readonly client: string;
+    /** The client's places, added up. */
+    readonly places: number;
+    /** Brands named, each once per answer, the client included. */
+    readonly mentions: number;
+    readonly rivals: readonly (readonly [name: string, answers: number])[];
+    readonly others: readonly string[];
+  },
+  random: () => number,
+): void {
+  // The client's place, and room for the brands before and after it.
+  const named = answers.filter((answer) => answer.named);
+  positionsFor(named.length, plan.places, random).forEach((place, index) => {
+    named[index]!.position = place;
+    named[index]!.others = place - 1;
+  });
+  let left = plan.mentions - named.length - named.reduce((total, answer) => total + answer.others, 0);
+  if (left < 0) fail(`${plan.where} has too few mentions for the client's places`);
+  while (left > 0) {
+    const open = shuffled(
+      answers.filter((answer) => answer.others + (answer.named ? 1 : 0) < MAX_BRANDS),
+      random,
+    );
+    if (open.length === 0) fail(`${plan.where} cannot hold ${plan.mentions} mentions`);
+    for (const answer of open) {
+      if (left === 0) break;
+      answer.others += 1;
+      left -= 1;
+    }
+  }
+
+  // Rivals into the answers with the most room left; untracked brands fill the rest.
+  const room = (answer: BrandsNamed) => answer.others - answer.brands.length;
+  for (const [rival, quota] of plan.rivals) {
+    const candidates = shuffled(answers, random)
+      .filter((answer) => room(answer) > 0)
+      .sort((a, b) => room(b) - room(a));
+    if (quota > candidates.length) fail(`${plan.where} has no room for ${quota} × ${rival}`);
+    for (const answer of candidates.slice(0, quota)) answer.brands.push(rival);
+  }
+  for (const answer of answers) {
+    const names = shuffled(plan.others, random).slice(0, room(answer));
+    if (names.length < room(answer)) fail(`${plan.where}: too few untracked brands`);
+    answer.brands.push(...names);
+  }
+  for (const answer of answers) {
+    const order = shuffled(answer.brands, random);
+    if (answer.named) order.splice(answer.position - 1, 0, plan.client);
+    answer.brands.splice(0, answer.brands.length, ...order);
+  }
+}
+
+/** What an answer says of a brand it names. */
+export interface Described {
+  sentiment: Sentiment;
+  readonly phrases: string[];
+}
+
+/** Gives one brand's mentions their tones, interleaved, and each phrase its answers, spread among them. */
+export function describeBrand(
+  where: string,
+  own: readonly Described[],
+  tones: Sentiments,
+  phrases: readonly PhrasePlan[] = [],
+): void {
+  const labels = interleaved(tones);
+  if (labels.length !== own.length)
+    fail(`${where} has ${own.length} mentions, sentiment for ${labels.length}`);
+  own.forEach((mention, index) => {
+    mention.sentiment = labels[index]!;
+  });
+  for (const [phrase, count, tone] of phrases) {
+    const open = own.filter((mention) => mention.phrases.length < 3);
+    const matching = open.filter((mention) => tone === undefined || mention.sentiment === tone);
+    const rest = open.filter((mention) => !matching.includes(mention));
+    const chosen =
+      count <= matching.length
+        ? spread(matching, count)
+        : [...matching, ...spread(rest, count - matching.length)];
+    for (const mention of chosen) mention.phrases.push(phrase);
+  }
 }
 
 interface ScopeInput {
@@ -885,24 +984,12 @@ function scopeSlots(input: ScopeInput): { slots: Slot[]; mentions: Mention[] } {
   for (const slot of valid)
     for (const brand of slot.brands) mentions.push({ slot, brand, sentiment: 'neutral', phrases: [] });
   for (const brand of [input.client, ...input.rivals]) {
-    const own = mentions.filter((mention) => mention.brand === brand.name);
-    const counts = input.plan.sentiment[brand.name] ?? fail(`${input.key}: no sentiment for ${brand.name}`);
-    const labels = interleaved(counts);
-    if (labels.length !== own.length)
-      fail(`${input.key}: ${brand.name} has ${own.length} mentions, sentiment for ${labels.length}`);
-    own.forEach((mention, index) => {
-      mention.sentiment = labels[index]!;
-    });
-    for (const [phrase, count, tone] of input.plan.phrases?.[brand.name] ?? []) {
-      const open = own.filter((mention) => mention.phrases.length < 3);
-      const matching = open.filter((mention) => tone === undefined || mention.sentiment === tone);
-      const rest = open.filter((mention) => !matching.includes(mention));
-      const chosen =
-        count <= matching.length
-          ? spread(matching, count)
-          : [...matching, ...spread(rest, count - matching.length)];
-      for (const mention of chosen) mention.phrases.push(phrase);
-    }
+    describeBrand(
+      `${input.key}: ${brand.name}`,
+      mentions.filter((mention) => mention.brand === brand.name),
+      input.plan.sentiment[brand.name] ?? fail(`${input.key}: no sentiment for ${brand.name}`),
+      input.plan.phrases?.[brand.name],
+    );
   }
   return { slots, mentions };
 }
@@ -934,48 +1021,18 @@ function draw(input: ScopeInput, valid: readonly Slot[]): void {
       fail(`${input.key}: run ${run} cannot name the client ${plan.named[run - 1]} times`);
     for (const slot of shuffled(free, random).slice(0, need)) slot.named = true;
 
-    // The client's place, and room for the brands before and after it.
-    const named = inRun.filter((slot) => slot.named);
-    positionsFor(named.length, plan.positionSum[run - 1]!, random).forEach((place, index) => {
-      named[index]!.position = place;
-      named[index]!.others = place - 1;
-    });
-    let left = plan.mentions[run - 1]! - named.length - named.reduce((total, slot) => total + slot.others, 0);
-    if (left < 0) fail(`${input.key}: run ${run} has too few mentions for the client's places`);
-    while (left > 0) {
-      const open = shuffled(
-        inRun.filter((slot) => slot.others + (slot.named ? 1 : 0) < MAX_BRANDS),
-        random,
-      );
-      if (open.length === 0) fail(`${input.key}: run ${run} cannot hold ${plan.mentions[run - 1]} mentions`);
-      for (const slot of open) {
-        if (left === 0) break;
-        slot.others += 1;
-        left -= 1;
-      }
-    }
-
-    // Rivals into the answers with the most room left; untracked brands fill the rest.
-    const room = (slot: Slot) => slot.others - slot.brands.length;
-    for (const rival of input.rivals) {
-      const quota = perRun(plan.rivals[rival.name] ?? 0)[run - 1]!;
-      const candidates = shuffled(inRun, random)
-        .filter((slot) => room(slot) > 0)
-        .sort((a, b) => room(b) - room(a));
-      if (quota > candidates.length)
-        fail(`${input.key}: run ${run} has no room for ${quota} × ${rival.name}`);
-      for (const slot of candidates.slice(0, quota)) slot.brands.push(rival.name);
-    }
-    for (const slot of inRun) {
-      const names = shuffled(input.others, random).slice(0, room(slot));
-      if (names.length < room(slot)) fail(`${input.key}: too few untracked brands`);
-      slot.brands.push(...names);
-    }
-    for (const slot of inRun) {
-      const order = shuffled(slot.brands, random);
-      if (slot.named) order.splice(slot.position - 1, 0, input.client.name);
-      slot.brands.splice(0, slot.brands.length, ...order);
-    }
+    nameBrands(
+      inRun,
+      {
+        where: `${input.key}: run ${run}`,
+        client: input.client.name,
+        places: plan.positionSum[run - 1]!,
+        mentions: plan.mentions[run - 1]!,
+        rivals: input.rivals.map((rival) => [rival.name, perRun(plan.rivals[rival.name] ?? 0)[run - 1]!]),
+        others: input.others,
+      },
+      random,
+    );
 
     // Sources: answers citing the client's site lean towards those naming it.
     const bySources = inRun
@@ -1199,22 +1256,24 @@ export const specExtractor = (
 /** An answer that came back, with what a model would have said of it, read by the project's extractor. */
 export function specAnswer(
   extractor: ProjectExtractor,
-  answer: Pick<SpecAnswer, 'engine' | 'run' | 'markdown' | 'citations'>,
-  week: string,
+  answer: Pick<SpecAnswer, 'engine' | 'run' | 'markdown' | 'citations'> &
+    Partial<Pick<SpecAnswer, 'modelLabel'>>,
+  day: string,
   said: readonly {
     readonly name: string;
     readonly brandId: string | null;
     readonly sentiment: Sentiment;
     readonly phrases: readonly string[];
   }[],
+  claims: readonly Claim[] = [],
 ): SpecAnswer {
   const { engine, markdown, citations } = answer;
   const extraction = extractor.remap(
-    { engine, markdown, citations, providerBrandEntities: [], capturedOn: week },
+    { engine, markdown, citations, providerBrandEntities: [], capturedOn: day },
     {
       skipped: false,
       calls: [],
-      output: { brands: said, claims: [] },
+      output: { brands: said, claims },
       factsHash: extractor.factsHash,
       failure: null,
       answeredBy: null,
@@ -1222,9 +1281,9 @@ export function specAnswer(
     'complete',
   );
   return {
+    modelLabel: SPEC_MODEL_LABELS[engine],
     ...answer,
     status: 'ok',
-    modelLabel: SPEC_MODEL_LABELS[engine],
     extraction: extractionRecord(extraction),
   };
 }
