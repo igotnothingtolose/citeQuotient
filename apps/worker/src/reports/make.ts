@@ -83,8 +83,11 @@ export async function makeReports(deps: ReportDeps, errors: unknown[]): Promise<
   return made;
 }
 
+/** Making one needs no PDF service, no files and no mail. */
+export type MakingDeps = Pick<ReportDeps, 'db' | 'models' | 'appUrl' | 'product' | 'now' | 'log'>;
+
 /** False when it could not be made, which the report itself then says. */
-async function makeReport(deps: ReportDeps, job: ReportToMake): Promise<boolean> {
+export async function makeReport(deps: MakingDeps, job: ReportToMake): Promise<boolean> {
   const { db } = deps;
   const madeAt = deps.now();
   const built = await buildReport(deps, job, madeAt);
@@ -112,7 +115,7 @@ async function makeReport(deps: ReportDeps, job: ReportToMake): Promise<boolean>
 
 /** The report's numbers, as they are at this moment (SP-34). */
 async function buildReport(
-  deps: ReportDeps,
+  deps: MakingDeps,
   job: ReportToMake,
   madeAt: Date,
 ): Promise<{ readonly report: ClientReport } | { readonly failure: ReportFailure }> {
@@ -155,7 +158,7 @@ async function buildReport(
  * (F6-08, F6-09), and with our own otherwise. The model is asked once, and again only when its answer was
  * no list of sentences at all.
  */
-async function withSummary(deps: ReportDeps, job: ReportToMake, report: ClientReport): Promise<ClientReport> {
+async function withSummary(deps: MakingDeps, job: ReportToMake, report: ClientReport): Promise<ClientReport> {
   const model = deps.models.byProvider.anthropic;
   const asked = await askModel({
     call: model ? (ask) => model.reason(ask) : null,

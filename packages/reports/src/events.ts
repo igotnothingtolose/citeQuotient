@@ -28,12 +28,14 @@ export function reportEvents(
   input: Pick<ReportInput, 'rows' | 'questions' | 'fixes' | 'client' | 'period'>,
   { trend, days, gaps }: TrendOfReport,
   gone: readonly ClaimStory[] = [],
+  /** Events before this day are no news any more, and take no letter. */
+  since = '',
 ): ReportEvent[] {
   const first = trend.weeks[0]?.on;
   if (first === undefined) return [];
   const { period, client } = input;
   const texts = new Map(input.questions.map((question) => [question.id, question.text]));
-  const within = (day: string): boolean => day >= first && day < period.to;
+  const within = (day: string): boolean => day >= first && day >= since && day < period.to;
 
   const happened: Happening[] = [
     ...trendMarkers(input.rows, [...days.keys()], (id) => texts.get(id), null, client.short).map(

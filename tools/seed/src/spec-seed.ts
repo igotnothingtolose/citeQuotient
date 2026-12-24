@@ -18,6 +18,7 @@ import {
   specExtractor,
   type SpecClient,
 } from './spec';
+import { writeReportDemo, type ReportDemoSummary } from './spec-report-seed';
 import { writeSourcesDemo, type SourcesDemoSummary } from './spec-sources-seed';
 import {
   SPEC_EXTRACTOR,
@@ -32,8 +33,8 @@ import {
  * `pnpm seed:spec` (step 08 section 8, instruction 1; step 11 section 8, instruction 1): writes
  * section 5's fixtures into the workspaces `pnpm seed` made, then computes their weeks with the
  * metric layer, as the metrics job does. A change to a project's brands or ignore list recomputes
- * them (F4-07), like collected answers. Step 12's has a workspace of its own (`spec-sources-seed.ts`).
- * Local only.
+ * them (F4-07), like collected answers. Step 12's and step 13's have a workspace of their own
+ * (`spec-sources-seed.ts`, `spec-report-seed.ts`). Local only.
  */
 
 const HOUR_MS = 3_600_000;
@@ -233,6 +234,7 @@ export interface SpecSeedSummary {
   readonly clients: readonly SpecClientSummary[];
   readonly growth: SeedSummary;
   readonly sources: SourcesDemoSummary;
+  readonly report: ReportDemoSummary;
 }
 
 /** `pnpm seed:spec`: every fixture in one transaction. */
@@ -244,6 +246,7 @@ export async function writeSpecSeed(sql: postgres.Sql, now: Date): Promise<SpecS
     const people = await seededPeople(tx);
     const growth = await writeGrowthSizing(tx, people[NORTHLIGHT.owner]);
     const sources = await writeSourcesDemo(tx, people);
-    return { clients, growth, sources };
+    const report = await writeReportDemo(tx, people);
+    return { clients, growth, sources, report };
   });
 }

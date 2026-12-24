@@ -4,11 +4,12 @@ import { loadLocalEnvFile, localSupabase } from './env';
 import { growthSizingWorkspace, writeSpecSeed } from './spec-seed';
 
 /*
- * `pnpm seed:spec` (steps 08, 11 and 12, section 8, instruction 1): their section 5's acceptance
+ * `pnpm seed:spec` (steps 08, 11, 12 and 13, section 8, instruction 1): their section 5's acceptance
  * fixtures in the local Supabase, after `pnpm seed`. Two weeks of answers for Northlight Digital's four
- * clients, computed into the numbers the screens show; a Growth-sized project for the cost check; and
- * twelve weeks of a client with source gaps and a fix list. Run it again at any time: it replaces what
- * it wrote. Nothing is fetched, and nothing is sent to DataForSEO or an LLM.
+ * clients, computed into the numbers the screens show; a Growth-sized project for the cost check; twelve
+ * weeks of a client with source gaps and a fix list; and a client's November report, with the eleven
+ * weeks it is made from. Run it again at any time: it replaces what it wrote. Nothing is fetched or sent,
+ * to DataForSEO, to an LLM or by email.
  */
 
 loadLocalEnvFile();
@@ -31,11 +32,16 @@ try {
       `prompts, planned at ${formatCount(planned.answers)} answers, ${formatDollars(planned.micros)} a month. ` +
       'Compare with the internal console at http://localhost:3000/admin#volume.',
   );
-  const { sources } = summary;
+  const { sources, report } = summary;
   console.log(
     `${sources.workspace}: ${sources.project} with ${sources.checks} checks, ${formatCount(sources.answers)} answers, ` +
       `${sources.pages} cited pages read and ${sources.fixes} fixes, as of 5 December 2026. ` +
       `Open http://localhost:3000/w/${sources.workspaceId}/projects/${sources.projectId}/sources.`,
+  );
+  console.log(
+    `${report.workspace}: ${report.project} with ${report.checks} checks, ${formatCount(report.answers)} answers, ` +
+      `${report.fixes} fixes and its November 2026 report, which waits for approval. ` +
+      `Open http://localhost:3000/w/${report.workspaceId}/projects/${report.projectId}/reports.`,
   );
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

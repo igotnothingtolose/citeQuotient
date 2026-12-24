@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { cacheKey, providerLanguageCode } from '@cq/adapters';
-import { MARKET_LOCATION_CODES, TRACKING_DEVICE, type Language, type Market } from '@cq/core';
-import { computeMetricWeek } from '@cq/db/pipeline';
+import { MARKET_LOCATION_CODES, suggestsWon, TRACKING_DEVICE, type Language, type Market } from '@cq/core';
+import { computeMetricWeek, evidenceFor, metricProject } from '@cq/db/pipeline';
 import type postgres from 'postgres';
-import type { ProjectSpec } from './data';
+import type { PersonKey, ProjectSpec, WorkspaceSpec } from './data';
+import { emptySummary, writeWorkspace } from './seed';
 import { SPEC_NOISE, type SpecBrandRef, type SpecCheck } from './spec';
+import type { FixPlan } from './spec-sources';
 
 /*
  * How `pnpm seed:spec` stores a fixture's checks: every answer like a collected one (a task, the
@@ -17,8 +19,11 @@ export type Tx = postgres.TransactionSql;
 /** Rows for `jsonb_to_recordset`: plain JSON, whatever the TypeScript shapes inside them. */
 const asJson = (tx: Tx, rows: readonly object[]) => tx.json(rows as unknown as postgres.JSONValue);
 
+const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
 const MINUTE_MS = 60_000;
+/** What DataForSEO answers with: a result, or its own error. */
+const STATUS_CODES = { ok: 20_000, error: 50_000 } as const;
 /** Marks the fixtures' tasks and extractions, so a second run finds and replaces them. */
 export const SPEC_TASK_PREFIX = 'spec.';
 export const SPEC_EXTRACTOR = 'spec-08';
@@ -69,6 +74,33 @@ export async function fixtureProject(
       ...spec.rivals.map((rival) => ref(rival.name, 'rival', rival.domains ?? [])),
     ],
   };
+}
+
+/**
+ * A fixture's workspace of its own, written anew: the last run's is deleted with everything in it. Its
+ * project is as old as its first week. The owner acts for the rest of the transaction.
+ */
+export async function freshFixture(
+  tx: Tx,
+  people: Readonly<Record<PersonKey, string>>,
+  workspace: WorkspaceSpec,
+  weeks: readonly string[],
+): Promise<FixtureProject> {
+  const mine = () => tx`
+    select w.id from public.workspaces w
+    join public.members m on m.workspace_id = w.id and m.role = 'owner'
+      and m.user_id = ${people[workspace.owner]}
+    where w.name = ${workspace.name}`;
+  // Answers belong to no workspace, so they go first.
+  const old = await tx<{ id: string }[]>`select id from public.projects where workspace_id in (${mine()})`;
+  for (const { id } of old) await clearSpecWeeks(tx, id, weeks);
+  await tx`delete from public.workspaces where id in (${mine()})`;
+  await writeWorkspace(tx, people, workspace, emptySummary());
+  const [written] = await tx<{ id: string }[]>`select id from public.workspaces where id in (${mine()})`;
+  const project = await fixtureProject(tx, written!.id, workspace.projects[0]!);
+  const since = new Date(Date.parse(`${weeks[0]}T00:00:00Z`) - 3 * DAY_MS);
+  await tx`update public.projects set created_at = ${since} where id = ${project.id}`;
+  return project;
 }
 
 /** Removes a project's fixture weeks: their checks, links, answers, tasks, extractions and requests. */
@@ -161,6 +193,7 @@ export async function storeSpecChecks(
         cache_key: cache,
         run_index: answer.run,
         status: answer.status,
+        status_code: STATUS_CODES[answer.status === 'error' ? 'error' : 'ok'],
         markdown: answer.markdown,
         citations: answer.citations,
         raw_object_key: `spec/${project.id}/${check.week}/${taskId}.json`,
@@ -212,12 +245,12 @@ export async function storeSpecChecks(
                                 captured_at, prompt_text, cache_key, run_index, status, status_code, markdown,
                                 citations, raw_object_key, raw_bytes)
     select r.id, r.task_id, 'dataforseo', r.engine::public.engine, r.model_label, r.location_code, r.language_code,
-           r.device, r.captured_at, r.prompt_text, r.cache_key, r.run_index, r.status::public.answer_status, 20000,
-           r.markdown, r.citations, r.raw_object_key, r.raw_bytes
+           r.device, r.captured_at, r.prompt_text, r.cache_key, r.run_index, r.status::public.answer_status,
+           r.status_code, r.markdown, r.citations, r.raw_object_key, r.raw_bytes
     from jsonb_to_recordset(${asJson(tx, answerRows)}) as r(
       id uuid, task_id uuid, engine text, model_label text, location_code integer, language_code text,
       device text, captured_at timestamptz, prompt_text text, cache_key text, run_index smallint, status text,
-      markdown text, citations jsonb, raw_object_key text, raw_bytes integer)`;
+      status_code integer, markdown text, citations jsonb, raw_object_key text, raw_bytes integer)`;
   await tx`
     insert into public.answer_links (workspace_id, project_id, prompt_version_id, check_id, engine, run_index,
                                      cache_key, task_id, answer_id, answered_at)
@@ -259,4 +292,58 @@ export async function computeSpecWeeks(
            where project_id = ${projectId} and week = any(${tx.array([...weeks])}::date[])
              and started_at is null`;
   return rows;
+}
+
+/** A fix of a fixture: the texts of its questions, and the cited page it is about. */
+export interface StoredFix extends Omit<FixPlan, 'questions'> {
+  readonly questions: readonly string[];
+  readonly citedPage: string | null;
+}
+
+/** A fix as people and the site check leave it in the list, with its questions; returns its id. */
+export async function storeFix(
+  tx: Tx,
+  project: FixtureProject,
+  fix: StoredFix,
+  owner: string,
+): Promise<string> {
+  const [row] = await tx<{ id: string }[]>`
+    insert into public.fixes (workspace_id, project_id, type, title, page_url, source_page_id, finding,
+                              finding_note, status, owner_role, due_on, created_by, created_at, done_at,
+                              won_at, won_by, won_note)
+    values (${project.workspaceId}, ${project.id}, ${fix.type}, ${fix.title},
+            ${fix.page === null ? null : `https://${fix.page}`}, ${fix.citedPage},
+            ${fix.finding?.[0] ?? null}, ${fix.finding?.[1] ?? null}, ${fix.status}, ${fix.ownerRole},
+            ${fix.dueOn}, ${fix.finding === null ? owner : null}, ${fix.createdAt}, ${fix.doneAt},
+            ${fix.won?.at ?? null}, ${fix.won ? owner : null}, ${fix.won?.note ?? null})
+    returning id`;
+  const targets = fix.questions.map((question) => project.prompts.get(question)!.id);
+  await tx`
+    insert into public.fix_targets (fix_id, prompt_id, project_id, workspace_id)
+    select ${row!.id}, x.id, ${project.id}, ${project.workspaceId}
+    from unnest(${tx.array(targets)}::uuid[]) as x(id)`;
+  return row!.id;
+}
+
+/** The before and after of the fixes that were done, as the minute's job stores it for every project. */
+export async function measureFixes(tx: Tx, projectId: string, now: Date): Promise<void> {
+  const client = (await metricProject(tx, projectId))!.clientBrandId!;
+  const done = await tx<{ id: string; done_at: Date; targets: { prompt_id: string; engines: null }[] }[]>`
+    select f.id, f.done_at,
+           (select jsonb_agg(jsonb_build_object('prompt_id', t.prompt_id, 'engines', t.engines))
+            from public.fix_targets t where t.fix_id = f.id) as targets
+    from public.fixes f where f.project_id = ${projectId} and f.done_at is not null`;
+  for (const fix of done) {
+    const evidence = await evidenceFor(tx, {
+      projectId,
+      clientBrandId: client,
+      done: fix.done_at,
+      targets: fix.targets,
+      rho: SPEC_NOISE.rho,
+    });
+    await tx`
+      update public.fixes set evidence = ${tx.json(evidence as unknown as postgres.JSONValue)},
+                              evidence_at = ${now}, won_supported = ${suggestsWon(evidence)}
+      where id = ${fix.id}`;
+  }
 }

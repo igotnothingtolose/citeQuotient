@@ -5,6 +5,7 @@ import {
   type HistoryRow,
   type MetricRow,
   type PromptInfo,
+  type StoredRun,
 } from '@cq/core';
 import { NORTHLIGHT, type ProjectSpec } from './data';
 import {
@@ -48,30 +49,33 @@ export function brandRefs(project: ProjectSpec, index: number): SpecBrandRef[] {
   ];
 }
 
+/** A check's answers as the database gives them to the metric layer. */
+export const runsOf = ({ prompt, answers }: SpecCheck): StoredRun[] =>
+  answers.map((answer) => ({
+    prompt_id: prompt,
+    engine: answer.engine,
+    run: answer.run,
+    status: answer.status,
+    model_label: answer.modelLabel,
+    extraction: answer.extraction,
+  }));
+
 /** A week's checks as the metrics job reads them. */
-export function checkInputs(checks: readonly SpecCheck[], week: string): CheckInput[] {
+export function checkInputs(checks: readonly SpecCheck[], week: string, checkedOn = week): CheckInput[] {
   return checks
     .filter((check) => check.week === week)
     .map((check) => ({
       id: `${week}|${check.prompt}`,
       prompt_id: check.prompt,
-      checked_on: week,
+      checked_on: checkedOn,
       status: 'complete',
       branded: check.branded,
-      answers: check.answers.map((answer) =>
-        metricAnswerOf({
-          prompt_id: check.prompt,
-          engine: answer.engine,
-          run: answer.run,
-          status: answer.status,
-          model_label: answer.modelLabel,
-          extraction: answer.extraction,
-        }),
-      ),
+      answers: runsOf(check).map(metricAnswerOf),
     }));
 }
 
-const historyOf = (rows: readonly MetricRow[]): HistoryRow[] =>
+/** The rows of earlier weeks as a week's verdicts read them. */
+export const historyOf = (rows: readonly MetricRow[]): HistoryRow[] =>
   rows
     .filter((row) => row.grain === 'week')
     .map((row) => ({

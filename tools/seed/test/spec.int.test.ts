@@ -13,6 +13,8 @@ import {
 } from '@cq/core';
 import { computeSources, metricProject, projectExtractions, projectForExtraction } from '@cq/db/pipeline';
 import { extractionRecord, readLlmRecord } from '@cq/extraction';
+import { readClientReport } from '@cq/reports';
+import { SAMPLE_BRANDING, SAMPLE_MONTHLY } from '@cq/reports/sample';
 import { readFixBrief, readFixEvidence, readNamed, readSiteFindings } from '@cq/source-gaps';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it, vi } from 'vitest';
@@ -21,6 +23,8 @@ import { LOCAL_DATABASE_URL } from '../src/env';
 import { storedWeek } from '../src/metrics';
 import { writeWorkspace, type SeedSummary } from '../src/seed';
 import { SPEC_CLIENTS, SPEC_WEEKS, specExtractor } from '../src/spec';
+import { REPORT_WEEKS } from '../src/spec-report';
+import { writeReportDemo } from '../src/spec-report-seed';
 import {
   growthSizingWorkspace,
   specScheduledFor,
@@ -37,13 +41,15 @@ import {
   WHATSAPP,
 } from '../src/spec-sources';
 import { writeSourcesDemo } from '../src/spec-sources-seed';
-import { SPEC_EXTRACTOR } from '../src/spec-store';
+import { computeSpecWeeks, SPEC_EXTRACTOR } from '../src/spec-store';
+import { bandsApart, comparable } from './november';
 
 /*
- * `pnpm seed:spec` against the local database (section 8, instruction 1, of steps 08, 11 and 12):
- * section 5's fixtures written into a Northlight workspace made as `pnpm seed` makes it, and into one of
- * their own, stored as collected answers and computed by the workers' own functions, twice. Everything
- * runs in a transaction that is rolled back. Needs Postgres only.
+ * `pnpm seed:spec` against the local database (section 8, instruction 1, of steps 08, 11, 12 and 13):
+ * section 5's fixtures written into a Northlight workspace made as `pnpm seed` makes it, and into ones of
+ * their own, stored as collected answers and computed by the workers' own functions. What replaces a
+ * fixture is tested on steps 08, 11 and 12's, and by CI, which runs the command twice. Everything runs in
+ * a transaction that is rolled back. Needs Postgres only.
  */
 
 const sql = postgres(process.env.DATABASE_URL?.trim() || LOCAL_DATABASE_URL, {
@@ -99,6 +105,13 @@ async function northlight(tx: Tx): Promise<{ workspaceId: string; ownerId: strin
   await writeWorkspace(tx, people, { ...NORTHLIGHT, name, members: [], pendingInvites: [] }, summary);
   const [workspace] = await tx<{ id: string }[]>`select id from public.workspaces where name = ${name}`;
   return { workspaceId: workspace!.id, ownerId };
+}
+
+/** The seeded people, under fresh accounts. */
+async function seededPeople(tx: Tx): Promise<Record<PersonKey, string>> {
+  const people = {} as Record<PersonKey, string>;
+  for (const key of Object.keys(PEOPLE)) people[key as PersonKey] = await account(tx);
+  return people;
 }
 
 const week = SPEC_WEEKS[1];
@@ -246,8 +259,7 @@ describe('pnpm seed:spec (step 08 section 5)', () => {
   it('writes step 12’s source gaps and fix list, the same twice, without fetching a page', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     await rolledBack(async (tx) => {
-      const people = {} as Record<PersonKey, string>;
-      for (const key of Object.keys(PEOPLE)) people[key as PersonKey] = await account(tx);
+      const people = await seededPeople(tx);
       const first = await writeSourcesDemo(tx, people);
       expect(first).toMatchObject({ checks: 14 * 12, answers: 14 * 12 * 12, pages: 51, fixes: 7 });
       const { workspaceId, projectId, ...counts } = await writeSourcesDemo(tx, people);
@@ -417,6 +429,61 @@ describe('pnpm seed:spec (step 08 section 5)', () => {
                (select count(*)::int from public.metric_requests
                 where project_id = ${projectId} and started_at is null) as metrics`;
       expect(after).toEqual({ status: 'paused', requests: 0, spent: 0, metrics: 0 });
+    });
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('writes step 13’s November report, which a client then opens unchanged', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    await rolledBack(async (tx) => {
+      const people = await seededPeople(tx);
+      const { workspaceId, projectId, reportId, ...counts } = await writeReportDemo(tx, people);
+      expect(counts).toMatchObject({ checks: 28 * 11, answers: 28 * 11 * 12, fixes: 6 });
+
+      // The worker's own report of what is stored, down to the sentences and the branding (section 5).
+      const [made] = await tx<{ state: string; send_on: string; report: unknown; branding: unknown }[]>`
+        select state, send_on::text as send_on, report, branding from public.client_reports
+        where project_id = ${projectId}`;
+      expect(made).toMatchObject({ state: 'held', send_on: '2026-12-01', branding: SAMPLE_BRANDING });
+      const report = readClientReport(made!.report)!;
+      expect(comparable(report)).toEqual(comparable(SAMPLE_MONTHLY));
+      expect(bandsApart(report, SAMPLE_MONTHLY)).toBeLessThan(0.01);
+      const opened = await tx`
+        select 1 from public.answer_links where project_id = ${projectId} and id = any(${tx.array([...report.evidence])}::uuid[])`;
+      expect(opened).toHaveLength(report.evidence.length);
+
+      // Nothing waits for a worker but the report's approval, and nothing was spent.
+      const [after] = await tx`
+        select (select count(*)::int from public.usage_events where workspace_id = ${workspaceId}) as spent,
+               (select count(*)::int from public.metric_requests
+                where project_id = ${projectId} and started_at is null) as metrics,
+               (select count(*)::int from public.report_deliveries where project_id = ${projectId}) as emails`;
+      expect(after).toEqual({ spent: 0, metrics: 0, emails: 0 });
+
+      // Approved, it goes to both readers and opens by its link, to anybody.
+      const [link] = await tx<{ token: string }[]>`
+        select token from public.client_links where report_id = ${reportId}`;
+      const shared = async () => {
+        await tx`select set_config('request.jwt.claims', '', true)`;
+        const [row] = await tx<{ shared: { draft: boolean; report: unknown } | null }[]>`
+          select public.shared_report(${link!.token}) as shared`;
+        return row!.shared;
+      };
+      const asOwner = JSON.stringify({ sub: people[NORTHLIGHT.owner], role: 'authenticated' });
+      expect(await shared()).toBeNull();
+      await tx`select set_config('request.jwt.claims', ${asOwner}, true)`;
+      await tx`select public.approve_report(${reportId})`;
+      const emails = await tx`select 1 from public.report_deliveries where report_id = ${reportId}`;
+      expect(emails).toHaveLength(2);
+      expect(await shared()).toMatchObject({ draft: false, report });
+
+      // What is checked and computed after it was sent changes nothing in it (F6-10).
+      await tx`
+        delete from public.metric_values
+        where project_id = ${projectId} and week = ${REPORT_WEEKS.at(-1)!}::date`;
+      await computeSpecWeeks(tx, projectId, REPORT_WEEKS.slice(0, 1), new Date('2026-12-24T09:00:00Z'));
+      expect(await shared()).toMatchObject({ report });
     });
     expect(fetchSpy).not.toHaveBeenCalled();
     fetchSpy.mockRestore();
