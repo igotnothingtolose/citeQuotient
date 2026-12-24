@@ -140,6 +140,19 @@ describe('an engine that changed (F7-09)', () => {
     expect(verdict.findings.map((finding) => finding.key)).toEqual(['engine_changed:gemini']);
   });
 
+  it('sends it when only the alert over all engines was held', () => {
+    // Gemini's own swing is not measured yet, so its own series is still learning.
+    const input = checkToJudge(
+      weeks({ answers: labelled(shareAnswers('gemini', LOW), '4 Hydrogen') }, before),
+    );
+    const sigma: typeof input.noise.sigma = (engine, metric) =>
+      engine === 'gemini' ? null : input.noise.sigma(engine, metric);
+    const verdict = judgeCheck({ ...input, noise: { ...input.noise, sigma } });
+    expect(outcomeOf(verdict, 'gemini')).toBe('learning');
+    expect(outcomeOf(verdict, null)).toBe('held');
+    expect(verdict.findings.map((finding) => finding.key)).toEqual(['engine_changed:gemini']);
+  });
+
   /** Gemini's answers from two models side by side, `share` of them from the newer one. */
   const mixed = (answers: readonly MetricAnswer[], share: number): MetricAnswer[] =>
     answers.map((answer, index) => ({

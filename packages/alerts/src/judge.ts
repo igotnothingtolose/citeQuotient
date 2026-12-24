@@ -204,7 +204,10 @@ function engineNote(
   series: readonly SeriesVerdict[],
   found: Found,
 ): Finding<'engine_changed'>[] {
-  const held = series.some(({ engine, outcome }) => outcome === 'held' && engine === move.engine);
+  // Its own series, or the one over all engines, which any engine's change holds.
+  const held = series.some(
+    ({ engine, outcome }) => outcome === 'held' && (engine === null || engine === move.engine),
+  );
   if (!held) return [];
   return [
     {
