@@ -577,17 +577,51 @@ a.mxc.state:hover {
 .brief svg {
   vertical-align: -3px;
 }
-/* A suggestion to decide on. Unlike the prototype's, its buttons go under its words on a phone */
+/* Something to decide on. Unlike the prototype's, its buttons go under its words on a phone */
 @media (max-width: 600px) {
-  .banner.asks {
+  .banner:has(> .row) {
     flex-wrap: wrap;
   }
-  .banner.asks .t {
+  .banner:has(> .row) .t {
     flex-basis: 240px;
   }
-  .banner.asks .row {
+  .banner > .row {
     margin-left: 30px;
   }
+}
+/* The archive of reports, which slides sideways on a phone as every table does */
+.reports-tbl td:first-child {
+  min-width: 240px;
+}
+.reports-tbl .period {
+  white-space: nowrap;
+}
+.emails {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.emails li + li {
+  margin-top: 4px;
+}
+/* A recipient's address stands under their name on a phone, where the buttons beside it must fit */
+.people .below {
+  display: none;
+}
+@media (max-width: 600px) {
+  .people .below {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .people .email {
+    display: none;
+  }
+}
+/* A row that goes with the one above it: why a recipient gets nothing */
+.tbl tr:has(+ tr.why) > td {
+  border-bottom: 0;
+}
+.tbl tr.why > td {
+  padding-top: 0;
 }
 /* z with its index, on a line no taller than the others */
 .banner sub {

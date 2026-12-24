@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
-import { fakeDb, type FakeDb } from './fake-db';
+import { fakeDb, filterValue, type FakeDb } from './fake-db';
 
 /* The settings page, as the server renders it: the workspace's details and its log. */
 
@@ -74,6 +74,40 @@ describe('Settings', () => {
       error: null,
     });
     expect(await settings('owner')).toContain('created the client view link of Corvana CRM');
+  });
+
+  it('names the client of a report, which the log knows by the report’s id alone', async () => {
+    const project = '6f1c2a3b-0000-4000-8000-0000000000c1';
+    const report = '6f1c2a3b-0000-4000-8000-0000000000e1';
+    db.on('projects', 'select', {
+      data: [{ id: project, brand_name: 'Corvana CRM', market: 'IN', language: 'en', status: 'active' }],
+      error: null,
+    });
+    const log = (id: number, action: string, entity: string, details: Record<string, unknown>) => ({
+      id,
+      actor_id: null,
+      action,
+      entity_id: entity,
+      details,
+      created_at: '2026-12-24T09:00:00Z',
+    });
+    db.on('audit_log', 'select', {
+      data: [
+        log(3, 'report.approved', report, { kind: 'monthly', from: '2026-11-01' }),
+        log(2, 'report.requested', report, { kind: 'monthly', from: '2026-11-01' }),
+        log(1, 'report.recipient_added', project, { email: 'meera@corvana.example' }),
+      ],
+      error: null,
+    });
+    db.on('client_reports', 'select', { data: [{ id: report, project_id: project }], error: null });
+    const html = await settings('owner');
+    expect(html).toContain('approved “November 2026 report” of Corvana CRM');
+    expect(html).toContain('asked for “November 2026 report” of Corvana CRM');
+    expect(html).toContain('added meera@corvana.example to the reports of Corvana CRM');
+    // Asked for once, by the reports alone.
+    const [read, ...more] = db.queriesOn('client_reports', 'select');
+    expect(filterValue(read!, 'in', 'id')).toEqual([report]);
+    expect(more).toHaveLength(0);
   });
 
   it('keeps the log and the deletion from a Member', async () => {

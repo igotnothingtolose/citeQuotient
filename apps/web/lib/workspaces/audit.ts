@@ -1,4 +1,18 @@
-import { FIX_STATUS_LABELS, VIEW_SECTION_LABELS, type FixStatus, type ViewSection } from '@cq/core';
+import { plural } from '@cq/audit';
+import {
+  FIX_STATUS_LABELS,
+  METRIC_LABELS,
+  REPORT_COMMENT_PLACES,
+  REPORT_KINDS,
+  REPORT_KIND_LABELS,
+  SEND_DAYS_OF,
+  SEND_DAY_LABELS,
+  VIEW_SECTION_LABELS,
+  type FixStatus,
+  type ReportKind,
+  type ViewSection,
+} from '@cq/core';
+import { reportTitle } from '@cq/reports';
 import { PRODUCT } from '@cq/ui';
 import { formatDate } from '../format';
 import type { AuditLogRow, MemberRole } from '../supabase/database';
@@ -31,6 +45,36 @@ const viewSections = (value: unknown): string =>
         .map((each) => VIEW_SECTION_LABELS[each])
         .join(', ')
     : '?';
+
+const reportKind = (details: AuditEntry['details']): ReportKind | undefined =>
+  REPORT_KINDS.find((kind) => kind === details.kind);
+
+/** "monthly report", "weekly summary". */
+const reportKindWords = (details: AuditEntry['details']): string => {
+  const kind = reportKind(details);
+  return kind ? REPORT_KIND_LABELS[kind].toLowerCase() : 'reports';
+};
+
+/** "“November 2026 report”": the report of a period, by its first day. */
+const reportWords = (details: AuditEntry['details']): string => {
+  const kind = reportKind(details);
+  return kind && typeof details.from === 'string'
+    ? `“${reportTitle({ kind, from: details.from })}”`
+    : 'a report';
+};
+
+/** "1st of each month, held for approval": how a schedule was set. */
+const scheduleWords = (details: AuditEntry['details']): string => {
+  const kind = reportKind(details);
+  const day = kind && SEND_DAYS_OF[kind].find((each) => each === details.send_on);
+  return `${day ? SEND_DAY_LABELS[day] : '?'}, ${details.hold === false ? 'without approval' : 'held for approval'}`;
+};
+
+/** "average position", or the report as a whole: where a comment stands. */
+const commentPlace = (value: unknown): string => {
+  const place = REPORT_COMMENT_PLACES.find((each) => each === value);
+  return !place || place === 'report' ? 'the whole report' : METRIC_LABELS[place].toLowerCase();
+};
 
 /** Who the founders' changes from /admin read as (step 07 section 4.6). */
 export const OUR_TEAM = `The ${PRODUCT.name} team`;
@@ -141,6 +185,29 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return `${actor} marked that ${textOf(details.url, 'a cited page')} names the client`;
     case 'page.mark_removed':
       return `${actor} took back the mark that ${textOf(details.url, 'a cited page')} names the client`;
+    // Step 13: client reports. The log keeps a report's id, and the page knows whose each is.
+    case 'report.schedule_changed':
+      return details.enabled === false
+        ? `${actor} turned off the ${reportKindWords(details)} of ${client}`
+        : `${actor} set the ${reportKindWords(details)} of ${client}: ${scheduleWords(details)}`;
+    case 'report.recipient_added':
+      return `${actor} added ${email} to the reports of ${client}`;
+    case 'report.recipient_removed':
+      return `${actor} took ${email} off the reports of ${client}`;
+    case 'report.recipient_resumed':
+      return `${actor} started sending the reports of ${client} to ${email} again`;
+    case 'report.requested':
+      return `${actor} asked for ${reportWords(details)} of ${client}`;
+    case 'report.approved':
+      return `${actor} approved ${reportWords(details)} of ${client}`;
+    case 'report.discarded':
+      return `${actor} discarded the draft of ${reportWords(details)} of ${client}`;
+    case 'report.commented':
+      return typeof details.comment === 'string'
+        ? `${actor} commented on ${commentPlace(details.place)} in ${reportWords(details)} of ${client}: “${details.comment}”`
+        : `${actor} took back the comment on ${commentPlace(details.place)} in ${reportWords(details)} of ${client}`;
+    case 'report.sent_again':
+      return `${actor} sent ${reportWords(details)} of ${client} again${typeof details.recipients === 'number' ? `, to ${plural(details.recipients, 'recipient')}` : ''}`;
     // Step 13: the live client view.
     case 'view.link_issued':
       return `${actor} created the client view link of ${client}`;

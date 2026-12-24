@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { reportTitle } from '@cq/reports';
 import { PRODUCT } from '@cq/ui';
 import { createServerClient } from '@supabase/ssr';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -25,7 +26,31 @@ import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit 
 import { fetchProgress } from '../lib/audits/progress';
 import { fetchAuditStart } from '../lib/audits/start';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
+import {
+  addRecipient,
+  approveReport,
+  commentReport,
+  discardReport,
+  printReportAgain,
+  removeRecipient,
+  requestReport,
+  resendReport,
+  resumeRecipient,
+  setSchedule,
+  updateRecipient,
+} from '../lib/reports/flows';
 import { liveView, readSharedView } from '../lib/reports/live-view';
+import { memberReportPdf } from '../lib/reports/pdf';
+import {
+  fetchArchive,
+  fetchDeliveries,
+  fetchMadeReport,
+  fetchProjectsOfReports,
+  fetchRecipients,
+  fetchReportLinks,
+  fetchSchedules,
+} from '../lib/reports/reads';
+import { timeZones } from '../lib/reports/time-zones';
 import { fetchViewLink, issueViewLink, setViewPasscode, setViewSections } from '../lib/reports/view-link';
 import { personValue } from '../lib/sources/fix-choices';
 import {
@@ -1615,5 +1640,182 @@ describe('a client’s live view against the local Supabase (step 13; F6-12)', (
     expect(await opened(next.token, unlocked.pass)).toMatchObject({ state: 'locked' });
     expect(await setViewPasscode(supabase, next.id, null)).toEqual({ ok: true, passcode: null });
     expect(await opened(next.token)).toMatchObject({ state: 'open' });
+  });
+});
+
+describe('the Reports page against the local Supabase (step 13; F6-06, F6-11, F6-14)', () => {
+  let priya: Person;
+  let outsider: Person;
+  let workspace: { readonly id: string; readonly name: string };
+  let projectId: string;
+  const now = new Date();
+  /** The month before this one, whose report anybody may ask for. */
+  const month = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 10);
+
+  beforeAll(async () => {
+    [priya, outsider] = await Promise.all([
+      person('reports', 'Priya Shah'),
+      person('reports-outsider', 'Sam Outside'),
+    ]);
+    const created = await createWorkspace(priya.supabase, {
+      type: 'agency',
+      name: 'Reports Agency',
+      country: 'IN',
+    });
+    if (!created.ok) throw new Error(created.error);
+    workspace = created.workspace;
+    const chosen = await priya.supabase.rpc('choose_plan', {
+      p_workspace_id: workspace.id,
+      p_plan_id: 'trial',
+    });
+    expect(chosen.error).toBeNull();
+    const { data, error } = await untyped(priya.supabase)
+      .from('projects')
+      .insert({
+        workspace_id: workspace.id,
+        brand_name: 'Corvana CRM',
+        market: 'IN',
+        language: 'en',
+        status: 'active',
+      })
+      .select('id')
+      .single();
+    expect(error).toBeNull();
+    projectId = data!.id;
+  }, 60_000);
+
+  it('keeps when its reports go out, for the workspace’s own people alone', async () => {
+    const { supabase } = priya;
+    expect(await fetchSchedules(supabase, projectId)).toEqual({
+      monthly: { kind: 'monthly', enabled: false, send_on: 'first_of_month', hold: true },
+      weekly: { kind: 'weekly', enabled: false, send_on: 'monday', hold: true },
+    });
+    const monthly = { kind: 'monthly', enabled: true, sendOn: 'second_working_day', hold: false };
+    expect(await setSchedule(supabase, projectId, { ...monthly, sendOn: 'friday' })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.reportSchedule,
+    });
+    expect(
+      await setSchedule(supabase, projectId, {
+        kind: 'weekly',
+        enabled: false,
+        sendOn: 'friday',
+        hold: false,
+      }),
+    ).toEqual({ ok: true });
+    expect(await setSchedule(supabase, projectId, monthly)).toEqual({ ok: true });
+    expect(await fetchSchedules(supabase, projectId)).toEqual({
+      monthly: { kind: 'monthly', enabled: true, send_on: 'second_working_day', hold: false },
+      weekly: { kind: 'weekly', enabled: false, send_on: 'friday', hold: false },
+    });
+
+    expect((await fetchSchedules(outsider.supabase, projectId)).monthly.enabled).toBe(false);
+    expect(await setSchedule(outsider.supabase, projectId, { ...monthly, enabled: false })).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notYours,
+    });
+  });
+
+  it('keeps the list of readers, each with a clock of their own', async () => {
+    const { supabase } = priya;
+    const add = (email: string) => addRecipient(supabase, projectId, { email, timeZone: 'Asia/Kolkata' });
+    expect(await add('Meera@corvana.example')).toEqual({ ok: true, notice: 'Recipient added.' });
+    expect(await add('meera@corvana.example')).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.recipientExists,
+    });
+    const [meera] = await fetchRecipients(supabase, projectId);
+    expect(meera).toMatchObject({ email: 'meera@corvana.example', time_zone: 'Asia/Kolkata', paused: null });
+    const change = (timeZone: string) =>
+      updateRecipient(supabase, meera!.id, { name: 'Meera Kulkarni', note: 'Head of marketing', timeZone });
+    // Every place the page offers must be one that the database knows.
+    const zones = timeZones().flatMap((region) => region.zones.map(({ zone }) => zone));
+    for (const zone of ['Asia/Yangon', 'America/Argentina/Buenos_Aires', 'Europe/Kyiv']) {
+      expect(zones).toContain(zone);
+      expect(await change(zone), zone).toEqual({ ok: true });
+    }
+    expect(await change('Mars/Olympus')).toEqual({ ok: false, error: WORKSPACE_MESSAGES.timeZone });
+    expect(await fetchRecipients(supabase, projectId)).toMatchObject([
+      { name: 'Meera Kulkarni', note: 'Head of marketing', time_zone: 'Europe/Kyiv' },
+    ]);
+    expect(await resumeRecipient(supabase, meera!.id)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.recipientPaused,
+    });
+
+    expect(await fetchRecipients(outsider.supabase, projectId)).toEqual([]);
+    expect(await removeRecipient(outsider.supabase, meera!.id)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.notYours,
+    });
+    expect(await removeRecipient(supabase, meera!.id)).toEqual({ ok: true });
+    expect(await fetchRecipients(supabase, projectId)).toEqual([]);
+    expect(await removeRecipient(supabase, meera!.id)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.recipientGone,
+    });
+  });
+
+  it('asks for a report, which nobody else can see or touch, and logs it all', async () => {
+    const { supabase } = priya;
+    expect(await fetchArchive(supabase, projectId, 1)).toEqual({ lines: [], more: false });
+    expect(await requestReport(supabase, projectId, `monthly:${month}`)).toEqual({ ok: true });
+    // The worker makes it. From here on the report is only read: the worker's own tests set waiting
+    // ones aside while they run, and a change to it would wait for them.
+    const { lines, more } = await fetchArchive(supabase, projectId, 1);
+    expect(more).toBe(false);
+    expect(lines).toMatchObject([
+      {
+        kind: 'monthly',
+        period_from: month,
+        requested_by: priya.id,
+        send_on: null,
+        hold: true,
+        state: 'preparing',
+        pdf_state: 'none',
+        title: null,
+        summary: null,
+      },
+    ]);
+    const report = lines[0]!.id;
+    expect(await fetchDeliveries(supabase, [report])).toEqual([]);
+    expect((await fetchReportLinks(supabase, [report])).size).toBe(0);
+    expect(await fetchMadeReport(supabase, projectId, 'monthly', null)).toBeNull();
+    expect(await fetchMadeReport(supabase, projectId, 'monthly', report)).toBeNull();
+    expect(await fetchProjectsOfReports(supabase, [report])).toEqual(new Map([[report, projectId]]));
+    const store = { getFile: () => Promise.reject(new Error('Nothing is to be read')) };
+    const pdf = (asker: Person) =>
+      memberReportPdf({ supabase: asker.supabase, userId: asker.id }, workspace.id, projectId, report, store);
+    expect((await pdf(priya)).status).toBe(404);
+    expect((await pdf(outsider)).status).toBe(404);
+
+    const notYours = { ok: false, error: WORKSPACE_MESSAGES.notYours };
+    expect(await fetchArchive(outsider.supabase, projectId, 1)).toEqual({ lines: [], more: false });
+    expect(await requestReport(outsider.supabase, projectId, `monthly:${month}`)).toEqual(notYours);
+    expect(await approveReport(outsider.supabase, report, now)).toEqual(notYours);
+    expect(await discardReport(outsider.supabase, report)).toEqual(notYours);
+    expect(await resendReport(outsider.supabase, report)).toEqual(notYours);
+    expect(await printReportAgain(outsider.supabase, report)).toEqual(notYours);
+    expect(await commentReport(outsider.supabase, report, 'report', 'Ours now')).toEqual(notYours);
+
+    const { data: log, error } = await supabase
+      .from('audit_log')
+      .select('id, actor_id, action, entity_id, details, created_at')
+      .eq('workspace_id', workspace.id)
+      .like('action', 'report.%')
+      .order('id');
+    expect(error).toBeNull();
+    const names = new Map([
+      [priya.id, 'Priya Shah'],
+      [projectId, 'Corvana CRM'],
+      [report, 'Corvana CRM'],
+    ]);
+    expect(log!.map((entry) => describeAuditEntry(entry, names))).toEqual([
+      'Priya Shah turned off the weekly summary of Corvana CRM',
+      'Priya Shah set the monthly report of Corvana CRM: 2nd working day of each month, without approval',
+      'Priya Shah added meera@corvana.example to the reports of Corvana CRM',
+      'Priya Shah took meera@corvana.example off the reports of Corvana CRM',
+      `Priya Shah asked for “${reportTitle({ kind: 'monthly', from: month })}” of Corvana CRM`,
+    ]);
   });
 });

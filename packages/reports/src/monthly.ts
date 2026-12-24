@@ -27,7 +27,7 @@ import { brandedBlock, brandLines, citedBlock, goneFacts, wrongFacts } from './p
 import type { EngineLine, MonthlyReport, ReportFailure } from './report';
 import { monthlyTemplate } from './template';
 import { reportTrend } from './trend';
-import { askedWords, openQuestions, periodWords } from './words';
+import { askedWords, openQuestions, periodWords, reportTitle } from './words';
 
 /** In the demo report's order: a month is about the share of voice. */
 const MONTH_METRICS = [
@@ -119,7 +119,7 @@ export function buildMonthlyReport(
     soFar,
     baseline,
     madeAt: input.madeAt.toISOString(),
-    title: `${words.label}${baseline ? ' baseline report' : ' report'}${soFar ? ' so far' : ''}`,
+    title: reportTitle(period, { soFar, baseline }),
     client: project.name,
     short: client.short,
     market: project.market,

@@ -93,6 +93,18 @@ export function periodWords(period: ReportPeriod, soFar: boolean): PeriodWords {
   };
 }
 
+/** A report's name in the archive and on its tab: "November 2026 report", "Weekly summary · week of 30 Nov". */
+export function reportTitle(
+  period: Pick<ReportPeriod, 'kind' | 'from'>,
+  { soFar = false, baseline = false }: { readonly soFar?: boolean; readonly baseline?: boolean } = {},
+): string {
+  const name =
+    period.kind === 'weekly'
+      ? `Weekly summary · week of ${shortDay(period.from)}`
+      : `${monthYear(period.from)}${baseline ? ' baseline report' : ' report'}`;
+  return `${name}${soFar ? ' so far' : ''}`;
+}
+
 /** A fact's kind inside a sentence: "wrong price", and "wrong fact" for what has no name. */
 export const factWord = (field: FactField): string =>
   field === 'other' ? 'fact' : FACT_FIELD_LABELS[field].toLowerCase();

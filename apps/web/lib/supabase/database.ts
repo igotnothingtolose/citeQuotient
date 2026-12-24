@@ -7,6 +7,7 @@ import type {
   CitationClass,
   CitationKind,
   ClassifiedBy,
+  DeliveryState,
   Engine,
   ExtractionStatus,
   FixPriority,
@@ -20,6 +21,11 @@ import type {
   PageVerdict,
   PlanAudience,
   PlanKind,
+  RecipientPause,
+  ReportKind,
+  ReportSendDay,
+  ReportState,
+  ReportTrigger,
   SourceRequestKind,
   SourceSubtype,
   StoredBrand,
@@ -600,6 +606,95 @@ export type SharedReport =
     }
   | { state: 'stopped'; path: string; agency: AgencyCard };
 
+/** When a project's monthly or weekly report goes out (step 13, F6-06). No row yet means it is off. */
+export type ReportScheduleRow = {
+  project_id: string;
+  workspace_id: string;
+  kind: ReportKind;
+  enabled: boolean;
+  send_on: ReportSendDay;
+  /** Each report waits until somebody approves it. */
+  hold: boolean;
+  since: string;
+  updated_by: string | null;
+  updated_at: string;
+};
+
+/** Who a project's reports are emailed to (F6-06), and why nothing goes to an address any more (F6-14). */
+export type ReportRecipientRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  email: string;
+  name: string | null;
+  note: string | null;
+  /** An IANA name, such as `Asia/Kolkata`. */
+  time_zone: string;
+  paused: RecipientPause | null;
+  paused_at: string | null;
+  /** What the mail service said when an email came back. */
+  paused_note: string | null;
+  /** Taken off the list; a paused address keeps its row, so that its pause outlives the list. */
+  removed_at: string | null;
+  created_by: string | null;
+  created_at: string;
+};
+
+/** A client report as its workspace may read it (F6-11): never its file's key, nor the worker's claims. */
+export type ClientReportRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  kind: ReportKind;
+  period_from: string;
+  /** The day after its last. */
+  period_to: string;
+  trigger: ReportTrigger;
+  requested_by: string | null;
+  created_at: string;
+  /** The day its schedule sends it on; null for one a person asked for. */
+  send_on: string | null;
+  hold: boolean;
+  state: ReportState;
+  made_at: string | null;
+  /** A key of REPORT_FAILURES in `@cq/reports`. */
+  failure: string | null;
+  released_at: string | null;
+  /** Null when it went out by itself. */
+  released_by: string | null;
+  /** Frozen once it is made; `readClientReport` and `readReportBranding` read these two. */
+  report: ClientReport | null;
+  branding: ClientReportBranding | null;
+  baseline: boolean;
+  comments: ReportComments;
+  pdf_state: AuditPdfState;
+  pdf_bytes: number | null;
+};
+
+/** One email of one report to one address (F6-10, F6-11). Sending a report again adds a round. */
+export type ReportDeliveryRow = {
+  id: string;
+  workspace_id: string;
+  project_id: string;
+  report_id: string;
+  recipient_id: string | null;
+  email: string;
+  name: string | null;
+  round: number;
+  due_at: string;
+  state: DeliveryState;
+  sent_at: string | null;
+  with_pdf: boolean;
+  /** Why it was given up on, in words. */
+  failure: string | null;
+  delivered_at: string | null;
+  bounced_at: string | null;
+  complained_at: string | null;
+  opens: number;
+  last_opened_at: string | null;
+  created_at: string;
+};
+
 /** One stored number as the live view gets it: the metric layer's own row, without whose it is. */
 export type SharedMetricRow = Plain<Omit<StoredMetricValue, 'workspace_id' | 'project_id'>>;
 
@@ -1149,6 +1244,11 @@ export type Database = {
       source_requests: ReadOnly<SourceRequestRow>;
       /** Step 10: started, changed and deleted only through the functions below. */
       audits: ReadOnly<AuditRow>;
+      /** Step 13: changed only through the functions below; the worker makes and sends. */
+      report_schedules: ReadOnly<ReportScheduleRow>;
+      report_recipients: ReadOnly<ReportRecipientRow>;
+      client_reports: ReadOnly<ClientReportRow>;
+      report_deliveries: ReadOnly<ReportDeliveryRow>;
       workspace_branding: {
         Row: WorkspaceBrandingRow;
         /** Owners and Admins; a trigger tidies the fields and notes who changed them. */
@@ -1287,6 +1387,50 @@ export type Database = {
       /** Step 13 (F6-14): whether a reader gets a project's reports by email, and the reader's own say in it. */
       report_emails: { Args: { p_token: string }; Returns: ReportEmails | null };
       set_report_emails: { Args: { p_token: string; p_on: boolean }; Returns: undefined };
+      /** Step 13 (F6-06, F6-14): when a project's reports go out, and to whom. */
+      set_report_schedule: {
+        Args: {
+          p_project_id: string;
+          p_kind: string;
+          p_enabled: boolean;
+          p_send_on: string;
+          p_hold: boolean;
+        };
+        Returns: undefined;
+      };
+      /** Returns the recipient's id. One that bounced before, or unsubscribed, comes back paused. */
+      add_report_recipient: {
+        Args: {
+          p_project_id: string;
+          p_email: string;
+          p_name?: string | null;
+          p_note?: string | null;
+          p_time_zone: string;
+        };
+        Returns: string;
+      };
+      update_report_recipient: {
+        Args: { p_recipient_id: string; p_name: string | null; p_note: string | null; p_time_zone: string };
+        Returns: undefined;
+      };
+      remove_report_recipient: { Args: { p_recipient_id: string }; Returns: undefined };
+      /** After a bounce alone, in every project of the workspace. */
+      resume_report_recipient: { Args: { p_recipient_id: string }; Returns: undefined };
+      /** Step 13 (F6-06, F6-07): "Generate now"; returns the report's id. */
+      request_report: {
+        Args: { p_project_id: string; p_kind: string; p_from: string };
+        Returns: string;
+      };
+      approve_report: { Args: { p_report_id: string }; Returns: undefined };
+      discard_report: { Args: { p_report_id: string }; Returns: undefined };
+      /** The agency's words beside a number; null takes them away (F6-14). */
+      comment_report: {
+        Args: { p_report_id: string; p_place: string; p_comment: string | null };
+        Returns: undefined;
+      };
+      /** Step 13 (F6-11): sends a report again, to whoever is on the list now; returns to how many. */
+      resend_report: { Args: { p_report_id: string }; Returns: number };
+      request_report_pdf: { Args: { p_report_id: string }; Returns: undefined };
       answer_screenshot: { Args: { p_link_id: string }; Returns: ScreenshotOffer | null };
       /** Step 10 (F1-13): the report behind its public link, without a session. */
       shared_audit: { Args: { p_token: string }; Returns: SharedAudit | null };
@@ -1378,6 +1522,12 @@ export type Database = {
       extraction_status: ExtractionStatus;
       audit_state: AuditState;
       audit_pdf_state: AuditPdfState;
+      report_kind: ReportKind;
+      report_send_day: ReportSendDay;
+      report_state: ReportState;
+      report_trigger: ReportTrigger;
+      recipient_pause: RecipientPause;
+      delivery_state: DeliveryState;
       fix_type: FixType;
       fix_status: FixStatus;
       fix_priority: FixPriority;

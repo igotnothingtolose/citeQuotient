@@ -10,6 +10,7 @@ import {
   openQuestions,
   periodWords,
   quote,
+  reportTitle,
   shortDay,
 } from '../src';
 import { daysAsked, languageWords } from '../src/method';
@@ -76,6 +77,22 @@ describe('a report’s period', () => {
     expect(periodWords({ kind: 'weekly', from: '2026-12-28', to: '2027-01-04' }, false).label).toBe(
       '28 Dec 2026 to 3 Jan 2027',
     );
+  });
+});
+
+describe('a report’s title', () => {
+  const november = { kind: 'monthly', from: '2026-11-01' } as const;
+  const week = { kind: 'weekly', from: '2026-11-30' } as const;
+
+  it('names its month, or its week by the Monday, so it reads the same before it is made', () => {
+    expect(reportTitle(november)).toBe('November 2026 report');
+    expect(reportTitle(week)).toBe('Weekly summary · week of 30 Nov');
+  });
+
+  it('says that it is a client’s first, or that its period is not over', () => {
+    expect(reportTitle(november, { baseline: true })).toBe('November 2026 baseline report');
+    expect(reportTitle(november, { soFar: true })).toBe('November 2026 report so far');
+    expect(reportTitle(week, { soFar: true })).toBe('Weekly summary · week of 30 Nov so far');
   });
 });
 
