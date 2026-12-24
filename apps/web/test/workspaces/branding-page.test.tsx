@@ -12,8 +12,9 @@ const access = vi.hoisted(() => ({ requireWorkspace: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
 vi.mock('../../lib/workspaces/access', () => access);
 vi.mock('../../lib/supabase/server', () => server);
+const visited = vi.hoisted(() => ({ host: 'app.example' }));
 vi.mock('next/headers', () => ({
-  headers: () => Promise.resolve(new Headers({ host: 'app.example', 'x-forwarded-proto': 'https' })),
+  headers: () => Promise.resolve(new Headers({ host: visited.host, 'x-forwarded-proto': 'https' })),
 }));
 vi.mock('next/navigation', () => ({
   notFound: () => {
@@ -64,6 +65,7 @@ async function branding(overrides: Partial<WorkspaceSummary> = {}, plan = 'start
 
 beforeEach(() => {
   vi.clearAllMocks();
+  visited.host = 'app.example';
   vi.stubEnv('EMAIL_FROM', 'Product <hello@mail.example>');
   vi.stubEnv('RESEND_API_KEY', 're_test');
   db = fakeDb();
@@ -94,6 +96,13 @@ describe('the Branding page (F6-01)', () => {
     expect(html).toContain(
       'Hi Meera, your November report is ready. Share of voice rose from 11% to 14% in November, a real change.',
     );
+  });
+
+  it('says where our name can still be read: in our own web address (F6-15, S13-21)', async () => {
+    visited.host = 'app.citequotient.com';
+    const html = await branding();
+    expect(html).toContain('call to action, and ours appears only in the web address.');
+    expect(html).toContain('Reports live at app.citequotient.com/r/northlight.');
   });
 
   it('sends answers to the Owner until a reply-to is set, and leaves the address out where no email goes', async () => {

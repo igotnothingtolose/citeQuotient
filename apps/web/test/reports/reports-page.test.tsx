@@ -16,8 +16,9 @@ vi.mock('../../lib/workspaces/access', () => access);
 vi.mock('../../lib/supabase/server', () => server);
 vi.mock('../../lib/email/domain', async (original) => ({ ...(await original<object>()), ...domain }));
 vi.mock('../../lib/storage', () => storage);
+const visited = vi.hoisted(() => ({ host: 'app.example' }));
 vi.mock('next/headers', () => ({
-  headers: () => Promise.resolve(new Headers({ host: 'app.example', 'x-forwarded-proto': 'https' })),
+  headers: () => Promise.resolve(new Headers({ host: visited.host, 'x-forwarded-proto': 'https' })),
 }));
 vi.mock('next/navigation', () => ({
   notFound: () => {
@@ -83,6 +84,7 @@ const projectIs = (over = {}) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  visited.host = 'app.example';
   vi.useFakeTimers({ now: NOW });
   vi.stubEnv('RESEND_API_KEY', 're_test');
   vi.stubEnv('EMAIL_FROM', 'CiteQuotient <invites@mail.example.com>');
@@ -161,6 +163,13 @@ describe('when reports go out and to whom (F6-06, F6-10)', () => {
     // Only the schedule that is on has a next day.
     expect(html.match(/Next: /g)).toHaveLength(1);
     expect(text(html)).toContain('Next: Tue 1 Dec, covering November 2026.');
+  });
+
+  it('says where our name can still be read: in our own web address (F6-15, S13-21)', async () => {
+    visited.host = 'app.citequotient.com';
+    expect(text(await page())).toContain(
+      'in Northlight Digital’s branding, as a link and a PDF. Our product name appears only in their web address.',
+    );
   });
 
   it('lists the readers with their clocks, and why one gets nothing any more (F6-14)', async () => {

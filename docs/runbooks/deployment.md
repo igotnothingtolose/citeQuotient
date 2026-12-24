@@ -204,6 +204,8 @@ The worker emails reports through Resend, and Resend tells the pingback service 
    | worker   | `EMAIL_FROM`            | The web app's sender; reports go out from `reports@` at its domain |
    | pingback | `RESEND_WEBHOOK_SECRET` | The signing secret from step 2                                     |
 
+The Reports page shows an agency whether the domain's SPF, DKIM and DMARC records are there. It looks for them under the names Resend uses unless told otherwise, for the domain of `EMAIL_FROM`: an SPF text record at `send.<domain>`, the DKIM key at `resend._domainkey.<domain>`, and DMARC at `_dmarc.<domain>` or at the domain above it. Keep those names in Resend, or the page says "not found" of a record that is there.
+
 A webhook hears of every email the Resend account sends. Each service acts only on reports it knows, so staging and production can each have one. Without these variables reports are still made and their links open, but nothing is emailed, and the Reports page says so.
 
 **A new domain has to earn its name.** Mail providers trust a domain that starts small: for the first two or three weeks send to a few of the team's own addresses and the first pilots, and look at Resend's bounce and complaint rates before adding many recipients. An address that bounces or complains is paused by itself (F6-14).
