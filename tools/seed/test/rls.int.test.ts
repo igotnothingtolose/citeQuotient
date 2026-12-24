@@ -676,6 +676,74 @@ describe('step 13: client reports, their readers and the live view (F6-06, F6-10
   });
 });
 
+describe('step 14: how a project is watched, and Slack (F7-05 to F7-07, SP-30)', () => {
+  const people = ['priya', 'tom'] as const;
+  const other = (who: 'priya' | 'tom') => (who === 'priya' ? workspaces.brindle : workspaces.northlight);
+  /** Every function a member changes alerts with, called on this workspace's project. */
+  const changes = (target: Target): [string, Row][] => {
+    const project = { p_project_id: target.projectId };
+    return [
+      ['set_alert_rule', { ...project, p_rule: 'wrong_fact', p_on: false }],
+      ['set_alert_quiet_hours', { ...project, p_from: null }],
+      ['set_alert_recipient', { ...project, p_user_id: target.ownerId, p_on: false }],
+      ['set_alert_channel', { ...project, p_channel_id: 'C0INTRUDER', p_channel_name: 'intruder' }],
+      ['mute_alerts', { ...project, p_on: true }],
+      ['set_alert_time_zone', { p_workspace_id: target.workspaceId, p_time_zone: 'UTC' }],
+    ];
+  };
+  /** The workspace's Slack, which is its Owner's and its Admins' alone. */
+  const slack = ({ workspaceId: p_workspace_id }: Target): [string, Row][] => [
+    [
+      'save_slack_connection',
+      {
+        p_workspace_id,
+        p_team_id: 'T0INTRUDER',
+        p_team_name: 'Intruder',
+        p_bot_user_id: 'U0BOT',
+        p_token_box: 'a box from somebody else',
+      },
+    ],
+    ['slack_token_box', { p_workspace_id }],
+    ['remove_slack_connection', { p_workspace_id }],
+  ];
+
+  it.each(people)('%s cannot change how the other workspace is watched, or touch its Slack', async (who) => {
+    for (const [hint, calls] of [
+      ['not_member', changes(other(who))],
+      ['not_admin', slack(other(who))],
+    ] as const)
+      for (const [fn, body] of calls)
+        expect(await api(sessions[who], 'POST', `rpc/${fn}`, body), fn).toEqual({
+          status: 403,
+          body: apiError({ code: '42501', hint }),
+        });
+  });
+
+  it('refuses all of it without a session', async () => {
+    const target = workspaces.northlight;
+    for (const [fn, body] of [...changes(target), ...slack(target), ['client_alerts_on', {}] as const])
+      expect(await api(null, 'POST', `rpc/${fn}`, body), fn).toEqual(refused(401, '42501'));
+  });
+
+  it('never shows anybody the Slack token, or the worker’s bookkeeping', async () => {
+    for (const path of [
+      'slack_connections?select=token_box',
+      'slack_connections?select=*',
+      'alert_notices?select=provider_id',
+      'alert_notices?select=claimed_at',
+    ])
+      expect(await api(sessions.priya, 'GET', path), path).toEqual(DENIED);
+  });
+
+  it.each(people)('%s cannot switch alerts on or off for everybody', async (who) => {
+    for (const p_on of [true, false])
+      expect(await api(sessions[who], 'POST', 'rpc/set_client_alerts', { p_on })).toEqual(DENIED);
+    const on = await api(sessions[who], 'POST', 'rpc/client_alerts_on', {});
+    expect(on.status).toBe(200);
+    expect(typeof on.body).toBe('boolean');
+  });
+});
+
 describe('step 07: the plans', () => {
   const PUBLIC_PLANS = ['brand', 'free', 'growth', 'scale', 'starter', 'trial'];
   const ids = (result: ApiResult) => (result.body as Row[]).map((row) => String(row.id)).sort();

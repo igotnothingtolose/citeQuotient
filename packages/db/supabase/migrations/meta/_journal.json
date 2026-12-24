@@ -379,6 +379,27 @@
       "when": 1798110404038,
       "tag": "20261224110644_shared_view",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798141409919,
+      "tag": "20261224194329_low_coverage_alert",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1798141412597,
+      "tag": "20261224194332_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1798141505598,
+      "tag": "20261224194505_alerts_access",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,7 @@ import {
   SOV_DROP_MIN_POINTS,
   dayStart,
   type AlertClosing,
+  type AlertTelling,
   type SwitchedRule,
 } from '@cq/core';
 import { engineOf, type EngineChangedFacts, type Finding } from './finding';
@@ -15,10 +16,6 @@ import type { Verdict } from './judge';
  * which are known already, and which alerts are over. One alert is one key: the same rule on the same
  * series, name or claim.
  */
-
-/** How an alert is told: for the first time, because it got worse, or because it still stands. */
-export const TELLINGS = ['new', 'worse', 'still'] as const;
-export type Telling = (typeof TELLINGS)[number];
 
 export interface KnownAlert {
   /** As it was last seen. */
@@ -32,7 +29,7 @@ export interface KnownAlert {
 
 export interface Settlement {
   /** Found now: opened, or kept open, with today's figures. `told` is null when nobody is written to. */
-  readonly found: readonly { readonly finding: Finding; readonly told: Telling | null }[];
+  readonly found: readonly { readonly finding: Finding; readonly told: AlertTelling | null }[];
   /** Not found this time, and not gone yet. */
   readonly quiet: readonly { readonly key: string; readonly quiet_checks: number }[];
   readonly closed: readonly { readonly key: string; readonly reason: AlertClosing }[];
@@ -64,7 +61,7 @@ export function isWorse(now: Finding, told: Finding): boolean {
  * Whether and how to tell it. Days are counted between checks, not between messages, so a weekly check
  * that finishes an hour later than the last one is still 7 days after it, and within the 7 days.
  */
-export function tellingOf(finding: Finding, known: KnownAlert | undefined): Telling | null {
+export function tellingOf(finding: Finding, known: KnownAlert | undefined): AlertTelling | null {
   const told = known?.told;
   if (!told) return 'new';
   if (isWorse(finding, told.finding)) return 'worse';
@@ -143,7 +140,7 @@ function dropOver(alert: KnownAlert, verdict: Verdict): AlertClosing | null {
 export function settleNote(
   finding: Finding<'engine_changed'>,
   known: KnownAlert | undefined,
-): { readonly finding: Finding<'engine_changed'>; readonly told: Telling | null } {
+): { readonly finding: Finding<'engine_changed'>; readonly told: AlertTelling | null } {
   const last = known?.finding.rule === 'engine_changed' ? known.finding : null;
   if (!last || daysSince(last.facts.on, finding.facts.on) > ALERT_COOL_DOWN_DAYS)
     return { finding, told: 'new' };

@@ -50,6 +50,10 @@ export const ALERT_CLOSINGS = [
 ] as const;
 export type AlertClosing = (typeof ALERT_CLOSINGS)[number];
 
+/** How an alert is told: for the first time, because it got worse, or because it still stands (F7-05). */
+export const ALERT_TELLINGS = ['new', 'worse', 'still'] as const;
+export type AlertTelling = (typeof ALERT_TELLINGS)[number];
+
 /** The same alert is not sent again within this many days, unless it got worse (F7-05). */
 export const ALERT_COOL_DOWN_DAYS = 7;
 
