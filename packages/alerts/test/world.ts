@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
@@ -100,6 +101,12 @@ export interface Round {
 
 export const checkId = (prompt: string, on: string): string => `c-${prompt}-${on}`;
 
+/**
+ * Weeks already computed in this file, by everything they are made from. Most tests share the weeks before
+ * the one they are about, and each week costs thousands of resamples.
+ */
+const computed = new Map<string, readonly MetricRow[]>();
+
 /** The rows the metrics job stores for these rounds, week by week, each reading the weeks before it. */
 export function storedRows(
   rounds: readonly Round[],
@@ -125,8 +132,19 @@ export function storedRows(
   );
   const rows: MetricRow[] = [];
   const weeks = [...new Set(rounds.map((round) => weekKey(dayStart(round.on))))].sort();
+  let made = JSON.stringify([
+    cadence,
+    ENGINES.map((engine) => noise.sigma(engine, 'share_of_voice')),
+    noise.rho,
+  ]);
   for (const week of weeks) {
     const own = checks.flat().filter((check) => weekKey(dayStart(check.checked_on)) === week);
+    made = createHash('sha256').update(made).update(week).update(JSON.stringify(own)).digest('hex');
+    const known = computed.get(made);
+    if (known) {
+      rows.push(...known);
+      continue;
+    }
     const history: HistoryRow[] = rows
       .filter((row) => row.grain === 'week')
       .map((row) => ({
@@ -135,20 +153,20 @@ export function storedRows(
         numerator: row.result.numerator,
         denominator: row.result.denominator,
       }));
-    rows.push(
-      ...materialiseWeek({
-        week,
-        clientBrandId: CLIENT.id,
-        rivalBrandIds: RIVALS.map((rival) => rival.id),
-        prompts,
-        checks: own,
-        earlier: checks
-          .flat()
-          .filter((check) => check.checked_on < week && check.checked_on >= addDays(week, -3)),
-        history,
-        noise,
-      }),
-    );
+    const stored = materialiseWeek({
+      week,
+      clientBrandId: CLIENT.id,
+      rivalBrandIds: RIVALS.map((rival) => rival.id),
+      prompts,
+      checks: own,
+      earlier: checks
+        .flat()
+        .filter((check) => check.checked_on < week && check.checked_on >= addDays(week, -3)),
+      history,
+      noise,
+    });
+    computed.set(made, stored);
+    rows.push(...stored);
   }
   return rows;
 }
