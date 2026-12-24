@@ -209,13 +209,14 @@ export const listed = (names: readonly string[]): string =>
  * (that engine's numbers split by label), prompts re-marked branded or not (the headline restarts
  * there), and every tracked brand moving the same way at once (most likely the engine, not the
  * brands). Lettered in time order. A chart of one engine shows that engine's markers and the
- * re-marked prompts; one of all engines shows them all.
+ * re-marked prompts; one of all engines shows them all. A report calls the client by its name.
  */
 export function trendMarkers(
   annotations: readonly MetricRow[],
   weeks: readonly string[],
   promptText: (promptId: string) => string | undefined,
   chartEngine: Engine | null = null,
+  client = 'the client',
 ): TrendMarker[] {
   const inRange = new Set(weeks);
   const events: { week: string; text: string }[] = [];
@@ -246,10 +247,10 @@ export function trendMarkers(
       const quote = (ids: string[]) => listed(ids.map((id) => `“${promptText(id) ?? 'a prompt'}”`));
       const parts = [
         left.length > 0
-          ? `${quote(left)} now ${left.length === 1 ? 'names' : 'name'} the client and left the headline`
+          ? `${quote(left)} now ${left.length === 1 ? 'names' : 'name'} ${client} and left the headline`
           : '',
         joined.length > 0
-          ? `${quote(joined)} no longer ${joined.length === 1 ? 'names' : 'name'} the client and joined it`
+          ? `${quote(joined)} no longer ${joined.length === 1 ? 'names' : 'name'} ${client} and joined it`
           : '',
       ].filter(Boolean);
       events.push({ week: row.week, text: `${parts.join('; ')}. The headline numbers restart here.` });

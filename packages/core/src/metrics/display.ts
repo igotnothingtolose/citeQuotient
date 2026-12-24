@@ -189,7 +189,7 @@ export const NOT_PROOF = 'This is a change on the targeted questions, not proof 
 export const VERDICT_NEEDS = `A verdict needs at least ${BEFORE_AFTER_MIN_AFTER_WEEKS} weeks of “after” data and ${BEFORE_AFTER_MIN_RUNS} runs in each window.`;
 
 /** "17 of 288 runs (5.9%)". */
-const windowWords = ({ mentions, runs }: BeforeAfterWindow, unit = ' runs'): string =>
+export const windowWords = ({ mentions, runs }: BeforeAfterWindow, unit = ' runs'): string =>
   `${formatCount(mentions)} of ${formatCount(runs)}${unit} (${formatPercent(runs === 0 ? 0 : mentions / runs)})`;
 
 /**

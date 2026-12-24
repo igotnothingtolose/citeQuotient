@@ -49,8 +49,8 @@ export function ReportTable({
   children,
 }: {
   label: string;
-  /** `proof`: the first column holds sentences; `list`: short rows, set close in print. */
-  kind?: 'proof' | 'list';
+  /** How the report's styles set its columns: `proof` for sentences in the first, `list` for short rows. */
+  kind?: string;
   children: ReactNode;
 }) {
   return (

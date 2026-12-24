@@ -1,0 +1,35 @@
+{
+  "name": "@cq/reports",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Client reports (step 13): the frozen report built from the metric layer, its words, the checks of its AI-written summary, and its A4 pages. Pure functions and React components, no I/O.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./report.css": "./src/report.css",
+    "./sample": "./src/sample.ts",
+    "./view": "./src/view/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cq/audit": "workspace:*",
+    "@cq/core": "workspace:*",
+    "@cq/evidence": "workspace:*",
+    "@cq/onboarding": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
