@@ -161,8 +161,58 @@ export const keepsFile = (type: string, size: LogoSize, dataUrl: string): boolea
 /** Whether an image may be made smaller to fit. A drawing may not: it would lose what makes it sharp. */
 export const canShrink = (type: string): boolean => type !== SVG;
 
-/** What to expect of a logo, in the prototype's words. */
-export function logoAdvice(type: string, { width, height }: LogoSize): { good: boolean; words: string } {
+/** Under this contrast a shape can hardly be told from white paper; WCAG sets no minimum for logos. */
+const FAINT = 1.5;
+
+/** What white paper shows of a pixel: its ink, a mark too faint to tell from the paper, or nothing. */
+function onPaper(red: number, green: number, blue: number, alpha: number): 'ink' | 'faint' | 'nothing' {
+  const mixed = (value: number) => 255 - ((255 - value) * alpha) / 255;
+  if (contrastOnWhite([mixed(red), mixed(green), mixed(blue)]) >= FAINT) return 'ink';
+  return alpha >= 128 ? 'faint' : 'nothing';
+}
+
+/**
+ * Whether a logo can be seen on a report's white paper (F6-14), from its pixels as a canvas gives them:
+ * more of its outline has to stand out from the paper than is lost on it. Its outline and not its area:
+ * white letters in a dark badge can be read, and dark ones on a white card. A white name beside a coloured
+ * symbol cannot, and that is the version an agency has for its dark web page.
+ */
+export function showsOnPaper(rgba: ArrayLike<number>, { width, height }: LogoSize): boolean {
+  const pixels = Array.from({ length: width * height }, (_, index) => {
+    const [red = 0, green = 0, blue = 0, alpha = 0] = [0, 1, 2, 3].map((part) => rgba[index * 4 + part]);
+    return onPaper(red, green, blue, alpha);
+  });
+  const at = (x: number, y: number) => (x < width && y < height ? pixels[y * width + x] : undefined);
+  let seen = 0;
+  let lost = 0;
+  const outline = (one: ReturnType<typeof at>, other: ReturnType<typeof at>) => {
+    if (one === other) return;
+    if (one === 'ink' || other === 'ink') seen += 1;
+    // Where a light card meets the edge of its image, nothing was drawn that could be lost.
+    else if (one && other) lost += 1;
+  };
+  for (let y = 0; y < height; y += 1)
+    for (let x = 0; x < width; x += 1) {
+      outline(at(x, y), at(x + 1, y));
+      outline(at(x, y), at(x, y + 1));
+    }
+  return seen > lost;
+}
+
+/**
+ * What to expect of a logo: whether paper shows it, null when nobody could look, then its size and shape in
+ * the prototype's words. It is advice, and the preview beside it shows the same: any logo can be kept.
+ */
+export function logoAdvice(
+  type: string,
+  { width, height }: LogoSize,
+  shows: boolean | null,
+): { good: boolean; words: string } {
+  if (shows === false)
+    return {
+      good: false,
+      words: 'Much of it is too light to show on white paper. Use the version made for light backgrounds.',
+    };
   if (type !== SVG && width < 200)
     return {
       good: false,
@@ -170,5 +220,7 @@ export function logoAdvice(type: string, { width, height }: LogoSize): { good: b
     };
   if (height > 0 && width / height < 1.2)
     return { good: false, words: 'A square logo works, but a wide wordmark reads better in report headers.' };
+  if (shows === null)
+    return { good: true, words: 'Its colours could not be checked: look at it in the report header.' };
   return { good: true, words: type === SVG ? 'Looks good.' : `Looks good: ${width} × ${height} px.` };
 }

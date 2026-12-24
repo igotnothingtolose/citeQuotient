@@ -30,7 +30,7 @@ import { createClient } from '../../../../../../../lib/supabase/server';
 import { fetchMetricWeeks } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
 import { clientOf, fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
-import { fetchBranding } from '../../../../../../../lib/workspaces/branding';
+import { fetchBranding, namesUs } from '../../../../../../../lib/workspaces/branding';
 import { WORKSPACE_MESSAGES } from '../../../../../../../lib/workspaces/messages';
 import { getPlanUsage } from '../../../../../../../lib/workspaces/plans';
 import { requireProject } from '../../../../../../../lib/workspaces/projects';
@@ -79,6 +79,7 @@ export default async function ReportsPage(props: PageProps<'/w/[workspaceId]/pro
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const ids = { workspaceId: workspace.id, projectId: project.id };
   const origin = originFrom(requestHeaders);
+  const { host } = new URL(origin);
   // Whom the next report comes from; each keeps the branding it was made with (S13-14).
   const look = clientReportBranding({
     whiteLabel: usage.whiteLabel,
@@ -105,7 +106,7 @@ export default async function ReportsPage(props: PageProps<'/w/[workspaceId]/pro
             address,
             replyTo: look.replyTo,
             path: agencyPath(look.owner === 'ours' ? workspace.name : look.name),
-            host: new URL(origin).host,
+            host,
             records: address === null ? null : await domainRecords(address),
             brandingHref: agency && canManageTeam(workspace.role) ? `/w/${workspace.id}/branding` : null,
           }}
@@ -175,7 +176,7 @@ export default async function ReportsPage(props: PageProps<'/w/[workspaceId]/pro
           !agency
             ? 'Scheduled reports for your team.'
             : usage.whiteLabel
-              ? `Scheduled reports for ${project.name} in ${look.name}’s branding, as a link and a PDF. Our product name appears nowhere in them.`
+              ? `Scheduled reports for ${project.name} in ${look.name}’s branding, as a link and a PDF. Our product name appears ${namesUs(host) ? 'only in their web address' : 'nowhere in them'}.`
               : `Scheduled reports for ${project.name}, as a link and a PDF. They carry our branding on your current plan, and yours on a paid Agency plan.`
         }
         actions={

@@ -7,7 +7,7 @@ import { originFrom } from '../../../../../lib/auth/request';
 import { reportsAddress } from '../../../../../lib/email/send';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
-import { fetchBranding } from '../../../../../lib/workspaces/branding';
+import { fetchBranding, namesUs } from '../../../../../lib/workspaces/branding';
 import { brandingValues } from '../../../../../lib/workspaces/branding-rules';
 import { fetchTeam } from '../../../../../lib/workspaces/flows';
 import { getPlanUsage } from '../../../../../lib/workspaces/plans';
@@ -50,6 +50,7 @@ export default async function BrandingPage(props: PageProps<'/w/[workspaceId]/br
   if (!team.ok) throw new Error('The team could not be read');
   const owner = team.team.members.find((member) => member.role === 'owner');
   const name = branding?.display_name ?? workspace.name;
+  const { host } = new URL(originFrom(requestHeaders));
 
   return (
     <div className="wrap">
@@ -57,7 +58,7 @@ export default async function BrandingPage(props: PageProps<'/w/[workspaceId]/br
         title="Branding"
         sub={`Set once for the workspace. ${
           usage.whiteLabel
-            ? `Every report, audit, PDF and client view link carries ${name}’s name, mark, colour and call to action, and ours appears nowhere.`
+            ? `Every report, audit, PDF and client view link carries ${name}’s name, mark, colour and call to action, and ours appears ${namesUs(host) ? 'only in the web address' : 'nowhere'}.`
             : 'The name, mark, colour and call to action of every report, audit, PDF and client view link.'
         }`}
       />
@@ -72,7 +73,7 @@ export default async function BrandingPage(props: PageProps<'/w/[workspaceId]/br
         workspaceName={workspace.name}
         ownerEmail={owner?.email ?? null}
         address={reportsAddress()}
-        host={new URL(originFrom(requestHeaders)).host}
+        host={host}
         sample={SAMPLE}
         start={brandingValues(branding)}
       />

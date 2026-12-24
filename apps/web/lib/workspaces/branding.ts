@@ -1,4 +1,5 @@
 import type { ReportSender } from '@cq/reports/branding';
+import { PRODUCT } from '@cq/ui/brand';
 import type { AppSupabase } from '../supabase/server';
 import { refused, type Done, type Failure } from './flows';
 import { WORKSPACE_MESSAGES } from './messages';
@@ -20,6 +21,12 @@ export async function fetchBranding(
   if (error) throw new Error(`Could not read the branding: ${error.message}`);
   return data;
 }
+
+/**
+ * Whether our name can be read in the address that an agency's reports open at (F6-02): the one place left
+ * for it on a plan with the agency's own branding (F6-15, S13-21), so the screens do not say "nowhere".
+ */
+export const namesUs = (host: string): boolean => host.toLowerCase().includes(PRODUCT.name.toLowerCase());
 
 const CONTEXT = 'Saving the branding';
 
