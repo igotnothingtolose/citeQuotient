@@ -6,7 +6,7 @@ import type { PeriodOption } from '../../../../../../../lib/reports/schedule';
 import { generateReportAction } from '../../../../../actions';
 import { Modal } from '../../../../../shell/dialog';
 import { Icon } from '../../../../../shell/icons';
-import { useFormDialog } from './form-dialog';
+import { useFormDialog } from '../../../../../shell/form-dialog';
 
 /** "Generate now" (F6-06): a draft of a month or a week, which nobody gets until somebody approves it. */
 export function GenerateButton({

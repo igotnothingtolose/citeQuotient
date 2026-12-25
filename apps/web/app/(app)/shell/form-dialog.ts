@@ -1,7 +1,7 @@
 'use client';
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from 'react';
-import type { FormState } from '../../../../../states';
+import type { FormState } from '../states';
 
 export const NOTHING_YET: FormState = {};
 

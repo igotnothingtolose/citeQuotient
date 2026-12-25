@@ -51,6 +51,8 @@ import { createAudit, deleteAudit, extendLink, printAgain, runAudit, trackAudit 
 import { fetchProgress } from '../lib/audits/progress';
 import { fetchAuditStart } from '../lib/audits/start';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
+import { askForPage, cancelPlan, changeAtRenewal, keepPlan, saveDetails } from '../lib/billing/flows';
+import { fetchBilling } from '../lib/billing/read';
 import {
   addRecipient,
   approveReport,
@@ -527,6 +529,55 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
     expect((await billingResponse(asMember, workspace.id)).status).toBe(403);
 
     expect((await membersResponse(asOwner, randomUUID())).status).toBe(404);
+  });
+
+  it('shows its billing to the Owner alone, who says whom the invoices are for (F8-09, F8-13, SP-05)', async () => {
+    const before = await fetchBilling(owner.supabase, workspace.id);
+    expect(before).toMatchObject({
+      subscription: { workspace_id: workspace.id, plan_id: 'trial', status: 'trialing', price_minor: null },
+      // Nobody can pay before the founders open payment.
+      offer: { currency: 'INR', payments_open: false },
+      details: null,
+      checkouts: [],
+    });
+    expect(before.prices).toContainEqual({
+      plan_id: 'starter',
+      currency: 'INR',
+      interval: 'year',
+      founding: false,
+      amount_minor: 9_999_000,
+    });
+
+    const place = { id: workspace.id, billingCountry: 'IN' };
+    const typed = { legalName: 'Test  Agency LLP', address: '4 Prabhat Road, Pune', state: '27' };
+    expect(await saveDetails(owner.supabase, place, { ...typed, gstin: '27aakfn4821m1zv' })).toMatchObject({
+      ok: true,
+    });
+    expect((await fetchBilling(owner.supabase, workspace.id)).details).toMatchObject({
+      legal_name: 'Test Agency LLP',
+      address: '4 Prabhat Road, Pune',
+      state: '27',
+      gstin: '27AAKFN4821M1ZV',
+      gstin_status: 'unchecked',
+    });
+
+    const starter = { kind: 'subscribe', planId: 'starter', interval: 'month' };
+    const notPaying = { ok: false, error: WORKSPACE_MESSAGES.subscriptionNotActive };
+    expect(await askForPage(owner.supabase, workspace.id, starter)).toEqual({
+      ok: false,
+      error: WORKSPACE_MESSAGES.paymentsClosed,
+    });
+    expect(await changeAtRenewal(owner.supabase, workspace.id, starter)).toEqual(notPaying);
+    expect(await cancelPlan(owner.supabase, workspace.id, 'Too expensive')).toEqual(notPaying);
+    expect(await keepPlan(owner.supabase, workspace.id)).toEqual(notPaying);
+
+    // An Admin runs the workspace, not its billing (FD-15).
+    const notOwner = { ok: false, error: WORKSPACE_MESSAGES.notOwner };
+    await expect(fetchBilling(admin.supabase, workspace.id)).rejects.toThrow('Only the workspace Owner');
+    expect((await admin.supabase.from('billing_details').select('legal_name')).data).toEqual([]);
+    expect(await saveDetails(admin.supabase, place, { ...typed, gstin: '' })).toEqual(notOwner);
+    expect(await askForPage(admin.supabase, workspace.id, starter)).toEqual(notOwner);
+    expect(await cancelPlan(admin.supabase, workspace.id, '')).toEqual(notOwner);
   });
 
   it('lets Owners and Admins set roles and remove people, never the Owner; Members neither (SP-04)', async () => {

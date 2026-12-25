@@ -1,25 +1,26 @@
+import { isLive } from '@cq/billing';
 import { daysLeft } from '@cq/core';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { planChoices } from '../../../../../lib/billing/choices';
+import { fetchBilling, placeOf } from '../../../../../lib/billing/read';
+import { pagePanel, planStanding } from '../../../../../lib/billing/standing';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
-import { countryName } from '../../../../../lib/workspaces/countries';
-import {
-  currencyFor,
-  fetchPlans,
-  getPlanUsage,
-  planPrice,
-  signupPlans,
-} from '../../../../../lib/workspaces/plans';
+import { fetchPlans, getPlanUsage, planDay, type WorkspaceUsage } from '../../../../../lib/workspaces/plans';
 import { canManageBilling } from '../../../../../lib/workspaces/roles';
-import { NoAccess, PageHead } from '../../../shell/parts';
+import { NoAccess, Notice, PageHead } from '../../../shell/parts';
+import { DetailsCard, detailsForm, PaymentPanel, PlanCard } from './cards';
+import { ChoosePlan } from './change-plan';
 import { UsageCard } from './usage-card';
 
 export const metadata: Metadata = { title: 'Usage and billing' };
 
 /**
- * Usage and billing: the Owner's page (SP-04), with the usage meter (F8-07) and the plan. A trial or
- * pilot shows the plans to move to, as the prototype's trial billing page does.
+ * Usage and billing (step 15; F8-07 to F8-13): the Owner's page (SP-04), with the usage meter, the plan and
+ * how it is paid, and who the invoices are made out to. A workspace that pays for no plan now, on a trial or
+ * after one stopped, sees the plans to choose from first, as the prototype's trial billing page does.
  */
 export default async function BillingPage(props: PageProps<'/w/[workspaceId]/billing'>) {
   const { workspaceId } = await props.params;
@@ -31,40 +32,33 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
       </NoAccess>
     );
   }
-  const [usage, plans] = await Promise.all([getPlanUsage(workspace.id), fetchPlans(await createClient())]);
-  const agency = workspace.type === 'agency';
-  const currency = currencyFor(workspace.billingCountry, plans);
-  const current = plans.find((plan) => plan.id === usage.planId);
-  const timed = usage.kind === 'trial' || usage.kind === 'pilot';
+  const supabase = await createClient();
+  const [usage, plans, billing] = await Promise.all([
+    getPlanUsage(workspace.id),
+    fetchPlans(supabase),
+    fetchBilling(supabase, workspace.id),
+  ]);
   const now = new Date();
+  const { offer, subscription, details, checkouts } = billing;
+  const place = placeOf(workspace.billingCountry, billing);
+  const choices = planChoices({
+    type: workspace.type,
+    plans,
+    prices: billing.prices,
+    offer,
+    subscription,
+    used: usage.used,
+    place,
+    now,
+  });
 
-  const meter = <UsageCard usage={usage} agency={agency} now={now} />;
+  const meter = <UsageCard usage={usage} agency={workspace.type === 'agency'} now={now} />;
+  const detailsCard = <DetailsCard workspace={workspace} billing={billing} place={place} />;
+  const panel = <PaymentPanel panel={pagePanel(checkouts, plans, now)} />;
 
-  const details = (
-    <section className="card">
-      <div className="card-h">
-        <div className="t">
-          <h3>Billing details</h3>
-          <p>The billing country decides the currency and the tax on invoices.</p>
-        </div>
-      </div>
-      <dl className="kv">
-        <dt>Workspace</dt>
-        <dd>{workspace.name}</dd>
-        <dt>Billing country</dt>
-        <dd>{countryName(workspace.billingCountry)}</dd>
-        <dt>Currency</dt>
-        <dd>{currency}</dd>
-        <dt>Invoices</dt>
-        <dd>None yet</dd>
-      </dl>
-    </section>
-  );
-
-  if (!usage.planId) {
+  if (!usage.planId || !subscription) {
     return (
-      <div className="wrap">
-        <PageHead title="Usage and billing" sub="Your plan, usage this period and invoices." />
+      <Page title="Usage and billing" sub="Your plan, usage this period and invoices.">
         <div className="grid g2">
           <section className="card">
             <div className="card-h">
@@ -81,98 +75,99 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
               </Link>
             </div>
           </section>
-          {details}
+          {detailsCard}
         </div>
-      </div>
+      </Page>
     );
   }
 
-  if (timed) {
-    const name = usage.kind === 'trial' ? 'trial' : 'pilot';
-    const sub =
-      usage.ended || !usage.endsAt
-        ? `Your ${name} has ended. Tracking is paused; your projects and prompts are kept for when you choose a plan.`
-        : `${dayCount(daysLeft(usage.endsAt, now))} left in your ${name}. Your projects and prompts stay when you choose a plan.`;
+  const paying = subscription.price_minor !== null && isLive(subscription.status);
+  if (!paying && usage.kind !== 'custom') {
+    const { title, sub } = choosing(usage, now);
     return (
-      <div className="wrap">
-        <PageHead title="Choose a plan" sub={sub} />
-        <PlansToMoveTo plans={signupPlans(plans, workspace.type)} currency={currency} />
-        <div className="callout mt16 small">
-          <b>Payment is not open yet.</b> To move to a paid plan now, <Link href="/contact">write to us</Link>
-          .
-        </div>
+      <Page title={title} sub={sub}>
+        {panel}
+        <ChoosePlan
+          workspaceId={workspace.id}
+          plans={choices}
+          start={{ planId: subscription.price_minor === null ? null : subscription.plan_id, interval: null }}
+          open={offer.payments_open}
+          details={details ? null : detailsForm(workspace, billing)}
+        />
+        {offer.payments_open ? null : (
+          <div className="callout mt16 small">
+            <b>Payment is not open yet.</b> To move to a paid plan now,{' '}
+            <Link href="/contact">write to us</Link>.
+          </div>
+        )}
         <div className="grid g2 mt16">
           {meter}
-          {details}
+          {detailsCard}
         </div>
-      </div>
+      </Page>
     );
   }
 
-  const price = current ? planPrice(current, currency) : null;
+  const byLink = offer.currency === 'INR' ? choices.find((choice) => choice.byLink)?.byLink : undefined;
   return (
-    <div className="wrap">
-      <PageHead title="Usage and billing" sub="Your plan, usage this period and invoices." />
+    <Page title="Usage and billing" sub="Your plan, usage this period and invoices.">
+      {panel}
       <div className="grid g2">
         {meter}
         <div className="stack">
-          <section className="card">
-            <div className="card-h">
-              <div className="t">
-                <h3>Plan</h3>
-              </div>
-            </div>
-            <div className="row between">
-              <div>
-                <b style={{ font: '600 22px var(--fd)' }}>{usage.planName}</b>
-                {price ? (
-                  <p className="small muted">
-                    {price.amount}
-                    {price.per}
-                    {price.tax ? ` ${price.tax}` : ''}
-                  </p>
-                ) : null}
-              </div>
-              <span className="pill p-up">Active</span>
-            </div>
-          </section>
-          {details}
+          <PlanCard
+            workspaceId={workspace.id}
+            standing={planStanding({ subscription, plans, checkouts, place, now })}
+            plans={choices}
+            current={{ planId: subscription.plan_id, interval: subscription.interval }}
+            rupees={offer.currency === 'INR'}
+          />
+          {detailsCard}
         </div>
       </div>
-    </div>
+      {byLink && workspace.type === 'agency' ? (
+        <div className="mt16">
+          <Notice tone="info" icon="info">
+            <b>About Agency Growth in INR.</b> {byLink.why} Annual prepay, or a monthly invoice with a payment
+            link, avoids that.
+          </Notice>
+        </div>
+      ) : null}
+    </Page>
   );
 }
 
+const Page = ({ title, sub, children }: { title: string; sub: string; children: ReactNode }) => (
+  <div className="wrap">
+    <PageHead title={title} sub={sub} />
+    {children}
+  </div>
+);
+
 const dayCount = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
 
-function PlansToMoveTo({
-  plans,
-  currency,
-}: {
-  plans: Parameters<typeof signupPlans>[0];
-  currency: ReturnType<typeof currencyFor>;
-}) {
-  return (
-    <div className={`grid ${plans.length > 2 ? 'g4' : 'g2'}`}>
-      {plans.map((plan) => {
-        const price = planPrice(plan, currency);
-        return (
-          <div key={plan.id} className="plancard" style={{ cursor: 'default' }}>
-            <b>{plan.name}</b>
-            <span className="pr">
-              {price.amount}
-              <small>{price.per}</small>
-            </span>
-            <span className="small muted">{plan.blurb}</span>
-            <ul>
-              {plan.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-            {price.tax ? <span className="small muted">{price.tax}</span> : null}
-          </div>
-        );
-      })}
-    </div>
-  );
+/** What a workspace that pays for no plan now is told above the plans. */
+function choosing(usage: WorkspaceUsage, now: Date): { readonly title: string; readonly sub: string } {
+  const title = 'Choose a plan';
+  if (usage.kind === 'free')
+    return {
+      title: 'Usage and billing',
+      sub: `You’re on ${usage.planName}. A paid plan adds tracking every week.`,
+    };
+  const kept = usage.closesAt ? `Your data is kept until ${planDay(usage.closesAt)}` : 'Your data is kept';
+  if (usage.status === 'paused')
+    return {
+      title,
+      sub: `Tracking is paused${usage.pausedAt ? ` since ${planDay(usage.pausedAt)}` : ''}: the renewal of ${usage.planName} was not paid. ${kept}; choose a plan to go on where you stopped.`,
+    };
+  if (usage.status === 'cancelled')
+    return { title, sub: `${usage.planName} has ended. ${kept}; choose a plan to go on where you stopped.` };
+  const name = usage.kind === 'pilot' ? 'pilot' : 'trial';
+  return {
+    title,
+    sub:
+      usage.ended || !usage.endsAt
+        ? `Your ${name} has ended. Tracking is paused; your projects and prompts are kept for when you choose a plan.`
+        : `${dayCount(daysLeft(usage.endsAt, now))} left in your ${name}. Your projects and prompts stay when you choose a plan.`,
+  };
 }

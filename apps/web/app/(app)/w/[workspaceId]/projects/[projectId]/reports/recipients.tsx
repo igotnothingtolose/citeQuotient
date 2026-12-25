@@ -8,7 +8,7 @@ import { recipientAction } from '../../../../../actions';
 import { Modal } from '../../../../../shell/dialog';
 import { Icon } from '../../../../../shell/icons';
 import type { FormState } from '../../../../../states';
-import { NOTHING_YET, sendForm } from './form-dialog';
+import { NOTHING_YET, sendForm } from '../../../../../shell/form-dialog';
 
 /** Somebody on the list as the page shows them. */
 export interface ListedRecipient extends Pick<Recipient, 'id' | 'email' | 'name' | 'note' | 'time_zone'> {
