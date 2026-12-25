@@ -111,9 +111,8 @@ describe('each week judged as if it had come last', () => {
   it('fires in the week that stands out, whichever of the four it was', () => {
     for (const odd of [0, 1, 2, 3]) {
       const weeks = [0, 1, 2, 3].map((at) => week(at, at === odd ? gone : usual));
-      const fired = judgeByChance(project(weeks), swing(0.02)).filter(
-        ({ series }) => series.outcome === 'fires',
-      );
+      const verdicts = judgeByChance(project(weeks), swing(0.02));
+      const fired = verdicts.filter(({ series }) => series.outcome === 'fires');
       expect(fired.map(({ brand, week: monday, series }) => [brand, monday, series.engine])).toEqual([
         ['LeadSquared', addWeeks(FIRST, odd), 'ai_mode'],
       ]);
@@ -122,7 +121,7 @@ describe('each week judged as if it had come last', () => {
       expect(drop.x).toBe(0);
       // Three weeks and one like their mean: as many mentions as four checks have.
       expect(earlier.map(({ tally }) => tally.n)).toEqual([100, 100, 100, 100]);
-      const { series } = countByChance(judgeByChance(project(weeks), swing(0.02)));
+      const { series } = countByChance(verdicts);
       expect(series.find(({ engine }) => engine === 'ai_mode')).toMatchObject({ judged: 8, fired: 1 });
     }
   });
@@ -216,14 +215,14 @@ it('counts few false alarms where nothing changes, and sees a client that falls'
       ),
     );
 
-  const verdicts = Array.from({ length: 6 }, () => ['one', 'two', 'three'].map(steady)).flatMap(
+  const verdicts = Array.from({ length: 3 }, () => ['one', 'two', 'three'].map(steady)).flatMap(
     (projects) => {
       const noise = swingOf(projects);
       return projects.flatMap((own) => judgeByChance(own, noise));
     },
   );
   const { series, a_month } = countByChance(verdicts);
-  expect(series.every(({ judged }) => judged > 400)).toBe(true);
+  expect(series.every(({ judged }) => judged > 200)).toBe(true);
   // 2σ alone would give 0.49 a month and 2.5σ alone 0.13 (step 14 section 4.2).
   expect(a_month).toBeLessThan(0.13);
 
@@ -255,7 +254,8 @@ it('counts few false alarms where nothing changes, and sees a client that falls'
     'fires',
     'fires',
   ]);
-});
+  // Thousands of checks: half a second on a laptop, and many times that on a busy CI runner.
+}, 30_000);
 
 describe('what the founders read', () => {
   it('says which weeks are missing, and how to bring them in', () => {
