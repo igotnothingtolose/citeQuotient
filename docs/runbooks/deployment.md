@@ -278,8 +278,6 @@ Customers in India pay in rupees and customers abroad in dollars, both through R
 
 A webhook that is not answered for a day is switched off by Razorpay, which writes to the alert email. Nothing is lost by it: the worker asks Razorpay about every open payment itself, and compares every night. Switch the webhook on again in the Dashboard.
 
-If the account is ever changed for another one, the prices we made in the old one do not exist in the new one: empty the table `provider_plans` on that environment, and the worker makes them again.
-
 ### Deploying staging (after the founders approve the step)
 
 Once per machine: install the CLI (`brew install railway`); a founder signs in with `railway login`; then run `railway link` and choose the `citequotient` project and its `staging` environment.
