@@ -119,7 +119,6 @@ describe('step 15 section 5: the usage meter', () => {
   it('shows the sample’s rows for Agency Starter on day 18 of 30', () => {
     const rows = meterRows(
       {
-        planName: 'Agency Starter',
         planKind: 'paid',
         agency: true,
         period,

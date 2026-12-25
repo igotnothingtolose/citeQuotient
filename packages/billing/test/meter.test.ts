@@ -4,7 +4,6 @@ import { meterRows, periodFrom, type MeterInput, type MeterKind } from '../src/i
 const { start, end } = periodFrom('2026-11-21', 'month');
 const day18 = new Date('2026-12-08T06:00:00Z');
 const starter: MeterInput = {
-  planName: 'Agency Starter',
   planKind: 'paid',
   agency: true,
   period: { start: start.toISOString(), end: end.toISOString() },
@@ -58,7 +57,6 @@ describe('the usage meter (F8-07, F8-08)', () => {
 
   it('words a brand’s plan for a brand', () => {
     const brand = {
-      planName: 'Brand',
       agency: false,
       limits: { projects: 1, prompts: 25, daily_prompts: 0, audits: 0 },
     };

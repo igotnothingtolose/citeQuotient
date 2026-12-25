@@ -17,7 +17,6 @@ import {
 export type MeterKind = LimitKind | 'answers';
 
 export interface MeterInput {
-  readonly planName: string;
   readonly planKind: PlanKind;
   readonly agency: boolean;
   readonly period: { readonly start: string; readonly end: string };
