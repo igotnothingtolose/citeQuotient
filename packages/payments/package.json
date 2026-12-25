@@ -1,0 +1,23 @@
+{
+  "name": "@cq/payments",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The payment providers (step 15): one interface, Razorpay behind it, and what its webhooks say.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fake": "./src/fake.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cq/billing": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

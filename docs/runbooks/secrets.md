@@ -10,7 +10,7 @@ Least privilege: a service is given a variable only from the step that builds wh
 
 `always` = every environment, local included; `deployed` = staging and production, optional locally; `optional` = never required; **never** = in staging and production the service refuses to boot if it is set; — = not read.
 
-### Today (step 14)
+### Today (step 15)
 
 | Variable                                                                 | web (Vercel)           | worker (Railway)                  | pingback (Railway)          | renderer (Railway)          |
 | ------------------------------------------------------------------------ | ---------------------- | --------------------------------- | --------------------------- | --------------------------- |
@@ -36,6 +36,8 @@ Least privilege: a service is given a variable only from the step that builds wh
 | `SLACK_CLIENT_SECRET`                                                    | optional (step 14)     | **never**                         | **never**                   | **never**                   |
 | `SLACK_SIGNING_SECRET`                                                   | **never**              | **never**                         | optional (step 14)          | **never**                   |
 | `TOKEN_ENCRYPTION_KEY`                                                   | optional (step 14)     | optional (step 14)                | **never**                   | **never**                   |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`                                 | **never**              | optional (step 15)                | **never**                   | **never**                   |
+| `RAZORPAY_WEBHOOK_SECRET`                                                | **never**              | **never**                         | optional (step 15)          | **never**                   |
 | `TEST_ROUTES_TOKEN`                                                      | optional               | —                                 | optional                    | optional                    |
 | `PORT`                                                                   | —                      | —                                 | optional (Railway sets it)  | 8090                        |
 | `SUPABASE_SERVICE_ROLE_KEY`                                              | **never**              | —                                 | —                           | **never**                   |
@@ -60,6 +62,8 @@ From step 13 the worker emails client reports through Resend. It reads `RESEND_A
 
 From step 14 an agency can have its alerts posted in its Slack, through a Slack app of ours. The web app reads `SLACK_CLIENT_ID` and `SLACK_CLIENT_SECRET` to connect a workspace, and encrypts the token Slack gives it with `TOKEN_ENCRYPTION_KEY` before it stores it; the worker holds the same key, opens the token when an alert is due, and posts. No other service may hold the two secrets, and no signed-in person can read a token, encrypted as it is. The pingback service reads `SLACK_SIGNING_SECRET`, with which Slack signs what it tells `https://<pingback address>/slack/events`: that a workspace removed the app or took its token back. Without the web app's three, the Alerts page says that Slack is not set up and alerts go by email; without the key on the worker they go by email too; without the signing secret the route answers 404, and the worker finds out when it next posts. `docs/runbooks/deployment.md` sets the app up ("Slack for alerts"). Alerts by email go out through Resend with the two variables above, from `alerts@` at the same domain.
 
+From step 15 customers pay through Razorpay (FD-09). The worker alone holds `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`, because they can take and refund money: the web app files what somebody wants to pay for, and the worker opens Razorpay's page for it. The pingback service reads `RAZORPAY_WEBHOOK_SECRET`, with which Razorpay signs what it tells `https://<pingback address>/razorpay/events`; only ids go on from there, and the worker reads the rest from Razorpay itself. The key's id says which mode it is for: the worker takes no payment with a live key outside production, or with a test key in it. Without the two keys the billing page says that payment is not open; without the webhook's secret the route answers 404, and the worker finds out about a payment by asking. `docs/runbooks/deployment.md` sets them up ("Payments").
+
 ### Planned
 
 | Variable                                    | Planned use                                                                                                   |
@@ -79,6 +83,8 @@ Locally every service reads the one `.env.local` at the repository root, so it m
 - `VERCEL_AUTOMATION_BYPASS_SECRET`: Vercel makes it (Project → Settings → Deployment Protection → Protection Bypass for Automation).
 - `RESEND_WEBHOOK_SECRET`: Resend makes it (Webhooks → the webhook → Signing Secret).
 - `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `SLACK_SIGNING_SECRET`: Slack makes them (api.slack.com/apps → the app → Basic Information → App Credentials).
+- `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`: Razorpay makes them (Dashboard → Account & Settings → API Keys), one pair in Test Mode and one in Live Mode. The secret is shown once.
+- `RAZORPAY_WEBHOOK_SECRET`: `openssl rand -hex 32`, entered in Razorpay's webhook and on the pingback service.
 - `TOKEN_ENCRYPTION_KEY`: `openssl rand -base64 32` (exactly 32 bytes), the same value on the web app and the worker. Changing it makes the stored Slack tokens unreadable: every workspace falls back to email, is told so, and connects its Slack again.
 - Each environment gets its own values. Staging and production never share a secret.
 
