@@ -165,7 +165,12 @@ export interface BilledTerms {
   readonly collection?: Collection;
   readonly mandate?: string | null;
   readonly cancelled?: boolean;
-  readonly next?: { readonly plan: string; readonly interval: Interval; readonly founding?: boolean };
+  readonly next?: {
+    readonly plan: string;
+    readonly interval: Interval;
+    readonly founding?: boolean;
+    readonly priceMinor?: number;
+  };
   readonly pastDueSince?: Date;
 }
 
@@ -191,14 +196,16 @@ export async function billWorkspace(tx: Tx, workspaceId: string, terms: BilledTe
     insert into public.subscriptions (
       workspace_id, plan_id, status, currency, interval, price_minor, founding, founding_until, started_at,
       period_start, period_end, anchor_day, paid_until, collection, provider, provider_subscription_id,
-      cancel_at_period_end, next_plan_id, next_interval, next_founding, past_due_since, paused_at, closes_at
+      cancel_at_period_end, next_plan_id, next_interval, next_founding, next_price_minor, past_due_since,
+      paused_at, closes_at
     )
     values (
       ${workspaceId}, ${plan}, ${status}, ${currency}, ${interval}, ${priceMinor}, ${foundingUntil !== null},
       ${foundingUntil}, ${period.start}, ${period.start}, ${period.end}, ${anchor},
       ${late ? period.start : period.end}, ${collection}, ${providerFor(currency)},
       ${collection === 'auto' ? mandate : null}, ${cancelled}, ${next?.plan ?? null}, ${next?.interval ?? null},
-      ${next ? (next.founding ?? false) : null}, ${late}, ${pausedAt},
+      ${next ? (next.founding ?? false) : null}, ${next ? (next.priceMinor ?? 999_900) : null}, ${late},
+      ${pausedAt},
       ${stoppedAt && closesAt(stoppedAt)}
     )
     on conflict (workspace_id) do update set
@@ -210,8 +217,60 @@ export async function billWorkspace(tx: Tx, workspaceId: string, terms: BilledTe
       provider = excluded.provider, provider_subscription_id = excluded.provider_subscription_id,
       cancel_at_period_end = excluded.cancel_at_period_end, next_plan_id = excluded.next_plan_id,
       next_interval = excluded.next_interval, next_founding = excluded.next_founding,
-      past_due_since = excluded.past_due_since, paused_at = excluded.paused_at, closes_at = excluded.closes_at`;
+      next_price_minor = excluded.next_price_minor, past_due_since = excluded.past_due_since, paused_at = excluded.paused_at, closes_at = excluded.closes_at`;
   return period;
+}
+
+/** Our own company's details and this year's Letter of Undertaking, as the founders enter them (step 15). */
+export async function fillSeller(tx: Tx, state = '09'): Promise<void> {
+  await tx`
+    insert into public.seller_details (legal_name, address, state, gstin, sac, email)
+    values ('Example Software Private Limited', '1 Example Road, Lucknow', ${state},
+            ${state + 'AAAAA0000A1Z5'}, '998314', 'billing@example.com')
+    on conflict (only_one) do update set state = excluded.state, gstin = excluded.gstin`;
+  await tx`insert into public.seller_luts (financial_year, arn)
+           values (private.financial_year(private.billing_day(now())), 'AD0900000000000')
+           on conflict (financial_year) do nothing`;
+}
+
+/** Payment is open to everybody, and the workspace has given its billing details. */
+export async function openPayments(tx: Tx, workspaceId: string): Promise<void> {
+  await fillSeller(tx);
+  await tx`insert into public.ops_flags (key) values ('payments_open') on conflict (key) do nothing`;
+  await tx`
+    insert into public.billing_details (workspace_id, legal_name, address, state)
+    select w.id, w.name || ' LLP', '4 Example Lane, Pune', case when w.billing_country = 'IN' then '27' end
+    from public.workspaces w where w.id = ${workspaceId}
+    on conflict (workspace_id) do nothing`;
+}
+
+/** A first payment as the worker leaves it: the page that took it, its mandate, and what Razorpay said. */
+export async function fillBilling(tx: Tx, workspaceId: string): Promise<void> {
+  await openPayments(tx, workspaceId);
+  const { start, end } = periodFrom(dayOf(new Date()), 'month');
+  const id = randomUUID().slice(0, 12);
+  await tx`update public.founding_places set workspace_id = ${workspaceId}, held_until = now() + interval '1 hour'
+           where place = (select max(f.place) from public.founding_places f where f.workspace_id is null)`;
+  const [checkout] = await tx<{ id: string }[]>`
+    insert into public.checkouts (workspace_id, kind, plan_id, interval, founding, currency, state, price_minor,
+                                  collection, net_minor, tax_minor, total_minor, renews_minor, period_start,
+                                  period_end, anchor_day, description, provider, mandate_id, url, expires_at,
+                                  opened_at, settled_at, mandate_state)
+    values (${workspaceId}, 'subscribe', 'starter', 'month', false, 'INR', 'done', 999900, 'auto', 999900, 179982,
+            1179882, 1179882, ${start}, ${end}, 1, 'Agency Starter', 'razorpay', ${`sub_${id}`},
+            'https://rzp.example/i/1', now(), now(), now(), 'live')
+    returning id`;
+  await tx`
+    insert into public.payments (workspace_id, checkout_id, kind, plan_id, interval, founding, description,
+                                 period_start, period_end, currency, tax_treatment, net_minor, cgst_minor,
+                                 sgst_minor, igst_minor, total_minor, provider, provider_payment_id, method_label,
+                                 paid_at)
+    values (${workspaceId}, ${checkout!.id}, 'subscribe', 'starter', 'month', false, 'Agency Starter', ${start},
+            ${end}, 'INR', 'igst', 999900, 0, 0, 179982, 1179882, 'razorpay', ${`pay_${id}`}, 'UPI', now())`;
+  await tx`insert into public.provider_prices (plan_id, currency, interval, amount_minor, provider_price_id)
+           values ('starter', 'INR', 'month', 1179882, ${`plan_${id}`}) on conflict do nothing`;
+  await tx`insert into public.webhook_events (id, type, occurred_at, mandate_id)
+           values (${`evt_${id}`}, 'subscription.charged', now(), ${`sub_${id}`})`;
 }
 
 /** A guided-setup check the person filed, as the web app files it (step 07): its id. */

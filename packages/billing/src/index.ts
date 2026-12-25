@@ -11,6 +11,7 @@ export * from './numbers';
 export * from './prices';
 export * from './founding';
 export * from './change';
+export * from './checkout';
 export * from './renewal';
 export * from './overdue';
 export * from './status';

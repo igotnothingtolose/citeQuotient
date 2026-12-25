@@ -1,10 +1,16 @@
 import { readFileSync } from 'node:fs';
 import {
+  CHECKOUT_KINDS,
+  CHECKOUT_PROBLEMS,
+  CHECKOUT_STATES,
   COLLECTIONS,
   CURRENCIES,
+  GSTIN_STATUSES,
   INTERVALS,
+  MANDATE_LIVES,
   PROVIDERS as BILLING_PROVIDERS,
   SUBSCRIPTION_STATUSES,
+  TAX_TREATMENTS,
 } from '@cq/billing';
 import { LEGAL_DOCUMENTS } from '@cq/config/legal';
 import {
@@ -147,10 +153,13 @@ const STEP_14_WORKSPACE = [
 ];
 
 /** Step 15's billing: what each workspace is on and pays (F8). */
-const STEP_15_WORKSPACE = ['subscriptions'];
+const STEP_15_WORKSPACE = ['billing_details', 'checkouts', 'founding_places', 'payments', 'subscriptions'];
 
-/** Step 15's annual and founding prices, the same for everyone (F8-11, F8-20). */
-const STEP_15_SHARED = ['plan_prices'];
+/**
+ * Step 15's annual and founding prices, the same for everyone (F8-11, F8-20), our own company's details, and
+ * what the worker keeps of the payment provider: its prices and its messages.
+ */
+const STEP_15_SHARED = ['plan_prices', 'provider_prices', 'seller_details', 'seller_luts', 'webhook_events'];
 
 const SHARED = [
   ...STEP_04_SHARED,
@@ -335,6 +344,12 @@ describe('the schema (steps 03 to 15)', () => {
     expect(schema.billingInterval.enumValues).toEqual([...INTERVALS]);
     expect(schema.billingProvider.enumValues).toEqual([...BILLING_PROVIDERS]);
     expect(schema.billingCollection.enumValues).toEqual([...COLLECTIONS]);
+    expect(schema.checkoutKind.enumValues).toEqual([...CHECKOUT_KINDS]);
+    expect(schema.checkoutState.enumValues).toEqual([...CHECKOUT_STATES]);
+    expect(schema.checkoutProblem.enumValues).toEqual([...CHECKOUT_PROBLEMS]);
+    expect(schema.mandateLife.enumValues).toEqual([...MANDATE_LIVES]);
+    expect(schema.taxTreatment.enumValues).toEqual([...TAX_TREATMENTS]);
+    expect(schema.gstinStatus.enumValues).toEqual([...GSTIN_STATUSES]);
   });
 
   it('holds plans as data: prices in minor units per currency, limits, and the kinds from @cq/core (F8-20)', () => {

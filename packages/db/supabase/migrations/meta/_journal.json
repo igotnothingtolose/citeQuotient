@@ -421,6 +421,27 @@
       "when": 1798177205598,
       "tag": "20261225054005_billing_access",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1798178655534,
+      "tag": "20261225060415_checkouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1798178781305,
+      "tag": "20261225060621_checkouts_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1798179136132,
+      "tag": "20261225061216_admin_billing",
+      "breakpoints": true
     }
   ]
 }

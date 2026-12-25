@@ -1,5 +1,15 @@
 import type { AuditReport, AuditTimes, ReportBranding, WorkspaceBranding } from '@cq/audit';
-import type { Collection, Currency, Interval, SubscriptionStatus } from '@cq/billing';
+import type {
+  CheckoutKind,
+  CheckoutProblem,
+  CheckoutState,
+  Collection,
+  Currency,
+  GstinStatus,
+  Interval,
+  SubscriptionStatus,
+  TaxTreatment,
+} from '@cq/billing';
 import type { LegalDocument } from '@cq/config/legal';
 import type {
   AlertCadence,
@@ -187,10 +197,100 @@ export type SubscriptionRow = {
   next_plan_id: string | null;
   next_interval: Interval | null;
   next_founding: boolean | null;
+  next_price_minor: number | null;
   past_due_since: string | null;
   paused_at: string | null;
   closes_at: string | null;
   updated_at: string;
+};
+
+/** Whom a workspace's invoices are made out to (step 15, F8-09); its country is the workspace's own. */
+export type BillingDetailsRow = {
+  workspace_id: string;
+  legal_name: string;
+  address: string;
+  /** The state's GST code; null outside India. */
+  state: string | null;
+  gstin: string | null;
+  gstin_status: GstinStatus | null;
+  updated_at: string;
+};
+
+/** Our own company, as every invoice names it. */
+export type SellerDetailsRow = {
+  legal_name: string;
+  address: string;
+  state: string;
+  gstin: string;
+  sac: string;
+  email: string;
+};
+
+/** A financial year's Letter of Undertaking, which an export's invoice quotes. */
+export type SellerLutRow = { financial_year: string; arn: string };
+
+/** What the Owner asked to pay for and what became of it (step 15 section 4.2). */
+export type CheckoutRow = {
+  id: string;
+  workspace_id: string;
+  kind: CheckoutKind;
+  plan_id: string;
+  interval: Interval;
+  founding: boolean;
+  currency: Currency;
+  requested_at: string;
+  state: CheckoutState;
+  problem: CheckoutProblem | null;
+  price_minor: number | null;
+  collection: Collection | null;
+  net_minor: number | null;
+  tax_minor: number | null;
+  total_minor: number | null;
+  renews_minor: number | null;
+  period_start: string | null;
+  period_end: string | null;
+  description: string | null;
+  /** Razorpay's page, once the worker has opened it. */
+  url: string | null;
+  expires_at: string | null;
+  opened_at: string | null;
+  settled_at: string | null;
+};
+
+/** A payment as the Owner sees it: without the provider's ids and fees. */
+export type PaymentRow = {
+  id: string;
+  workspace_id: string;
+  applied: boolean;
+  kind: CheckoutKind;
+  plan_id: string;
+  interval: Interval;
+  founding: boolean;
+  description: string;
+  period_start: string;
+  period_end: string;
+  currency: Currency;
+  tax_treatment: TaxTreatment;
+  net_minor: number;
+  cgst_minor: number;
+  sgst_minor: number;
+  igst_minor: number;
+  total_minor: number;
+  method_label: string;
+  refunded_minor: number;
+  paid_at: string;
+};
+
+/** billing_offer: whether this workspace can pay, in which currency, and at which prices. */
+export type BillingOfferRow = {
+  payments_open: boolean;
+  currency: Currency;
+  /** Our own state, which decides an Indian customer's tax; null until the founders have entered it. */
+  seller_state: string | null;
+  founding: boolean;
+  /** For a workspace that took a founding place: the day its price ends. */
+  founding_until: string | null;
+  founding_left: number;
 };
 
 /** admin_workspaces: a workspace as the founders' /admin lists it, with its Owner (step 07 section 4.6). */
@@ -1281,6 +1381,12 @@ export type Database = {
       plans: ReadOnly<PlanRow>;
       plan_prices: ReadOnly<PlanPriceRow>;
       subscriptions: ReadOnly<SubscriptionRow>;
+      /** Step 15: billing is the Owner's to read, and the functions' and the worker's to write. */
+      billing_details: ReadOnly<BillingDetailsRow>;
+      seller_details: ReadOnly<SellerDetailsRow>;
+      seller_luts: ReadOnly<SellerLutRow>;
+      checkouts: ReadOnly<CheckoutRow>;
+      payments: ReadOnly<PaymentRow>;
       members: {
         Row: MemberRow;
         /** People join only through create_workspace and accept_invite. */
@@ -1460,6 +1566,46 @@ export type Database = {
       /** The Owner's first plan: the 14-day trial or the Free plan (paid plans start with payment). */
       choose_plan: { Args: { p_workspace_id: string; p_plan_id: string }; Returns: WorkspaceRow };
       plan_usage: { Args: { p_workspace_id: string }; Returns: (PlanUsageRow & PlanStandingRow)[] };
+      /** Step 15, the Owner's: whom the invoices are made out to, and what they can buy. */
+      save_billing_details: {
+        Args: {
+          p_workspace_id: string;
+          p_legal_name: string;
+          p_address: string;
+          p_state: string | null;
+          p_gstin: string | null;
+        };
+        Returns: undefined;
+      };
+      billing_offer: { Args: { p_workspace_id: string }; Returns: BillingOfferRow[] };
+      /** How many of the 25 founding places are left, for anybody. */
+      founding_places_left: { Args: Record<PropertyKey, never>; Returns: number };
+      /** Files what to pay for; the worker opens the page. Returns the checkout's id. */
+      request_checkout: {
+        Args: {
+          p_workspace_id: string;
+          p_kind: CheckoutKind;
+          p_plan_id?: string | null;
+          p_interval?: Interval | null;
+        };
+        Returns: string;
+      };
+      change_plan_at_renewal: {
+        Args: { p_workspace_id: string; p_plan_id: string; p_interval: Interval };
+        Returns: undefined;
+      };
+      cancel_subscription: {
+        Args: { p_workspace_id: string; p_reason: string | null };
+        Returns: undefined;
+      };
+      keep_subscription: { Args: { p_workspace_id: string }; Returns: undefined };
+      /** Founders only (step 15): our own details, each year's Letter of Undertaking, and payment itself. */
+      save_seller_details: {
+        Args: { p_legal_name: string; p_address: string; p_gstin: string; p_sac: string; p_email: string };
+        Returns: undefined;
+      };
+      save_seller_lut: { Args: { p_financial_year: string; p_arn: string }; Returns: undefined };
+      set_payments_open: { Args: { p_on: boolean }; Returns: undefined };
       /** Saves guided setup in one transaction; returns the new project's id. */
       create_project_setup: {
         Args: { p_workspace_id: string; p_setup: ProjectSetupPayload };

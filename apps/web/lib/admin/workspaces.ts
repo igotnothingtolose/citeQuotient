@@ -29,6 +29,11 @@ export const WORKSPACE_ADMIN_MESSAGES = {
   noEnd: 'Only a trial or a pilot has an end date to extend.',
   paid: 'This workspace pays for its plan, so its Owner changes or cancels it on the billing page.',
   gone: 'That workspace no longer exists. Reload the page.',
+  // Step 15: what has to be in before anybody can pay.
+  sellerMissing: 'Enter our own details first: every invoice names them.',
+  sellerInvalid:
+    'Check our details: the name and address are needed, the GSTIN has 15 characters, the SAC 4 to 8 digits, and the email address is a full one.',
+  lutInvalid: 'Write the financial year as 2026-27, and the ARN with its 15 letters and digits.',
 } as const;
 
 export interface AdminWorkspace {
@@ -97,6 +102,12 @@ export function adminRefusal(error: { readonly code?: string; readonly hint?: st
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.paid };
     case 'workspace_not_found':
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.gone };
+    case 'seller_missing':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.sellerMissing };
+    case 'seller_invalid':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.sellerInvalid };
+    case 'lut_invalid':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.lutInvalid, field: 'lut' };
     default:
       return {
         ok: false,
