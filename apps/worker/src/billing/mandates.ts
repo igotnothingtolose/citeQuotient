@@ -1,5 +1,7 @@
+import { chargeIsLate } from '@cq/billing';
 import {
   applyRenewal,
+  claimCollecting,
   claimEndingMandates,
   mandateStopped,
   noteMandate,
@@ -45,16 +47,59 @@ export async function applyMandate(
     await noteMandate(db, pageId, state, now());
 }
 
-/** Reads a mandate and acts on what it says; what the provider could not say is thrown, to be asked again. */
+/**
+ * Reads a mandate and acts on what it says, and gives it back. What the provider could not say is thrown, to
+ * be asked again; null when asking again would not help.
+ */
 export async function followMandate(
   deps: BillingDeps,
   provider: PaymentProvider,
-  { pageId, mandateId }: Mandate,
-): Promise<void> {
+  mandate: Mandate,
+): Promise<ProviderMandate | null> {
+  const { pageId, mandateId } = mandate;
   const read = await provider.readMandate(mandateId);
-  if (read.ok) return applyMandate(deps, provider, pageId, read.value);
+  if (read.ok) {
+    await applyMandate(deps, provider, pageId, read.value);
+    return read.value;
+  }
   if (read.kind === 'later') throw new Error(`billing: ${read.error}`);
-  await tellOfFailure(deps, `show the mandate ${mandateId}`, read);
+  if (read.kind === 'gone') await disown(deps, mandate);
+  else await tellOfFailure(deps, `show the mandate ${mandateId}`, read);
+  return null;
+}
+
+/**
+ * The account does not know the mandate, so it belongs to another one of ours and only a founder can stop it
+ * there. To us it has ended: its renewals are asked for by a page.
+ */
+async function disown(deps: BillingDeps, { pageId, mandateId }: Mandate): Promise<void> {
+  await tellFounders(
+    deps,
+    `mandate ${mandateId}`,
+    `The mandate ${mandateId} is not one of this Razorpay account: check that it is cancelled where it was made`,
+  );
+  await noteMandate(deps.db, pageId, 'ended', deps.now());
+}
+
+/**
+ * The mandates whose charge is due and not on record are read now and then, in case the provider's message
+ * did not reach us. One that says nothing for two days counts as not paid.
+ */
+export async function collectDue(deps: BillingDeps, errors: unknown[]): Promise<number> {
+  const { db, provider, now, log } = deps;
+  if (!provider) return 0;
+  let read = 0;
+  for (const due of await claimCollecting(db, now(), MANDATES_PER_LOOK))
+    try {
+      const mandate = await followMandate(deps, provider, due);
+      if (mandate && chargeIsLate(due.dueAt, mandate.nextChargeAt, now()))
+        await noteMandate(db, due.pageId, 'failing', now());
+      read += 1;
+    } catch (error) {
+      log.warn(`billing: the mandate of the page ${due.pageId} could not be read`);
+      errors.push(error);
+    }
+  return read;
 }
 
 /**
@@ -75,28 +120,19 @@ export async function stopMandates(deps: BillingDeps, errors: unknown[]): Promis
   return stopped;
 }
 
-async function stopMandate(
-  deps: BillingDeps,
-  provider: PaymentProvider,
-  { pageId, mandateId }: Mandate,
-): Promise<boolean> {
-  const { db } = deps;
+async function stopMandate(deps: BillingDeps, provider: PaymentProvider, mandate: Mandate): Promise<boolean> {
+  const { pageId, mandateId } = mandate;
   const ended = await provider.endMandate(mandateId);
   if (ended.ok) {
     // What it charged before it stopped was paid for nothing, and goes back.
     await applyMandate(deps, provider, pageId, ended.value);
-    await mandateStopped(db, pageId);
+    await mandateStopped(deps.db, pageId);
     return true;
   }
-  if (ended.kind === 'later') return false;
-  await tellOfFailure(deps, `stop the mandate ${mandateId}`, ended);
-  // One it does not know belongs to another account of ours: only a founder can stop it there.
-  if (ended.kind !== 'gone') return false;
-  await tellFounders(
-    deps,
-    `mandate ${mandateId}`,
-    `The mandate ${mandateId} is not one of this Razorpay account: check that it is cancelled where it was made`,
-  );
-  await mandateStopped(db, pageId);
-  return true;
+  if (ended.kind === 'gone') {
+    await disown(deps, mandate);
+    return true;
+  }
+  if (ended.kind !== 'later') await tellOfFailure(deps, `stop the mandate ${mandateId}`, ended);
+  return false;
 }

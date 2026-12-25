@@ -104,6 +104,13 @@ export const JOB_NAMES = {
    * ones, and stop the mandates that were replaced (step 15).
    */
   billingDue: 'billing-due',
+  /**
+   * billing-sync, every minute: what time does to the plans that are paid for, and the mandates whose charge
+   * is due (step 15).
+   */
+  billingClock: 'billing-clock',
+  /** billing-sync, every night: our ledger beside the payment provider's (step 15). */
+  billingReconcile: 'billing-reconcile',
   /** billing-sync: something changed at the payment provider (added by the pingback service, step 15). */
   paymentEvent: 'payment-event',
 } as const;

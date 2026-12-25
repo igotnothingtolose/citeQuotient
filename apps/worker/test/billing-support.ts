@@ -1,10 +1,11 @@
-import { startOfDay, type CheckoutKind, type Interval } from '@cq/billing';
+import { addDays, dayOf, startOfDay, type CheckoutKind, type Day, type Interval } from '@cq/billing';
 import { createUser, createWorkspace, openPayments, type Tx } from '@cq/db/testing';
 import type { PaymentEvent } from '@cq/payments';
 import { fakeProvider } from '@cq/payments/fake';
-import { billingJob } from '../src/billing/billing';
+import { billingClockJob, billingJob } from '../src/billing/billing';
 import type { BillingDeps } from '../src/billing/deps';
 import { followPaymentEvent } from '../src/billing/events';
+import { reconcileBilling } from '../src/billing/reconcile';
 
 /*
  * An agency that may pay and the worker that serves it, with the real database and a payment provider in
@@ -24,6 +25,7 @@ export const RENEWAL = startOfDay('2026-12-21');
 
 export interface Checkout {
   readonly id: string;
+  readonly kind: string;
   readonly state: string;
   readonly problem: string | null;
   readonly error: string | null;
@@ -62,10 +64,21 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     log: quiet,
   };
   const look = billingJob(deps);
+  const tick = billingClockJob(deps);
+  /** The worker's two jobs, one after the other, until neither has anything left to do. */
+  const work = async () => {
+    for (let round = 0; round < 6; round += 1) {
+      const { steps } = await tick();
+      const { opened, used, stopped } = await look();
+      if (steps + opened + used + stopped === 0) return;
+      now = new Date(now.getTime() + MINUTE_MS);
+    }
+    throw new Error('the worker does not come to rest');
+  };
 
   const read = async (id: string) => {
     const [row] = await tx<Checkout[]>`
-      select id, state, problem, error, collection, total_minor::float8 as total, renews_minor::float8 as renews,
+      select id, kind, state, problem, error, collection, total_minor::float8 as total, renews_minor::float8 as renews,
              period_start, period_end, description, mandate_id, link_id, mandate_state, url, expires_at,
              attempts::int as attempts
       from public.checkouts where id = ${id}`;
@@ -100,7 +113,8 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
       select s.plan_id, s.status, s.interval, s.price_minor::float8 as price, s.founding,
              s.founding_until::text as founding_until, s.period_start, s.period_end, s.paid_until,
              s.collection, s.provider, s.provider_subscription_id as mandate, s.method_label as method,
-             s.next_plan_id as next, s.past_due_since, w.plan_id as shown
+             s.next_plan_id as next, s.next_price_minor::float8 as next_price, s.past_due_since, s.paused_at,
+             s.closes_at, w.plan_id as shown, w.plan_ends_at
       from public.subscriptions s join public.workspaces w on w.id = s.workspace_id
       where s.workspace_id = ${workspaceId}`;
     return row!;
@@ -161,10 +175,33 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     at: (date: Date) => {
       now = date;
     },
+    /** What time does to the plans, once: the job that runs every minute. */
+    tick,
+    work,
+    /** Some time passes, and the worker does its work. */
+    later: async (ms: number) => {
+      now = new Date(now.getTime() + ms);
+      await work();
+    },
+    /** Lets days pass, with the worker at work a few minutes after each midnight in India. */
+    until: async (day: Day, each?: (day: Day) => unknown) => {
+      for (let next = addDays(dayOf(now), 1); next <= day; next = addDays(next, 1)) {
+        now = new Date(startOfDay(next).getTime() + 5 * MINUTE_MS);
+        await work();
+        await each?.(next);
+      }
+    },
+    reconcile: () => reconcileBilling(deps),
+    /** The page that is open, if one is. */
+    openPage: async () => {
+      const [row] = await tx<{ id: string }[]>`
+        select id from public.checkouts where workspace_id = ${workspaceId} and state = 'open'`;
+      return row ? read(row.id) : null;
+    },
     /** A paid plan from the first day, with a live mandate when its price allows one. */
-    subscribed: async (plan = 'starter', interval: Interval = 'month') => {
+    subscribed: async (plan = 'starter', interval: Interval = 'month', { founding = false } = {}) => {
       now = FIRST_DAY;
-      const page = await ask('subscribe', plan, interval);
+      const page = await ask('subscribe', plan, interval, { founding });
       await pay(page);
       return read(page.id);
     },

@@ -1,4 +1,5 @@
 import {
+  closesAt,
   dayOf,
   periodFrom,
   type Currency,
@@ -6,6 +7,7 @@ import {
   type Interval,
   type Period,
   type SubscriptionStatus,
+  type TaxPlace,
 } from '@cq/billing';
 import { iso, json, type Db } from './db';
 
@@ -197,7 +199,8 @@ export async function rollOver(tx: Db, workspaceId: string, sub: Billed, now: Da
     },
     now,
   );
-  if (sub.next)
+  // The list price after a founding one was announced when it was set.
+  if (sub.next && !(sub.next.plan_id === sub.plan_id && sub.next.interval === sub.interval))
     await audit(tx, workspaceId, null, 'subscription.changed', {
       ...planDetails(rolled),
       from: sub.plan_id,
@@ -206,13 +209,79 @@ export async function rollOver(tx: Db, workspaceId: string, sub: Billed, now: Da
   return rolled;
 }
 
-/** Where a workspace's invoices are made out to, and so which tax its renewals carry. */
-export async function placeOf(tx: Db, workspaceId: string) {
-  const [row] = await tx<{ seller_state: string; country: string; state: string | null }[]>`
-    select sd.state as seller_state, w.billing_country as country, d.state
+/** The period the workspace is in is not paid for. */
+export const isUnpaid = (sub: Billed): boolean => sub.paid_until <= sub.period_start;
+
+/** The renewal was not paid: the days of section 4.8 count from now. */
+export async function fallBehind(tx: Db, workspaceId: string, sub: Billed, now: Date): Promise<void> {
+  await changeSubscription(tx, workspaceId, { status: 'past_due', past_due_since: iso(now) }, now);
+  await audit(tx, workspaceId, null, 'subscription.payment_failed', planDetails(sub));
+}
+
+/**
+ * Nothing charges the workspace by itself any more. The provider is asked to stop its mandate until it says
+ * that it has (`claimEndingMandates`).
+ */
+export async function giveUpMandate(tx: Db, workspaceId: string, now: Date): Promise<void> {
+  await tx`
+    update public.checkouts set mandate_state = 'ending', claimed_at = null
+    where workspace_id = ${workspaceId} and mandate_state = 'live'`;
+  await changeSubscription(tx, workspaceId, { provider_subscription_id: null }, now);
+}
+
+/** Day 8 of a renewal that is not paid (F8-14): tracking pauses, and the data is kept for 30 days. */
+export async function pausePlan(tx: Db, workspaceId: string, sub: Billed, now: Date): Promise<void> {
+  await giveUpMandate(tx, workspaceId, now);
+  const columns = { status: 'paused', paused_at: iso(now), closes_at: iso(closesAt(now)) };
+  await changeSubscription(tx, workspaceId, columns, now);
+  await audit(tx, workspaceId, null, 'subscription.paused', planDetails(sub));
+}
+
+/**
+ * The last day of a plan that was cancelled is over (F8-13), or the renewal it was in was never paid. The
+ * data is kept for 30 days.
+ */
+export async function endPlan(tx: Db, workspaceId: string, sub: Billed, now: Date): Promise<void> {
+  await giveUpMandate(tx, workspaceId, now);
+  const over = new Date(Math.max(now.getTime(), sub.period_start.getTime() + 1000));
+  await changeSubscription(
+    tx,
+    workspaceId,
+    {
+      status: 'cancelled',
+      closes_at: iso(closesAt(now)),
+      ...(isUnpaid(sub) ? { period_end: iso(over) } : {}),
+      ...NO_CHANGE_WAITS,
+    },
+    now,
+  );
+  await audit(tx, workspaceId, null, 'subscription.ended', planDetails(sub));
+}
+
+/** Where a workspace's invoices are made out to and from, which decides their tax. */
+export interface PlaceRow {
+  readonly country: string;
+  readonly state: string | null;
+  readonly has_details: boolean;
+  readonly seller_state: string | null;
+}
+
+/** Its columns, of `workspaces w`, `billing_details d` and `seller_details sd`. */
+export const placeColumns = (db: Db) => db`
+  w.billing_country as country, d.state, d.workspace_id is not null as has_details, sd.state as seller_state`;
+
+/** Null while our own details, or the customer's, are missing. */
+export const placeFrom = (row: PlaceRow): TaxPlace | null =>
+  row.seller_state !== null && row.has_details && (row.country !== 'IN' || row.state !== null)
+    ? { sellerState: row.seller_state, country: row.country, state: row.state }
+    : null;
+
+export async function placeOf(tx: Db, workspaceId: string): Promise<TaxPlace | null> {
+  const [row] = await tx<PlaceRow[]>`
+    select ${placeColumns(tx)}
     from public.workspaces w
-    join public.billing_details d on d.workspace_id = w.id
-    cross join public.seller_details sd
-    where w.id = ${workspaceId} and (w.billing_country <> 'IN' or d.state is not null)`;
-  return row ? { sellerState: row.seller_state, country: row.country, state: row.state } : null;
+    left join public.billing_details d on d.workspace_id = w.id
+    left join public.seller_details sd on true
+    where w.id = ${workspaceId}`;
+  return row ? placeFrom(row) : null;
 }

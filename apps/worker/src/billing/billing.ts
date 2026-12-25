@@ -1,12 +1,13 @@
 import { oneAtATime, throwAny } from '../parts';
 import type { BillingDeps } from './deps';
-import { stopMandates } from './mandates';
+import { stepPlans } from './clock';
+import { collectDue, stopMandates } from './mandates';
 import { lookAtPages, openPages } from './pages';
 
 /*
  * What billing needs next (step 15; F8-09 to F8-14, F8-18). One job looks every few seconds, because an
- * Owner waits for the payment page; all state is in the database, so the next look, on this worker or
- * another, carries on where a restart left off.
+ * Owner waits for the payment page, and another every minute, for what time does to the plans. All state is
+ * in the database, so the next look, on this worker or another, carries on where a restart left off.
  */
 
 export interface BillingSummary {
@@ -31,5 +32,26 @@ export function billingJob(deps: BillingDeps): () => Promise<BillingSummary> {
     const stopped = await stop(errors);
     throwAny(errors, 'several steps of billing failed');
     return { opened, used, stopped };
+  };
+}
+
+export interface ClockSummary {
+  /** Steps that plans took: a period that began, a renewal that is asked for or was not paid, an end. */
+  readonly steps: number;
+  /** Mandates that were read because their charge is due. */
+  readonly read: number;
+}
+
+export function billingClockJob(deps: BillingDeps): () => Promise<ClockSummary> {
+  const step = oneAtATime((errors) => stepPlans(deps, errors));
+  const collect = oneAtATime((errors) => collectDue(deps, errors));
+
+  return async () => {
+    const errors: unknown[] = [];
+    // What the bank did first: a renewal that was paid just now is not late.
+    const read = await collect(errors);
+    const steps = await step(errors);
+    throwAny(errors, 'several plans could not be stepped on');
+    return { steps, read };
   };
 }

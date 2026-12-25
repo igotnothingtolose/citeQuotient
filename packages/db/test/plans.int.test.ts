@@ -1139,6 +1139,7 @@ describe('a downgrade (step 08 section 4.3, decision S08-08)', () => {
           prompts_limit: 3,
           daily_prompts_limit: 0,
           paused: [b, e].sort(),
+          projects_paused: [],
           made_weekly: [b, d].sort(),
         },
       });
@@ -1150,6 +1151,40 @@ describe('a downgrade (step 08 section 4.3, decision S08-08)', () => {
         select count(*)::int as entries from public.audit_log
         where workspace_id = ${ws.id} and action = 'plan.prompts_fitted'`;
       expect(count).toEqual({ entries: 1 });
+    });
+  });
+
+  it('pauses a project whose prompts all paused, and wakes it when one of them runs again', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'priya');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'growth');
+      const corvana = await addProject(tx, owner, ws.id, 'Corvana');
+      const halvex = await addProject(tx, owner, ws.id, 'Halvex');
+      const empty = await addProject(tx, owner, ws.id, 'Not set up yet');
+      const first = await promptAt(tx, ws.id, corvana, 'best crm in india', '2026-11-01T00:00:00Z');
+      const later = await promptAt(tx, ws.id, halvex, 'best running shoes', '2026-11-02T00:00:00Z');
+      const statuses = async () =>
+        Object.fromEntries(
+          (
+            await tx<{ id: string; status: string }[]>`
+              select id, status from public.projects where workspace_id = ${ws.id}`
+          ).map(({ id, status }) => [id, status]),
+        );
+
+      await tx`update public.workspaces set plan_id = 'starter', custom_limits = ${tx.json({ prompts: 1 })}
+               where id = ${ws.id}`;
+      expect(await states(tx, ws.id)).toEqual({ [first]: 'active weekly', [later]: 'paused weekly' });
+      // One that never had a prompt is as it was.
+      expect(await statuses()).toEqual({ [corvana]: 'active', [halvex]: 'paused', [empty]: 'active' });
+      const [entry] = await tx<{ details: Record<string, unknown> }[]>`
+        select details from public.audit_log
+        where workspace_id = ${ws.id} and action = 'plan.prompts_fitted'`;
+      expect(entry?.details).toMatchObject({ paused: [later], projects_paused: [halvex] });
+
+      await setLimits(tx, ws.id, { prompts: 5 });
+      expect((await statuses())[halvex]).toBe('paused');
+      await asUser(tx, owner, (as) => as`update public.prompts set status = 'active' where id = ${later}`);
+      expect((await statuses())[halvex]).toBe('active');
     });
   });
 });

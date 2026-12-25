@@ -50,6 +50,15 @@ describe('the audit log in words (SP-32)', () => {
       'The prompts were fitted to the new plan: 3 prompts paused; the history is kept',
     ],
     [
+      entry('plan.prompts_fitted', null, 'w1', {
+        plan: 'starter',
+        paused: ['a', 'b'],
+        projects_paused: ['p'],
+        made_weekly: [],
+      }),
+      'The prompts were fitted to the new plan: 2 prompts paused, and with them 1 project that had no others; the history is kept',
+    ],
+    [
       entry('plan.prompts_fitted', null, 'w1', { plan: 'starter', paused: ['a'], made_weekly: ['b', 'c'] }),
       'The prompts were fitted to the new plan: 1 prompt paused and 2 prompts moved to the weekly schedule; the history is kept',
     ],
@@ -307,6 +316,21 @@ describe('alerts and their Slack app in the log (step 14; SP-30, F7-07)', () => 
     [
       entry('subscription.payment_failed', null, 'w1', { plan_name: 'Agency Starter' }),
       'The renewal of the Agency Starter plan was not paid',
+    ],
+    [
+      entry('subscription.paused', null, 'w1', { plan_name: 'Agency Starter' }),
+      'Tracking paused: the renewal of the Agency Starter plan was still not paid',
+    ],
+    [
+      entry('subscription.ended', null, 'w1', { plan_name: 'Agency Starter' }),
+      'The workspace’s time on the Agency Starter plan ended',
+    ],
+    [
+      entry('subscription.founding_ends', null, 'w1', {
+        plan_name: 'Agency Starter',
+        on: '2028-12-20T18:30:00.000Z',
+      }),
+      'The founding price of the Agency Starter plan ends: the list price counts from 21 Dec 2028',
     ],
     [
       entry('slack.disconnected', 'u1', 'w1', { team: null }),

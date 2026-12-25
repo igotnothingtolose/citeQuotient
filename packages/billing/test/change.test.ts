@@ -128,9 +128,9 @@ describe('renewals by a payment link (F8-12)', () => {
 
   it('tells the provider of an end or a change 3 days before the renewal, not sooner', () => {
     const month = periodFrom('2026-11-21', 'month');
-    expect(providerMustKnow(month, at('2026-12-17', '23:59'))).toBe(false);
-    expect(providerMustKnow(month, at('2026-12-18', '00:00'))).toBe(true);
-    expect(providerMustKnow(month, at('2026-12-25'))).toBe(true);
+    expect(providerMustKnow(month.end, at('2026-12-17', '23:59'))).toBe(false);
+    expect(providerMustKnow(month.end, at('2026-12-18', '00:00'))).toBe(true);
+    expect(providerMustKnow(month.end, at('2026-12-25'))).toBe(true);
     expect(dayOf(month.end)).toBe('2026-12-21');
   });
 });

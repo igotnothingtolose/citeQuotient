@@ -12,6 +12,7 @@ import {
   type Terms,
 } from '@cq/billing';
 import { iso, MINUTE_MS, type Db } from './db';
+import { placeColumns, placeFrom, type PlaceRow } from './plan';
 
 /**
  * Payment pages (step 15 section 4.2; F8-09, F8-10): the web app files what an Owner wants to pay for, the
@@ -70,8 +71,8 @@ export interface CheckoutAsked {
   readonly byPerson: boolean;
   /** What is bought; null when that no longer fits what the workspace is on. */
   readonly buys: Terms | null;
-  /** The plan that is being paid for, if one is. */
-  readonly current: (PaidPlan & { readonly planName: string }) | null;
+  /** The plan that is being paid for, if one is, and since when its renewal is late. */
+  readonly current: (PaidPlan & { readonly planName: string; readonly overdueSince: Date | null }) | null;
   /** Null while our own details, or the customer's, are missing. */
   readonly place: TaxPlace | null;
 }
@@ -79,7 +80,7 @@ export interface CheckoutAsked {
 /** One request, as things stand now; null when it was taken back or answered meanwhile. */
 export async function readCheckout(db: Db, id: string): Promise<CheckoutAsked | null> {
   const [row] = await db<
-    {
+    (PlaceRow & {
       workspace_id: string;
       kind: CheckoutKind;
       currency: Currency;
@@ -91,10 +92,6 @@ export async function readCheckout(db: Db, id: string): Promise<CheckoutAsked | 
       list_price: number | null;
       by_person: boolean;
       active: boolean;
-      country: string;
-      state: string | null;
-      has_details: boolean;
-      seller_state: string | null;
       live: boolean;
       by_deal: boolean;
       ending: boolean;
@@ -107,23 +104,23 @@ export async function readCheckout(db: Db, id: string): Promise<CheckoutAsked | 
       period_end: Date;
       anchor_day: number;
       paid_until: Date;
+      past_due_since: Date | null;
       then_plan: string;
       then_interval: Interval;
       then_founding: boolean;
       then_price: number;
-    }[]
+    })[]
   >`
     select c.workspace_id, c.kind, c.currency, c.plan_id, p.name as plan_name, p.sort::int as rank, c.interval,
            c.founding,
            private.plan_price(c.plan_id, c.currency, c.interval, c.founding)::float8 as list_price,
            c.requested_by is not null or c.kind <> 'renewal' as by_person,
-           w.status = 'active' as active, w.billing_country as country, d.state,
-           d.workspace_id is not null as has_details, sd.state as seller_state,
+           w.status = 'active' as active, ${placeColumns(db)},
            coalesce(s.price_minor is not null and s.status in ('active', 'past_due'), false) as live,
            coalesce(sp.kind = 'custom', false) as by_deal, coalesce(s.cancel_at_period_end, false) as ending,
            s.plan_id as on_plan, sp.name as on_name, sp.sort::int as on_rank, s.interval as on_interval,
            s.price_minor::float8 as on_price, s.period_start, s.period_end, s.anchor_day::int as anchor_day,
-           s.paid_until, coalesce(s.next_plan_id, s.plan_id) as then_plan,
+           s.paid_until, s.past_due_since, coalesce(s.next_plan_id, s.plan_id) as then_plan,
            coalesce(s.next_interval, s.interval) as then_interval,
            coalesce(s.next_founding, s.founding) as then_founding,
            coalesce(s.next_price_minor, s.price_minor)::float8 as then_price
@@ -170,12 +167,10 @@ export async function readCheckout(db: Db, id: string): Promise<CheckoutAsked | 
           period: { start: row.period_start, end: row.period_end },
           anchor: row.anchor_day,
           paidUntil: row.paid_until,
+          overdueSince: row.past_due_since,
         }
       : null,
-    place:
-      row.seller_state !== null && row.has_details && (row.country !== 'IN' || row.state !== null)
-        ? { sellerState: row.seller_state, country: row.country, state: row.state }
-        : null,
+    place: placeFrom(row),
   };
 }
 
@@ -270,7 +265,10 @@ export interface OpenPage {
   readonly totalMinor: number | null;
   readonly openedAt: Date;
   readonly expiresAt: Date;
-  /** Nobody should pay it any more: the plan was cancelled, or the workspace is to be deleted. */
+  /**
+   * Nobody should pay it any more: the plan was cancelled, the workspace is to be deleted, or the renewal it
+   * asks for is on other terms now or paid for already.
+   */
   readonly unwanted: boolean;
 }
 
@@ -306,8 +304,13 @@ const unwanted = (db: Db) => db`
     select 1
     from public.workspaces w
     left join public.subscriptions s on s.workspace_id = w.id
-    where w.id = c.workspace_id
-      and (w.status <> 'active' or (c.kind <> 'subscribe' and coalesce(s.cancel_at_period_end, false))))`;
+    where w.id = c.workspace_id and (
+      w.status <> 'active'
+      or (c.kind <> 'subscribe' and coalesce(s.cancel_at_period_end, false))
+      or (c.kind in ('renewal', 'method') and (c.plan_id, c.interval, c.price_minor) is distinct from (
+        coalesce(s.next_plan_id, s.plan_id), coalesce(s.next_interval, s.interval),
+        coalesce(s.next_price_minor, s.price_minor)))
+      or (c.kind = 'renewal' and c.period_start is distinct from s.paid_until)))`;
 
 /** Takes up to `limit` open pages that are due for a look. */
 export async function claimPages(db: Db, now: Date, limit: number): Promise<OpenPage[]> {

@@ -22,9 +22,10 @@ import type { AlertDeps } from './alerts/deps';
 import { noteSlackLost } from './alerts/slack-lost';
 import { auditsJob } from './audit/audit';
 import { pdfService } from './audit/pdf';
-import { billingJob } from './billing/billing';
+import { billingClockJob, billingJob } from './billing/billing';
 import type { BillingDeps } from './billing/deps';
 import { followPaymentEvent } from './billing/events';
+import { reconcileBilling } from './billing/reconcile';
 import type { FetcherDeps } from './fetcher/fetcher';
 import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
@@ -277,6 +278,8 @@ try {
       alertsDue: alertsJob(alerts),
       slackEvent: (event) => noteSlackLost(alerts, event),
       billingDue: billingJob(billing),
+      billingClock: billingClockJob(billing),
+      billingReconcile: () => reconcileBilling(billing),
       paymentEvent: (event) => followPaymentEvent(billing, event),
       models,
       report: (error, where) => {
