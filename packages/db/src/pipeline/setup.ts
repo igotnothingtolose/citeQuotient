@@ -35,6 +35,8 @@ export async function claimSetupRequests(db: Db, now: Date, limit: number): Prom
   await db`
     update public.setup_requests set state = 'failed', finished_at = ${iso(now)}
     where state = 'running' and started_at <= ${staleBefore} and attempts >= ${SETUP_MAX_ATTEMPTS}`;
+  // Chosen in a CTE, which runs once. Inside `id in (…)` Postgres may run the select again for each row it
+  // meets: it then skips the rows just taken, finds others, and goes past the limit.
   const rows = await db<
     {
       id: string;
@@ -46,14 +48,15 @@ export async function claimSetupRequests(db: Db, now: Date, limit: number): Prom
       created_at: Date;
     }[]
   >`
-    update public.setup_requests set state = 'running', started_at = ${iso(now)}, attempts = attempts + 1
-    where id in (
+    with due as (
       select id from public.setup_requests
       where state = 'pending' or (state = 'running' and started_at <= ${staleBefore})
       order by created_at, id
       limit ${limit}
       for update skip locked)
-    returning id, workspace_id, kind, input, params, attempts, created_at`;
+    update public.setup_requests r set state = 'running', started_at = ${iso(now)}, attempts = r.attempts + 1
+    from due where r.id = due.id
+    returning r.id, r.workspace_id, r.kind, r.input, r.params, r.attempts, r.created_at`;
   // An update returns its rows in no particular order: oldest first, as they were chosen.
   rows.sort((a, b) => a.created_at.getTime() - b.created_at.getTime() || a.id.localeCompare(b.id));
   return rows.map((row) => ({

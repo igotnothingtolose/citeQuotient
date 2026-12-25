@@ -16,6 +16,7 @@ import {
   asUser,
   createUser,
   createWorkspace,
+  fillGrownQueue,
   fillSetup,
   fillSuggestion,
   inRolledBackTransaction,
@@ -169,6 +170,27 @@ describe('the setup job’s queue (section 4.2)', () => {
       await expect(
         tx.savepoint((sp) => sp`update public.setup_requests set state = 'done' where id = ${ids[1]!}`),
       ).rejects.toThrow(/setup_requests_result/);
+    });
+  });
+
+  it('keeps to its limit when the queue has grown since Postgres last counted it', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      await setAside(tx);
+      const { priya, ws } = await team(tx);
+      const ids = await fillGrownQueue(
+        tx,
+        'setup_requests',
+        (id) => tx`
+          insert into public.setup_requests (id, workspace_id, kind, input, requested_by)
+          values (${id}, ${ws.id}, 'domain', 'corvana.com', ${priya.id})`,
+      );
+      const now = await dbNow(tx);
+      const round = async () => (await claimSetupRequests(tx, now, 2)).map((request) => request.id);
+      expect([await round(), await round(), await round()]).toEqual([
+        ids.slice(0, 2),
+        ids.slice(2, 4),
+        ids.slice(4),
+      ]);
     });
   });
 

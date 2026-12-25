@@ -177,6 +177,32 @@ export async function fillSuggestion(
   return row!.id;
 }
 
+/**
+ * Leaves five rows in a queue, of which Postgres has counted one, as autovacuum may at any moment: a claim is
+ * then planned for one row. `file` adds a row under the id it is given. Returns the ids in the order the rows
+ * wait in.
+ *
+ * A claim that picks its rows in `where id in (select … limit n for update skip locked)` then picks again for
+ * each row it meets, and takes all five. The count is not rolled back with the rest: it stays until the next
+ * one, and changes nothing but plans.
+ */
+export async function fillGrownQueue(
+  tx: Tx,
+  table: string,
+  file: (id: string) => Promise<unknown>,
+): Promise<string[]> {
+  // The rows of one transaction share their time, so they wait in the order of their ids. Filed in that order
+  // too, they are also met in it, whether Postgres reads the table or its key.
+  const ids = Array.from({ length: 5 }, () => randomUUID()).sort();
+  // Other suites' rows would be counted too, and from a count of two such a claim keeps to its limit.
+  await tx`delete from public.${tx(table)}`;
+  for (const [index, id] of ids.entries()) {
+    await file(id);
+    if (index === 0) await tx`analyze public.${tx(table)}`;
+  }
+  return ids;
+}
+
 /** A project with one row in every project table, so every table has something to protect. */
 export async function fillWorkspace(tx: Tx, user: TestUser, workspaceId: string, { invite = true } = {}) {
   return asUser(tx, user, async (sql) => {

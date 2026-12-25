@@ -180,6 +180,8 @@ export async function claimSourceRequests(
       returning page_id)
     update public.source_pages g set recheck_at = ${tomorrow(now)}
     from abandoned where g.id = abandoned.page_id and g.names_us_at is null`;
+  // Chosen in a CTE, which runs once. Inside `id in (…)` Postgres may run the select again for each row it
+  // meets: it then skips the rows just taken, finds others, and goes past the limit.
   const rows = await db<
     {
       id: string;
@@ -195,8 +197,7 @@ export async function claimSourceRequests(
       attempts: number;
     }[]
   >`
-    update public.source_requests set state = 'running', started_at = ${iso(now)}, attempts = attempts + 1
-    where id in (
+    with due as (
       select r.id from public.source_requests r
       join public.projects p on p.id = r.project_id and p.status <> 'archived'
       join public.workspaces w on w.id = r.workspace_id and w.status = 'active'
@@ -205,9 +206,11 @@ export async function claimSourceRequests(
       order by r.requested_by is null, r.created_at, r.id
       limit ${limit}
       for update of r skip locked)
-    returning id, workspace_id, project_id, kind, page_id, fix_id, fresh, created_at, attempts,
-              requested_by is null as scheduled,
-              (select g.site from public.source_pages g where g.id = page_id) as site`;
+    update public.source_requests r set state = 'running', started_at = ${iso(now)}, attempts = r.attempts + 1
+    from due where r.id = due.id
+    returning r.id, r.workspace_id, r.project_id, r.kind, r.page_id, r.fix_id, r.fresh, r.created_at,
+              r.attempts, r.requested_by is null as scheduled,
+              (select g.site from public.source_pages g where g.id = r.page_id) as site`;
   // An update returns its rows in no particular order: as they were chosen, then.
   rows.sort(
     (a, b) =>
