@@ -2,7 +2,7 @@
   "name": "@cq/seed",
   "version": "0.0.0",
   "private": true,
-  "description": "Step 03's seed data (pnpm seed), step 04's fixture import (pnpm import:fixtures), step 06's metric commands (pnpm metrics:recompute, pnpm noise:estimate) and the RLS suite that signs in as seeded people (pnpm test:rls). Local Supabase only.",
+  "description": "Step 03's seed data (pnpm seed), step 04's fixture import (pnpm import:fixtures), step 06's metric commands (pnpm metrics:recompute, pnpm noise:estimate), step 14's false-alarm replay (pnpm alerts:replay) and the RLS suite that signs in as seeded people (pnpm test:rls). Local Supabase only.",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "@cq/adapters": "workspace:*",
+    "@cq/alerts": "workspace:*",
     "@cq/audit": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",

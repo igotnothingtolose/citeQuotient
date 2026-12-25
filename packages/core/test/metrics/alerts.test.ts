@@ -12,6 +12,7 @@ import {
   judgeDailySov,
   judgeSov,
   mostGained,
+  seededRandom,
   type Engine,
   type SovCheck,
   type StoredCell,
@@ -212,6 +213,48 @@ describe('daily prompts (F7-02, F7-08)', () => {
       index === all.length - 1 ? { ...each, prompts: ['p1', 'p2', 'p3'] } : each,
     );
     expect(judgeDailySov(series, RULE)).toMatchObject({ outcome: 'learning', checks_left: 27 });
+  });
+});
+
+/*
+ * Section 4.2's arithmetic, by trial: a client at 18% of 900 mentions a check whose share moves by chance
+ * alone, as much as the design effect of 2.2 says. σ is the swing from one check to the next, as the repeat
+ * measures it, so it is √2 of a check's own.
+ */
+describe('how often chance alone fires it', () => {
+  const [share, mentions, series] = [0.18, 900, 5];
+  const own = Math.sqrt((share * (1 - share) * RULE.deff) / mentions);
+  const sigma = Math.SQRT2 * own;
+
+  /** The part of `trials` steady series of `checks` checks for which `alarm` says yes. */
+  function rate(trials: number, checks: number, alarm: (series: readonly SovCheck[]) => boolean): number {
+    const random = seededRandom(14);
+    const normal = (): number => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+    const days = times(checks, (index) => addDays('2026-11-30', (index - checks) * 7));
+    let alarms = 0;
+    for (let trial = 0; trial < trials; trial += 1)
+      if (alarm(days.map((on) => check(on, Math.round((share + own * normal()) * mentions), mentions))))
+        alarms += 1;
+    return alarms / trials;
+  }
+
+  it('weekly: about once in 8 months for a project, where 2σ alone would be every second month', () => {
+    const aMonth = (perCheck: number): number => perCheck * series * (52 / 12);
+    const alone = aMonth(rate(20_000, 1, ([now]) => share - now!.tally.x / now!.tally.n > 2 * own));
+    expect(alone).toBeGreaterThan(0.42);
+    expect(alone).toBeLessThan(0.56);
+    const rule = aMonth(rate(20_000, 5, (all) => judgeSov(all, { ...RULE, sigma }).outcome === 'fires'));
+    expect(rule).toBeGreaterThan(0.07);
+    expect(rule).toBeLessThan(0.18);
+  });
+
+  it('daily: two in a row by chance are rarer still, though they are looked at every day', () => {
+    const twice = rate(
+      20_000,
+      6,
+      (all) => judgeSov(all, { ...RULE, sigma, in_a_row: 2 }).outcome === 'fires',
+    );
+    expect(twice * series * (365 / 12)).toBeLessThan(0.07);
   });
 });
 
