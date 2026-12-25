@@ -6,6 +6,7 @@ import {
   PLAN_KINDS,
   TIMED_PLAN_KINDS,
   atLimit,
+  atThisPace,
   auditsLeft,
   countOf,
   daysLeft,
@@ -15,6 +16,7 @@ import {
   periodDay,
   planEnded,
   remaining,
+  runOutDay,
   runsOutOn,
 } from '../src/plans';
 
@@ -119,6 +121,14 @@ describe('plans: the pace of an allowance (the Audits screen, F8-08)', () => {
     expect(runsOutOn(10, 0, december, day14)).toBeNull();
     expect(runsOutOn(10, 10, december, day14)).toBeNull();
     expect(runsOutOn(null, 60, december, day14)).toBeNull();
+  });
+
+  it('projects a count to the end of the period, and the exact day a limit is met (F8-07)', () => {
+    const day14 = new Date('2026-12-14T09:00:00Z');
+    expect(atThisPace(7, december, day14)).toBe(15.5);
+    expect(atThisPace(0, december, day14)).toBe(0);
+    expect(runOutDay(10, 7, december, day14)).toBe(20);
+    expect(runOutDay(10, 4, december, day14)).toBe(35);
   });
 });
 

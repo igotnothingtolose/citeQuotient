@@ -1,0 +1,22 @@
+{
+  "name": "@cq/billing",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Billing (step 15): prices, GST and exports, proration, periods, invoice numbers, failed payments, fees and the usage meter's words. Pure functions, no I/O.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cq/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
