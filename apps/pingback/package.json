@@ -2,7 +2,7 @@
   "name": "@cq/pingback",
   "version": "0.0.0",
   "private": true,
-  "description": "Small always-on HTTP service that receives DataForSEO's pingbacks, Resend's email events and Slack's word that our app was removed.",
+  "description": "Small always-on HTTP service that receives DataForSEO's pingbacks, Resend's email events, Slack's word that our app was removed and Razorpay's payment events.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
@@ -23,6 +23,7 @@
     "@cq/build-tools": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
+    "@cq/payments": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

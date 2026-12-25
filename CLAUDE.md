@@ -51,7 +51,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/web`               | Next.js on Vercel: screens, report pages, API routes, sign-in callbacks                                                                                             |
 | `apps/worker`            | Node workers on Railway (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync                                                    |
-| `apps/pingback`          | Small always-on HTTP service on Railway: DataForSEO's pingbacks, what Resend says became of report emails (step 13), and Slack's word that our app was removed (14) |
+| `apps/pingback`          | Small always-on HTTP service on Railway: what DataForSEO, Resend (step 13), Slack (step 14) and Razorpay (step 15) call to tell us that something happened          |
 | `apps/renderer`          | PDF service on Railway's private network: prints a report page of the web app with headless Chromium (step 10; step 13 reuses it)                                   |
 | `packages/core`          | Metric layer and shared types: pure functions, no I/O                                                                                                               |
 | `packages/adapters`      | DataForSEO client and adapters, one per engine, writing the common answer record; cache keys, unique keys and tags                                                  |
@@ -64,6 +64,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `packages/slack`         | Our Slack app (step 14): connecting a workspace, its channels, posting a message, and the encryption of its token                                                   |
 | `packages/alerts`        | Alerts (step 14): the three fixed rules over one check of a project, what repeats and what closes, and the words of the messages; no I/O                            |
 | `packages/billing`       | Billing (step 15): prices, GST and exports, periods, proration, invoice numbers, failed payments, fees and the usage meter's words; no I/O                          |
+| `packages/payments`      | Payments (step 15): one interface in our own words, Razorpay behind it, its webhooks' signature and ids, and a stand-in for tests                                   |
 | `packages/db`            | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                                                             |
 | `packages/ui`            | Components and design tokens shared by the app and report pages                                                                                                     |
 | `packages/emails`        | Email templates, and sending through Resend (locally into the test mailbox)                                                                                         |

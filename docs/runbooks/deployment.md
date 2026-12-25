@@ -260,6 +260,26 @@ How to try all of this on staging is in "Step 14's live checks", below.
 
 Alerts to agencies stay off until a founder turns them on for everybody in `/admin` (card “Client alerts”). Before that both founders read the false-alarm replay, `pnpm alerts:replay --weeks repeat`, which needs the four weeks of the repeat in the local database (`tools/seed/README.md`; decisions S14-20 and S14-40).
 
+### Payments (from step 15)
+
+Customers in India pay in rupees and customers abroad in dollars, both through Razorpay (FD-09). Staging uses the account's Test Mode, where no money moves, and production its Live Mode, which Razorpay opens once it has checked the company (KYC). Before step 15's deploy a founder, signed in to the company's Razorpay account:
+
+1. **Test Mode** (the switch at the top of the Dashboard) → Account & Settings → **API Keys** → Generate Key. The key id starts with `rzp_test_`; the secret is shown once. Subscriptions, Payment Links and international payments must be on for the account: Account & Settings → Payment methods and International payments. In Live Mode Razorpay reviews each of them.
+2. Variables:
+
+   | Service  | Variable                                 | Value                                            |
+   | -------- | ---------------------------------------- | ------------------------------------------------ |
+   | worker   | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | From step 1                                      |
+   | pingback | `RAZORPAY_WEBHOOK_SECRET`                | `openssl rand -hex 32`; the same value in step 3 |
+
+   The worker takes no payment with a live key outside production, or with a test key in it.
+
+3. Once the pingback service is deployed with its secret: Account & Settings → **Webhooks** → Add New Webhook → URL `https://<pingback-domain>/razorpay/events`, the secret, an alert email of ours, and these events: `subscription.authenticated`, `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.cancelled`, `subscription.completed`, `payment.failed`, `payment_link.paid`, `payment_link.expired`, `payment_link.cancelled`, `refund.processed`, `refund.failed`. Test Mode and Live Mode each have webhooks of their own.
+
+A webhook that is not answered for a day is switched off by Razorpay, which writes to the alert email. Nothing is lost by it: the worker asks Razorpay about every open payment itself, and compares every night. Switch the webhook on again in the Dashboard.
+
+If the account is ever changed for another one, the prices we made in the old one do not exist in the new one: empty the table `provider_plans` on that environment, and the worker makes them again.
+
 ### Deploying staging (after the founders approve the step)
 
 Once per machine: install the CLI (`brew install railway`); a founder signs in with `railway login`; then run `railway link` and choose the `citequotient` project and its `staging` environment.

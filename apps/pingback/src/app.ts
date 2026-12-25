@@ -1,7 +1,9 @@
 import { testRouteAllowed, tokensMatch, type EnvFor, type TestErrorResult } from '@cq/config';
+import { isFromRazorpay, readPaymentEvent } from '@cq/payments';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { isSigned, readEmailEvent, type EmailEventStore } from './email-events';
+import type { PaymentEventStore } from './payment-events';
 import type { PingbackStore } from './pingbacks';
 import { isFromSlack, readSlackEvent, type SlackEventStore } from './slack-events';
 
@@ -17,6 +19,8 @@ export interface AppDeps {
   readonly emailEvents?: EmailEventStore;
   /** The `alert` queue, for the workspaces that took our Slack app out (step 14). Absent like the others. */
   readonly slackEvents?: SlackEventStore;
+  /** The `billing-sync` queue, for what changed at Razorpay (step 15). Absent like the others. */
+  readonly paymentEvents?: PaymentEventStore;
   /** Writes one log line; defaults to console.info. */
   readonly log?: (line: string) => void;
   /** The clock; tests fix it. */
@@ -42,7 +46,10 @@ export const PINGBACK_LIST_LIMIT = 2_000;
 /** Slack wants an answer within 3 seconds, and sends the message again without one. */
 export const SLACK_TIMEOUT_MS = 2_500;
 
-/** Far more than a message about one email holds, or one of Slack's: neither sends us any content. */
+/** Razorpay wants an answer within 5 seconds, and switches the webhook off after a day without one. */
+export const RAZORPAY_TIMEOUT_MS = 4_000;
+
+/** Far more than a message about one email holds, or one of Slack's or Razorpay's: none sends us content. */
 export const MAX_EVENT_BYTES = 64 * 1024;
 
 /** The ids of Resend's messages, such as `msg_2ZQ…`; nothing else gets into a queue key. */
@@ -59,11 +66,11 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 /**
  * The pingback service's routes: the health check, the Sentry test route, the route DataForSEO
  * calls when a task finishes (step 02, hardened in step 04), a read-only list of received pingbacks for
- * the step 02 timing test, and the routes that Resend calls about the report emails (step 13) and Slack
- * about our app (step 14).
+ * the step 02 timing test, and the routes that Resend calls about the report emails (step 13), Slack about
+ * our app (step 14) and Razorpay about payments (step 15).
  */
 export function createApp(deps: AppDeps): Hono {
-  const { env, sendTestError, reportError, pingbacks, emailEvents, slackEvents } = deps;
+  const { env, sendTestError, reportError, pingbacks, emailEvents, slackEvents, paymentEvents } = deps;
   const log = deps.log ?? ((line: string) => console.info(line));
   const now = deps.now ?? (() => new Date());
   const queueTimeoutMs = deps.queueTimeoutMs ?? QUEUE_TIMEOUT_MS;
@@ -249,6 +256,52 @@ export function createApp(deps: AppDeps): Hono {
         // Slack sends it three more times, the last after 5 minutes.
         reportError(error);
         log(JSON.stringify({ event: 'slack_event_failed', ...about }));
+        return c.text('Service Unavailable', 503, NO_STORE);
+      }
+    },
+  );
+
+  /**
+   * Razorpay calls this when a subscription, a payment link, a payment or a refund changes (step 15 section
+   * 4.2). It answers 404 until the webhook's secret is set. Razorpay sends a message again for a day until
+   * it is answered 200. Only ids go on, and only ids are logged: the message holds the customer's email
+   * address and phone number too.
+   */
+  app.post(
+    '/razorpay/events',
+    bodyLimit({ maxSize: MAX_EVENT_BYTES, onError: (c) => c.text('Payload Too Large', 413, NO_STORE) }),
+    async (c) => {
+      const secret = env.RAZORPAY_WEBHOOK_SECRET;
+      if (!secret) return c.text('Not Found', 404);
+      const received = now();
+      const receivedAt = received.toISOString();
+      const refused = (reason: string) =>
+        log(JSON.stringify({ event: 'razorpay_event_rejected', reason, received_at: receivedAt }));
+
+      const body = await c.req.text();
+      if (!isFromRazorpay(secret, c.req.header('x-razorpay-signature'), body)) {
+        refused('signature');
+        return c.text('Unauthorized', 401, NO_STORE);
+      }
+      const event = readPaymentEvent(c.req.header('x-razorpay-event-id'), body, received);
+      if (event === null) {
+        refused('message');
+        return c.text('Bad Request', 400, NO_STORE);
+      }
+      if (event === 'ignored') return c.text('OK', 200, NO_STORE);
+
+      const about = { type: event.type, id: event.id, received_at: receivedAt };
+      try {
+        if (!paymentEvents) throw new Error('a payment event came in, but REDIS_URL is not set to queue it');
+        const { duplicate } = await withTimeout(
+          paymentEvents.record(event),
+          Math.min(queueTimeoutMs, RAZORPAY_TIMEOUT_MS),
+        );
+        log(JSON.stringify({ event: 'razorpay_event', ...about, duplicate }));
+        return c.text('OK', 200, NO_STORE);
+      } catch (error) {
+        reportError(error);
+        log(JSON.stringify({ event: 'razorpay_event_failed', ...about }));
         return c.text('Service Unavailable', 503, NO_STORE);
       }
     },

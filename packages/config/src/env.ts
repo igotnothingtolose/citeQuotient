@@ -106,6 +106,18 @@ const slackSecret = z
     /^[0-9a-f]{32}$/,
     'must be the 32 characters that Slack shows on the Basic Information page of the app',
   );
+/** A Razorpay key: its mode is part of the id, so a test key is never mistaken for a live one. */
+const razorpayKeyId = z
+  .string()
+  .trim()
+  .regex(
+    /^rzp_(?:test|live)_[A-Za-z0-9]{10,30}$/,
+    'must be the key id Razorpay shows: rzp_test_ or rzp_live_, then letters and digits',
+  );
+const razorpayKeySecret = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9]{16,64}$/, 'must be the key secret Razorpay shows once: letters and digits');
 /** An amount in US dollars, such as 5 or 2.50. */
 const dollars = z
   .string()
@@ -340,6 +352,30 @@ export const VARIABLES = {
     forbiddenIn: ['pingback', 'renderer'],
     secret: true,
     schema: base64Key32,
+  },
+  RAZORPAY_KEY_ID: {
+    description:
+      'Key id of our Razorpay account: rzp_test_ everywhere but in production; without it and its secret nobody can pay, and the billing page says so',
+    needs: { worker: 'optional' },
+    forbiddenIn: ['web', 'pingback', 'renderer'],
+    secret: false,
+    schema: razorpayKeyId,
+  },
+  RAZORPAY_KEY_SECRET: {
+    description:
+      'Key secret of our Razorpay account: it can take and refund money, so the worker alone has it',
+    needs: { worker: 'optional' },
+    forbiddenIn: ['web', 'pingback', 'renderer'],
+    secret: true,
+    schema: razorpayKeySecret,
+  },
+  RAZORPAY_WEBHOOK_SECRET: {
+    description:
+      'Secret we give the Razorpay webhook: Razorpay signs what it tells the pingback service with it; without it that route answers 404',
+    needs: { pingback: 'optional' },
+    forbiddenIn: ['web', 'worker', 'renderer'],
+    secret: true,
+    schema: longToken,
   },
   TEST_ROUTES_TOKEN: {
     description:

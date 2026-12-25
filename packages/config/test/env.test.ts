@@ -229,6 +229,9 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
       { name: 'SENTRY_DSN', need: 'deployed' },
       // Step 14: alerts are posted in Slack.
       { name: 'TOKEN_ENCRYPTION_KEY', need: 'optional' },
+      // Step 15: customers pay, and are refunded.
+      { name: 'RAZORPAY_KEY_ID', need: 'optional' },
+      { name: 'RAZORPAY_KEY_SECRET', need: 'optional' },
     ]);
     expect(variablesFor('pingback')).toEqual([
       { name: 'REDIS_URL', need: 'deployed' },
@@ -236,6 +239,7 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
       { name: 'RESEND_WEBHOOK_SECRET', need: 'optional' },
       { name: 'SENTRY_DSN', need: 'deployed' },
       { name: 'SLACK_SIGNING_SECRET', need: 'optional' },
+      { name: 'RAZORPAY_WEBHOOK_SECRET', need: 'optional' },
       { name: 'TEST_ROUTES_TOKEN', need: 'optional' },
       { name: 'PORT', need: 'optional' },
     ]);
@@ -406,6 +410,10 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
         GEMINI_API_KEY: 'x',
         RESEND_WEBHOOK_SECRET: 'x',
         SLACK_SIGNING_SECRET: 'x',
+        // Razorpay's keys take and refund money: the worker's alone (step 15).
+        RAZORPAY_KEY_ID: 'x',
+        RAZORPAY_KEY_SECRET: 'x',
+        RAZORPAY_WEBHOOK_SECRET: 'x',
       }),
     );
     expect(namesIn(web)).toEqual([
@@ -418,6 +426,9 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
       'GEMINI_API_KEY',
       'RESEND_WEBHOOK_SECRET',
       'SLACK_SIGNING_SECRET',
+      'RAZORPAY_KEY_ID',
+      'RAZORPAY_KEY_SECRET',
+      'RAZORPAY_WEBHOOK_SECRET',
     ]);
     const pingback = problemsOf(() =>
       loadEnv('pingback', {
@@ -430,6 +441,7 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
         // Slack's tokens are the web app's and the worker's to open (step 14).
         SLACK_CLIENT_SECRET: 'x',
         TOKEN_ENCRYPTION_KEY: 'x',
+        RAZORPAY_KEY_SECRET: 'x',
       }),
     );
     expect(namesIn(pingback)).toEqual([
@@ -438,6 +450,7 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
       'ANTHROPIC_API_KEY',
       'SLACK_CLIENT_SECRET',
       'TOKEN_ENCRYPTION_KEY',
+      'RAZORPAY_KEY_SECRET',
     ]);
   });
 
@@ -474,6 +487,11 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
     { name: 'SLACK_CLIENT_ID', value: 'A0APP', expected: /client ID/ },
     { name: 'SLACK_SIGNING_SECRET', value: '0123456789abcdef'.repeat(2), expected: true },
     { name: 'SLACK_CLIENT_SECRET', value: 'xoxb-not-this-one', expected: /32 characters/ },
+    { name: 'RAZORPAY_KEY_ID', value: 'rzp_test_AAAAAAAAAAAAAA', expected: true },
+    { name: 'RAZORPAY_KEY_ID', value: 'AAAAAAAAAAAAAA', expected: /rzp_test_ or rzp_live_/ },
+    { name: 'RAZORPAY_KEY_SECRET', value: 'x'.repeat(24), expected: true },
+    { name: 'RAZORPAY_KEY_SECRET', value: 'two words', expected: /letters and digits/ },
+    { name: 'RAZORPAY_WEBHOOK_SECRET', value: 'short', expected: /at least 32 characters/ },
     { name: 'PORT', value: '8080', expected: true },
     { name: 'PORT', value: '70000', expected: /between 1 and 65535/ },
     { name: 'PORT', value: 'eighty', expected: /port number/ },
@@ -500,7 +518,7 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
     });
     const line = describeEnv('pingback', env);
     expect(line).toBe(
-      'pingback APP_ENV=staging; set: REDIS_URL, PINGBACK_SECRET, SENTRY_DSN, TEST_ROUTES_TOKEN; not set: RESEND_WEBHOOK_SECRET, SLACK_SIGNING_SECRET, PORT',
+      'pingback APP_ENV=staging; set: REDIS_URL, PINGBACK_SECRET, SENTRY_DSN, TEST_ROUTES_TOKEN; not set: RESEND_WEBHOOK_SECRET, SLACK_SIGNING_SECRET, RAZORPAY_WEBHOOK_SECRET, PORT',
     );
     for (const secret of [token, PINGBACK_SECRET, 'pw@redis']) expect(line).not.toContain(secret);
   });
