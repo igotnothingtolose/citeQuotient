@@ -138,3 +138,14 @@ export async function saveDetails(
     ? refused(messageForHint(error.hint))
     : { ok: true, notice: 'Billing details saved. The next invoice uses them.' };
 }
+
+/** Sign-up's payment: whom the invoice is made out to first, then the payment page for the plan. */
+export async function startPayment(
+  supabase: AppSupabase,
+  workspace: { readonly id: string; readonly billingCountry: string },
+  typed: TypedDetails,
+  bought: Bought,
+): Promise<Outcome> {
+  const saved = await saveDetails(supabase, workspace, typed);
+  return saved.ok ? askForPage(supabase, workspace.id, bought) : saved;
+}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   choosePlan,
   currencyFor,
+  dayList,
   fetchPlanUsage,
   fetchPlans,
   firstPage,
@@ -11,12 +12,13 @@ import {
   publicPlans,
   signupPlans,
   toPlanUsage,
+  toWorkspaceUsage,
   trialPlan,
   usageLine,
 } from '../../lib/workspaces/plans';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
 import { fakeDb } from './fake-db';
-import { NO_PLAN, PLANS, usageRow } from './plan-rows';
+import { NO_PLAN, PLANS, usageRow, type UsageRow } from './plan-rows';
 
 const NOW = new Date('2026-12-16T10:00:00Z');
 const ids = (plans: ReadonlyArray<{ id: string }>) => plans.map((plan) => plan.id);
@@ -70,7 +72,10 @@ describe('the plans a screen offers (step 07 sections 4.1 and 4.3)', () => {
 });
 
 describe("a workspace's plan", () => {
-  const trial = toPlanUsage(usageRow('trial', '2026-12-10T10:00:00Z'));
+  const trial = toWorkspaceUsage(usageRow('trial', '2026-12-10T10:00:00Z'));
+  /** Agency Starter from 21 November, as India's days have it, standing some other way. */
+  const starter = (standing: Partial<UsageRow> = {}) =>
+    toWorkspaceUsage(usageRow('starter', '2026-11-20T18:30:00Z', standing));
 
   it('reads plan_usage with the person’s session, in camelCase', async () => {
     const db = fakeDb();
@@ -131,15 +136,25 @@ describe("a workspace's plan", () => {
     expect(planLabel(toPlanUsage(NO_PLAN), NOW)).toBe('No plan yet');
   });
 
+  it('labels a paid plan with the last day of one that was cancelled, or what is wrong (F8-13, F8-14)', () => {
+    expect(planLabel(starter(), NOW)).toBe('Agency Starter');
+    expect(planLabel(starter({ cancels_at: '2026-12-20T18:30:00Z' }), NOW)).toBe(
+      'Agency Starter · cancels 20 Dec',
+    );
+    expect(planLabel(starter({ status: 'past_due' }), NOW)).toBe('Agency Starter · payment overdue');
+    expect(planLabel(starter({ status: 'paused' }), NOW)).toBe('Agency Starter · paused');
+    expect(planLabel(starter({ status: 'cancelled' }), NOW)).toBe('Agency Starter · ended');
+  });
+
   it('shows a trial’s days left, and tells only the Owner to choose a plan', () => {
     expect(planNotice(trial, NOW, true)).toEqual({
       tone: 'info',
       icon: 'clock',
       title: 'Trial: 8 days left.',
       text: 'One project, no card needed. Choose a plan any time to keep your data.',
-      choosePlan: true,
+      button: 'Choose a plan',
     });
-    expect(planNotice(trial, NOW, false)).toMatchObject({ choosePlan: false });
+    expect(planNotice(trial, NOW, false)).toMatchObject({ button: null });
   });
 
   it('says an ended trial or pilot pauses tracking and keeps the data (section 4.8)', () => {
@@ -148,28 +163,90 @@ describe("a workspace's plan", () => {
       tone: 'warn',
       title: 'Your trial has ended.',
       text: 'Tracking is paused and your data is kept. Choose a plan to start again.',
-      choosePlan: true,
+      button: 'Choose a plan',
     });
     expect(planNotice(ended, NOW, false)).toMatchObject({
       text: 'Tracking is paused and your data is kept until the Owner chooses a plan.',
-      choosePlan: false,
+      button: null,
     });
-    const pilot = toPlanUsage(usageRow('pilot', '2026-11-01T00:00:00Z', { ended: true }));
+    const pilot = toWorkspaceUsage(usageRow('pilot', '2026-11-01T00:00:00Z', { ended: true }));
     expect(planNotice(pilot, NOW, true)).toMatchObject({ title: 'Your pilot has ended.' });
   });
 
   it('asks the Owner of a workspace without a plan to choose one, and tells the others who does', () => {
-    const none = toPlanUsage(NO_PLAN);
-    expect(planNotice(none, NOW, true)).toMatchObject({ title: 'Choose a plan to start.', choosePlan: true });
+    const none = toWorkspaceUsage(NO_PLAN);
+    expect(planNotice(none, NOW, true)).toMatchObject({
+      title: 'Choose a plan to start.',
+      button: 'Choose a plan',
+    });
     expect(planNotice(none, NOW, false)).toMatchObject({
       title: 'This workspace has no plan yet.',
-      choosePlan: false,
+      button: null,
     });
   });
 
-  it('shows no banner on a plan that renews', () => {
-    expect(planNotice(toPlanUsage(usageRow('starter', '2026-12-01T00:00:00Z')), NOW, true)).toBeNull();
-    expect(planNotice(toPlanUsage(usageRow('free', '2026-12-01T00:00:00Z')), NOW, true)).toBeNull();
+  it('shows no banner on a plan that renews, or that was cancelled and still runs', () => {
+    expect(planNotice(starter(), NOW, true)).toBeNull();
+    expect(planNotice(starter({ cancels_at: '2026-12-20T18:30:00Z' }), NOW, true)).toBeNull();
+    expect(planNotice(toWorkspaceUsage(usageRow('free', '2026-12-01T00:00:00Z')), NOW, true)).toBeNull();
+  });
+
+  it('says when a payment failed, what happens on which day, and what the Owner can do (F8-14)', () => {
+    const late = { status: 'past_due', past_due_since: '2026-12-21T04:00:00Z' } as const;
+    const charged = starter({ ...late, charged_again: true });
+    const on = (day: string) => new Date(`${day}T06:00:00Z`);
+    expect(planNotice(charged, on('2026-12-21'), true)).toEqual({
+      tone: 'bad',
+      icon: 'warn',
+      title: 'Payment failed on 21 Dec.',
+      text: 'Your bank is asked again each day until 24 Dec, and we email you on 22, 24 and 28 Dec. If it still isn’t paid, tracking pauses on 29 Dec; your data is kept for 30 days.',
+      button: 'Update payment',
+    });
+    // Only what is still to come is announced.
+    expect(planNotice(charged, on('2026-12-23'), true)).toMatchObject({
+      text: expect.stringContaining('until 24 Dec, and we email you on 24 and 28 Dec.') as unknown,
+    });
+    // Nothing is charged by itself any more, or a link pays for it.
+    const byHand = {
+      title: 'The renewal of 21 Dec is not paid yet.',
+      text: 'We email you on 28 Dec. If it still isn’t paid, tracking pauses on 29 Dec; your data is kept for 30 days.',
+      button: 'Pay the renewal',
+    };
+    expect(planNotice(starter(late), on('2026-12-25'), true)).toMatchObject(byHand);
+    expect(planNotice(charged, on('2026-12-25'), true)).toMatchObject(byHand);
+    // The worker pauses it within the minute.
+    expect(planNotice(starter(late), on('2026-12-29'), true)).toMatchObject({
+      text: 'If it still isn’t paid, tracking pauses on 29 Dec; your data is kept for 30 days.',
+    });
+    expect(planNotice(charged, on('2026-12-22'), false)).toMatchObject({
+      title: 'The last renewal is not paid yet.',
+      text: 'If it stays that way, tracking pauses on 29 Dec. The Owner can pay it on Usage and billing.',
+      button: null,
+    });
+  });
+
+  it('says until when the data is kept once tracking has stopped (F8-13, F8-14)', () => {
+    const closes = { closes_at: '2027-01-27T18:30:00Z' };
+    expect(planNotice(starter({ status: 'paused', ...closes }), NOW, true)).toMatchObject({
+      tone: 'warn',
+      title: 'Tracking is paused.',
+      text: 'The renewal of Agency Starter was not paid. Your data is kept until 28 Jan 2027; choose a plan to go on where you stopped.',
+      button: 'Choose a plan',
+    });
+    expect(planNotice(starter({ status: 'cancelled', ...closes }), NOW, true)).toMatchObject({
+      title: 'Agency Starter has ended.',
+      text: 'Tracking has stopped. Your data is kept until 28 Jan 2027; choose a plan to go on where you stopped.',
+    });
+    expect(planNotice(starter({ status: 'cancelled', ...closes }), NOW, false)).toMatchObject({
+      text: 'Tracking has stopped. Your data is kept until 28 Jan 2027, and tracking starts again once the Owner chooses a plan.',
+      button: null,
+    });
+  });
+
+  it('lists days with their month once, or twice where it changes', () => {
+    expect(dayList(['2026-12-22', '2026-12-24', '2026-12-28'])).toBe('22, 24 and 28 Dec');
+    expect(dayList(['2026-12-30', '2027-01-01', '2027-01-05'])).toBe('30 Dec, 1 and 5 Jan');
+    expect(dayList(['2026-12-30'])).toBe('30 Dec');
   });
 
   it('counts usage against each limit for the billing page', () => {
