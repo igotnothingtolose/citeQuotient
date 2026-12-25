@@ -20,6 +20,14 @@ import { createAudit, deleteAudit, extendLink, printAgain, runAudit } from '../.
 import { startTracking } from '../../lib/audits/start';
 import { clientIpFrom, originFrom } from '../../lib/auth/request';
 import { getSessionUser, type SessionUser } from '../../lib/auth/session';
+import {
+  askForPage,
+  cancelPlan,
+  changeAtRenewal,
+  keepPlan,
+  saveDetails,
+  type Outcome,
+} from '../../lib/billing/flows';
 import { emailLinkOrigin, emailTransport } from '../../lib/email/send';
 import { createClient, type AppSupabase } from '../../lib/supabase/server';
 import { fetchMyWorkspaces, type WorkspaceSummary } from '../../lib/workspaces/access';
@@ -252,6 +260,63 @@ export async function saveBrandingAction(_previous: FormState, formData: FormDat
   if (!result.ok) return { error: result.error };
   refresh(caller.workspace.id);
   return { notice: 'Saved.' };
+}
+
+// Billing (step 15; F8-09, F8-11 to F8-13) -----------------------------------------------------------
+// The Owner's alone, which the database checks. Nothing here charges anybody: the worker opens
+// Razorpay's page, and the person pays there.
+
+function answered(caller: Caller, outcome: Outcome): FormState {
+  if (!outcome.ok) return { error: outcome.error };
+  refresh(caller.workspace.id);
+  return { notice: outcome.notice };
+}
+
+/** What a plan card's button does: `pay` asks for a payment page, `save` keeps it for the renewal. */
+export async function changePlanAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const bought = {
+    kind: text(formData.get('kind')),
+    planId: text(formData.get('planId')).slice(0, 32),
+    interval: text(formData.get('interval')),
+  };
+  const { supabase, workspace } = caller;
+  return answered(
+    caller,
+    formData.get('does') === 'save'
+      ? await changeAtRenewal(supabase, workspace.id, bought)
+      : await askForPage(supabase, workspace.id, bought),
+  );
+}
+
+export async function cancelPlanAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  return answered(
+    caller,
+    await cancelPlan(caller.supabase, caller.workspace.id, text(formData.get('reason'))),
+  );
+}
+
+export async function keepPlanAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  return answered(caller, await keepPlan(caller.supabase, caller.workspace.id));
+}
+
+export async function saveBillingDetailsAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  return answered(
+    caller,
+    await saveDetails(caller.supabase, caller.workspace, {
+      legalName: text(formData.get('legalName')),
+      address: text(formData.get('address')),
+      state: text(formData.get('state')),
+      gstin: text(formData.get('gstin')),
+    }),
+  );
 }
 
 // The team -----------------------------------------------------------------------------------------

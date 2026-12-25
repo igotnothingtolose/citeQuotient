@@ -456,6 +456,12 @@ textarea:focus {
   background: var(--mist);
   color: var(--acc-ink);
 }
+/* Not in the prototype: one that takes two lines in a narrow card. */
+.tag.long {
+  padding-block: 2px;
+  line-height: 1.4;
+  white-space: normal;
+}
 .tag.warn {
   background: var(--warn-bg);
   color: var(--warn);

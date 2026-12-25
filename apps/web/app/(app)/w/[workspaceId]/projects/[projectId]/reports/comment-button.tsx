@@ -6,7 +6,7 @@ import { useId, useState } from 'react';
 import { reportCommentAction } from '../../../../../actions';
 import { Modal } from '../../../../../shell/dialog';
 import { Icon } from '../../../../../shell/icons';
-import { useFormDialog } from './form-dialog';
+import { useFormDialog } from '../../../../../shell/form-dialog';
 
 /**
  * The agency's own words beside a report or one of its numbers (F6-14): a bad week is explained, and
