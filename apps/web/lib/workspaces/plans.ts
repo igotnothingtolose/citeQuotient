@@ -1,6 +1,7 @@
+import { dayOf, longDay, periodWords, type Period, type SubscriptionStatus } from '@cq/billing';
 import { countOf, daysLeft, type LimitKind, type PlanKind } from '@cq/core';
 import { cache } from 'react';
-import type { PlanRow, PlanUsageRow, WorkspaceRow } from '../supabase/database';
+import type { PlanRow, PlanStandingRow, PlanUsageRow, WorkspaceRow } from '../supabase/database';
 import { createClient, type AppSupabase } from '../supabase/server';
 import { messageForHint } from './messages';
 
@@ -63,12 +64,46 @@ export function toPlanUsage(row: PlanUsageRow): PlanUsage {
   };
 }
 
-export async function fetchPlanUsage(supabase: AppSupabase, workspaceId: string): Promise<PlanUsage> {
+/** A workspace's own usage: with the answers collected this period, and how a plan it pays for stands. */
+export interface WorkspaceUsage extends PlanUsage {
+  readonly answers: number;
+  readonly status: SubscriptionStatus | null;
+  readonly pastDueSince: string | null;
+  readonly pausedAt: string | null;
+  readonly closesAt: string | null;
+}
+
+export const toWorkspaceUsage = (row: PlanUsageRow & PlanStandingRow): WorkspaceUsage => ({
+  ...toPlanUsage(row),
+  answers: row.answers_used,
+  status: row.status,
+  pastDueSince: row.past_due_since,
+  pausedAt: row.paused_at,
+  closesAt: row.closes_at,
+});
+
+export async function fetchPlanUsage(supabase: AppSupabase, workspaceId: string): Promise<WorkspaceUsage> {
   const { data, error } = await supabase.rpc('plan_usage', { p_workspace_id: workspaceId });
   const [row] = data ?? [];
   if (error || !row) throw new Error(`Could not read the workspace's plan: ${error?.message ?? 'no row'}`);
-  return toPlanUsage(row);
+  return toWorkspaceUsage(row);
 }
+
+// The plan's period. Its days are billing's (S15-02): one that is paid for starts at midnight in India,
+// which is still the day before in UTC.
+
+/** The period the plan's usage counts in; null before a plan. */
+export const planPeriod = ({ periodStart, periodEnd }: PlanUsage): Period | null =>
+  periodStart && periodEnd ? { start: new Date(periodStart), end: new Date(periodEnd) } : null;
+
+/** "21 Nov – 20 Dec 2026"; empty before a plan. */
+export function planPeriodWords(usage: PlanUsage): string {
+  const period = planPeriod(usage);
+  return period ? periodWords(period) : '';
+}
+
+/** The day a moment of a plan falls on: "21 Dec 2026". */
+export const planDay = (iso: string): string => longDay(dayOf(new Date(iso)));
 
 /** Once per request, however many layouts and pages ask. */
 export const getPlanUsage = cache(async (workspaceId: string) =>

@@ -5,12 +5,11 @@ import { notFound } from 'next/navigation';
 import { fetchAudit, fetchAuditDomains, runsAudits } from '../../../../../../lib/audits/audits';
 import { auditCost } from '../../../../../../lib/audits/cost';
 import { marketFor, type NewAuditValues } from '../../../../../../lib/audits/new-audit';
-import { formatDate } from '../../../../../../lib/format';
 import { createClient } from '../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../lib/workspaces/access';
 import { fetchBranding } from '../../../../../../lib/workspaces/branding';
 import { WORKSPACE_MESSAGES } from '../../../../../../lib/workspaces/messages';
-import { getPlanUsage, type PlanUsage } from '../../../../../../lib/workspaces/plans';
+import { getPlanUsage, planDay, type PlanUsage } from '../../../../../../lib/workspaces/plans';
 import { canManageBilling, canManageTeam } from '../../../../../../lib/workspaces/roles';
 import { Notice, PageHead } from '../../../../shell/parts';
 import { NewAuditForm } from './new-audit-form';
@@ -41,7 +40,7 @@ function blocked(usage: PlanUsage): { title: string; text: string } | null {
       title: `You’ve used ${limit === 1 ? `your ${usage.kind}’s audit` : `all ${limit} audits of your ${usage.kind}`}.`,
       text: 'Tracking keeps running; a plan with more audits adds new ones.',
     };
-  const renews = usage.periodEnd ? ` or ${formatDate(usage.periodEnd)}` : '';
+  const renews = usage.periodEnd ? ` or ${planDay(usage.periodEnd)}` : '';
   return {
     title: `You’ve used all ${limit} audits this period.`,
     text: `${usage.tracking ? 'Tracking keeps running; new audits' : 'New audits'} wait for an upgrade${renews}.`,

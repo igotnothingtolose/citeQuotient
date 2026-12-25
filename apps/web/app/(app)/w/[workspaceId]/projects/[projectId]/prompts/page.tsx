@@ -12,6 +12,7 @@ import {
   promptHistories,
   requireProject,
 } from '../../../../../../../lib/workspaces/projects';
+import { canManageBilling } from '../../../../../../../lib/workspaces/roles';
 import { CopyButton } from '../../../../../shell/copy-button';
 import { Icon } from '../../../../../shell/icons';
 import { Empty, PageHead } from '../../../../../shell/parts';
@@ -103,6 +104,7 @@ export default async function PromptsPage(props: PageProps<'/w/[workspaceId]/pro
       planName={usage.planName}
       dailyAllowed={dailyAllowed}
       nextCheck={nextCheckAt('weekly', weeklySlotOf(project.id), new Date()).toISOString()}
+      billingHref={canManageBilling(workspace.role) ? `/w/${workspace.id}/billing` : null}
     />
   );
 

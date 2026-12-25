@@ -9,6 +9,7 @@ import {
   type Language,
   type Market,
 } from '@cq/core';
+import Link from 'next/link';
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import type { PromptIntent, PromptSchedule } from '../../../../../../../lib/supabase/database';
 import { INTENTS, INTENT_LABELS } from '../../../../../../../lib/tracking/filters';
@@ -40,6 +41,7 @@ export function AddPrompt({
   planName,
   dailyAllowed,
   nextCheck,
+  billingHref,
 }: {
   workspaceId: string;
   projectId: string;
@@ -55,6 +57,8 @@ export function AddPrompt({
   dailyAllowed: boolean;
   /** The project's next weekly check, which most new prompts join. */
   nextCheck: string;
+  /** Where the Owner upgrades; null for anyone else. */
+  billingHref: string | null;
 }) {
   const [state, formAction, pending] = useActionState(addPromptAction, NOTHING_YET);
   const [draft, setDraft] = useState('');
@@ -116,6 +120,11 @@ export function AddPrompt({
                 </b>{' '}
                 Tracking keeps running; new prompts wait for an upgrade, or pause one to make room.
               </div>
+              {billingHref ? (
+                <Link href={billingHref} className="btn sm">
+                  Upgrade
+                </Link>
+              ) : null}
             </div>
           ) : null}
           <div className="field">

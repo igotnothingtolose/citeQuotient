@@ -1,7 +1,6 @@
 import { daysLeft } from '@cq/core';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { formatDate } from '../../../../../lib/format';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
 import { countryName } from '../../../../../lib/workspaces/countries';
@@ -11,18 +10,16 @@ import {
   getPlanUsage,
   planPrice,
   signupPlans,
-  usageLine,
-  type PlanUsage,
 } from '../../../../../lib/workspaces/plans';
 import { canManageBilling } from '../../../../../lib/workspaces/roles';
 import { NoAccess, PageHead } from '../../../shell/parts';
+import { UsageCard } from './usage-card';
 
 export const metadata: Metadata = { title: 'Usage and billing' };
 
 /**
- * Usage and billing: the Owner's page (SP-04). Step 07 shows the plan and what counts against its
- * limits; payments, the usage meter with its warnings, plan changes and invoices come with billing
- * (step 15). A trial or pilot shows the plans to move to, as the prototype's trial billing page does.
+ * Usage and billing: the Owner's page (SP-04), with the usage meter (F8-07) and the plan. A trial or
+ * pilot shows the plans to move to, as the prototype's trial billing page does.
  */
 export default async function BillingPage(props: PageProps<'/w/[workspaceId]/billing'>) {
   const { workspaceId } = await props.params;
@@ -41,26 +38,7 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
   const timed = usage.kind === 'trial' || usage.kind === 'pilot';
   const now = new Date();
 
-  const limits = (
-    <dl className="kv">
-      <dt>Projects</dt>
-      <dd>{usageLine('projects', usage, agency)}</dd>
-      <dt>Prompts</dt>
-      <dd>{usageLine('prompts', usage, agency)}</dd>
-      {usage.limits.daily_prompts === 0 ? null : (
-        <>
-          <dt>Daily prompts</dt>
-          <dd>{usageLine('daily_prompts', usage, agency)}</dd>
-        </>
-      )}
-      {usage.limits.audits === 0 ? null : (
-        <>
-          <dt>{timed ? 'Audits' : 'Audits this month'}</dt>
-          <dd>{usageLine('audits', usage, agency)}</dd>
-        </>
-      )}
-    </dl>
-  );
+  const meter = <UsageCard usage={usage} agency={agency} now={now} />;
 
   const details = (
     <section className="card">
@@ -124,19 +102,7 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
           .
         </div>
         <div className="grid g2 mt16">
-          <section className="card">
-            <div className="card-h">
-              <div className="t">
-                <h3>{usage.planName}</h3>
-                <p>
-                  {usage.endsAt
-                    ? `${usage.ended ? 'Ended' : 'Ends'} ${formatDate(usage.endsAt)}`
-                    : 'No end date'}
-                </p>
-              </div>
-            </div>
-            {limits}
-          </section>
+          {meter}
           {details}
         </div>
       </div>
@@ -148,45 +114,36 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
     <div className="wrap">
       <PageHead title="Usage and billing" sub="Your plan, usage this period and invoices." />
       <div className="grid g2">
-        <section className="card">
-          <div className="card-h">
-            <div className="t">
-              <h3>Plan</h3>
+        {meter}
+        <div className="stack">
+          <section className="card">
+            <div className="card-h">
+              <div className="t">
+                <h3>Plan</h3>
+              </div>
             </div>
-          </div>
-          <div className="row between">
-            <div>
-              <b style={{ font: '600 22px var(--fd)' }}>{usage.planName}</b>
-              {price ? (
-                <p className="small muted">
-                  {price.amount}
-                  {price.per}
-                  {price.tax ? ` ${price.tax}` : ''}
-                </p>
-              ) : null}
+            <div className="row between">
+              <div>
+                <b style={{ font: '600 22px var(--fd)' }}>{usage.planName}</b>
+                {price ? (
+                  <p className="small muted">
+                    {price.amount}
+                    {price.per}
+                    {price.tax ? ` ${price.tax}` : ''}
+                  </p>
+                ) : null}
+              </div>
+              <span className="pill p-up">Active</span>
             </div>
-            <span className="pill p-up">Active</span>
-          </div>
-          <div className="mt16">{limits}</div>
-          <PeriodNote usage={usage} />
-        </section>
-        {details}
+          </section>
+          {details}
+        </div>
       </div>
     </div>
   );
 }
 
 const dayCount = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
-
-function PeriodNote({ usage }: { usage: PlanUsage }) {
-  if (!usage.periodStart || !usage.periodEnd) return null;
-  return (
-    <p className="small muted mt8">
-      This month: {formatDate(usage.periodStart)} – {formatDate(usage.periodEnd)}. Reaching a limit stops new
-      projects, prompts or audits only; tracking keeps running.
-    </p>
-  );
-}
 
 function PlansToMoveTo({
   plans,

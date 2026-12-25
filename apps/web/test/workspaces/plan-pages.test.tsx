@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
 import { fakeDb, type FakeDb } from './fake-db';
 import { NO_PLAN, PLANS, usageRow } from './plan-rows';
@@ -50,6 +50,15 @@ function signedIn(summary: WorkspaceSummary, others: WorkspaceSummary[] = []) {
   });
 }
 
+/** A row of the usage meter, as the page draws it. */
+const meter = (label: string, used: string, share: number, words: string, tone = '') =>
+  `<b>${label}</b><span class="num">${used}</span></div>` +
+  `<div class="meter mt8${tone && ` ${tone}`}" aria-hidden="true"><i style="width:${share}%"></i></div>` +
+  `<p class="small muted mt8">${words}</p>`;
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 beforeEach(() => {
   vi.clearAllMocks();
   db = fakeDb();
@@ -108,19 +117,36 @@ describe('usage and billing (step 07)', () => {
     expect(html).toContain('Agency Starter');
     expect(html).toContain('₹9,999');
     expect(html).toContain('Payment is not open yet.');
-    expect(html).toContain('0 of 1 client project');
-    expect(html).toContain('22 of 25 prompts');
-    expect(html).toContain('0 of 1 audit');
+    expect(html).toContain('Usage in your trial');
+    expect(html).toContain(meter('Client projects', '0 of 1', 0, 'Stays at 0'));
+    expect(html).toContain(meter('Tracked prompts', '22 of 25', 88, 'Stays at 22 · 3 left', 'warn'));
+    expect(html).toContain(meter('White-label audits', '0 of 1', 0, 'Plenty left'));
   });
 
-  it('shows a paid plan with its price and usage this month, without a payment form', async () => {
+  it('says a trial that is over adds nothing now, at no pace', async () => {
+    signedIn(workspace({ planId: 'trial' }));
+    db.onRpc('plan_usage', {
+      data: [usageRow('trial', '2026-11-01T06:00:00Z', { ended: true, audits_used: 1, answers_used: 900 })],
+      error: null,
+    });
+    const html = renderToStaticMarkup(await BillingPage(params));
+    expect(html).toContain('1 Nov – 14 Nov 2026. Nothing is being added now; what you have is kept.');
+    expect(html).toContain('<b>Answers collected</b><span class="num">900 · not limited</span>');
+    expect(html).not.toContain('at this pace');
+    expect(html).not.toContain('Limit reached');
+  });
+
+  it('shows a paid plan with its price, and the meter as section 5 works it out (F8-07, F8-08)', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-08T06:00:00Z'), toFake: ['Date'] });
     signedIn(workspace({ planId: 'starter' }));
     db.onRpc('plan_usage', {
       data: [
-        usageRow('starter', '2026-12-01T00:00:00Z', {
+        usageRow('starter', '2026-11-20T18:30:00Z', {
           projects_used: 4,
-          prompts_used: 93,
-          period_end: '2027-01-01T00:00:00Z',
+          prompts_used: 86,
+          audits_used: 7,
+          answers_used: 4_380,
+          period_end: '2026-12-20T18:30:00Z',
         }),
       ],
       error: null,
@@ -128,10 +154,36 @@ describe('usage and billing (step 07)', () => {
     const html = renderToStaticMarkup(await BillingPage(params));
     expect(html).toContain('Agency Starter');
     expect(html).toContain('₹9,999 a month + 18% GST');
-    expect(html).toContain('4 of 5 client projects');
-    expect(html).toContain('93 of 100 prompts');
-    expect(html).not.toContain('Daily prompts');
-    expect(html).toContain('tracking keeps running');
+    // A billing day starts at midnight in India, half past six the evening before in UTC (S15-02).
+    expect(html).toContain('21 Nov – 20 Dec 2026 · day 18 of 30. Warnings at 80% and 100%.');
+    expect(html).toContain(meter('Client projects', '4 of 5', 80, 'Stays at 4 · 1 left', 'warn'));
+    expect(html).toContain(meter('Tracked prompts', '86 of 100', 86, 'Stays at 86 · 14 left', 'warn'));
+    expect(html).toContain('<b>Daily prompts</b><span class="num">0 of 0</span>');
+    expect(html).toContain('Daily runs come with Agency Growth');
+    expect(html).toContain(meter('White-label audits', '7 of 10', 70, 'Runs out around day 26'));
+    expect(html).toContain('<b>Answers collected</b><span class="num">4,380 · not limited</span>');
+    expect(html).toContain('About 7,300 at this pace');
+  });
+
+  it('says at a limit what waits and what goes on (F8-08)', async () => {
+    signedIn(workspace({ planId: 'starter' }));
+    const started = new Date(Date.now() - 6 * 86_400_000).toISOString();
+    const end = new Date(Date.now() + 24 * 86_400_000).toISOString();
+    db.onRpc('plan_usage', {
+      data: [usageRow('starter', started, { prompts_used: 100, audits_used: 10, period_end: end })],
+      error: null,
+    });
+    const html = renderToStaticMarkup(await BillingPage(params));
+    expect(html).toContain(
+      meter(
+        'Tracked prompts',
+        '100 of 100',
+        100,
+        'Stays at 100 · Limit reached: tracking keeps running; new ones wait for an upgrade or a free place',
+        'full',
+      ),
+    );
+    expect(html).toContain('new audits wait for an upgrade or the next period');
   });
 
   it('asks the Owner of a workspace without a plan to choose one', async () => {

@@ -1,4 +1,4 @@
-import type { PlanRow, PlanUsageRow } from '../../lib/supabase/database';
+import type { PlanRow, PlanStandingRow, PlanUsageRow } from '../../lib/supabase/database';
 
 /**
  * The plans as packages/db/supabase/migrations/20261216060331_plans_access.sql writes them, for the
@@ -166,7 +166,9 @@ export const PLANS: PlanRow[] = [
   }),
 ];
 
-export const NO_PLAN: PlanUsageRow = {
+type UsageRow = PlanUsageRow & PlanStandingRow;
+
+export const NO_PLAN: UsageRow = {
   plan_id: null,
   plan_name: null,
   kind: null,
@@ -185,14 +187,15 @@ export const NO_PLAN: PlanUsageRow = {
   audits_used: 0,
   period_start: null,
   period_end: null,
+  answers_used: 0,
+  status: null,
+  past_due_since: null,
+  paused_at: null,
+  closes_at: null,
 };
 
 /** A plan_usage row for one of PLANS, started at `startedAt`, ending as its days say. */
-export function usageRow(
-  planId: string,
-  startedAt: string,
-  overrides: Partial<PlanUsageRow> = {},
-): PlanUsageRow {
+export function usageRow(planId: string, startedAt: string, overrides: Partial<UsageRow> = {}): UsageRow {
   const row = PLANS.find((candidate) => candidate.id === planId)!;
   const endsAt =
     row.days === null ? null : new Date(Date.parse(startedAt) + row.days * 86_400_000).toISOString();
@@ -215,6 +218,11 @@ export function usageRow(
     audits_used: 0,
     period_start: startedAt,
     period_end: endsAt,
+    answers_used: 0,
+    status: row.days === null ? 'active' : 'trialing',
+    past_due_since: null,
+    paused_at: null,
+    closes_at: null,
     ...overrides,
   };
 }

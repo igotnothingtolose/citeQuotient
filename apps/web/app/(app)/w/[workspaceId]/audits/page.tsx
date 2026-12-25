@@ -20,10 +20,9 @@ import {
   type AuditListItem,
 } from '../../../../../lib/audits/list';
 import { fetchProgress } from '../../../../../lib/audits/progress';
-import { formatDate } from '../../../../../lib/format';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
-import { getPlanUsage, type PlanUsage } from '../../../../../lib/workspaces/plans';
+import { getPlanUsage, planDay, planPeriodWords, type PlanUsage } from '../../../../../lib/workspaces/plans';
 import { Icon } from '../../../shell/icons';
 import { Empty, Notice, PageHead } from '../../../shell/parts';
 
@@ -107,7 +106,7 @@ export default async function AuditsPage(props: PageProps<'/w/[workspaceId]/audi
               <h2 className="sec">{periodName(usage)}</h2>
               <p className="secsub">
                 {current.length} {current.length === 1 ? 'audit' : 'audits'} since{' '}
-                {formatDate(usage.periodStart)}
+                {planDay(usage.periodStart)}
               </p>
               {current.length > 0 ? (
                 <AuditTable audits={current} agency={agency} base={base} now={now} />
@@ -157,13 +156,12 @@ function Allowance({ usage, now }: { usage: PlanUsage; now: Date }) {
           </b>
           {period ? (
             <p className="small muted">
-              {/* A period ends as the next one starts; its last day is the moment before. */}
-              {formatDate(period.start)} – {formatDate(new Date(Date.parse(period.end) - 1))}
+              {planPeriodWords(usage)}
               {usage.ended
                 ? ''
                 : ` · day ${periodDay(period, now).day} of ${periodDay(period, now).days}${
                     pace
-                      ? ` · at this pace you run out around day ${pace.day} (${formatDate(pace.date)})`
+                      ? ` · at this pace you run out around day ${pace.day} (${planDay(pace.date.toISOString())})`
                       : ''
                   }`}
             </p>

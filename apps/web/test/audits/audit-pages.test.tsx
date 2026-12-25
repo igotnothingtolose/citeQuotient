@@ -137,7 +137,7 @@ describe('the list of audits', () => {
     const { html, said } = await list();
     expect(said).toContain('the conversation starter for every sale.');
     expect(said).toContain('0 of 10 audits used this period');
-    expect(said).toContain('1 Dec 2026 – 31 Dec 2026 · day 18 of 31');
+    expect(said).toContain('1 Dec – 31 Dec 2026 · day 18 of 31');
     expect(said).not.toContain('at this pace');
     expect(said).toContain('No audits yet');
     expect(html).toContain(`href="/w/${WORKSPACE}/audits/new"`);
