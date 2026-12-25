@@ -6,8 +6,8 @@ export default defineConfig({
   test: {
     include: ['test/**/*.int.test.ts'],
     // For a test that hangs: CI's runner takes ten to twenty times as long as a laptop, and a slow one
-    // twice that again, with four packages' tests on one database.
-    testTimeout: 120_000,
+    // twice that again, with four packages' tests on one database. The slowest here has taken 120 s there.
+    testTimeout: 360_000,
     hookTimeout: 60_000,
   },
 });
