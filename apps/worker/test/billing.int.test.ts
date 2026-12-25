@@ -65,8 +65,12 @@ describe('a first payment (F8-09)', () => {
         mandate: page.mandate_id,
         method: 'Visa card ending 4366',
         next: null,
+        next_price: null,
         past_due_since: null,
+        paused_at: null,
+        closes_at: null,
         shown: 'starter',
+        plan_ends_at: null,
       });
       expect(await payments()).toEqual([
         {

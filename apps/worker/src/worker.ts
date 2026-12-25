@@ -113,6 +113,10 @@ export const SCHEDULES = [
   { queue: 'alert', name: JOB_NAMES.alertsDue, every: ALERTS_EVERY_MS },
   /** Payment pages, and the mandates to stop (step 15). */
   { queue: 'billing-sync', name: JOB_NAMES.billingDue, every: BILLING_EVERY_MS },
+  /** Periods that begin, renewals to ask for and those that were not paid (step 15). */
+  { queue: 'billing-sync', name: JOB_NAMES.billingClock, every: 60_000 },
+  /** 03:00 in India, where our books are kept (step 15, decision S15-02). */
+  { queue: 'billing-sync', name: JOB_NAMES.billingReconcile, pattern: '30 21 * * *' },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
 const SCHEDULED: ReadonlySet<string> = new Set(SCHEDULES.map((schedule) => schedule.name));
@@ -146,6 +150,10 @@ export interface PipelineSetup {
   readonly slackEvent?: (event: SlackLost) => Promise<unknown>;
   /** The payment pages to open and to follow, and the mandates to stop (step 15). */
   readonly billingDue?: () => Promise<unknown>;
+  /** What time does to the plans that are paid for (step 15). */
+  readonly billingClock?: () => Promise<unknown>;
+  /** Our ledger beside Razorpay's (step 15). */
+  readonly billingReconcile?: () => Promise<unknown>;
   /** Something changed at Razorpay (step 15; F8-18). */
   readonly paymentEvent?: (event: PaymentEvent) => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
@@ -226,10 +234,12 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
         return unknownJob(job);
       },
     };
-    if (setup.billingDue || setup.paymentEvent) {
-      const { billingDue, paymentEvent } = setup;
+    if (setup.billingDue || setup.billingClock || setup.billingReconcile || setup.paymentEvent) {
+      const { billingDue, billingClock, billingReconcile, paymentEvent } = setup;
       processors['billing-sync'] = (job) => {
         if (job.name === JOB_NAMES.billingDue && billingDue) return billingDue();
+        if (job.name === JOB_NAMES.billingClock && billingClock) return billingClock();
+        if (job.name === JOB_NAMES.billingReconcile && billingReconcile) return billingReconcile();
         if (job.name === JOB_NAMES.paymentEvent && paymentEvent)
           return paymentEvent(job.data as PaymentEvent);
         return unknownJob(job);

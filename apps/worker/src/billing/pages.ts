@@ -1,8 +1,6 @@
 import {
-  addDays,
   chargeWords,
-  dayOf,
-  PAUSE_DAY,
+  overdueDays,
   priceName,
   quoteCheckout,
   startOfDay,
@@ -193,11 +191,11 @@ function lastsUntil(
   at: Date,
 ): Date {
   const twoHours = at.getTime() + PAGE_LASTS_MS;
-  const ends = [
-    byPerson || !current
-      ? twoHours
-      : Math.max(twoHours, startOfDay(addDays(dayOf(current.paidUntil), PAUSE_DAY)).getTime()),
-  ];
+  const ends = [twoHours];
+  if (!byPerson && current) {
+    const { pause } = overdueDays(current.overdueSince ?? current.paidUntil);
+    ends[0] = Math.max(twoHours, startOfDay(pause).getTime());
+  }
   if (renewsFrom) ends.push(renewsFrom.getTime() - MINUTE_MS);
   if (kind === 'upgrade' && current) ends.push(current.period.end.getTime() - MINUTE_MS);
   return new Date(Math.min(...ends));

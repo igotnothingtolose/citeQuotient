@@ -131,7 +131,7 @@ export const WORKSPACE_MESSAGES = {
     'This report has been sent again 5 times today, as often as we allow. Try again tomorrow.',
   noReports: 'Client reports come with a paid plan or a trial.',
   projectPaused:
-    'This project is paused, so it gets no new reports. Reports already made stay in the archive.',
+    'This project is paused, so it gets no new reports. Resume one of its prompts to start it again; the reports already made stay in the archive.',
   noRecipients: 'Nobody on this project’s list gets reports right now. Add a recipient first.',
   recipientEmail: 'Enter an email address, such as name@brand.com.',
   recipientName: 'Enter the recipient’s name, up to 80 characters.',

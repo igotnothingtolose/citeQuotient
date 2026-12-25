@@ -11,7 +11,7 @@ import {
 } from '@cq/billing';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
-import { claimCheckouts, claimEndingMandates, claimPages } from '../src/pipeline';
+import { claimCheckouts, claimCollecting, claimEndingMandates, claimPages } from '../src/pipeline';
 import {
   DATABASE_URL,
   asAnon,
@@ -752,6 +752,32 @@ describe('a round of the worker takes no more pages than its limit (SP-08)', () 
         (await claimEndingMandates(tx, at, limit)).map(({ pageId }) => ({ id: pageId }));
       await inTwos(ids, () => claim(now, 2));
       expect(await claim(new Date(now.getTime() + 60_000), 5)).toHaveLength(5);
+    });
+  });
+
+  it('of the mandates whose charge is due, and those only while it is', async () => {
+    await inTest(async (tx) => {
+      const ids = await fillGrownQueue(tx, 'checkouts', async (id) => {
+        await waiting(tx, id);
+        await opened(tx, id);
+        const [row] = await tx<{ workspace_id: string }[]>`
+          update public.checkouts set state = 'done', settled_at = now(), mandate_state = 'live'
+          where id = ${id} returning workspace_id`;
+        // Its period began today, and nothing has been paid for it yet.
+        await billWorkspace(tx, row!.workspace_id, { mandate: `sub_${id}` });
+        await tx`update public.subscriptions set paid_until = period_start
+                 where workspace_id = ${row!.workspace_id}`;
+      });
+      const now = new Date();
+      const claim = async (at: Date, limit: number) =>
+        (await claimCollecting(tx, at, limit)).map(({ pageId, ...rest }) => ({ id: pageId, ...rest }));
+      await inTwos(ids, () => claim(now, 2));
+      const later = new Date(now.getTime() + 10 * 60_000);
+      await tx`update public.subscriptions set paid_until = period_end
+               where provider_subscription_id <> ${`sub_${ids[0]!}`}`;
+      expect(await claim(later, 5)).toEqual([
+        { id: ids[0], mandateId: `sub_${ids[0]!}`, ending: false, dueAt: startOfDay(dayOf(now)) },
+      ]);
     });
   });
 });

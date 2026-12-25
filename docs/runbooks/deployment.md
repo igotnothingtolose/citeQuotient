@@ -278,6 +278,20 @@ Customers in India pay in rupees and customers abroad in dollars, both through R
 
 A webhook that is not answered for a day is switched off by Razorpay, which writes to the alert email. Nothing is lost by it: the worker asks Razorpay about every open payment itself, and compares every night. Switch the webhook on again in the Dashboard.
 
+What the founders are told about payments, by email and on `/admin` (kind `billing`), and what to do:
+
+| The alert says                                            | What to do                                                                                                                                             |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Razorpay does not accept our keys                         | Nobody can pay. Make a new key in the Dashboard and enter it on the worker.                                                                            |
+| Razorpay did not open a payment page, or another thing    | The reason Razorpay gives follows. Often a product or an international payment that is not enabled. What was asked for is tried again within the hour. |
+| An amount was paid for nothing, so it has to go back      | Somebody paid on a page that no longer fitted their plan, or a mandate charged after it was replaced. Give the payment back.                           |
+| Razorpay took an amount, and our books do not have it     | Look the payment up at Razorpay. One of ours carries our reference in its notes; one that somebody made in the Dashboard by hand has none.             |
+| Razorpay gave back another amount than our books say      | Somebody refunded it in the Dashboard. Refunds are made on `/admin`, so that the credit note goes with them.                                           |
+| Our books have a payment that Razorpay does not know      | The worker has the keys of another account than when it was paid, or of the other mode.                                                                |
+| A mandate is not one of this Razorpay account             | As above. Cancel it in the account it was made in, or its customer goes on being charged there. Ours asks them for the next renewal by a payment page. |
+| A page was approved, but Razorpay lists no payment for it | Look at the subscription in the Dashboard. The plan starts as soon as the payment is listed.                                                           |
+| All founding places had gone when a payment arrived       | Nothing. The price was promised when the page opened, so it is kept (decision S15-27).                                                                 |
+
 ### Deploying staging (after the founders approve the step)
 
 Once per machine: install the CLI (`brew install railway`); a founder signs in with `railway login`; then run `railway link` and choose the `citequotient` project and its `staging` environment.

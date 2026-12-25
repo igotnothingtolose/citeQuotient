@@ -131,8 +131,11 @@ const endingOf = (details: AuditEntry['details']): string =>
 function fittedWords(details: AuditEntry['details']): string {
   const many = (value: unknown) => (Array.isArray(value) ? value.length : 0);
   const [paused, weekly] = [many(details.paused), many(details.made_weekly)];
+  // Step 15: a project that is left without a prompt that runs is paused with them.
+  const projects = many(details.projects_paused);
+  const withThem = projects > 0 ? `, and with them ${plural(projects, 'project')} that had no others` : '';
   return `${[
-    ...(paused > 0 ? [`${plural(paused, 'prompt')} paused`] : []),
+    ...(paused > 0 ? [`${plural(paused, 'prompt')} paused${withThem}`] : []),
     ...(weekly > 0 ? [`${plural(weekly, 'prompt')} moved to the weekly schedule`] : []),
   ].join(' and ')}; the history is kept`;
 }
@@ -230,6 +233,15 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return `${actor} changed how the renewals are paid`;
     case 'subscription.payment_failed':
       return `The renewal of ${planWords(details)} was not paid`;
+    // What time did (section 4.8, and the end of a founding price in 4.5).
+    case 'subscription.paused':
+      return `Tracking paused: the renewal of ${planWords(details)} was still not paid`;
+    case 'subscription.ended':
+      return `The workspace’s time on ${planWords(details)} ended`;
+    case 'subscription.founding_ends': {
+      const on = typeof details.on === 'string' ? ` from ${longDay(dayOf(new Date(details.on)))}` : ' next';
+      return `The founding price of ${planWords(details)} ends: the list price counts${on}`;
+    }
     // Step 08, for step 15's move to a smaller plan at the renewal (F8-13).
     case 'plan.prompts_fitted':
       return `The prompts were fitted to the new plan: ${fittedWords(details)}`;

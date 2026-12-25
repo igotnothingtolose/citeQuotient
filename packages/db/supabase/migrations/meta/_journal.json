@@ -456,6 +456,13 @@
       "when": 1798180049843,
       "tag": "20261225062729_billing_worker_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1798181744356,
+      "tag": "20261225065544_paused_projects",
+      "breakpoints": true
     }
   ]
 }

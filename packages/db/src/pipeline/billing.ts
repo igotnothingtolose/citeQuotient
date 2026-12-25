@@ -20,8 +20,12 @@ import { atomic, iso, type Db } from './db';
 import {
   audit,
   changeSubscription,
+  endPlan,
+  fallBehind,
+  giveUpMandate,
   holdPlan,
   isPaying,
+  isUnpaid,
   NO_CHANGE_WAITS,
   PAID_UP,
   periodColumns,
@@ -533,9 +537,12 @@ export async function applyRenewal(
 }
 
 /**
- * What the provider says of a mandate that a page set up. `failing` and `halted`: the renewal was not paid,
- * and the days of section 4.8 count from now. `ended` and `expired`: the customer or their bank took it
- * back, so the next renewal is asked for by a page. True when that changed something.
+ * What the provider says of a mandate that a page set up.
+ * - `failing`: the renewal was not paid and the provider tries again. The days of section 4.8 count from now.
+ * - `halted`: it has given up. That mandate is of no use any more, so the renewal is asked for by a page.
+ * - `ended` and `expired`: the customer or their bank took it back, so the next renewal is asked for too.
+ *
+ * True when that changed something.
  */
 export async function noteMandate(
   db: Db,
@@ -548,17 +555,22 @@ export async function noteMandate(
     if (!held || held.page.mandate_state === null || held.page.mandate_state === 'ended') return false;
     const { workspaceId, page } = held;
     const sub = held.sub && (await rollOver(tx, workspaceId, held.sub, now));
-    const isIts = sub !== null && sub.provider_subscription_id === page.mandate_id;
+    const isIts = isPaying(sub) && sub.provider_subscription_id === page.mandate_id;
     if (state === 'ended' || state === 'expired') {
       await tx`
         update public.checkouts set mandate_state = 'ended', claimed_at = null where id = ${pageId}`;
       if (isIts) await changeSubscription(tx, workspaceId, { provider_subscription_id: null }, now);
       return true;
     }
-    if (!isIts || sub.status !== 'active' || sub.cancel_at_period_end || sub.paid_until > sub.period_start)
-      return false;
-    await changeSubscription(tx, workspaceId, { status: 'past_due', past_due_since: iso(now) }, now);
-    await audit(tx, workspaceId, null, 'subscription.payment_failed', planDetails(sub));
-    return true;
+    if (!isIts || !isUnpaid(sub)) return false;
+    // Cancelled while the bank was being asked: it is not asked again.
+    if (sub.cancel_at_period_end) {
+      await endPlan(tx, workspaceId, sub, now);
+      return true;
+    }
+    const wasPaidUp = sub.status === 'active';
+    if (wasPaidUp) await fallBehind(tx, workspaceId, sub, now);
+    if (state === 'halted') await giveUpMandate(tx, workspaceId, now);
+    return wasPaidUp || state === 'halted';
   });
 }
