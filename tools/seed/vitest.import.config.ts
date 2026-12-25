@@ -11,7 +11,8 @@ export default defineConfig({
       'test/replay.int.test.ts',
       'test/spec.int.test.ts',
     ],
-    // The import of 360 answers takes 90 to 170 seconds on CI's runners, beside three other packages' tests.
+    // For a test that hangs. The import of 360 answers takes from 90 to over 180 seconds on CI's runners,
+    // beside three other packages' tests.
     testTimeout: 360_000,
   },
 });

@@ -8,6 +8,7 @@ import {
   type Engine,
 } from '@cq/core';
 import { atomic, openCheck, requestRuns, type Db, type RunRequest } from '@cq/db/pipeline';
+import type { TransactionSql } from 'postgres';
 
 /*
  * `pnpm pipeline:smoke` (step 04, testing instructions 2 to 4): a small live collection, asked of
@@ -56,41 +57,65 @@ export async function founderId(db: Db, email: string): Promise<string | null> {
   return row?.id ?? null;
 }
 
-/** Finds the founder's two smoke workspaces, or makes them: one project and the 2 prompts each. */
-export async function prepareSmoke(db: Db, ownerId: string): Promise<SmokeProject[]> {
+/**
+ * Works as the founder, as the seed writes its workspaces: a workspace gets its Owner, and the audit log
+ * names them. Only for this transaction.
+ */
+export async function asFounder<T>(
+  db: Db,
+  ownerId: string,
+  work: (tx: TransactionSql) => Promise<T>,
+): Promise<T> {
   return atomic(db, async (tx) => {
-    // As the founder, as the seed writes its workspaces: the workspace gets its Owner, and the
-    // audit log names them. Only for this transaction.
     const claims = JSON.stringify({ sub: ownerId, role: 'authenticated' });
     await tx`select set_config('request.jwt.claims', ${claims}, true)`;
+    const result = await work(tx);
+    await tx`select set_config('request.jwt.claims', '', true)`;
+    return result;
+  });
+}
+
+/** Finds the founder's own workspace and project of these names, or makes them. */
+export async function ownProject(
+  tx: Db,
+  ownerId: string,
+  names: { readonly workspace: string; readonly project: string },
+): Promise<{ readonly workspaceId: string; readonly projectId: string }> {
+  const [found] = await tx<{ id: string }[]>`
+    select w.id from public.workspaces w
+    join public.members m on m.workspace_id = w.id and m.role = 'owner' and m.user_id = ${ownerId}
+    where w.name = ${names.workspace} and w.status = 'active'
+    order by w.created_at limit 1`;
+  let workspaceId = found?.id;
+  if (!workspaceId) {
+    const [created] = await tx<{ id: string }[]>`
+      select id from public.create_workspace('agency', ${names.workspace}, ${SMOKE_MARKET})`;
+    workspaceId = created!.id;
+  }
+  // Plans bind every new project and prompt (step 07); the smoke's workspaces are the founders' own.
+  await tx`update public.workspaces set plan_id = 'starter', plan_started_at = now()
+           where id = ${workspaceId} and plan_id is null`;
+  const [project] = await tx<{ id: string }[]>`
+    select id from public.projects
+    where workspace_id = ${workspaceId} and brand_name = ${names.project} and status = 'active'
+    order by created_at limit 1`;
+  if (project) return { workspaceId, projectId: project.id };
+  const [added] = await tx<{ id: string }[]>`
+    insert into public.projects (workspace_id, brand_name, market, language)
+    values (${workspaceId}, ${names.project}, ${SMOKE_MARKET}, 'en')
+    returning id`;
+  return { workspaceId, projectId: added!.id };
+}
+
+/** Finds the founder's two smoke workspaces, or makes them: one project and the 2 prompts each. */
+export async function prepareSmoke(db: Db, ownerId: string): Promise<SmokeProject[]> {
+  return asFounder(db, ownerId, async (tx) => {
     const projects: SmokeProject[] = [];
     for (const name of SMOKE_WORKSPACES) {
-      const [found] = await tx<{ id: string }[]>`
-        select w.id from public.workspaces w
-        join public.members m on m.workspace_id = w.id and m.role = 'owner' and m.user_id = ${ownerId}
-        where w.name = ${name} and w.status = 'active'
-        order by w.created_at limit 1`;
-      let workspaceId = found?.id;
-      if (!workspaceId) {
-        const [created] = await tx<{ id: string }[]>`
-          select id from public.create_workspace('agency', ${name}, ${SMOKE_MARKET})`;
-        workspaceId = created!.id;
-      }
-      // Plans bind every new project and prompt (step 07); the smoke's workspaces are the founders' own.
-      await tx`update public.workspaces set plan_id = 'starter', plan_started_at = now()
-               where id = ${workspaceId} and plan_id is null`;
-      const [project] = await tx<{ id: string }[]>`
-        select id from public.projects
-        where workspace_id = ${workspaceId} and brand_name = ${SMOKE_PROJECT} and status = 'active'
-        order by created_at limit 1`;
-      const projectId =
-        project?.id ??
-        (
-          await tx<{ id: string }[]>`
-            insert into public.projects (workspace_id, brand_name, market, language)
-            values (${workspaceId}, ${SMOKE_PROJECT}, ${SMOKE_MARKET}, 'en')
-            returning id`
-        )[0]!.id;
+      const { workspaceId, projectId } = await ownProject(tx, ownerId, {
+        workspace: name,
+        project: SMOKE_PROJECT,
+      });
       const prompts: SmokePrompt[] = [];
       for (const text of SMOKE_PROMPTS) {
         const [prompt] = await tx<{ id: string }[]>`
@@ -109,7 +134,6 @@ export async function prepareSmoke(db: Db, ownerId: string): Promise<SmokeProjec
       }
       projects.push({ workspaceId, projectId, prompts });
     }
-    await tx`select set_config('request.jwt.claims', '', true)`;
     return projects;
   });
 }
@@ -306,16 +330,27 @@ export interface WatchOptions {
   readonly log: (line: string) => void;
 }
 
-/** Reads the smoke's state until every check has closed or the wait runs out. */
-export async function watchSmoke(db: Db, run: SmokeRun, options: WatchOptions): Promise<SmokeStatus> {
+/** Reads something's state until it is done or the wait runs out, writing a line when that changes. */
+export async function watchUntil<Status>(
+  of: {
+    readonly read: () => Promise<Status>;
+    readonly line: (status: Status) => string;
+    readonly done: (status: Status) => boolean;
+  },
+  options: WatchOptions,
+): Promise<Status> {
   const deadline = options.now().getTime() + options.timeoutMs;
   let last = '';
   for (;;) {
-    const status = await smokeStatus(db, run);
-    const line = progressLine(status);
+    const status = await of.read();
+    const line = of.line(status);
     if (line !== last) options.log(`${options.now().toISOString().slice(11, 19)} UTC  ${line}`);
     last = line;
-    if (smokeDone(status) || options.now().getTime() >= deadline) return status;
+    if (of.done(status) || options.now().getTime() >= deadline) return status;
     await options.sleep(options.everyMs);
   }
 }
+
+/** Watches the smoke until every check has closed or the wait runs out. */
+export const watchSmoke = (db: Db, run: SmokeRun, options: WatchOptions): Promise<SmokeStatus> =>
+  watchUntil({ read: () => smokeStatus(db, run), line: progressLine, done: smokeDone }, options);

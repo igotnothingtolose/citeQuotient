@@ -202,7 +202,7 @@ describe('pnpm import:fixtures (step 04 section 4.11)', () => {
       }
     });
     fetchSpy.mockRestore();
-  }, 180_000);
+  });
 
   it('leaves a check missing runs open, for the worker to close as partial (F2-20)', async () => {
     const folder = readRunFolder(REAL_DATA_DIR);

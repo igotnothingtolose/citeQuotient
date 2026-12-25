@@ -57,6 +57,7 @@ The web app signs people in through the local Supabase, so it needs `SUPABASE_UR
 - Confirmation, magic-link and password-reset emails never leave the machine: they land in the test mailbox at http://127.0.0.1:24324. Their links last 15 minutes and work once, and Auth sends each address at most one such email a minute.
 - Google sign-in is off locally (there is no OAuth client), so its button is hidden. `docs/runbooks/auth.md` sets it up on hosted projects.
 - Invites from the Team page go to the same test mailbox, through Mailpit's send API, and link to the address the app was opened at. Leave `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL` unset locally, or invites, client reports and alerts would go out through Resend. Open the invite link in a private window to accept it as the invited person.
+- `pnpm alerts:smoke --owner <email>` shows step 14's sample alerts locally too: with `pnpm dev` running they land in the test mailbox, and on the Alerts page of a workspace named "Alerts smoke". The account has to be in the local `platform_admins` (`docs/runbooks/deployment.md`, "Founders' access to `/admin`").
 - Slack cannot be connected locally, because it sends people back to `https` addresses only. Leave the three `SLACK_…` variables unset: the Alerts page then says that Slack is not set up here, and alerts go to the test mailbox. The tests play Slack with a function and never call it.
 
 ## Running the apps

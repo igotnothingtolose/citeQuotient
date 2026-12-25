@@ -446,7 +446,7 @@ describe('an audit from the checked domain to its link (F1-01 to F1-15)', () => 
       expect(await extractAnswer(audit.extraction, reading!.data)).toEqual({ outcome: 'audit_over' });
       expect(model.extractionCalls).toBe(calls);
     });
-  }, 120_000);
+  });
 
   it('publishes with what came back when an engine is silent, no model answers and the site refuses readers', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
@@ -500,7 +500,7 @@ describe('an audit from the checked domain to its link (F1-01 to F1-15)', () => 
       expect(report!.wrongFacts.rows).toEqual([]);
       expect(report!.rivalPages.rows).toEqual([]);
     });
-  }, 120_000);
+  });
 
   it('stops when fewer than half the answers came back, and gives the audit back to the plan', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
@@ -535,7 +535,7 @@ describe('an audit from the checked domain to its link (F1-01 to F1-15)', () => 
           and t.id in (select l.task_id from public.answer_links l where l.audit_id = ${auditId})`;
       expect(waiting!.n).toBe(0);
     });
-  }, 60_000);
+  });
 
   it('waits for the questions to be edited when that was chosen, without counting the time', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
