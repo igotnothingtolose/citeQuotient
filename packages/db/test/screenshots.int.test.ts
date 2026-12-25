@@ -15,6 +15,7 @@ import {
   createUser,
   createWorkspace,
   fillAnswerLink,
+  fillGrownQueue,
   fillWorkspace,
   inRolledBackTransaction,
   type TestUser,
@@ -325,6 +326,26 @@ describe('the worker’s side of a request (section 4.3)', () => {
       );
       // The member sees it taken, not its cost.
       expect(await offer(tx, alice.user, taken.linkId)).toMatchObject({ latest: { state: 'done' } });
+    });
+  });
+
+  it('keeps to its limit when the queue has grown since Postgres last counted it', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      // What other suites commit from here on stays out of this transaction's sight.
+      await tx`set transaction isolation level repeatable read`;
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const ids = await fillGrownQueue(tx, 'screenshots', async (id) => {
+        const { linkId } = await fillAnswerLink(tx, alice.ws.id, alice.rows);
+        await tx`insert into public.screenshots (id, workspace_id, project_id, link_id)
+                 values (${id}, ${alice.ws.id}, ${alice.rows.projectId}, ${linkId})`;
+      });
+      const now = await dbNow(tx);
+      const round = async () => (await claimScreenshots(tx, now, 2)).map((shot) => shot.id);
+      expect([await round(), await round(), await round()]).toEqual([
+        ids.slice(0, 2),
+        ids.slice(2, 4),
+        ids.slice(4),
+      ]);
     });
   });
 

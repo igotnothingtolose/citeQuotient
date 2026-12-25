@@ -30,6 +30,7 @@ import {
   createWorkspace,
   everyRun,
   fillCheck,
+  fillGrownQueue,
   fillPrompt,
   fillSources,
   fillWorkspace,
@@ -281,6 +282,23 @@ describe('taking requests', () => {
       expect(mine.find((request) => request.kind === 'brief')).toMatchObject({ fixId: c.fixId, site: null });
       expect(await claimSourceRequests(tx, NOW, 10)).toMatchObject([{ pageId: other, fresh: false }]);
       expect(await claimSourceRequests(tx, NOW, 10)).toEqual([]);
+    });
+  });
+
+  it('keeps to its limit when the queue has grown since Postgres last counted it', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const c = await customer(tx);
+      const ids = await fillGrownQueue(tx, 'source_requests', async (id) => {
+        const page = await addPage(tx, c, `https://bestcrmguide.in/${id}`);
+        await tx`insert into public.source_requests (id, workspace_id, project_id, kind, page_id)
+                 values (${id}, ${c.ws.id}, ${c.rows.projectId}, 'page_check', ${page})`;
+      });
+      const round = async () => (await claimSourceRequests(tx, NOW, 2)).map((request) => request.id);
+      expect([await round(), await round(), await round()]).toEqual([
+        ids.slice(0, 2),
+        ids.slice(2, 4),
+        ids.slice(4),
+      ]);
     });
   });
 
