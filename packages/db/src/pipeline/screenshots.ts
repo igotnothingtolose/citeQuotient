@@ -38,6 +38,8 @@ export async function claimScreenshots(db: Db, now: Date, limit: number): Promis
   await db`
     update public.screenshots set state = 'failed', finished_at = ${iso(now)}, failure = ${SCREENSHOT_INTERRUPTED}
     where state = 'running' and started_at <= ${staleBefore} and attempts >= ${SCREENSHOT_MAX_ATTEMPTS}`;
+  // Chosen in a CTE, which runs once. Inside `id in (…)` Postgres may run the select again for each row it
+  // meets: it then skips the rows just taken, finds others, and goes past the limit.
   const claimed = await db<
     {
       id: string;
@@ -48,14 +50,15 @@ export async function claimScreenshots(db: Db, now: Date, limit: number): Promis
       requested_at: Date;
     }[]
   >`
-    update public.screenshots set state = 'running', started_at = ${iso(now)}, attempts = attempts + 1
-    where id in (
+    with due as (
       select id from public.screenshots
       where state = 'pending' or (state = 'running' and started_at <= ${staleBefore})
       order by requested_at, id
       limit ${limit}
       for update skip locked)
-    returning id, workspace_id, project_id, link_id, attempts, requested_at`;
+    update public.screenshots s set state = 'running', started_at = ${iso(now)}, attempts = s.attempts + 1
+    from due where s.id = due.id
+    returning s.id, s.workspace_id, s.project_id, s.link_id, s.attempts, s.requested_at`;
   if (claimed.length === 0) return [];
   const tasks = await db<
     { link_id: string; engine: Engine; provider_task_id: string | null; posted_at: Date | null }[]
