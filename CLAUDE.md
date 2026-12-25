@@ -63,6 +63,7 @@ Node 24 LTS, pnpm workspaces, Turborepo, strict TypeScript 6.0, ESLint 10, Prett
 | `packages/reports`       | Client reports (step 13): the frozen monthly report and weekly summary, the checks of their AI-written summary, their branding and their pages; no I/O              |
 | `packages/slack`         | Our Slack app (step 14): connecting a workspace, its channels, posting a message, and the encryption of its token                                                   |
 | `packages/alerts`        | Alerts (step 14): the three fixed rules over one check of a project, what repeats and what closes, and the words of the messages; no I/O                            |
+| `packages/billing`       | Billing (step 15): prices, GST and exports, periods, proration, invoice numbers, failed payments, fees and the usage meter's words; no I/O                          |
 | `packages/db`            | Supabase project, SQL migrations, RLS policies, typed queries (Drizzle)                                                                                             |
 | `packages/ui`            | Components and design tokens shared by the app and report pages                                                                                                     |
 | `packages/emails`        | Email templates, and sending through Resend (locally into the test mailbox)                                                                                         |

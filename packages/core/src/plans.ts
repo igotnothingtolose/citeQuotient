@@ -134,6 +134,29 @@ export function periodDay(
   return { day: Math.min(days, Math.max(1, Math.floor((now.getTime() - start) / DAY_MS) + 1)), days };
 }
 
+/** What a count comes to by the end of the period at the pace so far (F8-07): used × days ÷ day. */
+export function atThisPace(
+  used: number,
+  period: { readonly start: string; readonly end: string },
+  now: Date,
+): number {
+  const { day, days } = periodDay(period, now);
+  return (used * days) / day;
+}
+
+/**
+ * The day an allowance runs out at the pace so far, before rounding (F8-07): day × limit ÷ used. It can
+ * lie past the period's end.
+ */
+export function runOutDay(
+  limit: number,
+  used: number,
+  period: { readonly start: string; readonly end: string },
+  now: Date,
+): number {
+  return (periodDay(period, now).day * limit) / used;
+}
+
 /**
  * When an allowance runs out at the pace so far: the day of the period and its date. Null when it
  * lasts the period, when nothing has been used or everything has, and when nothing limits it.
@@ -145,9 +168,8 @@ export function runsOutOn(
   now: Date,
 ): { readonly day: number; readonly date: Date } | null {
   if (limit === null || used === 0 || used >= limit) return null;
-  const { day: today, days } = periodDay(period, now);
-  const day = Math.round((today * limit) / used);
-  if (day > days) return null;
+  const day = Math.round(runOutDay(limit, used, period, now));
+  if (day > periodDay(period, now).days) return null;
   return { day, date: new Date(Date.parse(period.start) + (day - 1) * DAY_MS) };
 }
 

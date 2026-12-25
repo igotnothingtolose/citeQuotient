@@ -1,0 +1,35 @@
+/**
+ * The life of a subscription (F8-18). `subscriptions` is the one record of it, whichever provider takes the
+ * money, and every change of its status is one of these moves.
+ */
+
+export const SUBSCRIPTION_STATUSES = ['trialing', 'active', 'past_due', 'paused', 'cancelled'] as const;
+export type SubscriptionStatus = (typeof SUBSCRIPTION_STATUSES)[number];
+
+/**
+ * - `paid`: a period was paid for;
+ * - `failed`: a renewal was not paid;
+ * - `waited`: it was still not paid on day 8;
+ * - `ended`: the customer cancelled and the period is over, or the account closed.
+ */
+export const SUBSCRIPTION_EVENTS = ['paid', 'failed', 'waited', 'ended'] as const;
+export type SubscriptionEvent = (typeof SUBSCRIPTION_EVENTS)[number];
+
+const MOVES: Readonly<
+  Record<SubscriptionStatus, Readonly<Partial<Record<SubscriptionEvent, SubscriptionStatus>>>>
+> = {
+  trialing: { paid: 'active' },
+  active: { paid: 'active', failed: 'past_due', ended: 'cancelled' },
+  past_due: { paid: 'active', failed: 'past_due', waited: 'paused', ended: 'cancelled' },
+  paused: { paid: 'active', failed: 'paused', ended: 'cancelled' },
+  // Coming back is a new first payment.
+  cancelled: { paid: 'active' },
+};
+
+/** Where an event takes a subscription; null when it means nothing there, so nothing may change. */
+export const nextStatus = (from: SubscriptionStatus, event: SubscriptionEvent): SubscriptionStatus | null =>
+  MOVES[from][event] ?? null;
+
+/** Whether a workspace tracks and may add things: a payment that is a few days late stops nothing. */
+export const isLive = (status: SubscriptionStatus): boolean =>
+  status === 'trialing' || status === 'active' || status === 'past_due';
