@@ -45,7 +45,10 @@ export const WORKSPACE_MESSAGES = {
   freeWorkspaceTaken:
     'Your email domain already has a free workspace. Ask its Owner to invite you, or choose a paid plan.',
   noPlan: 'Choose a plan for this workspace first.',
-  planEnded: 'This workspace’s trial has ended. Choose a plan to add more; nothing has been deleted.',
+  // A trial that is over, a plan that was cancelled, or one paused over a payment: the banner says which.
+  planEnded:
+    'This workspace’s plan has ended or is paused, so nothing new can be added. Usage and billing shows how to go on; nothing has been deleted.',
+  planIsPaid: 'This plan is paid for, so it changes on Usage and billing.',
   planAlreadyChosen: 'This workspace already has a plan.',
   planUnavailable: 'That plan is not available for this workspace.',
   paymentRequired:
@@ -196,6 +199,8 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.noPlan;
     case 'plan_ended':
       return WORKSPACE_MESSAGES.planEnded;
+    case 'plan_is_paid':
+      return WORKSPACE_MESSAGES.planIsPaid;
     case 'plan_already_chosen':
       return WORKSPACE_MESSAGES.planAlreadyChosen;
     case 'plan_unavailable':

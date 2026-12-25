@@ -340,6 +340,26 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx) => tx`update public.plans set projects_limit = 999`,
     remove: (tx) => tx`delete from public.plans`,
   },
+  // Step 15: the prices, and what each workspace is on.
+  plan_prices: {
+    everyoneReads: true,
+    select: (tx) => tx`select plan_id from public.plan_prices`,
+    insert: (tx) =>
+      tx`insert into public.plan_prices (plan_id, currency, interval, founding, amount_minor)
+         values ('starter', 'GBP', 'year', false, 1)`,
+    update: (tx) => tx`update public.plan_prices set amount_minor = 1`,
+    remove: (tx) => tx`delete from public.plan_prices`,
+  },
+  subscriptions: {
+    select: (tx, b) =>
+      tx`select plan_id, status from public.subscriptions where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.subscriptions (workspace_id, plan_id, status, currency, started_at)
+         values (${b.workspaceId}, 'growth', 'active', 'INR', now())`,
+    update: (tx, b) =>
+      tx`update public.subscriptions set plan_id = 'growth' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.subscriptions where workspace_id = ${b.workspaceId}`,
+  },
   setup_requests: {
     select: (tx, b) =>
       tx`select id, input, result from public.setup_requests where workspace_id = ${b.workspaceId}`,

@@ -781,6 +781,21 @@ describe('step 07: the plans', () => {
     expect(starter!.projects_limit).toBe(5);
   });
 
+  it('shows the annual and founding prices to anyone, and lets no one change them (step 15)', async () => {
+    const starter = 'plan_prices?select=amount_minor&plan_id=eq.starter&currency=eq.INR&founding=eq.true';
+    expect(await api(null, 'GET', `${starter}&interval=eq.month`)).toEqual({
+      status: 200,
+      body: [{ amount_minor: 599_900 }],
+    });
+    const price = { plan_id: 'brand', currency: 'GBP', interval: 'year', founding: false, amount_minor: 1 };
+    for (const session of [null, sessions.priya]) {
+      const no = session ? DENIED : refused(401, '42501');
+      expect(await api(session, 'POST', 'plan_prices', price)).toEqual(no);
+      expect(await api(session, 'PATCH', 'plan_prices?plan_id=eq.starter', { amount_minor: 1 })).toEqual(no);
+      expect(await api(session, 'DELETE', 'plan_prices?plan_id=eq.starter')).toEqual(no);
+    }
+  });
+
   it('keeps each workspace’s plan and usage to its own members', async () => {
     const brindle = { p_workspace_id: workspaces.brindle.workspaceId };
     expect(await api(sessions.priya, 'POST', 'rpc/plan_usage', brindle)).toEqual({

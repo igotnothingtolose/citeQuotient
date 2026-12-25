@@ -1,4 +1,11 @@
 import { readFileSync } from 'node:fs';
+import {
+  COLLECTIONS,
+  CURRENCIES,
+  INTERVALS,
+  PROVIDERS as BILLING_PROVIDERS,
+  SUBSCRIPTION_STATUSES,
+} from '@cq/billing';
 import { LEGAL_DOCUMENTS } from '@cq/config/legal';
 import {
   ALERT_CADENCES,
@@ -139,6 +146,12 @@ const STEP_14_WORKSPACE = [
   'slack_connections',
 ];
 
+/** Step 15's billing: what each workspace is on and pays (F8). */
+const STEP_15_WORKSPACE = ['subscriptions'];
+
+/** Step 15's annual and founding prices, the same for everyone (F8-11, F8-20). */
+const STEP_15_SHARED = ['plan_prices'];
+
 const SHARED = [
   ...STEP_04_SHARED,
   ...STEP_05_SHARED,
@@ -146,12 +159,13 @@ const SHARED = [
   ...STEP_07_SHARED,
   ...STEP_08_SHARED,
   ...STEP_11_SHARED,
+  ...STEP_15_SHARED,
 ];
 
 const columnsOf = (name: string) =>
   tables.find((table) => table.name === name)?.columns.map((column) => column.name) ?? [];
 
-describe('the schema (steps 03 to 14)', () => {
+describe('the schema (steps 03 to 15)', () => {
   it('has the tables the steps list', () => {
     expect(tables.map((table) => table.name).sort()).toEqual(
       [
@@ -166,6 +180,7 @@ describe('the schema (steps 03 to 14)', () => {
         ...STEP_12_WORKSPACE,
         ...STEP_13_WORKSPACE,
         ...STEP_14_WORKSPACE,
+        ...STEP_15_WORKSPACE,
         ...SHARED,
       ].sort(),
     );
@@ -312,6 +327,14 @@ describe('the schema (steps 03 to 14)', () => {
     expect(schema.alertTelling.enumValues).toEqual([...ALERT_TELLINGS]);
     expect(schema.alertChannel.enumValues).toEqual([...ALERT_CHANNELS]);
     expect(schema.alertNoticeState.enumValues).toEqual([...ALERT_NOTICE_STATES]);
+  });
+
+  it('takes the states, currencies and intervals of billing from @cq/billing (F8-18)', () => {
+    expect(schema.subscriptionStatus.enumValues).toEqual([...SUBSCRIPTION_STATUSES]);
+    expect(schema.billingCurrency.enumValues).toEqual([...CURRENCIES]);
+    expect(schema.billingInterval.enumValues).toEqual([...INTERVALS]);
+    expect(schema.billingProvider.enumValues).toEqual([...BILLING_PROVIDERS]);
+    expect(schema.billingCollection.enumValues).toEqual([...COLLECTIONS]);
   });
 
   it('holds plans as data: prices in minor units per currency, limits, and the kinds from @cq/core (F8-20)', () => {

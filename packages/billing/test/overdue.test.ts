@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CURRENCIES,
   SUBSCRIPTION_EVENTS,
   SUBSCRIPTION_STATUSES,
   closesAt,
@@ -10,6 +11,7 @@ import {
   overdueDays,
   overdueEmailsDue,
   pauseIsDue,
+  providerFor,
   type SubscriptionStatus,
 } from '../src/index';
 
@@ -65,6 +67,14 @@ describe('the subscription’s life (F8-18)', () => {
       paused: ['active', 'paused', null, 'cancelled'],
       cancelled: ['active', null, null, null],
     });
+  });
+
+  it('takes rupees through Razorpay and other money through its international payments', () => {
+    expect(CURRENCIES.map(providerFor)).toEqual([
+      'razorpay',
+      'razorpay_international',
+      'razorpay_international',
+    ]);
   });
 
   it('goes from a failed renewal to the pause and back with a payment', () => {

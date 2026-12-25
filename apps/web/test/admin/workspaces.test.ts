@@ -213,5 +213,10 @@ describe('a trial or pilot extended', () => {
       ok: false,
       error: WORKSPACE_ADMIN_MESSAGES.noEnd,
     });
+    refused.onRpc('admin_extend_plan', refusal('plan_is_paid'));
+    expect(await extendWorkspacePlan(refused.client, { workspaceId: W, days: '14' })).toEqual({
+      ok: false,
+      error: WORKSPACE_ADMIN_MESSAGES.paid,
+    });
   });
 });

@@ -124,6 +124,16 @@ const endingOf = (details: AuditEntry['details']): string =>
  * "Asha Rao invited ravi@example.com as Member", given each current member's name by id, and each
  * client project's.
  */
+/** "3 paused and 2 moved to the weekly schedule; their history is kept". */
+function fittedWords(details: AuditEntry['details']): string {
+  const many = (value: unknown) => (Array.isArray(value) ? value.length : 0);
+  const [paused, weekly] = [many(details.paused), many(details.made_weekly)];
+  return `${[
+    ...(paused > 0 ? [`${plural(paused, 'prompt')} paused`] : []),
+    ...(weekly > 0 ? [`${plural(weekly, 'prompt')} moved to the weekly schedule`] : []),
+  ].join(' and ')}; the history is kept`;
+}
+
 export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string, string>): string {
   const actor = entry.actor_id ? (names.get(entry.actor_id) ?? 'Someone no longer here') : 'The system';
   const target = entry.entity_id ? (names.get(entry.entity_id) ?? 'someone no longer here') : 'someone';
@@ -180,6 +190,9 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return typeof details.ends_at === 'string'
         ? `${OUR_TEAM} extended ${planWords(details)} to ${formatDate(details.ends_at)}`
         : `${OUR_TEAM} extended ${planWords(details)}`;
+    // Step 08, for step 15's move to a smaller plan at the renewal (F8-13).
+    case 'plan.prompts_fitted':
+      return `The prompts were fitted to the new plan: ${fittedWords(details)}`;
     // Step 08: re-marking by the client's names, by whoever changed them or by the scheduler.
     case 'prompt.marked_branded':
       return `${entry.actor_id ? actor : 'The scheduler'} marked “${textOf(details.text, 'a prompt')}” as branded: it names the client, so it is reported apart`;

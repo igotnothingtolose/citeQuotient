@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type postgres from 'postgres';
 
 /*
- * The RLS suite's map of the workspace boundary: for every table steps 03 to 14 create, what ties a
+ * The RLS suite's map of the workspace boundary: for every table steps 03 to 15 create, what ties a
  * row to its workspace and how someone from another workspace would try to write to it, with
  * what the database must do. Also the SQL helpers that act as a signed-in person.
  */
@@ -797,6 +797,45 @@ export const TABLES = {
     update: { set: { team_name: 'Taken' }, outcome: 'denied' },
     remove: 'denied',
   },
+  subscriptions: {
+    scope: 'workspace_id',
+    key: ['workspace_id'],
+    // Without the payment provider's ids (step 15).
+    columns: [
+      'workspace_id',
+      'plan_id',
+      'status',
+      'currency',
+      'interval',
+      'price_minor',
+      'founding',
+      'founding_until',
+      'started_at',
+      'period_start',
+      'period_end',
+      'paid_until',
+      'collection',
+      'method_label',
+      'cancel_at_period_end',
+      'cancel_reason',
+      'next_plan_id',
+      'next_interval',
+      'next_founding',
+      'past_due_since',
+      'paused_at',
+      'closes_at',
+      'updated_at',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      plan_id: 'growth',
+      status: 'active',
+      currency: 'INR',
+      started_at: '2026-12-01T00:00:00Z',
+    }),
+    update: { set: { plan_id: 'growth' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -821,8 +860,11 @@ export const WORKER_TABLES = [
   'llm_batches',
   'schedule_slots',
 ] as const;
-/** Step 07's plans: anyone reads the public ones (for /pricing), signed-in people every one; no one writes. */
-export const PUBLIC_TABLES = ['plans'] as const;
+/**
+ * Step 07's plans: anyone reads the public ones (for /pricing), signed-in people every one; no one writes.
+ * Step 15's annual and founding prices of the public plans with them.
+ */
+export const PUBLIC_TABLES = ['plans', 'plan_prices'] as const;
 export const FOUNDER_TABLES = [
   'platform_admins',
   'ops_flags',

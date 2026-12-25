@@ -27,6 +27,7 @@ export const WORKSPACE_ADMIN_MESSAGES = {
   daysNotForPlan: 'Only a trial or a pilot runs for a number of days.',
   limits: 'Each limit is a whole number from 0 to 100,000, or empty for the plan’s own.',
   noEnd: 'Only a trial or a pilot has an end date to extend.',
+  paid: 'This workspace pays for its plan, so its Owner changes or cancels it on the billing page.',
   gone: 'That workspace no longer exists. Reload the page.',
 } as const;
 
@@ -92,6 +93,8 @@ export function adminRefusal(error: { readonly code?: string; readonly hint?: st
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.limits, field: 'limits' };
     case 'plan_has_no_end':
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.noEnd };
+    case 'plan_is_paid':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.paid };
     case 'workspace_not_found':
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.gone };
     default:

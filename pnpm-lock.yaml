@@ -415,6 +415,9 @@ importers:
       '@cq/audit':
         specifier: workspace:*
         version: link:../../packages/audit
+      '@cq/billing':
+        specifier: workspace:*
+        version: link:../../packages/billing
       '@cq/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -683,6 +686,9 @@ importers:
       '@cq/adapters':
         specifier: workspace:*
         version: link:../adapters
+      '@cq/billing':
+        specifier: workspace:*
+        version: link:../billing
       '@cq/core':
         specifier: workspace:*
         version: link:../core

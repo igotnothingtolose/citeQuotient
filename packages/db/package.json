@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@cq/adapters": "workspace:*",
+    "@cq/billing": "workspace:*",
     "@cq/core": "workspace:*",
     "drizzle-orm": "catalog:",
     "postgres": "catalog:"
