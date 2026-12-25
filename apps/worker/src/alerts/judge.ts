@@ -159,6 +159,8 @@ const checkToJudge = (
   cells: [],
   cells_before: [],
   week_rows: input.weekRows,
+  partial: input.partial,
+  partial_weeks: input.partialWeeks,
   claims: input.claims,
 });
 

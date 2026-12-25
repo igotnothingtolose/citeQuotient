@@ -207,6 +207,10 @@ export function checkToJudge(
     cells: cells.filter((cell) => cell.checked_on === last),
     cells_before: cells.filter((cell) => cell.checked_on === before),
     week_rows: rows.filter((row) => row.grain === 'week'),
+    partial: Boolean(rounds.at(-1)?.partial?.length),
+    partial_weeks: [
+      ...new Set(rounds.filter((round) => round.partial?.length).map(({ on }) => weekKey(dayStart(on)))),
+    ],
     claims: [],
     sheet: [],
     ...rest,

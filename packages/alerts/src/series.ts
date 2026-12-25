@@ -191,8 +191,7 @@ export function judgeSeries(input: {
   return judged.map(({ engine, judgement }) => {
     const { outcome } = judgement;
     const settled = outcome === 'fires' || outcome === 'no_alert';
-    if (engine === null && thin && outcome !== 'partial')
-      return { engine, judgement, outcome: 'low_coverage' as const };
+    if (engine === null && thin) return { engine, judgement, outcome: 'low_coverage' as const };
     const changed =
       engine === null
         ? input.moves.overall || input.moves.engines.length > 0

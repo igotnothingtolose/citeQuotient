@@ -2,6 +2,7 @@ import {
   ALERT_COOL_DOWN_DAYS,
   ALERT_GONE_CHECKS,
   NEW_BRAND_SHARE,
+  NEW_RIVAL_PREVIOUS_WEEKS,
   SOV_DROP_MIN_POINTS,
   dayStart,
   type AlertClosing,
@@ -65,7 +66,10 @@ export function tellingOf(finding: Finding, known: KnownAlert | undefined): Aler
   const told = known?.told;
   if (!told) return 'new';
   if (isWorse(finding, told.finding)) return 'worse';
-  if (daysSince(told.on, finding.facts.on) <= ALERT_COOL_DOWN_DAYS) return null;
+  const days = daysSince(told.on, finding.facts.on);
+  // A brand is new once: it waits in the inbox, and is new again only after 4 quiet weeks (F7-03).
+  if (finding.rule === 'new_rival') return known.open || days <= NEW_RIVAL_PREVIOUS_WEEKS * 7 ? null : 'new';
+  if (days <= ALERT_COOL_DOWN_DAYS) return null;
   return known.open ? 'still' : 'new';
 }
 
