@@ -258,7 +258,7 @@ Alerts by email use the Resend variables above and go out from `alerts@` at the 
 
 To try the fallback on staging, remove the app from the test workspace in Slack: the Owner and the Admins get one email about it, and the next alert comes by email (section 4.7).
 
-Alerts to agencies stay off until a founder turns them on for everybody in `/admin`, after reading the false-alarm replay (decision S14-20).
+Alerts to agencies stay off until a founder turns them on for everybody in `/admin` (card “Client alerts”). Before that both founders read the false-alarm replay, `pnpm alerts:replay --weeks repeat`, which needs the four weeks of the repeat in the local database (`tools/seed/README.md`; decisions S14-20 and S14-40).
 
 ### Deploying staging (after the founders approve the step)
 

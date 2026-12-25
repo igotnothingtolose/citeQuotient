@@ -5,6 +5,7 @@
   "description": "Node workers (BullMQ on Redis): submit, collect, extract, metrics, fetch, report, alert, billing sync.",
   "type": "module",
   "exports": {
+    "./alerts": "./src/alerts/index.ts",
     "./extract": "./src/extract/extract.ts",
     "./reports": "./src/reports/index.ts",
     "./sources": "./src/sources/index.ts"

@@ -952,6 +952,9 @@ importers:
       '@cq/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
+      '@cq/alerts':
+        specifier: workspace:*
+        version: link:../../packages/alerts
       '@cq/audit':
         specifier: workspace:*
         version: link:../../packages/audit

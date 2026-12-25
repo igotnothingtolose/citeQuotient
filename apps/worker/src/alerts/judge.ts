@@ -10,6 +10,7 @@ import {
   type Verdict,
 } from '@cq/alerts';
 import { ENGINE_NAMES, plural } from '@cq/audit';
+import type { NoiseParams } from '@cq/core';
 import {
   alertCells,
   alertCheckInput,
@@ -23,6 +24,7 @@ import {
   storeAlertCheck,
   type AlertCheckId,
   type AlertCheckInput,
+  type Db,
   type StoredAlert,
 } from '@cq/db/pipeline';
 import type { AlertDeps } from './deps';
@@ -61,12 +63,12 @@ export async function judgeChecks(deps: AlertDeps, resting: Resting, errors: unk
 
 async function judgeOne(deps: AlertDeps, id: AlertCheckId): Promise<boolean> {
   const { db } = deps;
-  const input = await alertCheckInput(db, id);
-  if (!input?.watched.client) {
+  const judged = await judgeStored(db, id);
+  if (!judged) {
     await passOverAlertCheck(db, id, { live: false, muted: false, series: [], found: [] }, deps.now());
     return false;
   }
-  const verdict = await judged(deps, id, checkToJudge(id, input, input.watched.client));
+  const { input, verdict } = judged;
   const { rules } = input.watched;
   const result = await storeAlertCheck(
     db,
@@ -104,8 +106,23 @@ async function judgeOne(deps: AlertDeps, id: AlertCheckId): Promise<boolean> {
   return result === 'stored';
 }
 
+/**
+ * A check as it is stored, and what the rules say of it; null when its project has no client brand to
+ * judge. The replay gives the noise its own weeks show, in place of the stored one.
+ */
+export async function judgeStored(
+  db: Db,
+  id: AlertCheckId,
+  noise?: NoiseParams,
+): Promise<{ readonly input: AlertCheckInput; readonly verdict: Verdict } | null> {
+  const stored = await alertCheckInput(db, id);
+  if (!stored?.watched.client) return null;
+  const input = noise ? { ...stored, noise } : stored;
+  return { input, verdict: await judged(db, id, checkToJudge(id, input, stored.watched.client)) };
+}
+
 /** Reads what only some findings need, once there is one. */
-async function judged({ db }: AlertDeps, id: AlertCheckId, check: CheckToJudge): Promise<Verdict> {
+async function judged(db: Db, id: AlertCheckId, check: CheckToJudge): Promise<Verdict> {
   let verdict = judgeCheck(check);
   if (verdict.findings.some((finding) => finding.rule === 'sov_drop')) {
     const { cells, before } = await alertCells(db, id);

@@ -1,6 +1,6 @@
-# Seed data, the fixture import, the metric commands and the RLS suite
+# Seed data, the fixture import, the metric commands, the alert replay and the RLS suite
 
-Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11), step 06's metric commands (`pnpm metrics:recompute` and `pnpm noise:estimate`, section 8), the acceptance fixtures of steps 08, 11, 12 and 13 (`pnpm seed:spec`, section 8 of each) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All of them run against the **local** Supabase only.
+Step 03's demo data (`pnpm seed`, section 4.8), step 04's import of the stored DataForSEO answers into it (`pnpm import:fixtures`, section 4.11), step 06's metric commands (`pnpm metrics:recompute` and `pnpm noise:estimate`, section 8), step 14's false-alarm replay (`pnpm alerts:replay`, section 8), the acceptance fixtures of steps 08, 11, 12 and 13 (`pnpm seed:spec`, section 8 of each) and the suite that proves workspaces are isolated (`pnpm test:rls`, section 8). All of them run against the **local** Supabase only.
 
 ## Before the first run
 
@@ -63,6 +63,19 @@ Estimates ρ per engine and σ per engine and metric (step 06 section 4.4) from 
 
 With fewer than 4 weeks it says so and stores nothing: verdicts and alerts keep the design effect of 2.2 and the learning state. At the end of week 4 of the repeat, review ρ and σ per engine with Raghav (step 06 testing instruction 3), then run it again with `--store` to keep them in the local `noise_params`, as source "repeat"; weeks computed from then on use them. Only the repeat's India prompts (A01 to C10) belong to a demo project, so its US and UK prompts (D01 to G10) are not part of a local estimate. In every environment, the worker re-estimates the parameters on the 1st of each month from the tracked weekly checks, once they span 4 weeks (decision S06-15).
 
+## `pnpm alerts:replay --weeks repeat`
+
+Step 14's testing instruction 3: how many alerts the rules would have sent over the four weeks of the 4-week repeat. Nothing is known to have changed over those weeks, so an alert then counts as a false alarm. Both founders read this before alerts are switched on for everybody in `/admin`, on the card “Client alerts” (decision S14-20).
+
+It needs `pnpm seed`, `pnpm import:fixtures` and all four weeks, each imported with `pnpm import:fixtures --run tools/week1/runs/repeat-week-N`; until then it says which weeks it has and judges nothing. The repeat has not been run yet (decision S02-01). It prints two things (decision S14-40):
+
+1. **In the order the weeks came**, what the worker would have made of every check, with the messages it would have sent, word for word. The share-of-voice rule needs 4 checks before the one it judges, so with the stored answers of 4 December before them only the fourth week is judged, provided the repeat began within 5 weeks of those. New brands and wrong facts are “not checked”, because the import reads the answers without a model. Engines that changed their model are listed, because that holds their alerts (F7-09).
+2. **By chance**: every week judged as if it had come last, against the other three and one like their mean, with every tracked brand in turn as the client. Per series it gives the judgements, how many fired and what that makes in a month, then the sum for one project and every alert that fired, with its numbers. Brands under 3 points are left out and counted apart: they can never raise this alert.
+
+The swing of each engine (σ) is measured from the same four weeks, not read from `noise_params`. Everything is computed in one transaction that is rolled back, so nothing is stored.
+
+For comparison: by the arithmetic of step 14 (section 4.2) a 2σ threshold alone gives about 0.49 false alarms per project and month. By trial, the rule as built gives about 0.12 for weekly prompts and 0.02 for daily ones, for a client whose share of voice moves by chance alone (`packages/core/test/metrics/alerts.test.ts`).
+
 ## `pnpm seed:spec`
 
 Needs `pnpm seed` first. Writes the acceptance fixtures of steps 08, 11, 12 and 13 (section 5 of each) so the tracking, Competitors, Sources, Fix list and Reports screens can be checked number by number, signed in as `priya@northlight.example`:
@@ -83,7 +96,7 @@ The November report's workspace is replaced whole on every run too. The worker's
 
 Needs `pnpm seed` first. Signs in Priya and Tom and, in both directions, tries every read and write on every table across the workspace boundary: through the Data API with each one's real access token, and directly in SQL with that token's claims. It also tries the workspace functions and every table with no session, and finally checks that the other workspace's rows are exactly as they were (decision S03-11). The SQL attempts are rolled back; the Data API attempts must all fail, so they change nothing.
 
-CI runs the seed, the import and the suite on every pull request, after the integration tests: the seed and the import twice each, then the suite, with the imported answers in Priya's real-data workspace, then `pnpm seed:spec` twice. The second import adds the names to review. The import's own test (`test/import.int.test.ts`), the recompute's (`test/metrics.int.test.ts`) and the spec fixtures' (`test/spec.int.test.ts`) run with the integration tests, in transactions they roll back.
+CI runs the seed, the import and the suite on every pull request, after the integration tests: the seed and the import twice each, then the suite, with the imported answers in Priya's real-data workspace, then `pnpm seed:spec` twice. The second import adds the names to review. The import's own test (`test/import.int.test.ts`), the recompute's (`test/metrics.int.test.ts`), the replay's (`test/replay.int.test.ts`) and the spec fixtures' (`test/spec.int.test.ts`) run with the integration tests, in transactions they roll back.
 
 ## Files
 
@@ -99,6 +112,9 @@ CI runs the seed, the import and the suite on every pull request, after the inte
 | `src/metrics.ts`               | Finds a project, recomputes its weeks, and reads summary.csv to compare          |
 | `src/metrics-cli.ts`           | `pnpm metrics:recompute`                                                         |
 | `src/noise-cli.ts`             | `pnpm noise:estimate`                                                            |
+| `src/replay.ts`                | The repeat's weeks through the alert rules, in order and by chance               |
+| `src/replay-words.ts`          | What the replay prints                                                           |
+| `src/replay-cli.ts`            | `pnpm alerts:replay`                                                             |
 | `src/names-to-review.ts`       | `--names-to-review`: summary.csv's names for the CRM project's new-brand queue   |
 | `src/spec.ts`                  | The acceptance fixtures and the generator that builds their answers              |
 | `src/spec-seed.ts`             | Writes the four clients' fixtures; the Growth-sized workspace                    |
@@ -113,6 +129,8 @@ CI runs the seed, the import and the suite on every pull request, after the inte
 | `test/import.int.test.ts`      | The import against the local database: 360 answers, 90 per engine, run twice     |
 | `test/metrics.test.ts`         | Unit tests: summary.csv, the comparison and what the commands print              |
 | `test/metrics.int.test.ts`     | The recompute on the CRM and agency projects' stored answers                     |
+| `test/replay.test.ts`          | Unit tests: how the replay counts false alarms, and its words                    |
+| `test/replay.int.test.ts`      | The replay on five stored weeks, and that it leaves nothing behind               |
 | `test/names-to-review.test.ts` | Unit tests: the queue those names make of the 120 stored CRM answers             |
 | `test/spec.test.ts`            | Unit tests: section 5's numbers from the fixtures, through the metric layer      |
 | `test/spec-sources.test.ts`    | Unit tests: step 12's section 5, through the metric layer and the page check     |
