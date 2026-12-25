@@ -368,6 +368,35 @@ describe('what never reaches the agency', () => {
     });
   });
 
+  it('is anything a partial check saw, until the next whole one; a question that is whole counts (F2-20)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const w = await start(tx);
+      const ledgerly = (run: number) => ({ strangers: run === 1 ? ['Ledgerly'] : [] });
+      const [first] = await w.weeks(w.corvana, (engine, run) => ({
+        ...w.names(w.corvana, 'rival'),
+        ...ledgerly(run),
+        claims: engine === 'chatgpt' && run < 3 ? [wrongPrice] : [],
+      }));
+      // One question lost an answer: the drop and the new brand wait, and so does what that question says.
+      await tx`
+        update public.checks c set status = 'partial'
+        from public.answer_links l where l.id = ${first!} and c.id = l.check_id`;
+      await workOutNumbers(tx, w.corvana.projectId, NOW);
+      expect(await w.look()).toEqual({ judged: 1, sent: 1, told: 0 });
+      expect((await w.alerts()).map((alert) => alert.key)).toEqual(['wrong_fact:chatgpt:price:999']);
+      expect(w.emails[0]!.text).toContain('(2 of 3 runs, 1 prompt)');
+
+      // The week after is whole, the client is back, and the new brand is still there.
+      await w.check(w.corvana, '12-08', (_, run) => ({ ...w.names(w.corvana), ...ledgerly(run) }));
+      await workOutNumbers(tx, w.corvana.projectId, NOW);
+      expect(await w.lookAt(later(7 * 24 * HOUR_MS))).toEqual({ judged: 1, sent: 1, told: 0 });
+      expect(w.emails[1]!.text).toContain(
+        'A new brand, Ledgerly, appeared in 8 of 24 answers (33.3%) across 2 prompts, after staying under 1% for 4 weeks.',
+      );
+      expect(w.emails[1]!.text).not.toContain('Share of voice fell');
+    });
+  });
+
   it('is an engine that stopped answering: we hear of it, once (F7-09)', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       const w = await start(tx);

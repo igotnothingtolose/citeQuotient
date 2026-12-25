@@ -64,6 +64,8 @@ async function start(tx: Tx) {
         runs: over.runs ?? everyRun(() => ({ names: [client, rival] })),
         open: over.open,
       }),
+    /** Some of its answers never came back. */
+    makePartial: (checkId: string) => tx`update public.checks set status = 'partial' where id = ${checkId}`,
     daily: () => fillPrompt(tx, project, 'which crm has the best reviews now', { schedule: 'daily' }),
     compute: () => workOutNumbers(tx, project.projectId, NOW),
     due: (now = NOW, skip: string[] = []) =>
@@ -416,6 +418,93 @@ describe('what the rules read about a check', () => {
         [3, 0, checks[3]],
       ]);
       expect(claims).toHaveLength(DAILY_READING_CHECKS);
+    });
+  });
+
+  it('is nothing of what a question says whose answers never all came back (F2-20)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { project, check, daily, compute, week, day, makePartial } = await start(tx);
+      const wrong: StoredClaim = {
+        fact_field: 'price',
+        claimed_value: '₹999',
+        contradicts: true,
+        quote: 'It costs ₹999.',
+      };
+      const says = { runs: everyRun(() => ({ claims: [wrong] })) };
+      const other = await fillPrompt(tx, project, 'crm for a small clinic');
+      // The week before, days earlier, it was whole: that is no answer of this check.
+      await check('11-28', says);
+      const { checkId } = await check('12-01', says);
+      const whole = await check('12-01', { ...says, promptId: other });
+      await makePartial(checkId);
+      const asked = await daily();
+      const once = (index: number) => ({
+        promptId: asked,
+        hour: '02',
+        runs: [{ engine: 'chatgpt' as const, run: 1, claims: index === 1 ? [] : [wrong] }],
+      });
+      const days: string[] = [];
+      for (const [index, on] of ['11-28', '11-29', '11-30', '12-01', '12-02'].entries())
+        days.push((await check(on, once(index))).checkId);
+      await compute();
+      const read = async (id: AlertCheckId) => (await alertCheckInput(tx, id))!;
+
+      const { claims, partial } = await read(week());
+      expect(partial).toBe(true);
+      expect(new Set(claims.map((each) => each.check_id))).toEqual(new Set([whole.checkId]));
+      expect(claims).toHaveLength(12);
+
+      // A day is one of the three runs, or none while it is partial.
+      const runs = async () => (await read(day('2026-12-02'))).claims.map((each) => each.claims.length);
+      expect(await runs()).toEqual([1, 1, 1]);
+      await makePartial(days[3]!);
+      expect(await runs()).toEqual([0, 1, 1]);
+      await makePartial(days[4]!);
+      expect(await runs()).toEqual([]);
+    });
+  });
+
+  it('is held for a week while its numbers read a partial check, which a branded question’s never is', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { project, check, daily, week, day, makePartial } = await start(tx);
+      const read = async (id: AlertCheckId) => {
+        const { partial, partialWeeks } = (await alertCheckInput(tx, id))!;
+        return { partial, partialWeeks };
+      };
+      await check('12-01');
+      expect(await read(week())).toEqual({ partial: false, partialWeeks: [] });
+      const branded = await fillPrompt(tx, project, 'is Corvana any good', { branded: true });
+      await makePartial((await check('12-01', { promptId: branded })).checkId);
+      expect(await read(week())).toEqual({ partial: true, partialWeeks: [] });
+
+      // Of a daily question a week reads the last 3 checks.
+      const promptId = await daily();
+      const ask = (on: string) =>
+        check(on, { promptId, hour: '02', runs: [{ engine: 'chatgpt', run: 1, names: [] }] });
+      await makePartial((await ask('11-30')).checkId);
+      expect(await read(day('2026-11-30'))).toEqual({ partial: true, partialWeeks: [WEEK] });
+      for (const on of ['12-01', '12-02']) await ask(on);
+      expect(await read(day('2026-12-02'))).toEqual({ partial: false, partialWeeks: [WEEK] });
+      await ask('12-03');
+      expect(await read(day('2026-12-03'))).toEqual({ partial: false, partialWeeks: [] });
+    });
+  });
+
+  it('knows the partial weeks as far back as new names are read, and those names with them', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const { check, compute, week, makePartial } = await start(tx);
+      const first = { runs: everyRun((_, run) => ({ strangers: run === 1 ? ['Ledgerly'] : [] })) };
+      for (const on of ['09-30', '10-07', '11-24', '12-01']) {
+        const { checkId } = await check(on, first);
+        if (on !== '12-01') await makePartial(checkId);
+      }
+      await compute();
+      const { partialWeeks, weekRows } = (await alertCheckInput(tx, week()))!;
+      expect(partialWeeks).toEqual(['2026-10-05', '2026-11-23']);
+      const weeksOf = (metric: string) =>
+        weekRows.filter((row) => row.metric === metric).map((row) => row.week);
+      expect(weeksOf('new_brands')).toEqual(['2026-10-05', '2026-11-23', WEEK]);
+      expect(new Set(weeksOf('coverage'))).toEqual(new Set(['2026-11-23', WEEK]));
     });
   });
 

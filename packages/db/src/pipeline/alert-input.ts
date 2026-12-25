@@ -257,17 +257,21 @@ export interface AlertCheckInput {
   readonly on: string;
   /** Whether the project has questions of the other kind too. */
   readonly both: boolean;
+  /** Whether one of its questions came in partial: some of the answers never came back (F2-20). */
+  readonly partial: boolean;
   readonly noise: NoiseParams;
   /** This kind of question's shares, from as far back as the rule looks. */
   readonly readings: readonly AlertReading[];
-  /** The week's rows that say what the engines and the new names did, and those of the 4 weeks before. */
+  /** The week's rows that say what the engines and the new names did, and those of the weeks before. */
   readonly weekRows: readonly MetricRow[];
+  /** The weeks, this one among them, whose rows read a check that came in partial. */
+  readonly partialWeeks: readonly string[];
   readonly claims: readonly AlertClaims[];
 }
 
 /** A check's questions, each with its last check of the period that is closed. */
 const askedIn = (db: Db, id: AlertCheckId) => db`
-  select distinct on (c.prompt_version_id) c.id, c.prompt_version_id, c.scheduled_for, c.is_branded
+  select distinct on (c.prompt_version_id) c.id, c.prompt_version_id, c.scheduled_for, c.is_branded, c.status
   from public.checks c join public.prompts q on q.id = c.prompt_version_id
   where c.project_id = ${id.projectId} and c.status <> 'open' and q.schedule::text = ${id.cadence}
     and c.scheduled_for >= ${startOf(id.check)}::timestamptz
@@ -279,9 +283,10 @@ export async function alertCheckInput(db: Db, id: AlertCheckId): Promise<AlertCh
   return atOneMoment(db, async (tx) => {
     const watched = await watchedProject(tx, id.projectId);
     if (!watched?.client) return null;
-    const [asked] = await tx<{ on: string | null; both: boolean }[]>`
+    const [asked] = await tx<{ on: string | null; partial: boolean; both: boolean }[]>`
       with asked as (${askedIn(tx, id)})
       select (select to_char(max(a.scheduled_for) at time zone 'UTC', 'YYYY-MM-DD') from asked a) as "on",
+             exists (select 1 from asked a where a.status = 'partial') as partial,
              exists (select 1 from public.prompts q
                      where q.project_id = ${id.projectId} and q.status = 'active' and q.superseded_at is null
                        and q.schedule::text <> ${id.cadence}) as both`;
@@ -290,9 +295,11 @@ export async function alertCheckInput(db: Db, id: AlertCheckId): Promise<AlertCh
       watched,
       on: asked.on,
       both: asked.both,
+      partial: asked.partial,
       noise: await currentNoiseParams(tx),
       readings: await readingsOf(tx, id, watched.client.id),
       weekRows: await weekRowsOf(tx, id, watched.client.id),
+      partialWeeks: await partialWeeksOf(tx, id),
       // Nothing is held against a sheet nobody asked to be watched.
       claims: watched.rules.wrong_fact ? await claimsOf(tx, id) : [],
     };
@@ -334,8 +341,10 @@ async function readingsOf(db: Db, id: AlertCheckId, clientId: string): Promise<A
   );
 }
 
-/** Weeks before in which a new name must have stayed rare (F7-03), and an engine's label is looked up. */
+/** Weeks before in which an engine's label is looked up. */
 const WEEKS_BEFORE = 4;
+/** And new names: the 4 weeks they must have stayed rare (F7-03), and up to 4 partial ones after those. */
+const NAME_WEEKS_BEFORE = 8;
 
 async function weekRowsOf(db: Db, id: AlertCheckId, clientId: string): Promise<MetricRow[]> {
   const week = weekKey(new Date(startOf(id.check)));
@@ -344,17 +353,43 @@ async function weekRowsOf(db: Db, id: AlertCheckId, clientId: string): Promise<M
     from public.metric_values m
     where m.project_id = ${id.projectId} and m.grain = 'week' and not m.branded
       and m.intent is null and m.language is null
-      and m.week >= ${addWeeks(week, -WEEKS_BEFORE)}::date and m.week <= ${week}::date
-      and (m.metric in ('brands_moved', 'new_brands')
-        or (m.metric = 'coverage' and m.engine is not null and m.model_label is null)
-        or (m.metric = 'mention_rate' and m.model_label is not null and m.brand_id = ${clientId}))
+      and m.week >= ${addWeeks(week, -NAME_WEEKS_BEFORE)}::date and m.week <= ${week}::date
+      and (m.metric = 'new_brands'
+        or (m.week >= ${addWeeks(week, -WEEKS_BEFORE)}::date
+          and (m.metric = 'brands_moved'
+            or (m.metric = 'coverage' and m.engine is not null and m.model_label is null)
+            or (m.metric = 'mention_rate' and m.model_label is not null and m.brand_id = ${clientId}))))
     order by m.week, m.id`;
   return rows.map(({ row }) => metricRowOf(row));
 }
 
 /**
- * What the check's answers say against the facts sheet. A daily question is asked once a day, so its last
- * 3 checks are read together, each as a run (S06-06), under the check of the day.
+ * The weeks whose headline numbers read a partial check, as far back as new names are read. A week reads
+ * every check of a weekly question and the last 3 of a daily one, as `rollupChecks` picks them.
+ */
+async function partialWeeksOf(db: Db, id: AlertCheckId): Promise<string[]> {
+  const week = weekKey(new Date(startOf(id.check)));
+  const rows = await db<{ week: string }[]>`
+    with closed as (
+      select date_trunc('week', c.scheduled_for at time zone 'UTC') as week, c.status, c.is_branded, q.schedule,
+             row_number() over (partition by c.prompt_version_id, date_trunc('week', c.scheduled_for at time zone 'UTC')
+                                order by c.scheduled_for desc, c.id desc) as from_last
+      from public.checks c join public.prompts q on q.id = c.prompt_version_id
+      where c.project_id = ${id.projectId} and c.status <> 'open'
+        and c.scheduled_for >= ${startOf(addWeeks(week, -NAME_WEEKS_BEFORE))}::timestamptz
+        and c.scheduled_for < ${startOf(addWeeks(week, 1))}::timestamptz
+    )
+    select distinct to_char(c.week, 'YYYY-MM-DD') as week from closed c
+    where c.status = 'partial' and not c.is_branded
+      and (c.schedule <> 'daily' or c.from_last <= ${DAILY_READING_CHECKS})
+    order by week`;
+  return rows.map((row) => row.week);
+}
+
+/**
+ * What the check's answers say against the facts sheet, but for a question whose check came in partial:
+ * no alert comes from that one (F2-20). A daily question is asked once a day, so its last 3 whole checks
+ * are read together, each as a run (S06-06), under the check of the day.
  */
 async function claimsOf(db: Db, id: AlertCheckId): Promise<AlertClaims[]> {
   const rows = await db<{ prompt_id: string; engine: Engine; check_id: string; runs: StoredClaim[][] }[]>`
@@ -364,11 +399,12 @@ async function claimsOf(db: Db, id: AlertCheckId): Promise<AlertClaims[]> {
       from asked a
       cross join lateral (
         select c.id, c.scheduled_for from public.checks c
-        where c.prompt_version_id = a.prompt_version_id and c.status <> 'open'
+        where c.prompt_version_id = a.prompt_version_id and c.status = 'complete'
           and c.scheduled_for <= a.scheduled_for and c.scheduled_for > a.scheduled_for - interval '7 days'
         order by c.scheduled_for desc
         limit ${id.cadence === 'daily' ? DAILY_READING_CHECKS : 1}
       ) b
+      where a.status = 'complete'
     )
     select r.check_id, r.prompt_version_id as prompt_id, l.engine,
            jsonb_agg(coalesce((select jsonb_agg(x.claim) from jsonb_array_elements(e.claims) x(claim)

@@ -131,12 +131,12 @@ export function coverageOfCheck(current: SovCheck, earlier: readonly SovCheck[])
 // The judgement ---------------------------------------------------------------------------------------
 
 /**
- * - `partial`: some of its answers never came back, so nothing is said (F7-09);
  * - `low_coverage`: too few valid answers to say anything, which we look into ourselves;
+ * - `partial`: some of its answers never came back, so nothing is said (F7-09);
  * - `learning`: fewer than 4 checks to compare with, or σ not measured yet (F7-08);
  * - `no_alert` and `fires`: judged.
  */
-export type SovOutcome = 'partial' | 'low_coverage' | SovDropOutcome;
+export type SovOutcome = 'low_coverage' | 'partial' | SovDropOutcome;
 
 export interface SovJudgement {
   readonly outcome: SovOutcome;
@@ -161,10 +161,11 @@ export interface SovRule {
 }
 
 /**
- * Judges the last of a series' checks (oldest first). Coverage is looked at before the drop: when an
- * engine stops answering, every brand drops, and that is no news about the client. Two drops in a row
- * are two drops from the same normal: both are judged against the 4 checks before the first, or a drop
- * that lasts would hide itself in its own baseline.
+ * Judges the last of a series' checks (oldest first). Coverage is looked at first: when an engine stops
+ * answering, every brand drops, and that is no news about the client but something for us to look into,
+ * also when it leaves the check partial (section 4.7). Two drops in a row are two drops from the same
+ * normal: both are judged against the 4 checks before the first, or a drop that lasts would hide itself
+ * in its own baseline.
  */
 export function judgeSov(checks: readonly SovCheck[], rule: SovRule): SovJudgement {
   const current = checks.at(-1);
@@ -187,8 +188,8 @@ export function judgeSov(checks: readonly SovCheck[], rule: SovRule): SovJudgeme
     checks_left: Math.max(0, SOV_DROP_PREVIOUS_CHECKS + inARow - 1 - usable),
     swing_unknown: rule.sigma === null,
   };
-  if (current.partial) return { ...judged, outcome: 'partial' };
   if (coverage.low) return { ...judged, outcome: 'low_coverage' };
+  if (current.partial) return { ...judged, outcome: 'partial' };
   if (drop.outcome !== 'fires' || inARow === 1) return { ...judged, outcome: drop.outcome };
   const first = judgeSov(checks.slice(0, -1), { ...rule, in_a_row: 1 });
   return { ...judged, outcome: first.outcome === 'fires' ? 'fires' : 'no_alert' };

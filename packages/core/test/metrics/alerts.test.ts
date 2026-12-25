@@ -146,6 +146,13 @@ describe('checks that say nothing about the client (F7-09)', () => {
     );
   });
 
+  it('and before the missing answers: an engine that stalled is ours to look into (section 4.7)', () => {
+    const before = weeks([36, 36, 36, 36, 18]).slice(0, 4);
+    const partial = (valid: number) => ({ ...check('2026-11-30', 18), valid, partial: true });
+    expect(judgeSov([...before, partial(225)], RULE).outcome).toBe('low_coverage');
+    expect(judgeSov([...before, partial(289)], RULE).outcome).toBe('partial');
+  });
+
   it('knows no normal coverage before the second check', () => {
     expect(coverageOfCheck(check('2026-11-30', 18), [])).toEqual({
       now: 290 / 300,

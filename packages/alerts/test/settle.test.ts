@@ -97,6 +97,15 @@ describe('the same alert is not told twice within 7 days (F7-05)', () => {
     expect(again(1, { open: false }, wrongFact({ on: later(1), prompts: 3 }))).toBe('worse');
   });
 
+  it('is told once of a new brand, which is new again only after 4 quiet weeks', () => {
+    const at = (days: number, over: Partial<KnownAlert> = {}) =>
+      tellingOf(newRival({ on: later(days) }), known(newRival(), over));
+    for (const days of [1, 8, 14, 35]) expect(at(days)).toBeNull();
+    expect(at(28, { open: false })).toBeNull();
+    expect(at(35, { open: false })).toBe('new');
+    expect(tellingOf(newRival({ on: later(8), answers: 22 }), known(newRival()))).toBe('worse');
+  });
+
   it('is told after a mute, if it is still there', () => {
     const muted = settled(verdict([wrongFact()]), [], { muted: true });
     expect(muted.found).toEqual([{ finding: wrongFact(), told: null }]);
