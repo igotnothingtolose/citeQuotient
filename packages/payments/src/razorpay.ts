@@ -236,7 +236,17 @@ export function razorpay(
     const state = MANDATES[textOf(subscription.value.status) ?? ''];
     const charges = chargesOf(listOf(invoices.value.items));
     if (!state || !charges) return UNREADABLE;
-    return { ok: true, value: { id, state, charges, nextChargeAt: timeOf(subscription.value.charge_at) } };
+    const method = textOf(subscription.value.payment_method);
+    return {
+      ok: true,
+      value: {
+        id,
+        state,
+        charges,
+        nextChargeAt: timeOf(subscription.value.charge_at),
+        method: method && (method === 'card' ? 'Card' : (METHODS[method] ?? null)),
+      },
+    };
   }
 
   const readLink = async (id: string): Promise<Answer<PaymentLink>> => {

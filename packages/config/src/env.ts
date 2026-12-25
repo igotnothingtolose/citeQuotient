@@ -40,6 +40,8 @@ export interface VariableSpec {
   /** Secrets are never logged; only their names appear in messages. */
   readonly secret: boolean;
   readonly schema: z.ZodType<string>;
+  /** What is wrong with a well-formed value in one environment, in words; null when nothing is. */
+  readonly wrongIn?: (appEnv: AppEnv, value: string) => string | null;
 }
 
 function urlWithProtocol(protocols: readonly string[]): z.ZodType<string> {
@@ -360,6 +362,14 @@ export const VARIABLES = {
     forbiddenIn: ['web', 'pingback', 'renderer'],
     secret: false,
     schema: razorpayKeyId,
+    // Real money moves in production alone, and nobody gets a plan there with a test card.
+    wrongIn: (appEnv, value) => {
+      const live = value.startsWith('rzp_live_');
+      if (live === (appEnv === 'production')) return null;
+      return live
+        ? 'is a live key, which takes real payments: outside production use a test key, rzp_test_'
+        : 'is a test key, which takes no payment: production needs the live one, rzp_live_';
+    },
   },
   RAZORPAY_KEY_SECRET: {
     description:
@@ -528,8 +538,9 @@ export function validateEnv(
     }
 
     const checked = parseValue(spec, raw);
-    if (checked.ok) values[name] = checked.value;
-    else problems.push(`${name} ${checked.message}`);
+    const wrong = checked.ok ? (spec.wrongIn?.(appEnv, checked.value) ?? null) : checked.message;
+    if (checked.ok && wrong === null) values[name] = checked.value;
+    else problems.push(`${name} ${wrong}`);
   }
 
   if (problems.length > 0) throw new EnvValidationError(service, appEnv, problems);

@@ -13,7 +13,8 @@ export type AlertKind =
   | 'failure_rate'
   | 'queue_delay'
   | 'daily_spend'
-  | 'low_coverage';
+  | 'low_coverage'
+  | 'billing';
 
 export async function readFlag<T>(db: Db, key: string): Promise<T | null> {
   const [row] = await db<{ value: T }[]>`select value from public.ops_flags where key = ${key}`;

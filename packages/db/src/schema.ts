@@ -580,6 +580,8 @@ export const alertKind = pgEnum('alert_kind', [
   'daily_spend',
   // An engine gave a project too few answers to judge its share of voice by (step 14; F7-09).
   'low_coverage',
+  // Money that does not match our records, or a payment provider that refuses us (step 15 section 4.2).
+  'billing',
 ]);
 export const deadLetterState = pgEnum('dead_letter_state', [
   'dead',
@@ -3170,6 +3172,7 @@ export const checkouts = pgTable(
     net_minor: bigint({ mode: 'number' }),
     tax_minor: bigint({ mode: 'number' }),
     total_minor: bigint({ mode: 'number' }),
+    tax_treatment: taxTreatment(),
     /** What the mandate charges at each renewal, tax included. */
     renews_minor: bigint({ mode: 'number' }),
     period_start: at(),
@@ -3221,6 +3224,7 @@ export const checkouts = pgTable(
       'checkouts_charge',
       sql`num_nonnulls(${t.net_minor}, ${t.tax_minor}, ${t.total_minor}) in (0, 3) and (${t.net_minor} is null or (${t.net_minor} > 0 and ${t.tax_minor} >= 0 and ${t.total_minor} = ${t.net_minor} + ${t.tax_minor}))`,
     ),
+    check('checkouts_tax_treatment', sql`(${t.net_minor} is null) = (${t.tax_treatment} is null)`),
     check('checkouts_settled', sql`(${t.state} in ('requested', 'open')) = (${t.settled_at} is null)`),
     check('checkouts_problem', sql`(${t.state} = 'failed') = (${t.problem} is not null)`),
     check('checkouts_mandate_state', sql`${t.mandate_state} is null or ${t.mandate_id} is not null`),

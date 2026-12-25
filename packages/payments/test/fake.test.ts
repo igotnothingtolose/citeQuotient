@@ -42,6 +42,7 @@ describe('the provider that tests use', () => {
       state: 'active',
       charges: [{ amountMinor: 1_179_882 }],
       nextChargeAt: renewal,
+      method: 'Card',
     });
     provider.renew(id, renewal);
     expect((await read()).charges).toHaveLength(2);

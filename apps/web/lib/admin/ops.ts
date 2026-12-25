@@ -45,6 +45,7 @@ export const ALERT_LABELS: Readonly<Record<AlertKind, string>> = {
   queue_delay: 'Queue delay',
   daily_spend: 'Daily spend',
   low_coverage: 'Low coverage',
+  billing: 'Billing',
 };
 
 /** Alerts that only resuming submissions settles: resuming resolves them too. */

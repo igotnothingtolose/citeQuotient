@@ -52,6 +52,7 @@ interface FakeMandate {
   state: MandateState;
   readonly charges: Charge[];
   nextChargeAt: Date | null;
+  method: string | null;
 }
 
 interface FakeLink {
@@ -115,6 +116,7 @@ export function fakeProvider(): FakeProvider {
         state: mandate.state,
         charges: [...mandate.charges],
         nextChargeAt: mandate.nextChargeAt,
+        method: mandate.method,
       }
     );
   };
@@ -150,7 +152,14 @@ export function fakeProvider(): FakeProvider {
         if (!price) return GONE;
         if (request.from === null && request.upfront) return refused('an upfront amount needs a later start');
         const id = next('sub');
-        mandates.set(id, { request, price, state: 'open', charges: [], nextChargeAt: null });
+        mandates.set(id, {
+          request,
+          price,
+          state: 'open',
+          charges: [],
+          nextChargeAt: null,
+          method: null,
+        });
         return { ok: true, value: { id, url: `https://rzp.example/i/${id}` } };
       }),
 
@@ -235,6 +244,7 @@ export function fakeProvider(): FakeProvider {
       const first = from === null ? price : upfront;
       mandate.state = from === null ? 'active' : 'approved';
       mandate.nextChargeAt = from ?? after(at, price.interval);
+      mandate.method = method.includes('card') ? 'Card' : method;
       if (!first) return null;
       const charge = take(first.currency, first.amountMinor, at, method);
       mandate.charges.push(charge);

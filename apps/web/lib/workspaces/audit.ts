@@ -118,6 +118,9 @@ const planWords = (details: AuditEntry['details']): string =>
     ? `the ${textOf(details.plan_name, 'trial')}`
     : `the ${textOf(details.plan_name, 'new')} plan`;
 
+const byYear = (details: AuditEntry['details']): string =>
+  details.interval === 'year' ? ', paid by the year' : '';
+
 /** The last day of a plan that ends at a moment: "20 Dec 2026" for one that ends as the 21st begins. */
 const lastDayWords = (end: string): string => longDay(lastDayOf({ end: new Date(end) }));
 
@@ -198,9 +201,8 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
     case 'billing_details.saved':
       return `${actor} saved the billing details`;
     case 'subscription.change_scheduled': {
-      const by = details.interval === 'year' ? ', paid by the year' : '';
       const on = typeof details.on === 'string' ? ` from ${longDay(dayOf(new Date(details.on)))}` : '';
-      return `${actor} chose ${planWords(details)}${on}${by}`;
+      return `${actor} chose ${planWords(details)}${on}${byYear(details)}`;
     }
     case 'subscription.change_dropped':
       return `${actor} chose to stay on ${planWords(details)}`;
@@ -210,6 +212,24 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
         : `${actor} cancelled the plan`;
     case 'subscription.kept':
       return `${actor} kept the plan after cancelling it`;
+    // What a payment did. A renewal has no actor when a saved method or a link of ours paid for it.
+    case 'subscription.started':
+      return `${actor} started ${planWords(details)}${byYear(details)}`;
+    case 'subscription.upgraded':
+      return `${actor} upgraded to ${planWords(details)}${byYear(details)}`;
+    case 'subscription.renewed': {
+      const until =
+        typeof details.until === 'string' ? `, paid until ${lastDayWords(details.until)}` : ', paid';
+      return entry.actor_id
+        ? `${actor} renewed ${planWords(details)}${until}`
+        : `Renewal of ${planWords(details)}${until}`;
+    }
+    case 'subscription.changed':
+      return `The workspace moved to ${planWords(details)} at its renewal${byYear(details)}`;
+    case 'subscription.method_changed':
+      return `${actor} changed how the renewals are paid`;
+    case 'subscription.payment_failed':
+      return `The renewal of ${planWords(details)} was not paid`;
     // Step 08, for step 15's move to a smaller plan at the renewal (F8-13).
     case 'plan.prompts_fitted':
       return `The prompts were fitted to the new plan: ${fittedWords(details)}`;

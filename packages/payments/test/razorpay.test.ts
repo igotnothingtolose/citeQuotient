@@ -144,6 +144,7 @@ describe('mandates, by Razorpay Subscriptions (F8-09)', () => {
         id: SUB,
         state: 'active',
         nextChargeAt: new Date(1_798_655_400_000),
+        method: null,
         charges: [
           {
             paymentId: 'pay_TestFirstAAAAA',
@@ -164,6 +165,19 @@ describe('mandates, by Razorpay Subscriptions (F8-09)', () => {
       subscription_id: SUB,
       count: '100',
     });
+  });
+
+  it.each([
+    ['card', 'Card'],
+    ['upi', 'UPI'],
+    ['emandate', 'Net banking mandate'],
+    ['something_new', null],
+  ])('names the saved method %s as %s', async (payment_method, method) => {
+    const { provider } = answering({
+      [`GET /subscriptions/${SUB}`]: subscription('authenticated', { payment_method }),
+      'GET /invoices': { items: [] },
+    });
+    expect(await provider.readMandate(SUB)).toMatchObject({ ok: true, value: { state: 'approved', method } });
   });
 
   it('ends one at once, also when it had ended by itself', async () => {

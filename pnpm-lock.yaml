@@ -510,6 +510,9 @@ importers:
       '@cq/audit':
         specifier: workspace:*
         version: link:../../packages/audit
+      '@cq/billing':
+        specifier: workspace:*
+        version: link:../../packages/billing
       '@cq/build-tools':
         specifier: workspace:*
         version: link:../../tools/build
@@ -531,6 +534,9 @@ importers:
       '@cq/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding
+      '@cq/payments':
+        specifier: workspace:*
+        version: link:../../packages/payments
       '@cq/reports':
         specifier: workspace:*
         version: link:../../packages/reports

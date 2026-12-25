@@ -11,6 +11,7 @@ import {
 } from '@cq/billing';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
+import { claimCheckouts, claimEndingMandates, claimPages } from '../src/pipeline';
 import {
   DATABASE_URL,
   asAnon,
@@ -19,6 +20,7 @@ import {
   createUser,
   createWorkspace,
   fillBilling,
+  fillGrownQueue,
   fillSeller,
   inRolledBackTransaction,
   openPayments,
@@ -678,6 +680,78 @@ describe('the ledger', () => {
         (as) => as`select legal_name, state from public.seller_details`,
       );
       expect(seller).toMatchObject({ state: '09' });
+    });
+  });
+});
+
+describe('a round of the worker takes no more pages than its limit (SP-08)', () => {
+  /** Each in a workspace of its own: one waits, and one is open, for each. */
+  const waiting = async (tx: Tx, id: string) => {
+    const owner = await createUser(tx, 'owner');
+    const { id: workspaceId } = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+    await tx`
+      insert into public.checkouts (id, workspace_id, kind, plan_id, interval, founding, currency)
+      values (${id}, ${workspaceId}, 'subscribe', 'starter', 'month', false, 'INR')`;
+  };
+  const inTwos = async (ids: string[], claim: () => Promise<{ readonly id: string }[]>) => {
+    const round = async () => (await claim()).map(({ id }) => id).sort();
+    expect([await round(), await round(), await round(), await round()]).toEqual([
+      ids.slice(0, 2),
+      ids.slice(2, 4),
+      ids.slice(4),
+      [],
+    ]);
+  };
+
+  it('of those to open', async () => {
+    await inTest(async (tx) => {
+      const ids = await fillGrownQueue(tx, 'checkouts', (id) => waiting(tx, id));
+      const now = new Date();
+      await inTwos(ids, () => claimCheckouts(tx, now, 2));
+      // One whose worker stopped midway is taken again.
+      const [first] = await claimCheckouts(tx, new Date(now.getTime() + 3 * 60_000), 1);
+      expect(first).toMatchObject({ id: ids[0], attempts: 2 });
+    });
+  });
+
+  it('of those to look at, and those only when they are due', async () => {
+    await inTest(async (tx) => {
+      const ids = await fillGrownQueue(tx, 'checkouts', async (id) => {
+        await waiting(tx, id);
+        await opened(tx, id);
+      });
+      const now = new Date();
+      const later = (seconds: number) => new Date(now.getTime() + seconds * 1000);
+      await inTwos(ids, () => claimPages(tx, now, 2));
+      expect(await claimPages(tx, later(10), 5)).toEqual([]);
+      expect(await claimPages(tx, later(21), 5)).toHaveLength(5);
+      // After a quarter of an hour nobody is on it any more, and it is looked at now and then.
+      expect(await claimPages(tx, later(16 * 60), 5)).toHaveLength(5);
+      expect(await claimPages(tx, later(17 * 60), 5)).toHaveLength(0);
+      expect(await claimPages(tx, later(27 * 60), 5)).toHaveLength(5);
+      // One that nobody should pay any more is not left that long.
+      await tx`update public.workspaces
+               set status = 'deletion_scheduled', deletion_requested_at = now(),
+                   deletion_scheduled_for = now() + interval '30 days'
+               where id = (
+                 select workspace_id from public.checkouts where id = ${ids[0]!})`;
+      expect(await claimPages(tx, later(29 * 60), 5)).toMatchObject([{ id: ids[0], unwanted: true }]);
+    });
+  });
+
+  it('of the mandates to stop', async () => {
+    await inTest(async (tx) => {
+      const ids = await fillGrownQueue(tx, 'checkouts', async (id) => {
+        await waiting(tx, id);
+        await opened(tx, id);
+        await tx`update public.checkouts set state = 'done', settled_at = now(), mandate_state = 'ending'
+                 where id = ${id}`;
+      });
+      const now = new Date();
+      const claim = async (at: Date, limit: number) =>
+        (await claimEndingMandates(tx, at, limit)).map(({ pageId }) => ({ id: pageId }));
+      await inTwos(ids, () => claim(now, 2));
+      expect(await claim(new Date(now.getTime() + 60_000), 5)).toHaveLength(5);
     });
   });
 });
