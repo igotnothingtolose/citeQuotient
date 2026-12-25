@@ -465,14 +465,14 @@ describe('the summary a model writes (F6-08, F6-09)', () => {
           sentences: [...fromFacts(facts).sentences.slice(0, 2), 'Corvana’s share of voice is up by 777%.'],
         }),
       ]);
-      const { look, report, log } = await start(tx, { writer });
+      const { look, row, report, log } = await start(tx, { writer });
       expect(await look()).toMatchObject({ made: 1 });
       const { summary } = await report();
       expect(summary).toMatchObject({ by: 'template', instead: 'number' });
       expect(summary.sentences.join(' ')).not.toContain('777');
-      expect(log.join('\n')).toContain('(number)');
       // The log says which check failed, and never what was written.
-      expect(log.join('\n')).not.toContain('777');
+      const { id } = (await row()) as { id: string };
+      expect(log).toEqual([`reports: report ${id} keeps our own summary, the model's failed (number)`]);
       expect(writer.asked).toHaveLength(1);
     });
   });
