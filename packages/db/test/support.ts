@@ -1,5 +1,19 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import {
+  PAUSE_DAY,
+  addDays,
+  closesAt,
+  dayOf,
+  periodFrom,
+  providerFor,
+  startOfDay,
+  type Collection,
+  type Currency,
+  type Interval,
+  type Period,
+  type SubscriptionStatus,
+} from '@cq/billing';
+import {
   ENGINES,
   RUNS_PER_CHECK,
   periodHolding,
@@ -135,6 +149,69 @@ export async function createWorkspace(
   if (plan)
     await tx`update public.workspaces set plan_id = ${plan}, plan_started_at = now() where id = ${row.id}`;
   return row;
+}
+
+export interface BilledTerms {
+  readonly plan?: string;
+  readonly status?: SubscriptionStatus;
+  readonly currency?: Currency;
+  readonly interval?: Interval;
+  readonly priceMinor?: number;
+  readonly foundingUntil?: string | null;
+  /** The billing day the current period started on. */
+  readonly from?: string;
+  /** The day of the month it began on, when the period's first day is not it. */
+  readonly anchor?: number;
+  readonly collection?: Collection;
+  readonly mandate?: string | null;
+  readonly cancelled?: boolean;
+  readonly next?: { readonly plan: string; readonly interval: Interval; readonly founding?: boolean };
+  readonly pastDueSince?: Date;
+}
+
+/**
+ * Puts a workspace on a plan it pays for (step 15), as the worker does once a first payment is in: Agency
+ * Starter by the month in rupees from today, unless the test says otherwise. One that is late, or paused
+ * over it, has not paid for the period it is in.
+ */
+export async function billWorkspace(tx: Tx, workspaceId: string, terms: BilledTerms = {}): Promise<Period> {
+  const { plan = 'starter', status = 'active', currency = 'INR', interval = 'month' } = terms;
+  const { priceMinor = 999_900, foundingUntil = null, next, pastDueSince } = terms;
+  const {
+    from = dayOf(new Date()),
+    collection = 'auto',
+    mandate = `sub_${randomUUID().slice(0, 12)}`,
+  } = terms;
+  const { anchor = Number(from.slice(8)), cancelled = status === 'cancelled' } = terms;
+  const period = periodFrom(from, interval, anchor);
+  const late = pastDueSince ?? (status === 'past_due' || status === 'paused' ? period.start : null);
+  const pausedAt = status === 'paused' && late ? startOfDay(addDays(dayOf(late), PAUSE_DAY)) : null;
+  const stoppedAt = pausedAt ?? (status === 'cancelled' ? period.end : null);
+  await tx`
+    insert into public.subscriptions (
+      workspace_id, plan_id, status, currency, interval, price_minor, founding, founding_until, started_at,
+      period_start, period_end, anchor_day, paid_until, collection, provider, provider_subscription_id,
+      cancel_at_period_end, next_plan_id, next_interval, next_founding, past_due_since, paused_at, closes_at
+    )
+    values (
+      ${workspaceId}, ${plan}, ${status}, ${currency}, ${interval}, ${priceMinor}, ${foundingUntil !== null},
+      ${foundingUntil}, ${period.start}, ${period.start}, ${period.end}, ${anchor},
+      ${late ? period.start : period.end}, ${collection}, ${providerFor(currency)},
+      ${collection === 'auto' ? mandate : null}, ${cancelled}, ${next?.plan ?? null}, ${next?.interval ?? null},
+      ${next ? (next.founding ?? false) : null}, ${late}, ${pausedAt},
+      ${stoppedAt && closesAt(stoppedAt)}
+    )
+    on conflict (workspace_id) do update set
+      plan_id = excluded.plan_id, status = excluded.status, currency = excluded.currency,
+      interval = excluded.interval, price_minor = excluded.price_minor, founding = excluded.founding,
+      founding_until = excluded.founding_until, started_at = excluded.started_at,
+      period_start = excluded.period_start, period_end = excluded.period_end,
+      anchor_day = excluded.anchor_day, paid_until = excluded.paid_until, collection = excluded.collection,
+      provider = excluded.provider, provider_subscription_id = excluded.provider_subscription_id,
+      cancel_at_period_end = excluded.cancel_at_period_end, next_plan_id = excluded.next_plan_id,
+      next_interval = excluded.next_interval, next_founding = excluded.next_founding,
+      past_due_since = excluded.past_due_since, paused_at = excluded.paused_at, closes_at = excluded.closes_at`;
+  return period;
 }
 
 /** A guided-setup check the person filed, as the web app files it (step 07): its id. */

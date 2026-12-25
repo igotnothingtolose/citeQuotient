@@ -84,7 +84,8 @@ describe('names to review for the CRM demo project', () => {
     expect(names).toEqual(expect.arrayContaining(['Kommo: 4, 2', 'Large sales team: 4, 2']));
     // An ignored name stays out, and marks are never names.
     expect(names.some((name) => /^crm software:/i.test(name) || !/[\p{L}\p{N}]/u.test(name))).toBe(false);
-  });
+    // Reads every stored answer of the project twice: 1 s on a laptop, up to 5 s on a busy CI runner.
+  }, 30_000);
 
   it('stay with the answer, labelled as read by no model, so a recompute finds them again', () => {
     const { answer, extraction } = named.find((each) => each.extraction.new_brands.length > 0)!;
@@ -166,5 +167,5 @@ describe('names to review for the CRM demo project', () => {
     expect(share(marked, zoho)).toEqual([12, 94]);
     expect(share(ignored, zoho)).toEqual([12, 91]);
     expect(names(ignored)).not.toContain('[Highlight start]');
-  });
+  }, 30_000);
 });

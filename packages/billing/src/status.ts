@@ -1,3 +1,5 @@
+import type { Currency } from './money';
+
 /**
  * The life of a subscription (F8-18). `subscriptions` is the one record of it, whichever provider takes the
  * money, and every change of its status is one of these moves.
@@ -33,3 +35,13 @@ export const nextStatus = (from: SubscriptionStatus, event: SubscriptionEvent): 
 /** Whether a workspace tracks and may add things: a payment that is a few days late stops nothing. */
 export const isLive = (status: SubscriptionStatus): boolean =>
   status === 'trialing' || status === 'active' || status === 'past_due';
+
+/**
+ * Who takes the money: Razorpay for rupees, and Razorpay's international payments, with the same account
+ * and the same requests, for dollars and pounds (decision FD-09).
+ */
+export const PROVIDERS = ['razorpay', 'razorpay_international'] as const;
+export type Provider = (typeof PROVIDERS)[number];
+
+export const providerFor = (currency: Currency): Provider =>
+  currency === 'INR' ? 'razorpay' : 'razorpay_international';

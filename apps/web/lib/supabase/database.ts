@@ -1,4 +1,5 @@
 import type { AuditReport, AuditTimes, ReportBranding, WorkspaceBranding } from '@cq/audit';
+import type { Collection, Currency, Interval, SubscriptionStatus } from '@cq/billing';
 import type { LegalDocument } from '@cq/config/legal';
 import type {
   AlertCadence,
@@ -145,6 +146,51 @@ export type PlanUsageRow = {
   audits_used: number;
   period_start: string | null;
   period_end: string | null;
+};
+
+/** What plan_usage adds since step 15: the answers collected, and how a paid plan stands. */
+export type PlanStandingRow = {
+  answers_used: number;
+  status: SubscriptionStatus | null;
+  past_due_since: string | null;
+  paused_at: string | null;
+  closes_at: string | null;
+};
+
+/** What a plan costs by the year or at the founding price, before tax (step 15, F8-11). */
+export type PlanPriceRow = {
+  plan_id: string;
+  currency: Currency;
+  interval: Interval;
+  founding: boolean;
+  amount_minor: number;
+};
+
+/** What a workspace is on and pays, for its Owner (step 15, F8-18): without the provider's ids. */
+export type SubscriptionRow = {
+  workspace_id: string;
+  plan_id: string;
+  status: SubscriptionStatus;
+  currency: Currency;
+  interval: Interval | null;
+  price_minor: number | null;
+  founding: boolean;
+  founding_until: string | null;
+  started_at: string;
+  period_start: string | null;
+  period_end: string | null;
+  paid_until: string | null;
+  collection: Collection | null;
+  method_label: string | null;
+  cancel_at_period_end: boolean;
+  cancel_reason: string | null;
+  next_plan_id: string | null;
+  next_interval: Interval | null;
+  next_founding: boolean | null;
+  past_due_since: string | null;
+  paused_at: string | null;
+  closes_at: string | null;
+  updated_at: string;
 };
 
 /** admin_workspaces: a workspace as the founders' /admin lists it, with its Owner (step 07 section 4.6). */
@@ -1233,6 +1279,8 @@ export type Database = {
       workspaces: ReadOnly<WorkspaceRow>;
       /** Anyone reads the public plans; signed-in people read every plan. Only migrations change them. */
       plans: ReadOnly<PlanRow>;
+      plan_prices: ReadOnly<PlanPriceRow>;
+      subscriptions: ReadOnly<SubscriptionRow>;
       members: {
         Row: MemberRow;
         /** People join only through create_workspace and accept_invite. */
@@ -1411,7 +1459,7 @@ export type Database = {
       workspace_people: { Args: { p_workspace_id: string }; Returns: WorkspacePersonRow[] };
       /** The Owner's first plan: the 14-day trial or the Free plan (paid plans start with payment). */
       choose_plan: { Args: { p_workspace_id: string; p_plan_id: string }; Returns: WorkspaceRow };
-      plan_usage: { Args: { p_workspace_id: string }; Returns: PlanUsageRow[] };
+      plan_usage: { Args: { p_workspace_id: string }; Returns: (PlanUsageRow & PlanStandingRow)[] };
       /** Saves guided setup in one transaction; returns the new project's id. */
       create_project_setup: {
         Args: { p_workspace_id: string; p_setup: ProjectSetupPayload };

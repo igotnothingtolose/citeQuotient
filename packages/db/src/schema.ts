@@ -1,4 +1,11 @@
 import {
+  COLLECTIONS,
+  CURRENCIES,
+  INTERVALS,
+  PROVIDERS as BILLING_PROVIDERS,
+  SUBSCRIPTION_STATUSES,
+} from '@cq/billing';
+import {
   ALERT_CADENCES,
   ALERT_CHANNELS,
   ALERT_CLOSINGS,
@@ -2893,6 +2900,125 @@ export const slackConnections = pgTable(
   ],
 );
 
+// Step 15: usage meter, limits and billing (F8) -----------------------------------------------------
+
+export const billingCurrency = pgEnum('billing_currency', CURRENCIES);
+export const billingInterval = pgEnum('billing_interval', INTERVALS);
+export const billingProvider = pgEnum('billing_provider', BILLING_PROVIDERS);
+export const billingCollection = pgEnum('billing_collection', COLLECTIONS);
+export const subscriptionStatus = pgEnum('subscription_status', SUBSCRIPTION_STATUSES);
+
+/**
+ * What the plans cost by the year and at the founding price (section 4.5), before tax. A plan's monthly
+ * list price is on its own row of `plans`, so each price is written once. No price, not for sale.
+ */
+export const planPrices = pgTable(
+  'plan_prices',
+  {
+    plan_id: text()
+      .notNull()
+      .references(() => plans.id, { onDelete: 'cascade' }),
+    currency: billingCurrency().notNull(),
+    interval: billingInterval().notNull(),
+    founding: boolean().notNull(),
+    amount_minor: bigint({ mode: 'number' }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.plan_id, t.currency, t.interval, t.founding] }),
+    check('plan_prices_not_the_list_price', sql`${t.interval} = 'year' or ${t.founding}`),
+    check('plan_prices_positive', sql`${t.amount_minor} > 0`),
+  ],
+);
+
+/**
+ * The one record of what a workspace is on (F8-18), whichever provider takes the money: its plan, what it
+ * pays, the period it is in and what happens when that ends. `workspaces.plan_id` and its dates, which the
+ * limits read, follow it by a trigger, and it follows them when a plan is set without payment (a trial, a
+ * pilot, a plan the founders gave). A subscription is billed when it has a price.
+ */
+export const subscriptions = pgTable(
+  'subscriptions',
+  {
+    workspace_id: uuid()
+      .primaryKey()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    plan_id: text()
+      .notNull()
+      .references(() => plans.id, { onDelete: 'restrict' }),
+    status: subscriptionStatus().notNull(),
+    /** By the billing country, unless the founders made an exception (section 4.10). */
+    currency: billingCurrency().notNull(),
+    interval: billingInterval(),
+    /** The price of one interval, before tax. Null when we charge nothing: a trial, a pilot, a deal. */
+    price_minor: bigint({ mode: 'number' }),
+    founding: boolean().notNull().default(false),
+    /** The founding price is kept until this day (F8-11). */
+    founding_until: date({ mode: 'string' }),
+    started_at: at().notNull(),
+    /** The period the workspace is in; null for a plan without one (Free, or set by the founders). */
+    period_start: at(),
+    period_end: at(),
+    /** The day of the month it renews on, which a shorter month does not change. */
+    anchor_day: smallint(),
+    /** The end of the last period that is paid for. */
+    paid_until: at(),
+    collection: billingCollection(),
+    provider: billingProvider(),
+    provider_customer_id: text(),
+    /** The mandate the provider charges by itself; null when the renewal is paid by a link. */
+    provider_subscription_id: text(),
+    /** "Visa card ending 4366", as the billing page shows it. Never a number or an address. */
+    method_label: text(),
+    cancel_at_period_end: boolean().notNull().default(false),
+    cancel_reason: text(),
+    /** What it changes to at the renewal: a smaller plan, months in place of a year, or the list price. */
+    next_plan_id: text().references(() => plans.id, { onDelete: 'restrict' }),
+    next_interval: billingInterval(),
+    next_founding: boolean(),
+    /** Since when a renewal is unpaid; when tracking paused over it; when the account closes (F8-14). */
+    past_due_since: at(),
+    paused_at: at(),
+    closes_at: at(),
+    updated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('subscriptions_provider_subscription_key').on(t.provider_subscription_id),
+    index('subscriptions_plan_id_idx').on(t.plan_id),
+    index('subscriptions_next_plan_id_idx').on(t.next_plan_id),
+    index('subscriptions_period_end_idx')
+      .on(t.period_end)
+      .where(sql`${t.price_minor} is not null`),
+    index('subscriptions_closes_at_idx')
+      .on(t.closes_at)
+      .where(sql`${t.closes_at} is not null`),
+    check(
+      'subscriptions_billed',
+      sql`${t.price_minor} is null or (${t.price_minor} > 0 and num_nulls(${t.interval}, ${t.period_start}, ${t.period_end}, ${t.anchor_day}, ${t.paid_until}, ${t.collection}, ${t.provider}) = 0)`,
+    ),
+    check(
+      'subscriptions_not_billed',
+      sql`${t.price_minor} is not null or (${t.status} in ('trialing', 'active') and num_nonnulls(${t.interval}, ${t.anchor_day}, ${t.paid_until}, ${t.collection}, ${t.provider}, ${t.provider_subscription_id}, ${t.next_plan_id}, ${t.past_due_since}, ${t.paused_at}, ${t.closes_at}) = 0 and not ${t.founding} and not ${t.cancel_at_period_end})`,
+    ),
+    check('subscriptions_trial_has_an_end', sql`${t.status} <> 'trialing' or ${t.period_end} is not null`),
+    check('subscriptions_period', sql`${t.price_minor} is null or ${t.period_end} > ${t.period_start}`),
+    check('subscriptions_anchor_day', sql`${t.anchor_day} between 1 and 31`),
+    check('subscriptions_founding_until', sql`${t.founding} = (${t.founding_until} is not null)`),
+    check(
+      'subscriptions_next',
+      sql`num_nonnulls(${t.next_plan_id}, ${t.next_interval}, ${t.next_founding}) in (0, 3)`,
+    ),
+    check('subscriptions_past_due', sql`${t.status} <> 'past_due' or ${t.past_due_since} is not null`),
+    check('subscriptions_paused', sql`${t.status} <> 'paused' or ${t.paused_at} is not null`),
+    check(
+      'subscriptions_closing',
+      sql`(${t.closes_at} is not null) = (${t.status} in ('paused', 'cancelled'))`,
+    ),
+    check('subscriptions_cancelled', sql`${t.status} <> 'cancelled' or ${t.cancel_at_period_end}`),
+    check('subscriptions_cancel_reason', sql`char_length(${t.cancel_reason}) between 1 and 500`),
+    check('subscriptions_method_label', sql`char_length(${t.method_label}) between 1 and 80`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -2964,3 +3090,5 @@ export type AlertRow = typeof alerts.$inferSelect;
 export type AlertCheck = typeof alertChecks.$inferSelect;
 export type AlertNotice = typeof alertNotices.$inferSelect;
 export type SlackConnection = typeof slackConnections.$inferSelect;
+export type PlanPrice = typeof planPrices.$inferSelect;
+export type Subscription = typeof subscriptions.$inferSelect;

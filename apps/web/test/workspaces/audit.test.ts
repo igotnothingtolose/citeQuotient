@@ -46,6 +46,14 @@ describe('the audit log in words (SP-32)', () => {
       'The scheduler marked “Is Halvex One worth it?” as not branded: it counts toward the headline numbers',
     ],
     [
+      entry('plan.prompts_fitted', null, 'w1', { plan: 'starter', paused: ['a', 'b', 'c'], made_weekly: [] }),
+      'The prompts were fitted to the new plan: 3 prompts paused; the history is kept',
+    ],
+    [
+      entry('plan.prompts_fitted', null, 'w1', { plan: 'starter', paused: ['a'], made_weekly: ['b', 'c'] }),
+      'The prompts were fitted to the new plan: 1 prompt paused and 2 prompts moved to the weekly schedule; the history is kept',
+    ],
+    [
       entry('fix.created', 'u2', 'f1', { title: 'Get listed on “CRM tools”', type: 'get_listed' }),
       'Arjun Mehta added a fix: Get listed on “CRM tools”',
     ],

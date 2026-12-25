@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     '@cq/adapters',
     '@cq/alerts',
     '@cq/audit',
+    '@cq/billing',
     '@cq/config',
     '@cq/core',
     '@cq/emails',

@@ -17,6 +17,7 @@
     "@cq/adapters": "workspace:*",
     "@cq/alerts": "workspace:*",
     "@cq/audit": "workspace:*",
+    "@cq/billing": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",
     "@cq/emails": "workspace:*",
