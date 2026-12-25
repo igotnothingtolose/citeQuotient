@@ -256,7 +256,7 @@ Agencies connect their own Slack to our app and pick a channel for each project;
 
 Alerts by email use the Resend variables above and go out from `alerts@` at the same domain.
 
-To try the fallback on staging, remove the app from the test workspace in Slack: the Owner and the Admins get one email about it, and the next alert comes by email (section 4.7).
+How to try all of this on staging is in "Step 14's live checks", below.
 
 Alerts to agencies stay off until a founder turns them on for everybody in `/admin` (card “Client alerts”). Before that both founders read the false-alarm replay, `pnpm alerts:replay --weeks repeat`, which needs the four weeks of the repeat in the local database (`tools/seed/README.md`; decisions S14-20 and S14-40).
 
@@ -378,6 +378,28 @@ Each audit of 20 questions spends about $0.76 of DataForSEO and Anthropic credit
 3. **Two awkward sites** (instruction 4). Audit a site that turns automated readers away, then one without a `robots.txt` (that address answers 404). On the first, what could not be read says "not checked" or "could not check"; on the second, every crawler is allowed.
 
 4. **The cost** (instruction 5; criterion 11). On `/admin`, each audit's cost should be within 15% of its plan, and its DataForSEO part should equal what DataForSEO's dashboard shows for the same tasks. It is lower when another check asked the same questions in the same hour, since the two share the answers. If the dashboard shows less, because it gives money back for a request that failed, tell Claude: our record takes the price in DataForSEO's answer to each post.
+
+### Step 14's live checks (founders only, after the staging deploy)
+
+Testing instruction 2 of step 14: the alert messages, read in Slack and by email. They cost nothing and never call DataForSEO. They need step 14 on staging: the migrations applied, the web app, the worker and the pingback service with the variables of "Slack for alerts" and "Client report emails" above, and the founder in `platform_admins` ("Founders' access to `/admin`", above). Alerts can still be off for everybody in `/admin`: these reach the founder alone (decision S14-42). Read the staging database's connection string into the shell without echoing it:
+
+```bash
+read -rs DATABASE_URL && export DATABASE_URL
+```
+
+1. **By email** (acceptance criterion 1). The command says what it will do and asks you to type `yes`. In a workspace of yours named "Alerts smoke" it files the three sample alerts of the requirements for "Corvana CRM", as if this week's check had found them, and watches the worker send them, which takes up to a minute:
+
+   ```bash
+   pnpm alerts:smoke --owner <your email>
+   ```
+
+   One email comes with all three. Set it beside section 5 of the step: the same numbers and the same words. From 21:00 to 9:00 on your clock quiet hours hold it, and the command says until when; they can be turned off for that client on the Alerts page.
+
+2. **In Slack** (criterion 5). In the web app open that workspace, then **Alerts** → Rules and channels, connect the test Slack and pick a channel for Corvana CRM. Run the command again: one Slack message and one email, each with all three alerts.
+
+3. **What closes an alert** (criterion 8). On that workspace's Alerts page make Ledgerly an alias of Corvana CRM, and use "Update facts sheet" to set the plan's price to ₹499: both alerts close by themselves. Every run of the command starts afresh.
+
+4. **Our app removed from Slack** (criterion 5, section 4.7). In Slack, remove the app from the test workspace. Within a minute you get one email about it. Run the command again: the alerts come by email, which says why.
 
 ## Storage on Cloudflare R2
 

@@ -97,7 +97,7 @@ export async function storeAlertCheck(
 
     const [flag] = await tx<{ live: boolean }[]>`select public.client_alerts_on() as live`;
     const live = flag?.live === true;
-    const muted = settings.muted_until !== null && settings.muted_until > now;
+    const muted = isMuted(settings, now);
     const known = live ? await knownAlerts(tx, id.projectId, input.on) : [];
     const { decision, outcome } = decide.settle(known, { live, muted });
     await tx`
@@ -127,6 +127,33 @@ export async function passOverAlertCheck(
     select p.id, p.workspace_id, ${id.cadence}, ${id.check}, ${iso(now)}, ${json(db, outcome)}
     from public.projects p where p.id = ${id.projectId}
     on conflict do nothing`;
+}
+
+/**
+ * Files these alerts for a project as if a check had just found them, in place of every one it had: for the
+ * founders' own try of the messages (`pnpm alerts:smoke`, S14-42), never for a customer's project. Whether
+ * the running worker can open the workspace's Slack token is for it to find out.
+ */
+export async function fileSampleAlerts(
+  db: Db,
+  project: { readonly projectId: string; readonly workspaceId: string },
+  found: readonly FoundAlert[],
+  now: Date,
+): Promise<void> {
+  await atomic(db, async (tx) => {
+    const settings = await lockedSettings(tx, project.projectId);
+    if (!settings) throw new Error('nobody watches this project');
+    const places = isMuted(settings, now) ? [] : await placesOf(tx, settings, true, now);
+    await tx`delete from public.alerts a where a.project_id = ${project.projectId}`;
+    const told = await keepAlerts(
+      tx,
+      project,
+      { found: found.map((finding) => ({ finding, told: 'new' })), quiet: [], closed: [] },
+      [],
+      now,
+    );
+    await fileNotices(tx, project.workspaceId, told, places, now);
+  });
 }
 
 /** A project's latest check says how its engines are for as long as the next weekly one takes. */
@@ -201,7 +228,7 @@ export interface ToldAlert {
  */
 async function keepAlerts(
   tx: Db,
-  id: AlertCheckId,
+  id: Pick<AlertCheckId, 'projectId' | 'workspaceId'>,
   decision: AlertDecision,
   known: readonly StoredAlert[],
   now: Date,
@@ -314,6 +341,9 @@ async function lockedSettings(tx: Db, projectId: string): Promise<AlertSettingsN
   const [row] = await tx<AlertSettingsNow[]>`${settingsOf(tx, [projectId])} for update of s`;
   return row ?? null;
 }
+
+const isMuted = ({ muted_until }: AlertSettingsNow, now: Date): boolean =>
+  muted_until !== null && muted_until > now;
 
 /** Somebody's inbox or a Slack channel, and when a message may land there. */
 export type Place = {
