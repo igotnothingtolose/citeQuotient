@@ -490,6 +490,21 @@ describe('a change that waits for the renewal (F8-13)', () => {
     });
   });
 
+  it('cannot take back the list price that follows a founding price', async () => {
+    await inTest(async (tx) => {
+      const { owner, id } = await payer(tx);
+      const next = { plan: 'starter', interval: 'month', priceMinor: 999_900 } as const;
+      const foundingUntil = addDays(dayOf(new Date()), 5);
+      await billWorkspace(tx, id, { priceMinor: 599_900, foundingUntil, next });
+      await change(tx, owner, id, 'starter', 'month');
+      expect(await subscription(tx, id)).toMatchObject({
+        next_plan_id: 'starter',
+        next_price_minor: '999900',
+      });
+      expect(await actions(tx, id)).not.toContain('subscription.change_dropped');
+    });
+  });
+
   it('is refused for a plan that is not for sale, cancelled, paid ahead or not paid for at all', async () => {
     await inTest(async (tx) => {
       const { owner, id } = await payer(tx);

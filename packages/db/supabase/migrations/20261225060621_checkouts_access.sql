@@ -535,7 +535,9 @@ begin
 
   select p.name into v_plan_name from public.plans p where p.id = p_plan_id;
   if p_plan_id = v_sub.plan_id and p_interval = v_sub.interval then
-    if v_sub.next_plan_id is null then
+    -- Nothing waits, or the list price does because the founding price ends then: that is no choice of theirs.
+    if v_sub.next_plan_id is null
+       or (v_sub.next_plan_id = v_sub.plan_id and v_sub.next_interval = v_sub.interval) then
       return;
     end if;
     update public.subscriptions s
