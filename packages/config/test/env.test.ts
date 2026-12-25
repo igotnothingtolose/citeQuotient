@@ -296,6 +296,21 @@ describe('VARIABLES: what each service uses today (least privilege, SP-32)', () 
     );
   });
 
+  it('takes real payments in production alone, and none there with a test key (step 15)', () => {
+    const worker = { SENTRY_DSN: DSN, REDIS_URL: REDIS, DATABASE_URL: LOCAL_DB, ...WORKER_DEPLOYED };
+    const [test, live] = ['rzp_test_AAAAAAAAAAAAAA', 'rzp_live_AAAAAAAAAAAAAA'];
+    const withKey = (APP_ENV: string, RAZORPAY_KEY_ID: string) => () =>
+      loadEnv('worker', { ...worker, APP_ENV, RAZORPAY_KEY_ID });
+    expect(withKey('production', live)().RAZORPAY_KEY_ID).toBe(live);
+    expect(withKey('staging', test)().RAZORPAY_KEY_ID).toBe(test);
+    expect(withKey('development', test)().RAZORPAY_KEY_ID).toBe(test);
+    expect(problemsOf(withKey('production', test))).toEqual([
+      'RAZORPAY_KEY_ID is a test key, which takes no payment: production needs the live one, rzp_live_',
+    ]);
+    for (const appEnv of ['staging', 'development', 'test'])
+      expect(problemsOf(withKey(appEnv, live))[0]).toMatch(/^RAZORPAY_KEY_ID is a live key/);
+  });
+
   it.each(SERVICES)('requires Sentry for %s once deployed', (service) => {
     // Each service's own variables: what another holds is refused (tested below).
     const own = {

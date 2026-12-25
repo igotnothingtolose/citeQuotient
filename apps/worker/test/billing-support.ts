@@ -1,0 +1,172 @@
+import { startOfDay, type CheckoutKind, type Interval } from '@cq/billing';
+import { createUser, createWorkspace, openPayments, type Tx } from '@cq/db/testing';
+import type { PaymentEvent } from '@cq/payments';
+import { fakeProvider } from '@cq/payments/fake';
+import { billingJob } from '../src/billing/billing';
+import type { BillingDeps } from '../src/billing/deps';
+import { followPaymentEvent } from '../src/billing/events';
+
+/*
+ * An agency that may pay and the worker that serves it, with the real database and a payment provider in
+ * memory (step 15). The test is the customer, their bank and the clock.
+ */
+
+export const MINUTE_MS = 60_000;
+export const HOUR_MS = 60 * MINUTE_MS;
+const quiet = { info: () => undefined, warn: () => undefined };
+
+/** The first day of the requirements' example: 21 Nov 2026, late in the morning in India. */
+export const FIRST_DAY = new Date('2026-11-21T06:00:00Z');
+/** Its 18th day of 30. */
+export const DAY_18 = new Date('2026-12-08T06:00:00Z');
+/** The billing day it renews on. */
+export const RENEWAL = startOfDay('2026-12-21');
+
+export interface Checkout {
+  readonly id: string;
+  readonly state: string;
+  readonly problem: string | null;
+  readonly error: string | null;
+  readonly collection: string | null;
+  readonly total: number | null;
+  readonly renews: number | null;
+  readonly period_start: Date;
+  readonly period_end: Date;
+  readonly description: string;
+  readonly mandate_id: string | null;
+  readonly link_id: string | null;
+  readonly mandate_state: string | null;
+  readonly url: string | null;
+  readonly expires_at: Date;
+  readonly attempts: number;
+}
+
+/** An agency on its trial that may pay, and the worker that serves it. */
+export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = true } = {}) {
+  const owner = await createUser(tx, 'priya', { confirmed: true });
+  const { id: workspaceId } = await createWorkspace(tx, owner, 'agency', 'Northlight Digital', 'trial');
+  await tx`update public.workspaces
+           set billing_country = ${country}, plan_ends_at = plan_started_at + interval '14 days'
+           where id = ${workspaceId}`;
+  await openPayments(tx, workspaceId);
+
+  const provider = fakeProvider();
+  const told: { subject: string; message: string }[] = [];
+  let now = clock;
+  const deps: BillingDeps = {
+    db: tx,
+    provider: keys ? provider : null,
+    appUrl: 'https://app.example.com',
+    notify: ({ subject, message }) => told.push({ subject, message }),
+    now: () => now,
+    log: quiet,
+  };
+  const look = billingJob(deps);
+
+  const read = async (id: string) => {
+    const [row] = await tx<Checkout[]>`
+      select id, state, problem, error, collection, total_minor::float8 as total, renews_minor::float8 as renews,
+             period_start, period_end, description, mandate_id, link_id, mandate_state, url, expires_at,
+             attempts::int as attempts
+      from public.checkouts where id = ${id}`;
+    return row!;
+  };
+  /** Files what the web app would, and lets the worker open its page. */
+  const ask = async (
+    kind: CheckoutKind,
+    plan: string,
+    interval: Interval,
+    { founding = false, byUs = false } = {},
+  ) => {
+    const [row] = await tx<{ id: string }[]>`
+      insert into public.checkouts (workspace_id, kind, plan_id, interval, founding, currency, requested_by,
+                                    requested_at)
+      values (${workspaceId}, ${kind}, ${plan}, ${interval}, ${founding}, ${country === 'IN' ? 'INR' : 'USD'},
+              ${byUs ? null : owner.id}, ${now})
+      returning id`;
+    await look();
+    return read(row!.id);
+  };
+  const atProvider = ({ mandate_id, link_id }: Checkout) => mandate_id ?? link_id!;
+  /** The customer uses a page, and the worker notices. */
+  const pay = async (page: Checkout, method?: string) => {
+    const payment = provider.pay(atProvider(page), now, method);
+    now = new Date(now.getTime() + MINUTE_MS);
+    await look();
+    return payment;
+  };
+  const plan = async () => {
+    const [row] = await tx`
+      select s.plan_id, s.status, s.interval, s.price_minor::float8 as price, s.founding,
+             s.founding_until::text as founding_until, s.period_start, s.period_end, s.paid_until,
+             s.collection, s.provider, s.provider_subscription_id as mandate, s.method_label as method,
+             s.next_plan_id as next, s.past_due_since, w.plan_id as shown
+      from public.subscriptions s join public.workspaces w on w.id = s.workspace_id
+      where s.workspace_id = ${workspaceId}`;
+    return row!;
+  };
+  const payments = async () => [
+    ...(await tx<
+      {
+        id: string;
+        applied: boolean;
+        kind: string;
+        description: string;
+        total: number;
+        tax: number[];
+        method: string;
+        fee: number | null;
+      }[]
+    >`
+      select provider_payment_id as id, applied, kind, description, total_minor::float8 as total,
+             array[cgst_minor, sgst_minor, igst_minor]::float8[] as tax, method_label as method,
+             fee_minor::float8 as fee
+      from public.payments where workspace_id = ${workspaceId} order by paid_at, id`),
+  ];
+  const log = async () =>
+    [
+      ...(await tx<{ action: string; actor_id: string | null }[]>`
+      select action, actor_id from public.audit_log
+      where workspace_id = ${workspaceId} and action like 'subscription.%' order by id`),
+    ].map(
+      ({ action, actor_id }) => `${action.slice('subscription.'.length)}${actor_id ? '' : ' (by itself)'}`,
+    );
+  const event = (over: Partial<PaymentEvent>): PaymentEvent => ({
+    id: `evt_${workspaceId.slice(0, 8)}`,
+    type: 'subscription.charged',
+    at: now.toISOString(),
+    mandateId: null,
+    linkId: null,
+    paymentId: null,
+    refundId: null,
+    ...over,
+  });
+
+  return {
+    owner,
+    workspaceId,
+    provider,
+    told,
+    deps,
+    look,
+    read,
+    ask,
+    pay,
+    plan,
+    payments,
+    log,
+    event,
+    atProvider,
+    hear: (over: Partial<PaymentEvent>) => followPaymentEvent(deps, event(over)),
+    at: (date: Date) => {
+      now = date;
+    },
+    /** A paid plan from the first day, with a live mandate when its price allows one. */
+    subscribed: async (plan = 'starter', interval: Interval = 'month') => {
+      now = FIRST_DAY;
+      const page = await ask('subscribe', plan, interval);
+      await pay(page);
+      return read(page.id);
+    },
+  };
+}

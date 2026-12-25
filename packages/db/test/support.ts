@@ -253,11 +253,11 @@ export async function fillBilling(tx: Tx, workspaceId: string): Promise<void> {
            where place = (select max(f.place) from public.founding_places f where f.workspace_id is null)`;
   const [checkout] = await tx<{ id: string }[]>`
     insert into public.checkouts (workspace_id, kind, plan_id, interval, founding, currency, state, price_minor,
-                                  collection, net_minor, tax_minor, total_minor, renews_minor, period_start,
+                                  collection, net_minor, tax_minor, total_minor, tax_treatment, renews_minor, period_start,
                                   period_end, anchor_day, description, provider, mandate_id, url, expires_at,
                                   opened_at, settled_at, mandate_state)
     values (${workspaceId}, 'subscribe', 'starter', 'month', false, 'INR', 'done', 999900, 'auto', 999900, 179982,
-            1179882, 1179882, ${start}, ${end}, 1, 'Agency Starter', 'razorpay', ${`sub_${id}`},
+            1179882, 'igst', 1179882, ${start}, ${end}, 1, 'Agency Starter', 'razorpay', ${`sub_${id}`},
             'https://rzp.example/i/1', now(), now(), now(), 'live')
     returning id`;
   await tx`

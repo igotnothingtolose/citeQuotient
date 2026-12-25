@@ -12,6 +12,7 @@ import { botUserAgent } from '@cq/core';
 import { submissionsPaused } from '@cq/db/pipeline';
 import { sendThrough, transportOf } from '@cq/emails/transport';
 import { createExtractionModel } from '@cq/extraction';
+import { razorpay } from '@cq/payments';
 import { checkToken, openToken, postMessage } from '@cq/slack';
 import { PRODUCT } from '@cq/ui/brand';
 import * as Sentry from '@sentry/node';
@@ -21,6 +22,9 @@ import type { AlertDeps } from './alerts/deps';
 import { noteSlackLost } from './alerts/slack-lost';
 import { auditsJob } from './audit/audit';
 import { pdfService } from './audit/pdf';
+import { billingJob } from './billing/billing';
+import type { BillingDeps } from './billing/deps';
+import { followPaymentEvent } from './billing/events';
 import type { FetcherDeps } from './fetcher/fetcher';
 import { extractionModels } from './extract/models';
 import { fetchPageJob } from './fetcher/job';
@@ -233,6 +237,21 @@ const alerts: AlertDeps = {
   log: console,
 };
 
+// Billing (step 15): Razorpay's page for what an Owner wants to pay for, and what a payment does to a plan.
+// Its keys can take and refund money, so this worker alone has them (SP-32).
+const { RAZORPAY_KEY_ID: keyId, RAZORPAY_KEY_SECRET: keySecret } = env;
+if (!keyId || !keySecret) {
+  console.info('worker: RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET is not set, so nobody can pay');
+}
+const billing: BillingDeps = {
+  db,
+  provider: keyId && keySecret ? razorpay({ keyId, keySecret }) : null,
+  appUrl,
+  notify: context.notify,
+  now,
+  log: console,
+};
+
 const setupDue = setupJob({
   db,
   checkSite: (request) => checkSite(siteChecks, request),
@@ -257,6 +276,8 @@ try {
       emailEvent: (event) => noteEmailEvent(reports, event),
       alertsDue: alertsJob(alerts),
       slackEvent: (event) => noteSlackLost(alerts, event),
+      billingDue: billingJob(billing),
+      paymentEvent: (event) => followPaymentEvent(billing, event),
       models,
       report: (error, where) => {
         Sentry.captureException(error, { tags: { queue: where.queue, job: where.job } });

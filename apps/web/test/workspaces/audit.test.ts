@@ -278,6 +278,37 @@ describe('alerts and their Slack app in the log (step 14; SP-30, F7-07)', () => 
     ],
     [entry('subscription.kept', 'u1', 'w1'), 'Priya Shah kept the plan after cancelling it'],
     [
+      entry('subscription.started', 'u1', 'w1', { plan_name: 'Agency Starter', interval: 'month' }),
+      'Priya Shah started the Agency Starter plan',
+    ],
+    [
+      entry('subscription.upgraded', 'u1', 'w1', { plan_name: 'Agency Growth', interval: 'year' }),
+      'Priya Shah upgraded to the Agency Growth plan, paid by the year',
+    ],
+    [
+      entry('subscription.renewed', null, 'w1', {
+        plan_name: 'Agency Starter',
+        until: '2027-01-20T18:30:00Z',
+      }),
+      'Renewal of the Agency Starter plan, paid until 20 Jan 2027',
+    ],
+    [
+      entry('subscription.renewed', 'u1', 'w1', {
+        plan_name: 'Agency Growth',
+        until: '2027-01-20T18:30:00Z',
+      }),
+      'Priya Shah renewed the Agency Growth plan, paid until 20 Jan 2027',
+    ],
+    [
+      entry('subscription.changed', null, 'w1', { plan_name: 'Agency Starter', interval: 'month' }),
+      'The workspace moved to the Agency Starter plan at its renewal',
+    ],
+    [entry('subscription.method_changed', 'u1', 'w1'), 'Priya Shah changed how the renewals are paid'],
+    [
+      entry('subscription.payment_failed', null, 'w1', { plan_name: 'Agency Starter' }),
+      'The renewal of the Agency Starter plan was not paid',
+    ],
+    [
       entry('slack.disconnected', 'u1', 'w1', { team: null }),
       'Priya Shah disconnected Slack: a workspace without a name',
     ],

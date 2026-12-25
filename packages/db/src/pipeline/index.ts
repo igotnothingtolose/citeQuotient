@@ -3,7 +3,8 @@
  * tables (step 04), extractions (step 05), metric values, requests and noise parameters (step 06)
  * guided setup's requests (step 07), the tracking scheduler (step 08), screenshots on request
  * (step 09), source gaps with the fix list's work (step 12), client reports with their emails (step 13),
- * and alerts with their messages (step 14). Workers and tools only: it needs the service connection.
+ * alerts with their messages (step 14), and payments with what they do to a plan (step 15). Workers and
+ * tools only: it needs the service connection.
  */
 export * from './db';
 export * from './runs';
@@ -26,3 +27,5 @@ export * from './report-emails';
 export * from './alert-input';
 export * from './alerts';
 export * from './alert-notices';
+export * from './checkouts';
+export * from './billing';

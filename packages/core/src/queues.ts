@@ -30,7 +30,7 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   fetch: 'Fetch cited and client pages, and write the briefs of fixes',
   report: 'Run instant audits, make client reports, print their PDFs and email them',
   alert: 'Run the alert rules after a check and send what they find; the founders’ figures',
-  'billing-sync': 'Sync subscriptions and usage with the payment providers',
+  'billing-sync': 'Open payment pages, and keep plans in step with what was paid at the provider',
 };
 
 /**
@@ -99,6 +99,11 @@ export const JOB_NAMES = {
   alertsDue: 'alerts-due',
   /** alert: a workspace's Slack took our token back, from Slack (added by the pingback service, step 14). */
   slackEvent: 'slack-event',
+  /**
+   * billing-sync, every 3 seconds: open the payment pages that were asked for, look what became of the open
+   * ones, and stop the mandates that were replaced (step 15).
+   */
+  billingDue: 'billing-due',
   /** billing-sync: something changed at the payment provider (added by the pingback service, step 15). */
   paymentEvent: 'payment-event',
 } as const;

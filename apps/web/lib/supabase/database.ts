@@ -82,7 +82,8 @@ export type AlertKind =
   | 'failure_rate'
   | 'queue_delay'
   | 'daily_spend'
-  | 'low_coverage';
+  | 'low_coverage'
+  | 'billing';
 export type DeadLetterState = 'dead' | 'retry_requested' | 'discard_requested' | 'retried' | 'discarded';
 
 type Never = { [_ in never]: never };

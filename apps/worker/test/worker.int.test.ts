@@ -119,6 +119,7 @@ describe('startWorker (needs Redis)', () => {
         'fetch',
         'report',
         'alert',
+        'billing-sync',
       ]);
       const collect = worker.queues.get('collect') as Queue;
       // As the pingback service adds it (apps/pingback/src/pingbacks.ts).

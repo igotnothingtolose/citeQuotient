@@ -10,6 +10,7 @@ import {
   type SlackLost,
 } from '@cq/core';
 import { recordDeadLetter, type QueueSnapshot } from '@cq/db/pipeline';
+import type { PaymentEvent } from '@cq/payments';
 import { DelayedError, Queue, UnrecoverableError, Worker, type Job } from 'bullmq';
 import { Redis } from 'ioredis';
 import { extractAnswer, pollBatches, recompute, submitBatch } from './extract/extract';
@@ -53,9 +54,14 @@ export const CONCURRENCY = {
    * was removed: a look that sends a hundred emails holds up none of the others (step 14).
    */
   alert: 5,
-} as const satisfies Partial<Record<QueueName, number>>;
+  /**
+   * The looks for payment pages to open and to follow, and Razorpay's messages: one that waits for an
+   * answer of Razorpay's holds up none of the others (step 15).
+   */
+  'billing-sync': 4,
+} as const satisfies Record<QueueName, number>;
 
-/** The queues a processor works; billing-sync comes with step 15. */
+/** The queues a processor works. */
 export const PROCESSED_QUEUES = Object.keys(CONCURRENCY) as QueueName[];
 
 /** A repeatable job's timing: every so many milliseconds, or a cron pattern in UTC. */
@@ -73,6 +79,9 @@ export const AUDITS_EVERY_MS = 3_000;
 export const REPORTS_EVERY_MS = 15_000;
 /** How often the worker looks for checks to judge and alerts to send (step 14 section 4.1). */
 export const ALERTS_EVERY_MS = 30_000;
+
+/** How often the worker looks for payment pages to open and to follow: an Owner waits for one (step 15). */
+export const BILLING_EVERY_MS = 3_000;
 
 /** Repeatable jobs (SP-08). */
 export const SCHEDULES = [
@@ -102,6 +111,8 @@ export const SCHEDULES = [
   { queue: 'alert', name: JOB_NAMES.monitor, every: MONITOR_EVERY_SECONDS * 1000 },
   /** The alert rules over each check that is whole, and their messages (step 14). */
   { queue: 'alert', name: JOB_NAMES.alertsDue, every: ALERTS_EVERY_MS },
+  /** Payment pages, and the mandates to stop (step 15). */
+  { queue: 'billing-sync', name: JOB_NAMES.billingDue, every: BILLING_EVERY_MS },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
 const SCHEDULED: ReadonlySet<string> = new Set(SCHEDULES.map((schedule) => schedule.name));
@@ -133,6 +144,10 @@ export interface PipelineSetup {
   readonly alertsDue?: () => Promise<unknown>;
   /** A Slack that took our access back (step 14; F7-06). */
   readonly slackEvent?: (event: SlackLost) => Promise<unknown>;
+  /** The payment pages to open and to follow, and the mandates to stop (step 15). */
+  readonly billingDue?: () => Promise<unknown>;
+  /** Something changed at Razorpay (step 15; F8-18). */
+  readonly paymentEvent?: (event: PaymentEvent) => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
   readonly models?: ExtractionModels;
   /** Sends a job's error to Sentry (errors only, S01-12). */
@@ -160,7 +175,7 @@ export interface StartedWorker {
 
 /**
  * Connects to Redis, declares every queue (SP-07) and, with a pipeline, starts the processors of
- * steps 04 to 14 and their schedules. Throws when Redis cannot be reached, so the platform restarts
+ * steps 04 to 15 and their schedules. Throws when Redis cannot be reached, so the platform restarts
  * the service instead of leaving it half-started.
  */
 export async function startWorker(options: StartOptions): Promise<StartedWorker> {
@@ -211,6 +226,15 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
         return unknownJob(job);
       },
     };
+    if (setup.billingDue || setup.paymentEvent) {
+      const { billingDue, paymentEvent } = setup;
+      processors['billing-sync'] = (job) => {
+        if (job.name === JOB_NAMES.billingDue && billingDue) return billingDue();
+        if (job.name === JOB_NAMES.paymentEvent && paymentEvent)
+          return paymentEvent(job.data as PaymentEvent);
+        return unknownJob(job);
+      };
+    }
     if (setup.fetchPage || setup.setupDue || setup.screenshotsDue || setup.sourceWorkDue) {
       const { fetchPage, setupDue, screenshotsDue, sourceWorkDue } = setup;
       processors.fetch = (job) => {
@@ -238,7 +262,7 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
       const worker = new Worker(name, processor, {
         connection,
         prefix,
-        concurrency: CONCURRENCY[name as keyof typeof CONCURRENCY],
+        concurrency: CONCURRENCY[name],
       });
       worker.on('failed', (job, error) => {
         if (!job) return;

@@ -103,6 +103,8 @@ export interface Mandate {
   /** Everything paid on it, the first payment included, oldest first. */
   readonly charges: readonly Charge[];
   readonly nextChargeAt: Date | null;
+  /** What it charges, "Card" or "UPI"; null until it is approved, or when the provider does not say. */
+  readonly method: string | null;
 }
 
 export type LinkState = 'open' | 'paid' | 'cancelled' | 'expired';

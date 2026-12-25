@@ -46,6 +46,15 @@ export function taxOn(net: number, place: TaxPlace): Taxed {
   return { treatment, net, cgst: half, sgst: half, igst, total: net + half + half + igst };
 }
 
+/** A charge that was worked out before, with its tax in the parts its treatment has. */
+export function taxedAs(treatment: TaxTreatment, net: number, tax: number): Taxed {
+  if (treatment === 'export_lut' ? tax !== 0 : treatment === 'cgst_sgst' && tax % 2 !== 0)
+    throw new RangeError(`${tax} is not a tax of ${treatment}`);
+  const half = treatment === 'cgst_sgst' ? tax / 2 : 0;
+  const igst = treatment === 'igst' ? tax : 0;
+  return { treatment, net, cgst: half, sgst: half, igst, total: net + tax };
+}
+
 /** Everything that is tax in an amount. */
 export const taxIn = ({ cgst, sgst, igst }: Pick<Taxed, 'cgst' | 'sgst' | 'igst'>): number =>
   cgst + sgst + igst;

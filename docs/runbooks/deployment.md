@@ -272,7 +272,7 @@ Customers in India pay in rupees and customers abroad in dollars, both through R
    | worker   | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | From step 1                                      |
    | pingback | `RAZORPAY_WEBHOOK_SECRET`                | `openssl rand -hex 32`; the same value in step 3 |
 
-   The worker takes no payment with a live key outside production, or with a test key in it.
+   The worker does not start with a live key outside production, or with a test key in it.
 
 3. Once the pingback service is deployed with its secret: Account & Settings → **Webhooks** → Add New Webhook → URL `https://<pingback-domain>/razorpay/events`, the secret, an alert email of ours, and these events: `subscription.authenticated`, `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.cancelled`, `subscription.completed`, `payment.failed`, `payment_link.paid`, `payment_link.expired`, `payment_link.cancelled`, `refund.processed`, `refund.failed`. Test Mode and Live Mode each have webhooks of their own.
 
