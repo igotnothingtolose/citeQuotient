@@ -80,7 +80,7 @@ export async function ownProject(
   tx: Db,
   ownerId: string,
   names: { readonly workspace: string; readonly project: string },
-): Promise<{ readonly workspaceId: string; readonly projectId: string; readonly isNew: boolean }> {
+): Promise<{ readonly workspaceId: string; readonly projectId: string }> {
   const [found] = await tx<{ id: string }[]>`
     select w.id from public.workspaces w
     join public.members m on m.workspace_id = w.id and m.role = 'owner' and m.user_id = ${ownerId}
@@ -99,12 +99,12 @@ export async function ownProject(
     select id from public.projects
     where workspace_id = ${workspaceId} and brand_name = ${names.project} and status = 'active'
     order by created_at limit 1`;
-  if (project) return { workspaceId, projectId: project.id, isNew: false };
+  if (project) return { workspaceId, projectId: project.id };
   const [added] = await tx<{ id: string }[]>`
     insert into public.projects (workspace_id, brand_name, market, language)
     values (${workspaceId}, ${names.project}, ${SMOKE_MARKET}, 'en')
     returning id`;
-  return { workspaceId, projectId: added!.id, isNew: true };
+  return { workspaceId, projectId: added!.id };
 }
 
 /** Finds the founder's two smoke workspaces, or makes them: one project and the 2 prompts each. */
