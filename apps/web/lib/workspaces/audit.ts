@@ -120,10 +120,6 @@ const planWords = (details: AuditEntry['details']): string =>
 const endingOf = (details: AuditEntry['details']): string =>
   typeof details.ends_at === 'string' ? `, ending ${formatDate(details.ends_at)}` : '';
 
-/**
- * "Asha Rao invited ravi@example.com as Member", given each current member's name by id, and each
- * client project's.
- */
 /** "3 paused and 2 moved to the weekly schedule; their history is kept". */
 function fittedWords(details: AuditEntry['details']): string {
   const many = (value: unknown) => (Array.isArray(value) ? value.length : 0);
@@ -134,6 +130,10 @@ function fittedWords(details: AuditEntry['details']): string {
   ].join(' and ')}; the history is kept`;
 }
 
+/**
+ * "Asha Rao invited ravi@example.com as Member", given each current member's name by id, and each
+ * client project's.
+ */
 export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string, string>): string {
   const actor = entry.actor_id ? (names.get(entry.actor_id) ?? 'Someone no longer here') : 'The system';
   const target = entry.entity_id ? (names.get(entry.entity_id) ?? 'someone no longer here') : 'someone';
