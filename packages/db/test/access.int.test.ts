@@ -8,6 +8,7 @@ import {
   createWorkspace,
   fillAlerts,
   fillAudit,
+  fillBilling,
   fillExtraction,
   fillMetrics,
   fillOperations,
@@ -360,6 +361,80 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.subscriptions set plan_id = 'growth' where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.subscriptions where workspace_id = ${b.workspaceId}`,
   },
+  // Step 15: billing is the Owner's, the ledger is nobody's to write, and what the worker keeps is hidden.
+  billing_details: {
+    select: (tx, b) =>
+      tx`select legal_name, gstin from public.billing_details where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.billing_details (workspace_id, legal_name, address)
+         values (${b.workspaceId}, 'Intruder', 'x')`,
+    update: (tx, b) =>
+      tx`update public.billing_details set legal_name = 'Taken' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.billing_details where workspace_id = ${b.workspaceId}`,
+  },
+  checkouts: {
+    select: (tx, b) =>
+      tx`select id, url, total_minor from public.checkouts where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.checkouts (workspace_id, kind, plan_id, interval, founding, currency)
+         values (${b.workspaceId}, 'subscribe', 'starter', 'month', false, 'INR')`,
+    update: (tx, b) => tx`update public.checkouts set url = null where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.checkouts where workspace_id = ${b.workspaceId}`,
+  },
+  payments: {
+    select: (tx, b) => tx`select id, total_minor from public.payments where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.payments (workspace_id, kind, plan_id, interval, founding, description, period_start,
+                                      period_end, currency, tax_treatment, net_minor, cgst_minor, sgst_minor,
+                                      igst_minor, total_minor, provider, provider_payment_id, method_label, paid_at)
+         values (${b.workspaceId}, 'subscribe', 'starter', 'month', false, 'forged', now(), now(), 'INR', 'igst',
+                 1, 0, 0, 0, 1, 'razorpay', 'pay_forged', 'UPI', now())`,
+    update: (tx, b) =>
+      tx`update public.payments set refunded_minor = 1 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.payments where workspace_id = ${b.workspaceId}`,
+  },
+  founding_places: {
+    serviceOnly: true,
+    select: (tx, b) => tx`select place from public.founding_places where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.founding_places (place, workspace_id) values (26, ${b.workspaceId})`,
+    update: (tx) => tx`update public.founding_places set workspace_id = null`,
+    remove: (tx) => tx`delete from public.founding_places`,
+  },
+  seller_details: {
+    everyoneReads: true,
+    select: (tx) => tx`select legal_name, gstin from public.seller_details`,
+    insert: (tx) =>
+      tx`insert into public.seller_details (legal_name, address, state, gstin, sac, email)
+         values ('Intruder', 'x', '09', '09AAAAA0000A1Z5', '998314', 'x@example.com')`,
+    update: (tx) => tx`update public.seller_details set legal_name = 'Taken'`,
+    remove: (tx) => tx`delete from public.seller_details`,
+  },
+  seller_luts: {
+    everyoneReads: true,
+    select: (tx) => tx`select financial_year, arn from public.seller_luts`,
+    insert: (tx) =>
+      tx`insert into public.seller_luts (financial_year, arn) values ('2030-31', 'AD0000000000000')`,
+    update: (tx) => tx`update public.seller_luts set arn = 'AD0000000000000'`,
+    remove: (tx) => tx`delete from public.seller_luts`,
+  },
+  provider_prices: {
+    serviceOnly: true,
+    select: (tx) => tx`select plan_id from public.provider_prices`,
+    insert: (tx) =>
+      tx`insert into public.provider_prices (plan_id, currency, interval, amount_minor, provider_price_id)
+         values ('starter', 'INR', 'month', 100, 'plan_forged')`,
+    update: (tx) => tx`update public.provider_prices set amount_minor = 100`,
+    remove: (tx) => tx`delete from public.provider_prices`,
+  },
+  webhook_events: {
+    serviceOnly: true,
+    select: (tx) => tx`select id from public.webhook_events`,
+    insert: (tx) =>
+      tx`insert into public.webhook_events (id, type, occurred_at) values ('evt_forged', 'payment.captured', now())`,
+    update: (tx) => tx`update public.webhook_events set handled_at = now()`,
+    remove: (tx) => tx`delete from public.webhook_events`,
+  },
   setup_requests: {
     select: (tx, b) =>
       tx`select id, input, result from public.setup_requests where workspace_id = ${b.workspaceId}`,
@@ -671,6 +746,8 @@ async function twoWorkspaces(tx: Tx) {
   const bReports = { reportId, recipientId, viewId };
   // An alert on its way to Bob, the check it is from, and B's Slack (step 14).
   const bAlerts = await fillAlerts(tx, bob, { workspaceId: b.id, projectId: bRows.projectId });
+  // B paid for its plan (step 15).
+  await fillBilling(tx, b.id);
   const target: Target = {
     workspaceId: b.id,
     owner: bob,

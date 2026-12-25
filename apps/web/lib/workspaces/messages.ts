@@ -158,6 +158,20 @@ export const WORKSPACE_MESSAGES = {
   factTaken: 'The facts sheet already says that.',
   factsFull: 'A facts sheet holds up to 50 facts. Remove one to add another.',
   factGone: 'That fact is no longer in this project’s facts sheet. Reload to see the latest.',
+  // Step 15: billing.
+  paymentsClosed: 'Payment is not open yet. Your plan and your data stay as they are.',
+  billingState: 'Choose the state your business is in: it decides the tax.',
+  billingDetails:
+    'Check the billing details. The legal name and the address are needed, and a GSTIN has 15 characters and starts with the code of the state you chose.',
+  billingDetailsMissing: 'Add your billing details first: the invoice is made out to them.',
+  planByDeal: 'We set this plan up with you, so it changes with us, not on this page.',
+  subscriptionNotActive: 'No paid plan is running here now. Reload to see where this workspace stands.',
+  subscriptionEnding: 'This plan was cancelled. Keep it first, then change it.',
+  paymentOverdue:
+    'The last renewal is not paid for yet. Once it is, the plan and the payment method can change.',
+  renewalPaid: 'The next period is paid for already. The plan can change once it has begun.',
+  nothingDue: 'Nothing is due yet.',
+  checkoutRate: 'You’ve opened as many payment pages as we allow in an hour. Try again in a while.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -349,6 +363,28 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.slackChannel;
     case 'slack_not_connected':
       return WORKSPACE_MESSAGES.slackNotConnected;
+    case 'payments_closed':
+      return WORKSPACE_MESSAGES.paymentsClosed;
+    case 'billing_state':
+      return WORKSPACE_MESSAGES.billingState;
+    case 'billing_details_invalid':
+      return WORKSPACE_MESSAGES.billingDetails;
+    case 'billing_details_missing':
+      return WORKSPACE_MESSAGES.billingDetailsMissing;
+    case 'plan_by_deal':
+      return WORKSPACE_MESSAGES.planByDeal;
+    case 'subscription_not_active':
+      return WORKSPACE_MESSAGES.subscriptionNotActive;
+    case 'subscription_ending':
+      return WORKSPACE_MESSAGES.subscriptionEnding;
+    case 'payment_overdue':
+      return WORKSPACE_MESSAGES.paymentOverdue;
+    case 'renewal_paid':
+      return WORKSPACE_MESSAGES.renewalPaid;
+    case 'nothing_due':
+      return WORKSPACE_MESSAGES.nothingDue;
+    case 'checkout_rate':
+      return WORKSPACE_MESSAGES.checkoutRate;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }

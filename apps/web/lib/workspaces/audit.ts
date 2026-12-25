@@ -1,4 +1,5 @@
 import { plural } from '@cq/audit';
+import { dayOf, lastDayOf, longDay } from '@cq/billing';
 import {
   ALERT_RULE_LABELS,
   FIX_STATUS_LABELS,
@@ -117,6 +118,9 @@ const planWords = (details: AuditEntry['details']): string =>
     ? `the ${textOf(details.plan_name, 'trial')}`
     : `the ${textOf(details.plan_name, 'new')} plan`;
 
+/** The last day of a plan that ends at a moment: "20 Dec 2026" for one that ends as the 21st begins. */
+const lastDayWords = (end: string): string => longDay(lastDayOf({ end: new Date(end) }));
+
 const endingOf = (details: AuditEntry['details']): string =>
   typeof details.ends_at === 'string' ? `, ending ${formatDate(details.ends_at)}` : '';
 
@@ -190,6 +194,22 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return typeof details.ends_at === 'string'
         ? `${OUR_TEAM} extended ${planWords(details)} to ${formatDate(details.ends_at)}`
         : `${OUR_TEAM} extended ${planWords(details)}`;
+    // Step 15: billing, which is the Owner's (FD-15).
+    case 'billing_details.saved':
+      return `${actor} saved the billing details`;
+    case 'subscription.change_scheduled': {
+      const by = details.interval === 'year' ? ', paid by the year' : '';
+      const on = typeof details.on === 'string' ? ` from ${longDay(dayOf(new Date(details.on)))}` : '';
+      return `${actor} chose ${planWords(details)}${on}${by}`;
+    }
+    case 'subscription.change_dropped':
+      return `${actor} chose to stay on ${planWords(details)}`;
+    case 'subscription.cancelled':
+      return typeof details.access_until === 'string'
+        ? `${actor} cancelled the plan; its last day is ${lastDayWords(details.access_until)}`
+        : `${actor} cancelled the plan`;
+    case 'subscription.kept':
+      return `${actor} kept the plan after cancelling it`;
     // Step 08, for step 15's move to a smaller plan at the renewal (F8-13).
     case 'plan.prompts_fitted':
       return `The prompts were fitted to the new plan: ${fittedWords(details)}`;

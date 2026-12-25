@@ -249,6 +249,34 @@ describe('alerts and their Slack app in the log (step 14; SP-30, F7-07)', () => 
     ],
     [entry('alerts.unmuted', 'u1', 'c1'), 'Priya Shah ended the mute on the alerts of Corvana CRM'],
     [entry('slack.connected', 'u1', 'w1', { team: 'Northlight' }), 'Priya Shah connected Slack: Northlight'],
+    [entry('billing_details.saved', 'u1', 'w1', { gstin: true }), 'Priya Shah saved the billing details'],
+    [
+      entry('subscription.change_scheduled', 'u1', 'w1', {
+        plan: 'starter',
+        plan_name: 'Agency Starter',
+        interval: 'month',
+        on: '2026-12-20T18:30:00Z',
+      }),
+      'Priya Shah chose the Agency Starter plan from 21 Dec 2026',
+    ],
+    [
+      entry('subscription.change_scheduled', 'u1', 'w1', {
+        plan: 'starter',
+        plan_name: 'Agency Starter',
+        interval: 'year',
+        on: '2026-12-20T18:30:00Z',
+      }),
+      'Priya Shah chose the Agency Starter plan from 21 Dec 2026, paid by the year',
+    ],
+    [
+      entry('subscription.change_dropped', 'u1', 'w1', { plan: 'growth', plan_name: 'Agency Growth' }),
+      'Priya Shah chose to stay on the Agency Growth plan',
+    ],
+    [
+      entry('subscription.cancelled', 'u1', 'w1', { access_until: '2026-12-20T18:30:00Z', reason: null }),
+      'Priya Shah cancelled the plan; its last day is 20 Dec 2026',
+    ],
+    [entry('subscription.kept', 'u1', 'w1'), 'Priya Shah kept the plan after cancelling it'],
     [
       entry('slack.disconnected', 'u1', 'w1', { team: null }),
       'Priya Shah disconnected Slack: a workspace without a name',

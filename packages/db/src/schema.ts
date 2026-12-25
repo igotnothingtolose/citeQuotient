@@ -1,9 +1,15 @@
 import {
+  CHECKOUT_KINDS,
+  CHECKOUT_PROBLEMS,
+  CHECKOUT_STATES,
   COLLECTIONS,
   CURRENCIES,
+  GSTIN_STATUSES,
   INTERVALS,
+  MANDATE_LIVES,
   PROVIDERS as BILLING_PROVIDERS,
   SUBSCRIPTION_STATUSES,
+  TAX_TREATMENTS,
 } from '@cq/billing';
 import {
   ALERT_CADENCES,
@@ -98,6 +104,8 @@ const createdAt = () => at().notNull().defaultNow();
 const HOST_NAME = String.raw`^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$`;
 /** A plausible email address: something, one @, a host name with a dot. Delivery proves the rest. */
 const EMAIL = String.raw`^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$`;
+/** The 15 characters of a GSTIN; its check character is `checkGstin`'s (packages/billing). */
+const GSTIN = '^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$';
 /** An IANA time zone's name, such as `Asia/Kolkata`. */
 const TIME_ZONE = '^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$';
 
@@ -2975,6 +2983,7 @@ export const subscriptions = pgTable(
     next_plan_id: text().references(() => plans.id, { onDelete: 'restrict' }),
     next_interval: billingInterval(),
     next_founding: boolean(),
+    next_price_minor: bigint({ mode: 'number' }),
     /** Since when a renewal is unpaid; when tracking paused over it; when the account closes (F8-14). */
     past_due_since: at(),
     paused_at: at(),
@@ -3005,7 +3014,7 @@ export const subscriptions = pgTable(
     check('subscriptions_founding_until', sql`${t.founding} = (${t.founding_until} is not null)`),
     check(
       'subscriptions_next',
-      sql`num_nonnulls(${t.next_plan_id}, ${t.next_interval}, ${t.next_founding}) in (0, 3)`,
+      sql`num_nonnulls(${t.next_plan_id}, ${t.next_interval}, ${t.next_founding}, ${t.next_price_minor}) in (0, 4)`,
     ),
     check('subscriptions_past_due', sql`${t.status} <> 'past_due' or ${t.past_due_since} is not null`),
     check('subscriptions_paused', sql`${t.status} <> 'paused' or ${t.paused_at} is not null`),
@@ -3016,6 +3025,311 @@ export const subscriptions = pgTable(
     check('subscriptions_cancelled', sql`${t.status} <> 'cancelled' or ${t.cancel_at_period_end}`),
     check('subscriptions_cancel_reason', sql`char_length(${t.cancel_reason}) between 1 and 500`),
     check('subscriptions_method_label', sql`char_length(${t.method_label}) between 1 and 80`),
+  ],
+);
+
+/** Whether a GSTIN is still registered: a founder looks it up on the GST portal (gap G9). */
+export const gstinStatus = pgEnum('gstin_status', GSTIN_STATUSES);
+export const checkoutKind = pgEnum('checkout_kind', CHECKOUT_KINDS);
+export const checkoutState = pgEnum('checkout_state', CHECKOUT_STATES);
+export const checkoutProblem = pgEnum('checkout_problem', CHECKOUT_PROBLEMS);
+export const mandateLife = pgEnum('mandate_life', MANDATE_LIVES);
+export const taxTreatment = pgEnum('tax_treatment', TAX_TREATMENTS);
+
+/** Whom a workspace's invoices are made out to (F8-09). Its country is the workspace's own. */
+export const billingDetails = pgTable(
+  'billing_details',
+  {
+    workspace_id: uuid()
+      .primaryKey()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    legal_name: text().notNull(),
+    address: text().notNull(),
+    /** The state's GST code, which decides CGST and SGST or IGST; null outside India. */
+    state: text(),
+    /** Optional: without one an invoice is business-to-consumer. */
+    gstin: text(),
+    gstin_status: gstinStatus(),
+    updated_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    updated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    index('billing_details_updated_by_idx').on(t.updated_by),
+    check('billing_details_legal_name', sql`char_length(btrim(${t.legal_name})) between 1 and 200`),
+    check('billing_details_address', sql`char_length(btrim(${t.address})) between 1 and 500`),
+    check('billing_details_state', sql`${t.state} ~ '^[0-9]{2}$'`),
+    check(
+      'billing_details_gstin',
+      sql`${t.gstin} is null or (${t.state} is not null and ${t.gstin} ~ ${sql.raw(`'${GSTIN}'`)} and left(${t.gstin}, 2) = ${t.state})`,
+    ),
+    check('billing_details_gstin_status', sql`(${t.gstin} is null) = (${t.gstin_status} is null)`),
+  ],
+);
+
+/** Our own company, as every invoice names it: one row, which the founders keep in `/admin`. */
+export const sellerDetails = pgTable(
+  'seller_details',
+  {
+    only_one: boolean().primaryKey().default(true),
+    legal_name: text().notNull(),
+    address: text().notNull(),
+    state: text().notNull(),
+    gstin: text().notNull(),
+    /** The service accounting code of what we sell, as the chartered accountant confirms it. */
+    sac: text().notNull(),
+    /** Where a customer writes to about an invoice. */
+    email: text().notNull(),
+    updated_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    updated_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    index('seller_details_updated_by_idx').on(t.updated_by),
+    check('seller_details_only_one', sql`${t.only_one}`),
+    check('seller_details_legal_name', sql`char_length(btrim(${t.legal_name})) between 1 and 200`),
+    check('seller_details_address', sql`char_length(btrim(${t.address})) between 1 and 500`),
+    check(
+      'seller_details_gstin',
+      sql`${t.gstin} ~ ${sql.raw(`'${GSTIN}'`)} and left(${t.gstin}, 2) = ${t.state}`,
+    ),
+    check('seller_details_sac', sql`${t.sac} ~ '^[0-9]{4,8}$'`),
+    check('seller_details_email', sql`${t.email} ~ ${sql.raw(`'${EMAIL}'`)}`),
+  ],
+);
+
+/** Our Letters of Undertaking, one per financial year: without that year's, no export is invoiced. */
+export const sellerLuts = pgTable(
+  'seller_luts',
+  {
+    /** `2026-27`, April to March. */
+    financial_year: text().primaryKey(),
+    /** The acknowledgement's reference number, as the invoice quotes it. */
+    arn: text().notNull(),
+    saved_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    saved_at: at().notNull().defaultNow(),
+  },
+  (t) => [
+    index('seller_luts_saved_by_idx').on(t.saved_by),
+    check('seller_luts_financial_year', sql`${t.financial_year} ~ '^20[0-9]{2}-[0-9]{2}$'`),
+    check('seller_luts_arn', sql`${t.arn} ~ '^[A-Z0-9]{15}$'`),
+  ],
+);
+
+/**
+ * The founding price's 25 places (F8-11): a row each, so a twenty-sixth cannot exist. A place is held while
+ * its agency is at the payment page, taken with the first payment, and never given to another after that,
+ * the workspace deleted or not.
+ */
+export const foundingPlaces = pgTable(
+  'founding_places',
+  {
+    place: smallint().primaryKey(),
+    workspace_id: uuid().references(() => workspaces.id, { onDelete: 'set null' }),
+    held_until: at(),
+    taken_at: at(),
+    /** The founding price is kept until this day: 24 months from the first payment at it. */
+    locked_until: date({ mode: 'string' }),
+  },
+  (t) => [
+    uniqueIndex('founding_places_workspace_key').on(t.workspace_id),
+    check('founding_places_count', sql`${t.place} between 1 and 25`),
+    check(
+      'founding_places_taken',
+      sql`(${t.taken_at} is null) = (${t.locked_until} is null) and (${t.taken_at} is null or ${t.held_until} is null)`,
+    ),
+  ],
+);
+
+/**
+ * What an Owner asks to pay for, or the worker asks them to (section 4.2). The web app files the choice and
+ * never an amount; the worker works out what it costs, opens the provider's page for it and watches what
+ * becomes of it. The mandate that a page set up lives on here (`mandate_state`).
+ */
+export const checkouts = pgTable(
+  'checkouts',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid()
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    kind: checkoutKind().notNull(),
+    plan_id: text()
+      .notNull()
+      .references(() => plans.id, { onDelete: 'restrict' }),
+    interval: billingInterval().notNull(),
+    founding: boolean().notNull(),
+    currency: billingCurrency().notNull(),
+    /** Null when the worker asks: a renewal that is paid by a link. */
+    requested_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    requested_at: at().notNull().defaultNow(),
+    state: checkoutState().notNull().default('requested'),
+    problem: checkoutProblem(),
+    /** The plan's price for one interval, before tax. */
+    price_minor: bigint({ mode: 'number' }),
+    collection: billingCollection(),
+    /** What the page charges now; null when it only approves a mandate. */
+    net_minor: bigint({ mode: 'number' }),
+    tax_minor: bigint({ mode: 'number' }),
+    total_minor: bigint({ mode: 'number' }),
+    /** What the mandate charges at each renewal, tax included. */
+    renews_minor: bigint({ mode: 'number' }),
+    period_start: at(),
+    period_end: at(),
+    anchor_day: smallint(),
+    description: text(),
+    provider: billingProvider(),
+    mandate_id: text(),
+    link_id: text(),
+    /** The provider's page. */
+    url: text(),
+    expires_at: at(),
+    opened_at: at(),
+    settled_at: at(),
+    mandate_state: mandateLife(),
+    /** The worker's bookkeeping. */
+    claimed_at: at(),
+    attempts: smallint().notNull().default(0),
+    checked_at: at(),
+    error: text(),
+  },
+  (t) => [
+    index('checkouts_workspace_idx').on(t.workspace_id, t.requested_at),
+    index('checkouts_plan_id_idx').on(t.plan_id),
+    index('checkouts_requested_by_idx').on(t.requested_by),
+    // One is being opened and one is open: the worker closes the old page before it opens a new one.
+    uniqueIndex('checkouts_one_requested')
+      .on(t.workspace_id)
+      .where(sql`${t.state} = 'requested'`),
+    uniqueIndex('checkouts_one_open')
+      .on(t.workspace_id)
+      .where(sql`${t.state} = 'open'`),
+    uniqueIndex('checkouts_mandate_key').on(t.mandate_id),
+    uniqueIndex('checkouts_link_key').on(t.link_id),
+    index('checkouts_mandates_idx')
+      .on(t.workspace_id)
+      .where(sql`${t.mandate_state} in ('live', 'ending')`),
+    check(
+      'checkouts_open',
+      sql`${t.state} not in ('open', 'done') or (num_nulls(${t.price_minor}, ${t.collection}, ${t.period_start}, ${t.period_end}, ${t.anchor_day}, ${t.description}, ${t.provider}) = 0)`,
+    ),
+    check(
+      'checkouts_page',
+      sql`${t.state} <> 'open' or (num_nonnulls(${t.mandate_id}, ${t.link_id}) = 1 and num_nulls(${t.url}, ${t.expires_at}, ${t.opened_at}) = 0)`,
+    ),
+    check('checkouts_one_way', sql`num_nonnulls(${t.mandate_id}, ${t.link_id}) <= 1`),
+    check('checkouts_url', sql`${t.url} ~ '^https://' and char_length(${t.url}) <= 2000`),
+    check(
+      'checkouts_charge',
+      sql`num_nonnulls(${t.net_minor}, ${t.tax_minor}, ${t.total_minor}) in (0, 3) and (${t.net_minor} is null or (${t.net_minor} > 0 and ${t.tax_minor} >= 0 and ${t.total_minor} = ${t.net_minor} + ${t.tax_minor}))`,
+    ),
+    check('checkouts_settled', sql`(${t.state} in ('requested', 'open')) = (${t.settled_at} is null)`),
+    check('checkouts_problem', sql`(${t.state} = 'failed') = (${t.problem} is not null)`),
+    check('checkouts_mandate_state', sql`${t.mandate_state} is null or ${t.mandate_id} is not null`),
+    check('checkouts_description', sql`char_length(${t.description}) between 1 and 500`),
+    check('checkouts_error', sql`char_length(${t.error}) <= 300`),
+  ],
+);
+
+/** The recurring prices we made at the provider, tax included: made once and used again. */
+export const providerPrices = pgTable(
+  'provider_prices',
+  {
+    plan_id: text()
+      .notNull()
+      .references(() => plans.id, { onDelete: 'cascade' }),
+    currency: billingCurrency().notNull(),
+    interval: billingInterval().notNull(),
+    amount_minor: bigint({ mode: 'number' }).notNull(),
+    provider_price_id: text().notNull(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.plan_id, t.currency, t.interval, t.amount_minor] }),
+    uniqueIndex('provider_prices_id_key').on(t.provider_price_id),
+  ],
+);
+
+/** What the provider told us, once a message, and whether we have acted on it (section 4.2). Only ids. */
+export const webhookEvents = pgTable(
+  'webhook_events',
+  {
+    id: text().primaryKey(),
+    type: text().notNull(),
+    occurred_at: at().notNull(),
+    mandate_id: text(),
+    link_id: text(),
+    payment_id: text(),
+    refund_id: text(),
+    received_at: at().notNull().defaultNow(),
+    handled_at: at(),
+  },
+  (t) => [
+    index('webhook_events_received_at_idx').on(t.received_at),
+    index('webhook_events_waiting_idx')
+      .on(t.received_at)
+      .where(sql`${t.handled_at} is null`),
+    check(
+      'webhook_events_names',
+      sql`char_length(${t.id}) between 1 and 100 and char_length(${t.type}) between 1 and 60`,
+    ),
+  ],
+);
+
+/**
+ * Every payment the provider took for us (section 4.2). The ledger outlives the workspace, as the law wants
+ * of an invoice's records, so it names the workspace without referring to its row; nothing in it is ever
+ * changed but the provider's fee, once that is known, and what was refunded.
+ */
+export const payments = pgTable(
+  'payments',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    checkout_id: uuid(),
+    /** False for money that paid for nothing, such as a charge on a mandate already replaced. */
+    applied: boolean().notNull().default(true),
+    kind: checkoutKind().notNull(),
+    plan_id: text().notNull(),
+    interval: billingInterval().notNull(),
+    founding: boolean().notNull(),
+    description: text().notNull(),
+    period_start: at().notNull(),
+    period_end: at().notNull(),
+    currency: billingCurrency().notNull(),
+    tax_treatment: taxTreatment().notNull(),
+    net_minor: bigint({ mode: 'number' }).notNull(),
+    cgst_minor: bigint({ mode: 'number' }).notNull(),
+    sgst_minor: bigint({ mode: 'number' }).notNull(),
+    igst_minor: bigint({ mode: 'number' }).notNull(),
+    total_minor: bigint({ mode: 'number' }).notNull(),
+    provider: billingProvider().notNull(),
+    provider_payment_id: text().notNull(),
+    method_label: text().notNull(),
+    /** What the provider kept, in the currency it settles in, and the GST in that. */
+    fee_currency: billingCurrency(),
+    fee_minor: bigint({ mode: 'number' }),
+    fee_tax_minor: bigint({ mode: 'number' }),
+    refunded_minor: bigint({ mode: 'number' }).notNull().default(0),
+    paid_at: at().notNull(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('payments_provider_payment_key').on(t.provider_payment_id),
+    index('payments_workspace_idx').on(t.workspace_id, t.paid_at),
+    index('payments_paid_at_idx').on(t.paid_at),
+    check(
+      'payments_total',
+      sql`${t.net_minor} > 0 and ${t.total_minor} = ${t.net_minor} + ${t.cgst_minor} + ${t.sgst_minor} + ${t.igst_minor}`,
+    ),
+    check(
+      'payments_tax',
+      sql`case ${t.tax_treatment} when 'cgst_sgst' then ${t.igst_minor} = 0 and ${t.cgst_minor} = ${t.sgst_minor} and ${t.cgst_minor} >= 0 when 'igst' then ${t.cgst_minor} = 0 and ${t.sgst_minor} = 0 and ${t.igst_minor} >= 0 else ${t.cgst_minor} = 0 and ${t.sgst_minor} = 0 and ${t.igst_minor} = 0 end`,
+    ),
+    check('payments_refunded', sql`${t.refunded_minor} between 0 and ${t.total_minor}`),
+    check('payments_fee', sql`num_nonnulls(${t.fee_currency}, ${t.fee_minor}, ${t.fee_tax_minor}) in (0, 3)`),
+    check(
+      'payments_words',
+      sql`char_length(${t.description}) between 1 and 500 and char_length(${t.method_label}) between 1 and 80`,
+    ),
   ],
 );
 
@@ -3092,3 +3406,11 @@ export type AlertNotice = typeof alertNotices.$inferSelect;
 export type SlackConnection = typeof slackConnections.$inferSelect;
 export type PlanPrice = typeof planPrices.$inferSelect;
 export type Subscription = typeof subscriptions.$inferSelect;
+export type BillingDetails = typeof billingDetails.$inferSelect;
+export type SellerDetails = typeof sellerDetails.$inferSelect;
+export type SellerLut = typeof sellerLuts.$inferSelect;
+export type FoundingPlace = typeof foundingPlaces.$inferSelect;
+export type CheckoutRow = typeof checkouts.$inferSelect;
+export type ProviderPrice = typeof providerPrices.$inferSelect;
+export type WebhookEvent = typeof webhookEvents.$inferSelect;
+export type PaymentRow = typeof payments.$inferSelect;

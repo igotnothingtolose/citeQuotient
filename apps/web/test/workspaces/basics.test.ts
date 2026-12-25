@@ -94,10 +94,10 @@ describe('messages for database refusals', () => {
         ].map((match) => match[1]!),
       ),
     );
-  // The founders' /admin functions (step 07 section 4.6, and step 08's planned volume) are worded by
-  // /admin, not by these screens.
-  const adminFiles = migrations.filter(
-    (file) => file.endsWith('_admin_workspaces.sql') || file.endsWith('_admin_tracking_volume.sql'),
+  // The founders' /admin functions (step 07 section 4.6, step 08's planned volume, step 15's billing) are
+  // worded by /admin, not by these screens.
+  const adminFiles = migrations.filter((file) =>
+    /_admin_(workspaces|tracking_volume|billing)\.sql$/.test(file),
   );
   const hintsRaised = hintsIn(migrations.filter((file) => !adminFiles.includes(file)));
   const adminHints = hintsIn(adminFiles);
@@ -120,6 +120,8 @@ describe('messages for database refusals', () => {
     'not_founder',
     // Step 13: the app makes a link's path from the agency's name; nobody types one.
     'agency_path',
+    // Step 15: the ledger of payments, which nobody can write to.
+    'ledger_kept',
   ]);
 
   it('give every hint the screens can meet its own words', () => {

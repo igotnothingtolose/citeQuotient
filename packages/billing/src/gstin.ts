@@ -49,6 +49,10 @@ export const isGstState = (code: string): boolean => Object.hasOwn(GST_STATES, c
 
 export const stateName = (code: string): string => GST_STATES[code] ?? code;
 
+/** What a founder found on the GST portal; `unchecked` until one has looked (gap G9). */
+export const GSTIN_STATUSES = ['unchecked', 'active', 'inactive'] as const;
+export type GstinStatus = (typeof GSTIN_STATUSES)[number];
+
 const SHAPE = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 const CHARACTERS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 

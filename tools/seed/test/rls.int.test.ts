@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BRINDLE_BRAND, NORTHLIGHT, PEOPLE, type Person } from '../src/data';
 import { loadLocalEnvFile, localSupabase, requireKey } from '../src/env';
 import {
+  COMPANY_TABLES,
   FOUNDER_TABLES,
   PUBLIC_TABLES,
   RLS_PASSCODE,
@@ -132,7 +133,14 @@ it('covers every table in the public schema', async () => {
   const rows = await sql<{ tablename: string }[]>`
     select tablename from pg_tables where schemaname = 'public' order by tablename`;
   expect(rows.map((row) => row.tablename)).toEqual(
-    [...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES, ...PUBLIC_TABLES].sort(),
+    [
+      ...TABLE_NAMES,
+      ...SHARED_TABLES,
+      ...WORKER_TABLES,
+      ...FOUNDER_TABLES,
+      ...COMPANY_TABLES,
+      ...PUBLIC_TABLES,
+    ].sort(),
   );
 });
 
@@ -1028,8 +1036,94 @@ describe('step 12: the fix list, the cited pages and what the worker is asked fo
   });
 });
 
+describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
+  const people = ['priya', 'tom'] as const;
+  const other = (who: 'priya' | 'tom') => (who === 'priya' ? workspaces.brindle : workspaces.northlight);
+  const NOT_OWNER = { status: 403, body: apiError({ code: '42501', hint: 'not_owner' }) };
+
+  it.each(people)('%s cannot see, pay for, change or cancel the other workspace’s plan', async (who) => {
+    const workspace = { p_workspace_id: other(who).workspaceId };
+    const calls: [string, Record<string, unknown>][] = [
+      ['billing_offer', {}],
+      ['save_billing_details', { p_legal_name: 'Intruder', p_address: 'x', p_state: '27', p_gstin: null }],
+      ['request_checkout', { p_kind: 'subscribe', p_plan_id: 'starter', p_interval: 'month' }],
+      ['change_plan_at_renewal', { p_plan_id: 'starter', p_interval: 'month' }],
+      ['cancel_subscription', { p_reason: null }],
+      ['keep_subscription', {}],
+    ];
+    for (const [fn, body] of calls)
+      expect(await api(sessions[who], 'POST', `rpc/${fn}`, { ...workspace, ...body }), fn).toEqual(NOT_OWNER);
+  });
+
+  it('shows an Owner the own billing, without the payment provider’s ids and fees', async () => {
+    const own = workspaces.northlight.workspaceId;
+    const offer = await api(sessions.priya, 'POST', 'rpc/billing_offer', { p_workspace_id: own });
+    expect(offer).toEqual({ status: 200, body: [expect.objectContaining({ currency: 'INR' })] });
+    const paid = await api(sessions.priya, 'GET', `payments?select=total_minor&workspace_id=eq.${own}`);
+    expect(paid.status).toBe(200);
+    expect(paid.body).toContainEqual({ total_minor: 118 });
+    for (const path of [
+      'payments?select=provider_payment_id',
+      'payments?select=fee_minor',
+      'checkouts?select=mandate_id',
+      'checkouts?select=error',
+      'subscriptions?select=provider_subscription_id',
+      'billing_details?select=updated_by',
+    ])
+      expect(await api(sessions.priya, 'GET', path), path).toEqual(DENIED);
+  });
+
+  it('lets signed-in people read our own company’s details, and only founders change them', async () => {
+    const details = 'seller_details?select=legal_name,address,state,gstin,sac,email';
+    for (const who of people) {
+      const read = await api(sessions[who], 'GET', details);
+      expect(read.status).toBe(200);
+      expect(read.body).toHaveLength(1);
+      expect(await api(sessions[who], 'GET', 'seller_luts?select=arn&financial_year=eq.2000-01')).toEqual({
+        status: 200,
+        body: [{ arn: 'RLSSUITE0000000' }],
+      });
+      for (const [table, set] of [
+        ['seller_details', { legal_name: 'Taken' }],
+        ['seller_luts', { arn: 'TAKEN0000000000' }],
+      ] as const) {
+        expect(await api(sessions[who], 'POST', table, set)).toEqual(DENIED);
+        expect(await api(sessions[who], 'PATCH', `${table}?${Object.keys(set)[0]}=neq.x`, set)).toEqual(
+          DENIED,
+        );
+        expect(await api(sessions[who], 'DELETE', `${table}?${Object.keys(set)[0]}=neq.x`)).toEqual(DENIED);
+      }
+      const founders: [string, Record<string, unknown>][] = [
+        ['set_payments_open', { p_on: true }],
+        ['save_seller_lut', { p_financial_year: '2026-27', p_arn: 'TAKEN0000000000' }],
+        [
+          'save_seller_details',
+          {
+            p_legal_name: 'Taken',
+            p_address: 'x',
+            p_gstin: '09AAAAA0000A1Z5',
+            p_sac: '998314',
+            p_email: 'x@example.com',
+          },
+        ],
+      ];
+      for (const [fn, body] of founders)
+        expect(await api(sessions[who], 'POST', `rpc/${fn}`, body), fn).toEqual({
+          status: 403,
+          body: apiError({ code: '42501', hint: 'not_founder' }),
+        });
+    }
+  });
+
+  it('tells anybody how many founding places are left, for /pricing', async () => {
+    const left = await api(null, 'POST', 'rpc/founding_places_left', {});
+    expect(left.status).toBe(200);
+    expect(typeof left.body).toBe('number');
+  });
+});
+
 describe('with no session (the anon key alone)', () => {
-  it.each([...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES])(
+  it.each([...TABLE_NAMES, ...SHARED_TABLES, ...WORKER_TABLES, ...FOUNDER_TABLES, ...COMPANY_TABLES])(
     '%s: refused',
     async (table) => {
       expect(await api(null, 'GET', `${table}?select=*`)).toEqual(refused(401, '42501'));

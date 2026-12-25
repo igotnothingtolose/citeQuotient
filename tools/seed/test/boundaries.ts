@@ -46,6 +46,29 @@ const HASH = 'f'.repeat(64);
 const TOKEN = 'f'.repeat(43);
 const INTRUDER_PROMPT = { text: 'Intruder', intent: 'discovery', language: 'en', country: 'IN' } as const;
 
+/** One paid period, as the worker writes it (step 15). */
+const paymentOf = (workspaceId: string, paymentId: string): Row => ({
+  workspace_id: workspaceId,
+  kind: 'subscribe',
+  plan_id: 'starter',
+  interval: 'month',
+  founding: false,
+  description: 'RLS suite',
+  period_start: '2000-01-01T00:00:00Z',
+  period_end: '2000-02-01T00:00:00Z',
+  currency: 'INR',
+  tax_treatment: 'igst',
+  net_minor: 100,
+  cgst_minor: 0,
+  sgst_minor: 0,
+  igst_minor: 18,
+  total_minor: 118,
+  provider: 'razorpay',
+  provider_payment_id: paymentId,
+  method_label: 'UPI',
+  paid_at: '2000-01-01T00:00:00Z',
+});
+
 export const TABLES = {
   workspaces: {
     scope: 'id',
@@ -821,6 +844,7 @@ export const TABLES = {
       'next_plan_id',
       'next_interval',
       'next_founding',
+      'next_price_minor',
       'past_due_since',
       'paused_at',
       'closes_at',
@@ -834,6 +858,84 @@ export const TABLES = {
       started_at: '2026-12-01T00:00:00Z',
     }),
     update: { set: { plan_id: 'growth' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  billing_details: {
+    scope: 'workspace_id',
+    key: ['workspace_id'],
+    columns: ['workspace_id', 'legal_name', 'address', 'state', 'gstin', 'gstin_status', 'updated_at'],
+    insert: (b) => ({ workspace_id: b.workspaceId, legal_name: 'Intruder', address: 'x' }),
+    update: { set: { legal_name: 'Taken' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  checkouts: {
+    scope: 'workspace_id',
+    key: ['id'],
+    // Without the payment provider's ids and what the worker notes for itself.
+    columns: [
+      'id',
+      'workspace_id',
+      'kind',
+      'plan_id',
+      'interval',
+      'founding',
+      'currency',
+      'requested_at',
+      'state',
+      'problem',
+      'price_minor',
+      'collection',
+      'net_minor',
+      'tax_minor',
+      'total_minor',
+      'renews_minor',
+      'period_start',
+      'period_end',
+      'description',
+      'url',
+      'expires_at',
+      'opened_at',
+      'settled_at',
+    ],
+    insert: (b) => ({
+      workspace_id: b.workspaceId,
+      kind: 'subscribe',
+      plan_id: 'starter',
+      interval: 'month',
+      founding: false,
+      currency: 'INR',
+    }),
+    update: { set: { url: 'https://example.com/' }, outcome: 'denied' },
+    remove: 'denied',
+  },
+  payments: {
+    scope: 'workspace_id',
+    key: ['id'],
+    // Without the provider's id of it and what the provider kept.
+    columns: [
+      'id',
+      'workspace_id',
+      'applied',
+      'kind',
+      'plan_id',
+      'interval',
+      'founding',
+      'description',
+      'period_start',
+      'period_end',
+      'currency',
+      'tax_treatment',
+      'net_minor',
+      'cgst_minor',
+      'sgst_minor',
+      'igst_minor',
+      'total_minor',
+      'method_label',
+      'refunded_minor',
+      'paid_at',
+    ],
+    insert: (b) => paymentOf(b.workspaceId, 'pay_intruder'),
+    update: { set: { refunded_minor: 1 }, outcome: 'denied' },
     remove: 'denied',
   },
 } satisfies Record<string, TableSpec>;
@@ -859,7 +961,12 @@ export const WORKER_TABLES = [
   'domain_classes',
   'llm_batches',
   'schedule_slots',
+  'founding_places',
+  'provider_prices',
+  'webhook_events',
 ] as const;
+/** Step 15: our own company, which every invoice names: signed-in people read it and only founders write it. */
+export const COMPANY_TABLES = ['seller_details', 'seller_luts'] as const;
 /**
  * Step 07's plans: anyone reads the public ones (for /pricing), signed-in people every one; no one writes.
  * Step 15's annual and founding prices of the public plans with them.
@@ -1033,6 +1140,7 @@ export interface PipelineRows {
   readonly taskIds: string[];
   readonly checkIds: string[];
   readonly answerIds: string[];
+  readonly paymentIds: string[];
   readonly userIds: string[];
   readonly other: Array<{ readonly table: string; readonly id: string }>;
   /** Each workspace's released report (step 13), by workspace id: it cites the suite's own answer. */
@@ -1045,8 +1153,8 @@ export interface PipelineRows {
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
  * files a recompute request, a stored metric value, a guided-setup check, a client report that went out,
- * a published audit, a branding, an ignored name, a rival change, and an alert that went to nobody) and one
- * row in every workers' and founders' table, so each table the suite covers holds something to protect;
+ * a published audit, a branding, an ignored name, a rival change, an alert that went to nobody, and a payment
+ * with the page and the billing details behind it) and one row in every workers' and founders' table, so each table the suite covers holds something to protect;
  * `removePipelineRows` deletes them again. The task is marked failed so no worker ever posts it. The
  * founder is a throwaway account that is neither Priya nor Tom.
  */
@@ -1062,6 +1170,7 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
     taskIds: [],
     checkIds: [],
     answerIds: [],
+    paymentIds: [],
     userIds: [],
     other: [],
     reports: {},
@@ -1282,6 +1391,20 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         { table: 'alert_checks:checked_on', id: '2000-01-03' },
       );
       if (slack) rows.other.push({ table: 'slack_connections:workspace_id', id: slack.id });
+      // Step 15: whom the invoices are made out to, a payment page that was never opened, and a payment.
+      const [billed] = await tx<{ id: string }[]>`
+        insert into public.billing_details (workspace_id, legal_name, address, state)
+        values (${workspaceId}, 'RLS suite', '1 Example Lane', '27')
+        on conflict (workspace_id) do nothing
+        returning workspace_id as id`;
+      if (billed) rows.other.push({ table: 'billing_details:workspace_id', id: billed.id });
+      const [checkout] = await tx<{ id: string }[]>`
+        insert into public.checkouts (workspace_id, kind, plan_id, interval, founding, currency, state, settled_at)
+        values (${workspaceId}, 'subscribe', 'starter', 'month', false, 'INR', 'cancelled', now()) returning id`;
+      rows.other.push({ table: 'checkouts', id: checkout!.id });
+      const [paid] = await tx<{ id: string }[]>`
+        insert into public.payments ${tx(paymentOf(workspaceId, `pay_rls_${randomUUID()}`))} returning id`;
+      rows.paymentIds.push(paid!.id);
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);
@@ -1313,6 +1436,15 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
     const [batch] = await tx<{ id: string }[]>`
       insert into public.llm_batches (provider, model, provider_batch_id, state, items, item_count, ended_at)
       values ('anthropic', 'rls-suite', ${`rls-suite:${url}`}, 'failed', '[{}]', 1, now()) returning id::text`;
+    const [seller] = await tx<{ id: string }[]>`
+      insert into public.seller_details (legal_name, address, state, gstin, sac, email)
+      values ('RLS suite', '1 Example Road', '09', '09AAAAA0000A1Z5', '998314', 'rls-suite@example.com')
+      on conflict (only_one) do nothing
+      returning only_one::text as id`;
+    if (seller) rows.other.push({ table: 'seller_details:only_one', id: seller.id });
+    await tx`insert into public.seller_luts (financial_year, arn) values ('2000-01', 'RLSSUITE0000000')
+             on conflict (financial_year) do nothing`;
+    rows.other.push({ table: 'seller_luts:financial_year', id: '2000-01' });
     const [noise] = await tx<{ id: string }[]>`
       insert into public.noise_params (engine, metric, rho_clusters, sigma_changes, weeks, source)
       values ('chatgpt', 'mention_rate', 0, 0, 4, 'repeat') returning id::text`;
@@ -1349,6 +1481,10 @@ export async function removePipelineRows(sql: Sql, rows: PipelineRows): Promise<
     await tx`delete from public.checks where id = any(${tx.array(rows.checkIds)}::uuid[])`;
     await tx`delete from public.answers where id = any(${tx.array(rows.answerIds)}::uuid[])`;
     await tx`delete from public.tasks where id = any(${tx.array(rows.taskIds)}::uuid[])`;
+    // The ledger refuses to lose a row (step 15): only the suite's own two are ever taken out.
+    await tx`alter table public.payments disable trigger payments_kept`;
+    await tx`delete from public.payments where id = any(${tx.array(rows.paymentIds)}::uuid[])`;
+    await tx`alter table public.payments enable trigger payments_kept`;
     for (const { table, id } of rows.other) {
       const [name, column = 'id'] = table.split(':') as [string, string?];
       await tx`delete from ${tx(`public.${name}`)} where ${tx(column)}::text = ${id}`;
