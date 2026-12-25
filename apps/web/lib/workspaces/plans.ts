@@ -1,4 +1,17 @@
-import { dayOf, longDay, periodWords, type Period, type SubscriptionStatus } from '@cq/billing';
+import {
+  addDays,
+  dayOf,
+  KEEP_DAYS,
+  lastDayOf,
+  longDay,
+  overdueDays,
+  periodWords,
+  PROVIDER_RETRY_DAYS,
+  shortDay,
+  type Day,
+  type Period,
+  type SubscriptionStatus,
+} from '@cq/billing';
 import { countOf, daysLeft, type LimitKind, type PlanKind } from '@cq/core';
 import { cache } from 'react';
 import type { PlanRow, PlanStandingRow, PlanUsageRow, WorkspaceRow } from '../supabase/database';
@@ -71,6 +84,10 @@ export interface WorkspaceUsage extends PlanUsage {
   readonly pastDueSince: string | null;
   readonly pausedAt: string | null;
   readonly closesAt: string | null;
+  /** When a plan that was cancelled stops; null while it goes on. */
+  readonly cancelsAt: string | null;
+  /** Whether the renewal that was not paid is still being charged to a saved payment method. */
+  readonly chargedAgain: boolean;
 }
 
 export const toWorkspaceUsage = (row: PlanUsageRow & PlanStandingRow): WorkspaceUsage => ({
@@ -80,6 +97,8 @@ export const toWorkspaceUsage = (row: PlanUsageRow & PlanStandingRow): Workspace
   pastDueSince: row.past_due_since,
   pausedAt: row.paused_at,
   closesAt: row.closes_at,
+  cancelsAt: row.cancels_at,
+  chargedAgain: row.charged_again,
 });
 
 export async function fetchPlanUsage(supabase: AppSupabase, workspaceId: string): Promise<WorkspaceUsage> {
@@ -129,31 +148,44 @@ export async function choosePlan(
 
 const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
 
-/** What the sidebar says under the workspace's name, as the prototype does: "Trial · 14 days left". */
-export function planLabel(usage: PlanUsage, now: Date): string {
-  if (!usage.planId || !usage.planName) return 'No plan yet';
-  if (usage.kind === 'trial' || usage.kind === 'pilot') {
-    const name = usage.kind === 'trial' ? 'Trial' : 'Pilot';
-    if (usage.ended || !usage.endsAt) return `${name} ended`;
-    return `${name} · ${days(daysLeft(usage.endsAt, now))} left`;
+/**
+ * What the sidebar says under the workspace's name, as the prototype does: "Trial · 14 days left",
+ * "Agency Starter · cancels 20 Dec".
+ */
+export function planLabel(
+  usage: PlanUsage & Partial<Pick<WorkspaceUsage, 'status' | 'cancelsAt'>>,
+  now: Date,
+): string {
+  const { planId, planName, kind, endsAt, status, cancelsAt } = usage;
+  if (!planId || !planName) return 'No plan yet';
+  if (kind === 'trial' || kind === 'pilot') {
+    const name = kind === 'trial' ? 'Trial' : 'Pilot';
+    if (usage.ended || !endsAt) return `${name} ended`;
+    return `${name} · ${days(daysLeft(endsAt, now))} left`;
   }
-  return usage.planName;
+  if (status === 'past_due') return `${planName} · payment overdue`;
+  if (status === 'paused') return `${planName} · paused`;
+  if (status === 'cancelled') return `${planName} · ended`;
+  return cancelsAt ? `${planName} · cancels ${shortDay(lastDayOf({ end: new Date(cancelsAt) }))}` : planName;
 }
 
 export interface PlanNotice {
-  readonly tone: 'info' | 'warn';
+  readonly tone: 'info' | 'warn' | 'bad';
   readonly icon: 'info' | 'warn' | 'clock';
   readonly title: string;
   readonly text: string;
-  /** Whether the person can act on it: only the Owner chooses plans. */
-  readonly choosePlan: boolean;
+  /** The button for the Owner, who alone chooses and pays; null for everybody else. */
+  readonly button: string | null;
 }
 
+const CHOOSE = 'Choose a plan';
+
 /**
- * The banner above every page of a workspace without a plan, on a trial or a pilot, or whose trial
- * or pilot has ended: tracking pauses then, and nothing is deleted (section 4.8, FD-10).
+ * The banner above every page of a workspace whose tracking has not started, ends soon, or stops unless
+ * somebody acts: without a plan, on a trial or a pilot (step 07 section 4.8, FD-10), with a renewal that
+ * was not paid, and after a plan was paused or ended (step 15 sections 4.7 and 4.8; F8-13, F8-14).
  */
-export function planNotice(usage: PlanUsage, now: Date, isOwner: boolean): PlanNotice | null {
+export function planNotice(usage: WorkspaceUsage, now: Date, isOwner: boolean): PlanNotice | null {
   if (!usage.planId) {
     return isOwner
       ? {
@@ -161,17 +193,18 @@ export function planNotice(usage: PlanUsage, now: Date, isOwner: boolean): PlanN
           icon: 'info',
           title: 'Choose a plan to start.',
           text: 'Projects can be added once the workspace has a plan. The 14-day trial needs no card.',
-          choosePlan: true,
+          button: CHOOSE,
         }
       : {
           tone: 'info',
           icon: 'info',
           title: 'This workspace has no plan yet.',
           text: 'Its Owner chooses one; projects can be added after that.',
-          choosePlan: false,
+          button: null,
         };
   }
-  if (usage.kind !== 'trial' && usage.kind !== 'pilot') return null;
+  if (usage.kind !== 'trial' && usage.kind !== 'pilot') return stoppingNotice(usage, now, isOwner);
+  const button = isOwner ? CHOOSE : null;
   const name = usage.kind === 'trial' ? 'trial' : 'pilot';
   if (usage.ended || !usage.endsAt) {
     return {
@@ -181,7 +214,7 @@ export function planNotice(usage: PlanUsage, now: Date, isOwner: boolean): PlanN
       text: isOwner
         ? 'Tracking is paused and your data is kept. Choose a plan to start again.'
         : 'Tracking is paused and your data is kept until the Owner chooses a plan.',
-      choosePlan: isOwner,
+      button,
     };
   }
   const left = days(daysLeft(usage.endsAt, now));
@@ -194,15 +227,77 @@ export function planNotice(usage: PlanUsage, now: Date, isOwner: boolean): PlanN
         icon: 'clock',
         title: `Trial: ${left} left.`,
         text: `${allowance}, no card needed. Choose a plan any time to keep your data.`,
-        choosePlan: isOwner,
+        button,
       }
     : {
         tone: 'info',
         icon: 'clock',
         title: `Pilot: ${left} left.`,
         text: 'Choose a plan any time to keep your data; nothing is deleted when the pilot ends.',
-        choosePlan: isOwner,
+        button,
       };
+}
+
+/** A paid plan that stops soon or has stopped; null for one that goes on. */
+function stoppingNotice(usage: WorkspaceUsage, now: Date, isOwner: boolean): PlanNotice | null {
+  const { status, planName, pastDueSince, closesAt, chargedAgain } = usage;
+  if (status === 'past_due' && pastDueSince) {
+    const { failed, emails, pause } = overdueDays(new Date(pastDueSince));
+    const pauses = `tracking pauses on ${shortDay(pause)}`;
+    if (!isOwner)
+      return {
+        tone: 'bad',
+        icon: 'warn',
+        title: 'The last renewal is not paid yet.',
+        text: `If it stays that way, ${pauses}. The Owner can pay it on Usage and billing.`,
+        button: null,
+      };
+    const today = dayOf(now);
+    const asked = addDays(failed, Math.max(...PROVIDER_RETRY_DAYS));
+    const toCome = emails.filter((day) => day >= today);
+    const mails = toCome.length > 0 ? `e email you on ${dayList(toCome)}.` : null;
+    const unless = `If it still isn’t paid, ${pauses}; your data is kept for ${KEEP_DAYS} days.`;
+    return chargedAgain && today <= asked
+      ? {
+          tone: 'bad',
+          icon: 'warn',
+          title: `Payment failed on ${shortDay(failed)}.`,
+          text: `Your bank is asked again each day until ${shortDay(asked)}${mails ? `, and w${mails}` : '.'} ${unless}`,
+          button: 'Update payment',
+        }
+      : {
+          tone: 'bad',
+          icon: 'warn',
+          title: `The renewal of ${shortDay(failed)} is not paid yet.`,
+          text: `${mails ? `W${mails} ` : ''}${unless}`,
+          button: 'Pay the renewal',
+        };
+  }
+  if (status !== 'paused' && status !== 'cancelled') return null;
+  const kept = closesAt ? `Your data is kept until ${planDay(closesAt)}` : 'Your data is kept';
+  const next = isOwner
+    ? `${kept}; choose a plan to go on where you stopped.`
+    : `${kept}, and tracking starts again once the Owner chooses a plan.`;
+  return {
+    tone: 'warn',
+    icon: 'warn',
+    title: status === 'paused' ? 'Tracking is paused.' : `${planName ?? 'Your plan'} has ended.`,
+    text:
+      status === 'paused'
+        ? `The renewal of ${planName} was not paid. ${next}`
+        : `Tracking has stopped. ${next}`,
+    button: isOwner ? CHOOSE : null,
+  };
+}
+
+/** "22, 24 and 28 Dec"; "30 Dec, 1 and 5 Jan" where the month changes between them. */
+export function dayList(listed: readonly Day[]): string {
+  const words = listed.map((day, index) => {
+    const next = listed[index + 1];
+    const [date, month] = shortDay(day).split(' ');
+    return next && shortDay(next).split(' ')[1] === month ? date : `${date} ${month}`;
+  });
+  return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
 }
 
 /** "4 of 5 client projects", "22 of 100 prompts", "3 audits, not limited" for the billing page. */

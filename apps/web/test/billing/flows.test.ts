@@ -5,6 +5,7 @@ import {
   changeAtRenewal,
   keepPlan,
   saveDetails,
+  startPayment,
   type TypedDetails,
 } from '../../lib/billing/flows';
 import { WORKSPACE_MESSAGES } from '../../lib/workspaces/messages';
@@ -167,5 +168,35 @@ describe('billing details (F8-09, F8-17)', () => {
   it('asks for neither abroad', async () => {
     await saveDetails(db.client, { id: W, billingCountry: 'GB' }, { ...typed, state: '27', gstin: GSTIN });
     expect(db.rpcCalls[0]!.args).toMatchObject({ p_state: null, p_gstin: null });
+  });
+});
+
+describe('sign-up’s payment (F8-09)', () => {
+  const typed: TypedDetails = {
+    legalName: 'Northlight Digital LLP',
+    address: '4 Prabhat Road, Pune 411004',
+    state: '27',
+    gstin: '',
+  };
+  const buys = { kind: 'subscribe', planId: 'starter', interval: 'month' };
+
+  it('saves whom the invoice is for, and then asks for the page', async () => {
+    expect(await startPayment(db.client, { id: W, billingCountry: 'IN' }, typed, buys)).toMatchObject({
+      ok: true,
+    });
+    expect(db.rpcCalls.map(({ name }) => name)).toEqual(['save_billing_details', 'request_checkout']);
+  });
+
+  it('asks for no page while the details are wrong', async () => {
+    const outcome = await startPayment(
+      db.client,
+      { id: W, billingCountry: 'IN' },
+      { ...typed, state: '' },
+      buys,
+    );
+    expect(outcome).toEqual({ ok: false, error: WORKSPACE_MESSAGES.billingState });
+    db.onRpc('save_billing_details', refusal('not_owner'));
+    expect((await startPayment(db.client, { id: W, billingCountry: 'IN' }, typed, buys)).ok).toBe(false);
+    expect(db.rpcCalls.map(({ name }) => name)).toEqual(['save_billing_details']);
   });
 });

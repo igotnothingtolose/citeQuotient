@@ -176,11 +176,18 @@ export function planChoices(input: ChoicesInput): PlanChoices[] {
 }
 
 function foundingWords(minor: number, interval: Interval, offer: BillingOfferRow): string {
-  const price = `${formatPrice(minor, offer.currency)}${interval === 'year' ? ' a year' : ''}`;
-  return offer.founding_until
-    ? `Your founding price ${price}, kept until ${longDay(offer.founding_until)}`
-    : `Founding price ${price} for ${FOUNDING_MONTHS} months · ${offer.founding_left} of ${PLACES} places left`;
+  const { currency, founding_until: until, founding_left: left } = offer;
+  return until
+    ? `Your founding price ${foundingPrice(minor, interval, currency)}, kept until ${longDay(until)}`
+    : foundingOffer(minor, interval, currency, left);
 }
+
+const foundingPrice = (minor: number, interval: Interval, currency: Currency): string =>
+  `${formatPrice(minor, currency)}${interval === 'year' ? ' a year' : ''}`;
+
+/** What an agency that is new here reads of it: "Founding price ₹5,999 for 24 months · 16 of 25 places left". */
+export const foundingOffer = (minor: number, interval: Interval, currency: Currency, left: number): string =>
+  `Founding price ${foundingPrice(minor, interval, currency)} for ${FOUNDING_MONTHS} months · ${left} of ${PLACES} places left`;
 
 type What = Pick<Choice, 'does' | 'kind' | 'button' | 'title' | 'text' | 'after'>;
 

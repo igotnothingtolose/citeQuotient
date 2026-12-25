@@ -1,117 +1,146 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import Link from 'next/link';
+import { useActionState, useState, type ReactNode } from 'react';
 import { choosePlanAction } from '../../../../(app)/actions';
 import type { FormState } from '../../../../(app)/states';
+import type { PlanChoices } from '../../../../../lib/billing/choices';
 import type { PlanRow } from '../../../../../lib/supabase/database';
-import { planPrice, type Currency } from '../../../../../lib/workspaces/plan-prices';
 import { Banner } from '../../../ui';
 
 const NOT_YET: FormState = {};
 
-const CURRENCIES: readonly Currency[] = ['INR', 'USD'];
+type Starts = Pick<PlanRow, 'id' | 'name' | 'blurb'>;
 
 /**
  * The prototype's Plan step: the trial card, then "or pay now" and the plans for this kind of
- * workspace, with the currency switch. A paid plan shows its price but cannot be started until
- * payment opens (step 15); the button says so rather than failing.
+ * workspace, by the month or by the year, in the currency of its billing country. A paid plan goes on
+ * to its payment; while payment is not open the button says so rather than failing.
  */
 export function PlanForm({
   workspaceId,
   trial,
+  free,
   plans,
-  currency: initialCurrency,
+  open,
+  start,
 }: {
   workspaceId: string;
-  trial: PlanRow | null;
-  plans: readonly PlanRow[];
-  currency: Currency;
+  trial: Starts | null;
+  free: Starts | null;
+  plans: readonly PlanChoices[];
+  /** Whether a paid plan can be paid for. */
+  open: boolean;
+  /** What was picked before, for somebody who comes back from the payment. */
+  start: { readonly planId: string | null; readonly annual: boolean };
 }) {
   const [state, formAction, pending] = useActionState(choosePlanAction, NOT_YET);
-  const [chosen, setChosen] = useState(trial?.id ?? plans[0]?.id ?? '');
-  const [currency, setCurrency] = useState<Currency>(initialCurrency);
-  const plan = [trial, ...plans].find((candidate) => candidate?.id === chosen) ?? null;
-  const needsPayment = plan !== null && plan.kind !== 'trial' && plan.kind !== 'free';
-  const label = !plan
-    ? 'Choose a plan'
-    : plan.kind === 'trial'
-      ? 'Start my trial'
-      : plan.kind === 'free'
-        ? `Start on ${plan.name}`
-        : 'Continue to payment';
+  const offered = [trial?.id, free?.id, ...plans.map(({ planId }) => planId)].filter(
+    (id) => id !== undefined,
+  );
+  const [chosen, setChosen] = useState(offered.find((id) => id === start.planId) ?? offered[0] ?? '');
+  const [annual, setAnnual] = useState(start.annual);
+  const paid = plans.some(({ planId }) => planId === chosen);
+
+  const card = (id: string, children: ReactNode) => (
+    <label key={id} className="plancard">
+      <input
+        type="radio"
+        name="plan"
+        value={id}
+        className="sr"
+        checked={chosen === id}
+        onChange={() => setChosen(id)}
+      />
+      {children}
+    </label>
+  );
 
   return (
     <form action={formAction} className="stack" noValidate>
       <input type="hidden" name="workspaceId" value={workspaceId} />
       {state.error ? <Banner tone="bad">{state.error}</Banner> : null}
-      {trial ? (
-        <label className="plancard">
-          <input
-            type="radio"
-            name="plan"
-            value={trial.id}
-            className="sr"
-            checked={chosen === trial.id}
-            onChange={() => setChosen(trial.id)}
-          />
-          <b>{trial.name}</b>
-          <span className="small muted">{trial.blurb}</span>
-        </label>
-      ) : null}
-      {plans.length > 0 ? (
+      {trial
+        ? card(
+            trial.id,
+            <>
+              <b>{trial.name}</b>
+              <span className="small muted">{trial.blurb}</span>
+            </>,
+          )
+        : null}
+      {free || plans.length > 0 ? (
         <>
           <div className="or">or pay now</div>
           <div className="row between">
-            <div className="seg" role="group" aria-label="Currency">
-              {CURRENCIES.map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  aria-pressed={currency === code}
-                  onClick={() => setCurrency(code)}
-                >
-                  {code}
-                </button>
-              ))}
+            <div className="seg" role="group" aria-label="Pay by">
+              <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>
+                Monthly
+              </button>
+              <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>
+                Annual · 2 months free
+              </button>
             </div>
-            <span className="small muted">Monthly prices</span>
           </div>
-          <fieldset className="grid g2" style={{ border: 0, padding: 0, margin: 0 }}>
+          <fieldset className="grid g2" style={{ border: 0, padding: 0, marginInline: 0, marginBottom: 0 }}>
             <legend className="sr">Plans</legend>
-            {plans.map((candidate) => {
-              const price = planPrice(candidate, currency);
-              return (
-                <label key={candidate.id} className="plancard">
-                  <input
-                    type="radio"
-                    name="plan"
-                    value={candidate.id}
-                    className="sr"
-                    checked={chosen === candidate.id}
-                    onChange={() => setChosen(candidate.id)}
-                  />
-                  <b>{candidate.name}</b>
-                  <span className="pr" style={{ fontSize: 22 }}>
-                    {price.amount}
-                    <small>{price.per}</small>
-                  </span>
-                  <span className="small muted">{candidate.blurb}</span>
-                  {price.tax ? <span className="small muted">{price.tax}</span> : null}
-                </label>
-              );
+            {free
+              ? card(
+                  free.id,
+                  <>
+                    <b>{free.name}</b>
+                    <span className="pr" style={{ fontSize: 22 }}>
+                      Free
+                    </span>
+                    <span className="small muted">{free.blurb}</span>
+                  </>,
+                )
+              : null}
+            {plans.map((plan) => {
+              const shown = (annual ? plan.year : plan.month) ?? plan.month ?? plan.year;
+              return shown
+                ? card(
+                    plan.planId,
+                    <>
+                      <b>{plan.name}</b>
+                      <span className="pr" style={{ fontSize: 22 }}>
+                        {shown.price}
+                        <small>{shown.per}</small>
+                      </span>
+                      {shown.founding ? <span className="tag acc long">{shown.founding}</span> : null}
+                      <span className="small muted">{plan.blurb}</span>
+                      {shown.tax ? <span className="small muted">{shown.tax}</span> : null}
+                    </>,
+                  )
+                : null;
             })}
           </fieldset>
         </>
       ) : null}
-      {needsPayment ? (
+      {paid && !open ? (
         <p className="small muted" role="status">
           Paid plans start with payment, which is not open yet. Start the trial now: your project and its data
           stay when you choose a plan.
         </p>
       ) : null}
-      <button type="submit" className="btn pri" disabled={pending || !plan || needsPayment}>
-        {label}
-      </button>
+      {paid && open ? (
+        <Link
+          href={`/workspaces/${workspaceId}/payment?plan=${chosen}&by=${annual ? 'year' : 'month'}`}
+          className="btn pri"
+        >
+          Continue to payment
+        </Link>
+      ) : (
+        <button type="submit" className="btn pri" disabled={pending || !chosen || paid}>
+          {paid
+            ? 'Continue to payment'
+            : chosen === trial?.id
+              ? 'Start my trial'
+              : chosen === free?.id
+                ? `Start on ${free.name}`
+                : 'Choose a plan'}
+        </button>
+      )}
     </form>
   );
 }
