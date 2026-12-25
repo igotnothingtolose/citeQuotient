@@ -36,6 +36,34 @@ describe('the usage meter (F8-07, F8-08)', () => {
     });
   });
 
+  it('promises a trial no next period, and Free no tracking', () => {
+    const all = { ...starter.used, audits: 10 };
+    expect(row('audits', { planKind: 'trial', used: all }).gate).toBe(
+      'Limit reached: tracking keeps running; new audits wait for an upgrade',
+    );
+    expect(row('audits', { planKind: 'pilot', used: { ...all, audits: 9 } }).gate).toBe(
+      '1 left in your pilot',
+    );
+    expect(row('audits', { planKind: 'free', used: all }).gate).toBe(
+      'Limit reached: new audits wait for an upgrade or the next period',
+    );
+    expect(row('prompts', { planKind: 'free', limits: { ...starter.limits, prompts: 0 } })).toMatchObject({
+      share: null,
+      tone: 'ok',
+      pace: 'Not included on this plan',
+      gate: null,
+    });
+  });
+
+  it('says no pace and no gate once the plan has stopped', () => {
+    const rows = meterRows(
+      { ...starter, used: { ...starter.used, audits: 10 }, answers: 900, stopped: true },
+      day18,
+    );
+    expect(rows.map(({ pace, gate }) => [pace, gate])).toEqual(rows.map(() => [null, null]));
+    expect(rows.find((each) => each.kind === 'audits')).toMatchObject({ used: 10, limit: 10, tone: 'full' });
+  });
+
   it('stays full after a move to a smaller plan left more than it allows', () => {
     expect(used('projects', 7)).toMatchObject({ tone: 'full', share: 1.4 });
   });

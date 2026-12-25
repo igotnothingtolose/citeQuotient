@@ -23,6 +23,8 @@ export interface MeterInput {
   readonly limits: Readonly<Record<LimitKind, number | null>>;
   readonly used: Readonly<Record<LimitKind, number>>;
   readonly answers: number;
+  /** The plan has ended or is paused: nothing goes on at any pace. */
+  readonly stopped?: boolean;
 }
 
 export interface MeterRow {
@@ -35,8 +37,8 @@ export interface MeterRow {
   readonly share: number | null;
   /** `warn` from 80% of the limit, `full` at it. */
   readonly tone: 'ok' | 'warn' | 'full';
-  /** Where it is heading at this pace. */
-  readonly pace: string;
+  /** Where it is heading at this pace; null once the plan has stopped. */
+  readonly pace: string | null;
   /** What is left, or what the limit stops; null while there is plenty. */
   readonly gate: string | null;
 }
@@ -67,20 +69,20 @@ function labelOf(kind: MeterKind, { agency }: MeterInput): string {
 function paceOf(kind: LimitKind, input: MeterInput, now: Date): string {
   const { agency, limits, used, period, planKind } = input;
   const limit = limits[kind];
+  if (limit === 0) {
+    return kind === 'daily_prompts' && agency
+      ? 'Daily runs come with Agency Growth'
+      : 'Not included on this plan';
+  }
   switch (kind) {
     case 'projects':
       return !agency && limit === 1 ? 'Brand plans track one brand' : `Stays at ${count(used.projects)}`;
     case 'prompts':
       return `Stays at ${count(used.prompts)}`;
     case 'daily_prompts':
-      return limit === 0
-        ? agency
-          ? 'Daily runs come with Agency Growth'
-          : 'Not included on this plan'
-        : 'Run once a day';
+      return 'Run once a day';
     case 'audits': {
       if (limit === null) return 'Not limited';
-      if (limit === 0) return 'Not included on this plan';
       if (used.audits === 0) return 'Plenty left';
       if (used.audits >= limit) return 'All used';
       const out = runsOutOn(limit, used.audits, period, now);
@@ -91,18 +93,30 @@ function paceOf(kind: LimitKind, input: MeterInput, now: Date): string {
   }
 }
 
-function gateOf(kind: LimitKind, limit: number | null, used: number, tone: MeterRow['tone']): string | null {
-  if (tone === 'warn')
-    return `${count(remaining(limit, used) ?? 0)} left${kind === 'audits' ? ' this period' : ''}`;
-  if (tone !== 'full' || limit === 0) return null;
+function gateOf(
+  kind: LimitKind,
+  { limits, used, planKind }: MeterInput,
+  tone: MeterRow['tone'],
+): string | null {
+  const limit = limits[kind];
+  // A trial's and a pilot's audits are for its whole length, so no next period brings more.
+  const timed = planKind === 'trial' || planKind === 'pilot';
+  if (tone === 'warn') {
+    const left = count(remaining(limit, used[kind]) ?? 0);
+    return kind === 'audits'
+      ? `${left} left ${timed ? `in your ${planKind}` : 'this period'}`
+      : `${left} left`;
+  }
+  if (tone !== 'full') return null;
+  const goesOn = planKind === 'free' ? '' : 'tracking keeps running; ';
   // A place for a project or a prompt is free again once one is archived or paused; an audit is not.
-  return kind === 'audits'
-    ? 'Limit reached: tracking keeps running; new audits wait for an upgrade or the next period'
-    : 'Limit reached: tracking keeps running; new ones wait for an upgrade or a free place';
+  if (kind !== 'audits') return `Limit reached: ${goesOn}new ones wait for an upgrade or a free place`;
+  return `Limit reached: ${goesOn}new audits wait for an upgrade${timed ? '' : ' or the next period'}`;
 }
 
 /** The meter's rows, in the order the page shows them. */
 export function meterRows(input: MeterInput, now: Date): MeterRow[] {
+  const { answers, stopped = false } = input;
   const limited = LIMIT_KINDS.map((kind): MeterRow => {
     const limit = input.limits[kind];
     const used = input.used[kind];
@@ -115,11 +129,10 @@ export function meterRows(input: MeterInput, now: Date): MeterRow[] {
       limit,
       share,
       tone,
-      pace: paceOf(kind, input, now),
-      gate: gateOf(kind, limit, used, tone),
+      pace: stopped ? null : paceOf(kind, input, now),
+      gate: stopped ? null : gateOf(kind, input, tone),
     };
   });
-  const { answers } = input;
   return [
     ...limited,
     {
@@ -129,8 +142,9 @@ export function meterRows(input: MeterInput, now: Date): MeterRow[] {
       limit: null,
       share: null,
       tone: 'ok',
-      pace:
-        answers === 0
+      pace: stopped
+        ? null
+        : answers === 0
           ? 'None yet this period'
           : `About ${about(atThisPace(answers, input.period, now))} at this pace`,
       gate: null,

@@ -203,6 +203,26 @@ describe('the prompt screen (step 08 sections 4.3 and 4.5)', () => {
     expect(page).toContain('73 of 100 prompts left on your plan.');
   });
 
+  it('blocks a new prompt at the plan’s limit, with the way to upgrade for the Owner alone (F8-08)', async () => {
+    db.onRpc('plan_usage', {
+      data: [usageRow('starter', '2026-12-01T00:00:00Z', { prompts_used: 100 })],
+      error: null,
+    });
+    const upgrade = `<a class="btn sm" href="/w/${W}/billing">Upgrade</a>`;
+    const asMember = renderToStaticMarkup(await PromptsPage(params));
+    expect(text(asMember)).toContain(
+      'You’ve used all 100 prompts on Agency Starter. Tracking keeps running; new prompts wait for an upgrade, or pause one to make room.',
+    );
+    expect(asMember).not.toContain(upgrade);
+    const owner = { ...summary, role: 'owner' as const };
+    access.requireWorkspace.mockResolvedValue({
+      user: { id: 'u1', email: 'priya@northlight.example', name: 'Priya Shah' },
+      workspace: owner,
+      workspaces: [owner],
+    });
+    expect(renderToStaticMarkup(await PromptsPage(params))).toContain(upgrade);
+  });
+
   it('shows section 5’s “k of 3” cells, coloured by who wins, each opening its answers (F2-12, F2-17)', async () => {
     const html = renderToStaticMarkup(await PromptsPage(params));
     const answers = (check: string, engine: Engine) =>

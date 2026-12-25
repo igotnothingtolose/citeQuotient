@@ -46,7 +46,13 @@ import { formatDate, formatDateTime } from '../../lib/format';
 import type { PlanRow, WorkspaceType } from '../../lib/supabase/database';
 import { createClient } from '../../lib/supabase/server';
 import { countryName, countryOptions } from '../../lib/workspaces/countries';
-import { fetchPlans, planLabel, usageLine, type PlanUsage } from '../../lib/workspaces/plans';
+import {
+  fetchPlans,
+  planLabel,
+  planPeriodWords,
+  usageLine,
+  type PlanUsage,
+} from '../../lib/workspaces/plans';
 import { ConfirmButton } from '../(app)/shell/dialog';
 import { Icon } from '../(app)/shell/icons';
 import { Empty, Notice, PageHead } from '../(app)/shell/parts';
@@ -640,12 +646,10 @@ function WorkspaceLine({
           </td>
           <td className="small">
             {usageLine('audits', usage, agency)}
-            {usage.periodStart && usage.periodEnd ? (
+            {usage.periodStart ? (
               <>
                 <br />
-                <span className="muted">
-                  {formatDate(usage.periodStart)} to {formatDate(usage.periodEnd)}
-                </span>
+                <span className="muted">{planPeriodWords(usage)}</span>
               </>
             ) : null}
           </td>
