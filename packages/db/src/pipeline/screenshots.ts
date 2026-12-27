@@ -105,7 +105,10 @@ async function meter(tx: Db, id: string, call: MeteredCall, now: Date): Promise<
     on conflict (source) do nothing`;
 }
 
-/** The image is in our storage: the card shows it. False when the request was no longer running. */
+/**
+ * The image is in our storage: the card shows it. False when the request was no longer running, or was
+ * deleted with its workspace: its image, which the deletion could not know of, is then put down for removal.
+ */
 export async function finishScreenshot(
   db: Db,
   id: string,
@@ -121,7 +124,12 @@ export async function finishScreenshot(
       where id = ${id} and state = 'running'
       returning id`;
     await meter(tx, id, call, now);
-    return rows.length === 1;
+    if (rows.length === 1) return true;
+    const kept = await tx`select 1 from public.screenshots where id = ${id}`;
+    if (kept.length === 0)
+      await tx`
+        insert into private.files_to_delete (key) values (${image.key}) on conflict (key) do nothing`;
+    return false;
   });
 }
 

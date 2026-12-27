@@ -329,6 +329,25 @@ describe('the worker’s side of a request (section 4.3)', () => {
     });
   });
 
+  it('puts an image down for removal when its workspace was deleted meanwhile', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const alice = await customer(tx, 'alice', 'Northlight Digital');
+      const now = await dbNow(tx);
+      const { linkId } = await fillAnswerLink(tx, alice.ws.id, alice.rows, {
+        postedAt: new Date(now.getTime() - HOUR),
+      });
+      expect(await request(tx, alice, linkId)).toBeNull();
+      const [shot] = await tx<{ id: string }[]>`
+        select id from public.screenshots where workspace_id = ${alice.ws.id}`;
+      await tx`delete from public.workspaces where id = ${alice.ws.id}`;
+      const key = `screenshots/${alice.ws.id}/${shot!.id}.png`;
+      const image = { key, type: 'image/png' as const, bytes: 2048 };
+      const call = { costMicros: 4000, source: `screenshot:${shot!.id}:1` };
+      expect(await finishScreenshot(tx, shot!.id, image, call, now)).toBe(false);
+      expect(await tx`select 1 from private.files_to_delete where key = ${key}`).toHaveLength(1);
+    });
+  });
+
   it('keeps to its limit when the queue has grown since Postgres last counted it', async () => {
     await inRolledBackTransaction(sql, async (tx) => {
       // What other suites commit from here on stays out of this transaction's sight.

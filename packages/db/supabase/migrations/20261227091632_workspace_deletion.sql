@@ -1,0 +1,2 @@
+CREATE INDEX "screenshots_link_id_idx" ON "screenshots" USING btree ("link_id");--> statement-breakpoint
+CREATE INDEX "tasks_retry_of_idx" ON "tasks" USING btree ("retry_of") WHERE "tasks"."retry_of" is not null;

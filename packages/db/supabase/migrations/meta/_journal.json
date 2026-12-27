@@ -498,6 +498,20 @@
       "when": 1798361836427,
       "tag": "20261227085716_billing_notices_access",
       "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1798362992370,
+      "tag": "20261227091632_workspace_deletion",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1798362995101,
+      "tag": "20261227091635_workspace_deletion_access",
+      "breakpoints": true
     }
   ]
 }

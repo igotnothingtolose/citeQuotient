@@ -6,16 +6,8 @@ import {
   asUser,
   createUser,
   createWorkspace,
-  fillAlerts,
-  fillAudit,
-  fillBilling,
-  fillExtraction,
-  fillMetrics,
+  fillEverything,
   fillOperations,
-  fillPipeline,
-  fillReports,
-  fillSetup,
-  fillSources,
   fillWorkspace,
   inRolledBackTransaction,
   sha256Hex,
@@ -734,54 +726,10 @@ async function twoWorkspaces(tx: Tx) {
   const a = await createWorkspace(tx, alice, 'agency', 'Northlight Digital');
   const b = await createWorkspace(tx, bob, 'agency', 'Rival Agency');
   const aRows = await fillWorkspace(tx, alice, a.id);
-  const bRows = await fillWorkspace(tx, bob, b.id);
+  const bRows = await fillEverything(tx, bob, b.id);
   // Bob is also a founder here, so every operations table has a row Alice must not see.
-  const bPipeline = await fillPipeline(tx, b.id, bRows);
-  await fillExtraction(tx, b.id, bRows, bPipeline);
-  await fillMetrics(tx, b.id, bRows, bPipeline);
   await fillOperations(tx, bob);
-  await fillSetup(tx, bob, b.id, 'rivalagency.com');
-  // A screenshot of B's answer (step 09), as the worker leaves one.
-  await tx`insert into public.screenshots (workspace_id, project_id, link_id, state, image_key, image_type, image_bytes)
-           values (${b.id}, ${bRows.projectId}, ${bPipeline.linkId}, 'done', ${`screenshots/${b.id}/b.png`},
-                   'image/png', 1)`;
-  // An audit of B's and its branding (step 10).
-  await fillAudit(tx, b.id, { createdBy: bob.id });
-  await asUser(
-    tx,
-    bob,
-    (as) =>
-      as`insert into public.workspace_branding (workspace_id, display_name) values (${b.id}, 'Rival Agency')`,
-  );
-  // A name B ignores and a rival B added after its first answer, which marks the day (step 11).
-  await asUser(
-    tx,
-    bob,
-    (as) => as`insert into public.ignored_names (workspace_id, project_id, name, reason)
-               values (${b.id}, ${bRows.projectId}, 'SaaSReviewHub', 'not_a_brand')`,
-  );
-  await asUser(tx, bob, (as) => as`select public.add_rival(${bRows.projectId}, 'Ledgerly')`);
-  // B's cited pages, site check and fix list (step 12).
-  const bSources = await fillSources(tx, b.id, bRows);
-  // B's schedule, recipient, a report that went out to them and the live view's link (step 13).
-  const { reportId, recipientId, viewId } = await fillReports(tx, bob, {
-    workspaceId: b.id,
-    projectId: bRows.projectId,
-  });
-  const bReports = { reportId, recipientId, viewId };
-  // An alert on its way to Bob, the check it is from, and B's Slack (step 14).
-  const bAlerts = await fillAlerts(tx, bob, { workspaceId: b.id, projectId: bRows.projectId });
-  // B paid for its plan (step 15).
-  await fillBilling(tx, b.id);
-  const target: Target = {
-    workspaceId: b.id,
-    owner: bob,
-    ...bRows,
-    ...bPipeline,
-    ...bSources,
-    ...bReports,
-    ...bAlerts,
-  };
+  const target: Target = { ...bRows, workspaceId: b.id, owner: bob };
   return { alice, bob, a, b, aRows, bRows, target };
 }
 

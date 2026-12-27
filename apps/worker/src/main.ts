@@ -13,7 +13,7 @@ import { submissionsPaused } from '@cq/db/pipeline';
 import { sendThrough, transportOf } from '@cq/emails/transport';
 import { createExtractionModel } from '@cq/extraction';
 import { razorpay } from '@cq/payments';
-import { checkToken, openToken, postMessage } from '@cq/slack';
+import { checkToken, openToken, postMessage, revokeToken } from '@cq/slack';
 import { PRODUCT } from '@cq/ui/brand';
 import * as Sentry from '@sentry/node';
 import postgres from 'postgres';
@@ -22,7 +22,13 @@ import type { AlertDeps } from './alerts/deps';
 import { noteSlackLost } from './alerts/slack-lost';
 import { auditsJob } from './audit/audit';
 import { pdfService } from './audit/pdf';
-import { billingClockJob, billingJob, billingNoticesJob, billingPapersJob } from './billing/billing';
+import {
+  billingClockJob,
+  billingClosingJob,
+  billingJob,
+  billingNoticesJob,
+  billingPapersJob,
+} from './billing/billing';
 import type { BillingDeps } from './billing/deps';
 import { followPaymentEvent } from './billing/events';
 import { noteNoticeEvent } from './billing/notices';
@@ -242,8 +248,8 @@ const alerts: AlertDeps = {
 };
 
 // Billing (step 15): Razorpay's page for what an Owner wants to pay for, what a payment does to a plan, its
-// invoice, and the emails about it. Razorpay's keys can take and refund money, so this worker alone has them
-// (SP-32).
+// invoice, the emails about it, and the end of a workspace. Razorpay's keys can take and refund money, so
+// this worker alone has them (SP-32).
 const { RAZORPAY_KEY_ID: keyId, RAZORPAY_KEY_SECRET: keySecret } = env;
 if (!keyId || !keySecret) {
   console.info('worker: RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET is not set, so nobody can pay');
@@ -255,6 +261,12 @@ const billing: BillingDeps = {
   files: raw,
   print,
   mail,
+  giveUpSlack: tokenKey
+    ? async (tokenBox, workspaceId) => {
+        const token = openToken(tokenBox, workspaceId, tokenKey);
+        return token !== null && (await revokeToken(token)).ok;
+      }
+    : null,
   product: { name: PRODUCT.name },
   notify: context.notify,
   now,
@@ -292,6 +304,7 @@ try {
       billingClock: billingClockJob(billing),
       billingPapers: billingPapersJob(billing),
       billingNotices: billingNoticesJob(billing),
+      billingClosing: billingClosingJob(billing),
       billingReconcile: () => reconcileBilling(billing),
       paymentEvent: (event) => followPaymentEvent(billing, event),
       models,

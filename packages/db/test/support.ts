@@ -862,6 +862,50 @@ export async function fillAlerts(
   return { alertId };
 }
 
+// All of it ------------------------------------------------------------------------------------------
+
+/**
+ * A workspace with a row in every table that belongs to one, as its people and the workers leave them. A table
+ * that a later step adds joins here, and with it the tests of who reads it and of what a deletion leaves.
+ */
+export async function fillEverything(tx: Tx, owner: TestUser, workspaceId: string) {
+  const rows = await fillWorkspace(tx, owner, workspaceId);
+  const project = { workspaceId, projectId: rows.projectId };
+  const run = await fillPipeline(tx, workspaceId, rows);
+  await fillExtraction(tx, workspaceId, rows, run);
+  await fillMetrics(tx, workspaceId, rows, run);
+  await fillSetup(tx, owner, workspaceId, 'rivalagency.com');
+  // A screenshot of its answer (step 09), as the worker leaves one.
+  await tx`insert into public.screenshots (workspace_id, project_id, link_id, state, image_key, image_type, image_bytes)
+           values (${workspaceId}, ${rows.projectId}, ${run.linkId}, 'done', ${`screenshots/${workspaceId}/b.png`},
+                   'image/png', 1)`;
+  // An audit and its branding (step 10).
+  await fillAudit(tx, workspaceId, { createdBy: owner.id });
+  await asUser(
+    tx,
+    owner,
+    (as) =>
+      as`insert into public.workspace_branding (workspace_id, display_name) values (${workspaceId}, 'Rival Agency')`,
+  );
+  // A name it ignores and a rival it added after its first answer, which marks the day (step 11).
+  await asUser(
+    tx,
+    owner,
+    (as) => as`insert into public.ignored_names (workspace_id, project_id, name, reason)
+               values (${workspaceId}, ${rows.projectId}, 'SaaSReviewHub', 'not_a_brand')`,
+  );
+  await asUser(tx, owner, (as) => as`select public.add_rival(${rows.projectId}, 'Ledgerly')`);
+  // Its cited pages, site check and fix list (step 12).
+  const sources = await fillSources(tx, workspaceId, rows);
+  // A schedule, a recipient, a report that went out to them and the live view's link (step 13).
+  const { reportId, recipientId, viewId } = await fillReports(tx, owner, project);
+  // An alert on its way to the Owner, the check it is from, and Slack (step 14).
+  const alerts = await fillAlerts(tx, owner, project);
+  // It paid for its plan (step 15).
+  await fillBilling(tx, workspaceId);
+  return { ...rows, ...run, ...sources, reportId, recipientId, viewId, ...alerts };
+}
+
 // Whole checks ---------------------------------------------------------------------------------------
 
 /** One run of a check as a test writes it: the brands its answer names, in order, and what it cites. */

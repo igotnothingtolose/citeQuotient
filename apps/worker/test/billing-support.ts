@@ -4,7 +4,13 @@ import { createUser, createWorkspace, openPayments, type Tx } from '@cq/db/testi
 import type { PaymentEvent } from '@cq/payments';
 import { fakeProvider } from '@cq/payments/fake';
 import type { EmailMessage, SendOutcome } from '@cq/emails/transport';
-import { billingClockJob, billingJob, billingNoticesJob, billingPapersJob } from '../src/billing/billing';
+import {
+  billingClockJob,
+  billingClosingJob,
+  billingJob,
+  billingNoticesJob,
+  billingPapersJob,
+} from '../src/billing/billing';
 import type { BillingDeps } from '../src/billing/deps';
 import { followPaymentEvent } from '../src/billing/events';
 import { reconcileBilling } from '../src/billing/reconcile';
@@ -66,6 +72,8 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const emails: (EmailMessage & { readonly key: string })[] = [];
   /** What the mail service answers; a test can have it refuse, or be away. */
   const post = { answer: { ok: true, id: null } as SendOutcome };
+  /** The boxes whose Slack tokens were given up. */
+  const slackGivenUp: string[] = [];
   let now = clock;
   const deps: BillingDeps = {
     db: tx,
@@ -88,6 +96,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
       },
       () => now,
     ),
+    giveUpSlack: (tokenBox) => Promise.resolve(slackGivenUp.push(tokenBox) > 0),
     product: { name: 'CiteQuotient' },
     notify: ({ subject, message }) => told.push({ subject, message }),
     now: () => now,
@@ -97,6 +106,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const tick = billingClockJob(deps);
   const papers = billingPapersJob(deps);
   const notices = billingNoticesJob(deps);
+  const closing = billingClosingJob(deps);
   /** The worker's two jobs, one after the other, until neither has anything left to do. */
   const work = async () => {
     for (let round = 0; round < 6; round += 1) {
@@ -199,11 +209,14 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     printer,
     emails,
     post,
+    slackGivenUp,
     look,
     /** Writes and prints the invoices of what was paid. */
     papers,
     /** Sends the emails about plans that are due. */
     notices,
+    /** Deletes the workspaces whose day has come. */
+    closing,
     read,
     ask,
     pay,
