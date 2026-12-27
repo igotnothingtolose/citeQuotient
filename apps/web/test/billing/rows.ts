@@ -3,6 +3,7 @@ import type {
   BillingDetailsRow,
   BillingOfferRow,
   CheckoutRow,
+  CreditNoteRow,
   InvoiceRow,
   InvoiceWords,
   PaymentRow,
@@ -213,5 +214,25 @@ export const invoiceRow = (over: Partial<InvoiceRow> = {}): InvoiceRow => ({
   period_start: at('2026-11-21'),
   period_end: at('2026-12-21'),
   printed_at: '2026-11-21T06:00:09Z',
+  ...over,
+});
+
+export const CREDIT_NOTE_ID = '2d3e4f5a-0000-4000-8000-000000000001';
+
+/** The credit note of ₹5,000 that went back of that invoice, two weeks later. */
+export const creditNoteRow = (over: Partial<CreditNoteRow> = {}): CreditNoteRow => ({
+  id: CREDIT_NOTE_ID,
+  workspace_id: W,
+  invoice_id: INVOICE_ID,
+  number: 'CN/2026-27/0003',
+  issued_on: '2026-12-05',
+  reason: 'Tracking was down for two days',
+  refunded_on: '2026-12-04',
+  net_minor: 423_729,
+  cgst_minor: 0,
+  sgst_minor: 0,
+  igst_minor: 76_271,
+  total_minor: 500_000,
+  printed_at: '2026-12-05T06:00:09Z',
   ...over,
 });

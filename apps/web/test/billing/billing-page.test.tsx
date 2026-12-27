@@ -10,6 +10,7 @@ import {
   DAY_18,
   detailsRow,
   INVOICE_ID,
+  creditNoteRow,
   invoiceRow,
   invoiceWords,
   offerRow,
@@ -214,14 +215,17 @@ describe('the Invoices card (F8-15)', () => {
       ],
       error: null,
     });
+    const note = creditNoteRow({ invoice_id: 'i0', total_minor: 1_179_882 });
+    db.on('credit_notes', 'select', { data: [note], error: null });
     const html = await open();
     expect(rows(html)).toEqual([
       ['INV/2026-27/0142', '21 Nov 2026', '21 Nov – 20 Dec 2026', '₹11,798.82', 'Paid UPI AutoPay'],
       ['INV/2026-27/0098', '21 Nov 2026', '21 Nov – 20 Dec 2026', '₹11,798.82', 'Refunded UPI AutoPay'],
+      ['CN/2026-27/0003', '5 Dec 2026', 'For INV/2026-27/0098', '−₹11,798.82', 'Credit note To UPI AutoPay'],
     ]);
     expect(html).toContain('>INV/2026-27/0142</button>');
     // Nobody is shown an address of a PDF, or a payment, that is not this workspace's.
-    for (const table of ['payments', 'invoices'])
+    for (const table of ['payments', 'invoices', 'credit_notes'])
       expect(db.queriesOn(table, 'select')[0]?.filters).toContainEqual(['eq', 'workspace_id', W]);
   });
 

@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import { PLANS, usageRow } from '../workspaces/plan-rows';
+import { adminPaymentRow, refundRow } from './rows';
 
 const session = vi.hoisted(() => ({ requireConsentedUser: vi.fn(), getSessionUser: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
@@ -68,22 +69,24 @@ const DEAD = {
 
 let db: FakeDb;
 
+/** A founder on a console where nothing has happened yet. */
+function signedInFounder(): void {
+  vi.clearAllMocks();
+  db = fakeDb();
+  server.createClient.mockResolvedValue(db.client);
+  session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
+  db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
+  db.on('plans', 'select', { data: PLANS, error: null });
+  for (const rpc of ['admin_workspaces', 'admin_payments', 'admin_tracking_volume', 'admin_audits'])
+    db.onRpc(rpc, { data: [], error: null });
+}
+
 async function render(): Promise<string> {
   return renderToStaticMarkup(await AdminPage());
 }
 
 describe('/admin', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    db = fakeDb();
-    server.createClient.mockResolvedValue(db.client);
-    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
-    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
-    db.onRpc('admin_workspaces', { data: [], error: null });
-    db.onRpc('admin_tracking_volume', { data: [], error: null });
-    db.onRpc('admin_audits', { data: [], error: null });
-    db.on('plans', 'select', { data: PLANS, error: null });
-  });
+  beforeEach(signedInFounder);
 
   it('asks for a signed-in person, and is not there for anyone but the founders', async () => {
     db.on('platform_admins', 'select', { data: [], error: null });
@@ -191,16 +194,7 @@ describe('/admin: workspaces, pilots and plans (step 07 section 4.6)', () => {
     ...extra,
   });
 
-  beforeEach(() => {
-    vi.clearAllMocks();
-    db = fakeDb();
-    server.createClient.mockResolvedValue(db.client);
-    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
-    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
-    db.on('plans', 'select', { data: PLANS, error: null });
-    db.onRpc('admin_tracking_volume', { data: [], error: null });
-    db.onRpc('admin_audits', { data: [], error: null });
-  });
+  beforeEach(signedInFounder);
 
   it('lists every workspace with its Owner, plan and usage against the limits', async () => {
     db.onRpc('admin_workspaces', {
@@ -265,16 +259,7 @@ describe('/admin: workspaces, pilots and plans (step 07 section 4.6)', () => {
 });
 
 describe('/admin: names that are no brand in any project (step 11 section 4.4; F4-08)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    db = fakeDb();
-    server.createClient.mockResolvedValue(db.client);
-    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
-    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
-    db.on('plans', 'select', { data: PLANS, error: null });
-    for (const rpc of ['admin_workspaces', 'admin_tracking_volume', 'admin_audits'])
-      db.onRpc(rpc, { data: [], error: null });
-  });
+  beforeEach(signedInFounder);
 
   it('lists them by what they are, each to be taken off, with a form that adds one', async () => {
     db.on('global_ignored_names', 'select', {
@@ -306,16 +291,7 @@ describe('/admin: names that are no brand in any project (step 11 section 4.4; F
 });
 
 describe('/admin: the planned tracking volume (step 08 section 7)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    db = fakeDb();
-    server.createClient.mockResolvedValue(db.client);
-    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
-    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
-    db.on('plans', 'select', { data: PLANS, error: null });
-    db.onRpc('admin_workspaces', { data: [], error: null });
-    db.onRpc('admin_audits', { data: [], error: null });
-  });
+  beforeEach(signedInFounder);
 
   const row = (project: string, name: string, weekly: number, daily: number, tracking = true) => ({
     workspace_id: '6f1c2a3b-0000-4000-8000-000000000009',
@@ -355,16 +331,7 @@ describe('/admin: the planned tracking volume (step 08 section 7)', () => {
 });
 
 describe('/admin: instant audits, timed and costed (step 10; Gate 1)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    db = fakeDb();
-    server.createClient.mockResolvedValue(db.client);
-    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
-    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
-    db.on('plans', 'select', { data: PLANS, error: null });
-    db.onRpc('admin_workspaces', { data: [], error: null });
-    db.onRpc('admin_tracking_volume', { data: [], error: null });
-  });
+  beforeEach(signedInFounder);
 
   const audit = (overrides: Record<string, unknown> = {}) => ({
     id: '7a2b3c4d-0000-4000-8000-0000000000b1',
@@ -432,16 +399,7 @@ describe('/admin: instant audits, timed and costed (step 10; Gate 1)', () => {
 });
 
 describe('/admin: the switch for client alerts (step 14 section 7; S14-20)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    db = fakeDb();
-    server.createClient.mockResolvedValue(db.client);
-    session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
-    db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
-    db.on('plans', 'select', { data: PLANS, error: null });
-    for (const rpc of ['admin_workspaces', 'admin_tracking_volume', 'admin_audits'])
-      db.onRpc(rpc, { data: [], error: null });
-  });
+  beforeEach(signedInFounder);
   const card = async () => {
     const html = await render();
     const from = html.indexOf('id="client-alerts"');
@@ -465,5 +423,47 @@ describe('/admin: the switch for client alerts (step 14 section 7; S14-20)', () 
     expect(html).toContain('<b>On</b> since 28 Dec 2026, 09:30 UTC.');
     expect(html).toContain('Turn client alerts off?');
     expect(html).toContain('<input type="hidden" name="on" value=""/>');
+  });
+});
+
+describe('/admin: payments, and giving them back (step 15 section 4.10)', () => {
+  beforeEach(signedInFounder);
+  const card = async () => {
+    const html = await render();
+    const from = html.indexOf('id="payments"');
+    return html.slice(from, html.indexOf('</section>', from));
+  };
+
+  it('shows what was paid and what went back, and offers what is left of it', async () => {
+    db.onRpc('admin_payments', {
+      data: [
+        adminPaymentRow({
+          refunded_minor: 500_000,
+          refunds: [refundRow({ state: 'sent', credit_note: 'CN/2026-27/0003' })],
+        }),
+        adminPaymentRow({ id: 'p2', applied: false, invoice_number: null, plan_runs: false }),
+      ],
+      error: null,
+    });
+    const html = await card();
+    expect(html).toContain('<b>Northlight Digital</b>');
+    expect(html).toContain('INV/2026-27/0142');
+    expect(html).toContain('<b class="num">₹5,000.00</b> · 4 Dec 2026');
+    expect(html).toContain('<span class="mono">CN/2026-27/0003</span>');
+    expect(html).toContain('On its way to the customer');
+    expect(html).toContain('value="6,798.82"');
+    // Money for nothing has no invoice, and no plan to end with it.
+    expect(html).toContain('<span class="tag warn">Paid for nothing</span>');
+    expect(html).toContain('No invoice');
+    expect(html).toContain('value="11,798.82"');
+    expect(html.match(/name="end_plan"/g)).toHaveLength(1);
+    expect(html).not.toContain('Older payments');
+  });
+
+  it('keeps the older ones out of the way, and says when there are none', async () => {
+    expect(await card()).toContain('No payments yet');
+    const many = Array.from({ length: 17 }, (_, index) => adminPaymentRow({ id: `p${index}` }));
+    db.onRpc('admin_payments', { data: many, error: null });
+    expect(await card()).toContain('<summary class="small">Older payments (2)</summary>');
   });
 });

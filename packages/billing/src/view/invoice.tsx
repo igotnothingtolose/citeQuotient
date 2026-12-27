@@ -6,7 +6,8 @@ import { taxLines } from '../tax';
 /**
  * A tax invoice (F8-15, F8-19), as the prototype draws it: the billing page shows it and the PDF service
  * prints it, both from this one component. What GST wants on every invoice is on it (rule 46 of the CGST
- * Rules); our chartered accountant reviews it before launch.
+ * Rules), and on a credit note, which is the same sheet (rule 53). Our chartered accountant reviews both
+ * before launch.
  */
 export function InvoiceView({
   invoice,
@@ -16,7 +17,8 @@ export function InvoiceView({
   /** `h1` where the invoice is the whole page. */
   heading?: 'h1' | 'h4';
 }) {
-  const { number, issuedOn, seller, buyer, sac, description, currency, charge, paidOn, method } = invoice;
+  const { number, issuedOn, seller, buyer, sac, description, currency, charge, paidOn, method, credits } =
+    invoice;
   const amount = (minor: number) => formatMoney(minor, currency);
   const note = exportNote(invoice);
   const abroad = buyer.state === null && !buyer.address.toLowerCase().includes(buyer.country.toLowerCase());
@@ -24,7 +26,7 @@ export function InvoiceView({
     <div className="invoice">
       <div className="ihead">
         <div>
-          <Heading>Tax invoice</Heading>
+          <Heading>{credits ? 'Credit note' : 'Tax invoice'}</Heading>
           <p>
             {number} · {longDay(issuedOn)}
           </p>
@@ -38,7 +40,7 @@ export function InvoiceView({
       </div>
       <div className="iwho">
         <div>
-          <span>Billed to</span>
+          <span>{credits ? 'Credited to' : 'Billed to'}</span>
           <b>{buyer.legalName}</b>
           <p className="ilines">{buyer.address}</p>
           {abroad ? <p>{buyer.country}</p> : null}
@@ -48,6 +50,13 @@ export function InvoiceView({
           <span>Place of supply</span>
           <b>{placeOfSupply(invoice)}</b>
         </div>
+        {credits ? (
+          <div>
+            <span>For the tax invoice</span>
+            <b>{credits.number}</b>
+            <p>of {longDay(credits.issuedOn)}</p>
+          </div>
+        ) : null}
       </div>
       <table>
         <thead>
@@ -73,18 +82,29 @@ export function InvoiceView({
             </tr>
           ))}
           <tr className="tot">
-            <th scope="row">Total</th>
+            <th scope="row">{credits ? 'Total credited' : 'Total'}</th>
             <td className="r">{amount(charge.total)}</td>
           </tr>
         </tbody>
       </table>
       {note ? <p className="inote">{note}</p> : null}
-      <p className="ifoot">
-        Paid {longDay(paidOn)} · {method}. Invoices are numbered in sequence per financial year.
-      </p>
-      <p className="ifoot">
-        Tax payable on reverse charge: no. This invoice is made by computer and needs no signature.
-      </p>
+      {credits ? (
+        <>
+          <p className="ifoot">
+            Given back {longDay(paidOn)} · {method}. Reason: {credits.reason}
+          </p>
+          <p className="ifoot">This credit note is made by computer and needs no signature.</p>
+        </>
+      ) : (
+        <>
+          <p className="ifoot">
+            Paid {longDay(paidOn)} · {method}. Invoices are numbered in sequence per financial year.
+          </p>
+          <p className="ifoot">
+            Tax payable on reverse charge: no. This invoice is made by computer and needs no signature.
+          </p>
+        </>
+      )}
     </div>
   );
 }

@@ -401,6 +401,29 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx, b) => tx`update public.invoices set total_minor = 1 where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.invoices where workspace_id = ${b.workspaceId}`,
   },
+  refunds: {
+    serviceOnly: true,
+    select: (tx, b) => tx`select id, state from public.refunds where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.refunds (workspace_id, payment_id, amount_minor, reason)
+         select p.workspace_id, p.id, 100, 'forged' from public.payments p where p.workspace_id = ${b.workspaceId}`,
+    update: (tx, b) =>
+      tx`update public.refunds set state = 'requested' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.refunds where workspace_id = ${b.workspaceId}`,
+  },
+  credit_notes: {
+    select: (tx, b) => tx`select id, number from public.credit_notes where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.credit_notes (workspace_id, refund_id, invoice_id, financial_year, sequence, number,
+                                          issued_on, reason, refunded_on, net_minor, cgst_minor, sgst_minor,
+                                          igst_minor, total_minor)
+         select i.workspace_id, gen_random_uuid(), i.id, '2026-27', 1, 'CN/2026-27/0001', now(), 'forged', now(),
+                1, 0, 0, 0, 1
+         from public.invoices i where i.workspace_id = ${b.workspaceId}`,
+    update: (tx, b) =>
+      tx`update public.credit_notes set total_minor = 1 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.credit_notes where workspace_id = ${b.workspaceId}`,
+  },
   founding_places: {
     serviceOnly: true,
     select: (tx, b) => tx`select place from public.founding_places where workspace_id = ${b.workspaceId}`,

@@ -3,11 +3,13 @@ import { compareLedger, liveMandates, RECONCILED_FLAG, writeFlag } from '@cq/db/
 import { throwAny } from '../parts';
 import { tellFounders, tellOfFailure, type BillingDeps } from './deps';
 import { followMandate, TOKEN_MINOR } from './mandates';
+import { readRefundsOfNight } from './refunds';
 
 /*
  * The nightly comparison with Razorpay's books (step 15 section 4.2; F8-18): what it says of every mandate
- * that lives, and of every payment of the last days, set beside ours. What we had missed is put right where
- * that is plain, as a renewal that was charged; for the rest the founders are told.
+ * that lives, and of every payment and refund of the last days, set beside ours. What we had missed is put
+ * right where that is plain, as a renewal that was charged or money that was given back there; for the rest
+ * the founders are told.
  */
 
 /** Long enough that a night on which it could not be compared is made up for by the next. */
@@ -37,6 +39,11 @@ export async function reconcileBilling(deps: BillingDeps): Promise<Reconciled | 
 
   const to = new Date(now().getTime() - ON_ITS_WAY_MS);
   const from = new Date(to.getTime() - LOOK_BACK_DAYS * DAY_MS);
+  try {
+    await readRefundsOfNight(deps, provider, { from, to: now() });
+  } catch (error) {
+    errors.push(error);
+  }
   const listed = await provider.listPayments(from, to);
   if (!listed.ok) {
     if (listed.kind !== 'later') await tellOfFailure(deps, 'list its payments', listed);
@@ -82,7 +89,7 @@ export async function reconcileBilling(deps: BillingDeps): Promise<Reconciled | 
     );
   }
 
-  throwAny(errors, 'several mandates could not be read');
+  throwAny(errors, 'several mandates or refunds could not be read');
   const result = {
     mandates: mandates.length,
     payments: payments.length,

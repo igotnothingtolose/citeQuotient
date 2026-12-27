@@ -258,6 +258,32 @@ export async function endPlan(tx: Db, workspaceId: string, sub: Billed, now: Dat
   await audit(tx, workspaceId, null, 'subscription.ended', planDetails(sub));
 }
 
+/**
+ * The money for a plan went back, and the plan goes with it (section 4.10): now, or when the period before is
+ * over if that money was for the next one. `by` is the one of us who decided it.
+ */
+export async function takePlanBack(
+  tx: Db,
+  workspaceId: string,
+  sub: Billed,
+  paidFrom: Date,
+  by: string | null,
+  now: Date,
+): Promise<void> {
+  const ahead = paidFrom > now;
+  const paidUntil = ahead ? paidFrom : sub.period_start;
+  await changeSubscription(
+    tx,
+    workspaceId,
+    { paid_until: iso(paidUntil), cancel_at_period_end: true, ...NO_CHANGE_WAITS },
+    now,
+  );
+  if (!ahead) return endPlan(tx, workspaceId, { ...sub, paid_until: paidUntil }, now);
+  await giveUpMandate(tx, workspaceId, now);
+  const details = { access_until: iso(paidUntil), refunded: true };
+  await audit(tx, workspaceId, by, 'subscription.cancelled', details);
+}
+
 /** Where a workspace's invoices are made out to and from, which decides their tax. */
 export interface PlaceRow {
   readonly country: string;

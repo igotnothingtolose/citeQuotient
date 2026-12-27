@@ -24,6 +24,10 @@
   color: #fff;
   border-color: #2b3a33;
 }
+/* Holds the hidden "Actions" headings of its table, which would widen the whole page on a phone. */
+.console .scroll {
+  position: relative;
+}
 .console .warnnum {
   color: var(--warn);
 }

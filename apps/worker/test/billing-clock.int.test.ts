@@ -473,7 +473,9 @@ describe('the nightly comparison with the provider’s books (section 4.2, F8-18
       });
       provider.pay(token.ok ? token.value.id : '', FIRST_DAY);
       const [{ id: refunded } = { id: '' }] = await payments();
-      await provider.refund({ reference: 'by-hand', paymentId: refunded, amountMinor: STARTER });
+      // Half of it went back on their site and is taken into our books, which say of the rest what is wrong.
+      provider.refundThere(refunded, 500_000);
+      await tx`update public.payments set refunded_minor = 100000 where provider_payment_id = ${refunded}`;
       const lost = 'pay_OursAlone00001';
       await tx`
         insert into public.payments
@@ -493,7 +495,7 @@ describe('the nightly comparison with the provider’s books (section 4.2, F8-18
         },
         {
           subject: `refund ${refunded}`,
-          message: `Razorpay gave back ₹11,798.82 of payment ${refunded}, and our books say ₹0.00`,
+          message: `Razorpay gave back ₹5,000.00 of payment ${refunded}, and our books say ₹6,000.00`,
         },
         {
           subject: `missing ${lost}`,
@@ -505,7 +507,7 @@ describe('the nightly comparison with the provider’s books (section 4.2, F8-18
 
       // A founder gave the stray payment back at Razorpay, and settled what they were told.
       await tx`update public.ops_alerts set resolved_at = now() where kind = 'billing'`;
-      await provider.refund({ reference: 'stray', paymentId: unknown!, amountMinor: 50_000 });
+      provider.refundThere(unknown!, 50_000);
       expect(await reconcile()).toMatchObject({ differences: 2 });
       expect(told.filter(({ subject }) => subject === unknown)).toHaveLength(1);
     });

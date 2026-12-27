@@ -143,9 +143,12 @@ export type RefundState = 'pending' | 'done' | 'failed';
 
 export interface Refund {
   readonly id: string;
+  /** Ours, as it was asked for; null for one that somebody made on the provider's own site. */
+  readonly reference: string | null;
   readonly paymentId: string;
   readonly state: RefundState;
   readonly amountMinor: number;
+  readonly createdAt: Date;
 }
 
 export interface RefundRequest {
@@ -153,6 +156,11 @@ export interface RefundRequest {
   readonly reference: string;
   readonly paymentId: string;
   readonly amountMinor: number;
+}
+
+export interface Between {
+  readonly from: Date;
+  readonly to: Date;
 }
 
 export interface PaymentProvider {
@@ -170,5 +178,6 @@ export interface PaymentProvider {
   /** Every payment the account took between two moments, for the nightly comparison with ours. */
   listPayments(from: Date, to: Date): Promise<Answer<readonly Payment[]>>;
   refund(request: RefundRequest): Promise<Answer<Refund>>;
-  readRefund(paymentId: string, refundId: string): Promise<Answer<Refund>>;
+  /** Every refund of a payment, or of the whole account between two moments, whoever made it. */
+  listRefunds(of: string | Between): Promise<Answer<readonly Refund[]>>;
 }

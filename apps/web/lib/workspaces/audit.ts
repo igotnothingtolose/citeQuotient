@@ -212,10 +212,13 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
     }
     case 'subscription.change_dropped':
       return `${actor} chose to stay on ${planWords(details)}`;
-    case 'subscription.cancelled':
+    case 'subscription.cancelled': {
+      // With the money for the next period given back: our doing, not the Owner's.
+      const by = details.refunded === true ? OUR_TEAM : actor;
       return typeof details.access_until === 'string'
-        ? `${actor} cancelled the plan; its last day is ${lastDayWords(details.access_until)}`
-        : `${actor} cancelled the plan`;
+        ? `${by} cancelled the plan; its last day is ${lastDayWords(details.access_until)}`
+        : `${by} cancelled the plan`;
+    }
     case 'subscription.kept':
       return `${actor} kept the plan after cancelling it`;
     // What a payment did. A renewal has no actor when a saved method or a link of ours paid for it.
@@ -236,6 +239,12 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return `${actor} changed how the renewals are paid`;
     case 'invoice.issued':
       return `Invoice ${textOf(details.number, 'for a payment')} was issued`;
+    case 'payment.refunded':
+      return typeof details.invoice === 'string'
+        ? `${OUR_TEAM} gave back money paid on invoice ${details.invoice}`
+        : `${OUR_TEAM} gave back a payment`;
+    case 'credit_note.issued':
+      return `Credit note ${textOf(details.number, '')} was issued for invoice ${textOf(details.invoice, '')}`;
     case 'subscription.payment_failed':
       return `The renewal of ${planWords(details)} was not paid`;
     // What time did (section 4.8, and the end of a founding price in 4.5).

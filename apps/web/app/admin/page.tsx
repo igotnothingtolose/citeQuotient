@@ -19,7 +19,6 @@ import { Logo, PRODUCT } from '@cq/ui';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { ReactNode } from 'react';
 import { fetchAlertSwitch } from '../../lib/admin/alerts';
 import { AUDITS_LISTED, fetchAuditLog, type AuditLine, type AuditLog } from '../../lib/admin/audits';
 import { fetchGlobalNames, type GlobalNameGroup } from '../../lib/admin/ignored';
@@ -38,6 +37,7 @@ import {
   type Pause,
   type SnapshotHealth,
 } from '../../lib/admin/ops';
+import { fetchAdminPayments } from '../../lib/admin/payments';
 import { DAILY_CHECK_WORDS, fetchTrackingVolume, type VolumeView } from '../../lib/admin/volume';
 import { customLimitsLine, fetchAdminWorkspaces, type AdminWorkspace } from '../../lib/admin/workspaces';
 import { auditCost } from '../../lib/audits/cost';
@@ -59,7 +59,9 @@ import { Empty, Notice, PageHead } from '../(app)/shell/parts';
 import '../(app)/shell.css';
 import { clientAlertsAction, deadLetterAction, resolveAlertAction, resumeSubmissionsAction } from './actions';
 import './admin.css';
+import { Card, Stat } from './cards';
 import { GlobalNames } from './ignored-names';
+import { Payments } from './payments-card';
 import { ExtendDialog, PilotForm, PlanDialog, type PlanChoice } from './workspace-forms';
 
 export const metadata: Metadata = { title: 'Internal console' };
@@ -67,40 +69,6 @@ export const metadata: Metadata = { title: 'Internal console' };
 const MINUTES = MONITOR_EVERY_SECONDS / 60;
 /** The part of a dead letter's job data the page prints; the rest is cut. */
 const DATA_SHOWN = 4000;
-
-function Card({
-  title,
-  sub,
-  id,
-  children,
-}: {
-  title: string;
-  sub?: ReactNode;
-  id?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="card" id={id}>
-      <div className="card-h">
-        <div className="t">
-          <h3>{title}</h3>
-          {sub ? <p>{sub}</p> : null}
-        </div>
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function Stat({ k, v, d }: { k: string; v: ReactNode; d: ReactNode }) {
-  return (
-    <div className="stat">
-      <div className="k">{k}</div>
-      <div className="v num">{v}</div>
-      <div className="d">{d}</div>
-    </div>
-  );
-}
 
 /** A count from the snapshot; a dash when the snapshot does not say. */
 function Count({ value, warn = false }: { value: number | null; warn?: boolean }) {
@@ -972,18 +940,20 @@ function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
  * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
  * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
- * section 4.6); every instant audit with its times and cost (step 10); and the names no project counts
- * as a brand (step 11). Only the people in `platform_admins` see it; to anyone else it does not exist.
+ * section 4.6); what was paid, and giving it back (step 15); every instant audit with its times and cost
+ * (step 10); and the names no project counts as a brand (step 11). Only the people in `platform_admins` see
+ * it; to anyone else it does not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
   const now = new Date();
-  const [view, workspaces, plans, volume, audits, ignored, clientAlerts] = await Promise.all([
+  const [view, workspaces, plans, payments, volume, audits, ignored, clientAlerts] = await Promise.all([
     fetchOpsView(supabase, now),
     fetchAdminWorkspaces(supabase),
     fetchPlans(supabase),
+    fetchAdminPayments(supabase),
     fetchTrackingVolume(supabase),
     fetchAuditLog(supabase),
     fetchGlobalNames(supabase),
@@ -999,6 +969,9 @@ export default async function AdminPage() {
         <span className="grow">Our team only. Customers never see this.</span>
         <a href="#workspaces" className="btn sm">
           Workspaces
+        </a>
+        <a href="#payments" className="btn sm">
+          Payments
         </a>
         <a href="#volume" className="btn sm">
           Volume
@@ -1052,6 +1025,7 @@ export default async function AdminPage() {
           <DeadLetters view={view} />
           <ClientAlerts since={clientAlerts?.since ?? null} />
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
+          <Payments payments={payments} />
           <Volume volume={volume} />
           <Audits log={audits} />
           <IgnoredNames groups={ignored} />

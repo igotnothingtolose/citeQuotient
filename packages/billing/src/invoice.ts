@@ -1,15 +1,17 @@
 import type { Day } from './dates';
 import { stateName } from './gstin';
 import type { Currency } from './money';
+import { DOCUMENT_SERIES } from './numbers';
 import { EXPORT_WORDING, type Taxed } from './tax';
 
 /**
- * A tax invoice as plain data (F8-09, F8-10, F8-15): what the app shows and the PDF service prints. All of it
- * is frozen on the day it is issued, so it reads the same in ten years as it does today, whatever becomes of
- * the workspace, of our own details or of the prices.
+ * A tax invoice as plain data (F8-09, F8-10, F8-15), or the credit note that takes an amount of one back:
+ * what the app shows and the PDF service prints. All of it is frozen on the day it is issued, so it reads
+ * the same in ten years as it does today, whatever becomes of the workspace, of our own details or of the
+ * prices.
  */
 export interface InvoiceDocument {
-  /** "INV/2026-27/0142". */
+  /** "INV/2026-27/0142", "CN/2026-27/0001". */
   readonly number: string;
   readonly issuedOn: Day;
   readonly seller: {
@@ -34,10 +36,14 @@ export interface InvoiceDocument {
   readonly lut: string | null;
   readonly description: string;
   readonly currency: Currency;
+  /** What was paid; on a credit note, what is given back. */
   readonly charge: Taxed;
+  /** When it was paid, or given back. */
   readonly paidOn: Day;
   /** "Visa card ending 4366". */
   readonly method: string;
+  /** What makes it a credit note: the invoice it is about, and why. Null on an invoice. */
+  readonly credits: { readonly number: string; readonly issuedOn: Day; readonly reason: string } | null;
 }
 
 /**
@@ -46,8 +52,13 @@ export interface InvoiceDocument {
  */
 export const invoicePrintPath = (token: string): string => `/i/${token}`;
 
+/** "Invoice INV/2026-27/0142", "Credit note CN/2026-27/0001". */
+export const documentTitle = (number: string): string =>
+  `${number.startsWith(DOCUMENT_SERIES.credit_note) ? 'Credit note' : 'Invoice'} ${number}`;
+
 /** "Invoice INV-2026-27-0142.pdf": what its PDF is saved as. */
-export const invoiceFileName = (number: string): string => `Invoice ${number.replaceAll('/', '-')}.pdf`;
+export const documentFileName = (number: string): string =>
+  `${documentTitle(number).replaceAll('/', '-')}.pdf`;
 
 /** "Maharashtra (27)"; for an export the country it goes to, which its invoice has to name. */
 export const placeOfSupply = ({ buyer }: Pick<InvoiceDocument, 'buyer'>): string =>

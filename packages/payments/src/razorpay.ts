@@ -1,6 +1,7 @@
 import { CURRENCIES, isMinor, type Currency, type Interval } from '@cq/billing';
 import type {
   Answer,
+  Between,
   Charge,
   LinkState,
   Mandate,
@@ -163,7 +164,9 @@ function readLinkOf(entity: Fields): PaymentLink | null {
 function readRefundOf(entity: Fields): Refund | null {
   const [id, paymentId] = [textOf(entity.id), textOf(entity.payment_id)];
   const [state, amountMinor] = [REFUNDS[textOf(entity.status) ?? ''], minorOf(entity.amount)];
-  return id && paymentId && state && amountMinor !== null ? { id, paymentId, state, amountMinor } : null;
+  const createdAt = timeOf(entity.created_at);
+  if (!id || !paymentId || !state || amountMinor === null || !createdAt) return null;
+  return { id, reference: textOf(entity.receipt), paymentId, state, amountMinor, createdAt };
 }
 
 function readPage(entity: Fields): Answer<PaymentPage> {
@@ -254,6 +257,33 @@ export function razorpay(
     return answer.ok ? readable(readLinkOf(answer.value)) : answer;
   };
 
+  /** A whole list, page by page. `read` gives null for what it cannot read, and undefined to leave it out. */
+  async function every<T>(
+    path: string,
+    between: Between | null,
+    read: (item: Fields) => T | null | undefined,
+  ): Promise<Answer<readonly T[]>> {
+    const list: T[] = [];
+    for (let page = 0; page < MAX_PAGES; page += 1) {
+      const answer = await call('GET', path, {
+        query: {
+          ...(between ? { from: String(seconds(between.from)), to: String(seconds(between.to)) } : {}),
+          count: String(PAGE),
+          skip: String(page * PAGE),
+        },
+      });
+      if (!answer.ok) return answer;
+      const items = listOf(answer.value.items);
+      for (const item of items) {
+        const each = read(item);
+        if (each === null) return UNREADABLE;
+        if (each !== undefined) list.push(each);
+      }
+      if (items.length < PAGE) return { ok: true, value: list };
+    }
+    return failure('refused', `more than ${PAGE * MAX_PAGES} at once`);
+  }
+
   return {
     async createPrice({ currency, amountMinor, interval, name }) {
       const answer = await call('POST', '/plans', {
@@ -343,30 +373,11 @@ export function razorpay(
       return answer.ok ? readable(readPaymentOf(answer.value)) : answer;
     },
 
-    async listPayments(from, to) {
-      const payments: Payment[] = [];
-      for (let page = 0; page < MAX_PAGES; page += 1) {
-        const answer = await call('GET', '/payments', {
-          query: {
-            from: String(seconds(from)),
-            to: String(seconds(to)),
-            count: String(PAGE),
-            skip: String(page * PAGE),
-          },
-        });
-        if (!answer.ok) return answer;
-        const items = listOf(answer.value.items);
-        for (const item of items) {
-          // Money in a currency we do not sell in is some other business of the account's.
-          if (currencyOf(item.currency) === null) continue;
-          const payment = readPaymentOf(item);
-          if (!payment) return UNREADABLE;
-          payments.push(payment);
-        }
-        if (items.length < PAGE) return { ok: true, value: payments };
-      }
-      return failure('refused', `more than ${PAGE * MAX_PAGES} payments at once`);
-    },
+    listPayments: (from, to) =>
+      // Money in a currency we do not sell in is some other business of the account's.
+      every('/payments', { from, to }, (item) =>
+        currencyOf(item.currency) === null ? undefined : readPaymentOf(item),
+      ),
 
     async refund({ reference, paymentId, amountMinor }) {
       const answer = await call('POST', `${at('payments', paymentId)}/refund`, {
@@ -376,9 +387,9 @@ export function razorpay(
       return answer.ok ? readable(readRefundOf(answer.value)) : answer;
     },
 
-    async readRefund(paymentId, refundId) {
-      const answer = await call('GET', `${at('payments', paymentId)}${at('refunds', refundId)}`);
-      return answer.ok ? readable(readRefundOf(answer.value)) : answer;
-    },
+    listRefunds: (of) =>
+      typeof of === 'string'
+        ? every(`${at('payments', of)}/refunds`, null, readRefundOf)
+        : every('/refunds', of, readRefundOf),
   };
 }

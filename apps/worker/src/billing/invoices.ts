@@ -1,27 +1,46 @@
-import { invoicePdfObjectKey } from '@cq/adapters';
-import { invoicePrintPath } from '@cq/billing';
+import { documentPdfObjectKey } from '@cq/adapters';
+import { documentTitle, invoicePrintPath } from '@cq/billing';
 import {
-  claimInvoicePrint,
-  INVOICE_PRINTS,
+  claimDocumentPrint,
+  DOCUMENT_PRINTS,
+  issueCreditNote,
   issueInvoice,
-  saveInvoicePrint,
+  saveDocumentPrint,
+  uncreditedRefunds,
   uninvoicedPayments,
 } from '@cq/db/pipeline';
 import { tellFounders, type BillingDeps } from './deps';
 
 /*
  * Our tax invoices (step 15 section 4.3; F8-09, F8-10, F8-15): one for each payment, seconds after it, and
- * its PDF, which the PDF service prints from the page that shows it.
+ * its PDF, which the PDF service prints from the page that shows it. A refund gets a credit note likewise.
  */
 
-const INVOICES_PER_LOOK = 50;
+const DOCUMENTS_PER_LOOK = 50;
 const PRINTS_PER_LOOK = 5;
 
-/** Writes the invoices that payments wait for. What keeps one waiting, we hear of once. */
-export async function issueInvoices(deps: BillingDeps, errors: unknown[]): Promise<number> {
+/** Writes the invoices that payments wait for, then the credit notes of refunds; how many. */
+export async function issueDocuments(deps: BillingDeps, errors: unknown[]): Promise<number> {
+  const invoices = await issueInvoices(deps, errors);
+  return invoices + (await issueCreditNotes(deps, errors));
+}
+
+async function issueCreditNotes({ db, now }: BillingDeps, errors: unknown[]): Promise<number> {
+  let issued = 0;
+  for (const refundId of await uncreditedRefunds(db, DOCUMENTS_PER_LOOK))
+    try {
+      if (await issueCreditNote(db, refundId, now())) issued += 1;
+    } catch (error) {
+      errors.push(error);
+    }
+  return issued;
+}
+
+/** What keeps an invoice waiting, we hear of once. */
+async function issueInvoices(deps: BillingDeps, errors: unknown[]): Promise<number> {
   const { db, now } = deps;
   let issued = 0;
-  for (const { paymentId, waits } of await uninvoicedPayments(db, now(), INVOICES_PER_LOOK)) {
+  for (const { paymentId, waits } of await uninvoicedPayments(db, now(), DOCUMENTS_PER_LOOK)) {
     if (waits === 'seller') {
       await tellFounders(deps, 'invoice seller', 'Invoices wait for our own details: enter them on /admin');
     } else if (waits === 'lut') {
@@ -48,25 +67,27 @@ export async function issueInvoices(deps: BillingDeps, errors: unknown[]): Promi
   return issued;
 }
 
-/** Prints the invoices without a PDF, one after another: the service prints one page at a time. */
-export async function printInvoices(deps: BillingDeps, errors: unknown[]): Promise<number> {
+/** Prints what has no PDF yet, one after another: the service prints one page at a time. */
+export async function printDocuments(deps: BillingDeps, errors: unknown[]): Promise<number> {
   const { db, files, print, now } = deps;
   if (print === null) return 0;
   let printed = 0;
   for (let count = 0; count < PRINTS_PER_LOOK; count += 1) {
-    const job = await claimInvoicePrint(db, now());
+    const job =
+      (await claimDocumentPrint(db, 'invoice', now())) ??
+      (await claimDocumentPrint(db, 'credit_note', now()));
     if (job === null) break;
     try {
       const pdf = await print(invoicePrintPath(job.token));
-      await files.putFile(invoicePdfObjectKey(job.id), pdf, 'application/pdf');
-      if (await saveInvoicePrint(db, job, now())) printed += 1;
+      await files.putFile(documentPdfObjectKey(job.kind, job.id), pdf, 'application/pdf');
+      if (await saveDocumentPrint(db, job, now())) printed += 1;
     } catch (error) {
       errors.push(error);
-      if (job.attempt === INVOICE_PRINTS)
+      if (job.attempt === DOCUMENT_PRINTS)
         await tellFounders(
           deps,
           `print ${job.number}`,
-          `Invoice ${job.number} could not be printed ${INVOICE_PRINTS} times, so its customer has no PDF of it; it is tried again every hour`,
+          `${documentTitle(job.number)} could not be printed ${DOCUMENT_PRINTS} times, so its customer has no PDF of it; it is tried again every hour`,
           { number: job.number },
         );
     }

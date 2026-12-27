@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
   checkGstin,
   chargeWords,
+  creditFor,
+  documentFileName,
   documentNumber,
+  documentTitle,
   exportNote,
   periodFrom,
   placeOfSupply,
@@ -57,6 +60,7 @@ const STARTER: InvoiceDocument = {
   charge: taxOn(999_900, inMaharashtra),
   paidOn: '2026-12-21',
   method: 'UPI AutoPay',
+  credits: null,
 };
 const KETTLE: InvoiceDocument = {
   ...STARTER,
@@ -167,6 +171,61 @@ describe('an invoice', () => {
     // The sample's registration numbers are ones that could exist.
     expect(checkGstin(STARTER.seller.gstin)).toMatchObject({ ok: true, stateCode: '09' });
     expect(checkGstin(STARTER.buyer.gstin!)).toMatchObject({ ok: true, stateCode: '27' });
+  });
+});
+
+describe('a credit note', () => {
+  const note: InvoiceDocument = {
+    ...STARTER,
+    number: documentNumber('credit_note', '2027-01-05', 1),
+    issuedOn: '2027-01-05',
+    charge: creditFor(STARTER.charge, 0, 500_000),
+    paidOn: '2027-01-04',
+    credits: { number: STARTER.number, issuedOn: STARTER.issuedOn, reason: 'Agreed with the customer' },
+  };
+
+  it('is the invoice’s sheet with the amount given back, and names the invoice (rule 53)', () => {
+    expect(read(note)).toEqual([
+      'Credit note',
+      'CN/2026-27/0001 · 5 Jan 2027',
+      'Example Software Private Limited',
+      '1 Example Road',
+      'Lucknow 226001, Uttar Pradesh',
+      'GSTIN 09AAMCA7316R1ZW',
+      'billing@example.com',
+      'Credited to',
+      'Northlight Digital LLP',
+      '4 Example Lane',
+      'Pune 411045, Maharashtra',
+      'GSTIN 27AAKFN4821M1ZV',
+      'Place of supply',
+      'Maharashtra (27)',
+      'For the tax invoice',
+      'INV/2026-27/0142',
+      'of 21 Dec 2026',
+      'Description',
+      'Amount',
+      'Agency Starter, 21 Dec 2026 – 20 Jan 2027',
+      'SAC 998314',
+      '₹4,237.29',
+      'IGST at 18%',
+      '₹762.71',
+      'Total credited',
+      '₹5,000.00',
+      'Given back 4 Jan 2027 · UPI AutoPay. Reason: Agreed with the customer',
+      'This credit note is made by computer and needs no signature.',
+    ]);
+  });
+
+  it('is called one in its title and in the name of its PDF', () => {
+    expect([STARTER, note].map(({ number }) => documentTitle(number))).toEqual([
+      'Invoice INV/2026-27/0142',
+      'Credit note CN/2026-27/0001',
+    ]);
+    expect([STARTER, note].map(({ number }) => documentFileName(number))).toEqual([
+      'Invoice INV-2026-27-0142.pdf',
+      'Credit note CN-2026-27-0001.pdf',
+    ]);
   });
 });
 

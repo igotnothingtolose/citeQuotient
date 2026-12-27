@@ -3348,7 +3348,7 @@ export const payments = pgTable(
  * Our tax invoices (F8-09, F8-15), numbered in sequence within a financial year without a gap: one for every
  * payment that paid for something. Who sold to whom is written on each as it was that day, so an invoice
  * reads the same later on, whatever changed since. Like the payments it outlives the workspace, and only
- * its printing is ever written to it afterwards.
+ * its printing is ever written to it afterwards. The same goes for the refunds and credit notes below.
  */
 export const invoices = pgTable(
   'invoices',
@@ -3425,6 +3425,125 @@ export const invoices = pgTable(
       sql`case ${t.tax_treatment} when 'cgst_sgst' then ${t.igst_minor} = 0 and ${t.cgst_minor} = ${t.sgst_minor} and ${t.cgst_minor} >= 0 when 'igst' then ${t.cgst_minor} = 0 and ${t.sgst_minor} = 0 and ${t.igst_minor} >= 0 else ${t.cgst_minor} = 0 and ${t.sgst_minor} = 0 and ${t.igst_minor} = 0 end`,
     ),
     check('invoices_printing', sql`${t.printed_at} is null or ${t.print_token} is null`),
+  ],
+);
+
+export const refundState = pgEnum('refund_state', ['requested', 'sent', 'done', 'refused', 'returned']);
+
+/**
+ * Money that goes back (step 15 section 4.10; F8-17). One of us decides it on /admin, and the worker asks the
+ * provider for it: it is `sent` once the provider has taken it on, which is when our books count it, and
+ * `done` once it has reached the customer's bank. The provider may also refuse it, and then nothing was given
+ * back; or the bank may return it, and then the money is still owed. One that somebody made on the provider's
+ * own site is entered here as well.
+ */
+export const refunds = pgTable(
+  'refunds',
+  {
+    /** Our reference at the provider, which gives back once for each. */
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    payment_id: uuid()
+      .notNull()
+      .references(() => payments.id, { onDelete: 'restrict' }),
+    /** In the payment's currency, tax included. */
+    amount_minor: bigint({ mode: 'number' }).notNull(),
+    /** The credit note gives it. */
+    reason: text().notNull(),
+    /** The plan that was paid for ends with it. */
+    ends_plan: boolean().notNull().default(false),
+    /** Null for one that was made on the provider's site. */
+    requested_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    requested_at: at().notNull().defaultNow(),
+    state: refundState().notNull().default('requested'),
+    /** When the provider was last asked for it, and how often. */
+    asked_at: at(),
+    attempts: smallint().notNull().default(0),
+    provider_refund_id: text(),
+    sent_at: at(),
+    settled_at: at(),
+    /** Why it was refused or returned, or why the provider has not answered yet. */
+    error: text(),
+  },
+  (t) => [
+    uniqueIndex('refunds_provider_refund_key').on(t.provider_refund_id),
+    // One at a time, so nobody gives the same money back twice while the first is on its way.
+    uniqueIndex('refunds_requested_key')
+      .on(t.payment_id)
+      .where(sql`${t.state} = 'requested'`),
+    index('refunds_payment_idx').on(t.payment_id),
+    index('refunds_requested_by_idx').on(t.requested_by),
+    index('refunds_sent_idx')
+      .on(t.sent_at)
+      .where(sql`${t.state} = 'sent'`),
+    check('refunds_amount', sql`${t.amount_minor} > 0`),
+    check('refunds_reason', sql`char_length(btrim(${t.reason})) between 1 and 200`),
+    check(
+      'refunds_sent',
+      sql`(${t.state} in ('sent', 'done', 'returned')) = (${t.sent_at} is not null) and (${t.sent_at} is null) = (${t.provider_refund_id} is null)`,
+    ),
+    check(
+      'refunds_settled',
+      sql`(${t.state} in ('done', 'refused', 'returned')) = (${t.settled_at} is not null)`,
+    ),
+    check(
+      'refunds_error',
+      sql`char_length(${t.error}) between 1 and 300 and (${t.state} not in ('refused', 'returned') or ${t.error} is not null)`,
+    ),
+  ],
+);
+
+/**
+ * Our credit notes (F8-09, F8-17): one for each refund of a payment that has an invoice, numbered in a series
+ * of their own. The parties, the service and the currency are the invoice's.
+ */
+export const creditNotes = pgTable(
+  'credit_notes',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    refund_id: uuid()
+      .notNull()
+      .references(() => refunds.id, { onDelete: 'restrict' }),
+    invoice_id: uuid()
+      .notNull()
+      .references(() => invoices.id, { onDelete: 'restrict' }),
+    financial_year: text().notNull(),
+    sequence: integer().notNull(),
+    /** `CN/2026-27/0001`. */
+    number: text().notNull(),
+    issued_on: date({ mode: 'string' }).notNull(),
+    reason: text().notNull(),
+    refunded_on: date({ mode: 'string' }).notNull(),
+    net_minor: bigint({ mode: 'number' }).notNull(),
+    cgst_minor: bigint({ mode: 'number' }).notNull(),
+    sgst_minor: bigint({ mode: 'number' }).notNull(),
+    igst_minor: bigint({ mode: 'number' }).notNull(),
+    total_minor: bigint({ mode: 'number' }).notNull(),
+    /** As on an invoice. */
+    printed_at: at(),
+    print_token: text(),
+    print_claimed_at: at(),
+    print_attempts: smallint().notNull().default(0),
+    created_at: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('credit_notes_refund_key').on(t.refund_id),
+    uniqueIndex('credit_notes_sequence_key').on(t.financial_year, t.sequence),
+    index('credit_notes_invoice_idx').on(t.invoice_id),
+    index('credit_notes_workspace_idx').on(t.workspace_id, t.issued_on),
+    index('credit_notes_to_print_idx')
+      .on(t.created_at)
+      .where(sql`${t.printed_at} is null`),
+    check(
+      'credit_notes_number',
+      sql`${t.sequence} between 1 and 9999 and ${t.financial_year} ~ '^20[0-9]{2}-[0-9]{2}$' and ${t.number} = 'CN/' || ${t.financial_year} || '/' || lpad(${t.sequence}::text, 4, '0')`,
+    ),
+    check(
+      'credit_notes_total',
+      sql`${t.net_minor} > 0 and least(${t.cgst_minor}, ${t.igst_minor}) = 0 and greatest(${t.cgst_minor}, ${t.igst_minor}) >= 0 and ${t.sgst_minor} = ${t.cgst_minor} and ${t.total_minor} = ${t.net_minor} + ${t.cgst_minor} + ${t.sgst_minor} + ${t.igst_minor}`,
+    ),
+    check('credit_notes_printing', sql`${t.printed_at} is null or ${t.print_token} is null`),
   ],
 );
 
