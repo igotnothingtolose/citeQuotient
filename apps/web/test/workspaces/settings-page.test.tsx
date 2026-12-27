@@ -60,6 +60,7 @@ describe('Settings', () => {
     expect(html).toContain('Tracking, audits, reports and alerts stop today');
     expect(html).toContain('a paid plan is not renewed');
     expect(html).toContain('Only our invoices to you and the audit log are kept.');
+    expect(html).toContain('you can download a copy of your data on the billing page');
   });
 
   it('names the client a change was made for', async () => {

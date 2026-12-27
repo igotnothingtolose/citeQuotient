@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { PlanStandingRow, PlanUsageRow } from '../../lib/supabase/database';
+import type { DataExportRow, PlanStandingRow, PlanUsageRow } from '../../lib/supabase/database';
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import { NO_PLAN, PLANS, usageRow } from '../workspaces/plan-rows';
@@ -29,6 +29,7 @@ vi.mock('../../app/(app)/actions', () => ({
   cancelPlanAction: vi.fn(),
   keepPlanAction: vi.fn(),
   saveBillingDetailsAction: vi.fn(),
+  requestExportAction: vi.fn(),
 }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
@@ -80,9 +81,12 @@ const meter = (label: string, used: string, share: number, words: string, tone =
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllEnvs();
 });
 beforeEach(() => {
   vi.clearAllMocks();
+  // Where the workers' files are read: a folder on this computer.
+  vi.stubEnv('NODE_ENV', 'development');
   vi.useFakeTimers({ now: DAY_18, toFake: ['Date'] });
   db = fakeDb();
   server.createClient.mockResolvedValue(db.client);
@@ -239,6 +243,87 @@ describe('the Invoices card (F8-15)', () => {
     expect(html).toContain('<h1>Choose a plan</h1>');
     expect(html).toContain('INV/2026-27/0142');
     expect(html).not.toContain(INVOICE_ID);
+  });
+});
+
+describe('the copy of its data (F8-13, SP-33)', () => {
+  const copy = (over: Partial<DataExportRow> | null) =>
+    db.on('data_exports', 'select', {
+      data: over && {
+        workspace_id: W,
+        id: '5e6f7a8b-0000-4000-8000-000000000001',
+        requested_at: '2026-12-08T05:50:00Z',
+        state: 'ready',
+        finished_at: '2026-12-08T05:52:00Z',
+        bytes: 1_437_000,
+        ...over,
+      },
+      error: null,
+    });
+  /** The cancel dialog, and the card. */
+  const parts = (html: string) => {
+    const dialog = html.slice(html.indexOf('Cancel your plan'));
+    return [
+      dialog.slice(0, dialog.indexOf('</dialog>')),
+      html.slice(html.indexOf('id="your-data"')),
+    ] as const;
+  };
+  beforeEach(() => {
+    signedIn();
+    usage(starterUsage());
+    db.on('subscriptions', 'select', { data: [paidRow()], error: null });
+    copy(null);
+  });
+
+  it('is asked for in the cancel dialog, as in the prototype, and on the page', async () => {
+    const [dialog, card] = parts(await open());
+    expect(dialog).toContain('export every project’s metrics, prompts and fixes as CSV, with your reports.');
+    expect(dialog).toContain('Raw answers stay in the app and in reports.');
+    expect(dialog).toContain('Everything is kept for 30 days after the plan ends.');
+    for (const part of [dialog, card])
+      expect(part).toMatch(/<button type="submit"[^>]*>.*Export data<\/button>/);
+    expect(card).toContain('<h3>Your data</h3>');
+  });
+
+  it('is waited for, then downloaded, then gone', async () => {
+    copy({ state: 'requested', finished_at: null, bytes: null });
+    for (const part of parts(await open())) {
+      expect(part).toMatch(
+        /<button type="button"[^>]*disabled=""[^>]*>.*Preparing(?: your data)?…<\/button>/,
+      );
+      expect(part).not.toContain('Export data');
+    }
+    copy({});
+    const ready = await open();
+    for (const part of parts(ready))
+      expect(part).toMatch(new RegExp(`<a class="btn" href="/api/workspaces/${W}/export">.*Download data`));
+    expect(ready).toContain('Download data (1.4 MB)</a>');
+    expect(ready).toContain('Make a new one');
+    expect(ready).toContain('<time dateTime="2026-12-15T05:52:00.000Z">15 Dec 2026</time>');
+    copy({ finished_at: '2026-12-01T05:59:00Z' });
+    expect(parts(await open())[1]).toContain('Export data');
+    copy({ state: 'failed', bytes: null });
+    const [, card] = parts(await open());
+    expect(card).toContain('The last copy could not be made, and we have been told.');
+    expect(card).toContain('Try again');
+  });
+
+  it('is there after the plan has ended, when it is needed most', async () => {
+    const closes_at = at('2027-01-28');
+    usage(starterUsage({ ended: true, status: 'cancelled', closes_at }));
+    db.on('subscriptions', 'select', { data: [paidRow({ status: 'cancelled', closes_at })], error: null });
+    const html = await open();
+    expect(html).toContain('<h1>Choose a plan</h1>');
+    expect(html.slice(html.indexOf('id="your-data"'))).toContain('Export data');
+  });
+
+  it('is not offered by a server that cannot read our storage', async () => {
+    vi.stubEnv('NODE_ENV', 'test');
+    const html = await open();
+    expect(html).not.toContain('Export data');
+    expect(html).not.toContain('id="your-data"');
+    expect(html).toContain('it is kept for 30 days after the plan ends.');
+    expect(db.queriesOn('data_exports', 'select')).toEqual([]);
   });
 });
 

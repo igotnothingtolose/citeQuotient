@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  askForExport,
   askForPage,
   cancelPlan,
   changeAtRenewal,
@@ -59,6 +60,15 @@ describe('asking for a payment page (S15-20)', () => {
       ok: false,
       error: 'Payment is not open yet. Your plan and your data stay as they are.',
     });
+  });
+});
+
+describe('asking for a copy of the data (F8-13)', () => {
+  it('files the wish, and says why not when one was just made', async () => {
+    expect(await askForExport(db.client, W)).toMatchObject({ ok: true });
+    expect(db.rpcCalls).toEqual([{ name: 'request_data_export', args: { p_workspace_id: W } }]);
+    db.onRpc('request_data_export', refusal('export_rate'));
+    expect(await askForExport(db.client, W)).toEqual({ ok: false, error: WORKSPACE_MESSAGES.exportRate });
   });
 });
 

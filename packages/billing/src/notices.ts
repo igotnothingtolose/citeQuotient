@@ -170,7 +170,7 @@ export function noticeWords(state: NoticeState, notice: Notice, now: Date): Noti
         paragraphs: [
           `The plan of ${workspace} has stopped and no other was chosen, so its account closes on ${longDay(day)}. Then ${DATA} are deleted, which cannot be undone.`,
           'To keep them, choose a plan before that day. Everything goes on where it stopped.',
-          'We keep your invoices, as the law asks. If you need copies, download them from the billing page before then.',
+          'Until then you can download a copy of your data from the billing page, and your invoices. We keep the invoices ourselves, as the law asks.',
         ],
         button: CHOOSE,
       };
@@ -186,7 +186,7 @@ export function closingDay(closes: Day, now: Date): Day {
 
 const keptWords = (closes: Day): string[] => [
   `The data is kept until ${longDay(closes)}. On that day the account closes and ${DATA} are deleted. We write to you once more a week before.`,
-  'Choose a plan before then, and everything goes on where it stopped.',
+  'Choose a plan before then, and everything goes on where it stopped. Until that day you can also download a copy of your data from the billing page.',
 ];
 
 function deletionWords(
@@ -198,7 +198,7 @@ function deletionWords(
     subject: `On ${day} ${workspace} is deleted`,
     paragraphs: [
       `As you asked on ${longDay(dayOf(askedAt))}, the workspace ${workspace} is deleted on ${day}, with ${DATA}. That cannot be undone.`,
-      'If you want to keep it, cancel the deletion in its settings before that day.',
+      'If you want to keep it, cancel the deletion in its settings before that day. Until then you can download a copy of its data from the billing page.',
       'We keep your invoices, if there are any, as the law asks.',
     ],
     button: { label: 'Open the settings', to: 'settings' },

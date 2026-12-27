@@ -44,7 +44,8 @@ export function DeleteWorkspace({ workspaceId, name }: { workspaceId: string; na
           </p>
           <p className="mt12">
             After that, the workspace and everything in it are deleted for everyone: projects, prompts,
-            answers, reports and the team. Only our invoices to you and the audit log are kept.
+            answers, reports and the team. Only our invoices to you and the audit log are kept. Until that day
+            you can download a copy of your data on the billing page.
           </p>
         </>
       }

@@ -1,3 +1,4 @@
+import { makeExports } from '../export/export';
 import { oneAtATime, throwAny } from '../parts';
 import type { BillingDeps } from './deps';
 import { stepPlans } from './clock';
@@ -10,9 +11,9 @@ import { lookAtPages, openPages } from './pages';
 /*
  * What billing needs next (step 15; F8-09 to F8-14, F8-18). One job looks every few seconds, because an
  * Owner waits for the payment page, one writes and prints the invoices of what was paid, one looks every
- * minute for what time does to the plans, one for the emails about them, and one now and then for workspaces
- * whose time is over. All state is in the database, so the next look, on this worker or another, carries on
- * where a restart left off.
+ * minute for what time does to the plans, one for the emails about them, one for the copies of their data
+ * that Owners ask for, and one now and then for workspaces whose time is over. All state is in the database,
+ * so the next look, on this worker or another, carries on where a restart left off.
  */
 
 export interface BillingSummary {
@@ -114,5 +115,21 @@ export function billingClosingJob(deps: BillingDeps): () => Promise<ClosingSumma
     const swept = await sweep(errors);
     throwAny(errors, 'several workspaces could not be deleted');
     return { closed, swept };
+  };
+}
+
+export interface ExportsSummary {
+  /** Copies of a workspace's data that its Owner can download now. */
+  readonly made: number;
+}
+
+export function billingExportsJob(deps: BillingDeps): () => Promise<ExportsSummary> {
+  const make = oneAtATime((errors) => makeExports(deps, errors));
+
+  return async () => {
+    const errors: unknown[] = [];
+    const made = await make(errors);
+    throwAny(errors, 'several copies of data could not be made');
+    return { made };
   };
 }

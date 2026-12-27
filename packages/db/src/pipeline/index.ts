@@ -3,8 +3,8 @@
  * tables (step 04), extractions (step 05), metric values, requests and noise parameters (step 06)
  * guided setup's requests (step 07), the tracking scheduler (step 08), screenshots on request
  * (step 09), source gaps with the fix list's work (step 12), client reports with their emails (step 13),
- * alerts with their messages (step 14), payments with what they and time do to a plan, and the end of a
- * workspace (step 15).
+ * alerts with their messages (step 14), payments with what they and time do to a plan, copies of a
+ * workspace's data and its end (step 15).
  * Workers and tools only: it needs the service connection.
  */
 export * from './db';
@@ -33,4 +33,5 @@ export * from './billing';
 export * from './billing-clock';
 export * from './billing-notices';
 export * from './invoices';
+export * from './data-exports';
 export * from './closing';

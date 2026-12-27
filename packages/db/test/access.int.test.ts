@@ -10,6 +10,7 @@ import {
   fillOperations,
   fillWorkspace,
   inRolledBackTransaction,
+  runBeforeTruncate,
   sha256Hex,
   type TestUser,
   type Tx,
@@ -424,6 +425,14 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`insert into public.seller_luts (financial_year, arn) values ('2030-31', 'AD0000000000000')`,
     update: (tx) => tx`update public.seller_luts set arn = 'AD0000000000000'`,
     remove: (tx) => tx`delete from public.seller_luts`,
+  },
+  data_exports: {
+    select: (tx, b) =>
+      tx`select id, state, bytes from public.data_exports where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) => tx`insert into public.data_exports (workspace_id) values (${b.workspaceId})`,
+    update: (tx, b) =>
+      tx`update public.data_exports set state = 'requested' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.data_exports where workspace_id = ${b.workspaceId}`,
   },
   billing_notices: {
     serviceOnly: true,
@@ -1319,17 +1328,7 @@ describe('the audit log (SP-32)', () => {
       await expect(tx.savepoint((sp) => sp`update public.audit_log set action = 'x'`)).rejects.toThrow(
         /append-only/,
       );
-      // Emptying it runs the same refusal, from a trigger before TRUNCATE. The statement itself would
-      // first wait for an exclusive lock on the table, and while the other packages' tests share this
-      // database every write to the log would queue behind it, so the trigger is read from the catalog.
-      expect(
-        await tx<{ tgname: string; proname: string; tgenabled: string; before: boolean }[]>`
-          select t.tgname, p.proname, t.tgenabled, (t.tgtype & 2) <> 0 as before
-          from pg_trigger t join pg_proc p on p.oid = t.tgfoid
-          where t.tgrelid = 'public.audit_log'::regclass and (t.tgtype & 32) <> 0`,
-      ).toEqual([
-        { tgname: 'audit_log_no_truncate', proname: 'refuse_audit_change', tgenabled: 'O', before: true },
-      ]);
+      expect(await runBeforeTruncate(tx, 'audit_log')).toEqual(['refuse_audit_change']);
     });
   });
 });

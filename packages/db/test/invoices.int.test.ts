@@ -18,6 +18,7 @@ import {
   inRolledBackTransaction,
   openPayments,
   refusal,
+  runBeforeTruncate,
   type Tx,
 } from './support';
 
@@ -274,10 +275,10 @@ describe('an invoice that was issued', () => {
         (as: Tx) => as`
           update public.invoices set total_minor = 0, print_attempts = 1 where payment_id = ${payment}`,
         (as: Tx) => as`delete from public.invoices where payment_id = ${payment}`,
-        (as: Tx) => as`truncate public.invoices`,
       ];
       for (const attempt of attempts)
         expect(await refusal(tx.savepoint((sp) => attempt(sp)))).toMatchObject({ hint: 'ledger_kept' });
+      expect(await runBeforeTruncate(tx, 'invoices')).toEqual(['keep_record']);
     }));
 
   it('is the Owner’s to read, without the token its page is printed under (FD-15, SP-05)', () =>

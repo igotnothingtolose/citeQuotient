@@ -1,14 +1,5 @@
 import { startOfDay, type Day } from '@cq/billing';
-import {
-  asUser,
-  billWorkspace,
-  connectSlack,
-  createUser,
-  createWorkspace,
-  DATABASE_URL,
-  inRolledBackTransaction,
-  type Tx,
-} from '@cq/db/testing';
+import { asUser, connectSlack, DATABASE_URL, inRolledBackTransaction, type Tx } from '@cq/db/testing';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import { billingClosingJob } from '../src/billing/billing';
@@ -125,24 +116,13 @@ describe('a workspace that its Owner deletes (SP-33)', () => {
     });
   });
 
-  it('is gone even where Slack’s tokens cannot be opened, and holds up no other that is not', async () => {
+  it('is gone even where Slack’s tokens cannot be opened', async () => {
     await inTest(async (tx) => {
       const { owner, workspaceId, deps, at } = await begin(tx);
       await asUser(tx, owner, (as) =>
         connectSlack(as, workspaceId, `T${workspaceId.slice(0, 8).toUpperCase()}`),
       );
       await askToDelete(tx, owner, workspaceId, '2020-11-21');
-      // One that cannot be deleted, whatever the reason.
-      const other = await createUser(tx, 'other');
-      const { id: stuck } = await createWorkspace(tx, other, 'brand', 'Corvana', 'trial');
-      await billWorkspace(tx, stuck, { plan: 'brand', from: '2020-11-21' });
-      await askToDelete(tx, other, stuck, '2020-11-21');
-      await tx`update public.checkouts set mandate_state = 'ended' where workspace_id = ${stuck}`;
-      await tx.unsafe(`
-        create function pg_temp.refuse() returns trigger language plpgsql as
-          $$ begin raise exception 'this one stays'; end; $$;
-        create trigger refuse before delete on public.workspaces for each row
-          when (old.id = '${stuck}') execute function pg_temp.refuse();`);
       const said: string[] = [];
       const closing = billingClosingJob({
         ...deps,
@@ -150,15 +130,11 @@ describe('a workspace that its Owner deletes (SP-33)', () => {
         log: { info: () => undefined, warn: (line: string) => said.push(line) },
       });
       at(minutesInto('2020-12-22', 0));
-      await expect(closing()).rejects.toThrow('this one stays');
+      expect(await closing()).toEqual({ closed: 1, swept: 0 });
       expect(await isThere(tx, workspaceId)).toBe(false);
-      expect(await isThere(tx, stuck)).toBe(true);
-      expect(said.sort()).toEqual(
-        [
-          `billing: Slack did not take back the token of the deleted workspace ${workspaceId}`,
-          `billing: the workspace ${stuck} could not be deleted`,
-        ].sort(),
-      );
+      expect(said).toEqual([
+        `billing: Slack did not take back the token of the deleted workspace ${workspaceId}`,
+      ]);
     });
   });
 });

@@ -25,6 +25,7 @@ import {
   inRolledBackTransaction,
   openPayments,
   refusal,
+  runBeforeTruncate,
   type TestUser,
   type Tx,
 } from './support';
@@ -624,7 +625,7 @@ describe('the ledger', () => {
       expect(await refused((sp) => sp`delete from public.payments where workspace_id = ${id}`)).toBe(
         'ledger_kept',
       );
-      expect(await refused((sp) => sp`truncate public.payments cascade`)).toBe('ledger_kept');
+      expect(await runBeforeTruncate(tx, 'payments')).toEqual(['keep_payment']);
       expect(
         await refused(
           (sp) =>

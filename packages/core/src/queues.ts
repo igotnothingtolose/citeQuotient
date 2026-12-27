@@ -119,6 +119,8 @@ export const JOB_NAMES = {
    * had (step 15).
    */
   billingClosing: 'billing-closing',
+  /** billing-sync, every 5 seconds: the copies of their data that Owners ask for (step 15). */
+  billingExports: 'billing-exports',
   /** billing-sync, every night: our ledger beside the payment provider's (step 15). */
   billingReconcile: 'billing-reconcile',
   /** billing-sync: something changed at the payment provider (added by the pingback service, step 15). */

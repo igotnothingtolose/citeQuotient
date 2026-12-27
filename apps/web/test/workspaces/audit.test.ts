@@ -192,6 +192,7 @@ describe('the audit log in words (SP-32)', () => {
       'Priya Shah asked to delete the workspace on 14 Jan 2027',
     ],
     [entry('workspace.deletion_cancelled', 'u1', null), 'Priya Shah cancelled the workspace’s deletion'],
+    [entry('workspace.export_requested', 'u1', null), 'Priya Shah asked for a copy of the workspace’s data'],
     [
       entry('plan.chosen', 'u1', 'w1', {
         plan: 'trial',

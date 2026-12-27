@@ -10,6 +10,7 @@ import {
   amzDate,
   auditPdfObjectKey,
   clientReportPdfObjectKey,
+  dataExportObjectKey,
   invoicePdfObjectKey,
   rawObjectKey,
   screenshotObjectKey,
@@ -130,6 +131,32 @@ describe('invoices’ PDFs (step 15 section 4.3)', () => {
   });
 });
 
+describe('copies of a workspace’s data (step 15 section 4.7)', () => {
+  it('are kept under the workspace, and nowhere else', () => {
+    expect(dataExportObjectKey(WS, SHOT)).toBe(`exports/${WS}/${SHOT}.zip`);
+    for (const other of ['', '../..', `${SHOT}/x`]) {
+      expect(() => dataExportObjectKey(WS, other)).toThrow(RangeError);
+      expect(() => dataExportObjectKey(other, SHOT)).toThrow(RangeError);
+    }
+  });
+
+  it('come and go as files on disk, in the local folder and in memory', async () => {
+    const folder = await mkdtemp(path.join(tmpdir(), 'cq-export-'));
+    try {
+      const key = dataExportObjectKey(WS, SHOT);
+      for (const store of [new FolderRawStore(folder), new MemoryRawStore()]) {
+        expect(await store.openFile(key)).toBeNull();
+        await store.putFile(key, new Blob([PNG]), 'application/zip');
+        const opened = await store.openFile(key);
+        expect(opened?.contentType).toBe('application/zip');
+        expect(new Uint8Array(await new Response(opened!.body).arrayBuffer())).toEqual(PNG);
+      }
+    } finally {
+      await rm(folder, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('R2RawStore', () => {
   const accountId = 'a'.repeat(32);
 
@@ -212,6 +239,42 @@ describe('R2RawStore', () => {
       'SignedHeaders=content-type;host;x-amz-content-sha256',
     );
     expect(calls[1]?.method).toBe('GET');
+  });
+
+  it('sends a file from disk with its hash, and passes a large one on as it arrives (step 15)', async () => {
+    const calls: Array<{ method: string; headers: Headers; body: unknown }> = [];
+    const answers = [
+      new Response(null, { status: 200 }),
+      new Response(PNG, { headers: { 'content-type': 'application/zip' } }),
+      new Response('', { status: 404 }),
+      new Response('', { status: 503 }),
+    ];
+    const fakeFetch = ((_url: string | URL | Request, init?: RequestInit) => {
+      calls.push({ method: init?.method ?? 'GET', headers: new Headers(init?.headers), body: init?.body });
+      return Promise.resolve(answers.shift()!);
+    }) as typeof fetch;
+    const store = new R2RawStore({
+      accountId,
+      accessKeyId: 'access-key-id',
+      secretAccessKey: 'not-a-real-secret',
+      bucket: 'cq-staging',
+      fetch: fakeFetch,
+    });
+    const key = dataExportObjectKey(WS, SHOT);
+    const file = new Blob([PNG]);
+    await store.putFile(key, file, 'application/zip');
+    expect(calls[0]?.headers.get('x-amz-content-sha256')).toBe(
+      createHash('sha256').update(PNG).digest('hex'),
+    );
+    expect(calls[0]?.headers.get('content-type')).toBe('application/zip');
+    // The file itself, not a copy of it in memory.
+    expect(calls[0]?.body).toBe(file);
+
+    const opened = await store.openFile(key);
+    expect(opened?.contentType).toBe('application/zip');
+    expect(new Uint8Array(await new Response(opened!.body).arrayBuffer())).toEqual(PNG);
+    expect(await store.openFile(key)).toBeNull();
+    await expect(store.openFile(key)).rejects.toThrow(/refused to read .*HTTP 503/);
   });
 
   it('deletes an object, and takes one that is already gone as deleted (step 10 section 4.6)', async () => {

@@ -21,6 +21,7 @@ import { startTracking } from '../../lib/audits/start';
 import { clientIpFrom, originFrom } from '../../lib/auth/request';
 import { getSessionUser, type SessionUser } from '../../lib/auth/session';
 import {
+  askForExport,
   askForPage,
   cancelPlan,
   changeAtRenewal,
@@ -325,6 +326,13 @@ export async function keepPlanAction(_previous: FormState, formData: FormData): 
   const caller = await callerFor(formData);
   if (!isCaller(caller)) return caller;
   return answered(caller, await keepPlan(caller.supabase, caller.workspace.id));
+}
+
+/** "Export data", on the billing page and in the cancel dialog (F8-13). */
+export async function requestExportAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  return answered(caller, await askForExport(caller.supabase, caller.workspace.id));
 }
 
 export async function saveBillingDetailsAction(_previous: FormState, formData: FormData): Promise<FormState> {

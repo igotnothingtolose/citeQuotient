@@ -97,6 +97,14 @@ export async function keepPlan(supabase: AppSupabase, workspaceId: string): Prom
     : { ok: true, notice: 'Your plan continues. Nothing else changes.' };
 }
 
+/** A copy of the workspace's data; the worker makes it, and the billing page has the download (F8-13). */
+export async function askForExport(supabase: AppSupabase, workspaceId: string): Promise<Outcome> {
+  const { error } = await supabase.rpc('request_data_export', { p_workspace_id: workspaceId });
+  return error
+    ? refused(messageForHint(error.hint))
+    : { ok: true, notice: 'Preparing a copy of your data. It is on this page when it is ready.' };
+}
+
 export interface TypedDetails {
   readonly legalName: string;
   readonly address: string;

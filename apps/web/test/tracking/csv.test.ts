@@ -1,6 +1,5 @@
-import { numberValue } from '@cq/core';
+import { csvField, csvFileName, csvLines, metricsCsv, numberValue } from '@cq/core';
 import { describe, expect, it } from 'vitest';
-import { csvField, csvFileName, csvLines, metricsCsv } from '../../lib/tracking/csv';
 import { CORVANA, PIPELOOP, corvanaTiles, rate, row } from './rows';
 
 const names = new Map([

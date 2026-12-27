@@ -25,6 +25,7 @@ import { pdfService } from './audit/pdf';
 import {
   billingClockJob,
   billingClosingJob,
+  billingExportsJob,
   billingJob,
   billingNoticesJob,
   billingPapersJob,
@@ -305,6 +306,7 @@ try {
       billingPapers: billingPapersJob(billing),
       billingNotices: billingNoticesJob(billing),
       billingClosing: billingClosingJob(billing),
+      billingExports: billingExportsJob(billing),
       billingReconcile: () => reconcileBilling(billing),
       paymentEvent: (event) => followPaymentEvent(billing, event),
       models,

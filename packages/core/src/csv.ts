@@ -4,18 +4,20 @@
  * decided by the code that builds its rows.
  */
 
+export type CsvCell = string | number | null | undefined;
+
 /**
  * One field: quoted when it holds a comma, a quote or a line break; text that a spreadsheet would
  * read as a formula starts with an apostrophe.
  */
-export function csvField(value: string | number | null | undefined): string {
+export function csvField(value: CsvCell): string {
   if (value === null || value === undefined) return '';
   if (typeof value === 'number') return Number.isFinite(value) ? String(Number(value.toFixed(6))) : '';
   const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
-export function csvLines(rows: readonly (readonly (string | number | null | undefined)[])[]): string {
+export function csvLines(rows: readonly (readonly CsvCell[])[]): string {
   return `${rows.map((row) => row.map(csvField).join(',')).join('\r\n')}\r\n`;
 }
 
