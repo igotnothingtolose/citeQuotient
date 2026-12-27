@@ -31,3 +31,13 @@ export function formatMoney(minor: number, currency: Currency): string {
 /** "₹14,999" but "$179.40": whole amounts without their zeros, as prices are written. */
 export const formatPrice = (minor: number, currency: Currency): string =>
   minor % 100 === 0 ? formatMoney(minor, currency).replace(/\.00$/, '') : formatMoney(minor, currency);
+
+/** "11,798.82": an amount as a form offers it, without its currency. */
+export const plainMoney = (minor: number, currency: Currency): string =>
+  formatMoney(minor, currency).replace(/[^\d.,-]/g, '');
+
+/** An amount as somebody types it, in minor units: "11,798.82", "₹500". Null when it is none. */
+export function readMoney(typed: string): number | null {
+  const [, whole, part = ''] = /^[₹$£]?(\d{1,9})(?:\.(\d{1,2}))?$/.exec(typed.replace(/[\s,]/g, '')) ?? [];
+  return whole === undefined ? null : Number(whole) * 100 + Number(part.padEnd(2, '0'));
+}

@@ -96,12 +96,12 @@ function pdfObjectKey(folder: 'audits' | 'clients', token: string): string {
 }
 
 /**
- * `invoices/{id}.pdf` (step 15). An invoice is kept for as long as the books are, so whatever deletes a
- * workspace leaves this folder alone.
+ * `invoices/{id}.pdf` and `credit-notes/{id}.pdf` (step 15). They are kept for as long as the books are, so
+ * whatever deletes a workspace leaves these folders alone.
  */
-export function invoicePdfObjectKey(invoiceId: string): string {
-  if (!UUID.test(invoiceId)) throw new RangeError('not an invoice’s id');
-  return `invoices/${invoiceId}.pdf`;
+export function documentPdfObjectKey(kind: 'invoice' | 'credit_note', id: string): string {
+  if (!UUID.test(id)) throw new RangeError('not a document’s id');
+  return `${kind === 'invoice' ? 'invoices' : 'credit-notes'}/${id}.pdf`;
 }
 
 /** `exports/{workspace}/{export}.zip`: a copy of a workspace's data, for its Owner (step 15). */

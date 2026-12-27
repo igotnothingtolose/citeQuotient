@@ -114,8 +114,9 @@ describe('a workspace that its Owner deletes (SP-33)', () => {
       });
 
       const after = await rowsOf(tx, id);
-      expect(tablesWith(after, true)).toEqual(['audit_log', 'invoices', 'payments']);
-      expect(after).toMatchObject({ invoices: before.invoices, payments: before.payments });
+      const books = ['credit_notes', 'invoices', 'payments', 'refunds'];
+      expect(tablesWith(after, true)).toEqual(['audit_log', ...books].sort());
+      for (const table of books) expect(after[table], table).toBe(before[table]);
       expect(await tx`select 1 from public.workspaces where id = ${id}`).toHaveLength(0);
       // Its people keep their accounts, and its founding place is not given to another agency.
       expect(await tx`select 1 from auth.users where id = ${owner.id}`).toHaveLength(1);

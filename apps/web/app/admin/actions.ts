@@ -14,6 +14,7 @@ import {
 import { MESSAGES } from '../../lib/auth/messages';
 import { getSessionUser } from '../../lib/auth/session';
 import { createClient, type AppSupabase } from '../../lib/supabase/server';
+import { refundPayment } from '../../lib/admin/payments';
 import {
   createPilotWorkspace,
   extendWorkspacePlan,
@@ -183,6 +184,24 @@ export async function extendPlanAction(
     (supabase) =>
       extendWorkspacePlan(supabase, { workspaceId: formData.get('workspace'), days: values.days }),
     `Extended by ${values.days?.trim() ?? ''} days.`,
+    values,
+  );
+}
+
+// Money that goes back (step 15 section 4.10) -------------------------------------------------------
+
+/** Gives back all or a part of a payment, and ends the plan with it when that is ticked. */
+export async function refundAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  const values = typed(formData, ['amount', 'reason', 'end_plan']);
+  return forWorkspaces(
+    (supabase) =>
+      refundPayment(supabase, {
+        paymentId: formData.get('payment'),
+        amount: values.amount ?? '',
+        reason: values.reason ?? '',
+        endPlan: values.end_plan === 'on',
+      }),
+    'Asked for. Razorpay has it within seconds.',
     values,
   );
 }

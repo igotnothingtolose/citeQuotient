@@ -34,6 +34,11 @@ export const WORKSPACE_ADMIN_MESSAGES = {
   sellerInvalid:
     'Check our details: the name and address are needed, the GSTIN has 15 characters, the SAC 4 to 8 digits, and the email address is a full one.',
   lutInvalid: 'Write the financial year as 2026-27, and the ARN with its 15 letters and digits.',
+  refundAmount: 'Enter an amount of at least 1.00, and no more than what is left of the payment.',
+  refundReason: 'Write a reason of up to 200 characters. The credit note prints it.',
+  refundTooLate: 'Razorpay gives nothing back 6 months after a payment.',
+  refundUnderWay: 'A refund of this payment is already being asked for. Reload the page to see how it went.',
+  paymentGone: 'That payment is not in our books. Reload the page.',
 } as const;
 
 export interface AdminWorkspace {
@@ -108,6 +113,16 @@ export function adminRefusal(error: { readonly code?: string; readonly hint?: st
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.sellerInvalid };
     case 'lut_invalid':
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.lutInvalid, field: 'lut' };
+    case 'refund_amount':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.refundAmount, field: 'amount' };
+    case 'refund_reason':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.refundReason, field: 'reason' };
+    case 'refund_too_late':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.refundTooLate };
+    case 'refund_under_way':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.refundUnderWay };
+    case 'payment_unknown':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.paymentGone };
     default:
       return {
         ok: false,

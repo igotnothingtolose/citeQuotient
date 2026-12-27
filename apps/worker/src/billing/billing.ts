@@ -3,14 +3,15 @@ import { oneAtATime, throwAny } from '../parts';
 import type { BillingDeps } from './deps';
 import { stepPlans } from './clock';
 import { closeWorkspaces, sweepTasks } from './closing';
-import { issueInvoices, printInvoices } from './invoices';
+import { issueDocuments, printDocuments } from './invoices';
 import { collectDue, stopMandates } from './mandates';
 import { sendNotices } from './notices';
 import { lookAtPages, openPages } from './pages';
+import { sendRefunds } from './refunds';
 
 /*
  * What billing needs next (step 15; F8-09 to F8-14, F8-18). One job looks every few seconds, because an
- * Owner waits for the payment page, one writes and prints the invoices of what was paid, one looks every
+ * Owner waits for the payment page, one writes and prints the invoices and credit notes, one looks every
  * minute for what time does to the plans, one for the emails about them, one for the copies of their data
  * that Owners ask for, and one now and then for workspaces whose time is over. All state is in the database,
  * so the next look, on this worker or another, carries on where a restart left off.
@@ -21,6 +22,8 @@ export interface BillingSummary {
   readonly opened: number;
   /** Pages that were paid or approved. */
   readonly used: number;
+  /** Refunds the provider has taken on. */
+  readonly refunded: number;
   /** Mandates the provider has stopped for us. */
   readonly stopped: number;
 }
@@ -28,16 +31,18 @@ export interface BillingSummary {
 export function billingJob(deps: BillingDeps): () => Promise<BillingSummary> {
   const open = oneAtATime((errors) => openPages(deps, errors));
   const look = oneAtATime((errors) => lookAtPages(deps, errors));
+  const refund = oneAtATime((errors) => sendRefunds(deps, errors));
   const stop = oneAtATime((errors) => stopMandates(deps, errors));
 
   return async () => {
     const errors: unknown[] = [];
-    // A page that was paid replaces a mandate, which is stopped in the same look.
+    // A page that was paid replaces a mandate, and a refund may end a plan: it is stopped in the same look.
     const opened = await open(errors);
     const used = await look(errors);
+    const refunded = await refund(errors);
     const stopped = await stop(errors);
     throwAny(errors, 'several steps of billing failed');
-    return { opened, used, stopped };
+    return { opened, used, refunded, stopped };
   };
 }
 
@@ -63,15 +68,15 @@ export function billingClockJob(deps: BillingDeps): () => Promise<ClockSummary> 
 }
 
 export interface PapersSummary {
-  /** Invoices written. */
+  /** Invoices and credit notes written. */
   readonly issued: number;
-  /** Invoices whose PDF is stored. */
+  /** Those whose PDF is stored. */
   readonly printed: number;
 }
 
 export function billingPapersJob(deps: BillingDeps): () => Promise<PapersSummary> {
-  const issue = oneAtATime((errors) => issueInvoices(deps, errors));
-  const print = oneAtATime((errors) => printInvoices(deps, errors));
+  const issue = oneAtATime((errors) => issueDocuments(deps, errors));
+  const print = oneAtATime((errors) => printDocuments(deps, errors));
 
   return async () => {
     const errors: unknown[] = [];

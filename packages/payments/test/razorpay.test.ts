@@ -332,24 +332,49 @@ describe('payments and refunds', () => {
     expect(page).toBe(2);
   });
 
-  it('refunds once however often it is asked, and reads how it went', async () => {
+  it('refunds once however often it is asked, and lists what was given back, by whomever', async () => {
+    const byHand = refund('failed', { id: 'rfnd_TestKKKKKKKKKK', amount: 50_000, receipt: null });
     const { provider, sent } = answering({
       [`POST /payments/${PAY}/refund`]: refund('pending'),
-      [`GET /payments/${PAY}/refunds/rfnd_TestJJJJJJJJJJ`]: refund('processed'),
+      [`GET /payments/${PAY}/refunds`]: { entity: 'collection', items: [refund('processed'), byHand] },
     });
     const asked = { reference: 'refund-reference-1', paymentId: PAY, amountMinor: 1_179_882 };
     expect(await provider.refund(asked)).toEqual({
       ok: true,
-      value: { id: 'rfnd_TestJJJJJJJJJJ', paymentId: PAY, state: 'pending', amountMinor: 1_179_882 },
+      value: {
+        id: 'rfnd_TestJJJJJJJJJJ',
+        reference: 'refund-reference-1',
+        paymentId: PAY,
+        state: 'pending',
+        amountMinor: 1_179_882,
+        createdAt: new Date(1_796_160_000_000),
+      },
     });
     expect(sent[0]).toMatchObject({
       headers: { 'X-Refund-Idempotency': 'refund-reference-1' },
       body: { amount: 1_179_882, speed: 'normal', receipt: 'refund-reference-1' },
     });
-    expect(await provider.readRefund(PAY, 'rfnd_TestJJJJJJJJJJ')).toMatchObject({
+    expect(await provider.listRefunds(PAY)).toMatchObject({
       ok: true,
-      value: { state: 'done' },
+      value: [
+        { state: 'done', reference: 'refund-reference-1' },
+        { state: 'failed', reference: null, amountMinor: 50_000 },
+      ],
     });
+  });
+
+  it('lists the refunds of the whole account between two moments', async () => {
+    const { provider, sent } = answering({ 'GET /refunds': { items: [refund('processed')] } });
+    const between = { from: new Date('2026-12-24T00:00:00Z'), to: new Date('2026-12-25T00:00:00Z') };
+    expect(await provider.listRefunds(between)).toMatchObject({ ok: true, value: [{ paymentId: PAY }] });
+    expect(sent[0]?.query).toEqual({ from: '1798070400', to: '1798156800', count: '100', skip: '0' });
+  });
+
+  it('would rather say nothing about refunds than leave one out', async () => {
+    const { provider } = answering({
+      [`GET /payments/${PAY}/refunds`]: { items: [refund('processed'), refund('something_new')] },
+    });
+    expect(await provider.listRefunds(PAY)).toMatchObject({ ok: false, kind: 'later' });
   });
 });
 

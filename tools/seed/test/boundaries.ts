@@ -103,6 +103,26 @@ const invoiceOf = (workspaceId: string, paymentId: string, sequence: number): Ro
   printed_at: '2000-01-01T00:00:00Z',
 });
 
+/** The credit note of a part of such an invoice that went back. */
+const creditNoteOf = (workspaceId: string, refundId: string, invoiceId: string, sequence: number): Row => ({
+  workspace_id: workspaceId,
+  refund_id: refundId,
+  invoice_id: invoiceId,
+  financial_year: '2099-00',
+  sequence,
+  number: `CN/2099-00/${String(sequence).padStart(4, '0')}`,
+  issued_on: '2099-12-01',
+  reason: 'RLS suite',
+  refunded_on: '2099-12-01',
+  net_minor: 100,
+  cgst_minor: 0,
+  sgst_minor: 0,
+  igst_minor: 18,
+  total_minor: 118,
+  // Stored, as the invoice is.
+  printed_at: '2000-01-01T00:00:00Z',
+});
+
 export const TABLES = {
   workspaces: {
     scope: 'id',
@@ -1012,6 +1032,29 @@ export const TABLES = {
     update: { set: { total_minor: 1 }, outcome: 'denied' },
     remove: 'denied',
   },
+  credit_notes: {
+    scope: 'workspace_id',
+    key: ['id'],
+    // Without the refund it is for and the token its page is printed under.
+    columns: [
+      'id',
+      'workspace_id',
+      'invoice_id',
+      'number',
+      'issued_on',
+      'reason',
+      'refunded_on',
+      'net_minor',
+      'cgst_minor',
+      'sgst_minor',
+      'igst_minor',
+      'total_minor',
+      'printed_at',
+    ],
+    insert: (b) => creditNoteOf(b.workspaceId, randomUUID(), randomUUID(), 9999),
+    update: { set: { total_minor: 1 }, outcome: 'denied' },
+    remove: 'denied',
+  },
   data_exports: {
     scope: 'workspace_id',
     key: ['workspace_id'],
@@ -1047,6 +1090,7 @@ export const WORKER_TABLES = [
   'billing_notices',
   'founding_places',
   'provider_prices',
+  'refunds',
   'webhook_events',
 ] as const;
 /** Step 15: our own company, which every invoice names: signed-in people read it and only founders write it. */
@@ -1477,7 +1521,7 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
       );
       if (slack) rows.other.push({ table: 'slack_connections:workspace_id', id: slack.id });
       // Step 15: whom the invoices are made out to, a payment page that was never opened, a copy of its data
-      // that could not be made, and a payment.
+      // that could not be made, and a payment that went back.
       const [billed] = await tx<{ id: string }[]>`
         insert into public.billing_details (workspace_id, legal_name, address, state)
         values (${workspaceId}, 'RLS suite', '1 Example Lane', '27')
@@ -1496,8 +1540,16 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
       const [paid] = await tx<{ id: string }[]>`
         insert into public.payments ${tx(paymentOf(workspaceId, `pay_rls_${randomUUID()}`))} returning id`;
       rows.paymentIds.push(paid!.id);
-      const invoice = invoiceOf(workspaceId, paid!.id, 1 + Math.floor(Math.random() * 9000));
-      await tx`insert into public.invoices ${tx(invoice)}`;
+      const sequence = 1 + Math.floor(Math.random() * 9000);
+      const [invoice] = await tx<{ id: string }[]>`
+        insert into public.invoices ${tx(invoiceOf(workspaceId, paid!.id, sequence))} returning id`;
+      const [refund] = await tx<{ id: string }[]>`
+        insert into public.refunds (workspace_id, payment_id, amount_minor, reason, state, provider_refund_id,
+                                    sent_at, settled_at)
+        values (${workspaceId}, ${paid!.id}, 118, 'RLS suite', 'done', ${`rfnd_rls_${randomUUID()}`}, now(), now())
+        returning id`;
+      await tx`
+        insert into public.credit_notes ${tx(creditNoteOf(workspaceId, refund!.id, invoice!.id, sequence))}`;
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);
@@ -1574,13 +1626,17 @@ export async function removePipelineRows(sql: Sql, rows: PipelineRows): Promise<
     await tx`delete from public.checks where id = any(${tx.array(rows.checkIds)}::uuid[])`;
     await tx`delete from public.answers where id = any(${tx.array(rows.answerIds)}::uuid[])`;
     await tx`delete from public.tasks where id = any(${tx.array(rows.taskIds)}::uuid[])`;
-    // The ledger refuses to lose a row (step 15): only the suite's own two are ever taken out.
-    await tx`alter table public.invoices disable trigger invoices_kept`;
-    await tx`delete from public.invoices where payment_id = any(${tx.array(rows.paymentIds)}::uuid[])`;
-    await tx`alter table public.invoices enable trigger invoices_kept`;
-    await tx`alter table public.payments disable trigger payments_kept`;
-    await tx`delete from public.payments where id = any(${tx.array(rows.paymentIds)}::uuid[])`;
-    await tx`alter table public.payments enable trigger payments_kept`;
+    // The ledger refuses to lose a row (step 15): only the suite's own are ever taken out.
+    const paid = tx`any(${tx.array(rows.paymentIds)}::uuid[])`;
+    for (const table of ['credit_notes', 'refunds', 'invoices', 'payments'])
+      await tx`alter table ${tx(`public.${table}`)} disable trigger ${tx(`${table}_kept`)}`;
+    await tx`delete from public.credit_notes n using public.refunds r
+             where r.id = n.refund_id and r.payment_id = ${paid}`;
+    await tx`delete from public.refunds where payment_id = ${paid}`;
+    await tx`delete from public.invoices where payment_id = ${paid}`;
+    await tx`delete from public.payments where id = ${paid}`;
+    for (const table of ['credit_notes', 'refunds', 'invoices', 'payments'])
+      await tx`alter table ${tx(`public.${table}`)} enable trigger ${tx(`${table}_kept`)}`;
     for (const { table, id } of rows.other) {
       const [name, column = 'id'] = table.split(':') as [string, string?];
       await tx`delete from ${tx(`public.${name}`)} where ${tx(column)}::text = ${id}`;

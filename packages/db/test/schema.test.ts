@@ -157,10 +157,12 @@ const STEP_15_WORKSPACE = [
   'billing_details',
   'billing_notices',
   'checkouts',
+  'credit_notes',
   'data_exports',
   'founding_places',
   'invoices',
   'payments',
+  'refunds',
   'subscriptions',
 ];
 

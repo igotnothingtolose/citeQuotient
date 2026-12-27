@@ -1,8 +1,9 @@
-import { findPage, finishBillingEvent, noteBillingEvent } from '@cq/db/pipeline';
+import { findPage, finishBillingEvent, noteBillingEvent, unknownPayments } from '@cq/db/pipeline';
 import type { PaymentEvent } from '@cq/payments';
 import type { BillingDeps } from './deps';
 import { followMandate } from './mandates';
 import { lookAtPage } from './pages';
+import { readRefunds } from './refunds';
 
 /*
  * Razorpay's messages (step 15 section 4.2; F8-18). The pingback service checked their signature and passed
@@ -27,6 +28,10 @@ export async function followPaymentEvent(
   if (page?.open && (await lookAtPage(deps, provider, page.open)) === null)
     throw new Error('billing: Razorpay could not show the payment page');
   if (page?.mandate) await followMandate(deps, provider, page.mandate);
+  // Razorpay gives the token for approving a mandate back by itself, which is no payment of our books.
+  const refunded = event.refundId !== null && event.paymentId !== null ? event.paymentId : null;
+  const ours = refunded !== null && (await unknownPayments(db, [refunded])).size === 0;
+  if (ours) await readRefunds(deps, provider, refunded);
   await finishBillingEvent(db, event.id, now());
-  return { outcome: page?.open || page?.mandate ? 'followed' : 'nothing' };
+  return { outcome: page?.open || page?.mandate || ours ? 'followed' : 'nothing' };
 }

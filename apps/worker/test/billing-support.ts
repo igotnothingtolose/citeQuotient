@@ -62,7 +62,8 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
            where id = ${workspaceId}`;
   await openPayments(tx, workspaceId, clock);
 
-  const provider = fakeProvider();
+  let now = clock;
+  const provider = fakeProvider(() => now);
   const told: { subject: string; message: string }[] = [];
   /** Our storage, and the pages the PDF service was asked for. */
   const store = new MemoryRawStore();
@@ -75,7 +76,6 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const post = { answer: { ok: true, id: null } as SendOutcome };
   /** The boxes whose Slack tokens were given up. */
   const slackGivenUp: string[] = [];
-  let now = clock;
   const deps: BillingDeps = {
     db: tx,
     provider: keys ? provider : null,
@@ -108,8 +108,8 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const work = async () => {
     for (let round = 0; round < 6; round += 1) {
       const { steps } = await tick();
-      const { opened, used, stopped } = await look();
-      if (steps + opened + used + stopped === 0) return;
+      const { opened, used, refunded, stopped } = await look();
+      if (steps + opened + used + refunded + stopped === 0) return;
       now = new Date(now.getTime() + MINUTE_MS);
     }
     throw new Error('the worker does not come to rest');
@@ -210,7 +210,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     post,
     slackGivenUp,
     look,
-    /** Writes and prints the invoices of what was paid. */
+    /** Writes and prints the invoices of what was paid, and the credit notes of what was given back. */
     papers,
     /** Sends the emails about plans that are due. */
     notices,

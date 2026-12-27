@@ -1071,6 +1071,7 @@ describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
       'subscriptions?select=provider_subscription_id',
       'billing_details?select=updated_by',
       'invoices?select=print_token',
+      'credit_notes?select=refund_id',
     ])
       expect(await api(sessions.priya, 'GET', path), path).toEqual(DENIED);
   });

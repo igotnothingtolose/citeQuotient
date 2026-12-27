@@ -1,5 +1,5 @@
 import { getSessionUser } from '../../../../../../../lib/auth/session';
-import { ownerInvoicePdf } from '../../../../../../../lib/billing/invoices';
+import { ownerDocumentPdf } from '../../../../../../../lib/billing/invoices';
 import { fileStore } from '../../../../../../../lib/storage';
 import { createClient } from '../../../../../../../lib/supabase/server';
 
@@ -10,9 +10,10 @@ export async function GET(
 ) {
   const { workspaceId, invoiceId } = await ctx.params;
   const user = await getSessionUser();
-  return ownerInvoicePdf(
+  return ownerDocumentPdf(
     { supabase: await createClient(), userId: user?.id ?? null },
     workspaceId,
+    'invoice',
     invoiceId,
     fileStore(),
   );

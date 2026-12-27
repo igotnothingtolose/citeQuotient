@@ -283,7 +283,7 @@ export async function fillBilling(tx: Tx, workspaceId: string): Promise<void> {
     values (${workspaceId}, ${checkout!.id}, 'subscribe', 'starter', 'month', false, 'Agency Starter', ${start},
             ${end}, 'INR', 'igst', 999900, 0, 0, 179982, 1179882, 'razorpay', ${`pay_${id}`}, 'UPI', now())
     returning id`;
-  await fillInvoice(tx, payment!.id);
+  await fillCreditNote(tx, await fillInvoice(tx, payment!.id));
   await tx`insert into public.billing_notices (workspace_id, kind, about, due_at, state, sent_at)
            values (${workspaceId}, 'founding', '2028-12-21', now(), 'sent', now())`;
   await tx`insert into public.provider_prices (plan_id, currency, interval, amount_minor, provider_price_id)
@@ -311,6 +311,27 @@ export async function fillInvoice(tx: Tx, paymentId: string): Promise<string> {
            p.period_start, p.period_end, p.currency, p.tax_treatment, p.net_minor, p.cgst_minor, p.sgst_minor,
            p.igst_minor, p.total_minor, p.method_label, ${day}, now()
     from public.payments p where p.id = ${paymentId}
+    returning id`;
+  return row!.id;
+}
+
+/** A part of an invoice that went back, with its credit note: stored too, and numbered as `fillInvoice` does. */
+export async function fillCreditNote(tx: Tx, invoiceId: string): Promise<string> {
+  const day = `${2030 + Math.floor(Math.random() * 30)}-04-01`;
+  const sequence = 1 + Math.floor(Math.random() * 9999);
+  const [refund] = await tx<{ id: string }[]>`
+    insert into public.refunds (workspace_id, payment_id, amount_minor, reason, state, provider_refund_id, sent_at,
+                                settled_at)
+    select i.workspace_id, i.payment_id, 118, 'Agreed', 'done', ${`rfnd_${randomUUID()}`}, now(), now()
+    from public.invoices i where i.id = ${invoiceId}
+    returning id`;
+  const [row] = await tx<{ id: string }[]>`
+    insert into public.credit_notes (workspace_id, refund_id, invoice_id, financial_year, sequence, number, issued_on,
+                                     reason, refunded_on, net_minor, cgst_minor, sgst_minor, igst_minor, total_minor,
+                                     printed_at)
+    select i.workspace_id, ${refund!.id}, i.id, ${financialYear(day)}, ${sequence},
+           ${documentNumber('credit_note', day, sequence)}, ${day}, 'Agreed', ${day}, 100, 0, 0, 18, 118, now()
+    from public.invoices i where i.id = ${invoiceId}
     returning id`;
   return row!.id;
 }

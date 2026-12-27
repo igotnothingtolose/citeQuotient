@@ -22,7 +22,7 @@ function Refusal({ state }: { state: AdminFormState }) {
   ) : null;
 }
 
-function Field({
+export function Field({
   id,
   label,
   hint,
@@ -114,19 +114,20 @@ export function PilotForm({
 }
 
 /** A button that opens a form in the prototype's modal; the modal closes once the action succeeds. */
-function FormDialog({
+export function FormDialog({
   label,
   title,
   confirm,
   action,
-  workspaceId,
+  about,
   children,
 }: {
   label: string;
   title: string;
   confirm: string;
   action: (previous: AdminFormState, formData: FormData) => Promise<AdminFormState>;
-  workspaceId: string;
+  /** What the form is about, sent along with it: `{ workspace: id }`. */
+  about: Readonly<Record<string, string>>;
   children: (state: AdminFormState, ids: string) => ReactNode;
 }) {
   const [state, formAction, pending] = useActionState(action, NOTHING_YET);
@@ -160,7 +161,9 @@ function FormDialog({
         }
       >
         <form id={`${ids}-form`} action={formAction} noValidate>
-          <input type="hidden" name="workspace" value={workspaceId} />
+          {Object.entries(about).map(([name, value]) => (
+            <input key={name} type="hidden" name={name} value={value} />
+          ))}
           {children(state, ids)}
           <Refusal state={state} />
         </form>
@@ -203,7 +206,7 @@ export function PlanDialog({
       title={`Change ${workspaceName}’s plan`}
       confirm="Change plan"
       action={setPlanAction}
-      workspaceId={workspaceId}
+      about={{ workspace: workspaceId }}
     >
       {(state, ids) => (
         <PlanFields state={state} ids={ids} planId={planId} plans={plans} customLimits={customLimits} />
@@ -309,7 +312,7 @@ export function ExtendDialog({
       title={`Extend ${workspaceName}’s plan`}
       confirm="Extend"
       action={extendPlanAction}
-      workspaceId={workspaceId}
+      about={{ workspace: workspaceId }}
     >
       {(state, ids) => (
         <div className="stack">

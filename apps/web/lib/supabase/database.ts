@@ -314,6 +314,12 @@ export type InvoiceWords = {
   paid_on: string;
 };
 
+/** What the PDF service prints: an invoice, or a credit note in the words of its invoice. */
+export type PrintableDocument = InvoiceWords & { credits: CreditedInvoice | null };
+
+/** What makes a document a credit note: the invoice it takes something back of, and why. */
+export type CreditedInvoice = { number: string; issued_on: string; reason: string };
+
 /** An invoice as the Owner reads it: without what the worker notes while it prints one. */
 export type InvoiceRow = InvoiceWords & {
   id: string;
@@ -323,6 +329,56 @@ export type InvoiceRow = InvoiceWords & {
   period_end: string;
   /** When its PDF was stored; null until then. */
   printed_at: string | null;
+};
+
+/** A credit note as the Owner reads it (step 15; F8-17): the rest of its words are its invoice's. */
+export type CreditNoteRow = {
+  id: string;
+  workspace_id: string;
+  invoice_id: string;
+  number: string;
+  issued_on: string;
+  reason: string;
+  refunded_on: string;
+  net_minor: number;
+  cgst_minor: number;
+  sgst_minor: number;
+  igst_minor: number;
+  total_minor: number;
+  /** When its PDF was stored; null until then. */
+  printed_at: string | null;
+};
+
+/** How far a refund is: asked of the provider, taken on by it, and with the customer's bank, or not. */
+export type RefundState = 'requested' | 'sent' | 'done' | 'refused' | 'returned';
+
+/** admin_payments: a payment of the last 6 months as the founders see it, with what went back of it. */
+export type AdminPaymentRow = {
+  id: string;
+  workspace_id: string;
+  /** The workspace's, or its invoice's when the workspace is gone. */
+  workspace_name: string | null;
+  paid_at: string;
+  description: string;
+  /** False when it paid for nothing, and so has no invoice. */
+  applied: boolean;
+  currency: Currency;
+  total_minor: number;
+  refunded_minor: number;
+  method_label: string;
+  invoice_number: string | null;
+  /** Whether the workspace is on a plan it pays for now. */
+  plan_runs: boolean;
+  refunds: {
+    id: string;
+    amount_minor: number;
+    reason: string;
+    state: RefundState;
+    ends_plan: boolean;
+    requested_at: string;
+    error: string | null;
+    credit_note: string | null;
+  }[];
 };
 
 /** The copy of a workspace's data that its Owner asked for (step 15; F8-13), without how the worker gets on. */
@@ -1443,6 +1499,7 @@ export type Database = {
       checkouts: ReadOnly<CheckoutRow>;
       payments: ReadOnly<PaymentRow>;
       invoices: ReadOnly<InvoiceRow>;
+      credit_notes: ReadOnly<CreditNoteRow>;
       data_exports: ReadOnly<DataExportRow>;
       members: {
         Row: MemberRow;
@@ -1636,7 +1693,7 @@ export type Database = {
       };
       billing_offer: { Args: { p_workspace_id: string }; Returns: BillingOfferRow[] };
       /** What an invoice says, for its page while the PDF service prints it. */
-      printable_invoice: { Args: { p_token: string }; Returns: InvoiceWords | null };
+      printable_invoice: { Args: { p_token: string }; Returns: PrintableDocument | null };
       /** How many of the 25 founding places are left, for anybody. */
       founding_places_left: { Args: Record<PropertyKey, never>; Returns: number };
       /** Files what to pay for; the worker opens the page. Returns the checkout's id. */
@@ -1667,6 +1724,12 @@ export type Database = {
       };
       save_seller_lut: { Args: { p_financial_year: string; p_arn: string }; Returns: undefined };
       set_payments_open: { Args: { p_on: boolean }; Returns: undefined };
+      /** Founders only (step 15): what was paid in the last 6 months, and giving some of it back. */
+      admin_payments: { Args: Record<PropertyKey, never>; Returns: AdminPaymentRow[] };
+      admin_refund_payment: {
+        Args: { p_payment_id: string; p_amount_minor: number; p_reason: string; p_end_plan: boolean };
+        Returns: string;
+      };
       /** Saves guided setup in one transaction; returns the new project's id. */
       create_project_setup: {
         Args: { p_workspace_id: string; p_setup: ProjectSetupPayload };

@@ -62,7 +62,7 @@ describe('the provider that tests use', () => {
   });
 
   it('makes a link once for a reference, and refunds once for one', async () => {
-    const provider = fakeProvider();
+    const provider = fakeProvider(() => at);
     const request = {
       reference: 'c2',
       description: 'Agency Growth',
@@ -83,5 +83,9 @@ describe('the provider that tests use', () => {
       value: { state: 'refunded', refundedMinor: 2_949_882, method: 'Net banking' },
     });
     expect(await provider.refund({ ...refund, reference: 'refund-0002' })).toMatchObject({ kind: 'refused' });
+    const made = { ok: true, value: [{ reference: 'refund-0001', state: 'pending', createdAt: at }] };
+    expect(await provider.listRefunds(paymentId)).toMatchObject(made);
+    expect(await provider.listRefunds({ from: at, to: at })).toMatchObject(made);
+    expect(await provider.listRefunds({ from: renewal, to: renewal })).toEqual({ ok: true, value: [] });
   });
 });

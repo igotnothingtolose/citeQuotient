@@ -323,6 +323,22 @@ describe('alerts and their Slack app in the log (step 14; SP-30, F7-07)', () => 
       'Invoice INV/2026-27/0142 was issued',
     ],
     [
+      entry('payment.refunded', 'founder', 'w1', { invoice: 'INV/2026-27/0142' }),
+      'The CiteQuotient team gave back money paid on invoice INV/2026-27/0142',
+    ],
+    [entry('payment.refunded', null, 'w1', {}), 'The CiteQuotient team gave back a payment'],
+    [
+      entry('credit_note.issued', null, 'w1', { number: 'CN/2026-27/0003', invoice: 'INV/2026-27/0142' }),
+      'Credit note CN/2026-27/0003 was issued for invoice INV/2026-27/0142',
+    ],
+    [
+      entry('subscription.cancelled', 'founder', 'w1', {
+        access_until: '2026-12-20T18:30:00Z',
+        refunded: true,
+      }),
+      'The CiteQuotient team cancelled the plan; its last day is 20 Dec 2026',
+    ],
+    [
       entry('subscription.paused', null, 'w1', { plan_name: 'Agency Starter' }),
       'Tracking paused: the renewal of the Agency Starter plan was still not paid',
     ],

@@ -1,22 +1,20 @@
-import { randomUUID } from 'node:crypto';
-import { periodFrom, startOfDay, taxOn, type Currency, type Day, type Taxed } from '@cq/billing';
+import { startOfDay, taxOn, type Day } from '@cq/billing';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
   atomic,
-  claimInvoicePrint,
+  claimDocumentPrint,
   issueInvoice,
-  saveInvoicePrint,
+  saveDocumentPrint,
   uninvoicedPayments,
 } from '../src/pipeline';
+import { ledgerOn } from './ledger';
 import {
   DATABASE_URL,
   asAnon,
   asUser,
   createUser,
-  createWorkspace,
   inRolledBackTransaction,
-  openPayments,
   refusal,
   runBeforeTruncate,
   type Tx,
@@ -31,42 +29,7 @@ afterAll(() => sql.end());
 const inTest = (work: (tx: Tx) => Promise<void>) => inRolledBackTransaction(sql, work);
 
 const DAY: Day = '2061-12-21';
-const NOON = new Date(startOfDay(DAY).getTime() + 12 * 3_600_000);
-const later = (minutes: number) => new Date(NOON.getTime() + minutes * 60_000);
-
-const inMaharashtra = { sellerState: '09', country: 'IN', state: '27' };
-
-/** A workspace that has given its billing details: in Pune, or abroad. */
-async function customer(tx: Tx, country = 'IN', name = 'Northlight Digital') {
-  const owner = await createUser(tx, 'owner');
-  const { id } = await createWorkspace(tx, owner, 'agency', name, 'trial');
-  await tx`update public.workspaces set billing_country = ${country} where id = ${id}`;
-  await openPayments(tx, id, NOON);
-  return { owner, id };
-}
-
-interface Paid {
-  readonly charge?: Taxed;
-  readonly currency?: Currency;
-  readonly applied?: boolean;
-  readonly minutes?: number;
-}
-
-/** A payment as the worker writes it into the ledger. */
-async function paid(tx: Tx, workspaceId: string, over: Paid = {}): Promise<string> {
-  const { charge = taxOn(999_900, inMaharashtra), currency = 'INR', applied = true, minutes = 0 } = over;
-  const { start, end } = periodFrom(DAY, 'month');
-  const [row] = await tx<{ id: string }[]>`
-    insert into public.payments (workspace_id, applied, kind, plan_id, interval, founding, description, period_start,
-                                 period_end, currency, tax_treatment, net_minor, cgst_minor, sgst_minor, igst_minor,
-                                 total_minor, provider, provider_payment_id, method_label, paid_at)
-    values (${workspaceId}, ${applied}, 'subscribe', 'starter', 'month', false,
-            'Agency Starter, 21 Dec 2061 – 20 Jan 2062', ${start}, ${end}, ${currency}, ${charge.treatment},
-            ${charge.net}, ${charge.cgst}, ${charge.sgst}, ${charge.igst}, ${charge.total}, 'razorpay',
-            ${`pay_${randomUUID()}`}, 'Visa card ending 4366', ${later(minutes - 60)})
-    returning id`;
-  return row!.id;
-}
+const { noon: NOON, later, customer, paid } = ledgerOn(DAY);
 
 const invoice = (tx: Tx, paymentId: string) =>
   tx`select *, issued_on::text as issued_on, paid_on::text as paid_on, net_minor::float8 as net_minor,
@@ -303,7 +266,7 @@ describe('printing an invoice (F8-15)', () => {
     const { id } = await customer(tx);
     const payment = await paid(tx, id);
     await issueInvoice(tx, payment, NOON);
-    return { payment, claim: (at: Date) => claimInvoicePrint(tx, at) };
+    return { payment, claim: (at: Date) => claimDocumentPrint(tx, 'invoice', at) };
   }
   const page = (tx: Tx, token: string) =>
     asAnon(
@@ -325,7 +288,7 @@ describe('printing an invoice (F8-15)', () => {
       expect(Object.keys(opened!).filter((name) => /_id$|^id$|token|print/.test(name))).toEqual([]);
       expect(await page(tx, 'x'.repeat(43))).toBeNull();
 
-      expect(await saveInvoicePrint(tx, job!, now)).toBe(true);
+      expect(await saveDocumentPrint(tx, job!, now)).toBe(true);
       expect(await page(tx, job!.token)).toBeNull();
       expect(await claim(new Date(now.getTime() + 86_400_000))).toBeNull();
       expect(await invoice(tx, payment)).toMatchObject({ printed_at: now, print_token: null });
@@ -347,11 +310,11 @@ describe('printing an invoice (F8-15)', () => {
       expect(second).toMatchObject({ id: first!.id, attempt: 2 });
       expect(second!.token).not.toBe(first!.token);
       // The first one came back after all: what it printed is not taken for the second.
-      expect(await saveInvoicePrint(tx, first!, later(3))).toBe(false);
+      expect(await saveDocumentPrint(tx, first!, later(3))).toBe(false);
       expect(await claim(later(4))).toMatchObject({ attempt: 3 });
       expect(await claim(later(63))).toBeNull();
       const again = await claim(later(64));
       expect(again).toMatchObject({ attempt: 4 });
-      expect(await saveInvoicePrint(tx, again!, later(65))).toBe(true);
+      expect(await saveDocumentPrint(tx, again!, later(65))).toBe(true);
     }));
 });

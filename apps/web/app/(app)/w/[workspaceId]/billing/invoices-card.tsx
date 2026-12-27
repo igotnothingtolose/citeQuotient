@@ -1,5 +1,6 @@
 'use client';
 
+import { documentTitle } from '@cq/billing';
 import '@cq/billing/invoice.css';
 import { InvoiceView } from '@cq/billing/view';
 import { useRef, useState } from 'react';
@@ -8,11 +9,16 @@ import { Modal } from '../../../shell/dialog';
 import { Icon } from '../../../shell/icons';
 import { RefreshEvery } from '../../../shell/refresh-every';
 
-const PILLS = { Paid: 'p-up', 'Partly refunded': 'p-info', Refunded: 'p-dash' } as const;
+const PILLS = {
+  Paid: 'p-up',
+  'Partly refunded': 'p-info',
+  Refunded: 'p-dash',
+  'Credit note': 'p-dash',
+} as const;
 
 /**
  * The prototype's Invoices card (F8-15): every invoice of the workspace, newest first, each opening in a
- * dialog with its PDF to download.
+ * dialog with its PDF to download. Beneath an invoice, the credit notes of what went back of it (F8-17).
  */
 export function InvoicesCard({
   lines,
@@ -30,7 +36,7 @@ export function InvoicesCard({
   };
   // A payment that has just arrived: its invoice and then its PDF follow within seconds.
   const [latest] = lines;
-  const waiting = latest !== undefined && (!latest.invoice || !latest.pdf);
+  const waiting = latest !== undefined && (!latest.document || !latest.pdf);
   return (
     <section className="card mt16">
       <div className="card-h">
@@ -53,12 +59,12 @@ export function InvoicesCard({
             </tr>
           </thead>
           <tbody>
-            {lines.map(({ id, invoice, date, period, total, status, method }) => (
-              <tr key={id} className={invoice ? 'click' : undefined}>
+            {lines.map(({ id, document, date, period, total, status, method }) => (
+              <tr key={id} className={document ? 'click' : undefined}>
                 <td>
-                  {invoice ? (
+                  {document ? (
                     <button type="button" className="rowlink mono" onClick={() => open(id)}>
-                      {invoice.number}
+                      {document.number}
                     </button>
                   ) : (
                     <span className="small muted">On its way</span>
@@ -72,7 +78,7 @@ export function InvoicesCard({
                   <br />
                   <span className="small muted">{method}</span>
                 </td>
-                <td>{invoice ? <Icon name="right" size={16} /> : null}</td>
+                <td>{document ? <Icon name="right" size={16} /> : null}</td>
               </tr>
             ))}
           </tbody>
@@ -81,7 +87,7 @@ export function InvoicesCard({
       {waiting ? <RefreshEvery seconds={5} times={24} /> : null}
       <Modal
         dialogRef={dialog}
-        title={line?.invoice ? `Invoice ${line.invoice.number}` : 'Invoice'}
+        title={line?.document ? documentTitle(line.document.number) : 'Invoice'}
         wide
         footer={
           <>
@@ -101,7 +107,7 @@ export function InvoicesCard({
           </>
         }
       >
-        {line?.invoice ? <InvoiceView invoice={line.invoice} /> : null}
+        {line?.document ? <InvoiceView invoice={line.document} /> : null}
       </Modal>
     </section>
   );

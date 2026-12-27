@@ -24,7 +24,7 @@ import type {
 
 /**
  * A payment provider in memory, for tests: it does what Razorpay's documentation says Razorpay does, and
- * the test is the customer and the bank. It never leaves the process.
+ * the test is the customer and the bank. It never leaves the process. `now` dates what it does by itself.
  */
 export interface FakeProvider extends PaymentProvider {
   /** The customer uses a page: they approve a mandate, with its first payment if it has one, or pay a link. */
@@ -37,6 +37,8 @@ export interface FakeProvider extends PaymentProvider {
   expire(id: string): void;
   /** A refund goes through at the bank, or does not. */
   settle(refundId: string, state?: 'done' | 'failed'): void;
+  /** Somebody gives money back on the provider's own site. */
+  refundThere(paymentId: string, amountMinor: number): string;
   /** Every call is answered with this until it is null again. */
   failure: PaymentFailure | null;
   /** The calls so far, by name, to see what was asked for and how often. */
@@ -68,12 +70,12 @@ const GONE: PaymentFailure = { ok: false, kind: 'gone', error: 'The id provided 
 
 const after = (from: Date, interval: Interval): Date => periodFrom(dayOf(from), interval).end;
 
-export function fakeProvider(): FakeProvider {
+export function fakeProvider(now: () => Date = () => new Date()): FakeProvider {
   const prices = new Map<string, RecurringPrice>();
   const mandates = new Map<string, FakeMandate>();
   const links = new Map<string, FakeLink>();
   const payments = new Map<string, Payment>();
-  const refunds = new Map<string, Refund & { readonly reference: string }>();
+  const refunds = new Map<string, Refund>();
   const calls: { name: keyof PaymentProvider; about: unknown }[] = [];
   let made = 0;
   const next = (kind: string) => `${kind}_Fake${String((made += 1)).padStart(10, '0')}`;
@@ -106,6 +108,26 @@ export function fakeProvider(): FakeProvider {
       createdAt: at,
     });
     return { paymentId: id, currency, amountMinor, paidAt: at };
+  }
+
+  function giveBack(paymentId: string, amountMinor: number, reference: string | null): Answer<Refund> {
+    const payment = payments.get(paymentId);
+    if (!payment) return GONE;
+    if (amountMinor > payment.amountMinor - payment.refundedMinor)
+      return refused('The total refund amount is greater than the refund payment amount');
+    const refund: Refund = {
+      id: next('rfnd'),
+      reference,
+      paymentId,
+      state: 'pending',
+      amountMinor,
+      createdAt: now(),
+    };
+    refunds.set(refund.id, refund);
+    const refundedMinor = payment.refundedMinor + amountMinor;
+    const state = refundedMinor === payment.amountMinor ? 'refunded' : 'captured';
+    payments.set(paymentId, { ...payment, refundedMinor, state });
+    return { ok: true, value: refund };
   }
 
   const mandateOf = (id: string): Mandate | undefined => {
@@ -209,24 +231,16 @@ export function fakeProvider(): FakeProvider {
       asked('refund', request, () => {
         const { reference, paymentId, amountMinor } = request;
         const again = [...refunds.values()].find((refund) => refund.reference === reference);
-        if (again) return { ok: true, value: again };
-        const payment = payments.get(paymentId);
-        if (!payment) return GONE;
-        if (amountMinor > payment.amountMinor - payment.refundedMinor)
-          return refused('The total refund amount is greater than the refund payment amount');
-        const refund = { id: next('rfnd'), paymentId, state: 'pending', amountMinor, reference } as const;
-        refunds.set(refund.id, refund);
-        const refundedMinor = payment.refundedMinor + amountMinor;
-        payments.set(paymentId, {
-          ...payment,
-          refundedMinor,
-          state: refundedMinor === payment.amountMinor ? 'refunded' : 'captured',
-        });
-        return { ok: true, value: refund };
+        return again ? { ok: true, value: again } : giveBack(paymentId, amountMinor, reference);
       }),
 
-    readRefund: (_paymentId, refundId) =>
-      asked('readRefund', refundId, () => found<Refund>(refunds.get(refundId))),
+    listRefunds: (of) =>
+      asked('listRefunds', of, () => ({
+        ok: true,
+        value: [...refunds.values()].filter(({ paymentId, createdAt }) =>
+          typeof of === 'string' ? paymentId === of : createdAt >= of.from && createdAt <= of.to,
+        ),
+      })),
 
     pay(id, at, method = 'Visa card ending 4366') {
       const link = links.get(id);
@@ -277,6 +291,12 @@ export function fakeProvider(): FakeProvider {
       const refund = refunds.get(refundId);
       if (!refund) throw new Error(`no refund ${refundId}`);
       refunds.set(refundId, { ...refund, state });
+    },
+
+    refundThere(paymentId, amountMinor) {
+      const given = giveBack(paymentId, amountMinor, null);
+      if (!given.ok) throw new Error(given.error);
+      return given.value.id;
     },
   };
   return provider;

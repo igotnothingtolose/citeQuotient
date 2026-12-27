@@ -7,6 +7,7 @@ export * from './money';
 export * from './dates';
 export * from './gstin';
 export * from './tax';
+export * from './credit';
 export * from './numbers';
 export * from './invoice';
 export * from './prices';

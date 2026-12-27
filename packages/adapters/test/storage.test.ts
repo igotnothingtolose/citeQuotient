@@ -11,7 +11,7 @@ import {
   auditPdfObjectKey,
   clientReportPdfObjectKey,
   dataExportObjectKey,
-  invoicePdfObjectKey,
+  documentPdfObjectKey,
   rawObjectKey,
   screenshotObjectKey,
   signV4,
@@ -123,11 +123,12 @@ describe('audits’ and client reports’ PDFs (step 10 section 4.5, step 13 sec
   });
 });
 
-describe('invoices’ PDFs (step 15 section 4.3)', () => {
-  it('are kept under the invoice’s own id, in a folder of their own', () => {
-    expect(invoicePdfObjectKey(SHOT)).toBe(`invoices/${SHOT}.pdf`);
+describe('the PDFs of invoices and credit notes (step 15 section 4.3)', () => {
+  it('are kept under the document’s own id, each kind in a folder of its own', () => {
+    expect(documentPdfObjectKey('invoice', SHOT)).toBe(`invoices/${SHOT}.pdf`);
+    expect(documentPdfObjectKey('credit_note', SHOT)).toBe(`credit-notes/${SHOT}.pdf`);
     for (const other of ['', '../..', `${SHOT}/x`, 'INV/2026-27/0142'])
-      expect(() => invoicePdfObjectKey(other)).toThrow(RangeError);
+      expect(() => documentPdfObjectKey('invoice', other)).toThrow(RangeError);
   });
 });
 
