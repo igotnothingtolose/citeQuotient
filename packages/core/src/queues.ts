@@ -112,6 +112,8 @@ export const JOB_NAMES = {
   billingClock: 'billing-clock',
   /** billing-sync, every 5 seconds: write the invoices of what was paid, and print them (step 15). */
   billingPapers: 'billing-papers',
+  /** billing-sync, every minute: the emails about plans, to their Owners (step 15). */
+  billingNotices: 'billing-notices',
   /** billing-sync, every night: our ledger beside the payment provider's (step 15). */
   billingReconcile: 'billing-reconcile',
   /** billing-sync: something changed at the payment provider (added by the pingback service, step 15). */

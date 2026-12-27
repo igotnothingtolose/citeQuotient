@@ -83,6 +83,8 @@ export interface Mailbox {
 export const REPORTS_MAILBOX = 'reports';
 /** The mailbox alerts come from, there too (step 14). */
 export const ALERTS_MAILBOX = 'alerts';
+/** The mailbox of the emails about a plan (step 15). */
+export const BILLING_MAILBOX = 'billing';
 
 /** "Name <address>" or a bare address, as EMAIL_FROM holds it. */
 export function parseMailbox(value: string): Mailbox {

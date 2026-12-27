@@ -55,11 +55,11 @@ export const CONCURRENCY = {
    */
   alert: 5,
   /**
-   * The looks for payment pages to open and to follow, for invoices to write and to print, and Razorpay's
-   * messages: one that waits for an answer, of Razorpay or the PDF service, holds up none of the others
-   * (step 15).
+   * The looks for payment pages to open and to follow, for invoices to write and to print and for emails to
+   * send, and Razorpay's messages: one that waits for an answer, of Razorpay, the PDF service or the mail
+   * service, holds up none of the others (step 15).
    */
-  'billing-sync': 6,
+  'billing-sync': 7,
 } as const satisfies Record<QueueName, number>;
 
 /** The queues a processor works. */
@@ -120,6 +120,8 @@ export const SCHEDULES = [
   { queue: 'billing-sync', name: JOB_NAMES.billingClock, every: 60_000 },
   /** The invoices of what was paid, and their PDFs (step 15). */
   { queue: 'billing-sync', name: JOB_NAMES.billingPapers, every: PAPERS_EVERY_MS },
+  /** The emails about plans: renewals to pay, those that were not paid, data to be deleted (step 15). */
+  { queue: 'billing-sync', name: JOB_NAMES.billingNotices, every: 60_000 },
   /** 03:00 in India, where our books are kept (step 15, decision S15-02). */
   { queue: 'billing-sync', name: JOB_NAMES.billingReconcile, pattern: '30 21 * * *' },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
@@ -147,7 +149,7 @@ export interface PipelineSetup {
   readonly auditsDue?: (ctx: PipelineContext) => Promise<unknown>;
   /** The client reports, and their emails, with something due (step 13). */
   readonly reportsDue?: () => Promise<unknown>;
-  /** What became of one report's email (step 13; F6-11, F6-14). */
+  /** What became of one email: a report's (step 13; F6-11, F6-14), or one about a plan (step 15). */
   readonly emailEvent?: (event: EmailEvent) => Promise<unknown>;
   /** The checks to judge, and the alerts to send (step 14). */
   readonly alertsDue?: () => Promise<unknown>;
@@ -159,6 +161,8 @@ export interface PipelineSetup {
   readonly billingClock?: () => Promise<unknown>;
   /** The invoices of what was paid, and their PDFs (step 15; F8-15). */
   readonly billingPapers?: () => Promise<unknown>;
+  /** The emails about plans, to their Owners (step 15; F8-11 to F8-14). */
+  readonly billingNotices?: () => Promise<unknown>;
   /** Our ledger beside Razorpay's (step 15). */
   readonly billingReconcile?: () => Promise<unknown>;
   /** Something changed at Razorpay (step 15; F8-18). */
@@ -241,12 +245,13 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
         return unknownJob(job);
       },
     };
-    const { billingDue, billingClock, billingPapers, billingReconcile, paymentEvent } = setup;
-    if (billingDue || billingClock || billingPapers || billingReconcile || paymentEvent) {
+    const { billingDue, billingClock, billingPapers, billingNotices, billingReconcile, paymentEvent } = setup;
+    if (billingDue || billingClock || billingPapers || billingNotices || billingReconcile || paymentEvent) {
       processors['billing-sync'] = (job) => {
         if (job.name === JOB_NAMES.billingDue && billingDue) return billingDue();
         if (job.name === JOB_NAMES.billingClock && billingClock) return billingClock();
         if (job.name === JOB_NAMES.billingPapers && billingPapers) return billingPapers();
+        if (job.name === JOB_NAMES.billingNotices && billingNotices) return billingNotices();
         if (job.name === JOB_NAMES.billingReconcile && billingReconcile) return billingReconcile();
         if (job.name === JOB_NAMES.paymentEvent && paymentEvent)
           return paymentEvent(job.data as PaymentEvent);

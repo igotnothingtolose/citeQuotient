@@ -3,13 +3,14 @@ import type { BillingDeps } from './deps';
 import { stepPlans } from './clock';
 import { issueInvoices, printInvoices } from './invoices';
 import { collectDue, stopMandates } from './mandates';
+import { sendNotices } from './notices';
 import { lookAtPages, openPages } from './pages';
 
 /*
  * What billing needs next (step 15; F8-09 to F8-14, F8-18). One job looks every few seconds, because an
- * Owner waits for the payment page, one writes and prints the invoices of what was paid, and one looks every
- * minute for what time does to the plans. All state is in the database, so the next look, on this worker or
- * another, carries on where a restart left off.
+ * Owner waits for the payment page, one writes and prints the invoices of what was paid, one looks every
+ * minute for what time does to the plans and one for the emails about them. All state is in the database, so
+ * the next look, on this worker or another, carries on where a restart left off.
  */
 
 export interface BillingSummary {
@@ -75,5 +76,21 @@ export function billingPapersJob(deps: BillingDeps): () => Promise<PapersSummary
     const printed = await print(errors);
     throwAny(errors, 'several invoices were not written or printed');
     return { issued, printed };
+  };
+}
+
+export interface NoticesSummary {
+  /** Emails about a plan that went to its Owner. */
+  readonly sent: number;
+}
+
+export function billingNoticesJob(deps: BillingDeps): () => Promise<NoticesSummary> {
+  const send = oneAtATime((errors) => sendNotices(deps, errors));
+
+  return async () => {
+    const errors: unknown[] = [];
+    const sent = await send(errors);
+    throwAny(errors, 'several emails about plans were not sent');
+    return { sent };
   };
 }
