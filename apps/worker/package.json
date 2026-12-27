@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     "./alerts": "./src/alerts/index.ts",
+    "./export": "./src/export/export.ts",
     "./extract": "./src/extract/extract.ts",
     "./reports": "./src/reports/index.ts",
     "./sources": "./src/sources/index.ts"

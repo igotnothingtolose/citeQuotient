@@ -39,6 +39,7 @@
     "alerts:replay": "tsx tools/seed/src/replay-cli.ts",
     "pipeline:smoke": "tsx apps/worker/src/smoke/cli.ts",
     "alerts:smoke": "tsx apps/worker/src/smoke/alerts-cli.ts",
+    "billing:scenario": "tsx apps/worker/src/smoke/billing-cli.ts",
     "fetcher:try": "tsx apps/worker/src/fetcher/try-cli.ts",
     "fixtures:verify": "pnpm --filter @cq/fixture-tools verify",
     "fixtures:manifest": "pnpm --filter @cq/fixture-tools manifest",
