@@ -283,6 +283,12 @@ The emails about a plan (a renewal to pay, one that was not paid, data that is t
 
 The worker deletes workspaces by itself: on the day their Owner chose, or 30 days after their plan stopped, and then never less than a week after the last notice by email. It waits while a payment page is open, a mandate lives or an invoice is not written. The payments, the invoices with their PDFs (`invoices/` in R2: never empty that folder) and the audit log stay. A deletion that fails is an error in Sentry and is tried again five minutes later. What is deleted comes back only from a backup of the database, and backups made before that day still hold it until they expire.
 
+Nothing deleted a workspace before step 15. The first worker that has it deletes, within five minutes, every workspace whose Owner asked for that 30 days ago or more. So before that deploy look in the database's SQL editor which ones are waiting; an Owner keeps theirs with **Cancel deletion**, in the banner on every page:
+
+```sql
+select name, deletion_scheduled_for from public.workspaces where status = 'deletion_scheduled';
+```
+
 Money goes back on `/admin`, under Payments: all or a part of a payment of the last 6 months, with a reason that the credit note prints, and with the end of the plan when that is ticked. A refund made in Razorpay's Dashboard is taken into our books too, with a credit note, but it never ends a plan. The credit notes' PDFs are in `credit-notes/` in R2: never empty that folder either.
 
 Every month, from the 1st on: download last month's books on `/admin`, card "Books for the accountant", and send the ZIP file to the accountant (decision S15-71). It has a register of the invoices and one of the credit notes, the money Razorpay took and gave back with its fees, and every PDF. The worker makes it at 03:30 in India, and the card says what a month still waits for. The files are in `books/` in R2: never empty that folder either.
