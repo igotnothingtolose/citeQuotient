@@ -34,6 +34,12 @@ export const WORKSPACE_ADMIN_MESSAGES = {
   sellerInvalid:
     'Check our details: the name and address are needed, the GSTIN has 15 characters, the SAC 4 to 8 digits, and the email address is a full one.',
   lutInvalid: 'Write the financial year as 2026-27, and the ARN with its 15 letters and digits.',
+  gstinChanged: 'Its Owner has entered another GSTIN since. Reload the page and look that one up.',
+  workspace: 'Choose a workspace.',
+  currency: 'Choose a currency that our plans have prices in.',
+  currencyWithoutPlan: 'It has no plan yet. Its Owner chooses one first, such as the trial.',
+  currencyInUse:
+    'Its price was agreed in its currency. Once that plan has ended, change the plan by hand first, then the currency.',
   refundAmount: 'Enter an amount of at least 1.00, and no more than what is left of the payment.',
   refundReason: 'Write a reason of up to 200 characters. The credit note prints it.',
   refundTooLate: 'Razorpay gives nothing back 6 months after a payment.',
@@ -113,6 +119,14 @@ export function adminRefusal(error: { readonly code?: string; readonly hint?: st
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.sellerInvalid };
     case 'lut_invalid':
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.lutInvalid, field: 'lut' };
+    case 'gstin_changed':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.gstinChanged };
+    case 'currency_unpriced':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.currency, field: 'currency' };
+    case 'currency_without_plan':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.currencyWithoutPlan, field: 'workspace' };
+    case 'currency_in_use':
+      return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.currencyInUse, field: 'workspace' };
     case 'refund_amount':
       return { ok: false, error: WORKSPACE_ADMIN_MESSAGES.refundAmount, field: 'amount' };
     case 'refund_reason':

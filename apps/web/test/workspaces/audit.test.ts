@@ -261,6 +261,18 @@ describe('alerts and their Slack app in the log (step 14; SP-30, F7-07)', () => 
     [entry('slack.connected', 'u1', 'w1', { team: 'Northlight' }), 'Priya Shah connected Slack: Northlight'],
     [entry('billing_details.saved', 'u1', 'w1', { gstin: true }), 'Priya Shah saved the billing details'],
     [
+      entry('billing_details.gstin_checked', 'founder', 'w1', { status: 'active' }),
+      'The CiteQuotient team looked the GSTIN up on the GST portal: it is active',
+    ],
+    [
+      entry('billing_details.gstin_checked', 'founder', 'w1', { status: 'inactive' }),
+      'The CiteQuotient team looked the GSTIN up on the GST portal: it is not active',
+    ],
+    [
+      entry('subscription.currency_set', 'founder', 'w1', { currency: 'USD' }),
+      'The CiteQuotient team set the currency of its plans to USD',
+    ],
+    [
       entry('subscription.change_scheduled', 'u1', 'w1', {
         plan: 'starter',
         plan_name: 'Agency Starter',

@@ -404,6 +404,22 @@ export type BillingOfferRow = {
   founding_left: number;
 };
 
+/** admin_billing_accounts: how a workspace pays, for the founders (step 15 section 4.10, gap G9). */
+export type AdminBillingAccountRow = {
+  workspace_id: string;
+  workspace_name: string;
+  billing_country: string;
+  legal_name: string | null;
+  gstin: string | null;
+  gstin_status: GstinStatus | null;
+  /** Null until it has a plan. */
+  currency: Currency | null;
+  /** What its billing country pays in. */
+  usual_currency: Currency;
+  /** It pays for a plan, or did until that ended: the price is in its currency. */
+  priced: boolean;
+};
+
 /** admin_workspaces: a workspace as the founders' /admin lists it, with its Owner (step 07 section 4.6). */
 export type AdminWorkspaceRow = PlanUsageRow & {
   id: string;
@@ -1724,6 +1740,13 @@ export type Database = {
       };
       save_seller_lut: { Args: { p_financial_year: string; p_arn: string }; Returns: undefined };
       set_payments_open: { Args: { p_on: boolean }; Returns: undefined };
+      /** Founders only (step 15): how each workspace pays, what the GST portal says, and exceptions. */
+      admin_billing_accounts: { Args: Record<PropertyKey, never>; Returns: AdminBillingAccountRow[] };
+      admin_set_gstin_status: {
+        Args: { p_workspace_id: string; p_gstin: string; p_status: GstinStatus };
+        Returns: undefined;
+      };
+      admin_set_currency: { Args: { p_workspace_id: string; p_currency: Currency }; Returns: undefined };
       /** Founders only (step 15): what was paid in the last 6 months, and giving some of it back. */
       admin_payments: { Args: Record<PropertyKey, never>; Returns: AdminPaymentRow[] };
       admin_refund_payment: {

@@ -3,6 +3,7 @@ import {
   GST_STATES,
   checkGstin,
   gstinCheckCharacter,
+  gstinFault,
   gstinProblem,
   isGstState,
   stateName,
@@ -37,6 +38,8 @@ describe('GSTINs (F8-09, F8-17)', () => {
     );
     expect(gstinProblem('state')).toMatch(/^Its first two digits are no state’s code\. Without/);
     expect(gstinProblem('check')).toMatch(/^One of its characters is mistyped/);
+    // Our own is needed, so there is no doing without it.
+    expect(gstinFault('check')).toBe('One of its characters is mistyped: they don’t fit together.');
   });
 
   it('knows the states by the codes that invoices use', () => {

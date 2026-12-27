@@ -206,6 +206,10 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
     // Step 15: billing, which is the Owner's (FD-15).
     case 'billing_details.saved':
       return `${actor} saved the billing details`;
+    case 'billing_details.gstin_checked':
+      return `${OUR_TEAM} looked the GSTIN up on the GST portal: it is ${details.status === 'active' ? 'active' : 'not active'}`;
+    case 'subscription.currency_set':
+      return `${OUR_TEAM} set the currency of its plans to ${textOf(details.currency, 'another one')}`;
     case 'subscription.change_scheduled': {
       const on = typeof details.on === 'string' ? ` from ${longDay(dayOf(new Date(details.on)))}` : '';
       return `${actor} chose ${planWords(details)}${on}${byYear(details)}`;

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import { PLANS, usageRow } from '../workspaces/plan-rows';
-import { adminPaymentRow, refundRow } from './rows';
+import { accountRow, adminPaymentRow, refundRow, SELLER } from './rows';
 
 const session = vi.hoisted(() => ({ requireConsentedUser: vi.fn(), getSessionUser: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
@@ -77,7 +77,13 @@ function signedInFounder(): void {
   session.requireConsentedUser.mockResolvedValue({ id: 'u1', email: 'founder@example.com', name: null });
   db.on('platform_admins', 'select', { data: [{ user_id: 'u1' }], error: null });
   db.on('plans', 'select', { data: PLANS, error: null });
-  for (const rpc of ['admin_workspaces', 'admin_payments', 'admin_tracking_volume', 'admin_audits'])
+  for (const rpc of [
+    'admin_workspaces',
+    'admin_payments',
+    'admin_billing_accounts',
+    'admin_tracking_volume',
+    'admin_audits',
+  ])
     db.onRpc(rpc, { data: [], error: null });
 }
 
@@ -465,5 +471,81 @@ describe('/admin: payments, and giving them back (step 15 section 4.10)', () => 
     const many = Array.from({ length: 17 }, (_, index) => adminPaymentRow({ id: `p${index}` }));
     db.onRpc('admin_payments', { data: many, error: null });
     expect(await card()).toContain('<summary class="small">Older payments (2)</summary>');
+  });
+});
+
+describe('/admin: taking payment, and how workspaces pay (step 15 sections 4.3 and 4.10)', () => {
+  beforeEach(signedInFounder);
+  const section = async (from: string) => {
+    const html = await render();
+    const start = html.indexOf(from);
+    expect(start, from).toBeGreaterThan(-1);
+    return html.slice(start, html.indexOf('</section>', start));
+  };
+
+  it('says what is missing before anybody can pay, and does not offer the switch yet', async () => {
+    const html = await section('id="billing"');
+    expect(html).toContain('<b>Not open.</b> Every plan says so, and nobody can pay.');
+    expect(html).toContain('Not entered yet. Payment opens once it is.');
+    expect(html).toContain('is missing, so customers abroad cannot pay.');
+    expect(html).toContain('Not yet. The worker does so every night at 03:00 in India');
+    expect(html).not.toContain('Open payment');
+  });
+
+  it('shows our company and offers the switch', async () => {
+    db.on('seller_details', 'select', { data: [SELLER], error: null });
+    const closed = await section('id="billing"');
+    expect(closed).toContain('Example Software Private Limited');
+    expect(closed).toContain('GSTIN <span class="mono">09AAMCA7316R1ZW</span> (Uttar Pradesh)');
+    expect(closed).toContain('Open payment?');
+    expect(closed).toContain('<input type="hidden" name="on" value="on"/>');
+
+    const since = '2027-01-03T10:12:00Z';
+    db.on('ops_flags', 'select', {
+      data: [{ key: 'payments_open', value: { since }, updated_at: since }],
+      error: null,
+    });
+    const open = await section('id="billing"');
+    expect(open).toContain('<b>Open</b> since 3 Jan 2027, 10:12 UTC.');
+    expect(open).toContain('Close payment?');
+  });
+
+  it('lists the GSTINs to look up, and keeps the others at hand', async () => {
+    expect(await section('id="gstins"')).toContain('None to look up');
+    db.onRpc('admin_billing_accounts', {
+      data: [
+        accountRow(),
+        accountRow({ workspace_id: 'w2', workspace_name: 'Acme', gstin_status: 'inactive' }),
+        accountRow({ workspace_id: 'w3', gstin: null, gstin_status: null }),
+      ],
+      error: null,
+    });
+    const html = await section('id="gstins"');
+    expect(html).toContain('<td class="mono">27AAKFN4821M1ZV</td>');
+    expect(html).toContain('It is not active');
+    expect(html).toContain('Looked up (1)');
+    expect(html).toContain('<span class="tag warn">Not active</span>');
+    expect(html).toContain('href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer"');
+  });
+
+  it('shows who pays in another currency, and offers those that still can', async () => {
+    expect(await section('Currency exceptions')).toContain('None.');
+    db.onRpc('admin_billing_accounts', {
+      data: [
+        accountRow({ workspace_name: 'Dollar Agency', currency: 'USD' }),
+        accountRow({ workspace_id: 'w2', workspace_name: 'Paid Agency', currency: 'USD', priced: true }),
+        accountRow({ workspace_id: 'w3', workspace_name: 'Rupee Agency' }),
+      ],
+      error: null,
+    });
+    const html = await section('Currency exceptions');
+    expect(html).toContain('<b>Dollar Agency</b> (India) pays in <b>USD</b>');
+    expect(html.match(/Back to INR/g)).toHaveLength(1);
+    expect(html).toContain('It has paid in it');
+    expect(html).toContain('<option value="w3">Rupee Agency (India, INR)</option>');
+    expect(html).not.toContain('Paid Agency (India');
+    // Pounds can be chosen once our plans have prices in them (gap G3).
+    expect(html).toContain('<option value="USD" selected="">USD</option>');
+    expect(html).not.toContain('<option value="GBP"');
   });
 });

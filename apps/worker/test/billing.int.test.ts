@@ -1,5 +1,12 @@
 import { addDays, dayOf, LEAST_CHARGE_MINOR, startOfDay } from '@cq/billing';
-import { asUser, billWorkspace, DATABASE_URL, inRolledBackTransaction, type Tx } from '@cq/db/testing';
+import {
+  asUser,
+  billWorkspace,
+  createUser,
+  DATABASE_URL,
+  inRolledBackTransaction,
+  type Tx,
+} from '@cq/db/testing';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import { DAY_18, FIRST_DAY, HOUR_MS, MINUTE_MS, RENEWAL, start } from './billing-support';
@@ -101,6 +108,46 @@ describe('a first payment (F8-09)', () => {
         (as) => as<{ audits_used: number }[]>`select audits_used from public.plan_usage(${workspaceId})`,
       );
       expect(usage!.audits_used).toBe(0);
+    });
+  });
+
+  it('starts over in dollars when one of us lets an agency in India pay in them (section 4.10)', async () => {
+    await inTest(async (tx) => {
+      const clock = new Date();
+      const { owner, workspaceId, provider, look, read, pay, plan, payments, at } = await start(tx, {
+        clock,
+      });
+      const request = async () => {
+        const [asked] = await asUser(
+          tx,
+          owner,
+          (as) =>
+            as<
+              { id: string }[]
+            >`select public.request_checkout(${workspaceId}, 'subscribe', 'starter', 'month') as id`,
+        );
+        await look();
+        return read(asked!.id);
+      };
+      const rupees = await request();
+      expect(rupees).toMatchObject({ state: 'open', total: 707_882 });
+
+      const founder = await createUser(tx, 'founder');
+      await tx`insert into public.platform_admins (user_id) values (${founder.id})`;
+      await asUser(tx, founder, (as) => as`select public.admin_set_currency(${workspaceId}, 'USD')`);
+      at(new Date(clock.getTime() + 2 * MINUTE_MS));
+      await look();
+      // Nobody can pay the old price any more, here or at Razorpay.
+      expect(await read(rupees.id)).toMatchObject({ state: 'expired' });
+      expect(await provider.readMandate(rupees.mandate_id!)).toMatchObject({ value: { state: 'ended' } });
+
+      // The founding price of $71.40 with 18% IGST: the tax stays that of a customer in India.
+      const dollars = await request();
+      expect(dollars).toMatchObject({ state: 'open', collection: 'auto', total: 8_425, renews: 8_425 });
+      expect([...provider.prices.values()].at(-1)).toMatchObject({ currency: 'USD', amountMinor: 8_425 });
+      await pay(dollars);
+      expect(await plan()).toMatchObject({ plan_id: 'starter', status: 'active', price: 7_140 });
+      expect(await payments()).toMatchObject([{ total: 8_425, tax: [0, 0, 1_285] }]);
     });
   });
 
