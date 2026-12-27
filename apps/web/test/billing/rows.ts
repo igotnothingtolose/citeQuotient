@@ -3,6 +3,9 @@ import type {
   BillingDetailsRow,
   BillingOfferRow,
   CheckoutRow,
+  InvoiceRow,
+  InvoiceWords,
+  PaymentRow,
   PlanPriceRow,
   SubscriptionRow,
 } from '../../lib/supabase/database';
@@ -140,3 +143,75 @@ export function checkoutRow(over: Partial<CheckoutRow> = {}): CheckoutRow {
 }
 
 export const at = (day: string): string => startOfDay(day).toISOString();
+
+const PAID = '0a1b2c3d-0000-4000-8000-000000000001';
+
+/** What was paid on 21 November, for the period the meter shows. */
+export function paymentRow(over: Partial<PaymentRow> = {}): PaymentRow {
+  const { start, end } = periodFrom('2026-11-21', 'month');
+  return {
+    id: PAID,
+    workspace_id: W,
+    applied: true,
+    kind: 'subscribe',
+    plan_id: 'starter',
+    interval: 'month',
+    founding: false,
+    description: 'Agency Starter, 21 Nov – 20 Dec 2026',
+    period_start: start.toISOString(),
+    period_end: end.toISOString(),
+    currency: 'INR',
+    tax_treatment: 'igst',
+    net_minor: 999_900,
+    cgst_minor: 0,
+    sgst_minor: 0,
+    igst_minor: 179_982,
+    total_minor: 1_179_882,
+    method_label: 'UPI AutoPay',
+    refunded_minor: 0,
+    paid_at: '2026-11-21T06:00:00Z',
+    ...over,
+  };
+}
+
+/** What its invoice says: section 5's, from Uttar Pradesh to Maharashtra. */
+export const invoiceWords = (over: Partial<InvoiceWords> = {}): InvoiceWords => ({
+  number: 'INV/2026-27/0142',
+  issued_on: '2026-11-21',
+  seller_name: 'Example Software Private Limited',
+  seller_address: '1 Example Road, Lucknow 226001',
+  seller_state: '09',
+  seller_gstin: '09AAMCA7316R1ZW',
+  seller_email: 'billing@example.com',
+  sac: '998314',
+  buyer_name: 'Northlight Digital LLP',
+  buyer_address: '4 Prabhat Road, Pune 411004',
+  buyer_country: 'IN',
+  buyer_state: '27',
+  buyer_gstin: '27AAKFN4821M1ZV',
+  lut_arn: null,
+  description: 'Agency Starter, 21 Nov – 20 Dec 2026',
+  currency: 'INR',
+  tax_treatment: 'igst',
+  net_minor: 999_900,
+  cgst_minor: 0,
+  sgst_minor: 0,
+  igst_minor: 179_982,
+  total_minor: 1_179_882,
+  method_label: 'UPI AutoPay',
+  paid_on: '2026-11-21',
+  ...over,
+});
+
+export const INVOICE_ID = '1c2d3e4f-0000-4000-8000-000000000001';
+
+export const invoiceRow = (over: Partial<InvoiceRow> = {}): InvoiceRow => ({
+  ...invoiceWords(),
+  id: INVOICE_ID,
+  workspace_id: W,
+  payment_id: PAID,
+  period_start: at('2026-11-21'),
+  period_end: at('2026-12-21'),
+  printed_at: '2026-11-21T06:00:09Z',
+  ...over,
+});

@@ -20,6 +20,8 @@ export const SHEET = { width: 680, height: 1038 };
 export function readPdf(bytes: Uint8Array) {
   const text = Buffer.from(bytes).toString('latin1');
   const every = (pattern: RegExp) => [...text.matchAll(pattern)].map((match) => match[1] ?? '');
+  // A title of plain letters is written as it is; one with any other character as UTF-16.
+  const [plain = ''] = every(/\/Title \(((?:[^()\\]|\\.)*)\)/g);
   const [title = ''] = every(/\/Title <FEFF([0-9A-F]+)>/g);
   const elements = every(/\/S \/(\w+)/g);
   const sizes = [...new Set(every(/\/MediaBox \[([^\]]*)\]/g))].map((box) => box.split(' ').map(Number));
@@ -30,7 +32,7 @@ export function readPdf(bytes: Uint8Array) {
       ([left, bottom, width, height]) =>
         left === 0 && bottom === 0 && Math.abs(width! - A4.width) < 1 && Math.abs(height! - A4.height) < 1,
     ),
-    title: Buffer.from(title, 'hex').swap16().toString('utf16le'),
+    title: title ? Buffer.from(title, 'hex').swap16().toString('utf16le') : plain,
     fonts: new Set(every(/\/FontFamily \(([^)]*)\)/g).map((name) => name.replace(/ Light$/, ''))),
     images: every(/\/Subtype \/(Image)\b/g).length,
     links: every(/\/URI \(([^)]*)\)/g),

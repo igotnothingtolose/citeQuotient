@@ -33,6 +33,8 @@ describe('isPublicPath', () => {
     expect(isPublicPath('/live/northlight-digital/token/view')).toBe(true);
     expect(isPublicPath('/u/token')).toBe(true);
     expect(isPublicPath('/u/token/one-click')).toBe(true);
+    // The PDF service opens the invoice it is printing (step 15 section 4.3).
+    expect(isPublicPath('/i/token')).toBe(true);
   });
 
   it('keeps everything else behind a session', () => {
@@ -55,6 +57,8 @@ describe('isPublicPath', () => {
       '/reports',
       '/live',
       '/u',
+      '/i',
+      '/invoices',
       '/workspaces/new',
       '/workspaces/6f1c2a3b-0000-4000-8000-000000000001/plan',
       '/w/6f1c2a3b-0000-4000-8000-000000000001/team',

@@ -1,0 +1,15 @@
+/* An invoice as one sheet of A4 (step 15 section 4.3), with the margins our reports have. */
+
+@page {
+  size: A4;
+  margin: 12mm 15mm 10mm;
+}
+body {
+  background: #fff;
+}
+.invoice-sheet {
+  max-width: 680px;
+  margin: 0 auto;
+  /* The page less its margins, and a hair less so rounding never starts an empty page. */
+  min-height: calc(297mm - 22.5mm);
+}

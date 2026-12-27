@@ -3337,6 +3337,90 @@ export const payments = pgTable(
   ],
 );
 
+/**
+ * Our tax invoices (F8-09, F8-15), numbered in sequence within a financial year without a gap: one for every
+ * payment that paid for something. Who sold to whom is written on each as it was that day, so an invoice
+ * reads the same later on, whatever changed since. Like the payments it outlives the workspace, and only
+ * its printing is ever written to it afterwards.
+ */
+export const invoices = pgTable(
+  'invoices',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid().notNull(),
+    payment_id: uuid()
+      .notNull()
+      .references(() => payments.id, { onDelete: 'restrict' }),
+    financial_year: text().notNull(),
+    sequence: integer().notNull(),
+    /** `INV/2026-27/0142`. */
+    number: text().notNull(),
+    issued_on: date({ mode: 'string' }).notNull(),
+    seller_name: text().notNull(),
+    seller_address: text().notNull(),
+    seller_state: text().notNull(),
+    seller_gstin: text().notNull(),
+    seller_email: text().notNull(),
+    sac: text().notNull(),
+    buyer_name: text().notNull(),
+    buyer_address: text().notNull(),
+    buyer_country: text().notNull(),
+    /** The place of supply within India; null for an export. */
+    buyer_state: text(),
+    /** Null when there was no valid one that day: the invoice is business-to-consumer (F8-17). */
+    buyer_gstin: text(),
+    /** The Letter of Undertaking an export went out under. */
+    lut_arn: text(),
+    description: text().notNull(),
+    period_start: at().notNull(),
+    period_end: at().notNull(),
+    currency: billingCurrency().notNull(),
+    tax_treatment: taxTreatment().notNull(),
+    net_minor: bigint({ mode: 'number' }).notNull(),
+    cgst_minor: bigint({ mode: 'number' }).notNull(),
+    sgst_minor: bigint({ mode: 'number' }).notNull(),
+    igst_minor: bigint({ mode: 'number' }).notNull(),
+    total_minor: bigint({ mode: 'number' }).notNull(),
+    method_label: text().notNull(),
+    paid_on: date({ mode: 'string' }).notNull(),
+    /** The PDF is in our storage since then. */
+    printed_at: at(),
+    /** While the PDF service prints it, the page it prints opens for this token, and for nobody after that. */
+    print_token: text(),
+    print_claimed_at: at(),
+    print_attempts: smallint().notNull().default(0),
+    created_at: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('invoices_payment_key').on(t.payment_id),
+    uniqueIndex('invoices_sequence_key').on(t.financial_year, t.sequence),
+    index('invoices_workspace_idx').on(t.workspace_id, t.issued_on),
+    index('invoices_to_print_idx')
+      .on(t.created_at)
+      .where(sql`${t.printed_at} is null`),
+    check(
+      'invoices_number',
+      sql`${t.sequence} between 1 and 9999 and ${t.financial_year} ~ '^20[0-9]{2}-[0-9]{2}$' and ${t.number} = 'INV/' || ${t.financial_year} || '/' || lpad(${t.sequence}::text, 4, '0')`,
+    ),
+    check('invoices_seller_gstin', sql`left(${t.seller_gstin}, 2) = ${t.seller_state}`),
+    check('invoices_buyer_gstin', sql`left(${t.buyer_gstin}, 2) = ${t.buyer_state}`),
+    // Where the customer is decides the tax (S15-03).
+    check(
+      'invoices_place',
+      sql`case ${t.tax_treatment} when 'export_lut' then ${t.buyer_country} <> 'IN' and ${t.buyer_state} is null and ${t.lut_arn} is not null else ${t.buyer_country} = 'IN' and ${t.buyer_state} is not null and ${t.lut_arn} is null and (${t.tax_treatment} = 'cgst_sgst') = (${t.buyer_state} = ${t.seller_state}) end`,
+    ),
+    check(
+      'invoices_total',
+      sql`${t.net_minor} > 0 and ${t.total_minor} = ${t.net_minor} + ${t.cgst_minor} + ${t.sgst_minor} + ${t.igst_minor}`,
+    ),
+    check(
+      'invoices_tax',
+      sql`case ${t.tax_treatment} when 'cgst_sgst' then ${t.igst_minor} = 0 and ${t.cgst_minor} = ${t.sgst_minor} and ${t.cgst_minor} >= 0 when 'igst' then ${t.cgst_minor} = 0 and ${t.sgst_minor} = 0 and ${t.igst_minor} >= 0 else ${t.cgst_minor} = 0 and ${t.sgst_minor} = 0 and ${t.igst_minor} = 0 end`,
+    ),
+    check('invoices_printing', sql`${t.printed_at} is null or ${t.print_token} is null`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -3418,3 +3502,4 @@ export type CheckoutRow = typeof checkouts.$inferSelect;
 export type ProviderPrice = typeof providerPrices.$inferSelect;
 export type WebhookEvent = typeof webhookEvents.$inferSelect;
 export type PaymentRow = typeof payments.$inferSelect;
+export type InvoiceRow = typeof invoices.$inferSelect;

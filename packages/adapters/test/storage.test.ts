@@ -10,6 +10,7 @@ import {
   amzDate,
   auditPdfObjectKey,
   clientReportPdfObjectKey,
+  invoicePdfObjectKey,
   rawObjectKey,
   screenshotObjectKey,
   signV4,
@@ -118,6 +119,14 @@ describe('audits’ and client reports’ PDFs (step 10 section 4.5, step 13 sec
       await rm(folder, { recursive: true, force: true });
     }
     expect(() => screenshotObjectKey(WS, SHOT, 'application/pdf')).toThrow(RangeError);
+  });
+});
+
+describe('invoices’ PDFs (step 15 section 4.3)', () => {
+  it('are kept under the invoice’s own id, in a folder of their own', () => {
+    expect(invoicePdfObjectKey(SHOT)).toBe(`invoices/${SHOT}.pdf`);
+    for (const other of ['', '../..', `${SHOT}/x`, 'INV/2026-27/0142'])
+      expect(() => invoicePdfObjectKey(other)).toThrow(RangeError);
   });
 });
 

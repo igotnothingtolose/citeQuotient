@@ -26,7 +26,7 @@ export interface StoredFile {
 
 /**
  * Files the product keeps in the same bucket as raw answers: screenshots taken on request (step
- * 09), and audit reports and client reports as PDFs (steps 10 and 13).
+ * 09), and audit reports, client reports and our invoices as PDFs (steps 10, 13 and 15).
  */
 export interface FileStore {
   /** Writes `body` at `key` with its media type; writing the same key again replaces it. */
@@ -37,6 +37,8 @@ export interface FileStore {
   deleteFile(key: string): Promise<void>;
   readonly label: string;
 }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 const IMAGE_TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
   '.png': 'image/png',
@@ -55,8 +57,7 @@ const TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
  * it belongs to.
  */
 export function screenshotObjectKey(workspaceId: string, screenshotId: string, contentType: string): string {
-  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-  if (!uuid.test(workspaceId) || !uuid.test(screenshotId))
+  if (!UUID.test(workspaceId) || !UUID.test(screenshotId))
     throw new RangeError('not a workspace or screenshot id');
   const extension = Object.entries(IMAGE_TYPE_BY_EXTENSION).find(([, type]) => type === contentType)?.[0];
   if (!extension) throw new RangeError(`no file name extension for ${contentType}`);
@@ -75,6 +76,15 @@ export const clientReportPdfObjectKey = (token: string): string => pdfObjectKey(
 function pdfObjectKey(folder: 'audits' | 'clients', token: string): string {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) throw new RangeError('not a report link’s token');
   return `reports/${folder}/${sha256Hex(token)}.pdf`;
+}
+
+/**
+ * `invoices/{id}.pdf` (step 15). An invoice is kept for as long as the books are, so whatever deletes a
+ * workspace leaves this folder alone.
+ */
+export function invoicePdfObjectKey(invoiceId: string): string {
+  if (!UUID.test(invoiceId)) throw new RangeError('not an invoice’s id');
+  return `invoices/${invoiceId}.pdf`;
 }
 
 /**

@@ -125,8 +125,17 @@ describe('the Team and Billing API (step 03 testing instruction 3)', () => {
     }
   });
 
-  it("gives the Owner the workspace's billing summary", async () => {
-    const result = await read(await billingResponse(callerWith('owner').caller, WS));
+  it("gives the Owner the workspace's billing summary, with its plan and invoices (step 15)", async () => {
+    const { db, caller } = callerWith('owner');
+    const invoice = {
+      id: '1c2d3e4f-0000-4000-8000-000000000001',
+      number: 'INV/2026-27/0142',
+      issued_on: '2026-11-21',
+      currency: 'INR',
+      total_minor: 1_179_882,
+    };
+    db.on('invoices', 'select', { data: [invoice], error: null });
+    const result = await read(await billingResponse(caller, WS));
     expect(result).toEqual({
       status: 200,
       cache: 'private, no-store',
@@ -136,8 +145,12 @@ describe('the Team and Billing API (step 03 testing instruction 3)', () => {
         plan: null,
         status: 'active',
         deletion_scheduled_for: null,
+        subscription: null,
+        invoices: [invoice],
       },
     });
+    for (const table of ['subscriptions', 'invoices'])
+      expect(db.queriesOn(table, 'select')[0]?.filters).toContainEqual(['eq', 'workspace_id', WS]);
   });
 
   it('answers 500, without detail, when the database cannot', async () => {

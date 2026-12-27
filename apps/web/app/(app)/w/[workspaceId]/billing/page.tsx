@@ -4,8 +4,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { planChoices } from '../../../../../lib/billing/choices';
+import { fetchInvoices } from '../../../../../lib/billing/invoices';
 import { fetchBilling, placeOf } from '../../../../../lib/billing/read';
 import { pagePanel, planStanding } from '../../../../../lib/billing/standing';
+import { canReadFiles } from '../../../../../lib/storage';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
 import { fetchPlans, getPlanUsage, planDay, type WorkspaceUsage } from '../../../../../lib/workspaces/plans';
@@ -13,14 +15,16 @@ import { canManageBilling } from '../../../../../lib/workspaces/roles';
 import { NoAccess, Notice, PageHead } from '../../../shell/parts';
 import { DetailsCard, detailsForm, PaymentPanel, PlanCard } from './cards';
 import { ChoosePlan } from './change-plan';
+import { InvoicesCard } from './invoices-card';
 import { UsageCard } from './usage-card';
 
 export const metadata: Metadata = { title: 'Usage and billing' };
 
 /**
- * Usage and billing (step 15; F8-07 to F8-13): the Owner's page (SP-04), with the usage meter, the plan and
- * how it is paid, and who the invoices are made out to. A workspace that pays for no plan now, on a trial or
- * after one stopped, sees the plans to choose from first, as the prototype's trial billing page does.
+ * Usage and billing (step 15; F8-07 to F8-15): the Owner's page (SP-04), with the usage meter, the plan and
+ * how it is paid, who the invoices are made out to, and the invoices themselves. A workspace that pays for no
+ * plan now, on a trial or after one stopped, sees the plans to choose from first, as the prototype's trial
+ * billing page does.
  */
 export default async function BillingPage(props: PageProps<'/w/[workspaceId]/billing'>) {
   const { workspaceId } = await props.params;
@@ -33,10 +37,11 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
     );
   }
   const supabase = await createClient();
-  const [usage, plans, billing] = await Promise.all([
+  const [usage, plans, billing, lines] = await Promise.all([
     getPlanUsage(workspace.id),
     fetchPlans(supabase),
     fetchBilling(supabase, workspace.id),
+    fetchInvoices(supabase, workspace.id),
   ]);
   const now = new Date();
   const { offer, subscription, details, checkouts } = billing;
@@ -55,6 +60,8 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
   const meter = <UsageCard usage={usage} agency={workspace.type === 'agency'} now={now} />;
   const detailsCard = <DetailsCard workspace={workspace} billing={billing} place={place} />;
   const panel = <PaymentPanel panel={pagePanel(checkouts, plans, now)} />;
+  // They stay after a plan has ended: the books of whoever paid need them.
+  const invoices = lines.length > 0 ? <InvoicesCard lines={lines} canDownload={canReadFiles()} /> : null;
 
   if (!usage.planId || !subscription) {
     return (
@@ -78,6 +85,7 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
           </section>
           {detailsCard}
         </div>
+        {invoices}
       </Page>
     );
   }
@@ -105,6 +113,7 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
           {meter}
           {detailsCard}
         </div>
+        {invoices}
       </Page>
     );
   }
@@ -126,6 +135,7 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
           {detailsCard}
         </div>
       </div>
+      {invoices}
       {byLink && workspace.type === 'agency' ? (
         <div className="mt16">
           <Notice tone="info" icon="info">

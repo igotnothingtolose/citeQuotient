@@ -9,10 +9,15 @@ import type { Browser, Route } from 'playwright-core';
  */
 
 /**
- * The pages that may be printed: an audit report at its public link (`auditLinkPath`), and a client
- * report at its own, under its agency's name (`reportLinkPath`).
+ * The pages that may be printed: an audit report at its public link (`auditLinkPath`), a client report at
+ * its own, under its agency's name (`reportLinkPath`), and one of our invoices, whose address opens only
+ * while it is being printed (`invoicePrintPath`).
  */
-const PRINTABLE = [/^\/a\/[A-Za-z0-9_-]{43}$/, /^\/r\/[a-z0-9-]{1,40}\/[A-Za-z0-9_-]{43}$/];
+const PRINTABLE = [
+  /^\/a\/[A-Za-z0-9_-]{43}$/,
+  /^\/r\/[a-z0-9-]{1,40}\/[A-Za-z0-9_-]{43}$/,
+  /^\/i\/[A-Za-z0-9_-]{43}$/,
+];
 
 export const isPrintable = (path: string): boolean => PRINTABLE.some((pattern) => pattern.test(path));
 

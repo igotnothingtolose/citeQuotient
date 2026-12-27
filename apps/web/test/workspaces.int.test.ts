@@ -52,6 +52,7 @@ import { fetchProgress } from '../lib/audits/progress';
 import { fetchAuditStart } from '../lib/audits/start';
 import { signUp, verifyEmailLink } from '../lib/auth/flows';
 import { askForPage, cancelPlan, changeAtRenewal, keepPlan, saveDetails } from '../lib/billing/flows';
+import { fetchInvoices } from '../lib/billing/invoices';
 import { fetchBilling } from '../lib/billing/read';
 import {
   addRecipient,
@@ -540,6 +541,7 @@ describe('workspaces, the team and invites against the local Supabase (step 03 s
       details: null,
       checkouts: [],
     });
+    expect(await fetchInvoices(owner.supabase, workspace.id)).toEqual([]);
     expect(before.prices).toContainEqual({
       plan_id: 'starter',
       currency: 'INR',

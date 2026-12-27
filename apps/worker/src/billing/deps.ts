@@ -1,6 +1,8 @@
+import type { FileStore } from '@cq/adapters';
 import { formatMoney } from '@cq/billing';
 import { raiseAlert, type AlertInput, type Applied, type Db, type TakenPayment } from '@cq/db/pipeline';
 import type { Charge, PaymentFailure, PaymentProvider } from '@cq/payments';
+import type { PrintReport } from '../audit/pdf';
 
 /** What the work on billing uses (step 15); tests pass fakes. */
 export interface BillingDeps {
@@ -10,6 +12,10 @@ export interface BillingDeps {
   readonly provider: PaymentProvider | null;
   /** The web app's address: where a browser goes back to from the payment page. */
   readonly appUrl: string;
+  /** Our own storage, which keeps the invoices' PDFs. */
+  readonly files: FileStore;
+  /** The PDF service; null without one, and then invoices wait for their PDF. */
+  readonly print: PrintReport | null;
   /** Tells us, the founders, once (SP-31): never of a customer by name. */
   readonly notify: (alert: AlertInput & { readonly subject: string; readonly id: string }) => void;
   readonly now: () => Date;

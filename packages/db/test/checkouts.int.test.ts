@@ -624,7 +624,7 @@ describe('the ledger', () => {
       expect(await refused((sp) => sp`delete from public.payments where workspace_id = ${id}`)).toBe(
         'ledger_kept',
       );
-      expect(await refused((sp) => sp`truncate public.payments`)).toBe('ledger_kept');
+      expect(await refused((sp) => sp`truncate public.payments cascade`)).toBe('ledger_kept');
       expect(
         await refused(
           (sp) =>
@@ -634,9 +634,10 @@ describe('the ledger', () => {
       await tx`update public.payments set fee_currency = 'INR', fee_minor = 41628, fee_tax_minor = 6350,
                                           refunded_minor = 1179882
                where workspace_id = ${id}`;
-      // It outlives the workspace.
+      // It outlives the workspace, and so does the invoice.
       await tx`delete from public.workspaces where id = ${id}`;
       expect(await tx`select id from public.payments where workspace_id = ${id}`).toHaveLength(1);
+      expect(await tx`select id from public.invoices where workspace_id = ${id}`).toHaveLength(1);
       expect(await asUser(tx, owner, (as) => as`select id from public.payments`)).toHaveLength(0);
     });
   });

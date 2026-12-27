@@ -2,7 +2,7 @@
   "name": "@cq/renderer",
   "version": "0.0.0",
   "private": true,
-  "description": "PDF service: prints the web app's report pages with headless Chromium (step 10 section 4.5).",
+  "description": "PDF service: prints the web app's report pages and our invoices with headless Chromium (step 10 section 4.5, step 15 section 4.3).",
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@cq/audit": "workspace:*",
+    "@cq/billing": "workspace:*",
     "@cq/build-tools": "workspace:*",
     "@cq/config": "workspace:*",
     "@cq/core": "workspace:*",

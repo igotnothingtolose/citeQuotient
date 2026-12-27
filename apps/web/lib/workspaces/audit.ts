@@ -231,6 +231,8 @@ export function describeAuditEntry(entry: AuditEntry, names: ReadonlyMap<string,
       return `The workspace moved to ${planWords(details)} at its renewal${byYear(details)}`;
     case 'subscription.method_changed':
       return `${actor} changed how the renewals are paid`;
+    case 'invoice.issued':
+      return `Invoice ${textOf(details.number, 'for a payment')} was issued`;
     case 'subscription.payment_failed':
       return `The renewal of ${planWords(details)} was not paid`;
     // What time did (section 4.8, and the end of a founding price in 4.5).

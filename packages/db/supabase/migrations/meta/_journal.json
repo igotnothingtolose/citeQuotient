@@ -470,6 +470,20 @@
       "when": 1798183753111,
       "tag": "20261225072913_plan_standing",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1798184977128,
+      "tag": "20261225074937_invoices",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1798184979789,
+      "tag": "20261225074939_invoices_access",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,8 @@ import {
   addDays,
   closesAt,
   dayOf,
+  documentNumber,
+  financialYear,
   periodFrom,
   providerFor,
   startOfDay,
@@ -222,20 +224,20 @@ export async function billWorkspace(tx: Tx, workspaceId: string, terms: BilledTe
 }
 
 /** Our own company's details and this year's Letter of Undertaking, as the founders enter them (step 15). */
-export async function fillSeller(tx: Tx, state = '09'): Promise<void> {
+export async function fillSeller(tx: Tx, state = '09', on = new Date()): Promise<void> {
   await tx`
     insert into public.seller_details (legal_name, address, state, gstin, sac, email)
     values ('Example Software Private Limited', '1 Example Road, Lucknow', ${state},
             ${state + 'AAAAA0000A1Z5'}, '998314', 'billing@example.com')
     on conflict (only_one) do update set state = excluded.state, gstin = excluded.gstin`;
   await tx`insert into public.seller_luts (financial_year, arn)
-           values (private.financial_year(private.billing_day(now())), 'AD0900000000000')
+           values (${financialYear(dayOf(on))}, 'AD0900000000000')
            on conflict (financial_year) do nothing`;
 }
 
 /** Payment is open to everybody, and the workspace has given its billing details. */
-export async function openPayments(tx: Tx, workspaceId: string): Promise<void> {
-  await fillSeller(tx);
+export async function openPayments(tx: Tx, workspaceId: string, on = new Date()): Promise<void> {
+  await fillSeller(tx, '09', on);
   await tx`insert into public.ops_flags (key) values ('payments_open') on conflict (key) do nothing`;
   await tx`
     insert into public.billing_details (workspace_id, legal_name, address, state)
@@ -260,17 +262,42 @@ export async function fillBilling(tx: Tx, workspaceId: string): Promise<void> {
             1179882, 'igst', 1179882, ${start}, ${end}, 1, 'Agency Starter', 'razorpay', ${`sub_${id}`},
             'https://rzp.example/i/1', now(), now(), now(), 'live')
     returning id`;
-  await tx`
+  const [payment] = await tx<{ id: string }[]>`
     insert into public.payments (workspace_id, checkout_id, kind, plan_id, interval, founding, description,
                                  period_start, period_end, currency, tax_treatment, net_minor, cgst_minor,
                                  sgst_minor, igst_minor, total_minor, provider, provider_payment_id, method_label,
                                  paid_at)
     values (${workspaceId}, ${checkout!.id}, 'subscribe', 'starter', 'month', false, 'Agency Starter', ${start},
-            ${end}, 'INR', 'igst', 999900, 0, 0, 179982, 1179882, 'razorpay', ${`pay_${id}`}, 'UPI', now())`;
+            ${end}, 'INR', 'igst', 999900, 0, 0, 179982, 1179882, 'razorpay', ${`pay_${id}`}, 'UPI', now())
+    returning id`;
+  await fillInvoice(tx, payment!.id);
   await tx`insert into public.provider_prices (plan_id, currency, interval, amount_minor, provider_price_id)
            values ('starter', 'INR', 'month', 1179882, ${`plan_${id}`}) on conflict do nothing`;
   await tx`insert into public.webhook_events (id, type, occurred_at, mandate_id)
            values (${`evt_${id}`}, 'subscription.charged', now(), ${`sub_${id}`})`;
+}
+
+/**
+ * A payment's invoice with its PDF stored, so no other test is given it to print. Its number is of a financial
+ * year far ahead: no two tests take the same one, and none takes one that the worker's tests count.
+ */
+export async function fillInvoice(tx: Tx, paymentId: string): Promise<string> {
+  const day = `${2030 + Math.floor(Math.random() * 30)}-04-01`;
+  const sequence = 1 + Math.floor(Math.random() * 9999);
+  const [row] = await tx<{ id: string }[]>`
+    insert into public.invoices (workspace_id, payment_id, financial_year, sequence, number, issued_on, seller_name,
+                                 seller_address, seller_state, seller_gstin, seller_email, sac, buyer_name,
+                                 buyer_address, buyer_country, buyer_state, description, period_start, period_end,
+                                 currency, tax_treatment, net_minor, cgst_minor, sgst_minor, igst_minor,
+                                 total_minor, method_label, paid_on, printed_at)
+    select p.workspace_id, p.id, ${financialYear(day)}, ${sequence}, ${documentNumber('invoice', day, sequence)},
+           ${day}, 'Example Software Private Limited', '1 Example Road, Lucknow', '09', '09AAAAA0000A1Z5',
+           'billing@example.com', '998314', 'Example LLP', '4 Example Lane, Pune', 'IN', '27', p.description,
+           p.period_start, p.period_end, p.currency, p.tax_treatment, p.net_minor, p.cgst_minor, p.sgst_minor,
+           p.igst_minor, p.total_minor, p.method_label, ${day}, now()
+    from public.payments p where p.id = ${paymentId}
+    returning id`;
+  return row!.id;
 }
 
 /** A guided-setup check the person filed, as the web app files it (step 07): its id. */

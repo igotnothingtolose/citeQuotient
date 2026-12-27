@@ -318,6 +318,10 @@ describe('alerts and their Slack app in the log (step 14; SP-30, F7-07)', () => 
       'The renewal of the Agency Starter plan was not paid',
     ],
     [
+      entry('invoice.issued', null, 'w1', { number: 'INV/2026-27/0142' }),
+      'Invoice INV/2026-27/0142 was issued',
+    ],
+    [
       entry('subscription.paused', null, 'w1', { plan_name: 'Agency Starter' }),
       'Tracking paused: the renewal of the Agency Starter plan was still not paid',
     ],

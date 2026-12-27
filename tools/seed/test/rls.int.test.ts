@@ -1069,6 +1069,7 @@ describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
       'checkouts?select=error',
       'subscriptions?select=provider_subscription_id',
       'billing_details?select=updated_by',
+      'invoices?select=print_token',
     ])
       expect(await api(sessions.priya, 'GET', path), path).toEqual(DENIED);
   });
@@ -1113,6 +1114,11 @@ describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
           body: apiError({ code: '42501', hint: 'not_founder' }),
         });
     }
+  });
+
+  it('opens an invoice to nobody who only guesses at the address of its print', async () => {
+    const body = { p_token: 'x'.repeat(43) };
+    expect(await api(null, 'POST', 'rpc/printable_invoice', body)).toEqual({ status: 200, body: null });
   });
 
   it('tells anybody how many founding places are left, for /pricing', async () => {
