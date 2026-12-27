@@ -1,0 +1,51 @@
+CREATE TABLE "invoices" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"workspace_id" uuid NOT NULL,
+	"payment_id" uuid NOT NULL,
+	"financial_year" text NOT NULL,
+	"sequence" integer NOT NULL,
+	"number" text NOT NULL,
+	"issued_on" date NOT NULL,
+	"seller_name" text NOT NULL,
+	"seller_address" text NOT NULL,
+	"seller_state" text NOT NULL,
+	"seller_gstin" text NOT NULL,
+	"seller_email" text NOT NULL,
+	"sac" text NOT NULL,
+	"buyer_name" text NOT NULL,
+	"buyer_address" text NOT NULL,
+	"buyer_country" text NOT NULL,
+	"buyer_state" text,
+	"buyer_gstin" text,
+	"lut_arn" text,
+	"description" text NOT NULL,
+	"period_start" timestamp with time zone NOT NULL,
+	"period_end" timestamp with time zone NOT NULL,
+	"currency" "billing_currency" NOT NULL,
+	"tax_treatment" "tax_treatment" NOT NULL,
+	"net_minor" bigint NOT NULL,
+	"cgst_minor" bigint NOT NULL,
+	"sgst_minor" bigint NOT NULL,
+	"igst_minor" bigint NOT NULL,
+	"total_minor" bigint NOT NULL,
+	"method_label" text NOT NULL,
+	"paid_on" date NOT NULL,
+	"printed_at" timestamp with time zone,
+	"print_token" text,
+	"print_claimed_at" timestamp with time zone,
+	"print_attempts" smallint DEFAULT 0 NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "invoices_number" CHECK ("invoices"."sequence" between 1 and 9999 and "invoices"."financial_year" ~ '^20[0-9]{2}-[0-9]{2}$' and "invoices"."number" = 'INV/' || "invoices"."financial_year" || '/' || lpad("invoices"."sequence"::text, 4, '0')),
+	CONSTRAINT "invoices_seller_gstin" CHECK (left("invoices"."seller_gstin", 2) = "invoices"."seller_state"),
+	CONSTRAINT "invoices_buyer_gstin" CHECK (left("invoices"."buyer_gstin", 2) = "invoices"."buyer_state"),
+	CONSTRAINT "invoices_place" CHECK (case "invoices"."tax_treatment" when 'export_lut' then "invoices"."buyer_country" <> 'IN' and "invoices"."buyer_state" is null and "invoices"."lut_arn" is not null else "invoices"."buyer_country" = 'IN' and "invoices"."buyer_state" is not null and "invoices"."lut_arn" is null and ("invoices"."tax_treatment" = 'cgst_sgst') = ("invoices"."buyer_state" = "invoices"."seller_state") end),
+	CONSTRAINT "invoices_total" CHECK ("invoices"."net_minor" > 0 and "invoices"."total_minor" = "invoices"."net_minor" + "invoices"."cgst_minor" + "invoices"."sgst_minor" + "invoices"."igst_minor"),
+	CONSTRAINT "invoices_tax" CHECK (case "invoices"."tax_treatment" when 'cgst_sgst' then "invoices"."igst_minor" = 0 and "invoices"."cgst_minor" = "invoices"."sgst_minor" and "invoices"."cgst_minor" >= 0 when 'igst' then "invoices"."cgst_minor" = 0 and "invoices"."sgst_minor" = 0 and "invoices"."igst_minor" >= 0 else "invoices"."cgst_minor" = 0 and "invoices"."sgst_minor" = 0 and "invoices"."igst_minor" = 0 end),
+	CONSTRAINT "invoices_printing" CHECK ("invoices"."printed_at" is null or "invoices"."print_token" is null)
+);
+--> statement-breakpoint
+ALTER TABLE "invoices" ADD CONSTRAINT "invoices_payment_id_payments_id_fk" FOREIGN KEY ("payment_id") REFERENCES "public"."payments"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "invoices_payment_key" ON "invoices" USING btree ("payment_id");--> statement-breakpoint
+CREATE UNIQUE INDEX "invoices_sequence_key" ON "invoices" USING btree ("financial_year","sequence");--> statement-breakpoint
+CREATE INDEX "invoices_workspace_idx" ON "invoices" USING btree ("workspace_id","issued_on");--> statement-breakpoint
+CREATE INDEX "invoices_to_print_idx" ON "invoices" USING btree ("created_at") WHERE "invoices"."printed_at" is null;

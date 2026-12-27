@@ -1,13 +1,15 @@
 import { oneAtATime, throwAny } from '../parts';
 import type { BillingDeps } from './deps';
 import { stepPlans } from './clock';
+import { issueInvoices, printInvoices } from './invoices';
 import { collectDue, stopMandates } from './mandates';
 import { lookAtPages, openPages } from './pages';
 
 /*
  * What billing needs next (step 15; F8-09 to F8-14, F8-18). One job looks every few seconds, because an
- * Owner waits for the payment page, and another every minute, for what time does to the plans. All state is
- * in the database, so the next look, on this worker or another, carries on where a restart left off.
+ * Owner waits for the payment page, one writes and prints the invoices of what was paid, and one looks every
+ * minute for what time does to the plans. All state is in the database, so the next look, on this worker or
+ * another, carries on where a restart left off.
  */
 
 export interface BillingSummary {
@@ -53,5 +55,25 @@ export function billingClockJob(deps: BillingDeps): () => Promise<ClockSummary> 
     const steps = await step(errors);
     throwAny(errors, 'several plans could not be stepped on');
     return { steps, read };
+  };
+}
+
+export interface PapersSummary {
+  /** Invoices written. */
+  readonly issued: number;
+  /** Invoices whose PDF is stored. */
+  readonly printed: number;
+}
+
+export function billingPapersJob(deps: BillingDeps): () => Promise<PapersSummary> {
+  const issue = oneAtATime((errors) => issueInvoices(deps, errors));
+  const print = oneAtATime((errors) => printInvoices(deps, errors));
+
+  return async () => {
+    const errors: unknown[] = [];
+    const issued = await issue(errors);
+    const printed = await print(errors);
+    throwAny(errors, 'several invoices were not written or printed');
+    return { issued, printed };
   };
 }

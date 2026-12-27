@@ -393,6 +393,21 @@ const BOUNDARIES: Record<string, Boundary> = {
       tx`update public.payments set refunded_minor = 1 where workspace_id = ${b.workspaceId}`,
     remove: (tx, b) => tx`delete from public.payments where workspace_id = ${b.workspaceId}`,
   },
+  invoices: {
+    select: (tx, b) => tx`select id, number from public.invoices where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.invoices (workspace_id, payment_id, financial_year, sequence, number, issued_on,
+                                      seller_name, seller_address, seller_state, seller_gstin, seller_email, sac,
+                                      buyer_name, buyer_address, buyer_country, buyer_state, description,
+                                      period_start, period_end, currency, tax_treatment, net_minor, cgst_minor,
+                                      sgst_minor, igst_minor, total_minor, method_label, paid_on)
+         select p.workspace_id, p.id, '2026-27', 1, 'INV/2026-27/0001', now(), 'x', 'x', '09', '09AAAAA0000A1Z5',
+                'x@example.com', '998314', 'x', 'x', 'IN', '27', 'forged', now(), now(), 'INR', 'igst', 1, 0, 0, 0,
+                1, 'UPI', now()
+         from public.payments p where p.workspace_id = ${b.workspaceId}`,
+    update: (tx, b) => tx`update public.invoices set total_minor = 1 where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.invoices where workspace_id = ${b.workspaceId}`,
+  },
   founding_places: {
     serviceOnly: true,
     select: (tx, b) => tx`select place from public.founding_places where workspace_id = ${b.workspaceId}`,

@@ -128,14 +128,26 @@ a.tile[aria-current='true'] {
   color: inherit;
   text-decoration: none;
 }
-/* A whole row opens its client, its audit, its rival or its answers: the name's link covers the row */
+button.rowlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+/* An invoice's number, date and period stay on one line: on a phone the table scrolls */
+.invoices-tbl td:not(:nth-child(5)) {
+  white-space: nowrap;
+}
+/* A whole row opens its client, its audit, its invoice, its rival or its answers: the name's link covers the row */
 .clients-tbl tr.click,
 .audits-tbl tr.click,
+.invoices-tbl tr.click,
 .rivals-tbl tr.click {
   position: relative;
 }
 .clients-tbl tr.click .rowlink::after,
 .audits-tbl tr.click .rowlink::after,
+.invoices-tbl tr.click .rowlink::after,
 .rivals-tbl tr.click .rowlink::after {
   content: '';
   position: absolute;

@@ -69,6 +69,40 @@ const paymentOf = (workspaceId: string, paymentId: string): Row => ({
   paid_at: '2000-01-01T00:00:00Z',
 });
 
+/** The invoice of such a payment. Its financial year is one that nobody else counts in. */
+const invoiceOf = (workspaceId: string, paymentId: string, sequence: number): Row => ({
+  workspace_id: workspaceId,
+  payment_id: paymentId,
+  financial_year: '2099-00',
+  sequence,
+  number: `INV/2099-00/${String(sequence).padStart(4, '0')}`,
+  issued_on: '2099-12-01',
+  seller_name: 'RLS suite',
+  seller_address: '1 Example Road',
+  seller_state: '09',
+  seller_gstin: '09AAAAA0000A1Z5',
+  seller_email: 'billing@example.com',
+  sac: '998314',
+  buyer_name: 'RLS suite',
+  buyer_address: '1 Example Lane',
+  buyer_country: 'IN',
+  buyer_state: '27',
+  description: 'RLS suite',
+  period_start: '2000-01-01T00:00:00Z',
+  period_end: '2000-02-01T00:00:00Z',
+  currency: 'INR',
+  tax_treatment: 'igst',
+  net_minor: 100,
+  cgst_minor: 0,
+  sgst_minor: 0,
+  igst_minor: 18,
+  total_minor: 118,
+  method_label: 'UPI',
+  paid_on: '2099-12-01',
+  // Stored, so no worker is given it to print.
+  printed_at: '2000-01-01T00:00:00Z',
+});
+
 export const TABLES = {
   workspaces: {
     scope: 'id',
@@ -938,6 +972,46 @@ export const TABLES = {
     update: { set: { refunded_minor: 1 }, outcome: 'denied' },
     remove: 'denied',
   },
+  invoices: {
+    scope: 'workspace_id',
+    key: ['id'],
+    // Without the token its page is printed under.
+    columns: [
+      'id',
+      'workspace_id',
+      'payment_id',
+      'number',
+      'issued_on',
+      'seller_name',
+      'seller_address',
+      'seller_state',
+      'seller_gstin',
+      'seller_email',
+      'sac',
+      'buyer_name',
+      'buyer_address',
+      'buyer_country',
+      'buyer_state',
+      'buyer_gstin',
+      'lut_arn',
+      'description',
+      'period_start',
+      'period_end',
+      'currency',
+      'tax_treatment',
+      'net_minor',
+      'cgst_minor',
+      'sgst_minor',
+      'igst_minor',
+      'total_minor',
+      'method_label',
+      'paid_on',
+      'printed_at',
+    ],
+    insert: (b) => invoiceOf(b.workspaceId, randomUUID(), 9999),
+    update: { set: { total_minor: 1 }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -1405,6 +1479,8 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
       const [paid] = await tx<{ id: string }[]>`
         insert into public.payments ${tx(paymentOf(workspaceId, `pay_rls_${randomUUID()}`))} returning id`;
       rows.paymentIds.push(paid!.id);
+      const invoice = invoiceOf(workspaceId, paid!.id, 1 + Math.floor(Math.random() * 9000));
+      await tx`insert into public.invoices ${tx(invoice)}`;
       rows.projectIds.push(prompt.project_id);
       rows.taskIds.push(task!.id);
       rows.checkIds.push(check!.id);
@@ -1482,6 +1558,9 @@ export async function removePipelineRows(sql: Sql, rows: PipelineRows): Promise<
     await tx`delete from public.answers where id = any(${tx.array(rows.answerIds)}::uuid[])`;
     await tx`delete from public.tasks where id = any(${tx.array(rows.taskIds)}::uuid[])`;
     // The ledger refuses to lose a row (step 15): only the suite's own two are ever taken out.
+    await tx`alter table public.invoices disable trigger invoices_kept`;
+    await tx`delete from public.invoices where payment_id = any(${tx.array(rows.paymentIds)}::uuid[])`;
+    await tx`alter table public.invoices enable trigger invoices_kept`;
     await tx`alter table public.payments disable trigger payments_kept`;
     await tx`delete from public.payments where id = any(${tx.array(rows.paymentIds)}::uuid[])`;
     await tx`alter table public.payments enable trigger payments_kept`;

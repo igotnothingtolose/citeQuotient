@@ -30,7 +30,8 @@ export const QUEUE_PURPOSE: Readonly<Record<QueueName, string>> = {
   fetch: 'Fetch cited and client pages, and write the briefs of fixes',
   report: 'Run instant audits, make client reports, print their PDFs and email them',
   alert: 'Run the alert rules after a check and send what they find; the founders’ figures',
-  'billing-sync': 'Open payment pages, and keep plans in step with what was paid at the provider',
+  'billing-sync':
+    'Open payment pages, keep plans in step with what was paid at the provider, and write the invoices',
 };
 
 /**
@@ -109,6 +110,8 @@ export const JOB_NAMES = {
    * is due (step 15).
    */
   billingClock: 'billing-clock',
+  /** billing-sync, every 5 seconds: write the invoices of what was paid, and print them (step 15). */
+  billingPapers: 'billing-papers',
   /** billing-sync, every night: our ledger beside the payment provider's (step 15). */
   billingReconcile: 'billing-reconcile',
   /** billing-sync: something changed at the payment provider (added by the pingback service, step 15). */

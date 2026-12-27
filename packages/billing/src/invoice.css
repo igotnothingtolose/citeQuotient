@@ -1,0 +1,97 @@
+/* A tax invoice (step 15): the prototype's white sheet, light in the dark theme too, because it is paper. */
+
+.invoice {
+  padding: 28px;
+  border: 1px solid #e3e5e9;
+  border-radius: 8px;
+  background: #fff;
+  color: #15171c;
+  color-scheme: light;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.invoice :is(h1, h4) {
+  font: 600 18px/1.3 var(--fd);
+}
+.invoice p {
+  color: #5b616d;
+}
+.invoice .ilines {
+  white-space: pre-line;
+}
+.invoice .ihead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.invoice .ihead > div {
+  max-width: 340px;
+}
+.invoice .iseller {
+  text-align: right;
+}
+.invoice .iwho {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.invoice .iwho span {
+  display: block;
+  color: #5b616d;
+  font-size: 12.5px;
+}
+.invoice table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+.invoice :is(td, th) {
+  padding: 8px 6px;
+  border-bottom: 1px solid #eceef1;
+  text-align: left;
+  vertical-align: top;
+}
+.invoice :is(td, th).r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.invoice td small {
+  display: block;
+  color: #5b616d;
+  font-size: 12.5px;
+}
+.invoice .tot :is(td, th) {
+  border-bottom: 0;
+  font-weight: 700;
+}
+.invoice .inote {
+  margin-top: 12px;
+  color: inherit;
+  font-size: 12.5px;
+}
+.invoice .ifoot {
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+.invoice .ifoot + .ifoot {
+  margin-top: 2px;
+}
+@media (max-width: 560px) {
+  .invoice {
+    padding: 18px 16px;
+  }
+  .invoice .iseller {
+    text-align: left;
+  }
+}
+@media print {
+  .invoice {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}

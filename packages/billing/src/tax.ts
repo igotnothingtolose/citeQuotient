@@ -55,6 +55,21 @@ export function taxedAs(treatment: TaxTreatment, net: number, tax: number): Taxe
   return { treatment, net, cgst: half, sgst: half, igst, total: net + tax };
 }
 
+/**
+ * A charge as its invoice states it, for where the customer is on that day (decision S15-46). Somebody who
+ * corrects their state after the amount was worked out changes which taxes it holds and not what they paid;
+ * a paisa may move from the tax to the price, because CGST and SGST are the same.
+ */
+export function taxedIn(place: TaxPlace, charged: Taxed): Taxed {
+  const treatment = treatmentFor(place);
+  if (treatment === charged.treatment) return charged;
+  if (treatment === 'export_lut' || charged.treatment === 'export_lut')
+    throw new RangeError('a charge within India does not become an export, nor the other way round');
+  const tax = taxIn(charged);
+  const kept = treatment === 'cgst_sgst' ? tax - (tax % 2) : tax;
+  return taxedAs(treatment, charged.total - kept, kept);
+}
+
 /** Everything that is tax in an amount. */
 export const taxIn = ({ cgst, sgst, igst }: Pick<Taxed, 'cgst' | 'sgst' | 'igst'>): number =>
   cgst + sgst + igst;

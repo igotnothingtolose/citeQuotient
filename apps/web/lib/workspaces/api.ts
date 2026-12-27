@@ -70,15 +70,37 @@ export async function membersResponse(caller: Caller, workspaceId: string): Prom
   });
 }
 
-/** GET /api/workspaces/:id/billing: the Owner's billing summary. Plans and invoices come in step 15. */
+/** GET /api/workspaces/:id/billing: the Owner's billing summary, with the plan and the invoices (step 15). */
 export async function billingResponse(caller: Caller, workspaceId: string): Promise<Response> {
   const workspace = await workspaceFor(caller, workspaceId, canManageBilling);
   if (workspace instanceof Response) return workspace;
+  const [subscription, invoices] = await Promise.all([
+    caller.supabase
+      .from('subscriptions')
+      .select(
+        'plan_id, status, currency, interval, price_minor, period_start, period_end, cancel_at_period_end',
+      )
+      .eq('workspace_id', workspace.id)
+      .maybeSingle(),
+    caller.supabase
+      .from('invoices')
+      .select('id, number, issued_on, currency, total_minor')
+      .eq('workspace_id', workspace.id)
+      .order('issued_on', { ascending: false })
+      .order('number', { ascending: false }),
+  ]);
+  const error = subscription.error ?? invoices.error;
+  if (error) {
+    console.error('Reading a workspace’s billing failed:', error.message);
+    return json(500, { error: 'unavailable' });
+  }
   return json(200, {
     workspace: { id: workspace.id, name: workspace.name },
     billing_country: workspace.billingCountry,
     plan: workspace.planId,
     status: workspace.status,
     deletion_scheduled_for: workspace.deletionScheduledFor,
+    subscription: subscription.data,
+    invoices: invoices.data ?? [],
   });
 }

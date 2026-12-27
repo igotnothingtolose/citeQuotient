@@ -4,7 +4,21 @@ import type { PlanStandingRow, PlanUsageRow } from '../../lib/supabase/database'
 import type { WorkspaceSummary } from '../../lib/workspaces/access';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import { NO_PLAN, PLANS, usageRow } from '../workspaces/plan-rows';
-import { at, checkoutRow, DAY_18, detailsRow, offerRow, paidRow, PRICES, unpaidRow, W } from './rows';
+import {
+  at,
+  checkoutRow,
+  DAY_18,
+  detailsRow,
+  INVOICE_ID,
+  invoiceRow,
+  invoiceWords,
+  offerRow,
+  paidRow,
+  paymentRow,
+  PRICES,
+  unpaidRow,
+  W,
+} from './rows';
 
 const access = vi.hoisted(() => ({ requireWorkspace: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
@@ -165,6 +179,66 @@ describe('a plan that is paid for (step 15; F8-07 to F8-13)', () => {
     expect(html).toMatch(
       /<a class="btn pri" href="https:\/\/rzp\.example\/i\/abc" target="_blank" rel="noopener noreferrer">Pay ₹29,498\.82/,
     );
+  });
+});
+
+describe('the Invoices card (F8-15)', () => {
+  beforeEach(() => {
+    signedIn();
+    usage(starterUsage());
+    db.on('subscriptions', 'select', { data: [paidRow()], error: null });
+    db.on('billing_details', 'select', { data: [detailsRow()], error: null });
+  });
+  /** The table's rows, as their cells read. */
+  const rows = (html: string) =>
+    [...html.slice(html.indexOf('invoices-tbl')).matchAll(/<tr[^>]*>(.*?)<\/tr>/g)]
+      .slice(1)
+      .map(([, cells]) =>
+        cells!
+          .split('</td>')
+          .slice(0, 5)
+          .map((cell) => cell.replace(/<br\/>/g, ' ').replace(/<[^>]+>/g, '')),
+      );
+
+  it('lists what was paid, newest first, with what each invoice says and what went back', async () => {
+    const older = { ...paymentRow({ id: 'p0', refunded_minor: 1_179_882 }) };
+    db.on('payments', 'select', { data: [paymentRow(), older], error: null });
+    db.on('invoices', 'select', {
+      data: [
+        { ...invoiceRow({ id: 'i0', payment_id: 'p0' }), ...invoiceWords({ number: 'INV/2026-27/0098' }) },
+        invoiceRow(),
+      ],
+      error: null,
+    });
+    const html = await open();
+    expect(rows(html)).toEqual([
+      ['INV/2026-27/0142', '21 Nov 2026', '21 Nov – 20 Dec 2026', '₹11,798.82', 'Paid UPI AutoPay'],
+      ['INV/2026-27/0098', '21 Nov 2026', '21 Nov – 20 Dec 2026', '₹11,798.82', 'Refunded UPI AutoPay'],
+    ]);
+    expect(html).toContain('>INV/2026-27/0142</button>');
+    // Nobody is shown an address of a PDF, or a payment, that is not this workspace's.
+    for (const table of ['payments', 'invoices'])
+      expect(db.queriesOn(table, 'select')[0]?.filters).toContainEqual(['eq', 'workspace_id', W]);
+  });
+
+  it('says that an invoice is on its way, for the seconds until it is written', async () => {
+    db.on('payments', 'select', { data: [paymentRow({ refunded_minor: 100 })], error: null });
+    expect(rows(await open())).toEqual([
+      ['On its way', '21 Nov 2026', '21 Nov – 20 Dec 2026', '₹11,798.82', 'Partly refunded UPI AutoPay'],
+    ]);
+  });
+
+  it('stays after the plan has ended, and is not there before the first payment', async () => {
+    expect(await open()).not.toContain('<h3>Invoices</h3>');
+    db.on('payments', 'select', { data: [paymentRow()], error: null });
+    db.on('invoices', 'select', { data: [invoiceRow()], error: null });
+    const closes_at = at('2027-01-28');
+    usage(starterUsage({ ended: true, status: 'cancelled', closes_at }));
+    db.on('subscriptions', 'select', { data: [paidRow({ status: 'cancelled', closes_at })], error: null });
+    const html = await open();
+    expect(html).toContain('<h1>Choose a plan</h1>');
+    expect(html).toContain('INV/2026-27/0142');
+    expect(html).not.toContain(INVOICE_ID);
   });
 });
 

@@ -8,6 +8,7 @@ export * from './dates';
 export * from './gstin';
 export * from './tax';
 export * from './numbers';
+export * from './invoice';
 export * from './prices';
 export * from './founding';
 export * from './change';

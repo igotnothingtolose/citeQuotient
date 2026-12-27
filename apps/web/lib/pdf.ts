@@ -1,7 +1,8 @@
 import type { ReadableFiles } from './storage';
 
 /*
- * A PDF the worker has printed, as a download: audit reports (step 10) and client reports (step 13).
+ * A PDF the worker has printed, as a download: audit reports (step 10), client reports (step 13) and our
+ * invoices (step 15).
  */
 
 /** "Corvana CRM - November 2026 report.pdf", in a header any browser reads; `plain` for those that can't. */
@@ -22,7 +23,7 @@ export async function storedPdf(
   disposition: string,
 ): Promise<Response> {
   const unavailable = (why: string) => {
-    console.error('Could not read a report’s PDF:', why);
+    console.error('Could not read a stored PDF:', why);
     return new Response(UNAVAILABLE, {
       status: 503,
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'private, no-store' },

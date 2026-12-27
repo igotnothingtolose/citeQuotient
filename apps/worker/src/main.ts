@@ -22,7 +22,7 @@ import type { AlertDeps } from './alerts/deps';
 import { noteSlackLost } from './alerts/slack-lost';
 import { auditsJob } from './audit/audit';
 import { pdfService } from './audit/pdf';
-import { billingClockJob, billingJob } from './billing/billing';
+import { billingClockJob, billingJob, billingPapersJob } from './billing/billing';
 import type { BillingDeps } from './billing/deps';
 import { followPaymentEvent } from './billing/events';
 import { reconcileBilling } from './billing/reconcile';
@@ -170,7 +170,9 @@ const print =
     ? pdfService({ url: env.RENDERER_URL, token: env.RENDERER_TOKEN, fetch })
     : null;
 if (!print) {
-  console.info('worker: RENDERER_URL or RENDERER_TOKEN is not set, so audits and client reports have no PDF');
+  console.info(
+    'worker: RENDERER_URL or RENDERER_TOKEN is not set, so audits, client reports and invoices have no PDF',
+  );
 }
 const auditsDue = auditsJob({
   fetcher,
@@ -238,7 +240,8 @@ const alerts: AlertDeps = {
   log: console,
 };
 
-// Billing (step 15): Razorpay's page for what an Owner wants to pay for, and what a payment does to a plan.
+// Billing (step 15): Razorpay's page for what an Owner wants to pay for, what a payment does to a plan, and
+// its invoice.
 // Its keys can take and refund money, so this worker alone has them (SP-32).
 const { RAZORPAY_KEY_ID: keyId, RAZORPAY_KEY_SECRET: keySecret } = env;
 if (!keyId || !keySecret) {
@@ -248,6 +251,8 @@ const billing: BillingDeps = {
   db,
   provider: keyId && keySecret ? razorpay({ keyId, keySecret }) : null,
   appUrl,
+  files: raw,
+  print,
   notify: context.notify,
   now,
   log: console,
@@ -279,6 +284,7 @@ try {
       slackEvent: (event) => noteSlackLost(alerts, event),
       billingDue: billingJob(billing),
       billingClock: billingClockJob(billing),
+      billingPapers: billingPapersJob(billing),
       billingReconcile: () => reconcileBilling(billing),
       paymentEvent: (event) => followPaymentEvent(billing, event),
       models,

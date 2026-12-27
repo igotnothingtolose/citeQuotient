@@ -1,8 +1,9 @@
 import { addDays, dayOf, startOfDay, type CheckoutKind, type Day, type Interval } from '@cq/billing';
+import type { StoredFile } from '@cq/adapters';
 import { createUser, createWorkspace, openPayments, type Tx } from '@cq/db/testing';
 import type { PaymentEvent } from '@cq/payments';
 import { fakeProvider } from '@cq/payments/fake';
-import { billingClockJob, billingJob } from '../src/billing/billing';
+import { billingClockJob, billingJob, billingPapersJob } from '../src/billing/billing';
 import type { BillingDeps } from '../src/billing/deps';
 import { followPaymentEvent } from '../src/billing/events';
 import { reconcileBilling } from '../src/billing/reconcile';
@@ -50,21 +51,37 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   await tx`update public.workspaces
            set billing_country = ${country}, plan_ends_at = plan_started_at + interval '14 days'
            where id = ${workspaceId}`;
-  await openPayments(tx, workspaceId);
+  await openPayments(tx, workspaceId, clock);
 
   const provider = fakeProvider();
   const told: { subject: string; message: string }[] = [];
+  /** Our storage, and the pages the PDF service was asked for. */
+  const files = new Map<string, StoredFile>();
+  const printed: string[] = [];
+  /** What the PDF service answers; a test can have it fail. */
+  const printer = { print: (path: string) => Promise.resolve(new TextEncoder().encode(`%PDF-${path}`)) };
   let now = clock;
   const deps: BillingDeps = {
     db: tx,
     provider: keys ? provider : null,
     appUrl: 'https://app.example.com',
+    files: {
+      putFile: (key, body, contentType) => Promise.resolve(void files.set(key, { body, contentType })),
+      getFile: (key) => Promise.resolve(files.get(key) ?? null),
+      deleteFile: (key) => Promise.resolve(void files.delete(key)),
+      label: 'memory',
+    },
+    print: (path) => {
+      printed.push(path);
+      return printer.print(path);
+    },
     notify: ({ subject, message }) => told.push({ subject, message }),
     now: () => now,
     log: quiet,
   };
   const look = billingJob(deps);
   const tick = billingClockJob(deps);
+  const papers = billingPapersJob(deps);
   /** The worker's two jobs, one after the other, until neither has anything left to do. */
   const work = async () => {
     for (let round = 0; round < 6; round += 1) {
@@ -162,7 +179,12 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     provider,
     told,
     deps,
+    files,
+    printed,
+    printer,
     look,
+    /** Writes and prints the invoices of what was paid. */
+    papers,
     read,
     ask,
     pay,

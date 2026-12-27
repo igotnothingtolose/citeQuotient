@@ -286,6 +286,45 @@ export type PaymentRow = {
   paid_at: string;
 };
 
+/** What a tax invoice of ours says (step 15; F8-15), frozen on the day it was issued. */
+export type InvoiceWords = {
+  number: string;
+  issued_on: string;
+  seller_name: string;
+  seller_address: string;
+  seller_state: string;
+  seller_gstin: string;
+  seller_email: string;
+  sac: string;
+  buyer_name: string;
+  buyer_address: string;
+  buyer_country: string;
+  buyer_state: string | null;
+  buyer_gstin: string | null;
+  lut_arn: string | null;
+  description: string;
+  currency: Currency;
+  tax_treatment: TaxTreatment;
+  net_minor: number;
+  cgst_minor: number;
+  sgst_minor: number;
+  igst_minor: number;
+  total_minor: number;
+  method_label: string;
+  paid_on: string;
+};
+
+/** An invoice as the Owner reads it: without what the worker notes while it prints one. */
+export type InvoiceRow = InvoiceWords & {
+  id: string;
+  workspace_id: string;
+  payment_id: string;
+  period_start: string;
+  period_end: string;
+  /** When its PDF was stored; null until then. */
+  printed_at: string | null;
+};
+
 /** billing_offer: whether this workspace can pay, in which currency, and at which prices. */
 export type BillingOfferRow = {
   payments_open: boolean;
@@ -1392,6 +1431,7 @@ export type Database = {
       seller_luts: ReadOnly<SellerLutRow>;
       checkouts: ReadOnly<CheckoutRow>;
       payments: ReadOnly<PaymentRow>;
+      invoices: ReadOnly<InvoiceRow>;
       members: {
         Row: MemberRow;
         /** People join only through create_workspace and accept_invite. */
@@ -1583,6 +1623,8 @@ export type Database = {
         Returns: undefined;
       };
       billing_offer: { Args: { p_workspace_id: string }; Returns: BillingOfferRow[] };
+      /** What an invoice says, for its page while the PDF service prints it. */
+      printable_invoice: { Args: { p_token: string }; Returns: InvoiceWords | null };
       /** How many of the 25 founding places are left, for anybody. */
       founding_places_left: { Args: Record<PropertyKey, never>; Returns: number };
       /** Files what to pay for; the worker opens the page. Returns the checkout's id. */

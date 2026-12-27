@@ -153,7 +153,14 @@ const STEP_14_WORKSPACE = [
 ];
 
 /** Step 15's billing: what each workspace is on and pays (F8). */
-const STEP_15_WORKSPACE = ['billing_details', 'checkouts', 'founding_places', 'payments', 'subscriptions'];
+const STEP_15_WORKSPACE = [
+  'billing_details',
+  'checkouts',
+  'founding_places',
+  'invoices',
+  'payments',
+  'subscriptions',
+];
 
 /**
  * Step 15's annual and founding prices, the same for everyone (F8-11, F8-20), our own company's details, and

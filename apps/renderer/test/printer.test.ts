@@ -1,4 +1,5 @@
 import { EventEmitter } from 'node:events';
+import { invoicePrintPath } from '@cq/billing';
 import { agencyPath, reportLinkPath } from '@cq/core';
 import type { Browser } from 'playwright-core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -126,6 +127,13 @@ describe('what may be printed', () => {
       // The live view is a page to look at, not to print.
       `/live/northlight/${token}`,
     ])
+      expect(isPrintable(path), path).toBe(false);
+  });
+
+  it('is an invoice of ours, at the address it has while it is printed (step 15)', () => {
+    const token = 'test-invoice-token'.padEnd(43, '0');
+    expect(isPrintable(invoicePrintPath(token))).toBe(true);
+    for (const path of ['/i/', `/i/${token}/pdf`, `/i/${token}0`, `/i/INV-2026-27-0142`])
       expect(isPrintable(path), path).toBe(false);
   });
 });
