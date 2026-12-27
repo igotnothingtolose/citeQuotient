@@ -56,11 +56,11 @@ export const CONCURRENCY = {
   alert: 5,
   /**
    * The looks for payment pages to open and to follow, for invoices to write and to print, for emails to
-   * send, for copies of data to make and for workspaces to delete, and Razorpay's messages: one that takes
-   * minutes, or waits for an answer of Razorpay, the PDF service or the mail service, holds up none of the
-   * others (step 15).
+   * send, for copies of data and books to make and for workspaces to delete, and Razorpay's messages: one
+   * that takes minutes, or waits for an answer of Razorpay, the PDF service or the mail service, holds up
+   * none of the others (step 15).
    */
-  'billing-sync': 9,
+  'billing-sync': 10,
 } as const satisfies Record<QueueName, number>;
 
 /** The queues a processor works. */
@@ -133,6 +133,8 @@ export const SCHEDULES = [
   { queue: 'billing-sync', name: JOB_NAMES.billingExports, every: EXPORTS_EVERY_MS },
   /** 03:00 in India, where our books are kept (step 15, decision S15-02). */
   { queue: 'billing-sync', name: JOB_NAMES.billingReconcile, pattern: '30 21 * * *' },
+  /** Half an hour later, when the last fees are in: the books of the month that ended (step 15). */
+  { queue: 'billing-sync', name: JOB_NAMES.billingBooks, pattern: '0 22 * * *' },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
 
 const SCHEDULED: ReadonlySet<string> = new Set(SCHEDULES.map((schedule) => schedule.name));
@@ -178,6 +180,8 @@ export interface PipelineSetup {
   readonly billingExports?: () => Promise<unknown>;
   /** Our ledger beside Razorpay's (step 15). */
   readonly billingReconcile?: () => Promise<unknown>;
+  /** The books of a month that is over, for our accountant (step 15; F8-15). */
+  readonly billingBooks?: () => Promise<unknown>;
   /** Something changed at Razorpay (step 15; F8-18). */
   readonly paymentEvent?: (event: PaymentEvent) => Promise<unknown>;
   /** The extraction models (step 05); without them, extraction stores the alias stage alone. */
@@ -267,6 +271,7 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
       [JOB_NAMES.billingClosing]: setup.billingClosing,
       [JOB_NAMES.billingExports]: setup.billingExports,
       [JOB_NAMES.billingReconcile]: setup.billingReconcile,
+      [JOB_NAMES.billingBooks]: setup.billingBooks,
     };
     if (paymentEvent || Object.values(billing).some(Boolean)) {
       processors['billing-sync'] = (job) => {

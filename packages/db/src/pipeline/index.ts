@@ -4,7 +4,7 @@
  * guided setup's requests (step 07), the tracking scheduler (step 08), screenshots on request
  * (step 09), source gaps with the fix list's work (step 12), client reports with their emails (step 13),
  * alerts with their messages (step 14), payments with what they and time do to a plan, refunds, invoices,
- * copies of a workspace's data and its end (step 15).
+ * the monthly books, copies of a workspace's data and its end (step 15).
  * Workers and tools only: it needs the service connection.
  */
 export * from './db';
@@ -34,5 +34,6 @@ export * from './billing-clock';
 export * from './billing-notices';
 export * from './refunds';
 export * from './invoices';
+export * from './books';
 export * from './data-exports';
 export * from './closing';

@@ -274,10 +274,12 @@ describe('the founders’ operations tables and actions (SP-31, section 4.8)', (
     const [dead] = await tx<{ id: string }[]>`
       insert into public.dead_letters (queue, job_id, job_name, error, attempts)
       values ('collect', ${randomUUID()}, 'collect', 'DataForSEO answered 500', 8) returning id`;
+    // The flag first, as the worker does it: its tests write the same two rows beside these, and in the other
+    // order the two would wait for each other.
+    await tx`insert into public.ops_flags (key, value) values ('submissions_paused', '{"code": 40200}')`;
     const [alert] = await tx<{ id: string }[]>`
       insert into public.ops_alerts (kind, message) values ('payment_required', 'DataForSEO needs a top-up')
       returning id`;
-    await tx`insert into public.ops_flags (key, value) values ('submissions_paused', '{"code": 40200}')`;
     await tx`insert into public.ops_snapshots (queues, balance_micros) values ('{}', 2500000)`;
     return { founder, alice: alice.user, deadId: dead!.id, alertId: alert!.id };
   }

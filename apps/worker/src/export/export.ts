@@ -1,7 +1,3 @@
-import { openAsBlob } from 'node:fs';
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import { dataExportObjectKey } from '@cq/adapters';
 import { csvLines, METRICS_CSV_COLUMNS, metricsCsvRows } from '@cq/core';
 import {
@@ -31,12 +27,13 @@ import {
   reportName,
   reportsCsv,
 } from './contents';
-import { ZipFile } from './zip';
+import { storeZip } from './store';
+import type { ZipFile } from './zip';
 
 /*
- * The copies of their data that Owners ask for (step 15 section 4.7; F8-13, SP-33). Each is put together on
- * disk, a week of a project at a time, because years of an agency's metrics are more than this service has
- * memory for. The Owner downloads it from our storage, where it is kept for a week.
+ * The copies of their data that Owners ask for (step 15 section 4.7; F8-13, SP-33). Each is put together a
+ * week of a project at a time, because years of an agency's metrics are more than this service has memory
+ * for. The Owner downloads it from our storage, where it is kept for a week.
  */
 
 const EXPORTS_PER_LOOK = 5;
@@ -70,24 +67,9 @@ export async function makeExports(deps: BillingDeps, errors: unknown[]): Promise
 /** False when the workspace was deleted meanwhile. */
 async function makeExport(deps: BillingDeps, job: ExportToMake): Promise<boolean> {
   const { db, files, now } = deps;
-  const folder = await mkdtemp(path.join(tmpdir(), 'cq-export-'));
-  try {
-    const file = path.join(folder, 'export.zip');
-    const zip = await ZipFile.create(file, now());
-    let bytes;
-    try {
-      await addFiles(zip, deps, job.workspaceId);
-      bytes = await zip.finish();
-    } catch (error) {
-      await zip.abandon();
-      throw error;
-    }
-    const key = dataExportObjectKey(job.workspaceId, job.id);
-    await files.putFile(key, await openAsBlob(file), 'application/zip');
-    return await finishDataExport(db, job, { key, bytes }, now());
-  } finally {
-    await rm(folder, { recursive: true, force: true });
-  }
+  const key = dataExportObjectKey(job.workspaceId, job.id);
+  const bytes = await storeZip(files, key, now(), (zip) => addFiles(zip, deps, job.workspaceId));
+  return finishDataExport(db, job, { key, bytes }, now());
 }
 
 async function addFiles(

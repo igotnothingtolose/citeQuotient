@@ -5,6 +5,7 @@ import type { PaymentEvent } from '@cq/payments';
 import { fakeProvider } from '@cq/payments/fake';
 import type { EmailMessage, SendOutcome } from '@cq/emails/transport';
 import {
+  billingBooksJob,
   billingClockJob,
   billingClosingJob,
   billingExportsJob,
@@ -104,6 +105,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const notices = billingNoticesJob(deps);
   const closing = billingClosingJob(deps);
   const exports = billingExportsJob(deps);
+  const books = billingBooksJob(deps);
   /** The worker's two jobs, one after the other, until neither has anything left to do. */
   const work = async () => {
     for (let round = 0; round < 6; round += 1) {
@@ -218,6 +220,8 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     closing,
     /** Makes the copies of their data that Owners asked for. */
     exports,
+    /** Makes the books of the months that are over. */
+    books,
     read,
     ask,
     pay,

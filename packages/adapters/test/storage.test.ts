@@ -12,6 +12,7 @@ import {
   clientReportPdfObjectKey,
   dataExportObjectKey,
   documentPdfObjectKey,
+  monthlyBooksObjectKey,
   rawObjectKey,
   screenshotObjectKey,
   signV4,
@@ -129,6 +130,14 @@ describe('the PDFs of invoices and credit notes (step 15 section 4.3)', () => {
     expect(documentPdfObjectKey('credit_note', SHOT)).toBe(`credit-notes/${SHOT}.pdf`);
     for (const other of ['', '../..', `${SHOT}/x`, 'INV/2026-27/0142'])
       expect(() => documentPdfObjectKey('invoice', other)).toThrow(RangeError);
+  });
+});
+
+describe('the books of a month (step 15 section 4.3)', () => {
+  it('are kept under the month, and nowhere else', () => {
+    expect(monthlyBooksObjectKey('2026-12')).toBe('books/2026-12.zip');
+    for (const other of ['', '2026', '2026-13', '2026-1', '../2026-12', '2026-12/x', '1999-12'])
+      expect(() => monthlyBooksObjectKey(other)).toThrow(RangeError);
   });
 });
 

@@ -136,7 +136,7 @@ describe('the download', () => {
       const response = await ask(over);
       expect(response.status).toBe(503);
       expect(await response.text()).toBe(
-        'The copy can’t be opened right now. Please try again in a few minutes.',
+        'The file can’t be opened right now. Please try again in a few minutes.',
       );
     }
     db.on('data_exports', 'select', { data: null, error: { message: 'down' } });

@@ -3547,6 +3547,25 @@ export const creditNotes = pgTable(
   ],
 );
 
+/**
+ * The books of each month that is over, made once as a ZIP file for the accountant (F8-15): its invoices and
+ * credit notes with their PDFs, and the money that came in and went back. The file is in our storage.
+ */
+export const monthlyBooks = pgTable(
+  'monthly_books',
+  {
+    /** `2026-12`, as months run in India. */
+    month: text().primaryKey(),
+    /** The size of its file. */
+    bytes: bigint({ mode: 'number' }).notNull(),
+    made_at: at().notNull(),
+  },
+  (t) => [
+    check('monthly_books_month', sql`${t.month} ~ '^20[0-9]{2}-(0[1-9]|1[0-2])$'`),
+    check('monthly_books_bytes', sql`${t.bytes} > 0`),
+  ],
+);
+
 export const billingNoticeKind = pgEnum('billing_notice_kind', NOTICE_KINDS);
 export const billingNoticeState = pgEnum('billing_notice_state', ['due', 'sent', 'failed']);
 

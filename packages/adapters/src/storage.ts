@@ -104,6 +104,12 @@ export function documentPdfObjectKey(kind: 'invoice' | 'credit_note', id: string
   return `${kind === 'invoice' ? 'invoices' : 'credit-notes'}/${id}.pdf`;
 }
 
+/** `books/2026-12.zip`: a month's invoices, credit notes and money, for our accountant (step 15). */
+export function monthlyBooksObjectKey(month: string): string {
+  if (!/^20\d{2}-(?:0[1-9]|1[0-2])$/.test(month)) throw new RangeError('not a month');
+  return `books/${month}.zip`;
+}
+
 /** `exports/{workspace}/{export}.zip`: a copy of a workspace's data, for its Owner (step 15). */
 export function dataExportObjectKey(workspaceId: string, exportId: string): string {
   if (!UUID.test(workspaceId) || !UUID.test(exportId)) throw new RangeError('not a workspace or export id');

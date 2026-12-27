@@ -476,6 +476,13 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx) => tx`update public.provider_prices set amount_minor = 100`,
     remove: (tx) => tx`delete from public.provider_prices`,
   },
+  monthly_books: {
+    serviceOnly: true,
+    select: (tx) => tx`select month from public.monthly_books`,
+    insert: (tx) => tx`insert into public.monthly_books (month, bytes, made_at) values ('2026-11', 1, now())`,
+    update: (tx) => tx`update public.monthly_books set bytes = 1`,
+    remove: (tx) => tx`delete from public.monthly_books`,
+  },
   webhook_events: {
     serviceOnly: true,
     select: (tx) => tx`select id from public.webhook_events`,

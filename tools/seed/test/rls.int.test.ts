@@ -1115,6 +1115,7 @@ describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
         ['admin_fees', { p_since: '2026-12-01T00:00:00Z' }],
         ['admin_account_costs', { p_since: '2026-12-01T00:00:00Z' }],
         ['admin_status_codes', { p_since: '2026-12-01T00:00:00Z' }],
+        ['admin_books', {}],
         [
           'save_seller_details',
           {
