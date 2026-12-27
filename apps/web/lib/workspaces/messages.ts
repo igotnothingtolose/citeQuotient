@@ -52,7 +52,7 @@ export const WORKSPACE_MESSAGES = {
   planAlreadyChosen: 'This workspace already has a plan.',
   planUnavailable: 'That plan is not available for this workspace.',
   paymentRequired:
-    'Paid plans start with payment, which is not open yet. Start the 14-day trial; your data stays when you choose a plan.',
+    'Paid plans start with payment. Pick the plan again to go to it, or start the 14-day trial; your data stays when you choose a plan.',
   limitProjects:
     'You’ve reached your plan’s projects. Upgrade to add more; tracking for your current projects keeps running either way.',
   limitPrompts:

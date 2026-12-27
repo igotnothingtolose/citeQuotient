@@ -166,6 +166,10 @@ export type PlanStandingRow = {
   past_due_since: string | null;
   paused_at: string | null;
   closes_at: string | null;
+  /** When a plan that was cancelled stops; null while it goes on. */
+  cancels_at: string | null;
+  /** Whether the renewal that was not paid is still being charged to a saved payment method. */
+  charged_again: boolean;
 };
 
 /** What a plan costs by the year or at the founding price, before tax (step 15, F8-11). */

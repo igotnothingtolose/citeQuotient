@@ -26,7 +26,10 @@ import {
   changeAtRenewal,
   keepPlan,
   saveDetails,
+  startPayment,
+  type Bought,
   type Outcome,
+  type TypedDetails,
 } from '../../lib/billing/flows';
 import { emailLinkOrigin, emailTransport } from '../../lib/email/send';
 import { createClient, type AppSupabase } from '../../lib/supabase/server';
@@ -201,7 +204,7 @@ export async function createWorkspaceAction(
   redirect(`/workspaces/${result.workspace.id}/plan`);
 }
 
-/** Sign-up's Plan step: the Owner starts the trial or the Free plan; paid plans wait for payment. */
+/** Sign-up's Plan step: the Owner starts the trial or the Free plan; paid plans go on to payment. */
 export async function choosePlanAction(_previous: FormState, formData: FormData): Promise<FormState> {
   const caller = await callerFor(formData);
   if (!isCaller(caller)) return caller;
@@ -272,15 +275,24 @@ function answered(caller: Caller, outcome: Outcome): FormState {
   return { notice: outcome.notice };
 }
 
+const boughtIn = (formData: FormData): Bought => ({
+  kind: text(formData.get('kind')),
+  planId: text(formData.get('planId')).slice(0, 32),
+  interval: text(formData.get('interval')),
+});
+
+const detailsTyped = (formData: FormData): TypedDetails => ({
+  legalName: text(formData.get('legalName')),
+  address: text(formData.get('address')),
+  state: text(formData.get('state')),
+  gstin: text(formData.get('gstin')),
+});
+
 /** What a plan card's button does: `pay` asks for a payment page, `save` keeps it for the renewal. */
 export async function changePlanAction(_previous: FormState, formData: FormData): Promise<FormState> {
   const caller = await callerFor(formData);
   if (!isCaller(caller)) return caller;
-  const bought = {
-    kind: text(formData.get('kind')),
-    planId: text(formData.get('planId')).slice(0, 32),
-    interval: text(formData.get('interval')),
-  };
+  const bought = boughtIn(formData);
   const { supabase, workspace } = caller;
   return answered(
     caller,
@@ -288,6 +300,16 @@ export async function changePlanAction(_previous: FormState, formData: FormData)
       ? await changeAtRenewal(supabase, workspace.id, bought)
       : await askForPage(supabase, workspace.id, bought),
   );
+}
+
+/** Sign-up's payment: whom the invoice is made out to, and the payment page for the plan. */
+export async function startPaymentAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const caller = await callerFor(formData);
+  if (!isCaller(caller)) return caller;
+  const { supabase, workspace } = caller;
+  const outcome = await startPayment(supabase, workspace, detailsTyped(formData), boughtIn(formData));
+  revalidatePath(`/workspaces/${workspace.id}`, 'layout');
+  return answered(caller, outcome);
 }
 
 export async function cancelPlanAction(_previous: FormState, formData: FormData): Promise<FormState> {
@@ -308,15 +330,7 @@ export async function keepPlanAction(_previous: FormState, formData: FormData): 
 export async function saveBillingDetailsAction(_previous: FormState, formData: FormData): Promise<FormState> {
   const caller = await callerFor(formData);
   if (!isCaller(caller)) return caller;
-  return answered(
-    caller,
-    await saveDetails(caller.supabase, caller.workspace, {
-      legalName: text(formData.get('legalName')),
-      address: text(formData.get('address')),
-      state: text(formData.get('state')),
-      gstin: text(formData.get('gstin')),
-    }),
-  );
+  return answered(caller, await saveDetails(caller.supabase, caller.workspace, detailsTyped(formData)));
 }
 
 // The team -----------------------------------------------------------------------------------------

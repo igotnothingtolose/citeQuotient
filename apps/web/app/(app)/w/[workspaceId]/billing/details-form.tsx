@@ -69,7 +69,7 @@ export function EditDetails({
   );
 }
 
-function DetailsFields({ india, country, sellerState, start }: DetailsFormProps) {
+export function DetailsFields({ india, country, sellerState, start }: DetailsFormProps) {
   const [gstin, setGstin] = useState(start.gstin);
   const [state, setState] = useState(start.state);
   const id = useId();
@@ -156,7 +156,7 @@ function DetailsFields({ india, country, sellerState, start }: DetailsFormProps)
       {!india || (state && sellerState) ? (
         <div className="callout small">
           {!india
-            ? `Billed in ${country}: invoices carry no GST, with the export wording under our Letter of Undertaking.`
+            ? `Billing country: ${country}. Invoices carry no GST, with the export wording under our Letter of Undertaking.`
             : state === sellerState
               ? `Same state as us (${stateName(state)}): invoices split tax into CGST ${GST_PERCENT / 2}% and SGST ${GST_PERCENT / 2}%.`
               : `Place of supply ${stateName(state)}; we’re in ${stateName(sellerState!)}: invoices show IGST ${GST_PERCENT}%.`}

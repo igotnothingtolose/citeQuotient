@@ -166,7 +166,7 @@ export const PLANS: PlanRow[] = [
   }),
 ];
 
-type UsageRow = PlanUsageRow & PlanStandingRow;
+export type UsageRow = PlanUsageRow & PlanStandingRow;
 
 export const NO_PLAN: UsageRow = {
   plan_id: null,
@@ -192,6 +192,8 @@ export const NO_PLAN: UsageRow = {
   past_due_since: null,
   paused_at: null,
   closes_at: null,
+  cancels_at: null,
+  charged_again: false,
 };
 
 /** A plan_usage row for one of PLANS, started at `startedAt`, ending as its days say. */
@@ -223,6 +225,8 @@ export function usageRow(planId: string, startedAt: string, overrides: Partial<U
     past_due_since: null,
     paused_at: null,
     closes_at: null,
+    cancels_at: null,
+    charged_again: false,
     ...overrides,
   };
 }

@@ -11,6 +11,7 @@ import {
   createWorkspace,
   inRolledBackTransaction,
   refusal,
+  type BilledTerms,
   type TestUser,
   type Tx,
 } from './support';
@@ -378,6 +379,33 @@ describe('usage counts in the billing period (F8-07)', () => {
         paused_at: null,
         closes_at: null,
       });
+    });
+  });
+
+  it('tells every member when a cancelled plan stops, and whether a late renewal is still charged (F8-13, F8-14)', async () => {
+    await inRolledBackTransaction(sql, async (tx) => {
+      const owner = await createUser(tx, 'owner');
+      const member = await createUser(tx, 'member');
+      const ws = await createWorkspace(tx, owner, 'agency', 'Northlight Digital');
+      await tx`insert into public.members (workspace_id, user_id, role) values (${ws.id}, ${member.id}, 'member')`;
+      const seen = async (terms: BilledTerms) => {
+        const period = await billWorkspace(tx, ws.id, terms);
+        return { period, row: await usage(tx, member, ws.id) };
+      };
+      const goesOn = { cancels_at: null, charged_again: false };
+      expect((await seen({})).row).toMatchObject(goesOn);
+      const cancelled = await seen({ cancelled: true });
+      expect(cancelled.row).toMatchObject({ cancels_at: cancelled.period.end, charged_again: false });
+      // A link paid for the next month before the plan was cancelled: it runs until that one is over.
+      const ahead = new Date(cancelled.period.end.getTime() + 30 * 86_400_000);
+      await tx`update public.subscriptions set paid_until = ${ahead} where workspace_id = ${ws.id}`;
+      expect(await usage(tx, member, ws.id)).toMatchObject({ cancels_at: ahead });
+
+      expect((await seen({ status: 'past_due' })).row).toMatchObject({ ...goesOn, charged_again: true });
+      expect((await seen({ status: 'past_due', collection: 'link' })).row).toMatchObject(goesOn);
+      // What has stopped does not stop again.
+      expect((await seen({ status: 'cancelled', from: daysAgo(40) })).row).toMatchObject(goesOn);
+      expect((await seen({ status: 'paused', from: daysAgo(8) })).row).toMatchObject(goesOn);
     });
   });
 });

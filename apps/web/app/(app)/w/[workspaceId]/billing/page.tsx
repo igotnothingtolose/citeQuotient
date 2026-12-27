@@ -59,6 +59,7 @@ export default async function BillingPage(props: PageProps<'/w/[workspaceId]/bil
   if (!usage.planId || !subscription) {
     return (
       <Page title="Usage and billing" sub="Your plan, usage this period and invoices.">
+        {panel}
         <div className="grid g2">
           <section className="card">
             <div className="card-h">

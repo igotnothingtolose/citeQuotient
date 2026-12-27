@@ -1,5 +1,6 @@
+import { priceOf, type Interval } from '@cq/billing';
 import { formatPlanPrice } from '@cq/core';
-import type { PlanRow, WorkspaceType } from '../supabase/database';
+import type { PlanPriceRow, PlanRow, WorkspaceType } from '../supabase/database';
 
 /**
  * Which plans a screen offers and their prices (step 07 sections 4.1 and 4.3): pure functions of
@@ -66,19 +67,31 @@ export function priceMinor(plan: PlanRow, currency: Currency): number | null {
 export interface PlanPrice {
   /** "₹9,999", "$119", "Free" or "Custom". */
   readonly amount: string;
-  /** " a month" for a paid plan, empty otherwise. */
+  /** " a month" or " a year" for a paid plan, empty otherwise. */
   readonly per: string;
   /** "+ 18% GST" on rupee prices. */
   readonly tax: string | null;
 }
 
-/** A plan's monthly price as the cards show it. Prices are before tax (section 4.3). */
-export function planPrice(plan: PlanRow, currency: Currency): PlanPrice {
-  const minor = priceMinor(plan, currency);
-  const paid = minor !== null && minor > 0;
+/**
+ * A plan's price as the cards show it, before tax (section 4.3). The price of a year is a row of its own
+ * among `prices`; a plan without one shows its month.
+ */
+export function planPrice(
+  plan: PlanRow,
+  currency: Currency,
+  interval: Interval = 'month',
+  prices: readonly PlanPriceRow[] = [],
+): PlanPrice {
+  const month = priceMinor(plan, currency);
+  const paid = month !== null && month > 0;
+  const year =
+    paid && interval === 'year'
+      ? priceOf(prices, { plan_id: plan.id, currency, interval, founding: false })
+      : null;
   return {
-    amount: formatPlanPrice(minor, currency),
-    per: paid ? ' a month' : '',
+    amount: formatPlanPrice(year ?? month, currency),
+    per: !paid ? '' : year === null ? ' a month' : ' a year',
     tax: paid && currency === 'INR' ? '+ 18% GST' : null,
   };
 }

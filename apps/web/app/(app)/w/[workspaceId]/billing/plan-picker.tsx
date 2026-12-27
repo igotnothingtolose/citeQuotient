@@ -27,13 +27,14 @@ export function usePlanChoice(plans: readonly PlanChoices[], start: Picked) {
   return { plans, planId, setPlanId, annual, setAnnual, monthlyByLink, setMonthlyByLink, asksHow, choice };
 }
 
+export type Picking = ReturnType<typeof usePlanChoice>;
+
 /**
  * The prototype's plan cards, by the month or by the year, and below them what the picked one does: the
  * sum that is due today or the day a change takes effect (step 15 sections 4.5 to 4.7).
  */
-export function PlanPicker({ picking }: { picking: ReturnType<typeof usePlanChoice> }) {
-  const { plans, planId, setPlanId, annual, setAnnual, monthlyByLink, setMonthlyByLink, asksHow, choice } =
-    picking;
+export function PlanPicker({ picking }: { picking: Picking }) {
+  const { plans, planId, setPlanId, annual, setAnnual } = picking;
   const id = useId();
   return (
     <>
@@ -81,50 +82,58 @@ export function PlanPicker({ picking }: { picking: ReturnType<typeof usePlanChoi
           ) : null;
         })}
       </fieldset>
-      {choice?.title ? (
-        <div className="callout mt16" aria-live="polite">
-          <b>{choice.title}</b>
-          {choice.text.length > 0 ? (
-            <p className="small mt8">
-              <Sentence words={choice.text} />
-            </p>
-          ) : null}
-          {asksHow ? (
-            <>
-              <p className="small mt8" id={`${id}how`}>
-                <b>How to pay for it:</b>
-              </p>
-              <div role="radiogroup" aria-labelledby={`${id}how`}>
-                <label className="check">
-                  <input
-                    type="radio"
-                    name={`${id}how`}
-                    checked={!monthlyByLink}
-                    onChange={() => setMonthlyByLink(false)}
-                  />
-                  <span>
-                    <b>Annual prepay</b> · {asksHow.annual}
-                  </span>
-                </label>
-                <label className="check">
-                  <input
-                    type="radio"
-                    name={`${id}how`}
-                    checked={monthlyByLink}
-                    onChange={() => setMonthlyByLink(true)}
-                  />
-                  <span>
-                    <b>Monthly invoice with a payment link</b> · {asksHow.monthly}
-                  </span>
-                </label>
-              </div>
-              <p className="small muted">{asksHow.why}</p>
-            </>
-          ) : null}
-          {choice.after ? <p className="small muted mt8">{choice.after}</p> : null}
-        </div>
-      ) : null}
+      <WhatItDoes picking={picking} />
     </>
+  );
+}
+
+/** What the picked plan costs or changes, and for one that is too dear to be debited by itself, how to pay. */
+export function WhatItDoes({ picking }: { picking: Picking }) {
+  const { monthlyByLink, setMonthlyByLink, asksHow, choice } = picking;
+  const id = useId();
+  if (!choice?.title) return null;
+  return (
+    <div className="callout mt16" aria-live="polite">
+      <b>{choice.title}</b>
+      {choice.text.length > 0 ? (
+        <p className="small mt8">
+          <Sentence words={choice.text} />
+        </p>
+      ) : null}
+      {asksHow ? (
+        <>
+          <p className="small mt8" id={`${id}how`}>
+            <b>How to pay for it:</b>
+          </p>
+          <div role="radiogroup" aria-labelledby={`${id}how`}>
+            <label className="check">
+              <input
+                type="radio"
+                name={`${id}how`}
+                checked={!monthlyByLink}
+                onChange={() => setMonthlyByLink(false)}
+              />
+              <span>
+                <b>Annual prepay</b> · {asksHow.annual}
+              </span>
+            </label>
+            <label className="check">
+              <input
+                type="radio"
+                name={`${id}how`}
+                checked={monthlyByLink}
+                onChange={() => setMonthlyByLink(true)}
+              />
+              <span>
+                <b>Monthly invoice with a payment link</b> · {asksHow.monthly}
+              </span>
+            </label>
+          </div>
+          <p className="small muted">{asksHow.why}</p>
+        </>
+      ) : null}
+      {choice.after ? <p className="small muted mt8">{choice.after}</p> : null}
+    </div>
   );
 }
 

@@ -23,8 +23,8 @@ import { Shell, type ShellWorkspace } from '../../shell/shell';
 /**
  * Every page of a workspace (step 03 section 4.7). The person must be signed in, have agreed to the
  * current terms, and be an active member; any other workspace id is a 404. A banner says when the
- * workspace has no plan yet, and how long a trial or pilot has left or that it has ended (step 07
- * sections 4.1 and 4.8).
+ * workspace has no plan yet, how long a trial or pilot has left or that it has ended (step 07 sections
+ * 4.1 and 4.8), and that a renewal was not paid or tracking has stopped (step 15 section 4.8).
  */
 export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceId]'>) {
   const { workspaceId } = await props.params;
@@ -73,9 +73,9 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
         tone={notice.tone}
         icon={notice.icon}
         action={
-          notice.choosePlan ? (
+          notice.button ? (
             <Link href={planHref} className="btn sm">
-              Choose a plan
+              {notice.button}
             </Link>
           ) : undefined
         }

@@ -346,6 +346,18 @@ textarea:focus {
   background: var(--bad-bg);
   border-color: transparent;
 }
+/* On a phone a banner's button goes below its words, in line with them. */
+@media (max-width: 560px) {
+  .banner {
+    flex-wrap: wrap;
+  }
+  .banner > .t {
+    flex: 1 1 calc(100% - 30px);
+  }
+  .banner > .t ~ * {
+    margin-left: 30px;
+  }
+}
 
 /* Page heads, cards, grids (the prototype's app pages) */
 .ph {
