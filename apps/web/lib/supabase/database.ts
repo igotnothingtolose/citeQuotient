@@ -420,6 +420,66 @@ export type AdminBillingAccountRow = {
   priced: boolean;
 };
 
+/** admin_business: who pays and who tries, and what a month's answers cost us (step 15 section 4.1). */
+export type AdminBusinessRow = {
+  paying_agencies: number;
+  founding_taken: number;
+  paying_brands: number;
+  annual_brands: number;
+  trials: number;
+  /** Within 7 days. */
+  trials_ending: number;
+  pilots: number;
+  data_micros: number;
+  llm_micros: number;
+  answers: number;
+  /** Answers that came from a question somebody else had asked in the same hour. */
+  reused: number;
+  saved_micros: number;
+};
+
+/** admin_income: what the days between two times were paid for, in one currency (step 15 section 4.9). */
+export type AdminIncomeRow = {
+  currency: Currency;
+  net_minor: number;
+  fee_currency: Currency | null;
+  /** Without the GST in it. */
+  fee_minor: number;
+  total_without_fee_minor: number;
+};
+
+/** admin_fees: what the payment provider kept of a month's payments (step 15 section 4.9). */
+export type AdminFeesRow = {
+  /** "2026-12", in India. */
+  month: string;
+  currency: Currency;
+  payments: number;
+  total_minor: number;
+  /** Null, as the fee and its GST, for payments whose fee is not known yet. */
+  fee_currency: Currency | null;
+  fee_minor: number | null;
+  fee_tax_minor: number | null;
+};
+
+/** admin_account_costs: what an account cost us beside what it pays (step 15 section 4.1). */
+export type AdminAccountCostRow = {
+  workspace_id: string;
+  workspace_name: string;
+  plan_name: string | null;
+  founding: boolean;
+  currency: Currency | null;
+  /** Null when it pays nothing. */
+  price_minor: number | null;
+  interval: Interval | null;
+  /** Later than asked for when the workspace is younger. */
+  since: string;
+  cost_micros: number;
+  saved_micros: number;
+};
+
+/** admin_status_codes: how DataForSEO answered; no code when it never did (step 15, F8-21). */
+export type AdminStatusCodeRow = { status_code: number | null; message: string | null; requests: number };
+
 /** admin_workspaces: a workspace as the founders' /admin lists it, with its Owner (step 07 section 4.6). */
 export type AdminWorkspaceRow = PlanUsageRow & {
   id: string;
@@ -1747,6 +1807,12 @@ export type Database = {
         Returns: undefined;
       };
       admin_set_currency: { Args: { p_workspace_id: string; p_currency: Currency }; Returns: undefined };
+      /** Founders only (step 15): how the business does, what accounts cost us, and the providers' answers. */
+      admin_business: { Args: { p_month: string }; Returns: AdminBusinessRow[] };
+      admin_income: { Args: { p_from: string; p_to: string }; Returns: AdminIncomeRow[] };
+      admin_fees: { Args: { p_since: string }; Returns: AdminFeesRow[] };
+      admin_account_costs: { Args: { p_since: string }; Returns: AdminAccountCostRow[] };
+      admin_status_codes: { Args: { p_since: string }; Returns: AdminStatusCodeRow[] };
       /** Founders only (step 15): what was paid in the last 6 months, and giving some of it back. */
       admin_payments: { Args: Record<PropertyKey, never>; Returns: AdminPaymentRow[] };
       admin_refund_payment: {

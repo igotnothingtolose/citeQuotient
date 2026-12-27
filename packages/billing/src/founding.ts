@@ -5,6 +5,8 @@ import { addDays, addMonths, dayOf, type Day, type Interval, type Period } from 
  * 24 months from the first payment at it. The database counts the places (`founding_places`).
  */
 
+/** How many agencies get it, as `founding_places` has rows. */
+export const FOUNDING_PLACES = 25;
 export const FOUNDING_MONTHS = 24;
 /** How long before the price changes the customer is told, as the founding terms promise. */
 export const FOUNDING_NOTICE_DAYS = 30;

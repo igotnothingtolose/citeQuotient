@@ -22,6 +22,7 @@ import { notFound } from 'next/navigation';
 import { fetchAlertSwitch } from '../../lib/admin/alerts';
 import { AUDITS_LISTED, fetchAuditLog, type AuditLine, type AuditLog } from '../../lib/admin/audits';
 import { fetchBillingAccounts, fetchBillingSettings, pricedCurrencies } from '../../lib/admin/billing';
+import { fetchFigures, type MonthSpend } from '../../lib/admin/figures';
 import { fetchGlobalNames, type GlobalNameGroup } from '../../lib/admin/ignored';
 import {
   ALERT_LABELS,
@@ -62,6 +63,7 @@ import { clientAlertsAction, deadLetterAction, resolveAlertAction, resumeSubmiss
 import './admin.css';
 import { Currencies, Gstins, TakingPayment } from './billing-cards';
 import { Card, Stat } from './cards';
+import { AccountCosts, BusinessTiles, PaymentFees, ProviderCodes } from './figures';
 import { GlobalNames } from './ignored-names';
 import { Payments } from './payments-card';
 import { ExtendDialog, PilotForm, PlanDialog, type PlanChoice } from './workspace-forms';
@@ -199,7 +201,7 @@ function Engines({ snapshot }: { snapshot: SnapshotHealth }) {
   );
 }
 
-function Spend({ snapshot }: { snapshot: SnapshotHealth }) {
+function Spend({ snapshot, month }: { snapshot: SnapshotHealth; month: MonthSpend }) {
   return (
     <Card title="Data spend" sub="Daily spend check across DataForSEO and the model API">
       <dl className="kv">
@@ -221,10 +223,14 @@ function Spend({ snapshot }: { snapshot: SnapshotHealth }) {
             formatMicros(snapshot.dailyBudgetMicros)
           )}
         </dd>
+        <dt>DataForSEO, this month</dt>
+        <dd>{month.data}</dd>
+        <dt>Model API, this month</dt>
+        <dd>{month.models}</dd>
       </dl>
       <p className="small muted mt12">
-        Spend counts DataForSEO tasks, Content Parsing page reads and model calls since 00:00 UTC, at the cost
-        DataForSEO returned. Model calls start with extraction.
+        {month.shared ? `${month.shared} ` : ''}Today counts DataForSEO’s tasks, page reads and screenshots
+        and the model calls since 00:00 UTC, at the prices the providers returned.
       </p>
     </Card>
   );
@@ -712,7 +718,7 @@ function Volume({ volume }: { volume: VolumeView }) {
     <Card
       id="volume"
       title="Tracking volume, planned"
-      sub={`What the scheduler checks, and what it is planned to cost: ${formatMicros(PLANNED_ANSWER_MICROS)} an answer (DataForSEO’s ${formatMicros(PLANNED_TASK_MICROS)} and up to ${formatMicros(EXTRACTION_BUDGET_MICROS)} of extraction), ${WEEKS_PER_MONTH} weeks a month, weekly prompts 3 times on every engine and daily prompts once a day. Actual costs come with the usage meter.`}
+      sub={`What the scheduler checks, and what it is planned to cost: ${formatMicros(PLANNED_ANSWER_MICROS)} an answer (DataForSEO’s ${formatMicros(PLANNED_TASK_MICROS)} and up to ${formatMicros(EXTRACTION_BUDGET_MICROS)} of extraction), ${WEEKS_PER_MONTH} weeks a month, weekly prompts 3 times on every engine and daily prompts once a day. What each account did cost is above.`}
     >
       {volume.lines.length === 0 ? (
         <Empty title="No active projects">They appear here once a workspace adds one.</Empty>
@@ -942,28 +948,41 @@ function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
  * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
  * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
- * section 4.6); what was paid, giving it back, and what taking payment needs (step 15); every instant audit
- * with its times and cost (step 10); and the names no project counts as a brand (step 11). Only the people in
- * `platform_admins` see it; to anyone else it does not exist.
+ * section 4.6); how the business does, what each account costs us, what was paid, giving it back, and what
+ * taking payment needs (step 15); every instant audit with its times and cost (step 10); and the names no
+ * project counts as a brand (step 11). Only the people in `platform_admins` see it; to anyone else it does
+ * not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
   const now = new Date();
-  const [view, workspaces, plans, payments, settings, accounts, volume, audits, ignored, clientAlerts] =
-    await Promise.all([
-      fetchOpsView(supabase, now),
-      fetchAdminWorkspaces(supabase),
-      fetchPlans(supabase),
-      fetchAdminPayments(supabase),
-      fetchBillingSettings(supabase, now),
-      fetchBillingAccounts(supabase),
-      fetchTrackingVolume(supabase),
-      fetchAuditLog(supabase),
-      fetchGlobalNames(supabase),
-      fetchAlertSwitch(supabase),
-    ]);
+  const [
+    view,
+    figures,
+    workspaces,
+    plans,
+    payments,
+    settings,
+    accounts,
+    volume,
+    audits,
+    ignored,
+    clientAlerts,
+  ] = await Promise.all([
+    fetchOpsView(supabase, now),
+    fetchFigures(supabase, now),
+    fetchAdminWorkspaces(supabase),
+    fetchPlans(supabase),
+    fetchAdminPayments(supabase),
+    fetchBillingSettings(supabase, now),
+    fetchBillingAccounts(supabase),
+    fetchTrackingVolume(supabase),
+    fetchAuditLog(supabase),
+    fetchGlobalNames(supabase),
+    fetchAlertSwitch(supabase),
+  ]);
   const { snapshot } = view;
 
   return (
@@ -972,6 +991,9 @@ export default async function AdminPage() {
         <Logo size={22} />
         <b>{PRODUCT.name} · internal console</b>
         <span className="grow">Our team only. Customers never see this.</span>
+        <a href="#costs" className="btn sm">
+          Costs
+        </a>
         <a href="#workspaces" className="btn sm">
           Workspaces
         </a>
@@ -1012,14 +1034,18 @@ export default async function AdminPage() {
               one every {MINUTES} minutes: check the worker service and Sentry.
             </Notice>
           ) : null}
+          <BusinessTiles tiles={figures.tiles} />
           <Stats view={view} snapshot={snapshot} />
           {snapshot ? (
             <>
               <div className="grid g21">
                 <Engines snapshot={snapshot} />
-                <Spend snapshot={snapshot} />
+                <Spend snapshot={snapshot} month={figures.spend} />
               </div>
-              <Queues snapshot={snapshot} view={view} />
+              <div className="grid g2">
+                <Queues snapshot={snapshot} view={view} />
+                <ProviderCodes codes={figures.codes} />
+              </div>
             </>
           ) : (
             <section className="card">
@@ -1029,11 +1055,13 @@ export default async function AdminPage() {
               </Empty>
             </section>
           )}
+          <AccountCosts accounts={figures.accounts} />
           <Alerts view={view} />
           <DeadLetters view={view} />
           <ClientAlerts since={clientAlerts?.since ?? null} />
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
           <Payments payments={payments} />
+          <PaymentFees fees={figures.fees} />
           <TakingPayment settings={settings} />
           <Gstins accounts={accounts} />
           <Currencies accounts={accounts} currencies={pricedCurrencies(plans)} />

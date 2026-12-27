@@ -1,4 +1,10 @@
-import type { AdminBillingAccountRow, AdminPaymentRow, SellerDetailsRow } from '../../lib/supabase/database';
+import type {
+  AdminAccountCostRow,
+  AdminBillingAccountRow,
+  AdminBusinessRow,
+  AdminPaymentRow,
+  SellerDetailsRow,
+} from '../../lib/supabase/database';
 
 /** Rows of the founders' functions for the unit tests (step 15). */
 
@@ -60,3 +66,35 @@ export const SELLER: SellerDetailsRow = {
   sac: '998314',
   email: 'billing@example.com',
 };
+
+/** A console on which nothing has happened yet. */
+export const businessRow = (over: Partial<AdminBusinessRow> = {}): AdminBusinessRow => ({
+  paying_agencies: 0,
+  founding_taken: 0,
+  paying_brands: 0,
+  annual_brands: 0,
+  trials: 0,
+  trials_ending: 0,
+  pilots: 0,
+  data_micros: 0,
+  llm_micros: 0,
+  answers: 0,
+  reused: 0,
+  saved_micros: 0,
+  ...over,
+});
+
+/** Northlight's month on Agency Starter, as the prototype's console has it. */
+export const accountCostRow = (over: Partial<AdminAccountCostRow> = {}): AdminAccountCostRow => ({
+  workspace_id: WORKSPACE_ID,
+  workspace_name: 'Northlight Digital',
+  plan_name: 'Agency Starter',
+  founding: false,
+  currency: 'INR',
+  price_minor: 999_900,
+  interval: 'month',
+  since: '2026-11-08T06:00:00Z',
+  cost_micros: 17_400_000,
+  saved_micros: 1_100_000,
+  ...over,
+});
