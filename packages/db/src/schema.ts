@@ -647,6 +647,10 @@ export const tasks = pgTable(
     index('tasks_state_idx').on(t.state, t.engine, t.queue),
     index('tasks_cache_key_idx').on(t.cache_key, t.run_index),
     index('tasks_posted_at_idx').on(t.posted_at),
+    // Deleting a task asks whether another one is its retry (step 15).
+    index('tasks_retry_of_idx')
+      .on(t.retry_of)
+      .where(sql`${t.retry_of} is not null`),
     check('tasks_run_index_range', sql`${t.run_index} between 1 and 20`),
     check('tasks_attempt_range', sql`${t.attempt} between 1 and 2`),
     check('tasks_cache_key_format', sql`${t.cache_key} ~ '^[0-9a-f]{64}$'`),
@@ -1706,6 +1710,8 @@ export const screenshots = pgTable(
     uniqueIndex('screenshots_live_link_key')
       .on(t.link_id)
       .where(sql`${t.state} <> 'failed'`),
+    // Deleting a workspace asks for the screenshots of each of its answers (step 15).
+    index('screenshots_link_id_idx').on(t.link_id),
     index('screenshots_workspace_idx').on(t.workspace_id, t.requested_at),
     index('screenshots_waiting_idx')
       .on(t.requested_at)

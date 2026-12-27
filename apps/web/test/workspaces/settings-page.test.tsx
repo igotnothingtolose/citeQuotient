@@ -54,6 +54,14 @@ describe('Settings', () => {
     expect(html).not.toContain('branding');
   });
 
+  it('tells the Owner what a deletion stops at once, what it deletes and what stays (SP-33)', async () => {
+    const html = await settings('owner');
+    expect(html).toContain('Delete Northlight?');
+    expect(html).toContain('Tracking, audits, reports and alerts stop today');
+    expect(html).toContain('a paid plan is not renewed');
+    expect(html).toContain('Only our invoices to you and the audit log are kept.');
+  });
+
   it('names the client a change was made for', async () => {
     const project = '6f1c2a3b-0000-4000-8000-0000000000c1';
     db.on('projects', 'select', {

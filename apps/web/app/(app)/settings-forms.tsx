@@ -38,12 +38,13 @@ export function DeleteWorkspace({ workspaceId, name }: { workspaceId: string; na
       text={
         <>
           <p>
-            Deletion is scheduled for 30 days from now. Until then everyone keeps working as usual and you can
-            cancel it at any time.
+            Deletion is scheduled for 30 days from now. Tracking, audits, reports and alerts stop today, the
+            links you shared show your contact details instead, and a paid plan is not renewed. Until then
+            everyone can open what is here, and you can cancel the deletion at any time.
           </p>
           <p className="mt12">
             After that, the workspace and everything in it are deleted for everyone: projects, prompts,
-            answers, reports and the team. The record of who asked for the deletion is kept.
+            answers, reports and the team. Only our invoices to you and the audit log are kept.
           </p>
         </>
       }

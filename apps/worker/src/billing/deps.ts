@@ -19,6 +19,11 @@ export interface BillingDeps {
   readonly print: PrintReport | null;
   /** The mail service; null without one, and then no email about a plan is sent and no data deleted for one. */
   readonly mail: Mailer | null;
+  /**
+   * Gives up the Slack token in a box of a workspace that is gone, so nobody can use it any more, and says
+   * whether Slack did. Null without the key to the boxes.
+   */
+  readonly giveUpSlack: ((tokenBox: string, workspaceId: string) => Promise<boolean>) | null;
   readonly product: { readonly name: string };
   /** Tells us, the founders, once (SP-31): never of a customer by name. */
   readonly notify: (alert: AlertInput & { readonly subject: string; readonly id: string }) => void;

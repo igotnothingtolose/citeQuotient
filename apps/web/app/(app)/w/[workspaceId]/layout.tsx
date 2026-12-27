@@ -59,7 +59,8 @@ export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceI
           canDeleteWorkspace(workspace.role) ? <CancelDeletion workspaceId={workspace.id} /> : undefined
         }
       >
-        <b>This workspace will be deleted on {formatDate(workspace.deletionScheduledFor)}.</b>{' '}
+        <b>This workspace will be deleted on {formatDate(workspace.deletionScheduledFor)}.</b> Tracking,
+        reports and alerts have stopped.{' '}
         {canDeleteWorkspace(workspace.role)
           ? 'You asked for it; you can cancel until then.'
           : 'The Owner asked for it and can cancel until then.'}

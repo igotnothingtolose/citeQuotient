@@ -278,6 +278,8 @@ Customers in India pay in rupees and customers abroad in dollars, both through R
 
 The emails about a plan (a renewal to pay, one that was not paid, data that is to be deleted) use the Resend variables above. They go out from `billing@` at the same domain, and answers go to the email address in our company's details on `/admin`. Razorpay's own emails to customers stay off: each page and mandate is made without them. Without a mail service nobody is asked for a renewal, and no data is deleted because a plan stopped.
 
+The worker deletes workspaces by itself: on the day their Owner chose, or 30 days after their plan stopped, and then never less than a week after the last notice by email. It waits while a payment page is open, a mandate lives or an invoice is not written. The payments, the invoices with their PDFs (`invoices/` in R2: never empty that folder) and the audit log stay. A deletion that fails is an error in Sentry and is tried again five minutes later. What is deleted comes back only from a backup of the database, and backups made before that day still hold it until they expire.
+
 A webhook that is not answered for a day is switched off by Razorpay, which writes to the alert email. Nothing is lost by it: the worker asks Razorpay about every open payment itself, and compares every night. Switch the webhook on again in the Dashboard.
 
 What the founders are told about payments, by email and on `/admin` (kind `billing`), and what to do:

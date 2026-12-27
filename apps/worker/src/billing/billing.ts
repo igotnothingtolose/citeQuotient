@@ -1,6 +1,7 @@
 import { oneAtATime, throwAny } from '../parts';
 import type { BillingDeps } from './deps';
 import { stepPlans } from './clock';
+import { closeWorkspaces, sweepTasks } from './closing';
 import { issueInvoices, printInvoices } from './invoices';
 import { collectDue, stopMandates } from './mandates';
 import { sendNotices } from './notices';
@@ -9,8 +10,9 @@ import { lookAtPages, openPages } from './pages';
 /*
  * What billing needs next (step 15; F8-09 to F8-14, F8-18). One job looks every few seconds, because an
  * Owner waits for the payment page, one writes and prints the invoices of what was paid, one looks every
- * minute for what time does to the plans and one for the emails about them. All state is in the database, so
- * the next look, on this worker or another, carries on where a restart left off.
+ * minute for what time does to the plans, one for the emails about them, and one now and then for workspaces
+ * whose time is over. All state is in the database, so the next look, on this worker or another, carries on
+ * where a restart left off.
  */
 
 export interface BillingSummary {
@@ -92,5 +94,25 @@ export function billingNoticesJob(deps: BillingDeps): () => Promise<NoticesSumma
     const sent = await send(errors);
     throwAny(errors, 'several emails about plans were not sent');
     return { sent };
+  };
+}
+
+export interface ClosingSummary {
+  /** Workspaces that were deleted. */
+  readonly closed: number;
+  /** Tasks of deleted workspaces that were looked at. */
+  readonly swept: number;
+}
+
+export function billingClosingJob(deps: BillingDeps): () => Promise<ClosingSummary> {
+  const close = oneAtATime((errors) => closeWorkspaces(deps, errors));
+  const sweep = oneAtATime(() => sweepTasks(deps));
+
+  return async () => {
+    const errors: unknown[] = [];
+    const closed = await close(errors);
+    const swept = await sweep(errors);
+    throwAny(errors, 'several workspaces could not be deleted');
+    return { closed, swept };
   };
 }
