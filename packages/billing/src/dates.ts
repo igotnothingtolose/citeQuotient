@@ -75,6 +75,11 @@ export function shortDay(day: Day): string {
 /** "21 Dec 2026". */
 export const longDay = (day: Day): string => `${shortDay(day)} ${day.slice(0, 4)}`;
 
+const MONTH_AND_YEAR = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** "December 2026", for "2026-12". */
+export const monthName = (month: string): string => MONTH_AND_YEAR.format(new Date(`${month}-01T00:00:00Z`));
+
 /** "21 Nov – 20 Dec 2026", with both years when it spans two: "21 Dec 2026 – 20 Jan 2027". */
 export function periodWords(period: Period): string {
   const [from, to] = [dayOf(period.start), lastDayOf(period)];

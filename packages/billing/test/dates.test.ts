@@ -8,6 +8,7 @@ import {
   financialYear,
   lastDayOf,
   longDay,
+  monthName,
   periodFrom,
   periodWords,
   startOfDay,
@@ -44,6 +45,7 @@ describe('billing days start at midnight in India', () => {
     expect(periodWords(periodFrom('2026-12-21', 'month'))).toBe('21 Dec 2026 – 20 Jan 2027');
     expect(periodWords(periodFrom('2026-12-21', 'year'))).toBe('21 Dec 2026 – 20 Dec 2027');
     expect(longDay('2027-01-05')).toBe('5 Jan 2027');
+    expect(monthName('2026-12')).toBe('December 2026');
   });
 });
 

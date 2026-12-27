@@ -97,7 +97,7 @@ describe('messages for database refusals', () => {
   // The founders' /admin functions (step 07 section 4.6, step 08's planned volume, step 15's billing) are
   // worded by /admin, not by these screens.
   const adminFiles = migrations.filter((file) =>
-    /_admin_(workspaces|tracking_volume|billing|refunds|accounts|figures)\.sql$/.test(file),
+    /_admin_(workspaces|tracking_volume|billing|refunds|accounts|figures|books)\.sql$/.test(file),
   );
   const hintsRaised = hintsIn(migrations.filter((file) => !adminFiles.includes(file)));
   const adminHints = hintsIn(adminFiles);

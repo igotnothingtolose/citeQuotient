@@ -3,7 +3,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import { PLANS, usageRow } from '../workspaces/plan-rows';
-import { accountCostRow, accountRow, adminPaymentRow, businessRow, refundRow, SELLER } from './rows';
+import {
+  accountCostRow,
+  accountRow,
+  adminPaymentRow,
+  booksRow,
+  businessRow,
+  refundRow,
+  SELLER,
+} from './rows';
 
 const session = vi.hoisted(() => ({ requireConsentedUser: vi.fn(), getSessionUser: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
@@ -87,6 +95,7 @@ function signedInFounder(): void {
     'admin_fees',
     'admin_account_costs',
     'admin_status_codes',
+    'admin_books',
   ])
     db.onRpc(rpc, { data: [], error: null });
   db.onRpc('admin_business', { data: [businessRow()], error: null });
@@ -252,11 +261,25 @@ describe('/admin: how the business does (step 15 sections 4.1 and 4.9; F8-07, F8
     expect(html).toContain('Not known yet');
   });
 
+  it('leads to the books of each month for the accountant, or says what they wait for', async () => {
+    const waiting = { month: '2026-11', invoices: 1, unprinted: 2, made_at: null, bytes: null };
+    db.onRpc('admin_books', ok([booksRow(), booksRow(waiting)]));
+    const html = await render();
+    expect(html).toContain('Books for the accountant');
+    expect(html).toContain('<b>December 2026</b>');
+    expect(html).toContain('href="/api/admin/books/2026-12"');
+    expect(html).toContain('482 KB, made 31 Dec 2026, 22:00 UTC');
+    expect(html).toContain('<b>November 2026</b>');
+    expect(html).toContain('Waits for 2 PDFs');
+    expect(html).not.toContain('/api/admin/books/2026-11');
+  });
+
   it('says that there is nothing yet, before anybody pays', async () => {
     const html = await render();
     expect(html).toContain('Nobody has paid for this month yet');
     expect(html).toContain('No costs yet');
     expect(html).toContain('No fees yet');
+    expect(html).toContain('Nothing in the books yet');
   });
 });
 

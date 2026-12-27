@@ -23,6 +23,7 @@ import { noteSlackLost } from './alerts/slack-lost';
 import { auditsJob } from './audit/audit';
 import { pdfService } from './audit/pdf';
 import {
+  billingBooksJob,
   billingClockJob,
   billingClosingJob,
   billingExportsJob,
@@ -308,6 +309,7 @@ try {
       billingClosing: billingClosingJob(billing),
       billingExports: billingExportsJob(billing),
       billingReconcile: () => reconcileBilling(billing),
+      billingBooks: billingBooksJob(billing),
       paymentEvent: (event) => followPaymentEvent(billing, event),
       models,
       report: (error, where) => {

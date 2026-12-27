@@ -1089,6 +1089,7 @@ export const WORKER_TABLES = [
   'schedule_slots',
   'billing_notices',
   'founding_places',
+  'monthly_books',
   'provider_prices',
   'refunds',
   'webhook_events',

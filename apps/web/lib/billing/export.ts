@@ -1,12 +1,12 @@
 import { dataExportObjectKey } from '@cq/adapters/storage';
 import { dayOf, exportRemovedAt } from '@cq/billing';
-import { attachment } from '../pdf';
 import { fileSize } from '../reports/archive';
 import type { StreamedFiles } from '../storage';
 import type { DataExportRow } from '../supabase/database';
 import type { AppSupabase } from '../supabase/server';
 import { json, workspaceFor, type Caller } from '../workspaces/api';
 import { canManageBilling } from '../workspaces/roles';
+import { storedZip } from '../zip';
 
 /*
  * The copy of its data that a workspace's Owner can ask for (step 15 section 4.7; F8-13, SP-33): how far the
@@ -64,10 +64,7 @@ function standingOf(row: DataExportRow | null): DataCopy {
   return { state: row === null ? 'none' : row.state === 'requested' ? 'making' : 'failed' };
 }
 
-/**
- * The copy itself for the Owner: GET /api/workspaces/:id/export. It passes through as our storage sends it,
- * because with an agency's reports it may be larger than this server should hold.
- */
+/** The copy itself for the Owner: GET /api/workspaces/:id/export. */
 export async function ownerDataExport(
   caller: Caller,
   workspaceId: string,
@@ -82,27 +79,11 @@ export async function ownerDataExport(
     return json(500, { error: 'unavailable' });
   }
   if (row?.state !== 'ready' || !row.finished_at) return json(404, { error: 'not_found' });
-  let file;
-  try {
-    file = (await store?.openFile(dataExportObjectKey(workspace.id, row.id))) ?? null;
-  } catch (cause) {
-    console.error('Could not open a stored copy:', cause instanceof Error ? cause.message : 'error');
-    file = null;
-  }
-  if (!file)
-    return new Response('The copy can’t be opened right now. Please try again in a few minutes.', {
-      status: 503,
-      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'private, no-store' },
-    });
   const plain = `Data export ${dayOf(new Date(row.finished_at))}.zip`;
-  return new Response(file.body, {
-    headers: {
-      'content-type': 'application/zip',
-      ...(row.bytes === null ? {} : { 'content-length': String(row.bytes) }),
-      'content-disposition': attachment(`${workspace.name} - ${plain}`, plain),
-      'cache-control': 'private, no-store',
-      'x-content-type-options': 'nosniff',
-      'x-robots-tag': 'noindex, nofollow',
-    },
+  return storedZip(store, {
+    key: dataExportObjectKey(workspace.id, row.id),
+    bytes: row.bytes,
+    name: `${workspace.name} - ${plain}`,
+    plain,
   });
 }

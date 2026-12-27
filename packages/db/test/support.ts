@@ -290,6 +290,8 @@ export async function fillBilling(tx: Tx, workspaceId: string): Promise<void> {
            values ('starter', 'INR', 'month', 1179882, ${`plan_${id}`}) on conflict do nothing`;
   await tx`insert into public.webhook_events (id, type, occurred_at, mandate_id)
            values (${`evt_${id}`}, 'subscription.charged', now(), ${`sub_${id}`})`;
+  await tx`insert into public.monthly_books (month, bytes, made_at) values ('2026-11', 1204, now())
+           on conflict do nothing`;
 }
 
 /**

@@ -22,6 +22,7 @@ import { notFound } from 'next/navigation';
 import { fetchAlertSwitch } from '../../lib/admin/alerts';
 import { AUDITS_LISTED, fetchAuditLog, type AuditLine, type AuditLog } from '../../lib/admin/audits';
 import { fetchBillingAccounts, fetchBillingSettings, pricedCurrencies } from '../../lib/admin/billing';
+import { fetchBooks } from '../../lib/admin/books';
 import { fetchFigures, type MonthSpend } from '../../lib/admin/figures';
 import { fetchGlobalNames, type GlobalNameGroup } from '../../lib/admin/ignored';
 import {
@@ -62,6 +63,7 @@ import '../(app)/shell.css';
 import { clientAlertsAction, deadLetterAction, resolveAlertAction, resumeSubmissionsAction } from './actions';
 import './admin.css';
 import { Currencies, Gstins, TakingPayment } from './billing-cards';
+import { Books } from './books-card';
 import { Card, Stat } from './cards';
 import { AccountCosts, BusinessTiles, PaymentFees, ProviderCodes } from './figures';
 import { GlobalNames } from './ignored-names';
@@ -948,10 +950,10 @@ function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
  * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
  * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
- * section 4.6); how the business does, what each account costs us, what was paid, giving it back, and what
- * taking payment needs (step 15); every instant audit with its times and cost (step 10); and the names no
- * project counts as a brand (step 11). Only the people in `platform_admins` see it; to anyone else it does
- * not exist.
+ * section 4.6); how the business does, what each account costs us, what was paid, giving it back, the
+ * monthly books for our accountant, and what taking payment needs (step 15); every instant audit with its
+ * times and cost (step 10); and the names no project counts as a brand (step 11). Only the people in
+ * `platform_admins` see it; to anyone else it does not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
@@ -964,6 +966,7 @@ export default async function AdminPage() {
     workspaces,
     plans,
     payments,
+    books,
     settings,
     accounts,
     volume,
@@ -976,6 +979,7 @@ export default async function AdminPage() {
     fetchAdminWorkspaces(supabase),
     fetchPlans(supabase),
     fetchAdminPayments(supabase),
+    fetchBooks(supabase, now),
     fetchBillingSettings(supabase, now),
     fetchBillingAccounts(supabase),
     fetchTrackingVolume(supabase),
@@ -1062,6 +1066,7 @@ export default async function AdminPage() {
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
           <Payments payments={payments} />
           <PaymentFees fees={figures.fees} />
+          <Books months={books} />
           <TakingPayment settings={settings} />
           <Gstins accounts={accounts} />
           <Currencies accounts={accounts} currencies={pricedCurrencies(plans)} />

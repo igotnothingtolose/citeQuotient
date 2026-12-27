@@ -1,6 +1,7 @@
 import type {
   AdminAccountCostRow,
   AdminBillingAccountRow,
+  AdminBooksRow,
   AdminBusinessRow,
   AdminPaymentRow,
   SellerDetailsRow,
@@ -96,5 +97,16 @@ export const accountCostRow = (over: Partial<AdminAccountCostRow> = {}): AdminAc
   since: '2026-11-08T06:00:00Z',
   cost_micros: 17_400_000,
   saved_micros: 1_100_000,
+  ...over,
+});
+
+/** A month of our books that is over, with its file. */
+export const booksRow = (over: Partial<AdminBooksRow> = {}): AdminBooksRow => ({
+  month: '2026-12',
+  invoices: 11,
+  credit_notes: 1,
+  unprinted: 0,
+  made_at: '2026-12-31T22:00:04Z',
+  bytes: 482_113,
   ...over,
 });

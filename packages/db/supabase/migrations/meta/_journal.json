@@ -561,6 +561,20 @@
       "when": 1798383607323,
       "tag": "20261227150007_admin_figures",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1798384351449,
+      "tag": "20261227151231_monthly_books",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1798384406847,
+      "tag": "20261227151326_admin_books",
+      "breakpoints": true
     }
   ]
 }

@@ -170,7 +170,14 @@ const STEP_15_WORKSPACE = [
  * Step 15's annual and founding prices, the same for everyone (F8-11, F8-20), our own company's details, and
  * what the worker keeps of the payment provider: its prices and its messages.
  */
-const STEP_15_SHARED = ['plan_prices', 'provider_prices', 'seller_details', 'seller_luts', 'webhook_events'];
+const STEP_15_SHARED = [
+  'monthly_books',
+  'plan_prices',
+  'provider_prices',
+  'seller_details',
+  'seller_luts',
+  'webhook_events',
+];
 
 const SHARED = [
   ...STEP_04_SHARED,

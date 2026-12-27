@@ -285,6 +285,8 @@ The worker deletes workspaces by itself: on the day their Owner chose, or 30 day
 
 Money goes back on `/admin`, under Payments: all or a part of a payment of the last 6 months, with a reason that the credit note prints, and with the end of the plan when that is ticked. A refund made in Razorpay's Dashboard is taken into our books too, with a credit note, but it never ends a plan. The credit notes' PDFs are in `credit-notes/` in R2: never empty that folder either.
 
+Every month, from the 1st on: download last month's books on `/admin`, card "Books for the accountant", and send the ZIP file to the accountant (decision S15-71). It has a register of the invoices and one of the credit notes, the money Razorpay took and gave back with its fees, and every PDF. The worker makes it at 03:30 in India, and the card says what a month still waits for. The files are in `books/` in R2: never empty that folder either.
+
 A webhook that is not answered for a day is switched off by Razorpay, which writes to the alert email. Nothing is lost by it: the worker asks Razorpay about every open payment itself, and compares every night. Switch the webhook on again in the Dashboard.
 
 What the founders are told about payments, by email and on `/admin` (kind `billing`), and what to do:
@@ -307,6 +309,7 @@ What the founders are told about payments, by email and on `/admin` (kind `billi
 | A payment has no invoice: its workspace has no billing details | Ask the Owner to fill them in on the billing page. They are asked for before a first payment, so this means that somebody took them out by hand.                                                                                                              |
 | A copy of its data that a workspace asked for was not made     | The worker's log and Sentry say why: mostly storage or the database was away. The Owner sees “Try again” on Usage and billing; tell them when it works. The copies are in `exports/` in R2 and go by themselves after 7 days (decision S15-58).               |
 | An email to the Owner of a workspace did not arrive            | Reach them another way; the billing details have the company's name and address. An account whose plan stopped is kept meanwhile: its last notice before the deletion is tried again every week, and nothing is deleted before one arrives (decision S15-52). |
+| The books of a month could not be made for the accountant      | Sentry says why: mostly storage was away, or a PDF is missing from `invoices/` or `credit-notes/` in R2. It is tried again every night.                                                                                                                       |
 | An invoice could not be printed 3 times                        | The invoice is written and the app shows it; only its PDF is missing. Look at the PDF service's log on Railway. It is tried again every hour.                                                                                                                 |
 
 ### Deploying staging (after the founders approve the step)

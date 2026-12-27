@@ -10,6 +10,7 @@ import {
   formatPrice,
   FOUNDING_PLACES,
   LEAST_COST_DAYS,
+  monthName,
   monthPrice,
   resultsOf,
   startOfDay,
@@ -249,8 +250,6 @@ export function accountCosts(rows: readonly AdminAccountCostRow[], now: Date): A
 
 // What Razorpay kept -------------------------------------------------------------------------------
 
-const MONTH_NAME = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-
 /** A line per month and currency, the latest month first; payments whose fee is not known yet have their own. */
 export const feeLines = (rows: readonly AdminFeesRow[]): FeeLine[] =>
   rows.map((row) => {
@@ -259,7 +258,7 @@ export const feeLines = (rows: readonly AdminFeesRow[]): FeeLine[] =>
     const inTheirs = settled && converted(fee ?? 0, settled, currency);
     return {
       key: [month, currency, settled].join(' '),
-      month: MONTH_NAME.format(new Date(`${month}-01T00:00:00Z`)),
+      month: monthName(month),
       payments: formatCount(row.payments),
       collected: formatMoney(total, currency),
       kept: settled && {

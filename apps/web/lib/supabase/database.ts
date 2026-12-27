@@ -480,6 +480,18 @@ export type AdminAccountCostRow = {
 /** admin_status_codes: how DataForSEO answered; no code when it never did (step 15, F8-21). */
 export type AdminStatusCodeRow = { status_code: number | null; message: string | null; requests: number };
 
+/** admin_books: a month of our books, and its file for the accountant once it is made (step 15, F8-15). */
+export type AdminBooksRow = {
+  /** `2026-12`, as months run in India. */
+  month: string;
+  invoices: number;
+  credit_notes: number;
+  /** How many of its documents have no PDF yet. */
+  unprinted: number;
+  made_at: string | null;
+  bytes: number | null;
+};
+
 /** admin_workspaces: a workspace as the founders' /admin lists it, with its Owner (step 07 section 4.6). */
 export type AdminWorkspaceRow = PlanUsageRow & {
   id: string;
@@ -1813,6 +1825,7 @@ export type Database = {
       admin_fees: { Args: { p_since: string }; Returns: AdminFeesRow[] };
       admin_account_costs: { Args: { p_since: string }; Returns: AdminAccountCostRow[] };
       admin_status_codes: { Args: { p_since: string }; Returns: AdminStatusCodeRow[] };
+      admin_books: { Args: Record<PropertyKey, never>; Returns: AdminBooksRow[] };
       /** Founders only (step 15): what was paid in the last 6 months, and giving some of it back. */
       admin_payments: { Args: Record<PropertyKey, never>; Returns: AdminPaymentRow[] };
       admin_refund_payment: {

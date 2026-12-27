@@ -1,5 +1,6 @@
 import { makeExports } from '../export/export';
 import { oneAtATime, throwAny } from '../parts';
+import { makeBooks } from './books';
 import type { BillingDeps } from './deps';
 import { stepPlans } from './clock';
 import { closeWorkspaces, sweepTasks } from './closing';
@@ -10,11 +11,12 @@ import { lookAtPages, openPages } from './pages';
 import { sendRefunds } from './refunds';
 
 /*
- * What billing needs next (step 15; F8-09 to F8-14, F8-18). One job looks every few seconds, because an
+ * What billing needs next (step 15; F8-09 to F8-15, F8-18). One job looks every few seconds, because an
  * Owner waits for the payment page, one writes and prints the invoices and credit notes, one looks every
  * minute for what time does to the plans, one for the emails about them, one for the copies of their data
- * that Owners ask for, and one now and then for workspaces whose time is over. All state is in the database,
- * so the next look, on this worker or another, carries on where a restart left off.
+ * that Owners ask for, one now and then for workspaces whose time is over, and one every night for a month
+ * whose books are to be made. All state is in the database, so the next look, on this worker or another,
+ * carries on where a restart left off.
  */
 
 export interface BillingSummary {
@@ -135,6 +137,22 @@ export function billingExportsJob(deps: BillingDeps): () => Promise<ExportsSumma
     const errors: unknown[] = [];
     const made = await make(errors);
     throwAny(errors, 'several copies of data could not be made');
+    return { made };
+  };
+}
+
+export interface BooksSummary {
+  /** Months whose books our accountant can have now. */
+  readonly made: number;
+}
+
+export function billingBooksJob(deps: BillingDeps): () => Promise<BooksSummary> {
+  const make = oneAtATime((errors) => makeBooks(deps, errors));
+
+  return async () => {
+    const errors: unknown[] = [];
+    const made = await make(errors);
+    throwAny(errors, 'the books of several months could not be made');
     return { made };
   };
 }
