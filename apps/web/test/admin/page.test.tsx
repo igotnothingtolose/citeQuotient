@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeDb, type FakeDb } from '../workspaces/fake-db';
 import { PLANS, usageRow } from '../workspaces/plan-rows';
-import { accountRow, adminPaymentRow, refundRow, SELLER } from './rows';
+import { accountCostRow, accountRow, adminPaymentRow, businessRow, refundRow, SELLER } from './rows';
 
 const session = vi.hoisted(() => ({ requireConsentedUser: vi.fn(), getSessionUser: vi.fn() }));
 const server = vi.hoisted(() => ({ createClient: vi.fn() }));
@@ -83,8 +83,13 @@ function signedInFounder(): void {
     'admin_billing_accounts',
     'admin_tracking_volume',
     'admin_audits',
+    'admin_income',
+    'admin_fees',
+    'admin_account_costs',
+    'admin_status_codes',
   ])
     db.onRpc(rpc, { data: [], error: null });
+  db.onRpc('admin_business', { data: [businessRow()], error: null });
 }
 
 async function render(): Promise<string> {
@@ -176,6 +181,82 @@ describe('/admin', () => {
     db.on('ops_snapshots', 'select', { data: [snapshot({ taken_at: ago(20) })], error: null });
     const html = await render();
     expect(html).toContain('This snapshot is 20m 00s old.');
+  });
+});
+
+describe('/admin: how the business does (step 15 sections 4.1 and 4.9; F8-07, F8-16)', () => {
+  beforeEach(signedInFounder);
+
+  const ok = (data: unknown) => ({ data, error: null });
+
+  it('shows who pays, what the month brought in and cost, and how DataForSEO answered', async () => {
+    db.on('ops_snapshots', 'select', ok([snapshot()]));
+    db.onRpc(
+      'admin_business',
+      ok([
+        businessRow({
+          paying_agencies: 9,
+          founding_taken: 9,
+          trials: 6,
+          data_micros: 61_200_000,
+          llm_micros: 18_300_000,
+          answers: 1_000,
+          reused: 112,
+          saved_micros: 7_400_000,
+        }),
+      ]),
+    );
+    const paid = { currency: 'INR', fee_currency: 'INR', total_without_fee_minor: 0 };
+    db.onRpc('admin_income', ok([{ ...paid, net_minor: 15_894_000, fee_minor: 475_230 }]));
+    db.onRpc('admin_status_codes', ok([{ status_code: 40102, message: 'No Search Results.', requests: 12 }]));
+    const html = await render();
+    expect(html).toContain('<div class="v num">9</div><div class="d">9 of 25 founding places used</div>');
+    expect(html).toContain('<div class="v num">₹1,58,940</div>');
+    expect(html).toContain('<div class="v num">$79.50</div>');
+    expect(html).toContain('with ₹93 to the dollar');
+    expect(html).toContain('<dt>DataForSEO, this month</dt><dd>$61.20</dd>');
+    expect(html).toContain('<dt>Model API, this month</dt><dd>$18.30</dd>');
+    expect(html).toContain('11.2% of answers this month were reused');
+    expect(html).toContain('<td class="mono">40102</td><td>No results, still billed</td>');
+    expect(html).toContain('40102 is stored as “no answer” and never retried.');
+  });
+
+  it('lists what each account costs us beside its price, and what Razorpay kept', async () => {
+    const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
+    db.onRpc(
+      'admin_account_costs',
+      ok([
+        accountCostRow({ since }),
+        accountCostRow({ since, workspace_id: 'tight', cost_micros: 58_170_000, price_minor: 1_499_900 }),
+        accountCostRow({ since, workspace_id: 'free', price_minor: null, interval: null }),
+      ]),
+    );
+    const month = { month: '2026-12', currency: 'INR', payments: 1, total_minor: 1_179_882 };
+    db.onRpc(
+      'admin_fees',
+      ok([
+        { ...month, fee_currency: 'INR', fee_minor: 35_278, fee_tax_minor: 6_350 },
+        { ...month, fee_currency: null, fee_minor: null, fee_tax_minor: null },
+      ]),
+    );
+    const html = await render();
+    expect(html).toContain('href="#costs"');
+    expect(html).toContain('Our cost per account');
+    expect(html).toContain('<td class="r num">16.2%</td>');
+    expect(html).toContain('<b class="warnnum">36.1%</b>');
+    expect(html).toContain('Pays nothing');
+    expect(html).toContain('about 2.99% in India and 3.99% on international cards');
+    expect(html).toContain(
+      '<td class="r num">₹352.78</td><td class="r num">₹63.50</td><td class="r num">2.99%</td>',
+    );
+    expect(html).toContain('Not known yet');
+  });
+
+  it('says that there is nothing yet, before anybody pays', async () => {
+    const html = await render();
+    expect(html).toContain('Nobody has paid for this month yet');
+    expect(html).toContain('No costs yet');
+    expect(html).toContain('No fees yet');
   });
 });
 

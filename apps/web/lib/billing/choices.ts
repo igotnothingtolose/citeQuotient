@@ -5,6 +5,7 @@ import {
   dayOf,
   FOUNDING_MONTHS,
   FOUNDING_NOTICE_DAYS,
+  FOUNDING_PLACES,
   formatMoney,
   formatPrice,
   GST_PERCENT,
@@ -34,9 +35,6 @@ import { strong, type Words } from './words';
  * F8-13), as the prototype's plan grid and its "Change plan" dialog say it. The amounts come from
  * `quoteCheckout`, which the worker charges by too.
  */
-
-/** The founding places there are, as `founding_places` has rows. */
-const PLACES = 25;
 
 export interface Choice {
   readonly planId: string;
@@ -187,7 +185,7 @@ const foundingPrice = (minor: number, interval: Interval, currency: Currency): s
 
 /** What an agency that is new here reads of it: "Founding price ₹5,999 for 24 months · 16 of 25 places left". */
 export const foundingOffer = (minor: number, interval: Interval, currency: Currency, left: number): string =>
-  `Founding price ${foundingPrice(minor, interval, currency)} for ${FOUNDING_MONTHS} months · ${left} of ${PLACES} places left`;
+  `Founding price ${foundingPrice(minor, interval, currency)} for ${FOUNDING_MONTHS} months · ${left} of ${FOUNDING_PLACES} places left`;
 
 type What = Pick<Choice, 'does' | 'kind' | 'button' | 'title' | 'text' | 'after'>;
 

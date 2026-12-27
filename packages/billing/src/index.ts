@@ -21,4 +21,5 @@ export * from './clock';
 export * from './notices';
 export * from './status';
 export * from './fees';
+export * from './figures';
 export * from './meter';

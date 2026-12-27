@@ -15,8 +15,8 @@ import type { AppSupabase } from '../supabase/server';
  * The planned tracking volume on the founders' /admin (step 08 section 7's cost check; F2-18): per
  * project, the prompts the scheduler checks, the answers they make a month and what they are
  * planned to cost, from the metric layer's volume formula. Daily prompts run once a day (FD-05);
- * the requirements size them at 3 runs a day, so that figure is shown beside it. Actual costs come
- * with step 15's cost view (F8-07).
+ * the requirements size them at 3 runs a day, so that figure is shown beside it. What each account did
+ * cost is step 15's (`figures.ts`, F8-07).
  */
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;

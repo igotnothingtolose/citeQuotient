@@ -19,6 +19,12 @@
   opacity: 0.75;
   font-size: 13px;
 }
+/* On a phone it has a line of its own, or the links would squeeze it into a column. */
+@media (max-width: 720px) {
+  .console-bar .grow {
+    flex-basis: 100%;
+  }
+}
 .console-bar .btn {
   background: #1b2420;
   color: #fff;

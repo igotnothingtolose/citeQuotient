@@ -460,6 +460,7 @@ describe('materialising a week (section 4.6)', () => {
 });
 
 describe('one reading for screens, reports and alerts (section 4.1, criterion 8)', () => {
+  // Five weeks are worked out here, which has taken a busy CI runner over 5 seconds.
   it('returns identical values from the stored rows, a frozen snapshot and the alert input', () => {
     const weeks = ['2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07', '2026-12-14'];
     let history: HistoryRow[] = [];
@@ -491,7 +492,7 @@ describe('one reading for screens, reports and alerts (section 4.1, criterion 8)
       sigma: 0.02,
     });
     expect(drop.x).toBeCloseTo(app?.result.value ?? -1, 12);
-  });
+  }, 30_000);
 });
 
 describe('the stored shape (section 4.6)', () => {

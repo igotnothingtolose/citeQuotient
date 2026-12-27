@@ -460,7 +460,11 @@ describe('monitoring figures (section 4.8)', () => {
         citations: [],
       });
       await failTasks(tx, [posted[2]!.id], { code: 40501, message: 'Invalid field.' }, minutes(2));
-      expect((await spendSince(tx, NOW)) - before).toBe(3 * 1200);
+      await tx`
+        insert into public.usage_events (workspace_id, project_id, kind, cost_micros, source, occurred_at)
+        values (${a.workspaceId}, ${a.projectId}, 'llm_call', 500, ${randomUUID()}, ${NOW}),
+               (${a.workspaceId}, ${a.projectId}, 'screenshot', 4000, ${randomUUID()}, ${NOW})`;
+      expect((await spendSince(tx, NOW)) - before).toBe(3 * 1200 + 500 + 4000);
       const outcomes = await engineOutcomesSince(tx, NOW);
       expect(outcomes.gemini).toEqual({ finished: 3, failed: 2 });
     });

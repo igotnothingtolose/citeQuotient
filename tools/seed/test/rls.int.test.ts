@@ -1110,6 +1110,11 @@ describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
           { p_workspace_id: crypto.randomUUID(), p_gstin: '09AAAAA0000A1Z5', p_status: 'inactive' },
         ],
         ['admin_set_currency', { p_workspace_id: crypto.randomUUID(), p_currency: 'USD' }],
+        ['admin_business', { p_month: '2026-12-01T00:00:00Z' }],
+        ['admin_income', { p_from: '2026-12-01T00:00:00Z', p_to: '2026-12-08T00:00:00Z' }],
+        ['admin_fees', { p_since: '2026-12-01T00:00:00Z' }],
+        ['admin_account_costs', { p_since: '2026-12-01T00:00:00Z' }],
+        ['admin_status_codes', { p_since: '2026-12-01T00:00:00Z' }],
         [
           'save_seller_details',
           {

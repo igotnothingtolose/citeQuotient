@@ -183,8 +183,8 @@ export async function openDeadLetters(db: Db): Promise<number> {
 }
 
 /**
- * What the pipeline spent since a time, in micros (section 4.8): DataForSEO tasks as posted, page
- * fetches through Content Parsing, and LLM calls once step 05 records them.
+ * What the pipeline spent since a time, in micros (section 4.8): DataForSEO tasks as posted, page fetches
+ * through Content Parsing, screenshots, LLM calls, and what an audit had cost that was deleted since.
  */
 export async function spendSince(db: Db, since: Date): Promise<number> {
   const [row] = await db<{ micros: string }[]>`
@@ -192,7 +192,7 @@ export async function spendSince(db: Db, since: Date): Promise<number> {
       coalesce((select sum(cost_micros) from public.tasks where posted_at >= ${iso(since)}), 0)
       + coalesce((select sum(cost_micros) from public.page_fetches where fetched_at >= ${iso(since)}), 0)
       + coalesce((select sum(cost_micros) from public.usage_events
-                  where kind = 'llm_call' and occurred_at >= ${iso(since)}), 0)
+                  where kind in ('llm_call', 'screenshot', 'audit') and occurred_at >= ${iso(since)}), 0)
     )::text as micros`;
   return Number(row?.micros ?? 0);
 }
