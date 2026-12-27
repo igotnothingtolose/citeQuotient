@@ -901,8 +901,9 @@ export async function fillEverything(tx: Tx, owner: TestUser, workspaceId: strin
   const { reportId, recipientId, viewId } = await fillReports(tx, owner, project);
   // An alert on its way to the Owner, the check it is from, and Slack (step 14).
   const alerts = await fillAlerts(tx, owner, project);
-  // It paid for its plan (step 15).
+  // It paid for its plan, and its Owner asked for a copy of its data (step 15).
   await fillBilling(tx, workspaceId);
+  await asUser(tx, owner, (as) => as`select public.request_data_export(${workspaceId})`);
   return { ...rows, ...run, ...sources, reportId, recipientId, viewId, ...alerts };
 }
 

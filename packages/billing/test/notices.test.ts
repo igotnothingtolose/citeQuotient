@@ -279,7 +279,7 @@ describe('what they say', () => {
   it('gives notice of the deletion with its day, when tracking pauses and when a plan is over', () => {
     const kept = [
       'The data is kept until 28 Jan 2027. On that day the account closes and its projects, prompts, answers and reports are deleted. We write to you once more a week before.',
-      'Choose a plan before then, and everything goes on where it stopped.',
+      'Choose a plan before then, and everything goes on where it stopped. Until that day you can also download a copy of your data from the billing page.',
     ];
     const paused = state(
       starter({ status: 'paused', period: DECEMBER, closesAt: closesAt(at('2026-12-29', '00:05')) }),
@@ -311,6 +311,9 @@ describe('what they say', () => {
     expect(words(stopped, at('2027-01-23')).paragraphs[0]).toBe(
       'The plan of Northlight Digital has stopped and no other was chosen, so its account closes on 30 Jan 2027. Then its projects, prompts, answers and reports are deleted, which cannot be undone.',
     );
+    expect(words(stopped, at('2027-01-23')).paragraphs[2]).toBe(
+      'Until then you can download a copy of your data from the billing page, and your invoices. We keep the invoices ourselves, as the law asks.',
+    );
     expect(closingDay('2027-01-28', at('2027-01-21', '00:01'))).toBe('2027-01-28');
     expect(closingDay('2027-01-28', at('2027-02-01'))).toBe('2027-02-08');
   });
@@ -321,7 +324,7 @@ describe('what they say', () => {
       subject: 'On 9 Jan 2027 Northlight Digital is deleted',
       paragraphs: [
         'As you asked on 10 Dec 2026, the workspace Northlight Digital is deleted on 9 Jan 2027, with its projects, prompts, answers and reports. That cannot be undone.',
-        'If you want to keep it, cancel the deletion in its settings before that day.',
+        'If you want to keep it, cancel the deletion in its settings before that day. Until then you can download a copy of its data from the billing page.',
         'We keep your invoices, if there are any, as the law asks.',
       ],
       button: { label: 'Open the settings', to: 'settings' },

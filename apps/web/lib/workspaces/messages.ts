@@ -172,6 +172,7 @@ export const WORKSPACE_MESSAGES = {
   renewalPaid: 'The next period is paid for already. The plan can change once it has begun.',
   nothingDue: 'Nothing is due yet.',
   checkoutRate: 'You’ve opened as many payment pages as we allow in an hour. Try again in a while.',
+  exportRate: 'The copy was made a few minutes ago. Download that one, or make a new one a little later.',
 } as const;
 
 /** The message for a database error, by the hint the access rules attach to it. */
@@ -385,6 +386,8 @@ export function messageForHint(hint: string | undefined): string {
       return WORKSPACE_MESSAGES.nothingDue;
     case 'checkout_rate':
       return WORKSPACE_MESSAGES.checkoutRate;
+    case 'export_rate':
+      return WORKSPACE_MESSAGES.exportRate;
     default:
       return WORKSPACE_MESSAGES.unavailable;
   }

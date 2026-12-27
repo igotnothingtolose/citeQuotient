@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { formatDate, formatDateTime } from '../../../../../lib/format';
 import { fetchProjectsOfReports } from '../../../../../lib/reports/reads';
 import { createClient } from '../../../../../lib/supabase/server';
@@ -96,9 +97,14 @@ export default async function SettingsPage(props: PageProps<'/w/[workspaceId]/se
           {scheduled ? (
             <p>
               <b>Deletion is scheduled for {formatDate(scheduled)}.</b>{' '}
-              {canDeleteWorkspace(workspace.role)
-                ? 'Cancel it from the banner above if you change your mind.'
-                : 'Ask the Owner if this workspace should stay.'}
+              {canDeleteWorkspace(workspace.role) ? (
+                <>
+                  Cancel it from the banner above if you change your mind. Until then you can{' '}
+                  <Link href={`/w/${workspace.id}/billing#your-data`}>download a copy of your data</Link>.
+                </>
+              ) : (
+                'Ask the Owner if this workspace should stay.'
+              )}
             </p>
           ) : canDeleteWorkspace(workspace.role) ? (
             <DeleteWorkspace workspaceId={workspace.id} name={workspace.name} />

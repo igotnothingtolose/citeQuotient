@@ -1012,6 +1012,15 @@ export const TABLES = {
     update: { set: { total_minor: 1 }, outcome: 'denied' },
     remove: 'denied',
   },
+  data_exports: {
+    scope: 'workspace_id',
+    key: ['workspace_id'],
+    // Without who asked for it and how the worker gets on.
+    columns: ['workspace_id', 'id', 'requested_at', 'state', 'finished_at', 'bytes'],
+    insert: (b) => ({ workspace_id: b.workspaceId }),
+    update: { set: { state: 'failed' }, outcome: 'denied' },
+    remove: 'denied',
+  },
 } satisfies Record<string, TableSpec>;
 
 export type TableName = keyof typeof TABLES;
@@ -1228,8 +1237,9 @@ export interface PipelineRows {
  * Commits one collected run for each workspace (a task, its answer, a closed check, the link and a
  * usage event, then the answer's extraction, which files a metric request, a domain label, which
  * files a recompute request, a stored metric value, a guided-setup check, a client report that went out,
- * a published audit, a branding, an ignored name, a rival change, an alert that went to nobody, and a payment
- * with the page and the billing details behind it) and one row in every workers' and founders' table, so each table the suite covers holds something to protect;
+ * a published audit, a branding, an ignored name, a rival change, an alert that went to nobody, a payment
+ * with the page and the billing details behind it, and a copy of its data that could not be made) and one row
+ * in every workers' and founders' table, so each table the suite covers holds something to protect;
  * `removePipelineRows` deletes them again. The task is marked failed so no worker ever posts it. The
  * founder is a throwaway account that is neither Priya nor Tom.
  */
@@ -1466,7 +1476,8 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         { table: 'alert_checks:checked_on', id: '2000-01-03' },
       );
       if (slack) rows.other.push({ table: 'slack_connections:workspace_id', id: slack.id });
-      // Step 15: whom the invoices are made out to, a payment page that was never opened, and a payment.
+      // Step 15: whom the invoices are made out to, a payment page that was never opened, a copy of its data
+      // that could not be made, and a payment.
       const [billed] = await tx<{ id: string }[]>`
         insert into public.billing_details (workspace_id, legal_name, address, state)
         values (${workspaceId}, 'RLS suite', '1 Example Lane', '27')
@@ -1477,6 +1488,11 @@ export async function addPipelineRows(sql: Sql, workspaceIds: readonly string[])
         insert into public.checkouts (workspace_id, kind, plan_id, interval, founding, currency, state, settled_at)
         values (${workspaceId}, 'subscribe', 'starter', 'month', false, 'INR', 'cancelled', now()) returning id`;
       rows.other.push({ table: 'checkouts', id: checkout!.id });
+      const [copied] = await tx<{ id: string }[]>`
+        insert into public.data_exports (workspace_id, state, finished_at) values (${workspaceId}, 'failed', now())
+        on conflict (workspace_id) do nothing
+        returning workspace_id as id`;
+      if (copied) rows.other.push({ table: 'data_exports:workspace_id', id: copied.id });
       const [paid] = await tx<{ id: string }[]>`
         insert into public.payments ${tx(paymentOf(workspaceId, `pay_rls_${randomUUID()}`))} returning id`;
       rows.paymentIds.push(paid!.id);

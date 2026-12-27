@@ -1,9 +1,8 @@
+import { EXPORTED_METRICS, csvFileName, metricsCsv } from '@cq/core';
 import { workspaceFor, json, type Caller } from '../workspaces/api';
 import { isUuid } from '../workspaces/ids';
-import { csvFileName, metricsCsv } from './csv';
 import { mondayOf } from './filters';
 import { fetchMetricWeeks, fetchProjectBrands, fetchRows } from './reads';
-import { EXPORTED_METRICS } from './csv';
 
 /*
  * The tracking screens' CSV downloads (F2-12): metrics only, never answers (SP-33). Any member may

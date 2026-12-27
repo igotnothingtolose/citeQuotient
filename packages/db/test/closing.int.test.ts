@@ -129,6 +129,8 @@ describe('a workspace that its Owner deletes (SP-33)', () => {
         details: { because: 'asked' },
       });
       expect(await files(tx)).toEqual([
+        // The copy of its data that its Owner asked for, too.
+        expect.stringMatching(new RegExp(`^exports/${id}/[0-9a-f-]{36}\\.zip$`)),
         'reports/audits/a.pdf',
         'reports/clients/c.pdf',
         `screenshots/${id}/b.png`,

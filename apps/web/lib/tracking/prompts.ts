@@ -6,13 +6,13 @@ import {
   MARKET_LABELS,
   METRIC_STATE_LABELS,
   MIN_PROMPTS_FOR_PRECISION,
+  csvLines,
   mdcWords,
   type ClientLabel,
   type Engine,
   type MetricRow,
 } from '@cq/core';
 import type { PromptRow, PromptStatus } from '../supabase/database';
-import { csvLines } from './csv';
 import { INTENT_LABELS } from './filters';
 
 /*

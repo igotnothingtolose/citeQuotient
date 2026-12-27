@@ -1050,6 +1050,7 @@ describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
       ['change_plan_at_renewal', { p_plan_id: 'starter', p_interval: 'month' }],
       ['cancel_subscription', { p_reason: null }],
       ['keep_subscription', {}],
+      ['request_data_export', {}],
     ];
     for (const [fn, body] of calls)
       expect(await api(sessions[who], 'POST', `rpc/${fn}`, { ...workspace, ...body }), fn).toEqual(NOT_OWNER);

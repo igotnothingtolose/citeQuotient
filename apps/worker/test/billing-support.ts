@@ -1,5 +1,5 @@
 import { addDays, dayOf, startOfDay, type CheckoutKind, type Day, type Interval } from '@cq/billing';
-import type { StoredFile } from '@cq/adapters';
+import { MemoryRawStore } from '@cq/adapters';
 import { createUser, createWorkspace, openPayments, type Tx } from '@cq/db/testing';
 import type { PaymentEvent } from '@cq/payments';
 import { fakeProvider } from '@cq/payments/fake';
@@ -7,6 +7,7 @@ import type { EmailMessage, SendOutcome } from '@cq/emails/transport';
 import {
   billingClockJob,
   billingClosingJob,
+  billingExportsJob,
   billingJob,
   billingNoticesJob,
   billingPapersJob,
@@ -64,7 +65,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const provider = fakeProvider();
   const told: { subject: string; message: string }[] = [];
   /** Our storage, and the pages the PDF service was asked for. */
-  const files = new Map<string, StoredFile>();
+  const store = new MemoryRawStore();
   const printed: string[] = [];
   /** What the PDF service answers; a test can have it fail. */
   const printer = { print: (path: string) => Promise.resolve(new TextEncoder().encode(`%PDF-${path}`)) };
@@ -79,12 +80,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     db: tx,
     provider: keys ? provider : null,
     appUrl: 'https://app.example.com',
-    files: {
-      putFile: (key, body, contentType) => Promise.resolve(void files.set(key, { body, contentType })),
-      getFile: (key) => Promise.resolve(files.get(key) ?? null),
-      deleteFile: (key) => Promise.resolve(void files.delete(key)),
-      label: 'memory',
-    },
+    files: store,
     print: (path) => {
       printed.push(path);
       return printer.print(path);
@@ -107,6 +103,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const papers = billingPapersJob(deps);
   const notices = billingNoticesJob(deps);
   const closing = billingClosingJob(deps);
+  const exports = billingExportsJob(deps);
   /** The worker's two jobs, one after the other, until neither has anything left to do. */
   const work = async () => {
     for (let round = 0; round < 6; round += 1) {
@@ -204,7 +201,9 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     provider,
     told,
     deps,
-    files,
+    /** What is in our storage. */
+    files: store.files,
+    store,
     printed,
     printer,
     emails,
@@ -217,6 +216,8 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     notices,
     /** Deletes the workspaces whose day has come. */
     closing,
+    /** Makes the copies of their data that Owners asked for. */
+    exports,
     read,
     ask,
     pay,

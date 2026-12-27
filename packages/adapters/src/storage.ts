@@ -1,4 +1,5 @@
 import { createHash, createHmac } from 'node:crypto';
+import { openAsBlob } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Engine } from '@cq/core';
@@ -24,15 +25,27 @@ export interface StoredFile {
   readonly contentType: string;
 }
 
+/** A file to pass on as it arrives, for one too large to hold in memory. */
+export interface OpenedFile {
+  readonly body: ReadableStream<Uint8Array>;
+  readonly contentType: string;
+}
+
 /**
  * Files the product keeps in the same bucket as raw answers: screenshots taken on request (step
- * 09), and audit reports, client reports and our invoices as PDFs (steps 10, 13 and 15).
+ * 09), audit reports, client reports and our invoices as PDFs (steps 10, 13 and 15), and the copies of
+ * their data that customers ask for (step 15).
  */
 export interface FileStore {
-  /** Writes `body` at `key` with its media type; writing the same key again replaces it. */
-  putFile(key: string, body: Uint8Array, contentType: string): Promise<void>;
+  /**
+   * Writes `body` at `key` with its media type; writing the same key again replaces it. A `Blob` of a file
+   * on disk is read as it is sent.
+   */
+  putFile(key: string, body: Uint8Array | Blob, contentType: string): Promise<void>;
   /** The file at `key`, or null when there is none. */
   getFile(key: string): Promise<StoredFile | null>;
+  /** The same, as it arrives. */
+  openFile(key: string): Promise<OpenedFile | null>;
   /** Removes what is at `key`, a raw answer or a file; one that is already gone is no error. */
   deleteFile(key: string): Promise<void>;
   readonly label: string;
@@ -46,11 +59,15 @@ const IMAGE_TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
   '.webp': 'image/webp',
 };
 
-/** Media types by file name extension, for stores that keep no type of their own. */
+/** Media types by file name extension, for a folder, which keeps no type of its own. */
 const TYPE_BY_EXTENSION: Readonly<Record<string, string>> = {
   ...IMAGE_TYPE_BY_EXTENSION,
   '.pdf': 'application/pdf',
+  '.zip': 'application/zip',
 };
+
+const typeByName = (key: string): string =>
+  TYPE_BY_EXTENSION[path.extname(key).toLowerCase()] ?? 'application/octet-stream';
 
 /**
  * `screenshots/{workspace}/{screenshot}.{png|jpg|webp}`: one file per request, under the workspace
@@ -87,6 +104,12 @@ export function invoicePdfObjectKey(invoiceId: string): string {
   return `invoices/${invoiceId}.pdf`;
 }
 
+/** `exports/{workspace}/{export}.zip`: a copy of a workspace's data, for its Owner (step 15). */
+export function dataExportObjectKey(workspaceId: string, exportId: string): string {
+  if (!UUID.test(workspaceId) || !UUID.test(exportId)) throw new RangeError('not a workspace or export id');
+  return `exports/${workspaceId}/${exportId}.zip`;
+}
+
 /**
  * `raw/dataforseo/{engine}/{yyyy}/{mm}/{dd}/{task_id}.json`, dated by when the task was posted
  * (UTC), so fetching the same task again writes the same key.
@@ -120,14 +143,18 @@ export class MemoryRawStore implements RawStore, FileStore {
     return settle(() => this.objects.get(checkKey(key)) ?? null);
   }
 
-  putFile(key: string, body: Uint8Array, contentType: string): Promise<void> {
-    return settle(() => {
-      this.files.set(checkKey(key), { body: new Uint8Array(body), contentType });
-    });
+  async putFile(key: string, body: Uint8Array | Blob, contentType: string): Promise<void> {
+    const bytes = new Uint8Array(body instanceof Blob ? await body.arrayBuffer() : body);
+    this.files.set(checkKey(key), { body: bytes, contentType });
   }
 
   getFile(key: string): Promise<StoredFile | null> {
     return settle(() => this.files.get(checkKey(key)) ?? null);
+  }
+
+  async openFile(key: string): Promise<OpenedFile | null> {
+    const file = await this.getFile(key);
+    return file && { body: new Blob([new Uint8Array(file.body)]).stream(), contentType: file.contentType };
   }
 
   deleteFile(key: string): Promise<void> {
@@ -171,17 +198,28 @@ export class FolderRawStore implements RawStore, FileStore {
   }
 
   /** A folder keeps no media type: the key's extension stands for it. */
-  async putFile(key: string, body: Uint8Array, _contentType?: string): Promise<void> {
+  async putFile(key: string, body: Uint8Array | Blob, _contentType?: string): Promise<void> {
     const file = path.join(this.root, checkKey(key));
     await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, body);
+    await writeFile(file, body instanceof Blob ? body.stream() : body);
   }
 
-  /** A folder keeps no media type: the file name's extension gives it. */
   async getFile(key: string): Promise<StoredFile | null> {
-    const contentType = TYPE_BY_EXTENSION[path.extname(key).toLowerCase()] ?? 'application/octet-stream';
     try {
-      return { body: new Uint8Array(await readFile(path.join(this.root, checkKey(key)))), contentType };
+      return {
+        body: new Uint8Array(await readFile(path.join(this.root, checkKey(key)))),
+        contentType: typeByName(key),
+      };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+      throw error;
+    }
+  }
+
+  async openFile(key: string): Promise<OpenedFile | null> {
+    try {
+      const file = await openAsBlob(path.join(this.root, checkKey(key)));
+      return { body: file.stream(), contentType: typeByName(key) };
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
       throw error;
@@ -226,7 +264,7 @@ export class R2RawStore implements RawStore, FileStore {
     return response.text();
   }
 
-  async putFile(key: string, body: Uint8Array, contentType: string): Promise<void> {
+  async putFile(key: string, body: Uint8Array | Blob, contentType: string): Promise<void> {
     const response = await this.send('PUT', key, body, contentType);
     if (!response.ok) throw new Error(`R2 refused to store ${key} (HTTP ${response.status})`);
   }
@@ -241,22 +279,34 @@ export class R2RawStore implements RawStore, FileStore {
     };
   }
 
+  async openFile(key: string): Promise<OpenedFile | null> {
+    const response = await this.send('GET', key, '', undefined, LARGE_FILE_MS);
+    if (response.status === 404) return null;
+    if (!response.ok || !response.body)
+      throw new Error(`R2 refused to read ${key} (HTTP ${response.status})`);
+    return {
+      body: response.body,
+      contentType: response.headers.get('content-type') ?? 'application/octet-stream',
+    };
+  }
+
   async deleteFile(key: string): Promise<void> {
     const response = await this.send('DELETE', key, '');
     if (!response.ok && response.status !== 404)
       throw new Error(`R2 refused to delete ${key} (HTTP ${response.status})`);
   }
 
-  private send(
+  private async send(
     method: 'GET' | 'PUT' | 'DELETE',
     key: string,
-    body: string | Uint8Array,
+    body: string | Uint8Array | Blob,
     contentType?: string,
+    timeoutMs = body instanceof Blob ? LARGE_FILE_MS : 30_000,
   ): Promise<Response> {
     const url = new URL(this.base + checkKey(key));
     const headers: Record<string, string> = {
       host: url.host,
-      'x-amz-content-sha256': sha256Hex(body),
+      'x-amz-content-sha256': body instanceof Blob ? await sha256OfBlob(body) : sha256Hex(body),
       'x-amz-date': amzDate((this.options.now ?? (() => new Date()))()),
     };
     if (method === 'PUT' && contentType) headers['content-type'] = contentType;
@@ -274,10 +324,23 @@ export class R2RawStore implements RawStore, FileStore {
       method,
       headers: { ...sent, authorization },
       body:
-        method === 'PUT' ? (typeof body === 'string' ? body : new Blob([new Uint8Array(body)])) : undefined,
-      signal: AbortSignal.timeout(30_000),
+        method !== 'PUT'
+          ? undefined
+          : typeof body === 'string' || body instanceof Blob
+            ? body
+            : new Blob([new Uint8Array(body)]),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   }
+}
+
+/** How long a file that is not held in memory may be on its way. */
+const LARGE_FILE_MS = 5 * 60_000;
+
+async function sha256OfBlob(body: Blob): Promise<string> {
+  const hash = createHash('sha256');
+  for await (const chunk of body.stream() as ReadableStream<Uint8Array>) hash.update(chunk);
+  return hash.digest('hex');
 }
 
 const sha256Hex = (data: string | Uint8Array): string =>

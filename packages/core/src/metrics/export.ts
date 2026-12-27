@@ -1,23 +1,14 @@
-import {
-  ENGINE_LABELS,
-  LANGUAGE_LABELS,
-  METRIC_STATE_LABELS,
-  VERDICT_LABELS,
-  csvLines,
-  formatMetric,
-  type Language,
-  type MetricName,
-  type MetricRow,
-} from '@cq/core';
-
-/** The writer every download shares, in the metric layer's package (step 09 reuses it). */
-export { csvField, csvFileName, csvLines } from '@cq/core';
+import { csvLines, type CsvCell } from '../csv';
+import { ENGINE_LABELS, LANGUAGE_LABELS, type Language } from '../scope';
+import { formatMetric } from './display';
+import type { MetricName, MetricRow } from './materialise';
+import { METRIC_STATE_LABELS, VERDICT_LABELS } from './value';
 
 /*
- * CSV exports of metrics, never of answers (F2-12, SP-33): every column is a number the metric layer
- * stored, its basis, or a label of the scope it belongs to. Phrases quoted from answers and the
- * F4 cells live in the rows' `detail`, which no export reads, and no answer text or DataForSEO JSON
- * is ever loaded for one.
+ * Metrics as CSV, never answers (F2-12, SP-33): every column is a number the metric layer stored, its
+ * basis, or a label of the scope it belongs to. Phrases quoted from answers and the F4 cells live in the
+ * rows' `detail`, which no export reads, and no answer text or DataForSEO JSON is ever loaded for one. The
+ * Overview's download has one week of a project, the copy of a workspace's data (step 15) every week.
  */
 
 /** The metrics an export carries: F2's numbers, their supporting measures and the source mix. */
@@ -61,11 +52,34 @@ const METRIC_NAMES: Readonly<Partial<Record<MetricName, string>>> = {
   source_community: 'Sources: community',
 };
 
-/** A week's stored rows as CSV: one line per scope, brand and metric. */
-export function metricsCsv(
+export const METRICS_CSV_COLUMNS: readonly string[] = [
+  'Week',
+  'Prompts',
+  'Engine',
+  'Intent',
+  'Language',
+  'Model label',
+  'Brand',
+  'Metric',
+  'Shown',
+  'Value',
+  'Reason for no value',
+  'Numerator',
+  'Denominator',
+  'Lowest run',
+  'Highest run',
+  'Runs',
+  'Valid answers',
+  'Requested answers',
+  'Coverage',
+  'Change verdict',
+];
+
+/** A week's stored rows as lines of the file, without its heading: one per scope, brand and metric. */
+export function metricsCsvRows(
   rows: readonly MetricRow[],
   brandName: (brandId: string) => string | undefined,
-): string {
+): CsvCell[][] {
   const kept = rows.filter((row) => row.grain === 'week' && EXPORTED_METRICS.includes(row.metric));
   const order = (row: MetricRow) =>
     [
@@ -77,31 +91,9 @@ export function metricsCsv(
       row.brand_id === null ? '' : (brandName(row.brand_id) ?? row.brand_id),
       String(EXPORTED_METRICS.indexOf(row.metric)).padStart(2, '0'),
     ].join('|');
-  const sorted = [...kept].sort((a, b) => order(a).localeCompare(order(b)));
-  return csvLines([
-    [
-      'Week',
-      'Prompts',
-      'Engine',
-      'Intent',
-      'Language',
-      'Model label',
-      'Brand',
-      'Metric',
-      'Shown',
-      'Value',
-      'Reason for no value',
-      'Numerator',
-      'Denominator',
-      'Lowest run',
-      'Highest run',
-      'Runs',
-      'Valid answers',
-      'Requested answers',
-      'Coverage',
-      'Change verdict',
-    ],
-    ...sorted.map((row) => {
+  return kept
+    .sort((a, b) => order(a).localeCompare(order(b)))
+    .map((row) => {
       const result = row.result;
       return [
         row.week,
@@ -125,6 +117,11 @@ export function metricsCsv(
         result.coverage,
         result.verdict ? VERDICT_LABELS[result.verdict] : '',
       ];
-    }),
-  ]);
+    });
 }
+
+/** A week's metrics as the file the Overview downloads. */
+export const metricsCsv = (
+  rows: readonly MetricRow[],
+  brandName: (brandId: string) => string | undefined,
+): string => csvLines([METRICS_CSV_COLUMNS, ...metricsCsvRows(rows, brandName)]);

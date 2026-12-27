@@ -3467,6 +3467,39 @@ export const billingNotices = pgTable(
   ],
 );
 
+export const exportState = pgEnum('export_state', ['requested', 'ready', 'failed']);
+
+/**
+ * The copy of its data that a workspace's Owner asked for (step 15 section 4.7; F8-13): its projects,
+ * prompts, metrics, reports and fix list in one ZIP file. One at a time: a new one takes the place of the
+ * last. Its file is removed a week later, or with the workspace.
+ */
+export const dataExports = pgTable(
+  'data_exports',
+  {
+    workspace_id: uuid()
+      .primaryKey()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    /** Names its file, so a newer copy never writes over an older one. */
+    id: uuid().notNull().defaultRandom(),
+    requested_by: uuid().references(() => authUsers.id, { onDelete: 'set null' }),
+    requested_at: at().notNull().defaultNow(),
+    state: exportState().notNull().default('requested'),
+    /** When a worker may take it; again, if whoever took it last does not finish it. */
+    due_at: at().notNull().defaultNow(),
+    attempts: smallint().notNull().default(0),
+    finished_at: at(),
+    /** The size of its file. */
+    bytes: bigint({ mode: 'number' }),
+  },
+  (t) => [
+    index('data_exports_requested_by_idx').on(t.requested_by),
+    check('data_exports_finished', sql`(${t.state} = 'requested') = (${t.finished_at} is null)`),
+    check('data_exports_ready', sql`(${t.state} = 'ready') = (${t.bytes} is not null)`),
+    check('data_exports_counts', sql`${t.attempts} >= 0 and ${t.bytes} > 0`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;

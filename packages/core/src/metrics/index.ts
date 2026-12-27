@@ -22,3 +22,4 @@ export * from './view';
 export * from './snapshot';
 export * from './stored';
 export * from './display';
+export * from './export';

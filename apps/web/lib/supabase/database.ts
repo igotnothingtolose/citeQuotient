@@ -325,6 +325,17 @@ export type InvoiceRow = InvoiceWords & {
   printed_at: string | null;
 };
 
+/** The copy of a workspace's data that its Owner asked for (step 15; F8-13), without how the worker gets on. */
+export type DataExportRow = {
+  workspace_id: string;
+  /** Names its file. */
+  id: string;
+  requested_at: string;
+  state: 'requested' | 'ready' | 'failed';
+  finished_at: string | null;
+  bytes: number | null;
+};
+
 /** billing_offer: whether this workspace can pay, in which currency, and at which prices. */
 export type BillingOfferRow = {
   payments_open: boolean;
@@ -1432,6 +1443,7 @@ export type Database = {
       checkouts: ReadOnly<CheckoutRow>;
       payments: ReadOnly<PaymentRow>;
       invoices: ReadOnly<InvoiceRow>;
+      data_exports: ReadOnly<DataExportRow>;
       members: {
         Row: MemberRow;
         /** People join only through create_workspace and accept_invite. */
@@ -1646,6 +1658,8 @@ export type Database = {
         Returns: undefined;
       };
       keep_subscription: { Args: { p_workspace_id: string }; Returns: undefined };
+      /** Asks for a copy of the workspace's data; the worker makes it (section 4.7). */
+      request_data_export: { Args: { p_workspace_id: string }; Returns: undefined };
       /** Founders only (step 15): our own details, each year's Letter of Undertaking, and payment itself. */
       save_seller_details: {
         Args: { p_legal_name: string; p_address: string; p_gstin: string; p_sac: string; p_email: string };

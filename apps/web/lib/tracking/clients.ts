@@ -5,6 +5,7 @@ import {
   RUNS_PER_CHECK,
   TILE_METRICS,
   changeWithVerdict,
+  csvLines,
   findMetric,
   formatMetric,
   formatRange,
@@ -14,7 +15,6 @@ import {
   type TileMetric,
   type VerdictPill,
 } from '@cq/core';
-import { csvLines } from './csv';
 import { addWeeks } from './filters';
 
 /*

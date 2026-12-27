@@ -56,10 +56,11 @@ export const CONCURRENCY = {
   alert: 5,
   /**
    * The looks for payment pages to open and to follow, for invoices to write and to print, for emails to
-   * send and for workspaces to delete, and Razorpay's messages: one that waits for an answer, of Razorpay,
-   * the PDF service, the mail service or the database, holds up none of the others (step 15).
+   * send, for copies of data to make and for workspaces to delete, and Razorpay's messages: one that takes
+   * minutes, or waits for an answer of Razorpay, the PDF service or the mail service, holds up none of the
+   * others (step 15).
    */
-  'billing-sync': 8,
+  'billing-sync': 9,
 } as const satisfies Record<QueueName, number>;
 
 /** The queues a processor works. */
@@ -87,6 +88,8 @@ export const BILLING_EVERY_MS = 3_000;
 export const PAPERS_EVERY_MS = 5_000;
 /** How often the worker looks for workspaces whose day of deletion has come (step 15). */
 export const CLOSING_EVERY_MS = 5 * 60_000;
+/** How often the worker looks for copies of their data that Owners ask for and wait for (step 15). */
+export const EXPORTS_EVERY_MS = 5_000;
 
 /** Repeatable jobs (SP-08). */
 export const SCHEDULES = [
@@ -126,6 +129,8 @@ export const SCHEDULES = [
   { queue: 'billing-sync', name: JOB_NAMES.billingNotices, every: 60_000 },
   /** Workspaces whose Owner asked for it, or whose plan stopped 30 days ago, are deleted (step 15). */
   { queue: 'billing-sync', name: JOB_NAMES.billingClosing, every: CLOSING_EVERY_MS },
+  /** The copies of their data that Owners ask for (step 15). */
+  { queue: 'billing-sync', name: JOB_NAMES.billingExports, every: EXPORTS_EVERY_MS },
   /** 03:00 in India, where our books are kept (step 15, decision S15-02). */
   { queue: 'billing-sync', name: JOB_NAMES.billingReconcile, pattern: '30 21 * * *' },
 ] as const satisfies ReadonlyArray<{ queue: QueueName; name: string } & ScheduleTiming>;
@@ -169,6 +174,8 @@ export interface PipelineSetup {
   readonly billingNotices?: () => Promise<unknown>;
   /** The workspaces to delete, and the answers that only they had (step 15; F8-14, SP-33). */
   readonly billingClosing?: () => Promise<unknown>;
+  /** The copies of their data that Owners ask for (step 15; F8-13, SP-33). */
+  readonly billingExports?: () => Promise<unknown>;
   /** Our ledger beside Razorpay's (step 15). */
   readonly billingReconcile?: () => Promise<unknown>;
   /** Something changed at Razorpay (step 15; F8-18). */
@@ -258,6 +265,7 @@ export async function startWorker(options: StartOptions): Promise<StartedWorker>
       [JOB_NAMES.billingPapers]: setup.billingPapers,
       [JOB_NAMES.billingNotices]: setup.billingNotices,
       [JOB_NAMES.billingClosing]: setup.billingClosing,
+      [JOB_NAMES.billingExports]: setup.billingExports,
       [JOB_NAMES.billingReconcile]: setup.billingReconcile,
     };
     if (paymentEvent || Object.values(billing).some(Boolean)) {

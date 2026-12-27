@@ -425,6 +425,14 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx) => tx`update public.seller_luts set arn = 'AD0000000000000'`,
     remove: (tx) => tx`delete from public.seller_luts`,
   },
+  data_exports: {
+    select: (tx, b) =>
+      tx`select id, state, bytes from public.data_exports where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) => tx`insert into public.data_exports (workspace_id) values (${b.workspaceId})`,
+    update: (tx, b) =>
+      tx`update public.data_exports set state = 'requested' where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.data_exports where workspace_id = ${b.workspaceId}`,
+  },
   billing_notices: {
     serviceOnly: true,
     select: (tx, b) => tx`select kind from public.billing_notices where workspace_id = ${b.workspaceId}`,

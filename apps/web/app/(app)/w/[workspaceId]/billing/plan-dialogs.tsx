@@ -1,22 +1,28 @@
 'use client';
 
 import { Fragment, useId } from 'react';
+import type { DataCopy } from '../../../../../lib/billing/export';
 import { CANCEL_REASONS } from '../../../../../lib/billing/reasons';
 import type { PlanStanding } from '../../../../../lib/billing/standing';
 import { cancelPlanAction, changePlanAction } from '../../../actions';
 import { Modal } from '../../../shell/dialog';
 import { useFormDialog } from '../../../shell/form-dialog';
+import { Icon } from '../../../shell/icons';
+import { DataCopyButton } from './data-card';
 
 /** "Cancel plan" (F8-13): one button, no phone call, and access until the end of what is paid for. */
 export function CancelPlan({
   workspaceId,
   until,
   ends,
+  copy,
 }: {
   workspaceId: string;
   /** The last day of what is paid for. */
   until: string | null;
   ends: NonNullable<PlanStanding['can']['cancel']>;
+  /** Of the workspace's data; null when it cannot be downloaded here. */
+  copy: DataCopy | null;
 }) {
   const { dialog, open, close, submit, pending, error } = useFormDialog(cancelPlanAction);
   const id = useId();
@@ -33,6 +39,7 @@ export function CancelPlan({
             <button type="button" className="btn" onClick={close}>
               Keep my plan
             </button>
+            {copy ? <DataCopyButton workspaceId={workspaceId} copy={copy} short /> : null}
             <button type="submit" form={`${id}f`} className="btn pri" disabled={pending}>
               {pending ? 'Cancelling…' : ends === 'now' ? 'Cancel now' : 'Cancel at period end'}
             </button>
@@ -72,8 +79,12 @@ export function CancelPlan({
             ))}
           </fieldset>
           <div className="callout mt12 small">
-            <b>Your data:</b> it is kept for 30 days after that. Then the account closes and its data is
-            deleted, with notice by email. Clients’ links and reports stop when the plan ends.
+            <Icon name="download" size={15} /> <b>Your data:</b>{' '}
+            {copy
+              ? 'export every project’s metrics, prompts and fixes as CSV, with your reports. Raw answers stay in the app and in reports. '
+              : ''}
+            {copy ? 'Everything' : 'it'} is kept for 30 days after the plan ends. Then the account closes and
+            the data is deleted, with notice by email. Clients’ links and reports stop when the plan ends.
           </div>
           {error ? (
             <div className="banner bad mt12" role="alert">

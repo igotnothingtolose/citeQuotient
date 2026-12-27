@@ -1,6 +1,7 @@
 import type { TaxPlace } from '@cq/billing';
 import type { ReactNode } from 'react';
 import type { PlanChoices } from '../../../../../lib/billing/choices';
+import type { DataCopy } from '../../../../../lib/billing/export';
 import type { Billing } from '../../../../../lib/billing/read';
 import { taxWords, type PagePanel, type PlanStanding } from '../../../../../lib/billing/standing';
 import type { WorkspaceSummary } from '../../../../../lib/workspaces/access';
@@ -58,12 +59,15 @@ export function PlanCard({
   plans,
   current,
   rupees,
+  copy,
 }: {
   workspaceId: string;
   standing: PlanStanding;
   plans: readonly PlanChoices[];
   current: Picked;
   rupees: boolean;
+  /** Of its data, for the cancel dialog; null when it cannot be downloaded here. */
+  copy: DataCopy | null;
 }) {
   const { name, price, founding, pill, facts, method, currency, until, can, approve } = standing;
   return (
@@ -135,7 +139,9 @@ export function PlanCard({
             />
           ) : null}
           {can.change ? <ChangePlan workspaceId={workspaceId} plans={plans} current={current} /> : null}
-          {can.cancel ? <CancelPlan workspaceId={workspaceId} until={until} ends={can.cancel} /> : null}
+          {can.cancel ? (
+            <CancelPlan workspaceId={workspaceId} until={until} ends={can.cancel} copy={copy} />
+          ) : null}
         </div>
       ) : null}
     </section>
