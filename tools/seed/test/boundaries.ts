@@ -1035,6 +1035,7 @@ export const WORKER_TABLES = [
   'domain_classes',
   'llm_batches',
   'schedule_slots',
+  'billing_notices',
   'founding_places',
   'provider_prices',
   'webhook_events',

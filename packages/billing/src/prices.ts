@@ -1,5 +1,6 @@
 import type { Interval } from './dates';
-import type { Currency } from './money';
+import { formatMoney, type Currency } from './money';
+import { GST_PERCENT, taxOn, type TaxPlace } from './tax';
 
 /**
  * What the plans cost (step 15 section 4.5; F8-11, F8-20). Every price is a row of the database, before
@@ -56,3 +57,12 @@ export const priceOf = (prices: readonly PriceRow[], choice: PriceChoice): numbe
 /** What a year paid at once saves against twelve months: two of them. */
 export const annualSaving = (monthlyMinor: number, annualMinor: number): number =>
   monthlyMinor * 12 - annualMinor;
+
+/** A price with its tax, as the billing page and our emails say it: "₹9,999.00 a month + 18% GST = ₹11,798.82". */
+export function priceWords(minor: number, interval: Interval, currency: Currency, place: TaxPlace): string {
+  const { total, treatment } = taxOn(minor, place);
+  const net = `${formatMoney(minor, currency)} a ${interval}`;
+  return treatment === 'export_lut'
+    ? `${net} · export of services, no GST`
+    : `${net} + ${GST_PERCENT}% GST = ${formatMoney(total, currency)}`;
+}

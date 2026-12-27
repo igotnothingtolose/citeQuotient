@@ -3,6 +3,7 @@ import { formatMoney } from '@cq/billing';
 import { raiseAlert, type AlertInput, type Applied, type Db, type TakenPayment } from '@cq/db/pipeline';
 import type { Charge, PaymentFailure, PaymentProvider } from '@cq/payments';
 import type { PrintReport } from '../audit/pdf';
+import type { Mailer } from '../reports/mailer';
 
 /** What the work on billing uses (step 15); tests pass fakes. */
 export interface BillingDeps {
@@ -16,6 +17,9 @@ export interface BillingDeps {
   readonly files: FileStore;
   /** The PDF service; null without one, and then invoices wait for their PDF. */
   readonly print: PrintReport | null;
+  /** The mail service; null without one, and then no email about a plan is sent and no data deleted for one. */
+  readonly mail: Mailer | null;
+  readonly product: { readonly name: string };
   /** Tells us, the founders, once (SP-31): never of a customer by name. */
   readonly notify: (alert: AlertInput & { readonly subject: string; readonly id: string }) => void;
   readonly now: () => Date;

@@ -6,11 +6,11 @@ import {
   lastDayOf,
   linkOn,
   longDay,
+  priceWords,
   shortDay,
   stateName,
   taxOn,
   type Currency,
-  type Interval,
   type TaxPlace,
 } from '@cq/billing';
 import { countryName } from '../workspaces/countries';
@@ -60,15 +60,6 @@ export interface StandingInput {
   readonly checkouts: readonly CheckoutRow[];
   readonly place: TaxPlace;
   readonly now: Date;
-}
-
-/** A period's price with its tax: "₹9,999.00 a month + 18% GST = ₹11,798.82". */
-export function priceWords(minor: number, interval: Interval, currency: Currency, place: TaxPlace): string {
-  const { total, treatment } = taxOn(minor, place);
-  const net = `${formatMoney(minor, currency)} a ${interval}`;
-  return treatment === 'export_lut'
-    ? `${net} · export of services, no GST`
-    : `${net} + ${GST_PERCENT}% GST = ${formatMoney(total, currency)}`;
 }
 
 export function planStanding(input: StandingInput): PlanStanding {

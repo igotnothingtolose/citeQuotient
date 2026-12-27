@@ -433,6 +433,16 @@ const BOUNDARIES: Record<string, Boundary> = {
     update: (tx) => tx`update public.seller_luts set arn = 'AD0000000000000'`,
     remove: (tx) => tx`delete from public.seller_luts`,
   },
+  billing_notices: {
+    serviceOnly: true,
+    select: (tx, b) => tx`select kind from public.billing_notices where workspace_id = ${b.workspaceId}`,
+    insert: (tx, b) =>
+      tx`insert into public.billing_notices (workspace_id, kind, about, due_at)
+         values (${b.workspaceId}, 'closing', '2027-01-28', now())`,
+    update: (tx, b) =>
+      tx`update public.billing_notices set due_at = now() where workspace_id = ${b.workspaceId}`,
+    remove: (tx, b) => tx`delete from public.billing_notices where workspace_id = ${b.workspaceId}`,
+  },
   provider_prices: {
     serviceOnly: true,
     select: (tx) => tx`select plan_id from public.provider_prices`,

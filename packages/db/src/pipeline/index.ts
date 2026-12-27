@@ -30,4 +30,5 @@ export * from './alert-notices';
 export * from './checkouts';
 export * from './billing';
 export * from './billing-clock';
+export * from './billing-notices';
 export * from './invoices';

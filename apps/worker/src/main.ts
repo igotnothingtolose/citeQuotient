@@ -22,9 +22,10 @@ import type { AlertDeps } from './alerts/deps';
 import { noteSlackLost } from './alerts/slack-lost';
 import { auditsJob } from './audit/audit';
 import { pdfService } from './audit/pdf';
-import { billingClockJob, billingJob, billingPapersJob } from './billing/billing';
+import { billingClockJob, billingJob, billingNoticesJob, billingPapersJob } from './billing/billing';
 import type { BillingDeps } from './billing/deps';
 import { followPaymentEvent } from './billing/events';
+import { noteNoticeEvent } from './billing/notices';
 import { reconcileBilling } from './billing/reconcile';
 import type { FetcherDeps } from './fetcher/fetcher';
 import { extractionModels } from './extract/models';
@@ -201,10 +202,10 @@ const now = () => new Date();
 const transport = transportOf(env, `${PRODUCT.name} <reports@localhost>`);
 if (!transport) {
   console.info(
-    'worker: RESEND_API_KEY or EMAIL_FROM is not set, so client reports and alerts are not emailed',
+    'worker: RESEND_API_KEY or EMAIL_FROM is not set, so client reports, alerts and notices about plans are not emailed',
   );
 }
-// One mail service for both, so what it cannot take now is left alone by both.
+// One mail service for all of them, so what it cannot take now is left alone by each.
 const mail =
   transport && mailer((message, idempotencyKey) => sendThrough(transport, message, { idempotencyKey }), now);
 const reports: ReportDeps = {
@@ -240,9 +241,9 @@ const alerts: AlertDeps = {
   log: console,
 };
 
-// Billing (step 15): Razorpay's page for what an Owner wants to pay for, what a payment does to a plan, and
-// its invoice.
-// Its keys can take and refund money, so this worker alone has them (SP-32).
+// Billing (step 15): Razorpay's page for what an Owner wants to pay for, what a payment does to a plan, its
+// invoice, and the emails about it. Razorpay's keys can take and refund money, so this worker alone has them
+// (SP-32).
 const { RAZORPAY_KEY_ID: keyId, RAZORPAY_KEY_SECRET: keySecret } = env;
 if (!keyId || !keySecret) {
   console.info('worker: RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET is not set, so nobody can pay');
@@ -253,6 +254,8 @@ const billing: BillingDeps = {
   appUrl,
   files: raw,
   print,
+  mail,
+  product: { name: PRODUCT.name },
   notify: context.notify,
   now,
   log: console,
@@ -279,12 +282,16 @@ try {
       sourceWorkDue: sourceWorkJob(sources),
       auditsDue,
       reportsDue: reportsJob(reports),
-      emailEvent: (event) => noteEmailEvent(reports, event),
+      emailEvent: async (event) => {
+        const noted = await noteEmailEvent(reports, event);
+        return noted.outcome === 'unknown' ? noteNoticeEvent(billing, event) : noted;
+      },
       alertsDue: alertsJob(alerts),
       slackEvent: (event) => noteSlackLost(alerts, event),
       billingDue: billingJob(billing),
       billingClock: billingClockJob(billing),
       billingPapers: billingPapersJob(billing),
+      billingNotices: billingNoticesJob(billing),
       billingReconcile: () => reconcileBilling(billing),
       paymentEvent: (event) => followPaymentEvent(billing, event),
       models,

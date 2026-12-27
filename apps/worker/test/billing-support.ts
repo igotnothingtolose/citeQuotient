@@ -3,10 +3,12 @@ import type { StoredFile } from '@cq/adapters';
 import { createUser, createWorkspace, openPayments, type Tx } from '@cq/db/testing';
 import type { PaymentEvent } from '@cq/payments';
 import { fakeProvider } from '@cq/payments/fake';
-import { billingClockJob, billingJob, billingPapersJob } from '../src/billing/billing';
+import type { EmailMessage, SendOutcome } from '@cq/emails/transport';
+import { billingClockJob, billingJob, billingNoticesJob, billingPapersJob } from '../src/billing/billing';
 import type { BillingDeps } from '../src/billing/deps';
 import { followPaymentEvent } from '../src/billing/events';
 import { reconcileBilling } from '../src/billing/reconcile';
+import { mailer } from '../src/reports/mailer';
 
 /*
  * An agency that may pay and the worker that serves it, with the real database and a payment provider in
@@ -60,6 +62,10 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const printed: string[] = [];
   /** What the PDF service answers; a test can have it fail. */
   const printer = { print: (path: string) => Promise.resolve(new TextEncoder().encode(`%PDF-${path}`)) };
+  /** The emails to this Owner that the mail service took, by the key each was sent with. */
+  const emails: (EmailMessage & { readonly key: string })[] = [];
+  /** What the mail service answers; a test can have it refuse, or be away. */
+  const post = { answer: { ok: true, id: null } as SendOutcome };
   let now = clock;
   const deps: BillingDeps = {
     db: tx,
@@ -75,6 +81,14 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
       printed.push(path);
       return printer.print(path);
     },
+    mail: mailer(
+      (message, key) => {
+        if (post.answer.ok && message.to === owner.email) emails.push({ ...message, key });
+        return Promise.resolve(post.answer);
+      },
+      () => now,
+    ),
+    product: { name: 'CiteQuotient' },
     notify: ({ subject, message }) => told.push({ subject, message }),
     now: () => now,
     log: quiet,
@@ -82,6 +96,7 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
   const look = billingJob(deps);
   const tick = billingClockJob(deps);
   const papers = billingPapersJob(deps);
+  const notices = billingNoticesJob(deps);
   /** The worker's two jobs, one after the other, until neither has anything left to do. */
   const work = async () => {
     for (let round = 0; round < 6; round += 1) {
@@ -182,9 +197,13 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
     files,
     printed,
     printer,
+    emails,
+    post,
     look,
     /** Writes and prints the invoices of what was paid. */
     papers,
+    /** Sends the emails about plans that are due. */
+    notices,
     read,
     ask,
     pay,
@@ -213,6 +232,23 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
         await each?.(next);
       }
     },
+    /**
+     * Lets days pass as `until` does, and gives what came by email on each: "12-22: Your renewal of …". The
+     * worker looks a few minutes after midnight in India, and again at ten in the morning.
+     */
+    inbox: async (day: Day): Promise<string[]> => {
+      const lines: string[] = [];
+      for (let next = addDays(dayOf(now), 1); next <= day; next = addDays(next, 1)) {
+        for (const minutes of [5, 10 * 60]) {
+          now = new Date(startOfDay(next).getTime() + minutes * MINUTE_MS);
+          await work();
+          const before = emails.length;
+          await notices();
+          lines.push(...emails.slice(before).map(({ subject }) => `${next.slice(5)}: ${subject}`));
+        }
+      }
+      return lines;
+    },
     reconcile: () => reconcileBilling(deps),
     /** The page that is open, if one is. */
     openPage: async () => {
@@ -220,9 +256,9 @@ export async function start(tx: Tx, { country = 'IN', clock = FIRST_DAY, keys = 
         select id from public.checkouts where workspace_id = ${workspaceId} and state = 'open'`;
       return row ? read(row.id) : null;
     },
-    /** A paid plan from the first day, with a live mandate when its price allows one. */
+    /** A paid plan from the clock's first day, with a live mandate when its price allows one. */
     subscribed: async (plan = 'starter', interval: Interval = 'month', { founding = false } = {}) => {
-      now = FIRST_DAY;
+      now = clock;
       const page = await ask('subscribe', plan, interval, { founding });
       await pay(page);
       return read(page.id);

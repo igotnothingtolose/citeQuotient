@@ -7,6 +7,7 @@ import {
   GSTIN_STATUSES,
   INTERVALS,
   MANDATE_LIVES,
+  NOTICE_KINDS,
   PROVIDERS as BILLING_PROVIDERS,
   SUBSCRIPTION_STATUSES,
   TAX_TREATMENTS,
@@ -3421,6 +3422,45 @@ export const invoices = pgTable(
   ],
 );
 
+export const billingNoticeKind = pgEnum('billing_notice_kind', NOTICE_KINDS);
+export const billingNoticeState = pgEnum('billing_notice_state', ['due', 'sent', 'failed']);
+
+/**
+ * The emails about its plan that a workspace's Owner is due or has had (step 15 sections 4.5 to 4.8; F8-11
+ * to F8-14), each occasion once. One that is overtaken before it goes, by a payment say, is taken off
+ * again. A plan that stopped takes the workspace's data with it only after its `closing` email went (SP-33).
+ */
+export const billingNotices = pgTable(
+  'billing_notices',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    workspace_id: uuid()
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    kind: billingNoticeKind().notNull(),
+    /** What it is about: a day, or the payment page it brings. */
+    about: text().notNull(),
+    due_at: at().notNull(),
+    state: billingNoticeState().notNull().default('due'),
+    attempts: smallint().notNull().default(0),
+    claimed_at: at(),
+    sent_at: at(),
+    /** Why it did not arrive. */
+    failure: text(),
+    created_at: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('billing_notices_occasion_key').on(t.workspace_id, t.kind, t.about),
+    index('billing_notices_due_idx')
+      .on(t.due_at)
+      .where(sql`${t.state} = 'due'`),
+    check('billing_notices_about', sql`char_length(${t.about}) between 1 and 60`),
+    check('billing_notices_sent', sql`(${t.state} = 'sent') = (${t.sent_at} is not null)`),
+    check('billing_notices_failed', sql`(${t.state} = 'failed') = (${t.failure} is not null)`),
+    check('billing_notices_failure', sql`char_length(${t.failure}) between 1 and 300`),
+  ],
+);
+
 // Row types, shaped as the Data API returns them --------------------------------------------------
 
 export type Workspace = typeof workspaces.$inferSelect;
@@ -3503,3 +3543,4 @@ export type ProviderPrice = typeof providerPrices.$inferSelect;
 export type WebhookEvent = typeof webhookEvents.$inferSelect;
 export type PaymentRow = typeof payments.$inferSelect;
 export type InvoiceRow = typeof invoices.$inferSelect;
+export type BillingNotice = typeof billingNotices.$inferSelect;

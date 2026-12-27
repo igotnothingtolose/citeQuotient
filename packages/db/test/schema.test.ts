@@ -155,6 +155,7 @@ const STEP_14_WORKSPACE = [
 /** Step 15's billing: what each workspace is on and pays (F8). */
 const STEP_15_WORKSPACE = [
   'billing_details',
+  'billing_notices',
   'checkouts',
   'founding_places',
   'invoices',

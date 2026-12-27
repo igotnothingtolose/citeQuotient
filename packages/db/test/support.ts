@@ -271,6 +271,8 @@ export async function fillBilling(tx: Tx, workspaceId: string): Promise<void> {
             ${end}, 'INR', 'igst', 999900, 0, 0, 179982, 1179882, 'razorpay', ${`pay_${id}`}, 'UPI', now())
     returning id`;
   await fillInvoice(tx, payment!.id);
+  await tx`insert into public.billing_notices (workspace_id, kind, about, due_at, state, sent_at)
+           values (${workspaceId}, 'founding', '2028-12-21', now(), 'sent', now())`;
   await tx`insert into public.provider_prices (plan_id, currency, interval, amount_minor, provider_price_id)
            values ('starter', 'INR', 'month', 1179882, ${`plan_${id}`}) on conflict do nothing`;
   await tx`insert into public.webhook_events (id, type, occurred_at, mandate_id)
