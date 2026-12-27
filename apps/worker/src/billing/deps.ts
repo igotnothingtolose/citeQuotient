@@ -33,7 +33,7 @@ export interface BillingDeps {
 
 /** The founders hear of each subject once, until one of them settles it on /admin. */
 export async function tellFounders(
-  { db, notify, now, log }: BillingDeps,
+  { db, notify, now, log }: Pick<BillingDeps, 'db' | 'notify' | 'now' | 'log'>,
   subject: string,
   message: string,
   details: Readonly<Record<string, unknown>> = {},

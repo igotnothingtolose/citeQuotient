@@ -1,21 +1,31 @@
+import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import { dataExportObjectKey, MemoryRawStore } from '@cq/adapters';
+import { dayOf, meterRows } from '@cq/billing';
 import {
   ENGINES,
   clientLabelCounts,
   findMetric,
   formatMetric,
   pageCoverage,
+  periodDay,
   rivalSummary,
   storedCellOf,
   storedNewBrandCounts,
   type MetricRow,
   type PageVerdict,
+  type PlanKind,
 } from '@cq/core';
 import { computeSources, metricProject, projectExtractions, projectForExtraction } from '@cq/db/pipeline';
 import { extractionRecord, readLlmRecord } from '@cq/extraction';
 import { readClientReport } from '@cq/reports';
 import { SAMPLE_BRANDING, SAMPLE_MONTHLY } from '@cq/reports/sample';
 import { readFixBrief, readFixEvidence, readNamed, readSiteFindings } from '@cq/source-gaps';
+import { makeExports } from '@cq/worker/export';
 import postgres from 'postgres';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { NORTHLIGHT, PEOPLE, type PersonKey } from '../src/data';
@@ -23,6 +33,7 @@ import { LOCAL_DATABASE_URL } from '../src/env';
 import { storedWeek } from '../src/metrics';
 import { writeWorkspace, type SeedSummary } from '../src/seed';
 import { SPEC_CLIENTS, SPEC_WEEKS, specExtractor } from '../src/spec';
+import { METER_WORKSPACE, monthOnDay18, payByTheMonth, writeMeterDemo } from '../src/spec-billing-seed';
 import { REPORT_WEEKS } from '../src/spec-report';
 import { writeReportDemo } from '../src/spec-report-seed';
 import {
@@ -45,11 +56,11 @@ import { computeSpecWeeks, SPEC_EXTRACTOR } from '../src/spec-store';
 import { bandsApart, comparable } from './november';
 
 /*
- * `pnpm seed:spec` against the local database (section 8, instruction 1, of steps 08, 11, 12 and 13):
- * section 5's fixtures written into a Northlight workspace made as `pnpm seed` makes it, and into ones of
- * their own, stored as collected answers and computed by the workers' own functions. What replaces a
- * fixture is tested on steps 08, 11 and 12's, and by CI, which runs the command twice. Everything runs in
- * a transaction that is rolled back. Needs Postgres only.
+ * `pnpm seed:spec` against the local database (section 8 of steps 08, 11, 12, 13 and 15): section 5's
+ * fixtures written into a Northlight workspace made as `pnpm seed` makes it, and into ones of their own,
+ * stored as collected answers and computed by the workers' own functions. What replaces a fixture is tested
+ * on steps 08, 11, 12 and 15's, and by CI, which runs the command twice. Everything runs in a transaction
+ * that is rolled back. Needs Postgres only.
  */
 
 const sql = postgres(process.env.DATABASE_URL?.trim() || LOCAL_DATABASE_URL, {
@@ -489,3 +500,189 @@ describe('pnpm seed:spec (step 08 section 5)', () => {
     fetchSpy.mockRestore();
   });
 });
+
+describe('pnpm seed:spec (step 15 sections 5 and 8)', () => {
+  /** The meter as a member sees it, a line for each row: "Tracked prompts, 86 of 100: Stays at 86 · 14 left". */
+  async function meter(tx: Tx, workspaceId: string, now: Date) {
+    const [usage] = await tx<
+      {
+        kind: PlanKind;
+        tracking: boolean;
+        projects_limit: number;
+        prompts_limit: number;
+        daily_prompts_limit: number;
+        audits_limit: number;
+        projects_used: number;
+        prompts_used: number;
+        daily_prompts_used: number;
+        audits_used: number;
+        answers_used: number;
+        period_start: Date;
+        period_end: Date;
+      }[]
+    >`select * from public.plan_usage(${workspaceId})`;
+    const u = usage!;
+    const period = { start: u.period_start.toISOString(), end: u.period_end.toISOString() };
+    const rows = meterRows(
+      {
+        planKind: u.kind,
+        agency: true,
+        period,
+        limits: {
+          projects: u.projects_limit,
+          prompts: u.prompts_limit,
+          daily_prompts: u.daily_prompts_limit,
+          audits: u.audits_limit,
+        },
+        used: {
+          projects: u.projects_used,
+          prompts: u.prompts_used,
+          daily_prompts: u.daily_prompts_used,
+          audits: u.audits_used,
+        },
+        answers: u.answers_used,
+      },
+      now,
+    );
+    return {
+      tracking: u.tracking,
+      day: periodDay(period, now),
+      tones: rows.map(({ tone }) => tone),
+      rows: rows.map(
+        ({ label, used, limit, pace, gate }) =>
+          `${label}, ${used}${limit === null ? '' : ` of ${limit}`}: ${[pace, gate].filter(Boolean).join(' · ')}`,
+      ),
+    };
+  }
+
+  const databaseNow = async (tx: Tx) => (await tx<{ now: Date }[]>`select now() as now`)[0]!.now;
+
+  it('writes an agency on day 18 whose meter reads as section 5 has it, and warns up to its limits', async () => {
+    await rolledBack(async (tx) => {
+      const people = await seededPeople(tx);
+      const now = await databaseNow(tx);
+      await writeMeterDemo(tx, people, now);
+      // Run again, it takes the place of the first.
+      const { workspaceId, days } = await writeMeterDemo(tx, people, now);
+      const written = await tx`
+        select 1 from public.workspaces w join public.members m on m.workspace_id = w.id and m.role = 'owner'
+        where w.name = ${METER_WORKSPACE.name} and m.user_id = ${people[METER_WORKSPACE.owner]}`;
+      expect(written).toHaveLength(1);
+
+      // 7,300 in the sample's month of 30 days.
+      const pace = { 28: '6,800', 29: '7,100', 30: '7,300', 31: '7,500' }[days];
+      expect(await meter(tx, workspaceId, now)).toEqual({
+        tracking: true,
+        day: { day: 18, days },
+        tones: ['warn', 'warn', 'ok', 'ok', 'ok'],
+        rows: [
+          'Client projects, 4 of 5: Stays at 4 · 1 left',
+          'Tracked prompts, 86 of 100: Stays at 86 · 14 left',
+          'Daily prompts, 0 of 0: Daily runs come with Agency Growth',
+          'White-label audits, 7 of 10: Runs out around day 26',
+          `Answers collected, 4380: About ${pace} at this pace`,
+        ],
+      });
+
+      // At its limits it says what stops and what goes on, and tracking does go on (F8-08).
+      const [project] = await tx<{ id: string }[]>`
+        select id from public.projects where workspace_id = ${workspaceId} and market = 'UK'`;
+      const prompts = (db: Tx, count: number) => db`
+        insert into public.prompts (workspace_id, project_id, text, intent, language, country)
+        select ${workspaceId}, ${project!.id}, 'one more question ' || gen_random_uuid(), 'discovery', 'en', 'UK'
+        from generate_series(1, ${count}::int)`;
+      await prompts(tx, 14);
+      await tx`insert into public.projects (workspace_id, brand_name, market, language)
+               values (${workspaceId}, 'Fifth client', 'IN', 'en')`;
+      await tx`insert into public.usage_events (workspace_id, kind, source)
+               select ${workspaceId}, 'audit', 'spec-test:' || gen_random_uuid() from generate_series(1, 3)`;
+      const goesOn = 'Limit reached: tracking keeps running; new';
+      const full = await meter(tx, workspaceId, now);
+      expect(full).toMatchObject({ tracking: true, tones: ['full', 'full', 'ok', 'full', 'ok'] });
+      expect(full.rows.slice(0, 4)).toEqual([
+        `Client projects, 5 of 5: Stays at 5 · ${goesOn} ones wait for an upgrade or a free place`,
+        `Tracked prompts, 100 of 100: Stays at 100 · ${goesOn} ones wait for an upgrade or a free place`,
+        'Daily prompts, 0 of 0: Daily runs come with Agency Growth',
+        `White-label audits, 10 of 10: All used · ${goesOn} audits wait for an upgrade or the next period`,
+      ]);
+      await expect(tx.savepoint((sp) => prompts(sp, 1))).rejects.toMatchObject({ hint: 'limit_prompts' });
+    });
+  });
+
+  it('has the November report’s agency pay for its plan, to cancel it and take its data along', async () => {
+    await rolledBack(async (tx) => {
+      const people = await seededPeople(tx);
+      const now = await databaseNow(tx);
+      const { workspaceId, projectId } = await writeReportDemo(tx, people);
+      const month = monthOnDay18(dayOf(now));
+      await payByTheMonth(tx, workspaceId, month);
+      const standing = async () =>
+        (
+          await tx`
+            select status, plan_name, tracking, cancels_at from public.plan_usage(${workspaceId})`
+        )[0]!;
+      expect(await standing()).toMatchObject({
+        status: 'active',
+        plan_name: 'Agency Starter',
+        cancels_at: null,
+      });
+      await tx`select public.cancel_subscription(${workspaceId}, 'Trying it out')`;
+      // What is paid for goes on to its end.
+      expect(await standing()).toMatchObject({
+        status: 'active',
+        tracking: true,
+        cancels_at: month.end,
+      });
+
+      await tx`select public.request_data_export(${workspaceId})`;
+      const files = new MemoryRawStore();
+      const errors: unknown[] = [];
+      const deps = {
+        db: tx,
+        files,
+        now: () => new Date(now.getTime() + 60_000),
+        product: { name: 'CiteQuotient' },
+      };
+      const quiet = { notify: () => undefined, log: { info: () => undefined, warn: () => undefined } };
+      expect(await makeExports({ ...deps, ...quiet }, errors)).toBe(1);
+      expect(errors).toEqual([]);
+      const [{ id } = { id: '' }] = await tx<{ id: string }[]>`
+        select id from public.data_exports where workspace_id = ${workspaceId} and state = 'ready'`;
+      const { names, text } = await unzipped(
+        (await files.getFile(dataExportObjectKey(workspaceId, id)))!.body,
+      );
+      expect(names).toEqual([
+        'README.txt',
+        'metrics/Corvana CRM.csv',
+        'projects.csv',
+        'prompts.csv',
+        'fix-list.csv',
+        'reports.csv',
+      ]);
+      // Eleven weeks of numbers, and not a line of the answers that they were counted from.
+      const weeks = REPORT_WEEKS.filter((week) => text.includes(`\n${week},Non-branded,All engines,`));
+      expect(weeks).toEqual(REPORT_WEEKS);
+      const answers = await tx<{ markdown: string }[]>`
+        select distinct a.markdown from public.answers a join public.answer_links l on l.answer_id = a.id
+        where l.project_id = ${projectId}`;
+      const lines = new Set(answers.flatMap(({ markdown }) => markdown.split('\n')));
+      const long = [...lines].filter((line) => line.length > 40);
+      expect(long.length).toBeGreaterThan(50);
+      expect(long.filter((line) => text.includes(line))).toEqual([]);
+    });
+  });
+});
+
+/** The files in a ZIP file, as another program reads them: their names, and all their text. */
+async function unzipped(zip: Uint8Array): Promise<{ names: string[]; text: string }> {
+  const folder = await mkdtemp(path.join(tmpdir(), 'cq-spec-'));
+  const unzip = async (...args: string[]) =>
+    (await promisify(execFile)('unzip', args, { maxBuffer: 64_000_000 })).stdout;
+  try {
+    const file = path.join(folder, 'export.zip');
+    await writeFile(file, zip);
+    return { names: (await unzip('-Z1', file)).trimEnd().split('\n'), text: await unzip('-p', file) };
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+}

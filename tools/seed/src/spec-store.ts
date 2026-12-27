@@ -76,28 +76,39 @@ export async function fixtureProject(
   };
 }
 
+/** The workspaces with a fixture's name that its Owner has. */
+const theirs = (tx: Tx, people: Readonly<Record<PersonKey, string>>, { name, owner }: WorkspaceSpec) => tx`
+  select w.id from public.workspaces w
+  join public.members m on m.workspace_id = w.id and m.role = 'owner' and m.user_id = ${people[owner]}
+  where w.name = ${name}`;
+
 /**
- * A fixture's workspace of its own, written anew: the last run's is deleted with everything in it. Its
- * project is as old as its first week. The owner acts for the rest of the transaction.
+ * A fixture's workspace of its own, written anew: the last run's is deleted with everything in it. The owner
+ * acts for the rest of the transaction.
  */
+export async function freshWorkspace(
+  tx: Tx,
+  people: Readonly<Record<PersonKey, string>>,
+  workspace: WorkspaceSpec,
+): Promise<string> {
+  await tx`delete from public.workspaces where id in (${theirs(tx, people, workspace)})`;
+  await writeWorkspace(tx, people, workspace, emptySummary());
+  const [written] = await tx<{ id: string }[]>`${theirs(tx, people, workspace)}`;
+  return written!.id;
+}
+
+/** One with stored answers, which belong to no workspace. Its project is as old as its first week. */
 export async function freshFixture(
   tx: Tx,
   people: Readonly<Record<PersonKey, string>>,
   workspace: WorkspaceSpec,
   weeks: readonly string[],
 ): Promise<FixtureProject> {
-  const mine = () => tx`
-    select w.id from public.workspaces w
-    join public.members m on m.workspace_id = w.id and m.role = 'owner'
-      and m.user_id = ${people[workspace.owner]}
-    where w.name = ${workspace.name}`;
-  // Answers belong to no workspace, so they go first.
-  const old = await tx<{ id: string }[]>`select id from public.projects where workspace_id in (${mine()})`;
+  const old = await tx<{ id: string }[]>`
+    select id from public.projects where workspace_id in (${theirs(tx, people, workspace)})`;
   for (const { id } of old) await clearSpecWeeks(tx, id, weeks);
-  await tx`delete from public.workspaces where id in (${mine()})`;
-  await writeWorkspace(tx, people, workspace, emptySummary());
-  const [written] = await tx<{ id: string }[]>`select id from public.workspaces where id in (${mine()})`;
-  const project = await fixtureProject(tx, written!.id, workspace.projects[0]!);
+  const workspaceId = await freshWorkspace(tx, people, workspace);
+  const project = await fixtureProject(tx, workspaceId, workspace.projects[0]!);
   const since = new Date(Date.parse(`${weeks[0]}T00:00:00Z`) - 3 * DAY_MS);
   await tx`update public.projects set created_at = ${since} where id = ${project.id}`;
   return project;

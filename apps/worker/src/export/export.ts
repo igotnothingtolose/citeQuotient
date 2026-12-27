@@ -38,8 +38,10 @@ import type { ZipFile } from './zip';
 
 const EXPORTS_PER_LOOK = 5;
 
+export type ExportDeps = Pick<BillingDeps, 'db' | 'files' | 'product' | 'notify' | 'now' | 'log'>;
+
 /** Makes the copies that are waited for; how many. Removes those whose week is over. */
-export async function makeExports(deps: BillingDeps, errors: unknown[]): Promise<number> {
+export async function makeExports(deps: ExportDeps, errors: unknown[]): Promise<number> {
   const { db, now } = deps;
   await dropOldExports(db, now());
   let made = 0;
@@ -65,7 +67,7 @@ export async function makeExports(deps: BillingDeps, errors: unknown[]): Promise
 }
 
 /** False when the workspace was deleted meanwhile. */
-async function makeExport(deps: BillingDeps, job: ExportToMake): Promise<boolean> {
+async function makeExport(deps: ExportDeps, job: ExportToMake): Promise<boolean> {
   const { db, files, now } = deps;
   const key = dataExportObjectKey(job.workspaceId, job.id);
   const bytes = await storeZip(files, key, now(), (zip) => addFiles(zip, deps, job.workspaceId));
@@ -74,7 +76,7 @@ async function makeExport(deps: BillingDeps, job: ExportToMake): Promise<boolean
 
 async function addFiles(
   zip: ZipFile,
-  { db, files, now, product, log }: BillingDeps,
+  { db, files, now, product, log }: ExportDeps,
   workspaceId: string,
 ): Promise<void> {
   const [workspace] = await db<{ name: string }[]>`

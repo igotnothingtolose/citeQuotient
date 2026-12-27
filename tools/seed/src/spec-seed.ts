@@ -1,3 +1,4 @@
+import { dayOf } from '@cq/billing';
 import { weeklySlotOf } from '@cq/core';
 import { projectForExtraction, saveLearnedSites } from '@cq/db/pipeline';
 import type postgres from 'postgres';
@@ -18,6 +19,7 @@ import {
   specExtractor,
   type SpecClient,
 } from './spec';
+import { monthOnDay18, payByTheMonth, writeMeterDemo, type MeterDemoSummary } from './spec-billing-seed';
 import { writeReportDemo, type ReportDemoSummary } from './spec-report-seed';
 import { writeSourcesDemo, type SourcesDemoSummary } from './spec-sources-seed';
 import {
@@ -33,8 +35,8 @@ import {
  * `pnpm seed:spec` (step 08 section 8, instruction 1; step 11 section 8, instruction 1): writes
  * section 5's fixtures into the workspaces `pnpm seed` made, then computes their weeks with the
  * metric layer, as the metrics job does. A change to a project's brands or ignore list recomputes
- * them (F4-07), like collected answers. Step 12's and step 13's have a workspace of their own
- * (`spec-sources-seed.ts`, `spec-report-seed.ts`). Local only.
+ * them (F4-07), like collected answers. Step 12's, step 13's and step 15's have a workspace of their own
+ * (`spec-sources-seed.ts`, `spec-report-seed.ts`, `spec-billing-seed.ts`). Local only.
  */
 
 const HOUR_MS = 3_600_000;
@@ -235,6 +237,7 @@ export interface SpecSeedSummary {
   readonly growth: SeedSummary;
   readonly sources: SourcesDemoSummary;
   readonly report: ReportDemoSummary;
+  readonly meter: MeterDemoSummary;
 }
 
 /** `pnpm seed:spec`: every fixture in one transaction. */
@@ -247,6 +250,9 @@ export async function writeSpecSeed(sql: postgres.Sql, now: Date): Promise<SpecS
     const growth = await writeGrowthSizing(tx, people[NORTHLIGHT.owner]);
     const sources = await writeSourcesDemo(tx, people);
     const report = await writeReportDemo(tx, people);
-    return { clients, growth, sources, report };
+    // Paid for, so that its Owner can cancel it and download what is in it (step 15 section 8).
+    await payByTheMonth(tx, report.workspaceId, monthOnDay18(dayOf(now)));
+    const meter = await writeMeterDemo(tx, people, now);
+    return { clients, growth, sources, report, meter };
   });
 }

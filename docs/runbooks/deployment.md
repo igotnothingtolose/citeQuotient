@@ -453,6 +453,51 @@ read -rs DATABASE_URL && export DATABASE_URL
 
 4. **Our app removed from Slack** (criterion 5, section 4.7). In Slack, remove the app from the test workspace. Within a minute you get one email about it. Run the command again: the alerts come by email, which says why.
 
+### Step 15's live checks (founders only, after the staging deploy)
+
+Testing instructions 2 to 4 of step 15: the life of a plan, paid for in Razorpay's Test Mode, where no money moves. They need step 15 on staging: the migrations applied; the web app, the worker, the PDF service and the pingback service with the variables of "Payments" and "Client report emails" above; payment opened on `/admin`, with our details and this financial year's Letter of Undertaking; and the founder in `platform_admins` ("Founders' access to `/admin`", above). Read the staging database's connection string into the shell without echoing it, and never production's:
+
+```bash
+read -rs DATABASE_URL && export DATABASE_URL
+```
+
+Each run is one command that makes a workspace of yours. At every step it says what to press, in the web app or in Razorpay's Dashboard, and sets what was charged beside what the requirements say, with ✓ or ✗ at each line. Nobody can wait for a month, so it moves the dates of that workspace's plan back, and the worker does within a minute or two what the new day asks for (decision S15-73). Emails go out at once, quiet hours or not. A run takes about an hour. Stop it when you like: the same command goes on from there. Finish within three days, because Test Mode forgets a saved card after that. With `--new` it starts again in a new workspace.
+
+1. **In rupees** (acceptance criteria 4 and 5): Agency Starter by card, its renewal, the upgrade on day 10, Agency Growth by a payment link with the reminder 3 days before, Agency Starter again from a renewal on, and the cancellation with the copy of the data. Its first invoices carry IGST and the later ones CGST and SGST. For the smaller plan's renewal it asks for UPI AutoPay; Razorpay does not say whether Test Mode offers that, and if it does not, UPI AutoPay is left for Gate 3 below.
+
+   ```bash
+   pnpm billing:scenario inr --owner <your email>
+   ```
+
+2. **In dollars** (criteria 6 and 7): the same with export invoices, and with the notice 30 days before the founding price ends. In pounds it is `gbp`, which says that there are no prices until gap G3 is settled.
+
+   ```bash
+   pnpm billing:scenario usd --owner <your email>
+   ```
+
+3. **A renewal that is not paid** (criterion 4): the bank refuses the card, the emails of days 1, 3 and 7 come, tracking pauses on day 8, and 30 days later the workspace is deleted. That deletion is part of the run, and final.
+
+   ```bash
+   pnpm billing:scenario late --owner <your email>
+   ```
+
+4. **A refund**: on `/admin`, under Payments, give back a part of a payment of the run in dollars. Within a minute its credit note is under the invoice on that workspace's Usage and billing page, and Razorpay's Dashboard has the refund.
+
+5. **For the accountant** (criterion 9): download the invoices of the first two runs and the credit note from their Usage and billing pages, and ask for a review of the template. Our details on them are what `/admin` has, so enter the real ones before the runs.
+
+6. **The next morning** (criterion 8): after 3:00 in India `/admin`, card "Taking payment", says what the nightly comparison with Razorpay found. It has to be nothing, and no alert of the kind `billing` may be open.
+
+Each run takes one of staging's 25 founding places, and none comes back. Once they are gone a run pays the list price, and the one in dollars leaves out the end of the founding price.
+
+### Gate 3's live payments (founders only, after the production deploy)
+
+Acceptance criterion 10 of step 15, once Razorpay has checked the company and opened Live Mode with international payments: one real payment in each currency, given back afterwards. Take the Brand plan for it, which costs the least and uses up none of the 25 founding places.
+
+1. In production, make a brand workspace in India and pay the Brand plan by the month with UPI AutoPay, which Test Mode may not have shown. Compare the invoice with the sum on the page, and look at the usage meter.
+2. Make one in the US and pay the same plan in dollars. It needs a card that was issued abroad: Razorpay may refuse an Indian one for a charge in dollars.
+3. On `/admin`, under Payments, give each payment back in full, with “End the plan too” ticked. The credit notes are written within a minute, the mandates stop, and the money is back on the card or the account after some days. Razorpay keeps its fee.
+4. The next morning look at the nightly comparison, as above. Then ask for the deletion of both workspaces under Settings.
+
 ## Storage on Cloudflare R2
 
 R2 holds raw answers, screenshots and PDFs (decision R-05; an agency's logo stays in the database, S10-15). Nothing in step 01 reads it. Step 02 keeps the weekly repeat's raw files in the staging bucket under `repeat/week-N/` (about 100 MB for the whole step), and the worker uses the bucket from step 04.
