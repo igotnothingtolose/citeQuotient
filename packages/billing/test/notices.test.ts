@@ -187,8 +187,10 @@ describe('which emails are due', () => {
       growth({ page: page('2026-12-14') }),
       starter({ status: 'cancelled', closesAt: startOfDay('2026-12-20') }),
     ])
-      expect(story('2026-12-10', '2027-01-09', () => state(plan, deletion))).toEqual([
+      // Nothing once the day has come: "cancel it before that day" would be too late.
+      expect(story('2026-12-10', '2027-01-20', () => state(plan, deletion))).toEqual([
         '2027-01-02: closing 2027-01-09',
+        '2027-01-09: nothing',
       ]);
   });
 });

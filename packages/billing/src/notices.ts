@@ -89,9 +89,11 @@ export interface NoticeState {
 
 /** The emails that are due as things stand, in the order they are to be read. */
 export function noticesDue({ deletion, plan }: NoticeState, now: Date): Notice[] {
-  // It goes on that day, whatever becomes of its plan.
-  if (deletion)
-    return now >= lastNoticeAt(deletion.at) ? [{ kind: 'closing', about: dayOf(deletion.at) }] : [];
+  // It goes on that day, whatever becomes of its plan. After that nobody can cancel it any more.
+  if (deletion) {
+    const isAhead = now >= lastNoticeAt(deletion.at) && now < deletion.at;
+    return isAhead ? [{ kind: 'closing', about: dayOf(deletion.at) }] : [];
+  }
   if (!plan) return [];
   const { status, period, closesAt, overdueSince, page } = plan;
   const today = dayOf(now);
