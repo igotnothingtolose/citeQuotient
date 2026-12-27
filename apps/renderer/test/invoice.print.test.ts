@@ -47,6 +47,7 @@ const ABROAD = { sellerState: '09', country: 'GB', state: null };
 const INVOICES = {
   igst: invoice({ sellerState: '09', country: 'IN', state: '27' }, 999_900),
   cgst: invoice({ sellerState: '09', country: 'IN', state: '09' }, 999_900, {
+    buyer_address: '4 Example Lane\nNoida 201301, Uttar Pradesh',
     buyer_gstin: '09AAKFN4821M1ZT',
   }),
   export: invoice(ABROAD, 11_900, {
