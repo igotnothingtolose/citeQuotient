@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -62,4 +63,23 @@ describe('ZipFile', () => {
     ).rejects.toThrow('the database went away');
     await zip.abandon();
   });
+
+  it.each([1_000, 60_000, 2_000_000])(
+    'says when the disk fails halfway, with %i characters on their way',
+    async (length) => {
+      const zip = await ZipFile.create(path.join(folder, `full-${length}.zip`), AT);
+      const noise = () => randomBytes(length).toString('base64').slice(0, length);
+      await expect(
+        zip.compress(
+          'metrics.csv',
+          (async function* () {
+            yield noise();
+            // Every write from here on is refused, as on a disk that is full.
+            await zip.abandon();
+            for (let sent = 0; sent < 6_000_000; sent += length) yield noise();
+          })(),
+        ),
+      ).rejects.toMatchObject({ code: 'EBADF' });
+    },
+  );
 });

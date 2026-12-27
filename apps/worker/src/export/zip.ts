@@ -1,5 +1,5 @@
-import { once } from 'node:events';
 import { open, type FileHandle } from 'node:fs/promises';
+import { pipeline } from 'node:stream/promises';
 import { crc32, createDeflateRaw } from 'node:zlib';
 
 /*
@@ -58,26 +58,23 @@ export class ZipFile {
     // Its checksum and sizes are known at the end, and then written over the zeros.
     await this.write(localHeader({ ...entry, crc: 0, packed: 0, size: 0 }, this.stamp));
     const start = this.end;
-    const deflate = createDeflateRaw();
-    const written = (async () => {
-      for await (const chunk of deflate) await this.write(chunk as Buffer);
-    })();
     let crc = 0;
     let size = 0;
-    try {
-      for await (const part of parts) {
-        const bytes = Buffer.from(part, 'utf8');
-        crc = crc32(bytes, crc);
-        size += bytes.byteLength;
-        if (!deflate.write(bytes)) await once(deflate, 'drain');
-      }
-      deflate.end();
-    } catch (error) {
-      deflate.destroy();
-      await written.catch(() => undefined);
-      throw error;
-    }
-    await written;
+    // An error on either side, in the text or on the disk, ends all three and is thrown here.
+    await pipeline(
+      async function* (): AsyncGenerator<Buffer> {
+        for await (const part of parts) {
+          const bytes = Buffer.from(part, 'utf8');
+          crc = crc32(bytes, crc);
+          size += bytes.byteLength;
+          yield bytes;
+        }
+      },
+      createDeflateRaw(),
+      async (packed: AsyncIterable<Buffer>) => {
+        for await (const chunk of packed) await this.write(chunk);
+      },
+    );
     const done = { ...entry, crc, packed: this.end - start, size };
     if (size > MAX_BYTES) throw new RangeError(TOO_LARGE);
     const header = localHeader(done, this.stamp);
