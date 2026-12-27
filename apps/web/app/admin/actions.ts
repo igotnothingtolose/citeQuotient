@@ -3,6 +3,13 @@
 import { MONITOR_EVERY_SECONDS } from '@cq/core';
 import { revalidatePath } from 'next/cache';
 import { setClientAlerts } from '../../lib/admin/alerts';
+import {
+  saveLetter,
+  saveSeller,
+  setCurrency,
+  setGstinStatus,
+  setPaymentsOpen,
+} from '../../lib/admin/billing';
 import { addGlobalName, removeGlobalName, type GlobalNameResult } from '../../lib/admin/ignored';
 import {
   ADMIN_MESSAGES,
@@ -184,6 +191,55 @@ export async function extendPlanAction(
     (supabase) =>
       extendWorkspacePlan(supabase, { workspaceId: formData.get('workspace'), days: values.days }),
     `Extended by ${values.days?.trim() ?? ''} days.`,
+    values,
+  );
+}
+
+// Taking payment, and how workspaces pay (step 15 sections 4.3 and 4.10) ------------------------------
+
+/** Whether anybody can pay. */
+export async function paymentsOpenAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const on = formData.get('on') === 'on';
+  return asFounder(
+    (supabase) => setPaymentsOpen(supabase, on),
+    on ? 'Payment is open.' : 'Payment is closed.',
+  );
+}
+
+/** Our own company, as the next invoices name it. */
+export async function sellerAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  const values = typed(formData, ['legal_name', 'address', 'gstin', 'sac', 'email']);
+  const { legal_name = '', address = '', gstin = '', sac = '', email = '' } = values;
+  return forWorkspaces(
+    (supabase) => saveSeller(supabase, { legalName: legal_name, address, gstin, sac, email }),
+    'Saved. The next invoices carry it.',
+    values,
+  );
+}
+
+/** A financial year's Letter of Undertaking. */
+export async function letterAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  const values = typed(formData, ['year', 'arn']);
+  return forWorkspaces(
+    (supabase) => saveLetter(supabase, { year: values.year ?? '', arn: values.arn ?? '' }),
+    'Saved.',
+    values,
+  );
+}
+
+/** What the GST portal says of a workspace's GSTIN. */
+export async function gstinStatusAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const { gstin = '' } = typed(formData, ['gstin']);
+  const [workspaceId, status] = [formData.get('workspace'), formData.get('status')];
+  return asFounder((supabase) => setGstinStatus(supabase, { workspaceId, gstin, status }), 'Saved.');
+}
+
+/** A workspace that pays in another currency than its country's, or no longer does. */
+export async function currencyAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  const values = typed(formData, ['workspace', 'currency']);
+  return forWorkspaces(
+    (supabase) => setCurrency(supabase, { workspaceId: values.workspace, currency: values.currency }),
+    `Its plans cost ${values.currency ?? ''} from now on.`,
     values,
   );
 }

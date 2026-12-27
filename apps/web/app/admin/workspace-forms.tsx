@@ -120,6 +120,7 @@ export function FormDialog({
   confirm,
   action,
   about,
+  className = 'btn sm ghost',
   children,
 }: {
   label: string;
@@ -128,6 +129,8 @@ export function FormDialog({
   action: (previous: AdminFormState, formData: FormData) => Promise<AdminFormState>;
   /** What the form is about, sent along with it: `{ workspace: id }`. */
   about: Readonly<Record<string, string>>;
+  /** The button's look: a ghost in a table's row, outlined elsewhere. */
+  className?: string;
   children: (state: AdminFormState, ids: string) => ReactNode;
 }) {
   const [state, formAction, pending] = useActionState(action, NOTHING_YET);
@@ -138,7 +141,7 @@ export function FormDialog({
   }, [state]);
   return (
     <>
-      <button type="button" className="btn sm ghost" onClick={() => dialogRef.current?.showModal()}>
+      <button type="button" className={className} onClick={() => dialogRef.current?.showModal()}>
         {label}
       </button>
       {state.notice ? (

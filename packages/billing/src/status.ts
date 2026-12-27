@@ -5,6 +5,10 @@ import type { Currency } from './money';
  * money, and every change of its status is one of these moves.
  */
 
+/** Two of the founders' rows in `ops_flags`: payment is open, and what the last nightly comparison found. */
+export const PAYMENTS_OPEN_FLAG = 'payments_open';
+export const RECONCILED_FLAG = 'billing_reconciled';
+
 export const SUBSCRIPTION_STATUSES = ['trialing', 'active', 'past_due', 'paused', 'cancelled'] as const;
 export type SubscriptionStatus = (typeof SUBSCRIPTION_STATUSES)[number];
 

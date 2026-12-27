@@ -21,6 +21,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchAlertSwitch } from '../../lib/admin/alerts';
 import { AUDITS_LISTED, fetchAuditLog, type AuditLine, type AuditLog } from '../../lib/admin/audits';
+import { fetchBillingAccounts, fetchBillingSettings, pricedCurrencies } from '../../lib/admin/billing';
 import { fetchGlobalNames, type GlobalNameGroup } from '../../lib/admin/ignored';
 import {
   ALERT_LABELS,
@@ -59,6 +60,7 @@ import { Empty, Notice, PageHead } from '../(app)/shell/parts';
 import '../(app)/shell.css';
 import { clientAlertsAction, deadLetterAction, resolveAlertAction, resumeSubmissionsAction } from './actions';
 import './admin.css';
+import { Currencies, Gstins, TakingPayment } from './billing-cards';
 import { Card, Stat } from './cards';
 import { GlobalNames } from './ignored-names';
 import { Payments } from './payments-card';
@@ -940,25 +942,28 @@ function NewPilot({ plans }: { plans: readonly PlanRow[] }) {
  * oldest job, dead letters to inspect, retry or discard, the DataForSEO balance, the day's spend and
  * the failure rate per engine, with the alerts and the pause switch; and every workspace with its
  * plan and usage, where pilots are set up, plans changed by hand and trials extended (step 07
- * section 4.6); what was paid, and giving it back (step 15); every instant audit with its times and cost
- * (step 10); and the names no project counts as a brand (step 11). Only the people in `platform_admins` see
- * it; to anyone else it does not exist.
+ * section 4.6); what was paid, giving it back, and what taking payment needs (step 15); every instant audit
+ * with its times and cost (step 10); and the names no project counts as a brand (step 11). Only the people in
+ * `platform_admins` see it; to anyone else it does not exist.
  */
 export default async function AdminPage() {
   const user = await requireConsentedUser('/admin');
   const supabase = await createClient();
   if (!(await isPlatformAdmin(supabase, user.id))) notFound();
   const now = new Date();
-  const [view, workspaces, plans, payments, volume, audits, ignored, clientAlerts] = await Promise.all([
-    fetchOpsView(supabase, now),
-    fetchAdminWorkspaces(supabase),
-    fetchPlans(supabase),
-    fetchAdminPayments(supabase),
-    fetchTrackingVolume(supabase),
-    fetchAuditLog(supabase),
-    fetchGlobalNames(supabase),
-    fetchAlertSwitch(supabase),
-  ]);
+  const [view, workspaces, plans, payments, settings, accounts, volume, audits, ignored, clientAlerts] =
+    await Promise.all([
+      fetchOpsView(supabase, now),
+      fetchAdminWorkspaces(supabase),
+      fetchPlans(supabase),
+      fetchAdminPayments(supabase),
+      fetchBillingSettings(supabase, now),
+      fetchBillingAccounts(supabase),
+      fetchTrackingVolume(supabase),
+      fetchAuditLog(supabase),
+      fetchGlobalNames(supabase),
+      fetchAlertSwitch(supabase),
+    ]);
   const { snapshot } = view;
 
   return (
@@ -972,6 +977,9 @@ export default async function AdminPage() {
         </a>
         <a href="#payments" className="btn sm">
           Payments
+        </a>
+        <a href="#billing" className="btn sm">
+          Billing
         </a>
         <a href="#volume" className="btn sm">
           Volume
@@ -1026,6 +1034,9 @@ export default async function AdminPage() {
           <ClientAlerts since={clientAlerts?.since ?? null} />
           <Workspaces workspaces={workspaces} plans={plans} now={now} />
           <Payments payments={payments} />
+          <TakingPayment settings={settings} />
+          <Gstins accounts={accounts} />
+          <Currencies accounts={accounts} currencies={pricedCurrencies(plans)} />
           <Volume volume={volume} />
           <Audits log={audits} />
           <IgnoredNames groups={ignored} />

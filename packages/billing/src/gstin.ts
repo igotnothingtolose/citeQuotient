@@ -81,12 +81,16 @@ export function checkGstin(typed: string): GstinCheck {
   return { ok: true, gstin, stateCode };
 }
 
-const WITHOUT = 'Without a valid GSTIN, invoices are issued business-to-consumer.';
+type Reason = Extract<GstinCheck, { ok: false }>['reason'];
 
-/** What is wrong with a GSTIN, for the billing details form. */
-export const gstinProblem = (reason: Extract<GstinCheck, { ok: false }>['reason']): string =>
+/** What is wrong with a GSTIN. */
+export const gstinFault = (reason: Reason): string =>
   reason === 'format'
-    ? `Doesn’t match the 15-character GSTIN format. ${WITHOUT}`
+    ? 'Doesn’t match the 15-character GSTIN format.'
     : reason === 'state'
-      ? `Its first two digits are no state’s code. ${WITHOUT}`
-      : `One of its characters is mistyped: they don’t fit together. ${WITHOUT}`;
+      ? 'Its first two digits are no state’s code.'
+      : 'One of its characters is mistyped: they don’t fit together.';
+
+/** What is wrong with a customer's, and what that means, for the billing details form. */
+export const gstinProblem = (reason: Reason): string =>
+  `${gstinFault(reason)} Without a valid GSTIN, invoices are issued business-to-consumer.`;

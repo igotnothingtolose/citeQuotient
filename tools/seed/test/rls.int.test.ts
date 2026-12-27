@@ -1099,6 +1099,17 @@ describe('step 15: billing is the Owner’s (F8-09, F8-13, FD-15)', () => {
       const founders: [string, Record<string, unknown>][] = [
         ['set_payments_open', { p_on: true }],
         ['save_seller_lut', { p_financial_year: '2026-27', p_arn: 'TAKEN0000000000' }],
+        ['admin_payments', {}],
+        [
+          'admin_refund_payment',
+          { p_payment_id: crypto.randomUUID(), p_amount_minor: 100, p_reason: 'x', p_end_plan: true },
+        ],
+        ['admin_billing_accounts', {}],
+        [
+          'admin_set_gstin_status',
+          { p_workspace_id: crypto.randomUUID(), p_gstin: '09AAAAA0000A1Z5', p_status: 'inactive' },
+        ],
+        ['admin_set_currency', { p_workspace_id: crypto.randomUUID(), p_currency: 'USD' }],
         [
           'save_seller_details',
           {

@@ -262,6 +262,3 @@ export async function compareLedger(
     missing: rows.filter((row) => !theirs.has(row.id)).map((row) => row.id),
   };
 }
-
-/** What the last comparison found, for the founders' page. */
-export const RECONCILED_FLAG = 'billing_reconciled';

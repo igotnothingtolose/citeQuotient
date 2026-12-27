@@ -1,4 +1,4 @@
-import type { AdminPaymentRow } from '../../lib/supabase/database';
+import type { AdminBillingAccountRow, AdminPaymentRow, SellerDetailsRow } from '../../lib/supabase/database';
 
 /** Rows of the founders' functions for the unit tests (step 15). */
 
@@ -35,3 +35,28 @@ export const refundRow = (
   credit_note: null,
   ...over,
 });
+
+export const WORKSPACE_ID = '6f1c2a3b-0000-4000-8000-000000000001';
+
+/** An agency in India on a trial, which has entered its GSTIN. */
+export const accountRow = (over: Partial<AdminBillingAccountRow> = {}): AdminBillingAccountRow => ({
+  workspace_id: WORKSPACE_ID,
+  workspace_name: 'Northlight Digital',
+  billing_country: 'IN',
+  legal_name: 'Northlight Digital LLP',
+  gstin: '27AAKFN4821M1ZV',
+  gstin_status: 'unchecked',
+  currency: 'INR',
+  usual_currency: 'INR',
+  priced: false,
+  ...over,
+});
+
+export const SELLER: SellerDetailsRow = {
+  legal_name: 'Example Software Private Limited',
+  address: '1 Example Road\nLucknow 226001',
+  state: '09',
+  gstin: '09AAMCA7316R1ZW',
+  sac: '998314',
+  email: 'billing@example.com',
+};
