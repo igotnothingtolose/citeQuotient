@@ -223,6 +223,19 @@ export async function billWorkspace(tx: Tx, workspaceId: string, terms: BilledTe
   return period;
 }
 
+/**
+ * The functions that run before a table is emptied, read from the catalog. A TRUNCATE itself would first wait
+ * for a lock on the whole table, and the tests of the other packages, which share this database, for that.
+ */
+export async function runBeforeTruncate(tx: Tx, table: string): Promise<string[]> {
+  const rows = await tx<{ name: string }[]>`
+    select p.proname as name
+    from pg_trigger t join pg_proc p on p.oid = t.tgfoid
+    where t.tgrelid = ${`public.${table}`}::regclass and t.tgenabled = 'O'
+      and (t.tgtype & 32) <> 0 and (t.tgtype & 2) <> 0`;
+  return rows.map((row) => row.name);
+}
+
 /** Our own company's details and this year's Letter of Undertaking, as the founders enter them (step 15). */
 export async function fillSeller(tx: Tx, state = '09', on = new Date()): Promise<void> {
   await tx`
