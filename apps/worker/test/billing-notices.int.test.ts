@@ -201,7 +201,7 @@ describe('the mail service', () => {
       expect(told).toEqual([
         {
           subject: `notice ${workspaceId}`,
-          message: `An email about its plan did not reach the Owner of workspace ${workspaceId}, whose data is not deleted before one does`,
+          message: `An email to the Owner of workspace ${workspaceId} about its plan or its data did not arrive`,
         },
       ]);
       post.answer = { ok: true, id: 'email_1' };

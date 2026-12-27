@@ -73,14 +73,14 @@ async function sendNotice(deps: BillingDeps, notice: BillingNoticeToSend): Promi
   throw new Error(`the mail service did not take an email about a plan (${refusalWords(outcome)})`);
 }
 
-/** One did not arrive. The founders hear of it once a workspace, because its data is kept until one does. */
+/** One did not arrive. The founders hear of it once a workspace, and can reach its Owner another way. */
 async function lose(deps: BillingDeps, id: string, failure: string): Promise<boolean> {
   const workspaceId = await loseBillingNotice(deps.db, id, failure);
   if (workspaceId === null) return false;
   await tellFounders(
     deps,
     `notice ${workspaceId}`,
-    `An email about its plan did not reach the Owner of workspace ${workspaceId}, whose data is not deleted before one does`,
+    `An email to the Owner of workspace ${workspaceId} about its plan or its data did not arrive`,
     { workspace_id: workspaceId },
   );
   return true;
