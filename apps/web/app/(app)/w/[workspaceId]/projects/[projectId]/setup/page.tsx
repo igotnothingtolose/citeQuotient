@@ -11,6 +11,7 @@ import {
 import type { Metadata } from 'next';
 import { createClient } from '../../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
 import { clientOf, fetchTrackedBrands, nameItems } from '../../../../../../../lib/workspaces/aliases';
 import { domainLabelsView, fetchDomainLabels } from '../../../../../../../lib/workspaces/domain-labels';
 import { factItem, fetchFacts } from '../../../../../../../lib/workspaces/facts';
@@ -48,22 +49,26 @@ export default async function ProjectSetupPage(
 ) {
   const { workspaceId, projectId } = await props.params;
   const { relabel } = await props.searchParams;
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const reads = aheadOf({ workspaceId, projectId }, (supabase, ids) =>
+    Promise.all([
+      fetchTrackedBrands(supabase, ids.workspaceId, ids.projectId),
+      fetchOwnDomains(supabase, ids.projectId),
+      supabase
+        .from('prompts')
+        .select('id', { count: 'exact', head: true })
+        .eq('project_id', ids.projectId)
+        .eq('schedule', 'daily')
+        .eq('status', 'active')
+        .is('superseded_at', null),
+      fetchDomainLabels(supabase, ids.projectId),
+      fetchFacts(supabase, ids.workspaceId, ids.projectId),
+    ]),
+  );
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/${projectId}/setup`);
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const supabase = await createClient();
-  const [brands, domains, daily, labels, facts] = await Promise.all([
-    fetchTrackedBrands(supabase, workspace.id, project.id),
-    fetchOwnDomains(supabase, project.id),
-    supabase
-      .from('prompts')
-      .select('id', { count: 'exact', head: true })
-      .eq('project_id', project.id)
-      .eq('schedule', 'daily')
-      .eq('status', 'active')
-      .is('superseded_at', null),
-    fetchDomainLabels(supabase, project.id),
-    fetchFacts(supabase, workspace.id, project.id),
-  ]);
+  const [brands, domains, daily, labels, facts] = await reads;
   const client = clientOf(brands);
   const websites = await fetchRivalWebsites(supabase, topRivals(brands));
   const taken = takenSites(

@@ -211,6 +211,20 @@ export async function fetchMetricWeeks(
   return [...new Set(data.map((row) => row.week))];
 }
 
+/** A project's brands, and the weeks with numbers for its client as soon as they name it; none without one. */
+export async function withWeeks<
+  B extends { readonly id: string; readonly role: string; readonly parent_brand_id?: string | null },
+>(
+  supabase: AppSupabase,
+  projectId: string,
+  read: Promise<B[]>,
+  limit?: number,
+): Promise<{ readonly brands: B[]; readonly weeks: string[] }> {
+  const brands = await read;
+  const client = brands.find((brand) => brand.role === 'client' && !brand.parent_brand_id);
+  return { brands, weeks: client ? await fetchMetricWeeks(supabase, projectId, client.id, limit) : [] };
+}
+
 /** The project's closed checks scheduled from one day up to (not including) another, oldest first. */
 export async function fetchChecksBetween(
   supabase: AppSupabase,

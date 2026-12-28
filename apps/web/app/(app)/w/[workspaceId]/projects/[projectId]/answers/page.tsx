@@ -17,8 +17,9 @@ import {
   answersHref,
   parseAnswersQuery,
 } from '../../../../../../../lib/tracking/filters';
-import { fetchMetricWeeks, fetchProjectBrands } from '../../../../../../../lib/tracking/reads';
+import { fetchProjectBrands, withWeeks } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
 import { fetchPromptVersions, requireProject } from '../../../../../../../lib/workspaces/projects';
 import { Icon } from '../../../../../shell/icons';
 import { LocalTime } from '../../../../../shell/local-time';
@@ -37,20 +38,23 @@ export const metadata: Metadata = { title: 'Answers' };
 export default async function AnswersPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/answers'>) {
   const { workspaceId, projectId } = await props.params;
   const query = parseAnswersQuery(await props.searchParams);
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const reads = aheadOf({ projectId }, (supabase, ids) =>
+    Promise.all([
+      withWeeks(supabase, ids.projectId, fetchProjectBrands(supabase, ids.projectId)),
+      fetchPromptVersions(supabase, ids.projectId),
+    ]),
+  );
   const { workspace } = await requireWorkspace(
     workspaceId,
     `/w/${workspaceId}/projects/${projectId}/answers`,
   );
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const supabase = await createClient();
-  const [brands, versions] = await Promise.all([
-    fetchProjectBrands(supabase, project.id),
-    fetchPromptVersions(supabase, project.id),
-  ]);
+  const [{ brands, weeks }, versions] = await reads;
   const versionById = new Map(versions.map((row) => [row.id, row]));
   const client = brands.find((brand) => brand.role === 'client');
-  const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id) : [];
 
   const { checks, week, promptId, citing } = await answersScope(
     supabase,

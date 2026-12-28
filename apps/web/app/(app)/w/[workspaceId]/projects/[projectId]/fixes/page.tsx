@@ -35,6 +35,7 @@ import {
 import { createClient } from '../../../../../../../lib/supabase/server';
 import { fetchCells, fetchMetricWeeks } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
 import { clientOf, fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
 import { fetchPromptVersions, requireProject } from '../../../../../../../lib/workspaces/projects';
 import { Empty, PageHead } from '../../../../../shell/parts';
@@ -53,17 +54,21 @@ export const metadata: Metadata = { title: 'Fix list' };
 export default async function FixesPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/fixes'>) {
   const { workspaceId, projectId } = await props.params;
   const query = parseFixesQuery(await props.searchParams);
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const reads = aheadOf({ workspaceId, projectId }, (supabase, ids) =>
+    Promise.all([
+      fetchTrackedBrands(supabase, ids.workspaceId, ids.projectId),
+      fetchFixes(supabase, ids.projectId),
+      fetchFixTargets(supabase, ids.projectId),
+      fetchPromptVersions(supabase, ids.projectId),
+      fetchPeople(supabase, ids.workspaceId),
+    ]),
+  );
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/${projectId}/fixes`);
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const supabase = await createClient();
-  const [brands, fixes, targets, versions, members] = await Promise.all([
-    fetchTrackedBrands(supabase, workspace.id, project.id),
-    fetchFixes(supabase, project.id),
-    fetchFixTargets(supabase, project.id),
-    fetchPromptVersions(supabase, project.id),
-    fetchPeople(supabase, workspace.id),
-  ]);
+  const [brands, fixes, targets, versions, members] = await reads;
   const now = new Date();
   const client = clientOf(brands);
   const brand = client

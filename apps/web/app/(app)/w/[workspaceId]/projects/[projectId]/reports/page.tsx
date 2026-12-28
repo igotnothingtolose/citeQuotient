@@ -27,9 +27,10 @@ import { periodOptions } from '../../../../../../../lib/reports/schedule';
 import { sentOn } from '../../../../../../../lib/reports/shared';
 import { canReadFiles } from '../../../../../../../lib/storage';
 import { createClient } from '../../../../../../../lib/supabase/server';
-import { fetchMetricWeeks } from '../../../../../../../lib/tracking/reads';
+import { withWeeks } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
-import { clientOf, fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
+import { fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
 import { fetchBranding, namesUs } from '../../../../../../../lib/workspaces/branding';
 import { WORKSPACE_MESSAGES } from '../../../../../../../lib/workspaces/messages';
 import { getPlanUsage } from '../../../../../../../lib/workspaces/plans';
@@ -56,24 +57,32 @@ const WEEKS_BACK = 58;
  */
 export default async function ReportsPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/reports'>) {
   const { workspaceId, projectId } = await props.params;
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const reads = aheadOf({ workspaceId, projectId }, (supabase, ids) =>
+    Promise.all([
+      withWeeks(
+        supabase,
+        ids.projectId,
+        fetchTrackedBrands(supabase, ids.workspaceId, ids.projectId),
+        WEEKS_BACK,
+      ),
+      getPlanUsage(ids.workspaceId),
+      fetchBranding(supabase, ids.workspaceId),
+      fetchSchedules(supabase, ids.projectId),
+      fetchRecipients(supabase, ids.projectId),
+      fetchArchive(supabase, ids.projectId, 1),
+    ]),
+  );
   const { workspace } = await requireWorkspace(
     workspaceId,
     `/w/${workspaceId}/projects/${projectId}/reports`,
   );
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const query = parseReportsQuery(await props.searchParams);
   const supabase = await createClient();
   const now = new Date();
-  const client = clientOf(await fetchTrackedBrands(supabase, workspace.id, project.id));
-  const [usage, branding, schedules, recipients, newest, weeks, requestHeaders] = await Promise.all([
-    getPlanUsage(workspace.id),
-    fetchBranding(supabase, workspace.id),
-    fetchSchedules(supabase, project.id),
-    fetchRecipients(supabase, project.id),
-    fetchArchive(supabase, project.id, 1),
-    client ? fetchMetricWeeks(supabase, project.id, client.id, WEEKS_BACK) : [],
-    headers(),
-  ]);
+  const [{ weeks }, usage, branding, schedules, recipients, newest] = await reads;
+  const requestHeaders = await headers();
 
   const agency = workspace.type === 'agency';
   const base = `/w/${workspace.id}/projects/${project.id}`;

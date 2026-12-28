@@ -112,14 +112,16 @@ export async function fetchTeam(
   supabase: AppSupabase,
   workspaceId: string,
 ): Promise<Done<{ team: Team }> | Failure> {
-  const members = await supabase.rpc('list_workspace_members', { p_workspace_id: workspaceId });
+  const [members, invites] = await Promise.all([
+    supabase.rpc('list_workspace_members', { p_workspace_id: workspaceId }),
+    supabase
+      .from('invites')
+      .select('id, email, role, expires_at, created_at, invited_by')
+      .eq('workspace_id', workspaceId)
+      .is('accepted_at', null)
+      .order('created_at'),
+  ]);
   if (members.error) return refused(members.error, 'Reading the team');
-  const invites = await supabase
-    .from('invites')
-    .select('id, email, role, expires_at, created_at, invited_by')
-    .eq('workspace_id', workspaceId)
-    .is('accepted_at', null)
-    .order('created_at');
   if (invites.error) return refused(invites.error, 'Reading invites');
   return { ok: true, team: { members: members.data, invites: invites.data } };
 }

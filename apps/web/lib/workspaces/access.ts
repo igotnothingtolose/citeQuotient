@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
-import { requireConsentedUser, type SessionUser } from '../auth/session';
+import { requireConsentedUser, requireUser, type SessionUser } from '../auth/session';
 import type { MemberRole, WorkspaceStatus, WorkspaceType } from '../supabase/database';
 import { createClient, type AppSupabase } from '../supabase/server';
+import { ahead } from './ahead';
 import { isUuid } from './ids';
 
 /**
@@ -73,12 +74,15 @@ export interface WorkspaceContext {
 
 /**
  * The workspace a page belongs to, for a signed-in person who has agreed to the current terms. A
- * workspace they are not in is a 404, exactly like one that does not exist.
+ * workspace they are not in is a 404, exactly like one that does not exist. Their consent and their
+ * workspaces are read together; who has not agreed still goes to the consent page first.
  */
 export async function requireWorkspace(workspaceId: string, path: string): Promise<WorkspaceContext> {
+  const { id } = await requireUser(path);
+  const mine = ahead(() => listMyWorkspaces(id));
   const user = await requireConsentedUser(path);
   if (!isUuid(workspaceId)) notFound();
-  const workspaces = await listMyWorkspaces(user.id);
+  const workspaces = await mine;
   const workspace = workspaces.find((candidate) => candidate.id === workspaceId.toLowerCase());
   if (!workspace) notFound();
   return { user, workspace, workspaces };

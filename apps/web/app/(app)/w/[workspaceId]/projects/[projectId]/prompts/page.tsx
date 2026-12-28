@@ -1,10 +1,11 @@
 import { nextCheckAt, remaining, weeklySlotOf, type MetricRow } from '@cq/core';
 import type { Metadata } from 'next';
-import { createClient } from '../../../../../../../lib/supabase/server';
+import type { AppSupabase } from '../../../../../../../lib/supabase/server';
 import { answersHref } from '../../../../../../../lib/tracking/filters';
 import { promptCells, promptsCsv, sensitivityNotice } from '../../../../../../../lib/tracking/prompts';
-import { fetchMetricWeeks, fetchProjectBrands, fetchRows } from '../../../../../../../lib/tracking/reads';
+import { fetchProjectBrands, fetchRows, withWeeks } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
 import { getPlanUsage } from '../../../../../../../lib/workspaces/plans';
 import {
   fetchClientAliases,
@@ -32,30 +33,36 @@ const CELL_WEEKS = 2;
  */
 export default async function PromptsPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/prompts'>) {
   const { workspaceId, projectId } = await props.params;
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const cellsOf = async (supabase: AppSupabase, id: string) => {
+    const { brands, weeks } = await withWeeks(supabase, id, fetchProjectBrands(supabase, id), CELL_WEEKS);
+    const rows: MetricRow[] =
+      weeks.length > 0
+        ? await fetchRows(supabase, id, {
+            weeks,
+            metrics: ['mention_rate', 'cell'],
+            grain: 'prompt',
+            engines: true,
+          })
+        : [];
+    return { brands, rows };
+  };
+  const reads = aheadOf({ workspaceId, projectId }, (supabase, ids) =>
+    Promise.all([
+      fetchPromptVersions(supabase, ids.projectId),
+      fetchClientAliases(supabase, ids.projectId),
+      cellsOf(supabase, ids.projectId),
+      getPlanUsage(ids.workspaceId),
+    ]),
+  );
   const { workspace } = await requireWorkspace(
     workspaceId,
     `/w/${workspaceId}/projects/${projectId}/prompts`,
   );
-  const project = await requireProject(workspace.id, projectId);
-  const supabase = await createClient();
-  const [versions, aliases, brands, usage] = await Promise.all([
-    fetchPromptVersions(supabase, project.id),
-    fetchClientAliases(supabase, project.id),
-    fetchProjectBrands(supabase, project.id),
-    getPlanUsage(workspace.id),
-  ]);
+  const project = await found;
+  const [versions, aliases, { brands, rows }, usage] = await reads;
   const client = brands.find((brand) => brand.role === 'client') ?? null;
   const clientName = client?.name ?? project.name;
-  const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id, CELL_WEEKS) : [];
-  const rows: MetricRow[] =
-    weeks.length > 0
-      ? await fetchRows(supabase, project.id, {
-          weeks,
-          metrics: ['mention_rate', 'cell'],
-          grain: 'prompt',
-          engines: true,
-        })
-      : [];
 
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const prompts: TablePrompt[] = promptHistories(versions).map(({ id, current, versions: history }) => {

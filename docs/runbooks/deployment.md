@@ -78,6 +78,7 @@ A founder does this, or Claude with a token the founders create for it and scope
 
 3. `apps/web/vercel.json` turns off automatic deployments of `main`, so a merge never reaches production. Pull requests and other branches still get preview deployments (DW-02).
 4. Keep Vercel Authentication on for preview deployments, so only team members can open them.
+5. Project → Settings → Functions → **Function Region:** Mumbai (`bom1`), where the database is (S15-74). It holds for deployments made after the change, so redeploy. A response's `x-vercel-id` names the region second: `bom1::bom1::…`.
 
 ### Deploying staging (after the founders approve the step)
 

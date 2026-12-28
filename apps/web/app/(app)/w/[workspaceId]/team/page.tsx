@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { linkEmailsReady } from '../../../../../lib/email/send';
 import { avatarColour, formatDate, initials } from '../../../../../lib/format';
-import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
+import { aheadOf } from '../../../../../lib/workspaces/ahead';
 import { fetchTeam, inviteExpired } from '../../../../../lib/workspaces/flows';
 import { ROLE_DESCRIPTIONS, ROLE_LABELS, canManageTeam } from '../../../../../lib/workspaces/roles';
 import { cancelInviteAction, removeMemberAction } from '../../../actions';
@@ -39,6 +39,8 @@ function Person({ id, name, email }: { id: string; name: string | null; email: s
  */
 export default async function TeamPage(props: PageProps<'/w/[workspaceId]/team'>) {
   const { workspaceId } = await props.params;
+  // The database refuses the team to a Member; the page says so by their role, whatever it answers.
+  const team = aheadOf({ workspaceId }, (supabase, ids) => fetchTeam(supabase, ids.workspaceId));
   const { user, workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/team`);
   if (!canManageTeam(workspace.role)) {
     return (
@@ -47,7 +49,7 @@ export default async function TeamPage(props: PageProps<'/w/[workspaceId]/team'>
       </NoAccess>
     );
   }
-  const result = await fetchTeam(await createClient(), workspace.id);
+  const result = await team;
   if (!result.ok) throw new Error('The team could not be read');
   const { members, invites } = result.team;
   const emailReady = linkEmailsReady();
