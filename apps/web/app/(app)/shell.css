@@ -120,6 +120,26 @@
 .nav a[aria-current='page'] svg {
   color: var(--acc-ink);
 }
+/* The item that was clicked, once its page takes longer than most. It sits in the margin, so nothing moves. */
+.nav .opening {
+  position: absolute;
+  right: 2px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acc);
+  opacity: 0;
+}
+.nav .opening.on {
+  opacity: 1;
+  animation: opening 0.2s 0.2s backwards;
+}
+@keyframes opening {
+  from {
+    opacity: 0;
+  }
+}
 .nav .count {
   margin-left: auto;
   color: var(--mute);

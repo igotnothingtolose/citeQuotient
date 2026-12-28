@@ -32,7 +32,6 @@ const { requireWorkspace } = await import('../../lib/workspaces/access');
 const { default: TeamPage } = await import('../../app/(app)/w/[workspaceId]/team/page');
 const { default: SharePage } =
   await import('../../app/(app)/w/[workspaceId]/projects/[projectId]/share/page');
-const { PageLoading } = await import('../../app/(app)/shell/page-loading');
 
 const W = '6f1c2a3b-0000-4000-8000-000000000001';
 const P = '7a2b3c4d-0000-4000-8000-000000000009';
@@ -195,13 +194,5 @@ describe('the checks of access', () => {
       }),
     );
     await expect(requireWorkspace(W, `/w/${W}`)).resolves.toMatchObject({ workspace: { id: W } });
-  });
-});
-
-describe('the loading screen', () => {
-  it('says that it loads, and shows no number and no page’s name (SP-35)', () => {
-    const html = renderToStaticMarkup(<PageLoading />);
-    expect(html).toContain('role="status"');
-    expect(html.replace(/<[^>]+>/g, '')).toBe('Loading…');
   });
 });

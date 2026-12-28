@@ -1,7 +1,7 @@
 'use client';
 
 import { Logo, PRODUCT } from '@cq/ui';
-import Link from 'next/link';
+import Link, { useLinkStatus } from 'next/link';
 import { usePathname, useSelectedLayoutSegments } from 'next/navigation';
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import { signOut } from '../../(auth)/actions';
@@ -76,6 +76,15 @@ const PROJECT_PAGES: ReadonlyArray<readonly [segment: string, label: string, ico
 const pageLabel = (segment: string, label: string, agency: boolean): string =>
   segment === 'share' && !agency ? 'Share link' : label;
 
+/**
+ * A mark on the menu item that was clicked, while its page is read. A loading.tsx would answer the click
+ * too, but React keeps a loading screen for 300 ms once it is shown, and most pages are there sooner.
+ */
+function Opening() {
+  const { pending } = useLinkStatus();
+  return <span className={pending ? 'opening on' : 'opening'} aria-hidden="true" />;
+}
+
 function NavLink({
   href,
   label,
@@ -100,6 +109,7 @@ function NavLink({
           <span className="sr"> open</span>
         </span>
       ) : null}
+      <Opening />
     </Link>
   );
 }
