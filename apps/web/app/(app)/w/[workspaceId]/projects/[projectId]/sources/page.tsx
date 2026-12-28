@@ -34,6 +34,7 @@ import {
 import { createClient } from '../../../../../../../lib/supabase/server';
 import { fetchMetricWeeks, fetchRows, fetchUpdating } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
 import { clientOf, fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
 import { getPlanUsage } from '../../../../../../../lib/workspaces/plans';
 import { fetchPromptVersions, requireProject } from '../../../../../../../lib/workspaces/projects';
@@ -56,18 +57,22 @@ export const metadata: Metadata = { title: 'Sources' };
 export default async function SourcesPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/sources'>) {
   const { workspaceId, projectId } = await props.params;
   const query = parseSourcesQuery(await props.searchParams);
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const reads = aheadOf({ workspaceId, projectId }, (supabase, ids) =>
+    Promise.all([
+      fetchTrackedBrands(supabase, ids.workspaceId, ids.projectId),
+      fetchSnapshot(supabase, ids.projectId),
+      getPlanUsage(ids.workspaceId),
+    ]),
+  );
   const { workspace } = await requireWorkspace(
     workspaceId,
     `/w/${workspaceId}/projects/${projectId}/sources`,
   );
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const supabase = await createClient();
-  const [brands, snapshot, plan] = await Promise.all([
-    fetchTrackedBrands(supabase, workspace.id, project.id),
-    fetchSnapshot(supabase, project.id),
-    getPlanUsage(workspace.id),
-  ]);
+  const [brands, snapshot, plan] = await reads;
   // As the schedule sees it: nothing is checked for a paused client, or once the trial is over (S07-04).
   const tracked = project.status === 'active' && plan.tracking && !plan.ended;
   const client = clientOf(brands);

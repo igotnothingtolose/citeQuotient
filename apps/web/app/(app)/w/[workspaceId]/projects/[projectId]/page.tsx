@@ -44,12 +44,13 @@ import {
 import { ALL_BRANDED_WORDS } from '../../../../../../lib/tracking/prompts';
 import {
   checkedOn,
-  fetchMetricWeeks,
   fetchProjectBrands,
+  withWeeks,
   fetchRows,
   fetchWeekChecks,
 } from '../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../lib/workspaces/ahead';
 import { fetchPromptVersions, requireProject } from '../../../../../../lib/workspaces/projects';
 import { Icon } from '../../../../shell/icons';
 import { LocalTime } from '../../../../shell/local-time';
@@ -132,14 +133,18 @@ function Bar({
 export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]/projects/[projectId]'>) {
   const { workspaceId, projectId } = await props.params;
   const filters = parseFilters(await props.searchParams);
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const reads = aheadOf({ projectId }, (supabase, ids) =>
+    Promise.all([
+      withWeeks(supabase, ids.projectId, fetchProjectBrands(supabase, ids.projectId)),
+      fetchPromptVersions(supabase, ids.projectId),
+    ]),
+  );
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/${projectId}`);
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const supabase = await createClient();
-  const [brands, versions] = await Promise.all([
-    fetchProjectBrands(supabase, project.id),
-    fetchPromptVersions(supabase, project.id),
-  ]);
+  const [{ brands, weeks }, versions] = await reads;
   const current = versions.filter((row) => row.superseded_at === null);
   const nonBranded = current.filter((row) => row.status === 'active' && !row.is_branded);
   const brandedPrompts = current.filter((row) => row.status === 'active' && row.is_branded);
@@ -178,7 +183,6 @@ export default async function ProjectOverview(props: PageProps<'/w/[workspaceId]
       }
     />
   );
-  const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id) : [];
   if (!client || weeks.length === 0) {
     const next = nextCheckAt('weekly', weeklySlotOf(project.id), new Date());
     return (

@@ -6,6 +6,7 @@ import { formatDate, formatDateTime } from '../../../../../../../lib/format';
 import { fetchViewLink, shownName } from '../../../../../../../lib/reports/view-link';
 import { createClient } from '../../../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
 import { requireProject } from '../../../../../../../lib/workspaces/projects';
 import { viewLinkAction } from '../../../../../actions';
 import { ActionButton } from '../../../../../shell/action-button';
@@ -23,11 +24,13 @@ export const metadata: Metadata = { title: 'Client view link' };
  */
 export default async function ShareLinkPage(props: PageProps<'/w/[workspaceId]/projects/[projectId]/share'>) {
   const { workspaceId, projectId } = await props.params;
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const linked = aheadOf({ projectId }, (supabase, ids) => fetchViewLink(supabase, ids.projectId));
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects/${projectId}/share`);
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const supabase = await createClient();
   const [link, shown, requestHeaders] = await Promise.all([
-    fetchViewLink(supabase, project.id),
+    linked,
     shownName(supabase, workspace),
     headers(),
   ]);

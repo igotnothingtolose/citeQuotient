@@ -9,6 +9,7 @@ import {
 import { fetchAlertsOn } from '../../../../../lib/alerts/reads';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
+import { aheadOf } from '../../../../../lib/workspaces/ahead';
 import { listProjects } from '../../../../../lib/workspaces/projects';
 import { Notice, PageHead } from '../../../shell/parts';
 import { inboxTab } from './inbox-tab';
@@ -23,10 +24,13 @@ export const metadata: Metadata = { title: 'Alerts' };
  */
 export default async function AlertsPage(props: PageProps<'/w/[workspaceId]/alerts'>) {
   const { workspaceId } = await props.params;
+  const reads = aheadOf({ workspaceId }, (supabase, ids) =>
+    Promise.all([listProjects(ids.workspaceId), fetchAlertsOn(supabase)]),
+  );
   const { user, workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/alerts`);
   const query = parseAlertsQuery(await props.searchParams);
   const supabase = await createClient();
-  const [projects, on] = await Promise.all([listProjects(workspace.id), fetchAlertsOn(supabase)]);
+  const [projects, on] = await reads;
   const base = `/w/${workspace.id}`;
   const now = new Date();
   const shared = { supabase, workspace, projects, now };

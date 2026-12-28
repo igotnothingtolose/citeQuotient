@@ -15,6 +15,7 @@ import { createClient } from '../../../../../lib/supabase/server';
 import { clientRow, clientsCsv, mdcTable, sortClients } from '../../../../../lib/tracking/clients';
 import { fetchClientBrands, fetchMetricWeeks, fetchRows } from '../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
+import { aheadOf } from '../../../../../lib/workspaces/ahead';
 import { getPlanUsage } from '../../../../../lib/workspaces/plans';
 import { listProjects } from '../../../../../lib/workspaces/projects';
 import { CopyButton } from '../../../shell/copy-button';
@@ -40,8 +41,17 @@ const pts = (mdc: string | null) => (mdc ? mdc.replace(/ points$/, ' pts') : nul
  */
 export default async function ProjectsPage(props: PageProps<'/w/[workspaceId]/projects'>) {
   const { workspaceId } = await props.params;
+  const listed = aheadOf({ workspaceId }, (_, ids) => listProjects(ids.workspaceId));
+  const reads = aheadOf({ workspaceId }, (supabase, ids) =>
+    Promise.all([
+      fetchClientBrands(supabase, ids.workspaceId),
+      getPlanUsage(ids.workspaceId),
+      openCounts(ids.workspaceId),
+      fetchAlertsOn(supabase),
+    ]),
+  );
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/projects`);
-  const projects = await listProjects(workspace.id);
+  const projects = await listed;
   const agency = workspace.type === 'agency';
   if (!agency && projects[0]) redirect(`/w/${workspace.id}/projects/${projects[0].id}`);
   const base = `/w/${workspace.id}`;
@@ -71,20 +81,15 @@ export default async function ProjectsPage(props: PageProps<'/w/[workspaceId]/pr
     );
 
   const supabase = await createClient();
-  const [clients, usage, openAlerts, openByProject, alertsOn] = await Promise.all([
-    fetchClientBrands(supabase, workspace.id),
-    getPlanUsage(workspace.id),
+  const [clients, usage, openByProject, alertsOn] = await reads;
+  const [openAlerts, unsorted] = await Promise.all([
     fetchOpenAlerts(
       supabase,
       workspace.id,
       projects.map(({ id }) => id),
       ALERTS_SHOWN,
     ),
-    openCounts(workspace.id),
-    fetchAlertsOn(supabase),
-  ]);
-  const rows = sortClients(
-    await Promise.all(
+    Promise.all(
       projects.map(async (project) => {
         const client = clients.get(project.id) ?? null;
         const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id, 2) : [];
@@ -113,7 +118,8 @@ export default async function ProjectsPage(props: PageProps<'/w/[workspaceId]/pr
         );
       }),
     ),
-  );
+  ]);
+  const rows = sortClients(unsorted);
 
   const now = new Date();
   const nextCheck = (projectId: string) => nextCheckAt('weekly', weeklySlotOf(projectId), now).toISOString();

@@ -38,13 +38,14 @@ import {
 import { queueView } from '../../../../../../../lib/tracking/new-brands';
 import {
   fetchCells,
-  fetchMetricWeeks,
+  withWeeks,
   fetchRivalChanges,
   fetchRivalSites,
   fetchRows,
   fetchUpdating,
 } from '../../../../../../../lib/tracking/reads';
 import { requireWorkspace } from '../../../../../../../lib/workspaces/access';
+import { ahead, aheadOf } from '../../../../../../../lib/workspaces/ahead';
 import { clientOf, fetchTrackedBrands } from '../../../../../../../lib/workspaces/aliases';
 import {
   fetchPromptVersions,
@@ -165,19 +166,22 @@ export default async function CompetitorsPage(
   const { workspaceId, projectId } = await props.params;
   const params = await props.searchParams;
   const asked = parseCompetitorFilters(params);
+  const found = ahead(() => requireProject(workspaceId, projectId));
+  const reads = aheadOf({ workspaceId, projectId }, (supabase, ids) =>
+    Promise.all([
+      withWeeks(supabase, ids.projectId, fetchTrackedBrands(supabase, ids.workspaceId, ids.projectId)),
+      fetchPromptVersions(supabase, ids.projectId),
+    ]),
+  );
   const { workspace } = await requireWorkspace(
     workspaceId,
     `/w/${workspaceId}/projects/${projectId}/competitors`,
   );
-  const project = await requireProject(workspace.id, projectId);
+  const project = await found;
   const base = `/w/${workspace.id}/projects/${project.id}`;
   const supabase = await createClient();
-  const [brands, versions] = await Promise.all([
-    fetchTrackedBrands(supabase, workspace.id, project.id),
-    fetchPromptVersions(supabase, project.id),
-  ]);
+  const [{ brands, weeks }, versions] = await reads;
   const client = clientOf(brands);
-  const weeks = client ? await fetchMetricWeeks(supabase, project.id, client.id) : [];
   const latest = weeks[0];
   if (!client || !latest) {
     const next = nextCheckAt('weekly', weeklySlotOf(project.id), new Date());

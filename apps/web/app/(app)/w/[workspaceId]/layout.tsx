@@ -6,6 +6,7 @@ import { avatarColour, formatDate, initials } from '../../../../lib/format';
 import { fetchOpenFixes } from '../../../../lib/sources/reads';
 import { createClient } from '../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../lib/workspaces/access';
+import { aheadOf } from '../../../../lib/workspaces/ahead';
 import { getPlanUsage, planLabel, planNotice, projectsUsed } from '../../../../lib/workspaces/plans';
 import { listProjects } from '../../../../lib/workspaces/projects';
 import {
@@ -28,14 +29,17 @@ import { Shell, type ShellWorkspace } from '../../shell/shell';
  */
 export default async function WorkspaceLayout(props: LayoutProps<'/w/[workspaceId]'>) {
   const { workspaceId } = await props.params;
+  const reads = aheadOf({ workspaceId }, (supabase, ids) =>
+    Promise.all([
+      listProjects(ids.workspaceId),
+      getPlanUsage(ids.workspaceId),
+      fetchOpenFixes(supabase, ids.workspaceId),
+      openCounts(ids.workspaceId),
+    ]),
+  );
   const { user, workspace, workspaces } = await requireWorkspace(workspaceId, `/w/${workspaceId}`);
   const supabase = await createClient();
-  const [projects, usage, openFixes, openAlerts] = await Promise.all([
-    listProjects(workspace.id),
-    getPlanUsage(workspace.id),
-    fetchOpenFixes(supabase, workspace.id),
-    openCounts(workspace.id),
-  ]);
+  const [projects, usage, openFixes, openAlerts] = await reads;
   const showAudits = runsAudits(workspace, usage) || (await hasAudits(supabase, workspace.id));
   const now = new Date();
   const isOwner = workspace.role === 'owner';

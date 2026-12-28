@@ -22,6 +22,7 @@ import {
 import { fetchProgress } from '../../../../../lib/audits/progress';
 import { createClient } from '../../../../../lib/supabase/server';
 import { requireWorkspace } from '../../../../../lib/workspaces/access';
+import { aheadOf } from '../../../../../lib/workspaces/ahead';
 import { getPlanUsage, planDay, planPeriodWords, type PlanUsage } from '../../../../../lib/workspaces/plans';
 import { Icon } from '../../../shell/icons';
 import { Empty, Notice, PageHead } from '../../../shell/parts';
@@ -38,12 +39,12 @@ const RUNNING_SHOWN = 3;
  */
 export default async function AuditsPage(props: PageProps<'/w/[workspaceId]/audits'>) {
   const { workspaceId } = await props.params;
+  const reads = aheadOf({ workspaceId }, (supabase, ids) =>
+    Promise.all([getPlanUsage(ids.workspaceId), fetchAudits(supabase, ids.workspaceId)]),
+  );
   const { workspace } = await requireWorkspace(workspaceId, `/w/${workspaceId}/audits`);
+  const [usage, audits] = await reads;
   const supabase = await createClient();
-  const [usage, audits] = await Promise.all([
-    getPlanUsage(workspace.id),
-    fetchAudits(supabase, workspace.id),
-  ]);
   const runs = runsAudits(workspace, usage);
   if (!runs && audits.length === 0) notFound();
   const now = new Date();
